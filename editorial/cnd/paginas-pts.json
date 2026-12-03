@@ -1,0 +1,1377 @@
+{
+ "que_es": "Páginas de la Parte I de la PTS del Cūḷaniddesa (Stede 1918, texto de GRETIL `nidde2ou.htm`) situadas a mano por Jorge en la VRI (`revisa_cnd.py`, /cnd-pts): «marcada» = la página empieza en la palabra `indice` del recorrido de `colacionada.recorre` de s0516m (`destino`: esa palabra y las tres siguientes; `antes`: las cuatro de delante, para comprobar que sigue ahí). Es la marca P que la VRI no trae. No se aplica todavía.",
+ "decisiones": {
+  "1": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:37:31",
+   "archivo": "s0516m",
+   "indice": 9,
+   "destino": [
+    "kosalānaṃ",
+    "purā",
+    "rammā",
+    "agamā"
+   ],
+   "antes": [
+    "khuddakanikāye",
+    "cūḷaniddesapāḷi",
+    "pārāyanavaggo",
+    "vatthugāthā"
+   ],
+   "pagina_M": ""
+  },
+  "2": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:37:51",
+   "archivo": "s0516m",
+   "indice": 94,
+   "destino": [
+    "abhisaṅkharitvā",
+    "kuhako",
+    "bheravaṃ",
+    "so"
+   ],
+   "antes": [
+    "tuyhaṃ",
+    "muddhā",
+    "phalatu",
+    "sattadhā"
+   ],
+   "pagina_M": "0.0002"
+  },
+  "3": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:38:00",
+   "archivo": "s0516m",
+   "indice": 212,
+   "destino": [
+    "sambuddhoti",
+    "vaco",
+    "sutvā",
+    "udaggo"
+   ],
+   "antes": [
+    "so",
+    "te",
+    "taṃ",
+    "byākarissati"
+   ],
+   "pagina_M": "0.0002"
+  },
+  "4": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:51:34",
+   "archivo": "s0516m",
+   "indice": 318,
+   "destino": [
+    "sace",
+    "agāraṃ",
+    "āvasati",
+    "vijeyya"
+   ],
+   "antes": [
+    "tatiyā",
+    "hi",
+    "na",
+    "vijjati"
+   ],
+   "pagina_M": "0.0003"
+  },
+  "5": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:51:42",
+   "archivo": "s0516m",
+   "indice": 428,
+   "destino": [
+    "pāvañca",
+    "bhoganagaraṃ",
+    "vesāliṃ",
+    "māgadhaṃ"
+   ],
+   "antes": [
+    "setabyaṃ",
+    "kapilavatthuṃ",
+    "kusinārañca",
+    "mandiraṃ"
+   ],
+   "pagina_M": "0.0004"
+  },
+  "6": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:51:53",
+   "archivo": "s0516m",
+   "indice": 529,
+   "destino": [
+    "pucchañhi",
+    "kiñci",
+    "asuṇanto",
+    "sutvā"
+   ],
+   "antes": [
+    "vatthaguyhaṃ",
+    "evaṃ",
+    "jānāhi",
+    "māṇava"
+   ],
+   "pagina_M": "0.0005"
+  },
+  "7": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:52:05",
+   "archivo": "s0516m",
+   "indice": 643,
+   "destino": [
+    "avijjāya",
+    "nivuto",
+    "loko",
+    "ajitāti"
+   ],
+   "antes": [
+    "brūsi",
+    "kiṃsu",
+    "tassa",
+    "mahabbhayaṃ"
+   ],
+   "pagina_M": "0.0006"
+  },
+  "8": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:52:13",
+   "archivo": "s0516m",
+   "indice": 677,
+   "destino": [
+    "sotānaṃ",
+    "saṃvaraṃ",
+    "brūmi",
+    "paññāyete"
+   ],
+   "antes": [
+    "bhagavā",
+    "sati",
+    "tesaṃ",
+    "nivāraṇaṃ"
+   ],
+   "pagina_M": "0.0006"
+  },
+  "9": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:52:17",
+   "archivo": "s0516m",
+   "indice": 712,
+   "destino": [
+    "ye",
+    "ca",
+    "saṅkhātadhammāse",
+    "ye"
+   ],
+   "antes": [
+    "viññāṇassa",
+    "nirodhena",
+    "etthetaṃ",
+    "uparujjhati"
+   ],
+   "pagina_M": "0.0006"
+  },
+  "10": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:52:22",
+   "archivo": "s0516m",
+   "indice": 754,
+   "destino": [
+    "kaṃ",
+    "brūsi",
+    "mahāpurisoti",
+    "ko"
+   ],
+   "antes": [
+    "majjhe",
+    "mantā",
+    "na",
+    "lippati"
+   ],
+   "pagina_M": "0.0007"
+  },
+  "11": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:52:32",
+   "archivo": "s0516m",
+   "indice": 789,
+   "destino": [
+    "anejaṃ",
+    "mūladassāviṃ",
+    "iccāyasmā",
+    "puṇṇako"
+   ],
+   "antes": [
+    "sibbinimaccagāti",
+    "tissametteyyamāṇavapucchā",
+    "dutiyā",
+    "puṇṇakamāṇavapucchā"
+   ],
+   "pagina_M": "0.0007"
+  },
+  "12": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:52:38",
+   "archivo": "s0516m",
+   "indice": 823,
+   "destino": [
+    "āsīsamānā",
+    "puṇṇaka",
+    "itthattaṃ",
+    "jaraṃ"
+   ],
+   "antes": [
+    "devatānaṃ",
+    "yaññamakappayiṃsu",
+    "puthūdha",
+    "loke"
+   ],
+   "pagina_M": "0.0007"
+  },
+  "13": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T10:52:56",
+   "archivo": "s0516m",
+   "indice": 870,
+   "destino": [
+    "te",
+    "ce",
+    "nātariṃsu",
+    "yājayogā"
+   ],
+   "antes": [
+    "bhavarāgarattā",
+    "nātariṃsu",
+    "jātijaranti",
+    "brūmi"
+   ],
+   "pagina_M": "0.0008"
+  },
+  "14": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:23:46",
+   "archivo": "s0516m",
+   "indice": 913,
+   "destino": [
+    "pucchāmi",
+    "taṃ",
+    "bhagavā",
+    "brūhi"
+   ],
+   "antes": [
+    "brūmīti",
+    "puṇṇakamāṇavapucchā",
+    "tatiyā",
+    "mettagūmāṇavapucchā"
+   ],
+   "pagina_M": "0.0008"
+  },
+  "15": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:25:19",
+   "archivo": "s0516m",
+   "indice": 950,
+   "destino": [
+    "yo",
+    "ve",
+    "avidvā",
+    "upadhiṃ"
+   ],
+   "antes": [
+    "dukkhā",
+    "ye",
+    "keci",
+    "lokasmimanekarūpā"
+   ],
+   "pagina_M": "0.0009"
+  },
+  "16": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:25:28",
+   "archivo": "s0516m",
+   "indice": 994,
+   "destino": [
+    "kittayissāmi",
+    "te",
+    "dhammaṃ",
+    "mettagūti"
+   ],
+   "antes": [
+    "te",
+    "vidito",
+    "esa",
+    "dhammo"
+   ],
+   "pagina_M": "0.0009"
+  },
+  "17": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:25:41",
+   "archivo": "s0516m",
+   "indice": 1020,
+   "destino": [
+    "yaṃ",
+    "kiñci",
+    "sampajānāsi",
+    "mettagūti"
+   ],
+   "antes": [
+    "caraṃ",
+    "tare",
+    "loke",
+    "visattikaṃ"
+   ],
+   "pagina_M": "0.0009"
+  },
+  "18": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:25:46",
+   "archivo": "s0516m",
+   "indice": 1051,
+   "destino": [
+    "etābhinandāmi",
+    "vaco",
+    "mahesino",
+    "sukittitaṃ"
+   ],
+   "antes": [
+    "idheva",
+    "vidvā",
+    "pajaheyya",
+    "dukkhaṃ"
+   ],
+   "pagina_M": "0.0009"
+  },
+  "19": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:26:03",
+   "archivo": "s0516m",
+   "indice": 1102,
+   "destino": [
+    "vidvā",
+    "ca",
+    "yo",
+    "vedagū"
+   ],
+   "antes": [
+    "ca",
+    "pāraṃ",
+    "akhilo",
+    "akaṅkho"
+   ],
+   "pagina_M": "0.0010"
+  },
+  "20": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:26:33",
+   "archivo": "s0516m",
+   "indice": 1137,
+   "destino": [
+    "tenahātappaṃ",
+    "karohi",
+    "dhotakāti",
+    "bhagavā"
+   ],
+   "antes": [
+    "sutvāna",
+    "nigghosaṃ",
+    "sikkhe",
+    "nibbānamattano"
+   ],
+   "pagina_M": "0.0010"
+  },
+  "21": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:28:22",
+   "archivo": "s0516m",
+   "indice": 1161,
+   "destino": [
+    "nāhaṃ",
+    "sahissāmi",
+    "pamocanāya",
+    "kathaṅkathiṃ"
+   ],
+   "antes": [
+    "pamuñca",
+    "maṃ",
+    "sakka",
+    "kathaṅkathāhi"
+   ],
+   "pagina_M": "0.0010"
+  },
+  "22": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:28:26",
+   "archivo": "s0516m",
+   "indice": 1203,
+   "destino": [
+    "tañcāhaṃ",
+    "abhinandāmi",
+    "mahesi",
+    "santimuttamaṃ"
+   ],
+   "antes": [
+    "caraṃ",
+    "tare",
+    "loke",
+    "visattikaṃ"
+   ],
+   "pagina_M": "0.0011"
+  },
+  "23": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:28:30",
+   "archivo": "s0516m",
+   "indice": 1250,
+   "destino": [
+    "ākiñcaññaṃ",
+    "pekkhamāno",
+    "satimā",
+    "upasīvāti"
+   ],
+   "antes": [
+    "yaṃ",
+    "nissito",
+    "oghamimaṃ",
+    "tareyyaṃ"
+   ],
+   "pagina_M": "0.0011"
+  },
+  "24": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:28:36",
+   "archivo": "s0516m",
+   "indice": 1283,
+   "destino": [
+    "sabbesu",
+    "kāmesu",
+    "yo",
+    "vītarāgo"
+   ],
+   "antes": [
+    "nu",
+    "so",
+    "tattha",
+    "anānuyāyī"
+   ],
+   "pagina_M": "0.0012"
+  },
+  "25": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:28:39",
+   "archivo": "s0516m",
+   "indice": 1335,
+   "destino": [
+    "atthaṅgato",
+    "so",
+    "uda",
+    "vā"
+   ],
+   "antes": [
+    "paleti",
+    "na",
+    "upeti",
+    "saṅkhaṃ"
+   ],
+   "pagina_M": "0.0012"
+  },
+  "26": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:28:56",
+   "archivo": "s0516m",
+   "indice": 1376,
+   "destino": [
+    "santi",
+    "loke",
+    "munayo",
+    "iccāyasmā"
+   ],
+   "antes": [
+    "sabbeti",
+    "upasīvamāṇavapucchā",
+    "chaṭṭhī",
+    "nandamāṇavapucchā"
+   ],
+   "pagina_M": "0.0012"
+  },
+  "27": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:29:04",
+   "archivo": "s0516m",
+   "indice": 1410,
+   "destino": [
+    "ye",
+    "kecime",
+    "samaṇabrāhmaṇāse",
+    "iccāyasmā"
+   ],
+   "antes": [
+    "ye",
+    "te",
+    "munayoti",
+    "brūmi"
+   ],
+   "pagina_M": "0.0013"
+  },
+  "28": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:29:09",
+   "archivo": "s0516m",
+   "indice": 1439,
+   "destino": [
+    "ye",
+    "kecime",
+    "samaṇabrāhmaṇāse",
+    "nandāti"
+   ],
+   "antes": [
+    "taṃ",
+    "bhagavā",
+    "brūhi",
+    "metaṃ"
+   ],
+   "pagina_M": "0.0013"
+  },
+  "29": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:29:14",
+   "archivo": "s0516m",
+   "indice": 1523,
+   "destino": [
+    "etābhinandāmi",
+    "vaco",
+    "mahesino",
+    "sukittitaṃ"
+   ],
+   "antes": [
+    "ve",
+    "narā",
+    "oghatiṇṇāti",
+    "brūmi"
+   ],
+   "pagina_M": "0.0014"
+  },
+  "30": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:29:18",
+   "archivo": "s0516m",
+   "indice": 1572,
+   "destino": [
+    "tvañca",
+    "me",
+    "dhammamakkhāhi",
+    "taṇhānigghātanaṃ"
+   ],
+   "antes": [
+    "takkavaḍḍhanaṃ",
+    "nāhaṃ",
+    "tattha",
+    "abhiramiṃ"
+   ],
+   "pagina_M": "0.0014"
+  },
+  "31": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:29:21",
+   "archivo": "s0516m",
+   "indice": 1604,
+   "destino": [
+    "yasmiṃ",
+    "kāmā",
+    "na",
+    "vasanti"
+   ],
+   "antes": [
+    "visattikanti",
+    "hemakamāṇavapucchā",
+    "aṭṭhamā",
+    "todeyyamāṇavapucchā"
+   ],
+   "pagina_M": "0.0014"
+  },
+  "32": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:30:22",
+   "archivo": "s0516m",
+   "indice": 1655,
+   "destino": [
+    "nirāsaso",
+    "so",
+    "na",
+    "ca"
+   ],
+   "antes": [
+    "taṃ",
+    "me",
+    "viyācikkha",
+    "samantacakkhu"
+   ],
+   "pagina_M": "0.0015"
+  },
+  "33": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:30:25",
+   "archivo": "s0516m",
+   "indice": 1693,
+   "destino": [
+    "majjhe",
+    "sarasmiṃ",
+    "tiṭṭhataṃ",
+    "kappāti"
+   ],
+   "antes": [
+    "dīpamakkhāhi",
+    "yathāyidaṃ",
+    "nāparaṃ",
+    "siyā"
+   ],
+   "pagina_M": "0.0015"
+  },
+  "34": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:30:28",
+   "archivo": "s0516m",
+   "indice": 1743,
+   "destino": [
+    "bhagavā",
+    "hi",
+    "kāme",
+    "abhibhuyya"
+   ],
+   "antes": [
+    "yathātacchaṃ",
+    "bhagavā",
+    "brūhi",
+    "metaṃ"
+   ],
+   "pagina_M": "0.0016"
+  },
+  "35": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:30:32",
+   "archivo": "s0516m",
+   "indice": 1762,
+   "destino": [
+    "kāmesu",
+    "vinaya",
+    "gedhaṃ",
+    "jatukaṇṇīti"
+   ],
+   "antes": [
+    "vijaññaṃ",
+    "jātijarāya",
+    "idha",
+    "vippahānaṃ"
+   ],
+   "pagina_M": "0.0016"
+  },
+  "36": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:13",
+   "archivo": "s0516m",
+   "indice": 1804,
+   "destino": [
+    "okañjahaṃ",
+    "taṇhacchidaṃ",
+    "anejaṃ",
+    "iccāyasmā"
+   ],
+   "antes": [
+    "vajeti",
+    "jatukaṇṇimāṇavapucchā",
+    "ekādasamā",
+    "bhadrāvudhamāṇavapucchā"
+   ],
+   "pagina_M": "0.0016"
+  },
+  "37": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:20",
+   "archivo": "s0516m",
+   "indice": 1836,
+   "destino": [
+    "ādānataṇhaṃ",
+    "vinayetha",
+    "sabbaṃ",
+    "bhadrāvudhāti"
+   ],
+   "antes": [
+    "te",
+    "vidito",
+    "esa",
+    "dhammo"
+   ],
+   "pagina_M": "0.0017"
+  },
+  "38": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:23",
+   "archivo": "s0516m",
+   "indice": 1852,
+   "destino": [
+    "tasmā",
+    "pajānaṃ",
+    "na",
+    "upādiyetha"
+   ],
+   "antes": [
+    "teneva",
+    "māro",
+    "anveti",
+    "jantuṃ"
+   ],
+   "pagina_M": "0.0017"
+  },
+  "39": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:26",
+   "archivo": "s0516m",
+   "indice": 1885,
+   "destino": [
+    "pahānaṃ",
+    "kāmacchandānaṃ",
+    "udayāti",
+    "bhagavā"
+   ],
+   "antes": [
+    "aññāvimokkhaṃ",
+    "pabrūhi",
+    "avijjāya",
+    "pabhedanaṃ"
+   ],
+   "pagina_M": "0.0017"
+  },
+  "40": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:30",
+   "archivo": "s0516m",
+   "indice": 1913,
+   "destino": [
+    "nandisaṃyojano",
+    "loko",
+    "vitakkassa",
+    "vicāraṇaṃ"
+   ],
+   "antes": [
+    "vippahānena",
+    "nibbānaṃ",
+    "iti",
+    "vuccati"
+   ],
+   "pagina_M": "0.0018"
+  },
+  "41": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:34",
+   "archivo": "s0516m",
+   "indice": 1958,
+   "destino": [
+    "vibhūtarūpasaññissa",
+    "sabbakāyappahāyino",
+    "ajjhattañca",
+    "bahiddhā"
+   ],
+   "antes": [
+    "sabbadhammānaṃ",
+    "atthi",
+    "pañhena",
+    "āgamaṃ"
+   ],
+   "pagina_M": "0.0018"
+  },
+  "42": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:38",
+   "archivo": "s0516m",
+   "indice": 2000,
+   "destino": [
+    "dvāhaṃ",
+    "sakkaṃ",
+    "apucchissaṃ",
+    "iccāyasmā"
+   ],
+   "antes": [
+    "vusīmatoti",
+    "posālamāṇavapucchā",
+    "cuddasamā",
+    "mogharājamāṇavapucchā"
+   ],
+   "pagina_M": "0.0018"
+  },
+  "43": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:41",
+   "archivo": "s0516m",
+   "indice": 2025,
+   "destino": [
+    "evaṃ",
+    "abhikkantadassāviṃ",
+    "atthi",
+    "pañhena"
+   ],
+   "antes": [
+    "te",
+    "nābhijānāti",
+    "gotamassa",
+    "yasassino"
+   ],
+   "pagina_M": "0.0019"
+  },
+  "44": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:47",
+   "archivo": "s0516m",
+   "indice": 2056,
+   "destino": [
+    "jiṇṇohamasmi",
+    "abalo",
+    "vītavaṇṇo",
+    "iccāyasmā"
+   ],
+   "antes": [
+    "passatīti",
+    "mogharājamāṇavapucchā",
+    "pannarasamā",
+    "piṅgiyamāṇavapucchā"
+   ],
+   "pagina_M": "0.0019"
+  },
+  "45": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:51",
+   "archivo": "s0516m",
+   "indice": 2094,
+   "destino": [
+    "disā",
+    "catasso",
+    "vidisā",
+    "catasso"
+   ],
+   "antes": [
+    "appamatto",
+    "jahassu",
+    "rūpaṃ",
+    "apunabbhavāya"
+   ],
+   "pagina_M": "0.0019"
+  },
+  "46": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:39:56",
+   "archivo": "s0516m",
+   "indice": 2168,
+   "destino": [
+    "ajito",
+    "tissametteyyo",
+    "puṇṇako",
+    "atha"
+   ],
+   "antes": [
+    "imassa",
+    "dhammapariyāyassa",
+    "pārāyananteva",
+    "adhivacanaṃ"
+   ],
+   "pagina_M": "0.0021"
+  },
+  "47": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:40:01",
+   "archivo": "s0516m",
+   "indice": 2180,
+   "destino": [
+    "todeyyakappā",
+    "dubhayo",
+    "jatukaṇṇī",
+    "ca"
+   ],
+   "antes": [
+    "nando",
+    "ca",
+    "atha",
+    "hemako"
+   ],
+   "pagina_M": "0.0021"
+  },
+  "48": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:40:05",
+   "archivo": "s0516m",
+   "indice": 2218,
+   "destino": [
+    "te",
+    "tositā",
+    "cakkhumatā",
+    "buddhenādiccabandhunā"
+   ],
+   "antes": [
+    "veyyākaraṇena",
+    "tosesi",
+    "brāhmaṇe",
+    "muni"
+   ],
+   "pagina_M": "0.0021"
+  },
+  "49": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:40:37",
+   "archivo": "s0516m",
+   "indice": 2249,
+   "destino": [
+    "pārāyanamanugāyissaṃ",
+    "iccāyasmā",
+    "piṅgiyo",
+    "yathāddakkhi"
+   ],
+   "antes": [
+    "tasmā",
+    "pārāyanaṃ",
+    "iti",
+    "pārāyanānugītigāthā"
+   ],
+   "pagina_M": "0.0021"
+  },
+  "50": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:40:40",
+   "archivo": "s0516m",
+   "indice": 2269,
+   "destino": [
+    "tamonudo",
+    "buddho",
+    "samantacakkhu",
+    "lokantagū"
+   ],
+   "antes": [
+    "handāhaṃ",
+    "kittayissāmi",
+    "giraṃ",
+    "vaṇṇūpasañhitaṃ"
+   ],
+   "pagina_M": "0.0021"
+  },
+  "51": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:45:46",
+   "archivo": "s0516m",
+   "indice": 2292,
+   "destino": [
+    "yeme",
+    "pubbe",
+    "viyākaṃsu",
+    "huraṃ"
+   ],
+   "antes": [
+    "pahāya",
+    "mahodadhiṃ",
+    "haṃsoriva",
+    "ajjhapatto"
+   ],
+   "pagina_M": "0.0022"
+  },
+  "52": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:45:50",
+   "archivo": "s0516m",
+   "indice": 2315,
+   "destino": [
+    "yo",
+    "me",
+    "dhammamadesesi",
+    "sandiṭṭhikamakālikaṃ"
+   ],
+   "antes": [
+    "gotamo",
+    "bhūripaññāṇo",
+    "gotamo",
+    "bhūrimedhaso"
+   ],
+   "pagina_M": "0.0022"
+  },
+  "53": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:45:55",
+   "archivo": "s0516m",
+   "indice": 2352,
+   "destino": [
+    "yo",
+    "me",
+    "dhammamadesesi",
+    "sandiṭṭhikamakālikaṃ"
+   ],
+   "antes": [
+    "gotamā",
+    "bhūripaññāṇā",
+    "gotamā",
+    "bhūrimedhasā"
+   ],
+   "pagina_M": "0.0022"
+  },
+  "54": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:01",
+   "archivo": "s0516m",
+   "indice": 2392,
+   "destino": [
+    "jiṇṇassa",
+    "me",
+    "dubbalathāmakassa",
+    "teneva"
+   ],
+   "antes": [
+    "sa",
+    "tena",
+    "teneva",
+    "natohamasmi"
+   ],
+   "pagina_M": "0.0023"
+  },
+  "55": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:04",
+   "archivo": "s0516m",
+   "indice": 2434,
+   "destino": [
+    "esa",
+    "bhiyyo",
+    "pasīdāmi",
+    "sutvāna"
+   ],
+   "antes": [
+    "tvaṃ",
+    "piṅgiya",
+    "maccudheyyassa",
+    "pāraṃ"
+   ],
+   "pagina_M": "0.0023"
+  },
+  "56": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:10",
+   "archivo": "s0516m",
+   "indice": 2453,
+   "destino": [
+    "asaṃhīraṃ",
+    "asaṅkuppaṃ",
+    "yassa",
+    "natthi"
+   ],
+   "antes": [
+    "pañhānantakaro",
+    "satthā",
+    "kaṅkhīnaṃ",
+    "paṭijānataṃ"
+   ],
+   "pagina_M": "0.0023"
+  },
+  "57": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:14",
+   "archivo": "s0516m",
+   "indice": 40258,
+   "destino": [
+    "saṃsaggajātassa",
+    "bhavanti",
+    "snehā",
+    "snehanvayaṃ"
+   ],
+   "antes": [
+    "sahāyaṃ",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0233"
+  },
+  "58": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:16",
+   "archivo": "s0516m",
+   "indice": 41605,
+   "destino": [
+    "vaṃso",
+    "visālova",
+    "yathā",
+    "visatto"
+   ],
+   "antes": [
+    "pekkhamāno",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0241"
+  },
+  "59": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:24",
+   "archivo": "s0516m",
+   "indice": 42544,
+   "destino": [
+    "khiḍḍā",
+    "ratī",
+    "hoti",
+    "sahāyamajjhe"
+   ],
+   "antes": [
+    "pekkhamāno",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0246"
+  },
+  "60": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:27",
+   "archivo": "s0516m",
+   "indice": 43830,
+   "destino": [
+    "oropayitvā",
+    "gihibyañjanāni",
+    "sañchinnapatto",
+    "yathā"
+   ],
+   "antes": [
+    "hutvā",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0254"
+  },
+  "61": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:30",
+   "archivo": "s0516m",
+   "indice": 44377,
+   "destino": [
+    "addhā",
+    "pasaṃsāma",
+    "sahāyasampadaṃ",
+    "seṭṭhā"
+   ],
+   "antes": [
+    "pahāya",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0257"
+  },
+  "62": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:33",
+   "archivo": "s0516m",
+   "indice": 44767,
+   "destino": [
+    "evaṃ",
+    "dutīyena",
+    "sahā",
+    "mamassa"
+   ],
+   "antes": [
+    "bhujasmiṃ",
+    "eko",
+    "care",
+    "khaggavisāṇakappo"
+   ],
+   "pagina_M": "0.0260"
+  },
+  "63": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:38",
+   "archivo": "s0516m",
+   "indice": 45811,
+   "destino": [
+    "sītañca",
+    "uṇhañca",
+    "khudaṃ",
+    "pipāsaṃ"
+   ],
+   "antes": [
+    "disvā",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0266"
+  },
+  "64": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:40",
+   "archivo": "s0516m",
+   "indice": 46310,
+   "destino": [
+    "aṭṭhānataṃ",
+    "saṅgaṇikāratassa",
+    "yaṃ",
+    "phassaye"
+   ],
+   "antes": [
+    "araññe",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0269"
+  },
+  "65": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:48",
+   "archivo": "s0516m",
+   "indice": 46497,
+   "destino": [
+    "diṭṭhīvisūkāni",
+    "upātivatto",
+    "patto",
+    "niyāmaṃ"
+   ],
+   "antes": [
+    "khaggavisāṇakappoti",
+    "dutiyo",
+    "vaggo",
+    "tatiyavaggo"
+   ],
+   "pagina_M": "0.0270"
+  },
+  "66": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:53",
+   "archivo": "s0516m",
+   "indice": 47372,
+   "destino": [
+    "pāpaṃ",
+    "sahāyaṃ",
+    "parivajjayetha",
+    "anatthadassiṃ"
+   ],
+   "antes": [
+    "bhavitvā",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0275"
+  },
+  "67": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:46:56",
+   "archivo": "s0516m",
+   "indice": 48252,
+   "destino": [
+    "puttañca",
+    "dāraṃ",
+    "pitarañca",
+    "mātaraṃ"
+   ],
+   "antes": [
+    "saccavādī",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0280"
+  },
+  "68": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:47:03",
+   "archivo": "s0516m",
+   "indice": 48691,
+   "destino": [
+    "sandālayitvāna",
+    "saṃyojanāni",
+    "jālaṃva",
+    "bhetvā"
+   ],
+   "antes": [
+    "matimā",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0283"
+  },
+  "69": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:47:05",
+   "archivo": "s0516m",
+   "indice": 50115,
+   "destino": [
+    "rasesu",
+    "gedhaṃ",
+    "akaraṃ",
+    "alolo"
+   ],
+   "antes": [
+    "khaggavisāṇakappoti",
+    "tatiyo",
+    "vaggo",
+    "catutthavaggo"
+   ],
+   "pagina_M": "0.0291"
+  },
+  "70": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:47:08",
+   "archivo": "s0516m",
+   "indice": 50972,
+   "destino": [
+    "āraddhavīriyo",
+    "paramatthapattiyā",
+    "alīnacitto",
+    "akusītavutti"
+   ],
+   "antes": [
+    "visuddhaṃ",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0296"
+  },
+  "71": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:47:12",
+   "archivo": "s0516m",
+   "indice": 51808,
+   "destino": [
+    "sīhova",
+    "saddesu",
+    "asantasanto",
+    "vātova"
+   ],
+   "antes": [
+    "padhānavā",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0301"
+  },
+  "72": {
+   "estado": "marcada",
+   "fecha": "2026-10-26T11:47:14",
+   "archivo": "s0516m",
+   "indice": 52481,
+   "destino": [
+    "bhajanti",
+    "sevanti",
+    "ca",
+    "kāraṇatthā"
+   ],
+   "antes": [
+    "jīvitasaṅkhayamhi",
+    "eko",
+    "care",
+    "khaggavisāṇakappoti"
+   ],
+   "pagina_M": "0.0305"
+  },
+  "73": {
+   "estado": "no_esta",
+   "fecha": "2026-10-26T12:02:32"
+  }
+ }
+}

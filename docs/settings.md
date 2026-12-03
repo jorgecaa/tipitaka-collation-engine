@@ -19,13 +19,13 @@ it belongs to a tool outside the main builds.
 | `FOUREDITIONS_PTS_LIMPIO` | `0` does not use the cleaned PTS files |
 | `FOUREDITIONS_CACHE_LEXICO_PTS` | `0` does not keep the hyphen counts on disk |
 | `FOUREDITIONS_SALIDAS` | output folder; set by `regenerate` |
-| `FOUREDITIONS_VERIFY_CORES` | processes used for verification |
+| `FOUREDITIONS_VERIFY_CORES` | processes used for verification; same limit as `COLACIONADA_PROCESOS` |
 | `FOUREDITIONS_DPD` | path of a DPD database |
 | `FOUREDITIONS_WORD_INDEX` | folder of the word-index PDFs |
 | `FOUREDITIONS_SCANS_PTS`, `FOUREDITIONS_SCANS_BJT`, `FOUREDITIONS_SCANS_REPO` | scan folders |
 | `FOUREDITIONS_EMBEDDER` | model folder for one verification criterion |
 | `FOUREDITIONS_ACTOR` | name recorded in review decisions |
-| `COLACIONADA_PROCESOS` | worker processes for `regenerate`; default: all processors |
+| `COLACIONADA_PROCESOS` | worker processes for `regenerate`; default: one core is left free and memory may lower it; a higher number is reduced |
 | `COLACIONADA_RSS_MAX_MB` | memory limit per worker; default 1800 |
 | `COLACIONADA_DESTINO` | XML output folder; set by `sn1-full` |
 | `COLACIONADA_CONSERVA_FUSION` | `1` keeps clear vowel fusions |

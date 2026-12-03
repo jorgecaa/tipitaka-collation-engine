@@ -11,7 +11,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-from . import __version__, collation, dpd, fetch, paths, report, tei, volume, workspace
+from . import __version__, collation, dpd, fetch, paths, report, resources, tei, volume, workspace
 
 TEI = 'http://www.tei-c.org/ns/1.0'
 
@@ -67,6 +67,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser('clean', help='remove only what the program can make again')
 
     args = parser.parse_args(argv)
+    if args.command in ('build', 'all', 'sn1', 'sn1-full', 'regenerate'):
+        limits = resources.apply()
+        if args.command == 'regenerate':
+            print(f"resources: {limits['cores']} cores in use, {limits['free_cores']} left free, "
+                  f"{limits['workers']} workers, low priority", file=sys.stderr, flush=True)
     if args.command == 'fetch':
         _do_fetch(args.force, args.offline)
         return 0
@@ -269,6 +274,10 @@ def _do_regenerate(args) -> int:
         print(f'missing workspace: {home_path}', file=sys.stderr)
         return 1
     if not dpd.require(home_path):
+        return 2
+    message = resources.disk_message(out_path)
+    if message:
+        print(message, file=sys.stderr)
         return 2
     if home_path == paths.ROOT.resolve():
         workspace.prepare_full()

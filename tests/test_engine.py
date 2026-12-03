@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -217,3 +218,21 @@ def test_clean_removes_only_what_can_be_made_again(tmp_path, monkeypatch):
 
     assert not [p for p in gone if p.exists()]
     assert not [p for p in kept if not p.is_file()]
+
+
+def test_resource_limits_leave_a_core_free():
+    import subprocess, sys
+    code = ('import os; from tipitaka_collation_engine import resources as r;'
+            'n = len(os.sched_getaffinity(0)); t = os.cpu_count(); x = r.apply();'
+            'm = len(os.sched_getaffinity(0)); '
+            'assert m < n or n == 1 or n < t; assert x["workers"] <= m; assert os.nice(0) >= 10')
+    env = dict(os.environ, PYTHONPATH='src', COLACIONADA_PROCESOS='999')
+    subprocess.run([sys.executable, '-c', code], check=True, env=env)
+
+
+def test_worker_count_follows_memory():
+    from tipitaka_collation_engine.resources import worker_count
+    assert worker_count(3, 17) == 3
+    assert worker_count(3, 11) == 2
+    assert worker_count(3, 2) == 1
+    assert worker_count(0, None) == 1

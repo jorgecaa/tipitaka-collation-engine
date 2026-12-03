@@ -8,4 +8,7 @@
 - States separate licences for code, splitter data and source texts.
 - Reproduces the full SN I XML byte for byte with `regenerate`.
 - Includes the source texts; requires `dpd.db` for the full XML.
+- Collation leaves one processor core free, runs at low priority and limits its
+  processes to the memory available.
+- Adds the Cūḷaniddesa page table needed by the full collation.
 - Documents the engine rules, settings and the `regenerate` command.
