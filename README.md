@@ -162,14 +162,14 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   older Cᵉ text, and the clone matched the original run byte for byte.
 - A reader, [Collated Tipiṭaka](https://collated-tipitaka.net), imported all the
   notes with none lost.
-- 61 tests were run after the update and passed.
+- The complete test suite was run after the update: 437 passed, 5 were skipped, 1
+  failed as expected.
 
 ## What was not checked
 
 - Each reading, one by one. Some known errors in SN I are listed in
   [`docs/limitations.md`](docs/limitations.md).
 - The fresh clone with the new Cᵉ text.
-- The complete test suite after the Cᵉ update.
 - Windows, macOS and other versions of Python.
 
 ## Limits

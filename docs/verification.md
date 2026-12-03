@@ -76,23 +76,22 @@ python -m pytest -q
 make test
 ```
 
-Last result (Python 3.14, isolated copy), with the SN 56.11 and SN I builds present, the
-Cython accelerators compiled and the dictionary available: **433 passed, 5 skipped,
-1 expected failure**, in about 63 seconds. This run left out one slow test, which takes
-over 5 minutes; it passed in the previous full run. It was made before the Cᵉ update of 3 December 2026; after it, only `test_engine.py`
-and `test_bjt.py` were run, and all 61 tests passed. Other Python versions were not tested.
+Last result (3 December 2026, after the Cᵉ update; Python 3.14, working copy, with the
+builds present, the Cython accelerators compiled and the dictionary available):
+**437 passed, 5 skipped, 1 expected failure**, in 5 minutes 19 seconds. This is the whole
+suite, with the slow test (about 4 minutes). Other Python versions were not tested.
 
 A fresh clone was also tried. Before the Cᵉ update it made all 61 XML files. After it,
 it made SN 56.11 (63 variants) and the SN I tables (4,331 variants).
 
-The 5 skipped tests need things this project does not include: the precision study's old
-commit (4) and another Eᵉ database (1). One Cᵉ test also needs Node; without it, it is
+Of the 5 skipped tests, 4 need an old commit of the precision study, which is not
+included. The other is about the Jātaka, which is not read from GRETIL. One Cᵉ test also needs Node; without it, it is
 skipped.
 
 This project ships without scans and applies every approved correction of the Eᵉ text.
 Four Editions, without scans, applies only those from the DoP.
 
-`tests/test_engine.py` has the 13 tests of this project. All 13 pass; run only those with
+`tests/test_engine.py` has the 16 tests of this project. All 16 pass; run only those with
 `python -m pytest -q tests/test_engine.py`. The other files come from Four Editions and
 share code with the engine, so they are not an independent check.
 
