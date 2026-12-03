@@ -6,4 +6,6 @@ authors:
   - given-names: "Jorge"
     family-names: "Contreras"
 version: 0.1.0
-abstract: "Collation of SN 56.11 and SN I across editions of the Tipiṭaka."
+abstract: "Word-by-word collation of six editions of the Tipiṭaka, written as 61 XML files."
+repository-code: "https://github.com/jorgecaa/tipitaka-collation-engine"
+license: GPL-3.0-only

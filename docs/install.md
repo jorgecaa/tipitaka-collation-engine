@@ -70,8 +70,8 @@ Single unit:
 python -m tipitaka_collation_engine all
 ```
 
-This downloads the six SN 56.11 sources, verifies their hashes, collates and
-writes `build/`. Expected result: 63 variants, 606 VRI words in the XML base,
+This checks the six SN 56.11 sources by their hashes (and downloads any that
+differ), collates and writes `build/`. Expected result: 63 variants, 606 VRI words in the XML base,
 six witnesses.
 
 Whole volume:

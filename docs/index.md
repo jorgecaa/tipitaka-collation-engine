@@ -15,13 +15,12 @@ the upstream engine.
 |---|---|---|
 | Single unit | `python -m tipitaka_collation_engine all` | SN 56.11, 606 VRI words, 63 variants |
 | Standalone volume | `python -m tipitaka_collation_engine sn1` | SN I, 271 units, 36,413 VRI words, 4,331 variants |
-| Full XML of one volume or of all 61 | `regenerate` | see [cli.md](cli.md) |
+| Full XML of one volume or of all 61 | `python -m tipitaka_collation_engine regenerate` | see [cli.md](cli.md) |
 | Full SN I edition | `python -m tipitaka_collation_engine sn1-full` | older route, with a separate workspace; use `regenerate` |
 
 The single-unit build is the quick check. The standalone volume target is the stress
-test of the same engine over a complete nikāya volume. The full target runs the
-complete engine against the editorial and review layers that this standalone
-repository does not carry.
+test of the same engine over a complete nikāya volume. `regenerate` makes the full
+XML, with the corrections included in this repository and the review steps.
 
 ## Documentation map
 

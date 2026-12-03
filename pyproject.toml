@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tipitaka-collation-engine"
 version = "0.1.0"
-description = "Six-edition Tipiṭaka collation engine (SN 56.11 and full SN I volume)"
+description = "Six-edition Tipiṭaka collation engine: one sutta, SN I or all 61 XML files"
 readme = "README.md"
 requires-python = "==3.14.*"
 license = "GPL-3.0-only AND CC-BY-NC-SA-4.0"

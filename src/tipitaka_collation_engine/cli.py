@@ -19,7 +19,7 @@ TEI = 'http://www.tei-c.org/ns/1.0'
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog='python -m tipitaka_collation_engine',
-        description='Six-edition Tipiṭaka collation engine: SN 56.11 and the full SN I volume.')
+        description='Six-edition Tipiṭaka collation engine: one sutta, SN I or all 61 XML files.')
     parser.add_argument('--version', action='version', version=__version__)
     sub = parser.add_subparsers(dest='command', required=True)
 

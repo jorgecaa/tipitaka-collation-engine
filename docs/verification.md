@@ -79,8 +79,11 @@ make test
 Last result (Python 3.14, isolated copy), with the SN 56.11 and SN I builds present, the
 Cython accelerators compiled and the dictionary available: **433 passed, 5 skipped,
 1 expected failure**, in about 63 seconds. This run left out one slow test, which takes
-over 5 minutes; it passed in the previous full run. Other Python versions and a clean
-install have not been tested.
+over 5 minutes; it passed in the previous full run. It was made before the Cᵉ update of 3 December 2026; after it, only `test_engine.py`
+and `test_bjt.py` were run, and all 61 tests passed. Other Python versions were not tested.
+
+A fresh clone was also tried. Before the Cᵉ update it made all 61 XML files. After it,
+it made SN 56.11 (63 variants) and the SN I tables (4,331 variants).
 
 The 5 skipped tests need things this project does not include: the precision study's old
 commit (4) and another Eᵉ database (1). One Cᵉ test also needs Node; without it, it is

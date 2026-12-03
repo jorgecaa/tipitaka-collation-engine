@@ -1,8 +1,7 @@
 # Limitations
 
-This standalone repository runs the collation engine directly, without the
-complete Four Editions critical-edition workflow. The limits below are
-deliberate and affect how the output should be read.
+This page says what the program does not do, and what to keep in mind when
+you read its results.
 
 ## Collation scope
 
@@ -11,8 +10,8 @@ deliberate and affect how the output should be read.
 - `regenerate` builds the full SN I XML and the other volumes. All 61 were built on
   3 December 2026 with no engine errors; their readings were not all checked one by one.
 - The base edition is always the VRI.
-- The engine is run per unit; the volume target does not reproduce the full
-  project’s 61 XML documents, review workflow or publication pipeline.
+- `all` and `sn1` make only small results, without the review steps. Use `regenerate`
+  for the full XML.
 
 ## Known issues in the full SN I XML
 
@@ -44,7 +43,7 @@ same word was detected in only 10 of 20 trials.
 
 ## Editorial layers
 
-The standalone targets do not apply:
+`all` and `sn1` do not apply:
 
 - the complete reviewer decisions;
 - correction layers beyond the PTS corrections included in `editorial/pts/`;
@@ -57,7 +56,7 @@ window.
 
 ## External resources
 
-The following are not used:
+`all` and `sn1` do not use:
 
 - a DPD database, needed only by `regenerate` and `sn1-full` (the bundled sandhi splitter carries data derived from DPD);
 - OCR clients, credentials or scan images.
