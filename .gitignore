@@ -22,3 +22,6 @@ var/*
 pts-limpio/
 .mimosa/
 src/sandhi_engine/sandhi_c.c
+# links to local results, used by the reader
+outputs/escaneos-pts
+outputs/tipitaka-collated/*.mul.xml

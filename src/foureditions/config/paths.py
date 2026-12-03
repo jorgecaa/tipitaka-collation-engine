@@ -25,6 +25,10 @@ def _checkout() -> Path | None:
     candidate = source.parents[3]
     if (candidate / 'METHODOLOGY.md').is_file() and (candidate / 'fuentes').is_dir():
         return candidate
+    # this project: its own layout file beside its own package
+    if (candidate / 'workspace-layout.json').is_file() and \
+            (candidate / 'src' / 'tipitaka_collation_engine').is_dir():
+        return candidate
     return None
 
 

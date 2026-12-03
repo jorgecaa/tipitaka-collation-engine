@@ -236,3 +236,21 @@ def test_worker_count_follows_memory():
     assert worker_count(3, 11) == 2
     assert worker_count(3, 2) == 1
     assert worker_count(0, None) == 1
+
+
+def test_reader_tools_can_use_this_project(tmp_path):
+    """The reader imports the engine from another folder, without any setting."""
+    import subprocess, sys
+    root = Path(__file__).resolve().parents[1]
+    code = ('import sys; sys.path.insert(0, sys.argv[1] + "/src")\n'
+            'from foureditions.config import runtime\n'
+            'from foureditions.sources import bjt, ke, ms, pts, se\n'
+            'assert runtime.workspace_root() == sys.argv[1], runtime.workspace_root()\n'
+            'assert bjt.page("sn-1", 2) and se.page(15, 1) and pts.page("SN I", 1)\n'
+            'assert ke.page_text("Kh 29:2") and ms.of_unit("sn1.1")\n')
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith('FOUREDITIONS_') and k != 'PYTHONPATH'}
+    subprocess.run([sys.executable, '-c', code, str(root)], check=True, env=env, cwd=tmp_path)
+    for name in ('data/raw/Canonical', 'data/raw/khmer/canon', 'data/raw/khmer/ke-volumes.json',
+                 'data/manifests/escaneos.json', 'data/units/tipitaka.json'):
+        assert (root / name).exists(), name
