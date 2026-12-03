@@ -8,8 +8,8 @@ deliberate and affect how the output should be read.
 
 - The single-unit target collates one sutta, SN 56.11.
 - The volume target collates SN I, 271 units.
-- The tested targets are only these two. `regenerate` reproduces the full SN I XML;
-  other volumes have not been tested.
+- `regenerate` builds the full SN I XML and the other volumes. All 61 were built on
+  3 December 2026 with no engine errors; their readings were not all checked one by one.
 - The base edition is always the VRI.
 - The engine is run per unit; the volume target does not reproduce the full
   project’s 61 XML documents, review workflow or publication pipeline.
