@@ -260,7 +260,8 @@ def image_path(clave: str, roots_: dict = None) -> str:
 
 def state(clave: str, manifest: dict = None, roots_: dict = None) -> dict:
     """`{'clave', 'estado', 'uri', 'motivo'}`. States: `local`, `url`,
-    `falta`, `sin_regla`, `sin_raiz`, `sin_manifiesto`, `clave_invalida`."""
+    `falta`, `sin_archivo`, `sin_regla`, `sin_raiz`, `sin_manifiesto`,
+    `clave_invalida`."""
     try:
         d = parse(clave)
     except FacsimileKeyError as e:
@@ -319,7 +320,8 @@ def state(clave: str, manifest: dict = None, roots_: dict = None) -> dict:
                     'motivo': f'imagen renderizada: {imagen}'}
         path = os.path.join(root, file)
         if not os.path.exists(path):
-            return {'clave': clave, 'estado': 'falta', 'uri': '',
+            # the scan is declared; only this copy lacks its file: the key is written
+            return {'clave': clave, 'estado': 'sin_archivo', 'uri': '',
                     'motivo': f'no está el PDF: {path}'}
         return {'clave': clave, 'estado': 'local',
                 'uri': 'file://' + quote(path) + f'#page={n}',
