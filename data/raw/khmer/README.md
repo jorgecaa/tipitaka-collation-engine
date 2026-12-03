@@ -62,6 +62,6 @@ En foureditions:
 - La copia no incluye los PDF originales.
 - Los TXT son una exportacion: igualdad de contenido verificada, no certificacion
   filologica.
-- La licencia de la edicion camboyana esta en tramite. Hasta resolverla, este
-  corpus no debe presentarse como redistribuible: la CC0 del proyecto cubre el
-  codigo y los indices propios, no el texto de la edicion.
+- El texto de la edicion camboyana usado aqui es gratuito y de libre distribucion
+  (confirmado por el autor del proyecto, 2026-12-03). El codigo del proyecto es
+  GPL-3.0; ver NOTICE.md.
