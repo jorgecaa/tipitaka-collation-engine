@@ -20,7 +20,7 @@ No web application, browser, database server or external service is needed.
 ## Virtual environment
 
 ```bash
-git clone <REPOSITORY-URL> tipitaka-collation-engine
+git clone https://github.com/jorgecaa/tipitaka-collation-engine.git
 cd tipitaka-collation-engine
 python3 -m venv .venv
 . .venv/bin/activate

@@ -212,9 +212,3 @@ It keeps everything else, including `build/collated/`, `build/sn1-full/`, `data/
 The unit output is under 2 MB. The volume output is under 5 MB. The GRETIL ZIP is
 about 28 MB in `data/cache/`; remove it manually if space is
 tight. The next fetch downloads it again.
-
-## Publishing
-
-The repository is not initialised as a Git repository and has no remote in this
-working copy. The README uses `<REPOSITORY-URL>` as a placeholder. Creating a
-commit or publishing requires an explicit decision.
