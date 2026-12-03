@@ -17,6 +17,8 @@ deliberate and affect how the output should be read.
 ## Known issues in the full SN I XML
 
 A separate check compared `s0301m.mul.xml` with the source texts (3 December 2026).
+The figures below were checked with the Cᵉ text of 26 November 2026, before its update.
+
 The base text is identical to the VRI file. Of the 5,710 recorded readings and
 omissions, 5,643 passed. Most of the other 67 could be matched only in part.
 
@@ -80,7 +82,7 @@ The trace covers stage boundaries:
 
 It now includes `08-decisions.jsonl`: one record per rule application that
 changes a row or a reading, with the base-word range, the witness and the
-before/after text. For each of the 63 unit variants or 4,339 volume variants,
+before/after text. For each of the 63 unit variants or 4,331 volume variants,
 the trace still does not say which combination of every predicate —`_additions`,
 class-b absorption, coverage, mark inspection, transposition, sandhi— kept or
 discarded the reading. Predicates internal to the row loop remain aggregate

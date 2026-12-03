@@ -85,7 +85,7 @@ It writes `build/sn1/`:
 | `00-provenance.json` | copy of `data/manifests/provenance-sn1.json` |
 
 The test catches errors per unit and continues. A run of 271 units takes about
-20 seconds with compiled accelerators; the current result is 4,339
+20 seconds with compiled accelerators; the current result is 4,331
 published variants and zero engine exceptions. The volume run does not replace
 the single-unit build.
 
@@ -102,7 +102,7 @@ This runs `foureditions.apparatus.collated` for `s0301m` against the full
 workspace and writes `build/sn1-full/s0301m.mul.xml`. The full workspace is not
 part of this repository; the default `--home ../foureditions` expects it as a
 sibling checkout. The output counts follow the current editorial layers and are
-therefore not the standalone build’s 4,339 variants.
+therefore not the standalone build’s 4,331 variants.
 
 ## The six editions
 
@@ -112,7 +112,7 @@ therefore not the standalone build’s 4,339 variants.
 | Sᵉ | Syāmaraṭṭha / Thai Royal | `jorgecaa/tipitaka.rte`, `Canonical/` | commit `a8903ac7…` |
 | Kᵉ | Cambodian (Kambūja) | Taipei group; free distribution | verified local copy |
 | Eᵉ | Pali Text Society / GRETIL | `gretil.sub.uni-goettingen.de`, `2_pali.zip` | ZIP and member SHA-256 |
-| Cᵉ | Buddha Jayanti (Sinhalese) | `pathnirvana/tipitaka.lk`, `public/static/text` | commit `48993aad…`; verified transliteration |
+| Cᵉ | Buddha Jayanti (Sinhalese) | `pathnirvana/tipitaka.lk`, `public/static/text` | commit `ae84b8fb…`; verified transliteration |
 | Mᵉ | Mahāsaṅgīti (SuttaCentral) | `suttacentral/bilara-data`, `root/pli/ms` | commit `f6d46478…` |
 
 Full commits and hashes are in [`sources.lock.json`](sources.lock.json). The

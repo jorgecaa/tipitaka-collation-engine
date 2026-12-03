@@ -59,14 +59,14 @@ Expected:
 {
   "table": "build/sn1/04-variants.tsv",
   "units": 271,
-  "variants": 4339,
+  "variants": 4331,
   "witnesses": ["Be", "Se", "Ke", "Ee", "Ce", "Ms"]
 }
 ```
 
 `check-sn1` also fails if any row in `units.tsv` has `status=error`, and
 compares the number of variants with `expected.variants` in
-`sources-sn1.lock.json` (4,339) unless `--limit` is used.
+`sources-sn1.lock.json` (4,331) unless `--limit` is used.
 
 ## 3. Test suite
 

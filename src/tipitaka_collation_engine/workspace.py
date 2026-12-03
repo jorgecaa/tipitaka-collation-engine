@@ -24,7 +24,7 @@ def prepare_table(units_path=None) -> list[dict]:
     return rows
 
 
-INDEX_SHA256 = '5dff791f2cb8e9f49b93ce698858baf36bdb0b8da74051067b3f979cd698bd5a'
+INDEX_SHA256 = 'b1411c12bd37f78f49bdd1d3a8812f448abf299083bbcea1603b88f3cb5abbf6'
 
 
 def prepare_full() -> None:

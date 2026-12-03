@@ -128,7 +128,7 @@ prints the `<app>` and `<rdg>` counts.
 | `--output` | output directory; default `build/sn1-full` |
 
 The result is the full edition, not the reduced standalone volume. Its counts follow
-the current editorial layers and are not fixed to the standalone build’s 4,339 variants.
+the current editorial layers and are not fixed to the standalone build’s 4,331 variants.
 
 ### `regenerate`
 
@@ -148,7 +148,7 @@ sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
 
 Expected result with DPD v0.4.20261124, with or without the compiled
 accelerators (Python 3.14):
-`f1fdb9b74575e3fd2fb2beb989a3db098bb1c2a9af181a8842803d3bc0677700`
+`57daeac3a4d449c8ec7265bc03c2cfff8ea302712a1dca5c191635a43767ef42`
 
 It also needs the dictionary `dpd.db`. Without it the command stops (exit status 2)
 and prints how to download it. `sn1-full` does the same.
@@ -186,7 +186,7 @@ Checks an existing `build/sn1/` without recollating:
 - the table has the six witnesses;
 - `units.tsv` has no unit with `status=error`;
 - the number of variants equals `expected.variants` in `sources-sn1.lock.json`
-  (4,339), unless `--limit` is used.
+  (4,331), unless `--limit` is used.
 
 Exit status: 0 if all checks pass; 1 otherwise.
 

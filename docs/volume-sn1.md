@@ -25,7 +25,7 @@ python -m tipitaka_collation_engine check-sn1
 | Units | 271 |
 | VRI words | 36,413 |
 | VRI words in the full windows | 36,935 |
-| Published variants | 4,339 |
+| Published variants | 4,331 |
 | Failed units | 0 |
 | Reference runtime | about 20 seconds with compiled accelerators |
 

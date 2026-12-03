@@ -81,7 +81,7 @@ python -m tipitaka_collation_engine sn1
 ```
 
 This downloads the SN I sources, collates 271 units and writes `build/sn1/`.
-Expected result: 271 units, 4,339 published variants, zero failed units. The run
+Expected result: 271 units, 4,331 published variants, zero failed units. The run
 takes roughly two to three minutes on the reference machine.
 
 Both commands can be run one after the other. The single-unit build replaces only its

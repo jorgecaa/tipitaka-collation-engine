@@ -14,7 +14,7 @@ the upstream engine.
 | Target | Command | Result |
 |---|---|---|
 | Single unit | `python -m tipitaka_collation_engine all` | SN 56.11, 606 VRI words, 63 variants |
-| Standalone volume | `python -m tipitaka_collation_engine sn1` | SN I, 271 units, 36,413 VRI words, 4,339 variants |
+| Standalone volume | `python -m tipitaka_collation_engine sn1` | SN I, 271 units, 36,413 VRI words, 4,331 variants |
 | Full SN I XML (other volumes untested) | `regenerate` | see [cli.md](cli.md) |
 | Full SN I edition | `python -m tipitaka_collation_engine sn1-full` | older route, with a separate workspace; use `regenerate` |
 
@@ -63,7 +63,7 @@ functions used on the main collation path and points to the rest.
 |---|---|
 | Unit XML | 63 `<app>`, 140 `<rdg>`, six witnesses |
 | Unit base text | 606 VRI words |
-| Volume table | 271 units, 4,339 variants |
+| Volume table | 271 units, 4,331 variants |
 | Volume report | 0 failed units |
 | Test suite | 434 pass (one slow test run separately), 5 skipped, 1 expected failure; the 13 in `test_engine.py` pass |
 

@@ -1,1 +1,1 @@
-github.com/pathnirvana/tipitaka.lk, public/static/text, commit 48993aad79dad496a0537dd2be70eff4b033d3e8 2026-11-26 15:30:33 +0530 Nettippakaraṇa, Peṭakopadesa (BJT source): typed Pāḷi corrected from the print, CST and the BJT Sinhala
+github.com/pathnirvana/tipitaka.lk, public/static/text, commit ae84b8fb7feaa63aca9f8c903ca61b236485c476 2026-12-01 12:11:52 +0530 Aṅguttara Nikāya (BJT source): typed Pāḷi corrected from the print, CST and the BJT Sinhala

@@ -62,7 +62,7 @@ Additional top-level fields:
 | `volume` | `SN I` |
 | `units` | path to the unit table |
 | `expected_units` | 271 |
-| `expected` | counts the check must see; the volume lock pins `variants` (4,339) |
+| `expected` | counts the check must see; the volume lock pins `variants` (4,331) |
 | `sentinel` | next table row used to bound the last unit (`SN 12.1`) |
 | `sample_unit` | default unit for the full trace (`SN 1.20`) |
 
