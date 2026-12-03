@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite this software, its version and the source texts you used (see NOTICE.md)."
-title: "Tipiṭaka Collation Engine"
+title: "tipitaka-collation-engine"
 type: software
 authors:
-  - name: "Proyecto Four Editions"
+  - given-names: "Jorge"
+    family-names: "Contreras"
 version: 0.1.0
 abstract: "Collation of SN 56.11 and SN I across editions of the Tipiṭaka."

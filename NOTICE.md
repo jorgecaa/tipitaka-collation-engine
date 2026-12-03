@@ -1,13 +1,18 @@
 # Provenance and licences
 
+> **Non-commercial data.** The Bᵉ (VRI) text, the generated XML files and the sandhi
+> splitter data may not be used commercially. The other texts keep their own licences.
+> The code is GPL-3.0.
+
 This repository combines its own code, vendored code and texts from six
 editions. Each component keeps its licence.
 
 ## Code
 
-- **Project code** (`src/tipitaka_collation_engine/`, tools): CC0 1.0 where it is separable from the
-  combined work.
-- **Four Editions** (`src/foureditions/`): CC0 1.0. Trimmed copy of
+- **Project code** (`src/tipitaka_collation_engine/`, tools): GPL-3.0-only.
+  © 2026 Jorge Contreras.
+- **Four Editions** (`src/foureditions/`): GPL-3.0-only here, except the
+  third-party parts listed below. © 2026 Jorge Contreras. Trimmed copy of
   `github.com/jorgecaa/foureditions`, taken on 2026-12-01 from upstream HEAD
   `1980e72` with the working-tree changes present at that time. The
   runnable web application and viewer, and many review and research modules,

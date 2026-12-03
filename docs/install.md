@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Linux (the reference platform), Python 3.11 or later.
+- Linux (the reference platform), Python 3.14 (the only version tested).
 - A C compiler and the Python development headers (`python3-devel` on Fedora,
   `python3-dev` on Debian), to compile the bundled sandhi splitter during `pip install`
   (or `make sandhi`, which also needs Cython). The other accelerators are

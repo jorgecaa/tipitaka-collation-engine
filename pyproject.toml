@@ -7,10 +7,10 @@ name = "tipitaka-collation-engine"
 version = "0.1.0"
 description = "Six-edition Tipiṭaka collation engine (SN 56.11 and full SN I volume)"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = "==3.14.*"
 license = "GPL-3.0-only AND CC-BY-NC-SA-4.0"
 license-files = ["LICENSE", "NOTICE.md", "src/sandhi_engine/data/LICENSE"]
-authors = [{name = "Proyecto Four Editions"}]
+authors = [{name = "Jorge Contreras"}]
 dependencies = [
   "rapidfuzz>=3",
   "networkx>=3",

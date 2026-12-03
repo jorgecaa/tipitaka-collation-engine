@@ -1,4 +1,4 @@
-# Tipiṭaka Collation Engine
+# tipitaka-collation-engine
 
 Collation of **SN 56.11, Dhammacakkappavattanasutta**, and **SN I** across six
 editions of the Tipiṭaka. The repository clones and builds without depending on
@@ -167,7 +167,7 @@ position.
 
 ## Requirements
 
-- Python 3.11 or later.
+- Python 3.14 (the only version tested).
 - PyPI dependencies: `rapidfuzz`, `networkx`, `prettytable`,
   `python-Levenshtein`.
 - A C compiler and the Python development headers (the sandhi splitter is compiled by `pip install`).
@@ -176,14 +176,13 @@ position.
 
 The engine includes CollateX and RangeSet. CollateX is distributed under
 GPL-3.0; RangeSet under CeCILL-C. The sandhi splitter code is GPL-3.0 and its
-data CC BY-NC-SA 4.0 (non-commercial). The project's own code is offered under CC0
-where it is separable; the combined code is GPL-3.0. The sandhi
+data CC BY-NC-SA 4.0 (non-commercial). The project's own code
+is GPL-3.0 (© 2026 Jorge Contreras). The sandhi
 splitter data and the edition texts keep their own licences. See
 [`NOTICE.md`](NOTICE.md).
 
-Generated XML files contain the VRI text and may not be used commercially. The
-sandhi splitter data may not be used commercially either. The GPL-3.0 code does
-not carry that restriction.
+**Not for commercial use:** the Bᵉ (VRI) text, the generated XML files, which contain
+it, and the sandhi splitter data. The GPL-3.0 code does not carry that restriction.
 
 The orchestration layer (README, CLI, report, XML metadata, tests, `docs/`) is
 in English. The copied Four Editions engine keeps its upstream comments, which

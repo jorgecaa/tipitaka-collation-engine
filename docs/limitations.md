@@ -133,7 +133,7 @@ The code and text licences differ. In particular:
 - VRI is non-commercial with attribution;
 - BJT is CC BY-ND;
 - GRETIL/PTS is CC BY-SA;
-- CollateX is GPL-3.0;
+- the project's own code and CollateX are GPL-3.0;
 - the sandhi splitter code is GPL-3.0 and its data CC BY-NC-SA 4.0 (no commercial use);
 - generated XML files contain the VRI text and are for non-commercial use only.
 

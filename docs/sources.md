@@ -24,10 +24,10 @@ The internal codes map to the visible sigla through
 | PTS/GRETIL | CC BY-SA 4.0; © Pali Text Society and Dhammakaya Foundation, 2015 |
 | Buddha Jayanti | CC BY-ND 4.0; the complete Roman-letter text is included in `data/raw/bjt-roman/` |
 | Mahāsaṅgīti | CC0 1.0 |
-| Four Editions code | CC0 1.0 |
+| Four Editions code, as included here | GPL-3.0-only |
 | CollateX | GPL-3.0 |
 | RangeSet | CeCILL-C |
-| Project code (`tipitaka_collation_engine`) | CC0 where separable; combined code GPL-3.0 |
+| Project code (`tipitaka_collation_engine`) | GPL-3.0-only |
 | Sandhi splitter code | GPL-3.0 |
 | Sandhi splitter data | CC BY-NC-SA 4.0 (derived from DPD; no commercial use) |
 | Generated XML | non-commercial use, with VRI attribution; other texts keep their licences |
