@@ -4,7 +4,7 @@ This directory documents the Tipiṭaka collation engine (`tipitaka-collation-en
 It covers installation, the command line, the pipeline, the modules,
 the outputs, the sources, verification, troubleshooting and known limitations.
 
-The documentation is written in English. The copied Four Editions engine keeps
+The documentation is written in English. The engine in `src/foureditions/` keeps
 its upstream comments and some engine field names in Spanish; those are
 identified where they surface. The documentation does not claim to translate
 the upstream engine.

@@ -93,7 +93,7 @@ The volume target traces one sample unit, not all 271.
 
 - The XML is well-formed and follows the TEI structure used here.
 - It is not validated against an external TEI schema.
-- It is not compared note by note with the full Four Editions XML.
+- It is not compared note by note with the full XML made by `regenerate`.
 - The base text is normalised: punctuation, case and some sandhi distinctions
   are not diplomatic.
 - The apparatus is inline; `<lem>` and `<rdg>` are part of the paragraph.
@@ -119,7 +119,7 @@ The volume target traces one sample unit, not all 271.
 ## Language and inherited data
 
 - The documentation in this directory is English.
-- The copied Four Editions engine keeps upstream comments and docstrings, which
+- The engine in `src/foureditions/` has comments and docstrings that
   mix English and Spanish.
 - Some engine JSON fields remain Spanish (`lectura`, `quiet`, `qnullq`,
   `volumen`, `pagina`, `de`, `a`). They are documented in

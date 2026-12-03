@@ -116,8 +116,8 @@ sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
 # 57daeac3a4d449c8ec7265bc03c2cfff8ea302712a1dca5c191635a43767ef42
 ```
 
-`sn1-full` is an older command that needs a separate copy of the Four Editions
-project. Most people should use `regenerate`.
+`sn1-full` is an older command that needs a separate, larger workspace that is
+not included. Most people should use `regenerate`.
 
 ## What a note looks like
 
@@ -179,8 +179,7 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - The page scans are not included.
 - The web reader, viewer and full review tools are not included. Some of their
   files remain in `src/foureditions/`.
-- The Four Editions engine was copied, trimmed and adapted. Many of its comments
-  and some field names are in Spanish.
+- Many comments in the engine and some field names are in Spanish.
 
 ## Folders
 

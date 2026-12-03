@@ -117,8 +117,7 @@ python -m tipitaka_collation_engine sn1-full [--home ../foureditions] [--output 
 ```
 
 Runs the full `foureditions.apparatus.collated` engine for `s0301m` (SN I)
-against a complete Four Editions workspace. That workspace supplies the
-editorial and review layers that this repository does not carry. The command writes
+against a separate, larger workspace that is not included. Use `regenerate` instead. The command writes
 `build/sn1-full/s0301m.mul.xml` with the full VRI structure and apparatus, then
 prints the `<app>` and `<rdg>` counts.
 

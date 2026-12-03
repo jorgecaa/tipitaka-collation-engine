@@ -89,11 +89,10 @@ included. The other is about the Jātaka, which is not read from GRETIL. One C�
 skipped.
 
 This project ships without scans and applies every approved correction of the Eᵉ text.
-Four Editions, without scans, applies only those from the DoP.
 
 `tests/test_engine.py` has the 16 tests of this project. All 16 pass; run only those with
-`python -m pytest -q tests/test_engine.py`. The other files come from Four Editions and
-share code with the engine, so they are not an independent check.
+`python -m pytest -q tests/test_engine.py`. The other files share
+code with the engine, so they are not an independent check.
 
 | Test | What it checks |
 |---|---|
@@ -172,7 +171,7 @@ behaviour and coverage, not byte-for-byte output.
 ## 6. What is not verified
 
 - The XML is not validated against an external TEI schema.
-- The apparatus is not compared note by note with the full Four Editions XML.
+- The apparatus is not compared note by note with the full XML made by `regenerate`.
 - The volume test does not apply the full editorial layers.
 - No independent philological review of every reading is included.
 

@@ -3,8 +3,7 @@
 The project has two code layers:
 
 - `src/tipitaka_collation_engine/` — the CLI and build orchestration;
-- `src/foureditions/` — the copied Four Editions engine (133 Python files,
-  trimmed to the collation path).
+- `src/foureditions/` — the collation engine (133 Python files).
 
 The orchestration layer is fully described below. The engine layer is described at the
 level of the modules on the main collation path; the rest is readable in place.

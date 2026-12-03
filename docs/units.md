@@ -14,7 +14,7 @@ the engine reads.
 
 ## Row format
 
-A row follows the Four Editions unit table. Example:
+Example of a row:
 
 ```json
 {
