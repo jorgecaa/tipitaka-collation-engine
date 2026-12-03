@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>__SIGLA__ sola · __LIBRO__</title>
+<style><!-- asset:revisa_ce_sola-plantilla-0.css --></style></head><body>
+<header><h1 title="notas con __SIGLA__ como único testigo, sin las que tienen entrada en los diccionarios ni los «omits» e «inserts …pe…»">__NOMBRE__ sola · __LIBRO__</h1>
+<span class="sub">notas con __SIGLA__ como único testigo y sin entrada en los diccionarios</span>
+<div class="barra"><div id="prog" style="width:0%"></div></div>
+<span class="cuenta" id="cuenta"></span></header>
+<div id="aviso" hidden><span id="aviso-t"></span><button id="aviso-x" title="cerrar">✕</button></div>
+<div class="cols">
+ <div id="lista"></div>
+ <div class="panel" id="panel"><p class="cuenta">Elige un caso de la izquierda.</p></div>
+</div>
+<div id="acciones">
+  <button id="atras" title="volver al último caso respondido para cambiar la respuesta (u)">← Atrás</button>
+  <button class="coincide" data-e="coincide" title="la nota dice lo que imprime __EL__ (tecla 1)"><kbd>1</kbd> Valida</button>
+  <button class="difiere" data-e="difiere" title="la nota no dice lo que imprime __EL__ (tecla 2)"><kbd>2</kbd> Difiere</button>
+  <button class="dudoso" data-e="dudoso" title="no se puede decidir ahora (tecla 3)"><kbd>3</kbd> Dudoso</button>
+  <button class="negra" id="bl-abre" title="mandar la lectura a blacklist.txt, solo para esta nota (tecla 4 o b)"><kbd>4</kbd> Blacklist</button>
+  <button id="ed-abre" title="editar la página entera (tecla 5 o e)"><kbd>5</kbd> Editar página</button>
+  __OCR__
+  <span id="bl" hidden>¿escribir <code id="bl-linea"></code> en blacklist.txt?
+    <button id="bl-manda" class="negra">sí, enviar (Enter)</button><button id="bl-cancela">no (Esc)</button></span>
+  <span id="nota-y-salto">
+    <input id="nota" placeholder="nota (opcional): qué imprime __EL__, si difiere">
+    <button type="button" id="nota-salto" title="Insertar salto de renglón en la nota" aria-label="Insertar salto de renglón en la nota">\n</button>
+  </span>
+  <input id="fuente" placeholder="fuente autorizada (obligatoria sin escaneo)" hidden>
+  <button data-mueve="-1" title="anterior (k)">◀</button><button data-mueve="1" title="siguiente (j)">▶</button>
+  <span id="msg" role="status"></span>
+</div>
+<footer><a href="/">inicio</a> · <a href="/pts">revisión de la PTS</a>
+«Valida» = la nota dice lo que imprime __EL__ en el escaneo; «difiere» = no lo dice. Teclas: 1 valida · 2 difiere · 3 dudoso · 4 o b blacklist · 5 o e editar la página (Ctrl+Enter guarda, Esc cancela) · u atrás para corregir una respuesta · j/k siguiente/anterior. __HOJA_VA__</footer>
+<script><!-- asset:revisa_ce_sola-plantilla-1.js --></script></body></html>

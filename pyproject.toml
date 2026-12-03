@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77", "Cython>=3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tipitaka-collation-engine"
+version = "0.1.0"
+description = "Six-edition Tipiṭaka collation engine (SN 56.11 and full SN I volume)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-only AND CC-BY-NC-SA-4.0"
+license-files = ["LICENSE", "NOTICE.md", "src/sandhi_engine/data/LICENSE"]
+authors = [{name = "Proyecto Four Editions"}]
+dependencies = [
+  "rapidfuzz>=3",
+  "networkx>=3",
+  "prettytable>=3",
+  "python-Levenshtein>=0.25",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+accelerators = ["Cython>=3"]
+
+[project.scripts]
+tipitaka-collation-engine = "tipitaka_collation_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+foureditions = ["**/*.json", "**/*.html", "**/*.js", "**/*.css", "**/*.pyx", "**/*.pxd", "**/*.h", "**/*.asm"]
+
+sandhi_engine = ["data/*", "LICENSE", "README.md", "*.pyx", "*.pxd", "csrc/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

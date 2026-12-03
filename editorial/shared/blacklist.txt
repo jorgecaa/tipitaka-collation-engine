@@ -1,0 +1,307 @@
+# blacklist.txt — lecturas que el Dictionary of Pāli (Margaret Cone) da por erróneas SIN dar
+# lectura alternativa, en el lugar que ella cita (Jorge, 2026-11-24: «vaciar blacklist.txt y
+# llenarla con las entradas del diccionario DOP en los puntos donde no da corrección»).
+# Generado por `python3 -m foureditions.cli.build_dop_blacklist --escribe` desde
+# data/derived/dop-notas-4-nikayas.json; la blacklist anterior está en .trash/.
+#
+# Formato: forma (wr) ? (DoP grado; s.v. 'artículo') @ ediciones cita
+#   ediciones: Eᵉ, y otra solo si Cone la nombra (Jorge, 2026-11-24); «eds» = Bᵉ Cᵉ Eᵉ Sᵉ.
+#   La lectura NO se aparta: apparatus/dop_marks.py, tras escribir el XML, pone en su <rdg>
+#   note="perhaps wrong reading at D I 11,19 (see s.v. 'jivhā', DoP)" (la cita de Cone, su
+#   grado dicho en inglés, sin copiar su texto) y, donde no hay <rdg> (Bᵉ, la base, o la
+#   lectura apartada), <note type="collation-dop" wit="…"> tras la palabra.
+# Las páginas de revisión pueden añadir debajo líneas locales (LECTURA:UNIDAD|SITIO).
+# 2026-11-24: 292 líneas
+
+jivhānittaddanaṃ (wr) ? (DoP perhaps wr; s.v. 'jivhā') @ Ee D I 11, 19
+pucchittho (wr) ? (DoP prob. wr; s.v. 'pucchati') @ Ee D I 51, 22
+āgañciṃ (wr) ? (DoP wr; s.v. 'āgañciṃ') @ Ee D I 81, 29
+āgañciṃ (wr) ? (DoP wr; s.v. 'āgañciṃ') @ Ee D I 81, 31
+brūmetūti (wr) ? (DoP wr; s.v. 'brūmetūti') @ Ee D I 95, 19
+brāhmacariyā (wr) ? (DoP prob. wr; s.v. 'brāhmacariyā') @ Ee D I 237, 12
+kāmaanubandhanabaddhā (wr) ? (DoP prob. wr; s.v. 'kāma') @ Ee D I 246, 3
+udakamaṇiṃ (wr) ? (DoP wr; s.v. 'udaka') @ Ee D II 84, 25
+aparāparaṃ (wr) ? (DoP wr; s.v. 'apara') @ Ee D II 89, 16
+pāpimaṃ (wr) ? (DoP prob. wr; s.v. 'pāpima(t)') @ Ee D II 112, 28
+parikariṃsu (wr) ? (DoP prob. wr; s.v. 'parikaroti') @ Ee D II 164, 23
+anusāyitvā (wr) ? (DoP wr; s.v. 'anuyāti') @ Ee D II 175, 6
+kuruṭṭharū (wr) ? (DoP perhaps wr; s.v. 'kuruṭṭharu') @ Ee D II 242, 17*
+pajāhāsi (wr) ? (DoP prob. wr; s.v. 'pajāhāsi') @ Ee D II 244, 2*
+pajjhāyit’assu (wr) ? (DoP wr; s.v. 'pajjhāyati') @ Ee D II 264, 21
+jalit’ assu (wr) ? (DoP wr; s.v. 'jalati') @ Ee D II 264, 22
+cūta (wr) ? (DoP prob. wr; s.v. 'cūta') @ Ee D II 274, 21*
+pucchittho (wr) ? (DoP prob. wr; s.v. 'pucchati') @ Ee D II 284, 2
+ajjhittā (wr) ? (DoP wr; s.v. 'ajjhittā') @ Ee D II 289, 2
+apanaddhakalāpaṃ (wr) ? (DoP perhaps wr; s.v. 'apanaddha') @ Ee D II 343, 13
+anutthūniṃsu (wr) ? (DoP wr; s.v. 'anutthuṇāti, anutthunāti') @ Ee D III 88, 6
+carahi (wr) ? (DoP prob. wr; s.v. 'carahi') @ Ee D III 100, 16
+āvasiko (wr) ? (DoP perhaps wr; s.v. 'āvasika') @ Ee D III 154, 2*
+thūlā (wr) ? (DoP prob. wr; s.v. 'thūla') @ Ee D III 174, 16*
+parivedenti (wr) ? (DoP prob. wr; s.v. 'parivedenti') @ Ee D III 189, 25
+agilāyati (wr) ? (DoP prob. wr; s.v. 'āgilāyati') @ Ee Se M I 354, 25
+ānissāmi (wr) ? (DoP wr; s.v. 'āneti, ~ayati') @ Ee Se M I 384, 18
+ānayatissāmi (wr) ? (DoP wr; s.v. 'āneti, ~ayati') @ Ee Se M I 384, 18
+govikattanena (wr) ? (DoP wr; s.v. 'go') @ Ee M I 449, 2
+ucchepake (wr) ? (DoP perhaps wr; s.v. 'ucchepaka') @ Ee M II 7, 31
+āvikatvā (wr) ? (DoP wr; s.v. 'āvi, āvī') @ Ee M II 95, 23
+padhāvino (wr) ? (DoP prob. wr; s.v. 'pathāvi(n)') @ Ee Se M II 98, 8
+uttarena mukhe (wr) ? (DoP wr; s.v. 'uttara') @ Ee M II 164, 14
+paṭibhajitvā (wr) ? (DoP prob. wr; s.v. 'paṭibhajati') @ Ee M III 91, 5
+paṭibhajatitvā (wr) ? (DoP prob. wr; s.v. 'paṭibhajati') @ Ee M III 91, 5
+nippītisukhena (wr) ? (DoP prob. wr; s.v. 'nippītika') @ Ee M III 93, 28
+evarūpo (wr) ? (DoP wr; s.v. 'evaṃ') @ Ee M III 188, 16
+pavaṭṭikāya (wr) ? (DoP perhaps wr; s.v. 'pavaṭṭikā') @ Ee Se M III 243, 21
+ocaritā (wr) ? (DoP wr; s.v. 'ocarati') @ Ee S I 79, 9
+paccagū (wr) ? (DoP prob. wr; s.v. 'paccagū') @ Ee Se S I 104, 32*
+upakkamitvā (wr) ? (DoP wr; s.v. 'upakkhalati') @ Ee Se S I 160, 10
+duruttamo (wr) ? (DoP wr; s.v. 'duruttamo') @ Ee S I 197, 17*
+pariyodātaṃ (wr) ? (DoP perhaps wr; s.v. 'pariyodāyati') @ Ee S I 198, 14*
+abhisapetvā (wr) ? (DoP prob. wr; s.v. 'abhisapati') @ Ee Se S I 227, 31
+abhisapatetvā (wr) ? (DoP prob. wr; s.v. 'abhisapati') @ Ee Se S I 227, 31
+paliṃ khaṇitvā (wr) ? (DoP wr; s.v. 'palikhaṇati') @ Ee S II 88, 7
+pañcavakā (wr) ? (DoP wr; s.v. 'pañcaka') @ Ee S II 166, 5*
+pasannaṃ (wr) ? (DoP wr; s.v. 'pasīdati') @ Ee S II 179, 29
+diṭṭhagatena (wr) ? (DoP prob. wr; s.v. 'diṭṭhagatena') @ Ee S II 230, 3
+urūhi (wr) ? (DoP wr; s.v. 'ūru') @ Ee Se S II 258, 3
+kimvādā (wr) ? (DoP prob. wr; s.v. 'ka') @ Ee S III 7, 3
+veluvalaṭṭhitāya (wr) ? (DoP wr; s.v. 'beluva') @ Ee S III 91, 11
+abhisaṅkhāyi (wr) ? (DoP wr; s.v. 'abhisaṅkharoti') @ Ee S III 92, 30
+akukkajātaṃ (wr) ? (DoP wr; s.v. 'akukkukajāta') @ Ee S III 141, 28
+abhinibbijjeyyuṃ (wr) ? (DoP wr; s.v. 'abhinibbhijjati') @ Ee S III 153, 19
+parimuccitā (wr) ? (DoP wr; s.v. 'parimuccitā') @ Ee Se S III 170, 25*
+assa (wr) ? (DoP wr; s.v. 'atisarati') @ Ee S III 189, 27
+ukkhaṃsāvakaṃse (wr) ? (DoP wr; s.v. 'ukkaṃsa') @ Ee S III 212, 10
+uttārasetu (wr) ? (DoP prob. wr; s.v. 'uttara') @ Ee S IV 174, 8
+odhasata- (wr) ? (DoP wr; s.v. 'odhasta') @ Ee S IV 176, 17
+pacchāsāreyya (wr) ? (DoP wr; s.v. 'paccāsarati') @ Ee S IV 176, 20
+nivaretā (wr) ? (DoP wr; s.v. 'nivāreta(r)') @ Ee S IV 194, 12
+ujujātaṃ (wr) ? (DoP prob. wr; s.v. 'uju') @ Ee S IV 196, 23
+anusarissati (wr) ? (DoP perhaps wr; s.v. 'anusarati') @ Ee S IV 303, 21
+anusaratissati (wr) ? (DoP perhaps wr; s.v. 'anusarati') @ Ee S IV 303, 21
+dhammasannāho (wr) ? (DoP prob. wr; s.v. 'dhamma') @ Ee Se S V 6, 14*
+papātena papateyyā ti (wr) ? (DoP perhaps wr; s.v. 'papāta') @ Ce Ee S V 47, 29
+pariyenāya (wr) ? (DoP prob. wr; s.v. 'pariyenāya') @ Ee S V 51, 7
+uppatika (wr) ? (DoP wr; s.v. 'uppaṭipāṭika') @ Ee S V 213, 9
+baliyajātāni (wr) ? (DoP wr; s.v. 'baliyajātāni') @ Ee S V 217, 4
+indriyaparopariyattiṃ (wr) ? (DoP wr; s.v. 'indriya') @ Ee S V 305, 6
+papāteyyāsi (wr) ? (DoP wr; s.v. 'papāteyyāsi') @ Ee S V 361, 14
+dvākkhāto (wr) ? (DoP perhaps wr; s.v. 'dvākkhāta') @ Ee S V 379, 28
+bhāyamānā (wr) ? (DoP perhaps wr; s.v. 'bhāyati') @ Ee S V 448, 2
+candano (wr) ? (DoP perhaps wr; s.v. 'candana') @ Ee Se A I 9, 27
+paṇḍitapadānāni (wr) ? (DoP wr; s.v. 'paṇḍita') @ Ee A I 102, 30
+āraddho (wr) ? (DoP wr; s.v. 'āraddha') @ Ee A I 113, 15
+nimantanti (wr) ? (DoP prob. wr; s.v. 'nimantanti') @ Ee A I 117, 5
+karaṇaṃ kāronti (wr) ? (DoP wr; s.v. 'kāraṇā') @ Ee A I 141, 2
+abhinivaddhetvā (wr) ? (DoP wr; s.v. 'abhinivatteti') @ Ee A I 265, 12
+ajjha (wr) ? (DoP prob. wr; s.v. 'ajjha') @ Ee A I 279, 26*
+mahantaṃ (wr) ? (DoP wr; s.v. 'pāpuṇāti') @ Ee A II 32, 27*
+anusaritā (wr) ? (DoP wr; s.v. 'anussarita(r)') @ Ee A II 35, 25
+anukūlaṃ (wr) ? (DoP wr; s.v. 'anukulaṃ') @ Ee A II 43, 4*
+bhavyaṃ (wr) ? (DoP prob. wr; s.v. 'bhabba') @ Ee A II 44, 4*
+pabhā (wr) ? (DoP wr; s.v. 'pabhā') @ Ee A II 54, 10*
+dighacchāya (wr) ? (DoP possibly wr; s.v. 'jighacchā') @ Ee A II 117, 33
+palikhaṇetvā (wr) ? (DoP wr; s.v. 'palikhaṇati') @ Ee A II 199, 2
+palikhaṇatetvā (wr) ? (DoP wr; s.v. 'palikhaṇati') @ Ee A II 199, 2
+bhaddā (wr) ? (DoP wr; s.v. 'bhadda') @ Ee A II 201, 31
+giriṃ guhaṃ (wr) ? (DoP wr; s.v. 'giri') @ Ee A II 210, 31
+apajahā (wr) ? (DoP perhaps wr; s.v. 'apajaha') @ Ce Ee A III 76, 12
+kuppadhammo (wr) ? (DoP wr; s.v. 'kuppati') @ Ee A III 128, 3
+ucchejjissāmi (wr) ? (DoP prob. wr; s.v. 'ucchindati') @ Ee Se A IV 17, 17
+abhinibbijjituṃ (wr) ? (DoP wr; s.v. 'abhinibbhijjati') @ Ee A IV 126, 6
+ninahātattā (wr) ? (DoP prob. wr; s.v. 'ninhāta') @ Ee A IV 144, 25
+pati (wr) ? (DoP prob. wr; s.v. 'paṭi, pati') @ Ee Se A IV 191, 6
+uggahavādinaṃ (wr) ? (DoP wr; s.v. 'ugga') @ Ee Se A IV 196, 16*
+pajjati (wr) ? (DoP prob. wr; s.v. 'pajjati') @ Be Ee A IV 362, 10
+pajjatati (wr) ? (DoP prob. wr; s.v. 'pajjati') @ Be Ee A IV 362, 10
+carapurāya (wr) ? (DoP perhaps wr; s.v. 'cara') @ Ce Ee A V 133, 19
+kiḷitvā (wr) ? (DoP wr; s.v. 'kīḷati') @ Ee A V 202, 16
+utupasse (wr) ? (DoP wr; s.v. 'utu') @ Ee Ja I 23, 21
+abhivandiyuṃ (wr) ? (DoP wr; s.v. 'abhivandati') @ Ee Ja I 27, 2*
+abhivandatiyuṃ (wr) ? (DoP wr; s.v. 'abhivandati') @ Ee Ja I 27, 2*
+tāḷetvā (wr) ? (DoP perhaps wr; s.v. 'tāḷeti, ~ayati') @ Ee Ja I 50, 22
+tāḷayatetvā (wr) ? (DoP perhaps wr; s.v. 'tāḷeti, ~ayati') @ Ee Ja I 50, 22
+phītindriyo (wr) ? (DoP prob. wr; s.v. 'phāyati') @ Ee Ja I 81, 28
+nāgare (wr) ? (DoP prob. wr; s.v. 'nāgara') @ Ce Ee Ja I 150, 4
+ghasituṃ (wr) ? (DoP prob. wr; s.v. 'ghasati') @ Ee Ja I 190, 11´
+pādavārena (wr) ? (DoP perhaps wr; s.v. 'pāda') @ Ee Ja I 213, 26
+antataritvā (wr) ? (DoP prob. wr; s.v. 'antataritvā') @ Ee Ja I 218, 28
+nippañño (wr) ? (DoP perhaps wr; s.v. 'paññā') @ Ee Ja I 235, 21
+pacchā agamāsi (wr) ? (DoP prob. wr; s.v. 'pacchā') @ Ce Ee Ja I 285, 22
+anugantvā (wr) ? (DoP wr; s.v. 'uggacchati') @ Ee Se Ja I 337, 5
+jātirājāno (wr) ? (DoP wr; s.v. 'jāti') @ Ee Ja I 338, 17´
+titthāraṇapakkhe (wr) ? (DoP wr; s.v. 'titthāraṇapakkhe') @ Ee Ja I 340, 26
+thāva (wr) ? (DoP wr; s.v. 'thāva') @ Ee Ja I 347, 13
+pabbhārante (wr) ? (DoP prob. wr; s.v. 'pabbhāra') @ Ee Ja I 348, 32
+ālaḷiṅgaṃ (wr) ? (DoP perhaps wr; s.v. 'ālaḷiṅga') @ Ee Se Ja I 364, 22
+panti (wr) ? (DoP wr; s.v. 'panti') @ Ee Ja I 380, 1
+olokadhāmā (wr) ? (DoP prob. wr; s.v. 'olokadhāmā') @ Ee Ja I 384, 2
+avamaṅgalyaṃ (wr) ? (DoP perhaps wr; s.v. 'avamaṅgalya') @ Ee Ja I 446, 28
+ghotehi (wr) ? (DoP wr; s.v. 'ghotehi') @ Ee Ja I 454, 24´
+gaṇḍikā (wr) ? (DoP wr; s.v. 'bhaṇḍika') @ Ee Ja I 474, 30
+ñātuṃ (wr) ? (DoP prob. wr; s.v. 'jānāti') @ Ce Ee Ja I 502, 3´
+nāsīviso (wr) ? (DoP wr; s.v. 'nāsīviso') @ Ee Ja I 504, 14
+nibbedhikāye (wr) ? (DoP prob. wr; s.v. 'nibbedhika') @ Ee Ja II 9, 25
+nivodakaṃ (wr) ? (DoP wr; s.v. 'nivodakaṃ') @ Ee Ja II 57, 20
+atthaddhā (wr) ? (DoP wr; s.v. 'apatthaddha') @ Ee Se Ja II 59, 17
+4 ūhacca (wr) ? (DoP prob. wr; s.v. 'ūhacca') @ Ce Ee Ja II 71, 16*
+āgamiṃsu (wr) ? (DoP wr; s.v. 'gacchati') @ Ee Ja II 80, 5
+ati-anusikkhissati (wr) ? (DoP prob. wr; s.v. 'ati-anusikkhissati') @ Ee Ja II 99, 10´
+anatthakaraṇāya (wr) ? (DoP prob. wr; s.v. 'anatthakaraṇāya') @ Ee Ja II 101, 16
+jambugāmikā (wr) ? (DoP perhaps wr; s.v. 'jambu, jambū') @ Ce Ee Ja II 112, 4
+kulladattiko (wr) ? (DoP wr; s.v. 'kulladattiko') @ Ee Ja II 119, 21
+upakūjito (wr) ? (DoP prob. wr; s.v. 'upakūjati') @ Ce Ee Ja II 134, 8´
+-bhojanaka (wr) ? (DoP prob. wr; s.v. '-bhojanaka') @ Ee Ja II 134, 24
+-uccāliṅgapāṇika- (wr) ? (DoP wr; s.v. 'uccāliṅga') @ Ee Ja II 146, 6´
+puredvārena (wr) ? (DoP perhaps wr; s.v. 'pure') @ Ee Ja II 153, 25
+phālibhaddakavane (wr) ? (DoP wr; s.v. 'phālibhaddakavane') @ Ee Ja II 162, 21
+acār’ utāyaṃ (wr) ? (DoP perhaps wr; s.v. 'uta') @ Ee Ja II 163, 22*
+pānīyaṃ (wr) ? (DoP prob. wr; s.v. 'pānīya') @ Ee Se Ja II 211, 6
+jātikiṃ (wr) ? (DoP prob. wr; s.v. 'jātikiṃ') @ Ee Ja II 261, 4´
+pajātikinti (wr) ? (DoP prob. wr; s.v. 'pajātikinti') @ Ee Ja II 261, 4´
+khāṇu khānukorakāle (wr) ? (DoP perhaps wr; s.v. 'khāṇu khānu') @ Ee Ja II 265, 19
+pitighātacoro (wr) ? (DoP perhaps wr; s.v. 'pita(r)') @ Ee Ja II 306, 21
+dāpetī ti (wr) ? (DoP prob. wr; s.v. '~ayati') @ Ee Ja II 404, 8
+kaṭhine (wr) ? (DoP wr; s.v. 'kaṭhina') @ Ee Ja III 46, 21
+kaṇṭakapassaye (wr) ? (DoP wr; s.v. 'kaṇṭaka') @ Ee Se Ja III 74, 20
+dayāyitabbaṃ mettāyitabbaṃ (wr) ? (DoP perhaps wr; s.v. 'dayāyitabba') @ Ee Ja III 96, 23´
+parikkhāraṃ vividhaṃ (wr) ? (DoP prob. wr; s.v. 'khāri, khārī') @ Ee Ja III 116, 5
+paribhuttamattassa (wr) ? (DoP perhaps wr; s.v. 'paribhuñjati') @ Ce Ee Ja III 132, 8
+uṭṭhātuṃ (wr) ? (DoP wr; s.v. 'uddharati') @ Ee Se Ja III 133, 24*
+navacando (wr) ? (DoP prob. wr; s.v. 'nava') @ Ee Ja III 141, 12´
+pavecchasi (wr) ? (DoP perhaps wr; s.v. 'pavecchati') @ Be Ee Ja III 172, 7*
+antarabhatte (wr) ? (DoP prob. wr; s.v. 'antarā') @ Ee Ja III 183, 7
+upasamessa (wr) ? (DoP wr; s.v. 'upasama') @ Ee Ja III 196, 22*
+icchāvisaṭagāminiṃ (wr) ? (DoP wr; s.v. 'icchā') @ Ee Ja III 207, 17*
+thalaṃ (wr) ? (DoP wr; s.v. 'thala') @ Ee Ja III 221, 1
+arena (wr) ? (DoP prob. wr; s.v. 'ara') @ Ee Ja III 282, 16´
+puttā naccantā (wr) ? (DoP wr; s.v. 'naccati') @ Ee Ja III 374, 20´
+phalapāṭikaṅkhinā (wr) ? (DoP wr; s.v. 'phala') @ Ee Ja III 409, 5´
+bahūdikā (wr) ? (DoP perhaps wr; s.v. 'bahu') @ Ee Ja III 430, 19´
+pacchābhāgesu (wr) ? (DoP perhaps wr; s.v. 'pacchā') @ Ce Ee Ja III 438, 3
+jīvar eva (wr) ? (DoP prob. wr; s.v. 'jīvar eva') @ Ee Ja III 464, 17*
+chāhaṃ bhuttānaṃ (wr) ? (DoP perhaps wr; s.v. 'cha') @ Ce Ee Ja III 471, 12
+dinnaṃ hi hoti nībhataṃ (wr) ? (DoP prob. wr; s.v. 'nībhata') @ Ee Ja III 471, 23*
+icchāvisaṭagāminiṃ (wr) ? (DoP wr; s.v. 'icchā') @ Ee Ja IV 4, 25*
+niddhāmase (wr) ? (DoP prob. wr; s.v. 'niddhāmase') @ Ee Ja IV 48, 16*
+ghaṃsanti (wr) ? (DoP prob. wr; s.v. 'ghaṃsati') @ Ee Ja IV 56, 26*
+dānavato (wr) ? (DoP prob. wr; s.v. 'dāna') @ Ee Ja IV 62, 16
+dighacchā (wr) ? (DoP possibly wr; s.v. 'jighacchā') @ Ee Ja IV 64, 23*
+akālen’ ativassati (wr) ? (DoP perhaps wr; s.v. 'ativassati') @ Ee Ja IV 94, 13*
+akālen’ ativassatati (wr) ? (DoP perhaps wr; s.v. 'ativassati') @ Ee Ja IV 94, 13*
+pādacāraṃ (wr) ? (DoP prob. wr; s.v. 'pāda') @ Ee Ja IV 104, 23
+bhūsīti (wr) ? (DoP prob. wr; s.v. 'bhūsīti') @ Ee Ja IV 183, 1
+ācāraguṇena taṃ (wr) ? (DoP wr; s.v. 'ācāra') @ Ee Ja IV 195, 24´
+kaṇḍatthā (wr) ? (DoP prob. wr; s.v. 'kaṇḍa') @ Ee Ja IV 215, 13
+pāyesuṃ (wr) ? (DoP prob. wr; s.v. 'pivati') @ Ee Ja IV 220, 21
+gharāsavā ti (wr) ? (DoP prob. wr; s.v. 'ghara') @ Ee Ja IV 223, 22´
+pariṇetvā (wr) ? (DoP prob. wr; s.v. 'pariggaṇhāti parigaṇhāti') @ Ee Ja IV 233, 13*
+anugīto ti (wr) ? (DoP perhaps wr; s.v. 'anugāyati') @ Ee Ja IV 234, 3´
+avekkhipantī (wr) ? (DoP prob. wr; s.v. 'avekkhipantī') @ Ce Ee Se Ja IV 251, 24*
+bhāsamānā (wr) ? (DoP prob. wr; s.v. 'bhāsati') @ Ee Ja IV 281, 28
+giricaranadiyo (wr) ? (DoP prob. wr; s.v. 'giri') @ Ee Ja IV 287, 1*
+tilañchakā (wr) ? (DoP wr; s.v. 'tilañchakā') @ Ee Ja IV 364, 2*
+ābhatva (wr) ? (DoP perhaps wr; s.v. 'ābhatva') @ Ee Ja IV 371, 26*
+ātape (wr) ? (DoP wr; s.v. 'ātapa') @ Ee Ja IV 381, 10´
+phala- (wr) ? (DoP prob. wr; s.v. 'patta') @ Ce Ee Ja IV 436, 3*
+corena (wr) ? (DoP wr; s.v. 'cora') @ Ee Ja IV 470, 23*
+uttārasi (wr) ? (DoP prob. wr; s.v. 'uttarati') @ Ee Ja IV 486, 15´
+parigaṇhatthāyāti (wr) ? (DoP prob. wr; s.v. 'parigaṇhatthāyāti') @ Ee Ja V 33, 13
+bhimūla (wr) ? (DoP prob. wr; s.v. 'bhimūla') @ Ee Ja V 43, 7*
+taṃ (wr) ? (DoP perhaps wr; s.v. 'pūva') @ Ee Ja V 46, 8
+pañcadasasuvaṇṇā (wr) ? (DoP prob. wr; s.v. 'pañca') @ Ee Ja V 58, 27´
+parikkitā (wr) ? (DoP perhaps wr; s.v. 'parikrita') @ Ee Ja V 74, 15´
+ca avāgat’ amhā (wr) ? (DoP perhaps wr; s.v. 'avāgata') @ Ee Ja V 82, 23*
+udakalasaṃ (wr) ? (DoP perhaps wr; s.v. 'uda') @ Ee Ja V 94, 26
+gaṇḍatindurukkhe (wr) ? (DoP prob. wr; s.v. 'gaṇḍatindurukkhe') @ Ee Ja V 99, 4
+mā pamādī ti (wr) ? (DoP prob. wr; s.v. 'pamajjati') @ Ee Ja V 101, 4´
+pahottha (wr) ? (DoP prob. wr; s.v. 'pahottha') @ Ee Ja V 102, 21*
+kañcanabaddhapīṭhe (wr) ? (DoP prob. wr; s.v. 'kañcana') @ Ee Ja V 120, 11
+ciradakkhitānaṃ (wr) ? (DoP wr; s.v. 'cira') @ Ee Se Ja V 138, 24*
+parīsaje (wr) ? (DoP perhaps wr; s.v. 'parīsaja') @ Ee Ja V 178, 6*
+pavaṭṭetvā (wr) ? (DoP prob. wr; s.v. 'pavattati') @ Ee Ja V 180, 28
+paṭījānitvā (wr) ? (DoP wr; s.v. 'paṭījānitvā') @ Ee Ja V 184, 2
+pannagandho (wr) ? (DoP perhaps wr; s.v. 'pajjati') @ Ee Ja V 198, 19*
+paccupadissāmi (wr) ? (DoP prob. wr; s.v. 'paccupadissāmi') @ Ee Ja V 221, 7*
+paccupadissāmi (wr) ? (DoP prob. wr; s.v. 'paccupadissāmi') @ Ee Ja V 225, 15´
+anantaradvāre (wr) ? (DoP prob. wr; s.v. 'antara') @ Ee Ja V 231, 23
+cānuphusīyati (wr) ? (DoP perhaps wr; s.v. 'anuphusīyati') @ Ee Ja V 242, 18*
+āpaṇamukhathalapathavāṇijā (wr) ? (DoP prob. wr; s.v. 'āpaṇa') @ Ee Ja V 244, 22´
+upenti (wr) ? (DoP wr; s.v. 'opati') @ Ee Se Ja V 252, 20*
+kāmādhivimuttitaṃ (wr) ? (DoP wr; s.v. 'kāma') @ Ee Ja V 254, 27
+bhadrakā (wr) ? (DoP perhaps wr; s.v. 'bhaddaka') @ Ee Ja V 254, 29*
+aññaññaṃ (wr) ? (DoP perhaps wr; s.v. 'añña') @ Ee Ja V 267, 13*
+cirarattāni (wr) ? (DoP prob. wr; s.v. 'cira') @ Ee Ja V 268, 6*
+phālehi (wr) ? (DoP prob. wr; s.v. 'phāla') @ Ee Ja V 268, 27*
+kappanibbattānaṃ (wr) ? (DoP prob. wr; s.v. 'kappa') @ Ee Ja V 272, 13´
+kaṭiputhulaka (wr) ? (DoP prob. wr; s.v. 'kaṭi') @ Ee Ja V 302, 17*
+gayhā (wr) ? (DoP wr; s.v. 'gaṇhāti') @ Ee Ja V 302, 20*
+kaṭiputhulaka (wr) ? (DoP prob. wr; s.v. 'kaṭi') @ Ee Ja V 303, 13´
+issāsaphalaṃ (wr) ? (DoP prob. wr; s.v. 'issāsaphalaṃ') @ Ee Ja V 304, 11
+nikuñjati (wr) ? (DoP prob. wr; s.v. 'nikuñjati') @ Ee Ja V 304, 20*
+upaṭṭhāhituṃ (wr) ? (DoP wr; s.v. 'upaṭṭhāhituṃ') @ Ee Ja V 315, 6
+sammataṃ idha (wr) ? (DoP prob. wr; s.v. 'pūga') @ Ee Ja V 323, 27*
+itoparāyano (wr) ? (DoP wr; s.v. 'ito') @ Ee Ja V 336, 22*
+bhavassito (wr) ? (DoP wr; s.v. 'bhava') @ Ee Ja V 371, 27*
+otiṇṇaṃ parikhaṃ (wr) ? (DoP prob. wr; s.v. 'otarati') @ Ee Ja V 373, 25*
+āmala- (wr) ? (DoP prob. wr; s.v. 'āmalaka') @ Ce Ee Ja V 380, 6
+nivāraṇī (wr) ? (DoP perhaps wr; s.v. 'nivāraṇa') @ Ce Ee Ja V 410, 22*
+issammiga- (wr) ? (DoP prob. wr; s.v. 'issa') @ Ee Ja V 416, 22*
+cetasa (wr) ? (DoP prob. wr; s.v. 'cetasa') @ Ee Ja V 420, 1*
+nāvasamākatā (wr) ? (DoP wr; s.v. 'nāvasamākatā') @ Ee Ja V 425, 23*
+uparamanti (wr) ? (DoP prob. wr; s.v. 'uparamati') @ Ce Ee Ja V 452, 20*
+yo cāhane (wr) ? (DoP perhaps wr; s.v. 'āhanati') @ Ee Ja V 489, 18*
+nakkhatthadhammasaṅkhāte (wr) ? (DoP wr; s.v. 'nakkhatthadhammasaṅkhāte') @ Ee Ja V 490, 9´
+piyavatthūh’ ālaggo attānaṃ (wr) ? (DoP perhaps wr; s.v. 'ālagga') @ Ee Ja V 498, 23´
+palabbhehi (wr) ? (DoP possibly wr; s.v. 'palabbhehi') @ Ce Ee Ja VI 15, 25*
+khāraṃ āpatacchikaṃ (wr) ? (DoP perhaps wr; s.v. 'āpatacchika') @ Ce Ee Ja VI 17, 22´
+apaneti (wr) ? (DoP possibly wr; s.v. 'apaneti') @ Ee Ja VI 20, 5´
+apaneteti (wr) ? (DoP possibly wr; s.v. 'apaneti') @ Ee Ja VI 20, 5´
+avatthavassa (wr) ? (DoP wr; s.v. 'avatthavassa') @ Ee Ja VI 28, 19´
+uṭṭhahi (wr) ? (DoP prob. wr; s.v. 'uttiṭṭhati, uṭṭhahati') @ Ee Ja VI 34, 24
+viya jambhamāno (wr) ? (DoP perhaps wr; s.v. 'jambhati') @ Ee Ja VI 40, 18
+viya jambhatamāno (wr) ? (DoP perhaps wr; s.v. 'jambhati') @ Ee Ja VI 40, 18
+ajīratha (wr) ? (DoP wr; s.v. '*jarati') @ Ce Ee Ja VI 55, 22*
+taddamānaṃ (wr) ? (DoP prob. wr; s.v. 'tāḷeti, ~ayati') @ Ee Ja VI 60, 25*
+anusumbhitvā (wr) ? (DoP prob. wr; s.v. 'anusumbhitvā') @ Ee Se Ja VI 76, 27
+-ghātika (wr) ? (DoP wr; s.v. 'ghātika') @ Ee Ja VI 87, 22´
+pavaṭṭantā (wr) ? (DoP prob. wr; s.v. 'pavattati') @ Ee Ja VI 88, 27*
+kannāma (wr) ? (DoP wr; s.v. 'kannāma') @ Ee Ja VI 126, 16´
+candanamarakatagatta (wr) ? (DoP prob. wr; s.v. 'candana') @ Ce Ee Ja VI 147, 16*
+kacci t’ ânuḍasī (wr) ? (DoP prob. wr; s.v. 'anuḍasī') @ Ee Ja VI 192, 2*
+naccagītesu vādite (wr) ? (DoP prob. wr; s.v. 'nacca') @ Ee Se Ja VI 222, 9*
+bādhena (wr) ? (DoP perhaps wr; s.v. 'bādha') @ Ce Ee Ja VI 224, 33´
+annupucchi (wr) ? (DoP prob. wr; s.v. 'anupucchati') @ Ee Ja VI 227, 30*
+apacita (wr) ? (DoP prob. wr; s.v. 'apacita') @ Ce Ee Ja VI 249, 16*
+akuppasaṅkhātaṃ (wr) ? (DoP perhaps wr; s.v. 'kuppati') @ Ee Ja VI 260, 23´
+anukampakā patiṭhā (wr) ? (DoP prob. wr; s.v. 'anukampati') @ Ee Ja VI 281, 28*
+asantulyo (wr) ? (DoP prob. wr; s.v. 'asantulyo') @ Ee Ja VI 283, 27´
+pamuttaṃ (wr) ? (DoP prob. wr; s.v. 'pamuñcati') @ Ee Ja VI 306, 28*
+pāpaṃ manasābhicetaye (wr) ? (DoP perhaps wr; s.v. 'abhicetayati') @ Ee Ja VI 310, 17*
+pasādi (wr) ? (DoP prob. wr; s.v. 'pasīdati') @ Ee Ja VI 326, 29
+gocaraṇatthāya (wr) ? (DoP prob. wr; s.v. 'go') @ Ee Ja VI 335, 10´
+paribhaṇḍo (wr) ? (DoP prob. wr; s.v. 'paribhaṇḍa') @ Ee Ja VI 339, 39´
+ekūnavīsatipañho (wr) ? (DoP perhaps wr; s.v. 'ekūna') @ Ee Se Ja VI 345, 28
+dvārapānantarena (wr) ? (DoP wr; s.v. 'dvāra') @ Ee Ja VI 349, 20
+ārociṃsu (wr) ? (DoP prob. wr; s.v. 'āroceti, ~ayati') @ Ee Ja VI 369, 21
+pabhaṃsana (wr) ? (DoP wr; s.v. 'pabhaṃsana') @ Ee Ja VI 383, 20
+pamāyati (wr) ? (DoP prob. wr; s.v. 'pamāyati') @ Ee Ja VI 399, 9*
+tīṇimattāni (wr) ? (DoP prob. wr; s.v. 'tīṇi') @ Ee Ja VI 405, 15
+akkhīni khaṇi (wr) ? (DoP prob. wr; s.v. 'khaṇati, khanati') @ Ee Ja VI 413, 23
+akkhīni khaṇati (wr) ? (DoP prob. wr; s.v. 'khaṇati, khanati') @ Ee Ja VI 413, 23
+kāmābhisammanto (wr) ? (DoP wr; s.v. 'kāma') @ Ee Ja VI 420, 29*
+paccāgami (wr) ? (DoP perhaps wr; s.v. 'paccāgacchati') @ Ee Ja VI 461, 29*
+ācitā (wr) ? (DoP prob. wr; s.v. 'ācināti') @ Ee Ja VI 474, 25*
+devatāya niggahīto (wr) ? (DoP prob. wr; s.v. 'niggaṇhāti') @ Ee Ja VI 493, 25
+padahessāmi (wr) ? (DoP prob. wr; s.v. 'panudati') @ Ee Ja VI 508, 2*
+assako (wr) ? (DoP prob. wr; s.v. 'assaka') @ Ee Ja VI 515, 14´
+aggidahanaṃ (wr) ? (DoP prob. wr; s.v. 'aggi') @ Ee Ja VI 529, 9´
+kāḷakabarā (wr) ? (DoP wr; s.v. 'kāḷa') @ Ee Ja VI 540, 6´
+jino (wr) ? (DoP perhaps wr; s.v. 'jina') @ Be Ee Ja VI 544, 29*
+kharo (wr) ? (DoP perhaps wr; s.v. 'khara') @ Be Ce Ee Se Ja VI 548, 30*
+poṭhena (wr) ? (DoP prob. wr; s.v. 'poṭha') @ Ee Ja VI 551, 3´
+ālapanena (wr) ? (DoP perhaps wr; s.v. 'ālapana') @ Ee Ja VI 555, 27´
+paccuggantvān’ eva attho (wr) ? (DoP perhaps wr; s.v. 'paccuggacchati') @ Ee Ja VI 560, 6´
+palaka (wr) ? (DoP wr; s.v. 'palaka') @ Ee Ja VI 564, 30*
+paṭibāhakā (wr) ? (DoP prob. wr; s.v. 'paṭibāhaka') @ Ce Ee Ja VI 571, 22´
+bāhunā chaḍḍento (wr) ? (DoP prob. wr; s.v. 'bāhu') @ Ee Ja VI 575, 28
+udapajjissuṃ (wr) ? (DoP wr; s.v. 'uppajjati') @ Ee Ja VI 578, 34*

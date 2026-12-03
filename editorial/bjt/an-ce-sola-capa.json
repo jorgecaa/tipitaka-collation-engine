@@ -1,0 +1,6 @@
+{
+ "que_es": "Correcciones de Jorge al Aṅguttara del BJT, contra el escaneo: las notas con Cᵉ sola que respondió «difiere» en /ce-sola-an el 2026-10-28, con lo que imprime el libro. POR ENVIAR (van en la tanda tras el Aṅguttara). `bjt.py` las aplica al leer, sin tocar el corpus. Cada una se colocó buscando el texto errado, una sola vez, en la entrada de la página que cita la nota; AN 9.6|9, |10 y |11 son las tres apariciones de `abhivaḍḍhaḍantī` de la p. 394, una por entrada. Fuera: AN 6.60|10 (sin respuesta; su hoja an-6-2|178 cambia `rājūhi` → `rājuhi`).",
+ "hecho": "2026-10-28T11:24:42",
+ "correcciones": [],
+ "retiradas_2026_11_09": "62 correcciones retiradas: enviadas a tipitaka.lk y ya revisadas por ellos (commits 6e73693, 7522a65 y 358b6c1); copia en .trash/bjt-capas-antes-2026-11-09/. Jorge, 2026-11-09."
+}

@@ -1,0 +1,35 @@
+{
+ "trozos": {
+  "bjt": 28954,
+  "pts": 6095,
+  "se": 21922,
+  "vri": 47525
+ },
+ "huella": {
+  "vri": {
+   "ficheros": 61,
+   "bytes": 73418792
+  },
+  "se": {
+   "ficheros": 45,
+   "bytes": 29162727
+  },
+  "bjt": {
+   "ficheros": 285,
+   "bytes": 77021742,
+   "capa": 460
+  },
+  "pts": {
+   "fuente": "gretil",
+   "ficheros": 17,
+   "bytes": 14952900,
+   "correcciones": 3360,
+   "revisadas": 8,
+   "transcritas": {
+    "Nett": 193,
+    "Peṭ": 260
+   }
+  }
+ },
+ "nota": "De qué corpus salió el índice FTS5 que usa `expansion`. Se regenera con `python3 indice.py --manifiesto`; el índice mismo, con `--construir`."
+}

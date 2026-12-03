@@ -1,0 +1,62 @@
+{
+ "18": {
+  "texto": "18\n\nDukamūlakay\n\natthi { sāsavo,\nanāsavo ;\natthi { āsavasampayutto,\nāsavavippayutto ;\natthi { āsavavippayutta-sāsavo,¹\nāsavavippayutta-anāsavo ;\natthi { saŋyojaniyo,\nasaŋyojaniyo ;\natthi { saŋyojanasampayutto,\nsaŋyojanavippayutto ;\natthi { saŋyojanavippayutta-saŋyojaniyo,\nsaŋyojanavippayutta-asaŋyojaniyo ;\n\nSo for oghaniyo, yoganiyo, nīvaraṇiyo.\n\natthi { parāmaṭṭho,\naparāmaṭṭho ;\natthi { parāmāsasampayutto,\nparāmāsavippayutto ;\natthi { parāmāsavippayutta-parāmaṭṭho,\nparāmāsavippayutta-aparāmaṭṭho ;\natthi { upādiṇṇo,\nanupādiṇṇo ;\natthi { upādāniyo,\nanupādāniyo ;\natthi { upādānasampayutto,\nupādānavippayutto ;\natthi { upādānavippayutta-upādāniyo,\nupādānavippayutta-anupādāniyo ;\natthi { saŋkilesiko,\nasaŋkilesiko ;\natthi { sankiliṭṭho,\nasaŋkiliṭṭho ;\natthi { kilesasampayutto,\nkilesavippayutto ;\natthi { kilesavippayutta-saŋkilesiko,\nkilesavippayutta-asaŋkilesiko ;\n\nSo for dassanena pahātabbo, bhāvanāya pahātabbo,\ndassanena and bhāvanāya pahātabbahetuko.\n\natthi { savitakko,\navitakko ;\natthi { savicāro,\navicāro ;\n\n¹ K : sāsavavippayutta-sāsavo.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "fecha": "2026-11-13T18:46:15",
+  "archivo": "Abhidhamma/Vibhanga-PTS-Rhys-Davids-1978.pdf",
+  "pagina_pdf": 41,
+  "puntos": 200,
+  "uso": 1
+ },
+ "19": {
+  "texto": "Dukamūlakay\n\n19\n\natthi { sappitiko,\n{ appitiko;\natthi { pītisahagato,\n{ na pītisahagato;\natthi { kāmāvacaro,\n{ na kāmāvacaro;\n\nSo for rūpāvacaro, and arūpāvacaro.\n\natthi { pariyāpanno,\n{ apariyāpanno;¹\natthi { niyyāniko,²\n{ aniyyāniko;\natthi { niyato,\n{ aniyato;\natthi { sa-uttaro,\n{ anuttaro;\natthi { saraṇo,\n{ araṇo.³\n\nTividhena vedanākkhandho:\n\natthi { kusalo,\n{ akusalo,\n{ avyākato;\n\n. . . pe . . . Evaŋ dasavidhena vedanākkhandho.\n\n# 4.\n\nDuvidhena vedanākkhandho:\n\natthi { saraṇo,\n{ araṇo.⁴\n\nTividhena vedanākkhandho:⁵\n\natthi { ajjhattārammaṇo,\n{ bahiddhārammaṇo,\n{ ajjhattabahiddhārammaṇo.\n\n. . . pe . . . Evaŋ, &c.\n\nDUKAMŪLAKAŊ.⁶\n\n¹ Sᵈ: na pariyāpanno here only. ² Sᵈ: niyāniko.\n\n³ Sᵈ: asaraṇo here only. ⁴ So Sᵈ.\n\n⁵ Sᵈ and B: atthi vipāko, atthi vipākadhammadhammo,\natthi neva-vipāka-na-vipākadhammadhammo . . . pe . . .\natthi upādiṇṇupādāniyo . . . pe . . . atthi ajjhattāram-\nmaṇo &c. ⁶ Sᵈ: Dukamūlako niṭṭhito.\n\n2-2",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "fecha": "2026-11-13T18:46:17",
+  "archivo": "Abhidhamma/Vibhanga-PTS-Rhys-Davids-1978.pdf",
+  "pagina_pdf": 42,
+  "puntos": 200,
+  "uso": 1
+ },
+ "20": {
+  "texto": "20\n\nTikamūlakaŋ\n\n5.\n\nDuvidhena vedanākkhandho:\n\natthi { sahetuko,\n        ahetuko.\n\nTividhena vedanākkhandho:\n\natthi { kusalo,\n        akusalo,\n        avyākato;\n\n. . . pe . . . Evaŋ, &c.\n\n6.\n\nDuvidhena vedanākkhandho:¹\n\natthi { saraṇo,\n        araṇo.\n\nTividhena vedanākkhandho:\n\natthi { kusalo,\n        akusalo,\n        avyākato;\n\n. . . pe . . . Evaŋ, &c.\n\n7.\n\nDuvidhena vedanākkhandho:²\n\natthi { sahetuko,\n        ahetuko.\n\nTividhena vedanākkhandho:³\n\natthi { ajjhattārammaṇo,\n        bahiddhārammaṇo,\n        ajjhattabahiddhārammaṇo.\n\n. . . pe . . . Evaŋ, &c.\n\n¹ B and Sᵈ: . . . atthi hetusampayutto, atthi hetuvippayutto. Sᵈ only: Tividhena vedanākkhandho: atthi vipāko, atthi vipākadhammadhammo, atthi neva-vipākana-vipāka-dhammadhammo [pe is omitted]: Evaŋ, &c.\n\n² B has an extra section: atthi na hetu sahetuko &c., as in 3, much condensed. Tividhena, as in 6.\n\n³ K has . . . pe . . . inserted here. B repeats Tividhena of 2 (p. 16).",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "fecha": "2026-11-13T18:46:20",
+  "archivo": "Abhidhamma/Vibhanga-PTS-Rhys-Davids-1978.pdf",
+  "pagina_pdf": 43,
+  "puntos": 200,
+  "uso": 1
+ },
+ "265": {
+  "texto": "Lokuttaran jhānaŋ\n\n265\n\nbhāveti, sabbaso ākiñcaññāyatanaŋ samatikkamma neva-saññā-nāsaññāyatanasaññāsahagataŋ, sukhassa ca pahānā . . . pe . . . catutthaŋ jhānaŋ upasampajja viharati, tasmiŋ samaye duvaŋgikaŋ jhānaŋ hoti : upekhā cittassa ekaggatā. Idaŋ vuccati catutthaŋ jhānaŋ.\n\nCattāri jhānāni : paṭhamaŋ jhānaŋ, dutiyaŋ jhānaŋ, tatiyaŋ jhānaŋ, catutthaŋ jhānaŋ.\n\nTattha katamaŋ paṭhamaŋ jhānaŋ ?\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti niyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-māya bhūmiyā pattiyā, vivicc' eva kāmehi . . . pe . . . paṭhamaŋ jhānaŋ upasampajja viharati dukkhāpaṭipadaŋ dandhābhiññaŋ, tasmiŋ samaye pañcaŋgikaŋ jhānaŋ hoti : vitakko vicāro pīti sukhaŋ cittassa ekaggatā. Idaŋ vuccati paṭhamaŋ jhānaŋ. Avasesā dhammā jhānasampayuttā.¹\n\nTattha katamaŋ dutiyaŋ jhānaŋ ?\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti niyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-māya bhūmiyā pattiyā, vitakkavicārānaŋ vūpasamā . . . pe . . . dutiyaŋ jhānaŋ upasampajja viharati dukkhā-paṭipadaŋ dandhābhiññaŋ, tasmiŋ samaye tivaŋgikaŋ jhānaŋ hoti : pīti sukhaŋ cittassa ekaggatā. Idaŋ vuccati dutiyaŋ jhānaŋ. Avasesā dhammā jhānasampayuttā.\n\nTattha katamaŋ tatiyaŋ jhānaŋ ?\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti niyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-māya bhūmiyā pattiyā, pītiyā ca virāgā . . . pe . . . tatiyaŋ jhānaŋ upasampajja viharati dukkhāpaṭipadaŋ dandhābhiññaŋ, tasmiŋ samaye duvaŋgikaŋ jhānaŋ hoti : sukhaŋ cittassa ekaggatā. Idaŋ vuccati tatiyaŋ jhānaŋ. Avasesā dhammā jhānasampayuttā.\n\nTattha katamaŋ catutthaŋ jhānaŋ ?\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti niyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-māya bhūmiyā pattiyā sukhassa ca pahānā . . . pe . . . catutthaŋ jhānaŋ upasampajja viharati dukkhāpaṭipadaŋ dandhābhiññaŋ, tasmiŋ samaye duvaŋgikaŋ jhānaŋ hoti : upekhā cittassa ekaggatā. Idaŋ vuccati catutthaŋ jhānaŋ. Avasesā dhammā jhānasampayuttā.\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti niyyānikam apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭh-\n\n¹ Sd has . . . pe . . . down to Cattāri jhānāni, p. 266.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "fecha": "2026-11-13T18:44:32",
+  "archivo": "Abhidhamma/Vibhanga-PTS-Rhys-Davids-1978.pdf",
+  "pagina_pdf": 288,
+  "puntos": 200,
+  "uso": 1
+ },
+ "266": {
+  "texto": "266\n\nLokuttaraŋ jhānaŋ\n\namāya bhūmiyā pattiyā, vivicc' eva kāmehi . . . pe. . . .\npaṭhamaŋ jhānaŋ upasampajja viharati dukkhāpaṭipadaŋ\ndandhābhiññaŋ, tasmiŋ samaye pañcaŋgikaŋ jhānaŋ hoti:\nvitakko vicāro pīti sukhaŋ cittassa ekaggatā. Idaŋ vuccati\npaṭhamaŋ jhanaŋ. Avasesā dhammā jhānasampayuttā.\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti\nniyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-\nmāya bhūmiyā pattiyā, avitakkaŋ vicāramattaŋ vivekajaŋ\npītisukhaŋ dutiyaŋ jhānaŋ upasampajja viharati dukkhā-\npaṭipadaŋ dandhābhiññaŋ, tasmiŋ samaye caturaŋgikaŋ\njhānaŋ hoti: vicāro pīti sukhaŋ cittassa ekaggatā. Idaŋ\nvuccati dutiyaŋ jhānaŋ. Avasesā dhammā jhānasam-\npayuttā.\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti\nniyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-\nmāya bhūmiyā pattiyā vitakka-vicārānaŋ vūpasamā . . .\npe . . . tatiyaŋ jhānaŋ upasampajja viharati dukkhā-\npaṭipadaŋ dandhābhiññaŋ, tasmiŋ samaye tivaŋgikaŋ\njhānaŋ hoti: pīti sukhaŋ cittassa ekaggatā. Idaŋ vuccati\ntatiyaŋ jhānaŋ. Avasesā dhammā jhānasampayuttā.\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti\nniyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-\nmāya bhūmiyā pattiyā, pītiya virāgā . . . pe . . . catut-\nthaŋ jhānaŋ upasampajja viharati dukkhāpaṭipadaŋ\ndandhābhiññaŋ, tasmiŋ samaye duvaŋgikaŋ jhānaŋ hoti:\nsukhaŋ cittassa ekaggatā. Idaŋ vuccati catutthaŋ jhānaŋ.\nAvasesā dhammā jhānasampayuttā.\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti\nniyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-\nmāya bhūmiyā pattiyā, sukhassa ca pahānā . . . pe . . .\npañcamaŋ jhānaŋ upasampajja viharati dukkhāpaṭipadaŋ\ndandhābhiññaŋ, tasmiŋ samaye duvaŋgikaŋ jhānaŋ hoti:\nupekhā cittassa ekaggatā. Idaŋ vuccati pañcamaŋ jhānaŋ.\nAvasesā dhammā jhānasampayuttā.\n\nCattāri jhānāni: paṭhamaŋ jhānaŋ, dutiyaŋ jhānaŋ,\ntatiyaŋ jhānaŋ, catutthaŋ jhānaŋ.\n\nTattha katamaŋ pathamaŋ jhānaŋ?\n\nIdha bhikkhu yasmiŋ samaye rūpūpapattiyā maggaŋ\nbhāveti, vivicc' eva kāmehi . . . pe . . . pathamaŋ jhānaŋ\nupasampajja viharati paṭhavīkasiṇaŋ, tasmiŋ samaye phasso\nhoti . . . pe . . . avikkhepo hoti: ime dhammā kusalā.\nTass' eva rūpāvacarassa kusalassa kammassa katattā upa-\ncitattā vipākaŋ vivicc' eva kāmehi . . . pe . . . paṭhamaŋ\njhānaŋ upasampajja viharati paṭhavīkasiṇaŋ; tasmiŋ",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "fecha": "2026-11-13T18:44:35",
+  "archivo": "Abhidhamma/Vibhanga-PTS-Rhys-Davids-1978.pdf",
+  "pagina_pdf": 289,
+  "puntos": 200,
+  "uso": 1
+ },
+ "267": {
+  "texto": "Arūpāvacarakusalaŋ\n\n267\n\nsamaye pañcaŋgikaŋ jhānaŋ hoti: vitakko vicāro pīti sukhaŋ cittassa ekaggatā. Idaŋ vuccati paṭhamaŋ jhānaŋ. Avasesā dhammā jhānasampayuttā.\n\nTattha katamaŋ dutiyaŋ jhānaŋ?\n\nIdha bhikkhu yasmiŋ samaye rūpūpapattiyā maggaŋ bhāveti vitakkavicārānaŋ vūpasamā . . . pe . . . dutiyaŋ¹ jhānaŋ upasampajja viharati paṭhavīkasiṇaŋ, tasmiŋ samaye phasso hoti . . . pe . . . avikkhepo hoti: ime dhammā kusalā. Tass' eva rūpāvacarassa kusalassa kam-massa katattā upacitattā vipākaŋ vitakkavicārānaŋ vūpa-samā . . . pe . . . dutiyaŋ jhānaŋ . . . pe . . . tatiyaŋ jhānaŋ . . . pe . . . catutthaŋ jhānaŋ . . . pe . . . paṭhamaŋ jhānaŋ . . . pe . . . pañcamaŋ jhānaŋ upa-sampajja viharati paṭhavīkasiṇaŋ; tasmiŋ samaye duvaŋ-gikaŋ jhānaŋ hoti: upekhā cittassa ekaggatā. Idaŋ vuccati pañcamaŋ jhānaŋ. Avasesā dhammā jhānasampayuttā . . . pe . . .\n\nIdha bhikkhu yasmiŋ samaye arūpūpapattiyā maggaŋ bhā-veti . . .² sabbaso ākiñcaññāyatanaŋ samatikkamma neva-saññā-nāsaññāyatanasaññāsahagataŋ sukhassa ca pahānā . . . pe . . . catutthaŋ jhānaŋ upasampajja viharati, tasmiŋ samaye phasso hoti, . . . pe . . . avikkhepo hoti: ime dhammā kusalā. Tass' eva arūpāvacarassa kusalassa kammassa katattā upacitattā vipākaŋ sabbaso ākiñcaññā-yatanaŋ samatikkamma neva-saññā-nāsaññāyatanasaññā-sahagataŋ sukhassa ca pahānā . . . pe . . . catutthaŋ jhānaŋ upasampajja viharati; tasmiŋ samaye duvaŋgikaŋ jhānaŋ hoti: upekhā cittassa ekaggatā. Idaŋ vuccati catutthaŋ jhānaŋ. Avasesā dhammā jhānasampayuttā.\n\nCattāri³ jhānāni: paṭhamaŋ jhānaŋ, dutiyaŋ jhānaŋ, tatiyaŋ jhānaŋ, catutthaŋ jhānaŋ.\n\nTattha katamaŋ paṭhamaŋ jhānaŋ?\n\nIdha bhikkhu yasmiŋ samaye lokuttaraŋ jhānaŋ bhāveti niyyānikaŋ apacayagāmiŋ diṭṭhigatānaŋ pahānāya paṭha-māya bhūmiyā pattiyā vivicc' eva kāmehi . . . pe . . . paṭhamaŋ jhānaŋ upasampajja viharati dukkhāpaṭipadaŋ dandhābhiññaŋ, tasmiŋ samaye phasso hoti . . . pe . . .\n\n¹ Sᵈ enumerates the other Jhānas here, not in the next sentence, substituting, after vipākaŋ, sukhassa ca pahānā pañcamaŋ jhānaŋ, &c.\n\n² Sᵈ has here . . . pe . . . repeating arūpūpapattiyā maggaŋ bhāveti.\n\n³ Sᵈ commences this section at Idha . . .",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "fecha": "2026-11-13T18:44:38",
+  "archivo": "Abhidhamma/Vibhanga-PTS-Rhys-Davids-1978.pdf",
+  "pagina_pdf": 290,
+  "puntos": 200,
+  "uso": 1
+ }
+}

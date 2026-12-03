@@ -1,0 +1,340 @@
+{
+  "01-vin1.txt": [
+    "vinayapiṭake mahāvibhaṅgo"
+  ],
+  "02-vin2.txt": [
+    "vinayapiṭake mahāvibhaṅgo"
+  ],
+  "03-vin3.txt": [
+    "vinayapiṭake mahāvibhaṅgo"
+  ],
+  "04-vin4.txt": [
+    "vinayapiṭake mahāvibhaṅgo"
+  ],
+  "05-vin5.txt": [
+    "vinayapiṭake bhikkhunīvibhaṅgo"
+  ],
+  "06-vin6.txt": [
+    "vinayapiṭake mahāvaggo"
+  ],
+  "07-vin7.txt": [
+    "vinayapiṭake mahāvaggo"
+  ],
+  "08-vin8.txt": [
+    "vinayapiṭake mahāvaggo"
+  ],
+  "09-vin9.txt": [
+    "vinayapiṭake cullavaggo"
+  ],
+  "10-vin10.txt": [
+    "vinayapiṭake cullavaggo"
+  ],
+  "11-vin11.txt": [
+    "vinayapiṭake cullavaggo"
+  ],
+  "12-vin12.txt": [
+    "vinayapiṭake parivāro"
+  ],
+  "13-vin13.txt": [
+    "vinayapiṭake parivāro"
+  ],
+  "14-dn1.txt": [
+    "suttantapiṭake dīghanikāyassa sīlakkhandhavaggo"
+  ],
+  "15-dn2.txt": [
+    "suttantapiṭake dīghanikāyassa sīlakkhandhavaggo"
+  ],
+  "16-dn3.txt": [
+    "suttantapiṭake dīghanikāyassa mahāvaggo"
+  ],
+  "17-dn4.txt": [
+    "suttantapiṭake dīghanikāyassa mahāvaggo"
+  ],
+  "18-dn5.txt": [
+    "suttantapiṭake dīghanikāyassa pāṭikavaggo"
+  ],
+  "19-dn6.txt": [
+    "suttantapiṭake dīghanikāyassa pāṭikavaggo"
+  ],
+  "20-mn1.txt": [
+    "suttantapiṭake majjhimanikāyassa mūlapaṇṇāsakaṁ"
+  ],
+  "21-mn2.txt": [
+    "suttantapiṭake majjhimanikāyassa mūlapaṇṇāsakaṁ"
+  ],
+  "22-mn3.txt": [
+    "suttantapiṭake majjhimanikāyassa mūlapaṇṇāsakaṁ"
+  ],
+  "23-mn4.txt": [
+    "suttantapiṭake majjhimanikāyassa majjhimapaṇṇāsakaṁ"
+  ],
+  "24-mn5.txt": [
+    "suttantapiṭake majjhimanikāyassa majjhimapaṇṇāsakaṁ"
+  ],
+  "25-mn6.txt": [
+    "suttantapiṭake majjhimanikāyassa majjhimapaṇṇāsakaṁ"
+  ],
+  "26-mn7.txt": [
+    "suttantapiṭake majjhimanikāyassa uparipaṇṇāsakaṁ"
+  ],
+  "27-mn8.txt": [
+    "suttantapiṭake majjhimanikāyassa uparipaṇṇāsakaṁ"
+  ],
+  "28-mn9.txt": [
+    "suttantapiṭake majjhimanikāyassa uparipaṇṇāsakaṁ"
+  ],
+  "29-sn1.txt": [
+    "suttantapiṭake saṁyuttanikāyassa sagāthavaggo"
+  ],
+  "30-sn2.txt": [
+    "suttantapiṭake saṁyuttanikāyassa sagāthavaggo"
+  ],
+  "31-sn3.txt": [
+    "suttantapiṭake saṁyuttanikāyassa nidānavaggo"
+  ],
+  "32-sn4.txt": [
+    "suttantapiṭake saṁyuttanikāyassa nidānavaggo"
+  ],
+  "33-sn5.txt": [
+    "suttantapiṭake saṁyuttanikāyassa khandhavāravaggo"
+  ],
+  "34-sn6.txt": [
+    "suttantapiṭake saṁyuttanikāyassa khandhavāravaggo"
+  ],
+  "35-sn7.txt": [
+    "suttantapiṭake saṁyuttanikāyassa saḷāyatanavaggo"
+  ],
+  "36-sn8.txt": [
+    "gāmaṇisaṁyuttaṁ",
+    "suttantapiṭake saṁyuttanikāyassa saḷāyatanavaggo"
+  ],
+  "37-sn9.txt": [
+    "suttantapiṭake saṁyuttanikāyassa mahāvāravaggo"
+  ],
+  "38-sn10.txt": [
+    "suttantapiṭake saṁyuttanikāyassa mahāvāravaggo"
+  ],
+  "39-sn11.txt": [
+    "suttantapiṭake saṁyuttanikāyassa mahāvāravaggo"
+  ],
+  "40-an1.txt": [
+    "suttantapiṭake aṅguttaranikāyassa dukanipāto",
+    "suttantapiṭake aṅguttaranikāyassa ekanipāto"
+  ],
+  "41-an2.txt": [
+    "dutiyapaṇṇāsake mahāvaggo",
+    "suttantapiṭake aṅguttaranikāyassa tikanipāto"
+  ],
+  "42-an3.txt": [
+    "suttantapiṭake aṅguttaranikāyassa catukkanipāto"
+  ],
+  "43-an4.txt": [
+    "catutthapaṇṇāsake mahāvaggo pañcamo",
+    "suttantapiṭake aṅguttaranikāyassa catukkanipāto"
+  ],
+  "44-an5.txt": [
+    "dutiyapaṇṇāsake yodhājīvavaggo",
+    "suttantapiṭake aṅguttaranikāyassa pañcakanipāto"
+  ],
+  "45-an6.txt": [
+    "suttantapiṭake aṅguttaranikāyassa pañcakanipāto"
+  ],
+  "46-an7.txt": [
+    "dutiyapaṇṇāsake mahāvaggo",
+    "suttantapiṭake aṅguttaranikāyassa chakkanipāto"
+  ],
+  "47-an8.txt": [
+    "paṇṇāsakāsaṅgahito abyākatavaggo",
+    "paṇṇāsakāsaṅgahito mahāvaggo",
+    "suttantapiṭake aṅguttaranikāyassa sattakanipāto"
+  ],
+  "48-an9.txt": [
+    "suttantapiṭake aṅguttaranikāyassa aṭṭhakanipāto"
+  ],
+  "49-an10.txt": [
+    "paṇṇāsake mahāvaggo",
+    "suttantapiṭake aṅguttaranikāyassa navakanipāto"
+  ],
+  "50-an11.txt": [
+    "suttantapiṭake aṅguttaranikāyassa dasakanipāto"
+  ],
+  "51-an12.txt": [
+    "dutiyo dutiyavaggo",
+    "suttantapiṭake aṅguttaranikāyassa dasakanipāto",
+    "suttantapiṭake aṅguttaranikāyassa ekādasakanipāto"
+  ],
+  "52-khp-dhp-ud1.txt": [
+    "suttantapiṭake khuddakanikāyassa dhammapadagāthā",
+    "suttantapiṭake khuddakanikāyassa udānaṁ"
+  ],
+  "53-iti1.txt": [
+    "suttantapiṭake khuddakanikāyassa itivuttakaṁ"
+  ],
+  "54-snp1.txt": [
+    "suttantapiṭake khuddakanikāyassa suttanipāto"
+  ],
+  "55-vv1.txt": [
+    "suttantapiṭake khuddakanikāyassa vimānavatthu"
+  ],
+  "56-pv-thag1.txt": [
+    "suttantapiṭake khuddakanikāyassa petavatthu",
+    "suttantapiṭake khuddakanikāyassa theragāthā"
+  ],
+  "57-thag-thig1.txt": [
+    "suttantapiṭake khuddakanikāyassa theragāthā",
+    "suttantapiṭake khuddakanikāyassa therīgāthā"
+  ],
+  "58-ja1.txt": [
+    "suttantapiṭake khuddakanikāyassa jātakaṁ"
+  ],
+  "59-ja2.txt": [
+    "suttantapiṭake khuddakanikāyassa jātakaṁ"
+  ],
+  "60-ja3.txt": [
+    "suttantapiṭake khuddakanikāyassa jātakaṁ"
+  ],
+  "61-ja4.txt": [
+    "suttantapiṭake khuddakanikāyassa jātakaṁ"
+  ],
+  "62-ja5.txt": [
+    "suttantapiṭake khuddakanikāyassa jātakaṁ"
+  ],
+  "63-ja6.txt": [
+    "suttantapiṭake khuddakanikāyassa jātakaṁ"
+  ],
+  "64-mnd1.txt": [
+    "dutiyo guhaṭṭhakasuttaniddeso",
+    "suttantapiṭake khuddakanikāyassa mahāniddeso"
+  ],
+  "65-mnd2.txt": [
+    "dasamo purābhedasuttaniddeso",
+    "ekādasamo kalahavivādasuttaniddeso",
+    "suttantapiṭake khuddakanikāyassa mahāniddeso",
+    "terasamo mahāviyūhasuttaniddeso"
+  ],
+  "66-mnd3.txt": [
+    "cuddasamo tuvaṭakasuttaniddeso",
+    "paṇṇarasamo attadaṇḍasuttaniddeso",
+    "soḷasamo sārīputtasuttaniddeso",
+    "suttantapiṭake khuddakanikāyassa mahāniddeso"
+  ],
+  "67-cnd1.txt": [
+    "mettagūmāṇavakappañhāniddeso",
+    "suttantapiṭake khuddakanikāyassa cūḷaniddeso"
+  ],
+  "68-cnd2.txt": [
+    "khaggavisāṇasuttaniddeso",
+    "soḷasamāṇavakappañhānigamaniddeso",
+    "suttantapiṭake khuddakanikāyassa cūḷaniddeso"
+  ],
+  "69-ps1.txt": [
+    "mahāvagge ñāṇakathā",
+    "suttantapiṭake khuddakanikāyassa paṭisambhidāmaggo"
+  ],
+  "70-ps2.txt": [
+    "mahāvagge indriyakathā",
+    "mahāvagge vimokkhakathā",
+    "mahāvagge ānāpānakathā",
+    "suttantapiṭake khuddakanikāyassa paṭisambhidāmaggo"
+  ],
+  "71-ps3.txt": [
+    "suttantapiṭake khuddakanikāyassa paṭisambhidāmaggo"
+  ],
+  "72-ap1.txt": [
+    "suttantapiṭake khuddakanikāyassa apadānaṁ"
+  ],
+  "73-ap2.txt": [
+    "chaḷabhiññā sacchikatā kataṁ buddhassa sāsananti .",
+    "suttantapiṭake khuddakanikāyassa apadānaṁ"
+  ],
+  "74-ap3.txt": [
+    "suttantapiṭake khuddakanikāyassa apadānaṁ"
+  ],
+  "75-ap4.txt": [
+    "suttantapiṭake khuddakanikāyassa apadānaṁ"
+  ],
+  "76-ap5.txt": [
+    "suttantapiṭake khuddakanikāyassa apadānaṁ"
+  ],
+  "77-bv-cp1.txt": [
+    "suttantapiṭake khuddakanikāyassa buddhavaṁso",
+    "suttantapiṭake khuddakanikāyassa cariyāpiṭakaṁ"
+  ],
+  "78-dhs1.txt": [
+    "abhidhammapiṭake dhammasaṅgaṇi"
+  ],
+  "79-dhs2.txt": [
+    "abhidhammapiṭake dhammasaṅgaṇi"
+  ],
+  "80-vb1.txt": [
+    "abhidhammapiṭake vibhaṅgo",
+    "khandhavibhaṅge abhidhammabhājanīyaṁ"
+  ],
+  "81-vb2.txt": [
+    "abhidhammapiṭake vibhaṅgo"
+  ],
+  "82-vb3.txt": [
+    "abhidhammapiṭake vibhaṅgo"
+  ],
+  "83-dhk-pug1.txt": [
+    "abhidhammapiṭake dhātukathā",
+    "abhidhammapiṭake puggalappaññatti"
+  ],
+  "84-kv1.txt": [
+    "abhidhammapiṭake kathāvatthu",
+    "puggalakathā"
+  ],
+  "85-kv2.txt": [
+    "abhidhammapiṭake kathāvatthu"
+  ],
+  "86-kv3.txt": [
+    "abhidhammapiṭake kathāvatthu"
+  ],
+  "87-yam1.txt": [
+    "abhidhammapiṭake yamakaṁ",
+    "āyatanayamake pavattivārassa nirodhavāro",
+    "āyatanayamake pavattivārassa uppādavāro"
+  ],
+  "88-yam2.txt": [
+    "abhidhammapiṭake yamakaṁ"
+  ],
+  "89-yam3.txt": [
+    "abhidhammapiṭake yamakaṁ",
+    "anusayayamake anusayavāro",
+    "anusayayamake pajahanavāro",
+    "anusayayamake sānusayavāro"
+  ],
+  "90-yam4.txt": [
+    "abhidhammapiṭake yamakaṁ",
+    "anusayayamake pahīnavāro",
+    "anusayayamake pariññāvāro"
+  ],
+  "91-yam5.txt": [
+    "abhidhammapiṭake yamakaṁ",
+    "dhammayamake pavattivārassa nirodhavāro",
+    "dhammayamake pavattivārassa uppādanirodhavāro",
+    "dhammayamake pavattivārassa uppādavāro"
+  ],
+  "92-yam6.txt": [
+    "abhidhammapiṭake yamakaṁ",
+    "indriyayamake pavattivāro"
+  ],
+  "93-yam7.txt": [
+    "abhidhammapiṭake yamakaṁ",
+    "indriyayamake pavattivāro"
+  ],
+  "94-patthana1.txt": [
+    "abhidhammapiṭake anulomattikappaṭṭhānaṁ",
+    "kusalattike paccayavāro",
+    "kusalattike pañhāvāro",
+    "kusalattike paṭiccavārassa niddeso"
+  ],
+  "95-patthana2.txt": [
+    "abhidhammapiṭake anulomattikappaṭṭhānaṁ",
+    "kusalattike pañhāvāro"
+  ],
+  "96-patthana3.txt": [
+    "abhidhammapiṭake anulomattikappaṭṭhānaṁ",
+    "upādinnattike pañhāvāro"
+  ]
+}

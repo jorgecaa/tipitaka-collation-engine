@@ -1,0 +1,13 @@
+{
+ "que_es": "Correcciones de Jorge al BJT, contra el escaneo: las respuestas «difiere» de /ce-sola-vin (Vinaya) con forma corregida, con lo que imprime el libro (Jorge, 2026-11-18: «todas las difiere», incluidas las hechas por la regla de precedente). Parte ya enviada a tipitaka.lk (listas de editorial/bjt/), parte no (pendientes-2026-11-18.txt). `bjt.py` las aplica al leer, sin tocar el corpus, cada una solo mientras la entrada diga lo de `antes`. Cada corrección se colocó buscando la lectura de la nota, letra por letra, en la página que cita; si la nota ya no está en el XML, en la página que guarda la respuesta. Varias respuestas sobre una entrada van juntas. Lo que otra capa ya corrige igual (por letras) no se repite aquí: queda listado en `ya_en_otra_capa`.",
+ "hecho": "2026-11-18T13:22:38",
+ "fuera": [
+  {
+   "clave": "Vin II.102|12~1",
+   "motivo": "sin forma corregida en la respuesta"
+  }
+ ],
+ "correcciones": [],
+ "retiradas_2026_11_23": "3 correcciones retiradas: tipitaka.lk ya las tiene en su texto (commit a29259f del 2026-11-23; ap-kvu p. 42 con un punto final de más); copia en .trash/capas-bjt-antes-de-vaciar-2026-11-23/. Jorge, 2026-11-23.",
+ "retiradas_2026_11_26": "5 correcciones retiradas: por orden de Jorge («la corrección de tipitaka.lk está lo suficientemente madura. vacía la capa de Ce»), con el corpus ya actualizado al commit 48993aa de tipitaka.lk (2026-11-26); copia en .trash/capas-bjt-antes-de-vaciar-2026-11-26/. Al retirarse: 5 el corpus aún trae el texto corregido. La capa queda vacía: `bjt.py` lee el corpus tal cual. Jorge, 2026-11-26."
+}

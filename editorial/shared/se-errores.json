@@ -1,0 +1,829 @@
+{
+ "meta": {
+  "fuente": "Se.err.txt",
+  "diccionario": "DoP (Cone)",
+  "fuente_pdf": "01_a.pdf–31_bh.pdf",
+  "descripcion": "Lecturas erróneas (*w.r.*) que el Dictionary of Pāli (Cone) atribuye a la edición siamesa (Se), con la obra, la referencia del DoP y la corrección.",
+  "fecha": "2026-10-19",
+  "entradas": 23,
+  "volumenes_activos": [
+   "dn",
+   "mn",
+   "sn",
+   "an",
+   "snp",
+   "thag",
+   "thig"
+  ],
+  "nota": "Están todas las entradas. En el DoP el guion (o `~`) tras una palabra remite al lema: eso va en `remisiones`; `marcadores` son signos como `-ṭh-`; `correcciones` solo lleva formas completas. Estas listas **no pasan por el 4-1** (el 4-1 es de la blacklist personal). El flujo filtra por `obras[].volumen` y no sustituye lecturas: usa la forma errónea."
+ },
+ "entradas": [
+  {
+   "id": 1,
+   "linea": 7,
+   "numero": 1,
+   "sub": 1,
+   "grupo_formas": [
+    "accasarā"
+   ],
+   "formas_erroneas": [
+    "accasarā"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "accāsarā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Niddesa",
+     "abreviatura": "",
+     "referencia": "I 79,24",
+     "volumen": "nidd"
+    },
+    {
+     "nombre": "Vibhaṅga",
+     "abreviatura": "",
+     "referencia": "358,3",
+     "volumen": "vibh"
+    }
+   ],
+   "nota": "",
+   "texto": "1. **`accasarā`**: En `Se` (y `Ee`) en *Niddesa I 79,24* y *Vibhaṅga 358,3* se registra como variante errónea frente a **`accāsarā`**."
+  },
+  {
+   "id": 2,
+   "linea": 8,
+   "numero": 2,
+   "sub": 1,
+   "grupo_formas": [
+    "aticarituṃ"
+   ],
+   "formas_erroneas": [
+    "aticarituṃ"
+   ],
+   "ediciones": [
+    "Se"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "aticaritā",
+    "aticaritā ti"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Aṅguttara Nikāya",
+     "abreviatura": "",
+     "referencia": "IV 66,11",
+     "volumen": "an"
+    }
+   ],
+   "nota": "",
+   "texto": "2. **`aticarituṃ`**: En `Se` en *Aṅguttara Nikāya IV 66,11* se señala como lectura errónea por la forma correcta **`aticaritā` / `aticaritā ti`** (`Be`, `Ce` *so*)."
+  },
+  {
+   "id": 3,
+   "linea": 9,
+   "numero": 3,
+   "sub": 1,
+   "grupo_formas": [
+    "iṅghāḷakhuyā"
+   ],
+   "formas_erroneas": [
+    "iṅghāḷakhuyā"
+   ],
+   "ediciones": [
+    "Se",
+    "Ce",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "iṅgālakhuyā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Therīgāthā",
+     "abreviatura": "",
+     "referencia": "386",
+     "volumen": "thig"
+    }
+   ],
+   "nota": "",
+   "texto": "3. **`iṅghāḷakhuyā`**: En `Se` (junto con `Ce` y `Ee`) en *Therīgāthā 386* se cataloga como lectura errónea (*w.r.*) por **`iṅgālakhuyā`**."
+  },
+  {
+   "id": 4,
+   "linea": 11,
+   "numero": 4,
+   "sub": 1,
+   "grupo_formas": [
+    "īsa",
+    "īso"
+   ],
+   "formas_erroneas": [
+    "īsa"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "manuscrita",
+   "correcciones": [
+    "issa",
+    "isa"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "IV 209,3",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "   * En `Se` (y `Ee`) en *Jātaka IV 209,3** (*et passim*) se adopta **`īsa`**, señalada como variante errónea manuscrita por **`issa`** / **`isa`**."
+  },
+  {
+   "id": 5,
+   "linea": 12,
+   "numero": 4,
+   "sub": 2,
+   "grupo_formas": [
+    "īsa",
+    "īso"
+   ],
+   "formas_erroneas": [
+    "aṃse"
+   ],
+   "ediciones": [
+    "Se"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "īsaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "VI 218,20",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "   * En `Se` (*aṃse*) en *Jātaka VI 218,20** se registra como lectura errónea por **`īsaṃ`**."
+  },
+  {
+   "id": 6,
+   "linea": 13,
+   "numero": 5,
+   "sub": 1,
+   "grupo_formas": [
+    "uṭṭhāhaka"
+   ],
+   "formas_erroneas": [
+    "uṭṭhāhaka"
+   ],
+   "ediciones": [
+    "Se"
+   ],
+   "certeza": "error de lectura",
+   "correcciones": [
+    "uṭṭhāyaka"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Aṅguttara Nikāya",
+     "abreviatura": "",
+     "referencia": "III 38,17",
+     "volumen": "an"
+    },
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "V 448,5",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "5. **`uṭṭhāhaka`**: En `Se` (*1926*) en *Aṅguttara Nikāya III 38,17** y *Jātaka V 448,5** se registra como error de lectura manuscrita por la forma correcta **`uṭṭhāyaka`**."
+  },
+  {
+   "id": 7,
+   "linea": 14,
+   "numero": 6,
+   "sub": 1,
+   "grupo_formas": [
+    "udaka-siñcanaṃ"
+   ],
+   "formas_erroneas": [
+    "udaka-siñcanaṃ"
+   ],
+   "ediciones": [
+    "Se",
+    "Ce",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "udañcana-",
+    "udakañcana-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Thera-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "III 95,6",
+     "volumen": "thag-a"
+    }
+   ],
+   "nota": "",
+   "texto": "6. **`udaka-siñcanaṃ`**: En `Se` (y `Ce`, `Ee`) en *Thera-aṭṭhakathā III 95,6* se anota como variante errónea por **`udañcana-`** / **`udakañcana-`**."
+  },
+  {
+   "id": 8,
+   "linea": 15,
+   "numero": 7,
+   "sub": 1,
+   "grupo_formas": [
+    "usira-"
+   ],
+   "formas_erroneas": [
+    "usira-"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "usīra-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "1217,5",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "7. **`usira-`**: En `Se` (y `Ee`) en *Samantapāsādikā 1217,5* es *w.r.* por **`usīra-`**."
+  },
+  {
+   "id": 9,
+   "linea": 17,
+   "numero": 8,
+   "sub": 1,
+   "grupo_formas": [
+    "urūhi",
+    "urūsu",
+    "uru"
+   ],
+   "formas_erroneas": [
+    "urūhi"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ūrūhi"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samyutta Nikāya",
+     "abreviatura": "",
+     "referencia": "II 258,3",
+     "volumen": "sn"
+    }
+   ],
+   "nota": "",
+   "texto": "   * En `Se` (y `Ee`) en *Samyutta Nikāya II 258,3* (`urūhi`) es *w.r.* por **`ūrūhi`**."
+  },
+  {
+   "id": 10,
+   "linea": 18,
+   "numero": 8,
+   "sub": 2,
+   "grupo_formas": [
+    "urūhi",
+    "urūsu",
+    "uru"
+   ],
+   "formas_erroneas": [
+    "urūsu"
+   ],
+   "ediciones": [
+    "Se"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ūrusu",
+    "ūrūsu"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "IV 286,18",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "   * En `Se` en *Jātaka IV 286,18* (`urūsu`) es *w.r.* por **`ūrusu` / `ūrūsu`**."
+  },
+  {
+   "id": 11,
+   "linea": 19,
+   "numero": 8,
+   "sub": 3,
+   "grupo_formas": [
+    "urūhi",
+    "urūsu",
+    "uru"
+   ],
+   "formas_erroneas": [
+    "uru"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ūru"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Niddesa",
+     "abreviatura": "",
+     "referencia": "II 272,15",
+     "volumen": "nidd"
+    }
+   ],
+   "nota": "",
+   "texto": "   * En `Se` (y `Ee`) en *Niddesa II 272,15* (`uru`) es *w.r.* por **`ūru`**."
+  },
+  {
+   "id": 12,
+   "linea": 20,
+   "numero": 9,
+   "sub": 1,
+   "grupo_formas": [
+    "kavicitto",
+    "kabyacitto"
+   ],
+   "formas_erroneas": [
+    "kavicitto",
+    "kabyacitto"
+   ],
+   "ediciones": [
+    "Se"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "kabbavitto"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Apadāna",
+     "abreviatura": "",
+     "referencia": "498,8",
+     "volumen": "ap"
+    }
+   ],
+   "nota": "",
+   "texto": "9. **`kavicitto` / `kabyacitto`**: En `Se` en *Apadāna 498,8* (`kavicitto… kabyacitto ’haṃ`) es *w.r.* por la forma correcta **`kabbavitto`**."
+  },
+  {
+   "id": 13,
+   "linea": 21,
+   "numero": 10,
+   "sub": 1,
+   "grupo_formas": [
+    "kasambukajātaṃ",
+    "kasambuka-"
+   ],
+   "formas_erroneas": [
+    "kasambukajātaṃ",
+    "kasambuka-"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "kasambujātaṃ"
+   ],
+   "remisiones": [
+    "kasambu-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Vinaya",
+     "abreviatura": "",
+     "referencia": "II 236,28, 239,8",
+     "volumen": "vin"
+    },
+    {
+     "nombre": "Puggalapaññatti",
+     "abreviatura": "",
+     "referencia": "27,10",
+     "volumen": "pp"
+    },
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "IV 172,7",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "10. **`kasambukajātaṃ` / `kasambuka-`**: En `Se` (y `Ee`) en *Vinaya II 236,28*, *239,8*, *Puggalapaññatti 27,10* y *Jātaka IV 172,7* se registra como lectura errónea por **`kasambu-` / `kasambujātaṃ`**."
+  },
+  {
+   "id": 14,
+   "linea": 22,
+   "numero": 11,
+   "sub": 1,
+   "grupo_formas": [
+    "cillaka"
+   ],
+   "formas_erroneas": [
+    "cillaka"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "dārukapillakāni vā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Therīgāthā",
+     "abreviatura": "",
+     "referencia": "390",
+     "volumen": "thig"
+    }
+   ],
+   "nota": "",
+   "texto": "11. **`cillaka`**: En `Se` (y `Ee`) en *Therīgāthā 390* se indica como lectura errónea (*wr*); la lectura correcta es **`dārukapillakāni vā`**."
+  },
+  {
+   "id": 15,
+   "linea": 23,
+   "numero": 12,
+   "sub": 1,
+   "grupo_formas": [
+    "viha-vihābhinadite",
+    "vihavihā ti"
+   ],
+   "formas_erroneas": [
+    "viha-vihābhinadite",
+    "vihavihā ti"
+   ],
+   "ediciones": [
+    "Se",
+    "Ce",
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [],
+   "remisiones": [
+    "cihaciha-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Theragāthā",
+     "abreviatura": "",
+     "referencia": "49",
+     "volumen": "thag"
+    },
+    {
+     "nombre": "Theragāthā-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "I 129,29",
+     "volumen": "thag-a"
+    }
+   ],
+   "nota": "",
+   "texto": "12. **`viha-vihābhinadite` / `vihavihā ti`**: En `Se` (y `Ce`, `Ee`) en *Theragāthā 49* y *Theragāthā-aṭṭhakathā I 129,29* se marca como lectura probablemente errónea por **`cihaciha-`**."
+  },
+  {
+   "id": 16,
+   "linea": 24,
+   "numero": 13,
+   "sub": 1,
+   "grupo_formas": [
+    "patthaṃ"
+   ],
+   "formas_erroneas": [
+    "patthaṃ"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "pantaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Udāna",
+     "abreviatura": "",
+     "referencia": "43,8",
+     "volumen": "ud"
+    }
+   ],
+   "nota": "",
+   "texto": "13. **`patthaṃ`**: En `Se` (y `Ee`) en *Udāna 43,8** se cataloga como *prob. wr* por la lectura correcta **`pantaṃ`**."
+  },
+  {
+   "id": 17,
+   "linea": 25,
+   "numero": 14,
+   "sub": 1,
+   "grupo_formas": [
+    "pasāretā"
+   ],
+   "formas_erroneas": [
+    "pasāretā"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "pasādetā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Niddesa",
+     "abreviatura": "",
+     "referencia": "I 178,3",
+     "volumen": "nidd"
+    }
+   ],
+   "nota": "",
+   "texto": "14. **`pasāretā`**: En `Se` (y `Ee`) en *Niddesa I 178,3* se registra como probable lectura errónea por **`pasādetā`**."
+  },
+  {
+   "id": 18,
+   "linea": 26,
+   "numero": 15,
+   "sub": 1,
+   "grupo_formas": [
+    "ādiṇṇadhuro",
+    "ādiṇṇabrahmacariyena"
+   ],
+   "formas_erroneas": [
+    "ādiṇṇadhuro",
+    "ādiṇṇabrahmacariyena"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "ādinna-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Milindapañha",
+     "abreviatura": "",
+     "referencia": "396,29",
+     "volumen": "mil"
+    }
+   ],
+   "nota": "",
+   "texto": "15. **`ādiṇṇadhuro` / `ādiṇṇabrahmacariyena`**: En `Se` (y `Ee`) en *Milindapañha 396,29* son *wrr* por **`ādinna-`**."
+  },
+  {
+   "id": 19,
+   "linea": 27,
+   "numero": 16,
+   "sub": 1,
+   "grupo_formas": [
+    "nirāso"
+   ],
+   "formas_erroneas": [
+    "nirāso"
+   ],
+   "ediciones": [
+    "Se"
+   ],
+   "certeza": "probable",
+   "correcciones": [],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Theragāthā-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "III 151,17",
+     "volumen": "thag-a"
+    }
+   ],
+   "nota": "",
+   "texto": "16. **`nirāso`**: En `Se` en *Theragāthā-aṭṭhakathā III 151,17* se anota como lectura probablemente errónea frente a la tradición de `Be` y `Ce`."
+  },
+  {
+   "id": 20,
+   "linea": 28,
+   "numero": 17,
+   "sub": 1,
+   "grupo_formas": [
+    "ukkhipanā ti"
+   ],
+   "formas_erroneas": [
+    "ukkhipanā ti"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "uddīpanā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Vibhaṅga-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "483,5",
+     "volumen": "vibh-a"
+    }
+   ],
+   "nota": "",
+   "texto": "17. **`ukkhipanā ti`**: En `Se` (y `Ee`) en *Vibhaṅga-aṭṭhakathā 483,5* se registra como lectura errónea por la forma correcta **`uddīpanā`**."
+  },
+  {
+   "id": 21,
+   "linea": 29,
+   "numero": 18,
+   "sub": 1,
+   "grupo_formas": [
+    "ossesu"
+   ],
+   "formas_erroneas": [
+    "ossesu"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ussesu"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Niddesa",
+     "abreviatura": "",
+     "referencia": "I 250,17, 251,8, 251,12",
+     "volumen": "nidd"
+    }
+   ],
+   "nota": "",
+   "texto": "18. **`ossesu`**: En `Se` (y `Ee`) en *Niddesa I 250,17**, *251,8* y *251,12* se señala como *w.r.* (o variante alternativa) por la forma **`ussesu`**."
+  },
+  {
+   "id": 22,
+   "linea": 30,
+   "numero": 19,
+   "sub": 1,
+   "grupo_formas": [
+    "nibbedhiyaṃ",
+    "nibbedhiyā",
+    "nibbedhiyāya",
+    "nibbedhetvā",
+    "nibbedhenti",
+    "nibbedhehi"
+   ],
+   "formas_erroneas": [
+    "nibbedhiyaṃ",
+    "nibbedhiyā",
+    "nibbedhiyāya",
+    "nibbedhetvā",
+    "nibbedhenti",
+    "nibbedhehi"
+   ],
+   "ediciones": [
+    "Se",
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "nibbeṭhiyaṃ",
+    "nibbeṭhetvā"
+   ],
+   "remisiones": [],
+   "marcadores": [
+    "-ṭh-"
+   ],
+   "obras": [
+    {
+     "nombre": "Niddesa",
+     "abreviatura": "",
+     "referencia": "I 164,25, 166,16, 173,12, 173,24",
+     "volumen": "nidd"
+    },
+    {
+     "nombre": "Visuddhimagga",
+     "abreviatura": "",
+     "referencia": "652,28",
+     "volumen": "vism"
+    },
+    {
+     "nombre": "Apadāna-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "505,29",
+     "volumen": "ap-a"
+    }
+   ],
+   "nota": "",
+   "texto": "19. **`nibbedhiyaṃ` / `nibbedhiyā` / `nibbedhiyāya` / `nibbedhetvā` / `nibbedhenti` / `nibbedhehi`**: En `Se` (y `Ee`) en *Niddesa I 164,25*, *166,16*, *173,12*, *173,24*, *Visuddhimagga 652,28* y *Apadāna-aṭṭhakathā 505,29* se marcan como *wrr* por las formas con **`-ṭh-`** (**`nibbeṭhiyaṃ`**, **`nibbeṭhetvā`**, etc.)."
+  },
+  {
+   "id": 23,
+   "linea": 31,
+   "numero": 20,
+   "sub": 1,
+   "grupo_formas": [
+    "nisedento"
+   ],
+   "formas_erroneas": [
+    "nisedento"
+   ],
+   "ediciones": [
+    "Se"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "nisento"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "432,9",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "20. **`nisedento`**: En `Se` en *Sumaṅgalavilāsinī 432,9* se cataloga como probable lectura errónea por **`nisento`**."
+  }
+ ]
+}

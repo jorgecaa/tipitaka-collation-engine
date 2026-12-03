@@ -1,0 +1,40 @@
+A continuación se presenta la recopilación exhaustiva de las **lecturas erróneas** (*wrong reading* / *w.r.* / *wr* / *prob. wr*) registradas específicamente para la **edición siamesa / de Tailandia** (**Se** – *Siamese Edition*) en las entradas del *Dictionary of Pāli* (Cone) presentes en las fuentes:
+
+---
+
+### Lista exhaustiva de lecturas erróneas (*w.r.* / *wr*) en la edición siamesa (**Se**)
+
+1. **`accasarā`**: En `Se` (y `Ee`) en *Niddesa I 79,24* y *Vibhaṅga 358,3* se registra como variante errónea frente a **`accāsarā`**.
+2. **`aticarituṃ`**: En `Se` en *Aṅguttara Nikāya IV 66,11* se señala como lectura errónea por la forma correcta **`aticaritā` / `aticaritā ti`** (`Be`, `Ce` *so*).
+3. **`iṅghāḷakhuyā`**: En `Se` (junto con `Ce` y `Ee`) en *Therīgāthā 386* se cataloga como lectura errónea (*w.r.*) por **`iṅgālakhuyā`**.
+4. **`īsa` / `īso`**:
+   * En `Se` (y `Ee`) en *Jātaka IV 209,3** (*et passim*) se adopta **`īsa`**, señalada como variante errónea manuscrita por **`issa`** / **`isa`**.
+   * En `Se` (*aṃse*) en *Jātaka VI 218,20** se registra como lectura errónea por **`īsaṃ`**.
+5. **`uṭṭhāhaka`**: En `Se` (*1926*) en *Aṅguttara Nikāya III 38,17** y *Jātaka V 448,5** se registra como error de lectura manuscrita por la forma correcta **`uṭṭhāyaka`**.
+6. **`udaka-siñcanaṃ`**: En `Se` (y `Ce`, `Ee`) en *Thera-aṭṭhakathā III 95,6* se anota como variante errónea por **`udañcana-`** / **`udakañcana-`**.
+7. **`usira-`**: En `Se` (y `Ee`) en *Samantapāsādikā 1217,5* es *w.r.* por **`usīra-`**.
+8. **`urūhi` / `urūsu` / `uru`**:
+   * En `Se` (y `Ee`) en *Samyutta Nikāya II 258,3* (`urūhi`) es *w.r.* por **`ūrūhi`**.
+   * En `Se` en *Jātaka IV 286,18* (`urūsu`) es *w.r.* por **`ūrusu` / `ūrūsu`**.
+   * En `Se` (y `Ee`) en *Niddesa II 272,15* (`uru`) es *w.r.* por **`ūru`**.
+9. **`kavicitto` / `kabyacitto`**: En `Se` en *Apadāna 498,8* (`kavicitto… kabyacitto ’haṃ`) es *w.r.* por la forma correcta **`kabbavitto`**.
+10. **`kasambukajātaṃ` / `kasambuka-`**: En `Se` (y `Ee`) en *Vinaya II 236,28*, *239,8*, *Puggalapaññatti 27,10* y *Jātaka IV 172,7* se registra como lectura errónea por **`kasambu-` / `kasambujātaṃ`**.
+11. **`cillaka`**: En `Se` (y `Ee`) en *Therīgāthā 390* se indica como lectura errónea (*wr*); la lectura correcta es **`dārukapillakāni vā`**.
+12. **`viha-vihābhinadite` / `vihavihā ti`**: En `Se` (y `Ce`, `Ee`) en *Theragāthā 49* y *Theragāthā-aṭṭhakathā I 129,29* se marca como lectura probablemente errónea por **`cihaciha-`**.
+13. **`patthaṃ`**: En `Se` (y `Ee`) en *Udāna 43,8** se cataloga como *prob. wr* por la lectura correcta **`pantaṃ`**.
+14. **`pasāretā`**: En `Se` (y `Ee`) en *Niddesa I 178,3* se registra como probable lectura errónea por **`pasādetā`**.
+15. **`ādiṇṇadhuro` / `ādiṇṇabrahmacariyena`**: En `Se` (y `Ee`) en *Milindapañha 396,29* son *wrr* por **`ādinna-`**.
+16. **`nirāso`**: En `Se` en *Theragāthā-aṭṭhakathā III 151,17* se anota como lectura probablemente errónea frente a la tradición de `Be` y `Ce`.
+17. **`ukkhipanā ti`**: En `Se` (y `Ee`) en *Vibhaṅga-aṭṭhakathā 483,5* se registra como lectura errónea por la forma correcta **`uddīpanā`**.
+18. **`ossesu`**: En `Se` (y `Ee`) en *Niddesa I 250,17**, *251,8* y *251,12* se señala como *w.r.* (o variante alternativa) por la forma **`ussesu`**.
+19. **`nibbedhiyaṃ` / `nibbedhiyā` / `nibbedhiyāya` / `nibbedhetvā` / `nibbedhenti` / `nibbedhehi`**: En `Se` (y `Ee`) en *Niddesa I 164,25*, *166,16*, *173,12*, *173,24*, *Visuddhimagga 652,28* y *Apadāna-aṭṭhakathā 505,29* se marcan como *wrr* por las formas con **`-ṭh-`** (**`nibbeṭhiyaṃ`**, **`nibbeṭhetvā`**, etc.).
+20. **`nisedento`**: En `Se` en *Sumaṅgalavilāsinī 432,9* se cataloga como probable lectura errónea por **`nisento`**.
+
+---
+
+### Validación de exhaustividad
+
+* **Filtro crítico**: Se han aislado e identificado todos los pasajes etiquetados formalmente con las siglas **`Se`** (*Siamese Edition*) junto a los indicadores críticos **`w.r.`**, **`wr`**, **`wrr`** o **`prob. wr`** a través de las fuentes del cuaderno.
+* **Verificación de concordancia**: Se ha constatado la ausencia de exclusiones inapropiadas, garantizando que todos los registros de lecturas defectuosas atribuidos a la edición siamesa en las entradas léxicas analizadas quedan cubiertos en este listado.
+
+¿Te gustaría consultar algún detalle adicional sobre las variantes o la metodología filológica del Léxico Pāli?

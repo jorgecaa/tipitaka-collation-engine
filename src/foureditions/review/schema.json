@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Four Editions editorial document, version 1",
+  "type": "object",
+  "properties": {
+    "schema_version": {"enum": [0, 1]},
+    "decisiones": {"type": "object"},
+    "respuestas": {"type": "object"},
+    "hojas": {"type": "object"},
+    "formas": {"type": "object"},
+    "correcciones": {"type": "array"}
+  },
+  "additionalProperties": true,
+  "$comment": "Missing schema_version denotes historical version 0. Historical actor and approval fields are preserved, never inferred."
+}

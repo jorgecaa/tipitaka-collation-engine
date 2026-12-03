@@ -1,0 +1,378 @@
+{
+ "14|. pe . . .\nanekāni pi jāti-sata-sahassāni. Amutrāsim evaṃ-nāmo\n. . . pe . . . idhūpapanno ti{3} iti sākāraṃ sa-uddesaṃ\naneka-vihitaṃ pubbe nivāsaṃ anussarāmi. ⟦iminā p’ ahaṃ⟧{4}\netaṃ{4} jānāmi: yathā sassato attā ca{5} loko ca vañjho\nkūṭaṭṭho esikaṭṭhāyiṭṭhito, te ca sattā sandhāvanti saṃ-\nsaranti cavanti upapajjanti, atthi tveva sa": {
+  "respuesta": {
+   "fragmento": "anekānī pi jāṭi-pata-sahaṣṣānī. Amuṭráṣim evaṃ-nāmo .\n.+ . pō . . . idhūpapanno ti ³ iti sákāraṃ Ba-uddesaṃ\naneka-vihitaṃ pubbe nivāsaṃ anusṣarāmi. Iminā p’”aham ⁴",
+   "en_el_sitio": "Iminā p’”aham ⁴"
+  },
+  "crudo": "{\"fragmento\": \"anekānī pi jāṭi-pata-sahaṣṣānī. Amuṭráṣim evaṃ-nāmo .\\n.+ . pō . . . idhūpapanno ti ³ iti sákāraṃ Ba-uddesaṃ\\naneka-vihitaṃ pubbe nivāsaṃ anusṣarāmi. Iminā p’”aham ⁴\", \"en_el_sitio\": \"Iminā p’”aham ⁴\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\n14 BRAḤṂAJĀLA BŪTTA. [D. i. 1. 81\nnivāsaṃ anusBarati. So evam āha : “‘ Saṣṣato attā ca loko\nca vañjho ¹ kūtaṭtho ² eBikaṭthāyitṭhito, te ca sattā sandhā-\nvanti saṃsaranti cavanti upapajjanti, atthi tveva sBasṇati-\nsamam. Tam kissa hetu? Aham hi ātappam anvāya\npadhānam anvāya anuyogam anvāya appamādam anvāya\nsammā manasikāraṃ anvāya tathā-rūpaṃ ceto-samādhiṃ\nĩ4 pbhu⁵āmi yathā samāhite ceitte aneka-vihitaṃ pubbe nivāṣam\nanuūṣBarãmi — seyyathīdaṃ ekam pi jātīm . . . pe . . .\nanekānī pi jāṭi-pata-sahaṣṣānī. Amuṭráṣim evaṃ-nāmo .\n.+ . pō . . . idhūpapanno ti ³ iti sákāraṃ Ba-uddesaṃ\naneka-vihitaṃ pubbe nivāsaṃ anusṣarāmi. Iminā p’”aham ⁴\netaṃ ⁴ jánāmi : yathā saṣsato attā ca ⁸³ loko ca vañjho\nkūṭattho esikatthāyiṭṭhito, te ca sattā sandhāvanti saṃ-\n¥ saranti cavanti upapajjantī, atthi tveva sassatiī-saman ti.”\n\nIdam bhikkhave paṭhamaṃ ṭhānaṃ yam āgamma yam k\nārabbha ekacce samaṇa-brāhmaṇā ṣassata-vādā sassataṃm\nattānañ ca lokañ ca paññāpenti.\n\n82. ‘ Dutiye ca bhonto samanṇa-brāhmaṇā kim ārabbha\nkin āgamma sassata-vādā sassataṃ attānañ ca lokañ ca\npaññāpentī ?\n\n‘ Idha bhikkhave ekacco samaṉṇo vā brāhmaṇo vā āṭap-\npam anvāya padhānam anvāya anuyogam anvāya appā-\nmādam anvāãya sBammā-manasikāram anyāya tathā-\nrūpam ceṭo-samādhiṃ phusati yathā samāhite citte aneka-\nvihitaṃ pubbe nivāsaṃ anusṇarati—seyyathidam ekam pi\nsamvatta-vivattaṃ dve pi saṃvaṭta-vivattāniī tīṇi pi sam-\nvatta-vivattāni cattāri pi samvaṭṭa-vivattāni pañca pi sam-\nvatta-vivatṭāni daṣa pi samvatta-vivattāni. ‘‘ Amutrāsiṃ\nevaṃ-náãmo evam-gotṭo evam-vaṉṇṉo “ovam-āhāro evam-\n\n1 8SS always m (noṭ ñ) ; BP (twice) vañco.\n\n³ So S². All other MSS. kuṭa, twice, and 8so also in Sum.,\nin D. ii. 26 (where all these words recur), and in Abh. 107.\n\n⁸³ AŪ MSS. ti here and in §§ 32, 38.\n\n⁴ So SS below i. 2, 17, 18, etc. BP Imināmahaṃ. Here\nSum. appears to read iminā pʼ aham evam, in §§ 82, 88,\nBP 8⁶¹¹ haṭe imináham etam, but Š® iminā p’ahaṃ evamṃ. Ú\n\n⁸ Gr omits, but not in §§ 82, 88.\n\n\nPASAJE DE REFERENCIA:\n. pe . . .\nanekāni pi jāti-sata-sahassāni. Amutrāsim evaṃ-nāmo\n. . . pe . . . idhūpapanno ti{3} iti sākāraṃ sa-uddesaṃ\naneka-vihitaṃ pubbe nivāsaṃ anussarāmi. ⟦iminā p’ ahaṃ⟧{4}\netaṃ{4} jānāmi: yathā sassato attā ca{5} loko ca vañjho\nkūṭaṭṭho esikaṭṭhāyiṭṭhito, te ca sattā sandhāvanti saṃ-\nsaranti cavanti upapajjanti, atthi tveva sa",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:22:21"
+ },
+ "16|.\npe . . . cattārīsam pi saṃvaṭṭa-vivaṭṭāni. Amutrāsiṃ\nevaṃ-nāmo . . . pe . . . idhūpapanno ti iti sākāram sa-\nuddesaṃ aneka-vihitaṃ pubbe nivāsaṃ anussarāmi. ⟦iminā p’ ahaṃ⟧ etaṃ jānāmi: yathā sassato attā ca loko ca\nvañjho kūṭaṭṭho esikaṭṭhāyiṭṭhito, te ca sattā sandhāvanti\nsaṃsaranti cavanti upapajjanti, atthitveva sassati-saman": {
+  "respuesta": {
+   "fragmento": "pē . . . cattārīsam pi Bamvaṭta-vivaṭṭāṉnī. Amutrásiṃ\nevamṃ-nāmo . . . pe . . . idhfṅpapanṉno ti iti sákāram s5a-\nuddesaṃ aneka-vibitaṃ pubbe nivāsam anussarāmi. Imi-\nnāã̃ p’³ahaṃ etaṃ jānāmi : yaṭhā sassato attā ca loko ca\nvañjho kūtattho esikatthāyiṭṭhito, te ca sattā sandhāvanti\nsaṃsaranti cavanti upapajjantī, atthitveva sassati-saman",
+   "en_el_sitio": "Imi-\nnāã̃ p’³ahaṃ"
+  },
+  "crudo": "{\"fragmento\": \"pē . . . cattārīsam pi Bamvaṭta-vivaṭṭāṉnī. Amutrásiṃ\\nevamṃ-nāmo . . . pe . . . idhfṅpapanṉno ti iti sákāram s5a-\\nuddesaṃ aneka-vibitaṃ pubbe nivāsam anussarāmi. Imi-\\nnāã̃ p’³ahaṃ etaṃ jānāmi : yaṭhā sassato attā ca loko ca\\nvañjho kūtattho esikatthāyiṭṭhito, te ca sattā sandhāvanti\\nsaṃsaranti cavanti upapajjantī, atthitveva sassati-saman\", \"en_el_sitio\": \"Imi-\\nnāã̃ p’³ahaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\n16 BRAHṂAJĀLA BUTTA. [D. i. 1. 88\nloko ca vañjho kūtaṭṭho eṣikaṭṭhāyitthito, te ca sattā\nsandhāvanti Baṃsaranti cavanti upapajjanti, atthi tveva\nsasṣaṭi-eamam. Tam kissa hetu ? Ahaṃ hi ātappam\nanvāya . . . p⁶ . . . tathā-rūpaṃ ceto-=amādhim phu-\nsāmi yathā samāhite citte aneka-vihitaṃ pubbe nivāsam\nanussarāmi—ṣeyyathidaṃ daṣa pi saṃvaṭṭa-vivatṭāni . . .\npē . . . cattārīsam pi Bamvaṭta-vivaṭṭāṉnī. Amutrásiṃ\nevamṃ-nāmo . . . pe . . . idhfṅpapanṉno ti iti sákāram s5a-\nuddesaṃ aneka-vibitaṃ pubbe nivāsam anussarāmi. Imi-\nnāã̃ p’³ahaṃ etaṃ jānāmi : yaṭhā sassato attā ca loko ca\nvañjho kūtattho esikatthāyiṭṭhito, te ca sattā sandhāvanti\nsaṃsaranti cavanti upapajjantī, atthitveva sassati-saman ti.”\n\n‘Idaṃ bhikkhave ṭaṭiyam ṭhānaṃ yam ãgamma yam\nãárabbha eko samanṇa-brāhmaṉṇā sassata-vādā sṣassatamṃ\nattānañ ca lokañ ca paññāpentī.\n\n⁸ 84. ‘ Catutthe ca bhonto samaṇa-brāhmaṇā kim āgamma\nkim ārabbha sassatā-vādā sasṣataṃ attānañ ca lokañ ca\npeññāpenti ?\n\n‘ Idha bhikkhave ekacco samaṇo vā brāhmano vā takkī\nhoti vīmaṅṣī. So ṭakka-pariyāhataṃ vīmaṅsBánucaritaṃ\nṣayaṃ-patibhānaṃ evam āha : ‘‘ Šassato attā ca loka ca\nvañjho kūṭaṭttho eṣikaṭṭhāyiṭthito, te ca sattā sandhāvanti\nsaṃsaranti cavanti upapajjantī, atthi{veva sasṣati-saman ti.”\n\n‘Idaṃ bhikkhave catutthaṃ ṭhānaṃ yam āgamma yam\nārabbha eke ṣamaṇa-brāhmaṇā saṣṣbaṭa-vādā B8asBataṃ\naṭtānañ ca lokañ cea paññāpenti.\n\n85. ‘Ime kho te bhikkhave samaṇa-brāhmanṇā sasṣaṭa-\nvādā saBṣataṃ aṭtānañ ca lokañ ca paññāpenti catuhi\nvatthūhi. Ye hi keci, bhikkhave, samaṇā vā brāhmanṇā vā\nsassata-vādā sassataṃ attānañ ca lokañ ca paññāpenti,\nBabbe te imeh’ eva catuhi vatthūhi etesam vā aññatarena,\nn’aṭthi ito bahiddhaā. 1\n\nġ 86. ‘ Tayidaṃ bhikkhave Tathāgato pajāṉātī : “ Ime\nditṭhiṭṭhānā ⁴¹ evaṃ-gahitā evaṃ-parāmaṭthā evaṃ-gatikā\nbhavisṣanti evam-abhisamparāyā tiī.”” Tañ ca Tathāgato\npajānāti, tato ca uttaritaraṃ pajānātī, tañ ca pajānanaṃ\n\n1 BP Gr diṭṭhiṭthānam.\n\n\nPASAJE DE REFERENCIA:\n.\npe . . . cattārīsam pi saṃvaṭṭa-vivaṭṭāni. Amutrāsiṃ\nevaṃ-nāmo . . . pe . . . idhūpapanno ti iti sākāram sa-\nuddesaṃ aneka-vihitaṃ pubbe nivāsaṃ anussarāmi. ⟦iminā p’ ahaṃ⟧ etaṃ jānāmi: yathā sassato attā ca loko ca\nvañjho kūṭaṭṭho esikaṭṭhāyiṭṭhito, te ca sattā sandhāvanti\nsaṃsaranti cavanti upapajjanti, atthitveva sassati-saman",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:22:27"
+ },
+ "56|yākāsi. Tassa\nmayhaṃ bhante etad ahosi: \"Kathaṃ hi nāma mādiso\nsamaṇaṃ vā brāhmaṇaṃ vā vijite vasantaṃ apasādetab-\nbaṃ maññeyyāti?\" So kho ahaṃ bhante Ajitassa ⟦kesakambalissa⟧{1} bhāsitaṃ n' eva abhinandiṃ na paṭikkosiṃ,\nanabhinanditvā appaṭikkositvā anattamano anattamana-\nvācaṃ anicchāretvā tam eva vācaṃ anugaṇhanto anikkuj-\njanto u": {
+  "respuesta": {
+   "fragmento": "yākāsi. Tassṇa\nmayhaṃ bhante etad ahosi : ‘““ Kabthaṃ hi nāma maādiso\nṣamaṇaṃ vā brāhmaṉaṃ vā vījite vasantam apaṣādetab-\nbaṃ maññeyytī ?” So kho ahaṃ bhante Ajitassa",
+   "en_el_sitio": "Keṣa-kambalissa"
+  },
+  "crudo": "{\"fragmento\": \"yākāsi. Tassṇa\\nmayhaṃ bhante etad ahosi : ‘““ Kabthaṃ hi nāma maādiso\\nṣamaṇaṃ vā brāhmaṉaṃ vā vījite vasantam apaṣādetab-\\nbaṃ maññeyytī ?” So kho ahaṃ bhante Ajitassa\", \"en_el_sitio\": \"Keṣa-kambalissa\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\n56 SĀṂAṄÑA-PHALA-BUITA. [D. ii 24\nvyākareyya labujam vā puttho ambaṃ vyākareyya, evam\neva kho bhante Ajito Keṣa-kambalī sanditfhikaṃ sāmañña-\npbalaṃ puṭṭho samāno uccheda-vādam vyākāsi. Tassṇa\nmayhaṃ bhante etad ahosi : ‘““ Kabthaṃ hi nāma maādiso\nṣamaṇaṃ vā brāhmaṉaṃ vā vījite vasantam apaṣādetab-\nbaṃ maññeyytī ?” So kho ahaṃ bhante Ajitassa Keṣa-\nkambalissa ¹ bhāsitaṃ nʼ eva abhinandiṃ na patikkoṣimṃ,\nanabhīnanditvā appaṭikkoṣitvā anattamano anattamana-\nvācaṃ anicchāretvā tam eva vācaṃ anuganhanto anikkuj-\njanto utthāyʼ āsanā pakkāmiṃ.\n\n25. ‘Ekam idáhaṃ bhante samayaṃ yena Pakudho\nKaccāyano ten’ upasaṃkamiṃ, upasamkamitvā Pakudhena\nKaccāyena saddhiṃ sammodiṃ sammodanīyaṃ kaṭhaṃ\nṣáráṇīyam vīṭiBāreḷvā ekam antaṃ niṣīdim. Ekam antaṃ\nnisinno kho ahaṃ bhante Pakudhaṃ Kaceāyanaṃ eṭad\navoca : ‘‘ Yathā nu kho imāni bho Kaccāyana puthu-sipp-\náyaṭanāni seyyathīdaṃ hatṭhárohā . . . [pe § 16] . . .\nSakkā nu bho Kaccāyana evam eva ditthe ’va dhamme\nsanditthikaṃ sāmañña-phalaṃ paññāpetun ti ? ”\n\n26. ‘ Evaṃ vutte bhante Pakudho Kaceeāyano mam etad\navoca : ‘‘ Šatt’ ime mahā-rāja kāyā akatā akaṭa-vidhā anīm-\nmitā animmātā vañjhā kūṭaṭthā esikaṭthāyitṭhitā. Te na iñ-\njantī na vipariṇnamanti na aññamaññamṃ vyābādhenti nãlam\naññamaññassa sukhāya vā dukkhāya vā sukha-dukkbāya,\nva. Katame satta ? Pathavi-kāyo āpo-kāyo tejo-kayo\nvāyo-kāyo sukhe dukkhe jīva-sattame. Ime satta kāyā\nakaṭā akata-vidhā animmitā animmātā vañjhā kūtatṭhā\nesikatthāyitṭhitā. Te na iñjanti na vipariṇamanti na\naññam-aññaṃ vyābādhenti⁸ náālaṃ aññam-aññasṣa sukhāya\nvā dukkhāya vā sukha-dukkhāya vā. Taṭtha nʼ aṭṭhi hantā\nvā ghātetā vā sotā vā ṣāvetā vā vīññātā vā viññāpetā vā.\nYo pi tinhena satthena sīsam chindati na koei kiñei jīvitā\n\nš voropeti, sattannam yeva ⁴ kāyānam antarena sattha-\nvivaram ⁸ anupataṭītī. ⁶ ”\n\n¹ AII MSS. -kambalasṣa ¹ BP Gr viparināmenti.\n\n³ BP Gr byāpādenti. * BP Gr tveva.\n\n⁸ BP Gr sattaṃ vivaraṃ. ⁶ Al MSS. anupatantīti.\n\n\nPASAJE DE REFERENCIA:\nyākāsi. Tassa\nmayhaṃ bhante etad ahosi: \"Kathaṃ hi nāma mādiso\nsamaṇaṃ vā brāhmaṇaṃ vā vijite vasantaṃ apasādetab-\nbaṃ maññeyyāti?\" So kho ahaṃ bhante Ajitassa ⟦kesakambalissa⟧{1} bhāsitaṃ n' eva abhinandiṃ na paṭikkosiṃ,\nanabhinanditvā appaṭikkositvā anattamano anattamana-\nvācaṃ anicchāretvā tam eva vācaṃ anugaṇhanto anikkuj-\njanto u",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:22:32"
+ },
+ "57|. Kathañ ca mahā-rāja nigaṇṭho cātu-yāma-\nsaṃvara-saṃvuto hoti? Idha mahā-rāja nigaṇṭho sabba-\nvārī-vārito ca hoti, sabba-vārī-yuto{2} ca, sabba-vārī-dhuto\nca, ⟦sabbavārīphuṭṭho⟧{3} ca. Evaṃ kho mahā-rāja nigaṇṭho\ncātu-yāma-saṃvara-saṃvuto hoti. Yato kho mahā-rāja\nnigaṇṭho evaṃ cātu-yāma-saṃvara-saṃvuto hoti, ayaṃ\nvuccati mahā-rāja niga": {
+  "respuesta": {
+   "fragmento": "Kathañ ca mahā-rāja nigaṇṭho cātu-yāma-\nsaṃvara-saṃvuto hoti? Idha mahā-rāja nigaṇṭho sabba-\nvārī-vārito ca hoti, sabba-vārī-yuto ³ ea, sabba-vārī-dhuto\nca, sabba-vārī-phutṭho ⁸ ca. Evaṃ kho mahā-rāja nigaṇṭho\ncātu-yãma-saṃvara-saṃvuto hotī. Yato kho mahā-rāja\nnigaṇtho evam cātu-yāma-ṣaṃvara-samvuto hoti, ayam\nvuccati mahā-rāja nigaṇṭho",
+   "en_el_sitio": "sabba-vārī-phutṭho"
+  },
+  "crudo": "{\"fragmento\": \"Kathañ ca mahā-rāja nigaṇṭho cātu-yāma-\\nsaṃvara-saṃvuto hoti? Idha mahā-rāja nigaṇṭho sabba-\\nvārī-vārito ca hoti, sabba-vārī-yuto ³ ea, sabba-vārī-dhuto\\nca, sabba-vārī-phutṭho ⁸ ca. Evaṃ kho mahā-rāja nigaṇṭho\\ncātu-yãma-saṃvara-saṃvuto hotī. Yato kho mahā-rāja\\nnigaṇtho evam cātu-yāma-ṣaṃvara-samvuto hoti, ayam\\nvuccati mahā-rāja nigaṇṭho\", \"en_el_sitio\": \"sabba-vārī-phutṭho\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\nD. ii. 29] NIGAṆṬHA NĀTA-PUTTA. 57T\n\n27. ‘ Iṭthaṃ kho me bhante Pakudho Kaccāyano sandit-\n\nʼ̃ ṭhikam ṣāmañña-phalaṃ puttho sBamāno aññena aññam\n\nvyākāṣi. Seyyathā pī bhante ambaṃ vā puṭṭho labujaṃ\n\nṁ vyākareyya labujaṃ vā puṭtho ambam vyākareyya, evam\n\neva kho me bhante Pakudho Kaceāyano sanditṭhikaṃ\n\nṣãmañña-phalaṃ puṭtho samāno aññena aññaṃ vyākāsi.\n\nTassa mayham bhante etad ahosi: ‘‘Kaṭhaṃ hi nāma\nmādiṣo samaṇā vā brāhmaṇā vā vijite vasantaṃ apaṣāde- š\n\ntabbaṃ maññeyyāti ?” So kho aham bhante Pakudhasṇa\n\nKaccāyanassa bhāsitam n’ eva abhinandiṃ na patikkoBiṃ,\n\nanabhinanditvā appatikkoṣitvā anattamano anattamana-\n\nvāpcaṃ aniechāreṭvā tam eva vācaṃ anuganhanto anikku;j-\n\nÚ janto utṭhāyʼ āsanā pakkāmiṃ.\n\n28. ‘ Ekaṃ idáhaṃ bhante samayaṃ yena Nigantho Nāta-\n\nputto ¹ ten upasamkamiṃ, upasaṃkamitvā Nigāṇṭhena\n\né Nāta-puttena saddhiṃm sammodiṃ sammodanīyaṃ kathaṃm\nṣāráṇīyam vīṭisāreṭvā ekam antaṃ niṣīdiṃ. Ekam antaṃ\nniṣsinno kho ahaṃ bhante Nigaṇthaṃm Nāta-puttaṃ etad\navoca : ‘‘ Yathā nu kho imāṉni bho Aggi-ve=sana puthu-\nṣippyatanāni seyyathīdam hatthárohā . . . [pe § 16] . . .\nSakkā nu kho bho Aggi-vessana evam eva ditṭh’ eva\ndhamme sanditthikaṃ sāmañña - phalaṃ paññāápetun\nti?”\n\n29. ‘Evam vutte bhante Nigaṇtho Nāta-putto maṃ etad\navoca : “‘TIdha mabā-rāja niganṭho cātu-yama-saṃvara-\nsaṃvuto hoti. Kathañ ca mahā-rāja nigaṇṭho cātu-yāma-\nsaṃvara-saṃvuto hoti? Idha mahā-rāja nigaṇṭho sabba-\nvārī-vārito ca hotī, sabba-vārī-yuto ³ ea, sabba-vārī-dhuto\nca, sabba-vārī-phutṭho ⁸ ca. Evaṃ kho mahā-rāja nigaṇṭho\ncātu-yãma-saṃvara-saṃvuto hotī. Yato kho mahā-rāja\nnigaṇtho evam cātu-yāma-ṣaṃvara-samvuto hoti, ayam\nvuccati mahā-rāja nigaṇṭho gatatto ca ⁴ yatatto ca thiṭatto\n\nṁ cṭī.”\n:1 BP Gr Nāṭa ; S°¹ Nāṭha. ¹ S²yato ; BP Gr yuṭto.\n\n⁸⁵ S⁶⁴ puṭṭho ; S²⁶ puṭo ; B⁵ phuṭo ; Gr phuṭtho (See § 76\nfoll. and especially § 80, and comp. M.i. 8717).\n\n* 9cmt xha, (!).\n\n\nPASAJE DE REFERENCIA:\n. Kathañ ca mahā-rāja nigaṇṭho cātu-yāma-\nsaṃvara-saṃvuto hoti? Idha mahā-rāja nigaṇṭho sabba-\nvārī-vārito ca hoti, sabba-vārī-yuto{2} ca, sabba-vārī-dhuto\nca, ⟦sabbavārīphuṭṭho⟧{3} ca. Evaṃ kho mahā-rāja nigaṇṭho\ncātu-yāma-saṃvara-saṃvuto hoti. Yato kho mahā-rāja\nnigaṇṭho evaṃ cātu-yāma-saṃvara-saṃvuto hoti, ayaṃ\nvuccati mahā-rāja niga",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:22:37"
+ },
+ "98|‘Api nu 'ssa itthīsu āvaṭaṃ vā assa anāvaṭaṃ vā ti?'\n‘Anāvaṭaṃ hi 'ssa bho Gotama.'\n‘Api nu khattiyā khattiyābhisekena abhisiñceyyunti?'\n‘No ⟦h’ etaṃ⟧ bho Gotama.'\n‘Taṃ kissa hetu?'\n‘Pitito hi bho Gotama anuppanno ti.'\n26. ‘Iti kho Ambaṭṭha itthiyā vā{1} itthiṃ karitvā\npurisena vā purisaṃ karitvā khattiyā va": {
+  "respuesta": {
+   "fragmento": "‘ Api nu ’ṣṣa itthīṣu āvaṭaṃ vā aṣsa anāvataṃ vā ṭi?’\n⁶“ Anāvataṃ hi ’asa bho Gotama.’\n‘ Api nu khattiyā khaṭtiyábhisekena abhisiñceyyunti ?ʼ\n‘No hʼ etaṃ bho Gotama.’\n‘Tamṃ kissa hetu ?’\n‘⁶ Pitito hi bho Gotama anuppanno ti.’ Š\n26. ‘Iti kho Ambattha itthiyā vā¹ itthiṃ karitvā\npurisena vā purisaṃ karitvā khattiyā va",
+   "en_el_sitio": "hʼ etaṃ"
+  },
+  "crudo": "{\"fragmento\": \"‘ Api nu ’ṣṣa itthīṣu āvaṭaṃ vā aṣsa anāvataṃ vā ṭi?’\\n⁶“ Anāvataṃ hi ’asa bho Gotama.’\\n‘ Api nu khattiyā khaṭtiyábhisekena abhisiñceyyunti ?ʼ\\n‘No hʼ etaṃ bho Gotama.’\\n‘Tamṃ kissa hetu ?’\\n‘⁶ Pitito hi bho Gotama anuppanno ti.’ Š\\n26. ‘Iti kho Ambattha itthiyā vā¹ itthiṃ karitvā\\npurisena vā purisaṃ karitvā khattiyā va\", \"en_el_sitio\": \"hʼ etaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\n98 AMBAṬṬHA ŚŪTTA. [D. iii. 1. 25\n⁶‘ Api nu ’ṣṣa itthīṣu āvaṭaṃ vā aṣsa anāvataṃ vā ṭi?’\n⁶“ Anāvataṃ hi ’asa bho Gotama.’\n‘ Api nu khattiyā khaṭtiyábhisekena abhisiñceyyunti ?ʼ\n‘No hʼ etaṃ bho Gotama.’\n‘Tamṃ kissa hetu ?’\n‘⁶ Pitito hi bho Gotama anuppanno ti.’ Š\n26. ‘Iti kho Ambattha itthiyā vā¹ itthiṃ karitvā\npurisena vā purisaṃ karitvā khattiyā va Betthā hīnā\nbrāhmaṇā. Tam kim maññasi Ambattha ? Idha brāh-\nmanṇā brāhmaṇaṃ kismicid ⁸ eva pakaraṇe khura-muṉṇḍamṃ .É\nkaritvā assa-putena³ vadhitvā ratthā vā nagarā vā pab-\nbājeyyum. Api nu ṣo labhetha brāhmaṇeṣu āsanaṃ vā\nudakamṃ vā ṭi ?’\n‘ No hidaṃ bho Gotama.’\n‘ Api nu naṃ brāhmaṇā bhojeyyuṃ saddhe vā thālipāke\nvā yaññeē vā pāhuṇe vā tī ?’\n‘ No hidaṃ bho Gotama.’\nApi nu naṃ brāhmaṇā mante vāceyyuṃ vā no vā ṭi ? ’\n‘ No hidam bho Gotama.’\n‘ Api nu ’ṣsa itthīsu āvataṃ vā asṣa anāvataṃ vā ṭi ?’\n‘⁶ Āyaṭaṃ hi ’sṣa bho Gotama.’ ṁ\n27. ‘Taṃ kim maññaṣi Ambattha? Idha khattiyā\nkhaṭtiyam kismicid eva pakaraṇe khura-muṇḍaṃ karitvā\nasṣa-puṭena vadhitvā ratthā vā nagarā vā pabbājeyyumṃ.\nApi nu Bo labetha brāhmanṇeṣu āsanaṃ vā udakaṃ vaā ti ? ’\né ‘Labetha bho Gotama.’\n‘ Api nu naṃ brãāhmaṇā bhojeyyum saddhe vā thālipāke\nʼ vãā yaññe vā pāhuṇe vā ṭi ?’\n‘ Bhojeyyum bho Gotama.’\n⁶“ Api nu naṃ brāhmaṇā mante vāceyyum vā no vā ṭi ? ’\n‘Vāceyyum bho Gotama.’\n‘ Api nu ’ṣṣa itthīṣu āvaṭaṃ vā aṣBa anāvataṃ vā ti ?ʼ\n‘ Anāvataṃ hi ’ssa bho Gotama.’\n‘ Ettāvatā kho Ambaṭṭha khaṭttiyo parama-nihīnatam\n¹ 8S omit vā.\n² S⁶ kismiñcid ;, Š⁰® kismīcid (and so each in § 27).\n³ See A. iv. 242. 8.\n\n\nPASAJE DE REFERENCIA:\n‘Api nu 'ssa itthīsu āvaṭaṃ vā assa anāvaṭaṃ vā ti?'\n‘Anāvaṭaṃ hi 'ssa bho Gotama.'\n‘Api nu khattiyā khattiyābhisekena abhisiñceyyunti?'\n‘No ⟦h’ etaṃ⟧ bho Gotama.'\n‘Taṃ kissa hetu?'\n‘Pitito hi bho Gotama anuppanno ti.'\n26. ‘Iti kho Ambaṭṭha itthiyā vā{1} itthiṃ karitvā\npurisena vā purisaṃ karitvā khattiyā va",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:22:43"
+ },
+ "110|-kulāni upasaṃkamati, evam eva bhavaṃ\nGotamo Pokkharasādi-kulaṃ upasaṃkamatu. Tattha ye te\nmāṇavakā vā {māṇavikā} vā bhagavantaṃ{4} Gotamaṃ abhivā-\ndissanti vā ⟦paccuṭṭhassanti⟧ vā āsanaṃ vā udakaṃ vā das-\nsanti cittaṃ vā pasādessanti, tesaṃ taṃ bhavissati dīgha-\nrattaṃ hitāya sukhāyāti.'\n‘{Kalyāṇaṃ} vuccati brāhmaṇāti.'\nAMBAṬṬHA-SUTTA": {
+  "respuesta": {
+   "fragmento": "dissanti vā paccutthaṣsanti vā āsanam vā udakaṃ vā das-",
+   "en_el_sitio": "paccutthaṣsanti"
+  },
+  "crudo": "{\"fragmento\": \"dissanti vā paccutthaṣsanti vā āsanam vā udakaṃ vā das-\", \"en_el_sitio\": \"paccutthaṣsanti\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\n110 AṂBAṬṬHA BUTTA. [ [D. iii. 2. 21\nṣādissa Bhagavā ānupubbikatham ¹ kaṭheei Beyyathīdam\ndānakathaṃ ṣilakathaṃ saggakathaṃ, kāmānaṃ ādinavam\nokāraṃm samkilesaṃ nekkhamme ānisaṃsaṃ pakāṣesī.\nYadāá Bhagavā aññāsi ‘ʻbxrãhmanaṃ Pokkharasādiṃ kalla-\ncittaṃm mudu-cittam vīnīvaraṇa-cittaṃ undagga-citlam\npasanna-cittaṃm atha¹ yā buddhānam sãámukkamsīikā\ndhamma-desanā taṃ pakāseṣi : dukkhaṃ samudayam\nnirodhaṃ maggam. Seyyathā pi nāma suddham vaṭtham\napagata-kāḷakaṃ sammad eva rajanaṃ patigaṉheyya,⁸\nevam eva brāhmaṇassa PokkharasādisBa tasmim yeva\nāsane virajaṃ vītamalam dhamma-eakkhuṃ udapādi :\n“yaṃ kiñci samudaya-dhammam sṣabban taṃ nirodha-\ndhamman ti.”\n\n22. Aṭha kho brāhmaṉo Pokkharasādi diṭtha-dhammo\npatta-dhammo vidita-dhammo pariyogālha-dhammo tiṇṇa-\nvicikiccho vigata-kathaṃkatho veṣārajjappatto aparapae-\ncayo Batthu sāsane Bhagavantam etad avoca :—\n\n‘ Abhikkantaṃ bho Gotama, abhikkantaṃ bho Gotama !\nSeyyathā pi bho Gotama nikkujjitaṃ vā ukkujjeyya, patic-\nchannaṃ vā vivareyya, mūḹhassa vā maggamṃ ācikkheyya,\nandhakāre vā tela-pajotam dhāreyya ‘‘cakkhumanto rūpāni\ndakkhintīṭi,” evam eva bhotā Gotamena anekapariyāyena,\ndhammo pakāsito. Esṣāãhaṃ kho bho Gotama saputṭto\nṣabhariyo Bapariso Bāmaceo bhagavantam ⁴ Gotamam\nsaraṇaṃ gacchāmi dhammañ ca bhikkhusaṃghañ ca. Ūpā-\nBakaṃ maṃ bhavaṃ Gotamo dhāretu ajjatagge pāṉupetam\nsaraṇaṃ gatam. Yathā ca bhavaṃ Gotamo Ukkaṭṭhāyaṃ '\naññáni upãsaka-kulãni upasaṃkamaṭiī, evaṃ eva bhavaṃ\nGotamo Pokkharasādi-kulaṃ upasamkamatu. Tatṭha ye te\nmāṇavakā vā māṇāvikā vā bhagavantaṃ²⁴ Gotamam abhivā-\ndissanti vā paccutthaṣsanti vā āsanam vā udakaṃ vā das-\n\n̄ santi cittam vā pasādessanti, tesam taṃ bhaviseati dīgha-\nÚ rattaṃ hitāya sukhāyáti.’\n‘ Kalyānam vuccati brāhmaṇátī.\nABAṬṬHA-ŠŚŪTTAM TATĪYAM.\n1 8⁴ BP anupubbi-. ³ 85⁴ BP atha kho.\n³ BP patigaṇheyya. ¹ S0 all MSS.\n\n\nPASAJE DE REFERENCIA:\n-kulāni upasaṃkamati, evam eva bhavaṃ\nGotamo Pokkharasādi-kulaṃ upasaṃkamatu. Tattha ye te\nmāṇavakā vā {māṇavikā} vā bhagavantaṃ{4} Gotamaṃ abhivā-\ndissanti vā ⟦paccuṭṭhassanti⟧ vā āsanaṃ vā udakaṃ vā das-\nsanti cittaṃ vā pasādessanti, tesaṃ taṃ bhavissati dīgha-\nrattaṃ hitāya sukhāyāti.'\n‘{Kalyāṇaṃ} vuccati brāhmaṇāti.'\nAMBAṬṬHA-SUTTA",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:22:50"
+ },
+ "144|ṇa dissanti daṇḍap-\npahārā pi galaggahā pi. Tasmā evarūpaṃ yaññaṃ upa-\nsaṅkamanti arahanto vā arahanta-maggaṃ vā samāpannā.\nAyaṃ kho brāhmaṇa hetu ayaṃ paccayo ⟦yen’ etaṃ⟧ nicca-\ndānaṃ anukūla-yaññaṃ imāya ti-vidhāya yañña-sampadāya\nsoḷasa-parikkhārāya appaṭṭhatarañ ca appa-samārabbhata-\nrañ ca mahapphalatarañ ca mahānisaṃsatarañ": {
+  "respuesta": {
+   "fragmento": "saṃkamantīi arahanto vā arahanta-maggaṃ vā samāpannā.\nAyaṃ kho brāhmaṇa hetu ayaṃ paccayo yen’ etam nicea-\ndānaṃ anukūla-yaññaṃ imāya ṭi-vidhāya yañña-sampadāya\nṣoḻasa-parikkhārāya appatṭhatarañ ca appa-samārabbhata-\nrañ ca mahapphaḹlatarañ ca mahánisaṃsatarañ",
+   "en_el_sitio": "yen’ etam"
+  },
+  "crudo": "{\"fragmento\": \"saṃkamantīi arahanto vā arahanta-maggaṃ vā samāpannā.\\nAyaṃ kho brāhmaṇa hetu ayaṃ paccayo yen’ etam nicea-\\ndānaṃ anukūla-yaññaṃ imāya ṭi-vidhāya yañña-sampadāya\\nṣoḻasa-parikkhārāya appatṭhatarañ ca appa-samārabbhata-\\nrañ ca mahapphaḹlatarañ ca mahánisaṃsatarañ\", \"en_el_sitio\": \"yen’ etam\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\n144 KŪṬADANTA ṢUTṬA. [D. v. 22.\n\n‘ Atthi kho brāhmaṇa añño yañño imāya ti-vidhāya yañ-\nña-sampadāya solasa-parikkhārāya appatṭhataro ca appa-\nsamārabbhataro ca mahapphalataro ca mahánisaṃsataro\ncãtī.\n\n‘ Katamo pana so bho Gotama yañño imāya ti-vidhāya\nyañña-sampadāya solasa-parikkhārãya appatṭhataro ca\npanītataro ca appa-samārabbhataro ca mahapphalataro ca\nmahánisaṃsataro cāti ?’\n\n‘Yāni kho tāni brāhmaṇa nicea-dānāni anukūla ⁴-yaññāni\nṣīlavante pabbajite uddissa dīyantī, ayaṃ kho brāhmaṇa.\nyañño imāya ṭi-vidhāya yañña-sampadāya soḻaṣa-parikkhā-\nrāya appatṭhataro ca appa-samārabbhataro ca mahap-\nphalataro ca mahánisaṃsataro cáti.’ ṈḶ\n\n28. ‘ Ko nu kho bho Gotama hetu ko paceayo yena tam\nnicca-dáānaṃ anukūla-yaññaṃ imāya ti-vidhāya yañña-\nsampadāya solasa-parikkhārāya appaṭṭhatarañ ca appa-\nsamārabbhatarañ ca mahapphalatarañ ca mahánisaṃsata-\nrañ cti ?’\n\n‘Na kho brāhmaṇa evarūpaṃ yaññaṃ upasaṃkamanti\narahanto vā arahanta-maggaṃ vā samāpannā. Tam kisṇa.\nhetu? Dissanti h’ettha brāhmanṇa daṇḍappahārā pi galag-\ngahā pi. Tasmā evarūpaṃ yaññaṃ na upasaṃkamanti\narahanto vā arahanta-maggaṃm vā samāpannā. Yāni kho.\npana tānī nicea-dānãni anukūla-yaññáni sīlavante pabbajite\n\nʼ uddissa dīyanti, evarūpaṃ kho brāhmaṇa yaññaṃ upa-\nsaṃkamanti arahanto vā arahanta-maggaṃ vā samāpannā.\nTamṃ kiṣsa hetu? Na h’ettha brāhmaṇa dissanti daṇḍap-\npahārā pi galaggahā pi. Tasmā evarūpam yaññaṃ uūpa-\nsaṃkamantīi arahanto vā arahanta-maggaṃ vā samāpannā.\nAyaṃ kho brāhmaṇa hetu ayaṃ paccayo yen’ etam nicea-\ndānaṃ anukūla-yaññaṃ imāya ṭi-vidhāya yañña-sampadāya\nṣoḻasa-parikkhārāya appatṭhatarañ ca appa-samārabbhata-\nrañ ca mahapphaḹlatarañ ca mahánisaṃsatarañ cátīi.’\n\n24. ‘ Atthi pana bho Gotama añño yañño imāya ca ti-\nvidhāya yañña-sampadāya solasa-parikkhārāya iminā ca\nnicca-dāãnena anukūla-yaññena appatthataro ca appa-samā-\n\n1 geitn BP ganykūḻa (Sum. anukula).\n\n\nPASAJE DE REFERENCIA:\nṇa dissanti daṇḍap-\npahārā pi galaggahā pi. Tasmā evarūpaṃ yaññaṃ upa-\nsaṅkamanti arahanto vā arahanta-maggaṃ vā samāpannā.\nAyaṃ kho brāhmaṇa hetu ayaṃ paccayo ⟦yen’ etaṃ⟧ nicca-\ndānaṃ anukūla-yaññaṃ imāya ti-vidhāya yañña-sampadāya\nsoḷasa-parikkhārāya appaṭṭhatarañ ca appa-samārabbhata-\nrañ ca mahapphalatarañ ca mahānisaṃsatarañ",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:22:56"
+ },
+ "147|‘Katamo so bho Gotama yañño imāya ca ti-vidhāya\nyañña-sampadāya soḷasa-parikkhārāya iminā ca nicca-\ndānena anukūla-yaññena iminā ca vihāra-dānena imehi ca\n⟦saraṇāgamanehi⟧ imehi ca sikkhā-padehi appaṭṭhataro ca\nappa-samārabbhataro ca mahapphalataro ca mahānisaṃsa-\ntaro cāti?'\n‘Idha brāhmaṇa Tathāgato loke uppajjati arahaṃ\nsammāsa": {
+  "respuesta": {
+   "fragmento": "‘Katamo so bho Gotama yañño imāya ca ṭi-vidhāya\nyañña-ṣampadāya soḻasa-parikkhārāya iminā ca nicca-\ndānena anukūla-yaññena iīiminā ca vihāra-dānena imehi ca\nṣaraṇáñgamanehi imehi ca sikkhā-padehi appatthataro ca\n.appa-Bamārabbhataro ca mahapphalataro ca mahãnisamsa-\ntaro cāṭi ?’\n‘Idha brāhmaṇa Tathāgato loke uppajjati araham\nsammāṣambuddho",
+   "en_el_sitio": "ṣaraṇáñgamanehi"
+  },
+  "crudo": "{\"fragmento\": \"‘Katamo so bho Gotama yañño imāya ca ṭi-vidhāya\\nyañña-ṣampadāya soḻasa-parikkhārāya iminā ca nicca-\\ndānena anukūla-yaññena iīiminā ca vihāra-dānena imehi ca\\nṣaraṇáñgamanehi imehi ca sikkhā-padehi appatthataro ca\\n.appa-Bamārabbhataro ca mahapphalataro ca mahãnisamsa-\\ntaro cāṭi ?’\\n‘Idha brāhmaṇa Tathāgato loke uppajjati araham\\nsammāṣambuddho\", \"en_el_sitio\": \"ṣaraṇáñgamanehi\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\nD. v. 28] WHAT I8 BETTER THAN SACRIFICE ? 147\n\n‘Katamo so bho Gotama yañño imāya ca ṭi-vidhāya\nyañña-ṣampadāya soḻasa-parikkhārāya iminā ca nicca-\ndānena anukūla-yaññena iīiminā ca vihāra-dānena imehi ca\nṣaraṇáñgamanehi imehi ca sikkhā-padehi appatthataro ca\n.appa-Bamārabbhataro ca mahapphalataro ca mahãnisamsa-\ntaro cāṭi ?’\n\n‘Idha brāhmaṇa Tathāgato loke uppajjati araham\nsammāṣambuddho . . . yathā Śāmañña-phale evam yvit-\nkhāretabbaṃ . . . pe. . . . Evaṃ kho brāhmaṇa bhikkhu\nṣīla-sampanno hoti.\n\n. . . pē . . . paṭhamajjhānaṃ upasampajja viharatī.\nAyaṃ kho brāhmaṇa yañño purimehi yaññehi appatthataro\n.ca appa-samārabbhataro ca, mahapphalataro ca mahánisam-\nBataro ca.\n\n.. . pē . . . dutiyajhānam . . . tatiyajjhānam . . .\ncatutthajjhānaṃ upasampajja viharaṭī. Ayam pi kho\nbrāhmaṇa yañño purimehi yaññehi appatthataro ca appa-\nsamārabbhataro cea mahapphalataro ca mahánisaṃsataro ca.\n\n. . . pē . . . ñāna-dasṣanāya cittaṃ abhinīharati abhi-\nninnāmeti. Ayam pi kho brāhmaṇa yañño purimehi\n.yaññehi appatthataro ca appa-samārabbhataro ca mahap-\nphalataro ca mahãánisamṃsataro ca.\n\n. . . p⁰ . . . ‘“náparam itfhaṭtāyátī”’ pajānāti. Ayam kho\nbrāhmanṇa yañño purimoehi yaññehi appatthataro ca appa-\n.Bamārabbhataro ca mahapphaḹlataro ca mahánisaṃsataro\nca. Imāya ca brāhmaṇa yañña-sampadāya aññā yañña-\nsampadā uttarītarā vā paṇītatarā vā nʼ atthītiī.\n\n28. Evamṃ vutte Kūṭadanto brāhmaṇo Bhagavantam etad\n.avoca : ‘ Abhikkantaṃ bho Gotama, abhikkantam bho\nGotama. Seyyathā pi bho Gotama nikkujjitaṃ vā ukkuj-\n.jēyya, paticchannaṃ vā vivareyya, mūlhassa vā maggam\náceikkheyya, andha-kāre vā tela-pajjotaṃ dhāreyya : ‘⁶ eak-\nkhumanto rūpāni dakkhintīti,” evam eva ¹ bhotā Gotamena,\naneka-pariyāyena dhammo pakāsito. Esáhaṃ Bhagavan-\ntaṃ Gotamaṃ ṣaraṇaṃ gacchāmi, dhammañ ca bhikkhu-\nsaṃghañ ca, upāsakam maṃ bhavaṃ Gotamo dhāretu\najjatagge pāṇupetaṃ saraṇam • gatam.² Esṣāãhaṃ bho ṟ\n¹ SP⁶¹evam evam (see p. 85 and 109). ² 8™¹ṣaraṇāgataṃ.\n\n\nPASAJE DE REFERENCIA:\n‘Katamo so bho Gotama yañño imāya ca ti-vidhāya\nyañña-sampadāya soḷasa-parikkhārāya iminā ca nicca-\ndānena anukūla-yaññena iminā ca vihāra-dānena imehi ca\n⟦saraṇāgamanehi⟧ imehi ca sikkhā-padehi appaṭṭhataro ca\nappa-samārabbhataro ca mahapphalataro ca mahānisaṃsa-\ntaro cāti?'\n‘Idha brāhmaṇa Tathāgato loke uppajjati arahaṃ\nsammāsa",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:23:01"
+ },
+ "155|thimāya} disāya ubha-\nyaṃsa-bhāvite samādhimhi dibbānaṃ rūpānaṃ dassanāya\npiyā-rūpānaṃ kāmūpasaṃhitānaṃ rajanīyānam, dibbānañ\nca saddānaṃ savanāya piya-rūpānaṃ ⟦kāmūpāsamhitāṇaṃ⟧\nrajanīyānaṃ, puratthimāya disāya dibbāni ca rūpāni pas-\nsati piya-rūpāni kāmūpasaṃhitāni rajanīyāni, dibbāni\nsaddāni suṇāti piya-rūpāni kāmūpasaṃhitāni rajanīy": {
+  "respuesta": {
+   "fragmento": "thimāya disāya ubha-\nyaṃsa-bhāvite samādhimhi dibbānaṃ rūpānaṃ dassanāya\npiyā-rūpānaṃ kāmfpasaṃhitānaṃ rajanīyānam, dibbānañ\nca saddānaṃ savanāya piya-rūpānaṃ kāmfpasaṃhitānaṃ\nrajanīyānaṃ, puratthimāya disāya dibbāni ca rūpāni pas-\nsati piya-rūpāni kāmũúpasamhitãni rajanīyāni, dibbāni\nsaddāni ṣuṇāti piya-rūpāni kāmfpasaṃhitāni rajanīy",
+   "en_el_sitio": "kāmfpasaṃhitānaṃ"
+  },
+  "crudo": "{\"fragmento\": \"thimāya disāya ubha-\\nyaṃsa-bhāvite samādhimhi dibbānaṃ rūpānaṃ dassanāya\\npiyā-rūpānaṃ kāmfpasaṃhitānaṃ rajanīyānam, dibbānañ\\nca saddānaṃ savanāya piya-rūpānaṃ kāmfpasaṃhitānaṃ\\nrajanīyānaṃ, puratthimāya disāya dibbāni ca rūpāni pas-\\nsati piya-rūpāni kāmũúpasamhitãni rajanīyāni, dibbāni\\nsaddāni ṣuṇāti piya-rūpāni kāmfpasaṃhitāni rajanīy\", \"en_el_sitio\": \"kāmfpasaṃhitānaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\nD. vi. 12] NOT HEARING HEAVENLY SOUNDS. 155.\ndibbāánaṃ saddánam savanāya piya-rūpãnaṃ kām(pasaṃ-\nhitānaṃ rajanīyãānam. So pūratthimāya disāya ubha-\n.yamsa-bhāvite samādhimhi dibbānaṃ rūpānaṃ dassanāya.\npiyā-rūpánam kãmfpasaṃhitáãnaṃ rajanīyãnam, dibbãnaiR\nca saddānaṃ ṣavanāya piya-rūpánaṃ kām(pãsamhitáãnaṃ\nrajanīyānaṃ, puratthimāya disāya dibbāni ca rūpāni pas-\nsati piya-rūpāni kāmũúpasamhitãni rajanīyāni, dibbāni\nsaddāni ṣuṇāti piya-rūpāni kāmfpasaṃhitāni rajanīyāni.\nTam kissa hetu? Evaṃ h’efaṃ Mahāli hoti bhikkhuno\npuratthimāya disāya ubhayaṃsa-bhāvīte samādhimhi dib-\nbānaṃ saddānaṃ dassanāya piya-rūpānaṃ kām(ipasamṃ-\nhitānaṃ rajanīyānaṃ, dibbānañ ca saddánam sBavanãya\npiya-rūpānaṃ kāmpasaṃhitānaṃ rajanīyãnam.\n\nÚ 11. ‘ Puna ca paraṃm Mahāli bhikkhuno dakkhināya\ndiīsāya . . . pe . . . pacchimāya disāya . . . nttarāya\ndisāya . . . uddbam adho tiriyam ubhayaṃsa-bhāvito\nsamādhi hoti dibbānañ ca rūpānaṃ dassBenāya piya-\nrūpānam kamôpasaṃhitānaṃ rajanīyūnam, dibbānañ ca\nṣaddānam sṣavanāya piya-rūpānaṃ kāmúpasaṃhitānaṃ\n\n.rajanīyãnaṃ. Šo uddham adho tiriyaṃ ubhayaṃsa-bhāvite\nsamādhimhi dibbãnañ ca rupãnam dassanãya piya-rūpãnaṃ\nkāṃôúpasamhitānaṃ rajanīyānaṃ, dibbãnañ ca saddãnam\nBavanāya piya-rūpānaṃ kāmpasaṃhitānaṃ rajanīyānam,\nuddham adho tiriyaṃ dibbāni rūpāni passati piya-rūpāni\nkāmūpasamhitāni rajanīyāniī, dibbāni ca saddāni suṇāti\npiya-rūpāni kāmúpasamṃhitāni rajanīyãnī. Tam kissa\nhetu? Evaṃ h’etaṃm Mahāli hoti bhikkhuno uddham adho\nṭīriyaṃ ubhayaṃsa-bhāvite Bamādhimhi dibbānañ ḥca\nrūpánaṃ dassanāya piya-rūpānaṃ kām(pasaṃhitānaṃ\nrajanīyãnaṃ, dibbānañ ca saddānaṃ savanāya piya-rūpā-\nnam kāmpasaṃhitãānaṃ rajanīyãnam.\n\n‘ Ayaṃ kho Mahāli hetu, ayaṃ paccayo, yena santān”\neva Sunakkhatto Licchavi-putto dibbāni saddāni nãsṣosi\npiya-rūpāni kámfipasaṃmhitāni rajanīyāni, no aṣantānīti.’\n\n12. ‘ Etāsaṃ nūna bhante samādhi-bhāvanānam sac-\nchikiriyā-hetu bhikkhū Bhagavati brahmacariyaṃ caran-\nṭīti?ʼ\n\n‘Na kho Mahāli etāsaṃ samādhi-bhāvanāṉnaṃ sBacchikiri-\n\n\nPASAJE DE REFERENCIA:\nthimāya} disāya ubha-\nyaṃsa-bhāvite samādhimhi dibbānaṃ rūpānaṃ dassanāya\npiyā-rūpānaṃ kāmūpasaṃhitānaṃ rajanīyānam, dibbānañ\nca saddānaṃ savanāya piya-rūpānaṃ ⟦kāmūpāsamhitāṇaṃ⟧\nrajanīyānaṃ, puratthimāya disāya dibbāni ca rūpāni pas-\nsati piya-rūpāni kāmūpasaṃhitāni rajanīyāni, dibbāni\nsaddāni suṇāti piya-rūpāni kāmūpasaṃhitāni rajanīy",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:23:07"
+ },
+ "183|aṭigha-saññānaṃ atthagamā\nnānatta-saññānaṃ amanasi-kārā \"ananto ākāso ti\" ākāsān-\nañcāyatanaṃ upasampajja viharati.5 Tassa yā purimā rūpa-\nsaññā sā nirujjhati. ⟦ākāsānañcāyatanasukhasukhumasaccasaññā⟧ tasmiṃ samaye hoti, ākāsānañcāyatana-\nsukhuma-sacca-saññī yeva tasmiṃ samaye hoti. Evam\npi sikkhā ekā saññā uppajjanti, sikkhā ekā saññā niruj-\njhanti. Ayaṃ si": {
+  "respuesta": {
+   "fragmento": "Tasṣa yā purimā rūpa-\n\n. ṣaññā ṣā nirujjhaṭī. Ākāsānañcáyatana-ṣukha-sukhuma-\nṣacca-seññā tasmiṃ B8amaye hoti, ākāṣānañcáyatana-\nsukhuma-ṣacca-ṣaññī yeva tasmiṃ ṣBamaye hoti. Evam\npi sBikkhā ekā ṣaññā uppajjantī, sikkhā ekā ṣaññā niruj-\njhanti. Ayam sikkhā’ ti Bhagavā avoca.",
+   "en_el_sitio": "Ākāsānañcáyatana-ṣukha-sukhuma-\nṣacca-seññā"
+  },
+  "crudo": "{\"fragmento\": \"Tasṣa yā purimā rūpa-\\n\\n. ṣaññā ṣā nirujjhaṭī. Ākāsānañcáyatana-ṣukha-sukhuma-\\nṣacca-seññā tasmiṃ B8amaye hoti, ākāṣānañcáyatana-\\nsukhuma-ṣacca-ṣaññī yeva tasmiṃ ṣBamaye hoti. Evam\\npi sBikkhā ekā ṣaññā uppajjantī, sikkhā ekā ṣaññā niruj-\\njhanti. Ayam sikkhā’ ti Bhagavā avoca.\", \"en_el_sitio\": \"Ākāsānañcáyatana-ṣukha-sukhuma-\\nṣacca-seññā\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\nD. ix. 15] ṬHE RIGHIT TRAINIṆG. 183\nhotī, samādhija-pītisukha-ṣukhuma-ṣaceca-ṇaññī yeva ṭaṣmiṃ\nṣamaye hoti. Evam pi sikkhā ekā saññā uppajjanti,\nṣikkhā eḵā ṣaññā nirujjhantī. Ayaṃ sikkhā ti’ Bhagavā\navoca.\n\n. 12. ¹“ Puna ca param Poṭṭhapāda bhikkhu pītiyā ca\nvirāgā upekhako ³ ca viharatīi sato ca sampajāno, sukhañ ca\nkāyena patisaṃvedeti yan tam ariyā ācikkhanti : ‘“ Ūpe-\nkhako ṣatimā ṣukha-vihārī ti,” tatiyajjhānaṃ .upasampajja\nviharatī. Taṣṣa yãā purimā samādhijaṃ pīti-pukham ṣuk-\nhuma-sacca-ṣaññā ṣā nirujjhatī. UŪpekhā-ṣukha-sukhuma-\nṣacca-ṣaññā tasmiṃ samaye hoti, upekhā-ṣukha-ṣukhuma-\nṣacca-ṣaññī yeva tasmiṃ samaye hoti. Evam pi sikkhā\nekā ṣaññā uppajjantī, sikkhā ekā ṣaññā nirujjhanti. Ayamṃ\nṣikkhā.ʼ ṭi Bhagavā avoca.\n\n18. ³ ʻ Puna ca paraṃ Poṭṭhapāda bhikkhu sukhassa ca\npahānā dukkhassa ca pahānā pubb” eva somanassa-domanas-\nṣānaṃ aṭthagamā adukkham asukham upekhā-ṣaṭi-pāriṣud-\ndhiṃ eatutthajjhānaṃ upasampajja viharatī. Tagsa yā purimā\nupekhā-sukha-ṣukhuma-ṣacca-ṣaññā 8ā nirujjhaṭi, Aduk-\nkham-aṣukha-sukhuma-ṣacca-ṣaññā ṭasmiṃm samaye hotī,\nadukkham-asukha-sukhuma-Bacca-aññī yeva tasmiṃ sam-\naye hoti. Evam pi sikkhā ekā saññā uppajjatī, sikkhā ekā\nsaññā ’nirujjhatīi. Ayam sikkhā’ ṭi Bhagavā avoca.\n\n14. ‘ Puna ca param Potthapāda bhikkhu sabbaṣo rūpa-\nBaññánam sBamatikkamā ⁴ paṭigha-ṣaññāánaṃ aṭthagamā̃\nnánaṭtta-saññānam amanasi-kārā ʻ⁶ ananto ākāso tī ʼ ākāsān-\nañcáyatanam upasampajja viharati. Tasṣa yā purimā rūpa-\n\n. ṣaññā ṣā nirujjhaṭī. Ākāsānañcáyatana-ṣukha-sukhuma-\nṣacca-seññā tasmiṃ B8amaye hoti, ākāṣānañcáyatana-\nsukhuma-ṣacca-ṣaññī yeva tasmiṃ ṣBamaye hoti. Evam\npi sBikkhā ekā ṣaññā uppajjantī, sikkhā ekā ṣaññā niruj-\njhanti. Ayam sikkhā’ ti Bhagavā avoca.\n\n15. ‘ Puna ca paraṃ Poṭṭhapāda bhikkhu sabbaso ākāsān-\n\n1 Cp. D. ii. 79. ² BB upekkhako and 30 always.\n\nš Cp. D. ii. 81.\n\n¹ BB samatikkamma, as in §§ 15, 16 ; but see M.P.S. p. 80.\n\n⁸ See D. i. 8, 18-15.\n\n\nPASAJE DE REFERENCIA:\naṭigha-saññānaṃ atthagamā\nnānatta-saññānaṃ amanasi-kārā \"ananto ākāso ti\" ākāsān-\nañcāyatanaṃ upasampajja viharati.5 Tassa yā purimā rūpa-\nsaññā sā nirujjhati. ⟦ākāsānañcāyatanasukhasukhumasaccasaññā⟧ tasmiṃ samaye hoti, ākāsānañcāyatana-\nsukhuma-sacca-saññī yeva tasmiṃ samaye hoti. Evam\npi sikkhā ekā saññā uppajjanti, sikkhā ekā saññā niruj-\njhanti. Ayaṃ si",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:23:12"
+ },
+ "200|ītam addhānaṃ na tvaṃ na ahosi, bhavissasi tvaṃ\nanāgatam addhānaṃ, na tvaṃ na bhavissasi, atthi tvaṃ\netarahi, na tvaṃ n' atthīti?\" evaṃ puṭṭho ahaṃ bhante\nevaṃ ⟦vyākareyyaṃ ahos’ ahaṃ⟧ atītam addhānaṃ\nnāham nāhosiṃ, bhavissām' ahaṃ{2} anāgatam addhānam\nnāhaṃ {na} bhavissāmi, atthāhaṃ etarahi nāhaṃ {n' atthīti.}\"\nEvaṃ puṭṭho ahaṃ bhante evaṃ v": {
+  "respuesta": {
+   "fragmento": "puttho ahaṃ bhante\n\nḶ. evaṃ vyākareyyaṃ ⁴ : ‘‘ Ahos’ abaṃ aṭītam addhānaṃ",
+   "en_el_sitio": "vyākareyyaṃ ⁴ : ‘‘ Ahos’ abaṃ"
+  },
+  "crudo": "{\"fragmento\": \"puttho ahaṃ bhante\\n\\nḶ. evaṃ vyākareyyaṃ ⁴ : ‘‘ Ahos’ abaṃ aṭītam addhānaṃ\", \"en_el_sitio\": \"vyākareyyaṃ ⁴ : ‘‘ Ahos’ abaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\n200 POṬṬHAPĀDA SUTTA. [D. ix. 49\nkhaṃm gacehati, na arūpo atta-paṭilābho tī saṅkham gacchati,\noḷāriko atta-paṭilābho ṭveva tasmim samaye’ sankhaṃ\ngacchati. Yasmim Citta samaye manomayo atta-patilābho\nhoti, n¹eva tasmiṃ ṣBamaye olāriko atta-patilābho ti\nsaṅkhaṃ gacchati, na arūpo atta-patilābho ti saṅkhaṃ\ngacchati, manomayo atta-patilābho tveva tasmim samaye\nṣsaṅkhaṃ gacchaṭi. Yasmiṃ Citta samaye arūpo atta-\npatṭilābho hoti, n⁹ eva tasmiṃ samaye oḷāriko aṭta-paṭilābho\nṭi saṅkhaṃ gacchati, na manomayo atta-patilābho ti\nsaṅkhaṃ gacchatī, arūpo atta-paṭilābho tveva tasmiṃ\nsamaye saṅkhaṃ gacchatī. Sace taṃ Citla evam pue-\ncheyyum : “ Ahosi tvam atītam addhānaṃ, na tvam na\nahosi, bhavisṣasi tvaṃ anāgatam addhānaṃ, na tvaṃ na\nbhaviṣsasī, aṭthi tvaṃ etarahi, na tvaṃ n’ʼatthīti ?”, evamṃ\nputtho tvam Citta kin ti vyākareyyāsītī ?’\n\n‘ Šace maṃ bhante evam pucecheyyuṃ : ‘‘ Ahosi tvamṃm\naṭīfam addhāãnaṃ na tvaṃ na ahosi, bhavisṣasi tvam\nanāgatam addhānamṃ, na tvaṃ na bhaviṣṣasī, atthi tvaṃ\n.etarahi, na tvaṃ nʼ atthīti ?” evaṃ puttho ahaṃ bhante\n\nḶ. evaṃ vyākareyyaṃ ⁴ : ‘‘ Ahos’ abaṃ aṭītam addhānaṃ\nnáham náhoṣim, bhavissám’ʼ ahaṃ ² anāgatam addhánam\nnáhaṃ nṇa bhavissãmi, attháham etarahi náham n’ aṭṭhīti?”\nEvam putṭho ahaṃ bhante evam vyākareyyan ti.’ ⁸\n\n50. ‘ Šace pana taṃ ⁴ Citta evam puceheyyum : “‘ Yo te\nahosi atīto atta-paṭilābho, sveva ⁸ te atta-paṭilābho sacco,\nmogho anāgato mogho paccuppanno ? Yo vā ⁶ te bhavis-\nsati anãgato atta-patilābho, sveva te atta-paṭilābho sacco,\nmogho anāgato mogho paccuppanno ? Yo va te etarahi\n\nḶ. paccuppanno atta-patilābho, sveva te atta-paṭilābho saeco,\nmogho atīto mogho anāgato ti ?”, evaṃ puṭtho tvaṃ\nCitta kin ti vyākareyyāsīti ?’ ʼ̃\n‘ Šace pana mamṃ ⁷ bhante evam puccheyyum : . ⁶⁶ Yo te\nŠÉ 1 BB ⁰yumṃ. ² SS bhavissáhamṃ.\n\n³ SS vyākareyyaṃ ; BB byākareyyaṉ tī. ⁴ SS evamṃ.\n\n⁸ 8⁴ ṣo ca ; Š⁶ so ca va, (here only) ; S² so eʼeva ; BB 5ṣ0 va\nthrough this paragraph, so ca through the neat.\n\n⁶ BB omit vā (six times). ¹ S8S omit.\n\n\nPASAJE DE REFERENCIA:\nītam addhānaṃ na tvaṃ na ahosi, bhavissasi tvaṃ\nanāgatam addhānaṃ, na tvaṃ na bhavissasi, atthi tvaṃ\netarahi, na tvaṃ n' atthīti?\" evaṃ puṭṭho ahaṃ bhante\nevaṃ ⟦vyākareyyaṃ ahos’ ahaṃ⟧ atītam addhānaṃ\nnāham nāhosiṃ, bhavissām' ahaṃ{2} anāgatam addhānam\nnāhaṃ {na} bhavissāmi, atthāhaṃ etarahi nāhaṃ {n' atthīti.}\"\nEvaṃ puṭṭho ahaṃ bhante evaṃ v",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:23:17"
+ },
+ "248|gahassa Brahmuno sahavyūpagā bhavissantīti -- n' etaṃ\nṭhānaṃ vijjatīti.\n35. ‘Iti kira Vāseṭṭha savera-cittā tevijjā brāhmaṇā,\navera-citto Brahmā . . . pe . . . ⟦savyāpajjhacittā⟧ tevijjā\nbrāhmaṇā, avyāpajjha-citto Brahmā . . . pe . . . saṃ-\nkiliṭṭha-cittā tevijjā brāhmaṇā, asaṃkiliṭṭha-citto Brahmā\n. . . pe . . . avasavattī tevijjā brāh": {
+  "respuesta": {
+   "fragmento": "gahassa Brahmuno sBahavyNpagā bhavissantiti— n’ etam\nthānam vijjatīti.\n\n85. ‘Iti kira Vāsettha savera-cittā tevijjā brāhmanā,\navera-citto Brahmā . . . pe . . .",
+   "en_el_sitio": "Bavyāpajjha-cittā"
+  },
+  "crudo": "{\"fragmento\": \"gahassa Brahmuno sBahavyNpagā bhavissantiti— n’ etam\\nthānam vijjatīti.\\n\\n85. ‘Iti kira Vāsettha savera-cittā tevijjā brāhmanā,\\navera-citto Brahmā . . . pe . . .\", \"en_el_sitio\": \"Bavyāpajjha-cittā\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\n248 TṬEVIJJA ŚUTTA. [D. xiīi. 84\ngahassa Brahmuno sBahavyNpagā bhavissantiti— n’ etam\nthānam vijjatīti.\n\n85. ‘Iti kira Vāsettha savera-cittā tevijjā brāhmanā,\navera-citto Brahmā . . . pe . . . Bavyāpajjha-cittā tevijjā\nbrāhmanā, avyāpajjha-citto Brahmā . . . pe . . . ṣaṃ-\nkilittha-cittā tevijjā brāhmaṇā, abaṃkilitṭha-citto Brahmā\n. +. . pē . . . avaṣavattī tevijjā brāhmaṇā, vaṣayattī Brah-\nmā. Api nu kho avasavattīnaṃ tevijjānaṃ brāhmaṇānam\nvaṣavatṭiDā Brahmunā saddhiṃ saṃsandati sametīti ’ ?\n\n‘No hʼ idaṃ bho Gotama.’\n\n86. ‘ Sādhu Vāseṭṭha. Te vata Vāṣeṭtha avasavattī\ntevijjā brāhmaṇā kāyasṣa bhedā param maraṇā vaṣavattiṣṣa ⁴\nBrahmuno sahavyúpagā bhaviīassantīti—n’ etaṃ ṭhānaṃ\nvijjatī. Idha kho panṉa ² Vāseṭṭha tevijjā brāhmaṇā āṣīditvā ³\nsamsīdanti samsīditvā⁴ visādaṃ vā pāpunanti ⁸ sukkha-\ntaraṃ ⁶ maññe patarantī. Tasmā idaṃ tevijjānaṃ brāhma-\nṉānaṃ ṭevījjā-īriṇaṉn ti pi vuceati, tevijjā-vipiṉnaṉn ti pi\nvuccati, tevijjā-vyasaṉan ti pī vuccatītī.’ ⁷\n\n87. Evaṃ vutte Vāsetṭho māṇavo Bhagavantam eṭad\navoca : ‘ Šutaṃ m’etaṃ ⁸ bho Gotama : ‘‘ Samaṇo Gotamo\nBrahmānam sahavyatāya maggam jānātītī.”\n\n‘Taṇ kim maññasi Vāseṭtha ? Āsanne ito Manasāka-\nṭaṃ, na yito ⁹ dūre Manasākaṭan ti ?’\n\n‘Evam bho Gotama āsanne ito Manasākataṃ, na yito\ndūre Manasākaṭan ti.\n\n‘Taṃ kim maññasi Vāsetṭha ? Idh’ asṣa puriso Manasā-\nkaṭe jāto vaddho.¹⁰ Tam enaṃm Manasākaṭato tāvad eva\n\n1 SS Vaṣavatṭi- (as B² at xi. 79). ² B¹ adds te. É\n\n³ BB ādisiṭvā. * SS ṣasīdantīi sasīditvā.\n\n⁸ B visāraṃ pāpuṇanti ; BP visattam vā pāpuṇantī. .\n\n⁶ BB sukkha-taraṇam.\n\n¹ All seven MSS. tevijjā-, and vuccanti, three times ; S8\nitinan ; B* irinan ; BP iriṇaṃ ; S⁰ vijiṉan ; B² vivadan ;\nBP yivanam.\n\n⁸ B² ṣutam etam (and so in § 89). BP=SS.\n\n⁹ BB na ito twice.\n\nt⁰ B² jāta-saṃvaddho ; BP jāta-saṃvateddho.\n\n\nPASAJE DE REFERENCIA:\ngahassa Brahmuno sahavyūpagā bhavissantīti -- n' etaṃ\nṭhānaṃ vijjatīti.\n35. ‘Iti kira Vāseṭṭha savera-cittā tevijjā brāhmaṇā,\navera-citto Brahmā . . . pe . . . ⟦savyāpajjhacittā⟧ tevijjā\nbrāhmaṇā, avyāpajjha-citto Brahmā . . . pe . . . saṃ-\nkiliṭṭha-cittā tevijjā brāhmaṇā, asaṃkiliṭṭha-citto Brahmā\n. . . pe . . . avasavattī tevijjā brāh",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:23:22"
+ },
+ "249|itattaṃ vā vitthāyitattaṃ vā, no tveva Tathāgatassa\nBrahma-loke vā Brahmaloka-gāminiyā vā paṭipadāya puṭ-\nṭhassa dandhāyitattaṃ vā vitthāyitattaṃ vā. Brahmānaṃ\n⟦p’ ahaṃ⟧{6} Vāseṭṭha pajānāmi Brahma-lokañ ca Brahmaloka-\ngāminiñ ca paṭipadaṃ, yathā paṭipanno ca Brahma-lokaṃ\nuppanno{7} tañ ca pajānāmīti.'\n39. Evaṃ vutte Vāseṭṭho m": {
+  "respuesta": {
+   "fragmento": "itattaṃ vā vitṭhāyitattaṃ vā, no tveva Tathāgatassa\nBrahma-loke vā Brahmaloka-gāminiyā vā paṭipadāya put-\nṭthaasa dandhāyitattaṃ vā viṭthāyitattaṃ vā. Brahmānam\npʼ ahaṃ ⁶ Vāseṭṭha pajānāmi Brahma-lokañ ca Brahmaloka-\ngāminiñ ca patipadam, yathā patipanno ca Brahma-lokam\nuppanno ⁷ tañ ca pajānāmīti.’\n89. Evamṃ vutte Vāseṭṭho m",
+   "en_el_sitio": "pʼ ahaṃ"
+  },
+  "crudo": "{\"fragmento\": \"itattaṃ vā vitṭhāyitattaṃ vā, no tveva Tathāgatassa\\nBrahma-loke vā Brahmaloka-gāminiyā vā paṭipadāya put-\\nṭthaasa dandhāyitattaṃ vā viṭthāyitattaṃ vā. Brahmānam\\npʼ ahaṃ ⁶ Vāseṭṭha pajānāmi Brahma-lokañ ca Brahmaloka-\\ngāminiñ ca patipadam, yathā patipanno ca Brahma-lokam\\nuppanno ⁷ tañ ca pajānāmīti.’\\n89. Evamṃ vutte Vāseṭṭho m\", \"en_el_sitio\": \"pʼ ahaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el texto que un OCR leyó en una página impresa de la Pali Text Society, y un pasaje de referencia de esa misma página tomado de una copia digital, con una palabra o grupo de palabras entre ⟦ y ⟧. Tu tarea es SEÑALAR, no corregir: copia del texto del OCR, carácter por carácter y tal como está (con sus errores, saltos de línea, guiones, números de nota y diacríticos), el fragmento que corresponde al pasaje de referencia, y aparte lo que el OCR trae exactamente en el lugar de lo marcado entre ⟦ ⟧. No normalices nada: la PTS antigua escribe a veces la vocal larga con circunflejo (â, î, û) en vez de macrón (ā, ī, ū); copia el que traiga el OCR. Si el pasaje no está en el texto del OCR, devuelve cadenas vacías. Responde solo JSON: {\"fragmento\": \"...\", \"en_el_sitio\": \"...\"}.",
+  "pregunta": "TEXTO DEL OCR:\nD. xiii. 40] THE BUDDHA’8§ ENOWLEDGE. 249\navassataṃ ¹ Manasākatassa maggaṃ puccheyyum.² Siyā\nnu kho Vāsetṭha tassa purisassa Manasākate jāta-vad-\ndhassa ³ Manasākatassa maggam putṭhassa dandhāyitattam\nvā vītṭhāyitattaṃ vā ṭi ?’\n\n‘No hʼ idam bho Gotama. Tam kisṣsa hetu? Asu hi\nbho Gotama puriso Manasākate jāto vaddho,⁴ tassa ṣsabbān’ ṈÑ\neva Manasākaṭassa maggāni suviditānītī.’\n\n88. ‘ Siyā kho Vāsettha tassa purisassa Manasākaṭe\njāta-vaddhaṣsa⁸ Manasākaṭasṣa maggam putthaṣea dan-\ndhāyitattaṃ vā vitṭhāyitattaṃ vā, no tveva Tathāgatassa\nBrahma-loke vā Brahmaloka-gāminiyā vā paṭipadāya put-\nṭthaasa dandhāyitattaṃ vā viṭthāyitattaṃ vā. Brahmānam\npʼ ahaṃ ⁶ Vāseṭṭha pajānāmi Brahma-lokañ ca Brahmaloka-\ngāminiñ ca patipadam, yathā patipanno ca Brahma-lokam\nuppanno ⁷ tañ ca pajānāmīti.’\n\n89. Evamṃ vutte Vāseṭtho māṇavo Bhagavantam etad\n\nṈÑ avoca : ‘Šutaṃ mʼ etam bho Gotama : ‘“ Śamaṇo Gotamo\nBrahmānaṃ sahavyatāya maggam desetīitī.” Sādhu no\nbhavaṃ Gotamo Brahmānaṃ sahavyatāya maggaṃm de-\nṣetu, ullumpatu bhavaṃ Gotṭamo Brahmaṇiṃ pajan tī.\n\n‘Tena hi Vāṣsetṭha suṇāhi, sādhukam manasikarohi,\nbhāṣisṣāmśtī.\n\n‘ Evam bho ʼ ti kho Vāseṭtho māṇavo Bhagavato paccas-\nṣoṣi. Bhagavā etad avoca :\n\n40. ‘Idha Vāsetṭha Tathāgato loke uppajjati araham\nṣammā-sambuddho ⁸ vijjā-caraṇa-sampanno sugato loka-\n¹ 8S avasṣamṃ. ² Ṣ⁶² puecheyya ; S⁶ puccheyyā.\n\n⁸ ³ BB jāta-saṃvaddhassa.\n\n⁴ B² jāta-saṃvaddho ; BP jāvata-saṃvaddho.\n\n⁸⁵ BB saṃvaddhassa. ⁶ BB Brahmānañ cãáham’.\n\nT B¹ paṭipaṉnṉo . . . upapanno.\n\n⁸ BB | pa || Yathā Sāmañña-phalaṃ evam vitṭhāretab-\nbam || pa || evam kho Vāseṭha bhikkhu sīla-sampanno hoti ||\npa || Tas⁸s’ ime pañca nīvaraṇe pahīne attani samanupas-\nṣato pāmujjaṃ jāyati, pamuditasṣa pīiti (sic) jāyatī, piti-\nmanassa kāyo paṣssambhaṭī, passaddha-kāyo sukhaṃ vedetī, ʼ̃\nsukhino cittaṃ samādhiyatī. So mettā, etc. (§ 76).\n\n\nPASAJE DE REFERENCIA:\nitattaṃ vā vitthāyitattaṃ vā, no tveva Tathāgatassa\nBrahma-loke vā Brahmaloka-gāminiyā vā paṭipadāya puṭ-\nṭhassa dandhāyitattaṃ vā vitthāyitattaṃ vā. Brahmānaṃ\n⟦p’ ahaṃ⟧{6} Vāseṭṭha pajānāmi Brahma-lokañ ca Brahmaloka-\ngāminiñ ca paṭipadaṃ, yathā paṭipanno ca Brahma-lokaṃ\nuppanno{7} tañ ca pajānāmīti.'\n39. Evaṃ vutte Vāseṭṭho m",
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true
+  },
+  "ocr": "tesseract IAST",
+  "fecha": "2026-11-01T16:23:28"
+ },
+ "imagen|144|pi. Tasmā evarūpaṃ yaññaṃ upa- saṅkamanti arahanto vā arahanta-maggaṃ vā samāpannā. Ayaṃ kho brāhmaṇa hetu ayaṃ paccayo ⟦…⟧ nicca- dānaṃ anukūla-yaññaṃ imāya ti-vidhāya yañña-sampadāya soḷasa-parikkhārāya appaṭṭhatarañ ca appa-samārabbhata- rañ|yenetaṃ": {
+  "respuesta": {
+   "impreso": "yen’ etaṃ",
+   "linea": "Ayam̐ kho brāhmaṇa hetu ayaṃ paccayo yen’ etaṃ nicca-"
+  },
+  "crudo": "{\"impreso\": \"yen’ etaṃ\", \"linea\": \"Ayam̐ kho brāhmaṇa hetu ayaṃ paccayo yen’ etaṃ nicca-\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\npi. Tasmā evarūpaṃ yaññaṃ upa- saṅkamanti arahanto vā arahanta-maggaṃ vā samāpannā. Ayaṃ kho brāhmaṇa hetu ayaṃ paccayo ⟦…⟧ nicca- dānaṃ anukūla-yaññaṃ imāya ti-vidhāya yañña-sampadāya soḷasa-parikkhārāya appaṭṭhatarañ ca appa-samārabbhata- rañ",
+  "recorte": {
+   "caja": [
+    0,
+    1726,
+    1629,
+    2023
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 692,
+   "salida": 40
+  },
+  "fecha": "2026-11-01T16:33:46"
+ },
+ "imagen|155|ādhimhi dibbānaṃ rūpānaṃ dassanāya piyā-rūpānaṃ kāmūpasaṃhitānaṃ rajanīyānam, dibbānañ ca saddānaṃ savanāya piya-rūpānaṃ ⟦…⟧ rajanīyānaṃ, puratthimāya disāya dibbāni ca rūpāni pas- sati piya-rūpāni kāmūpasaṃhitāni rajanīyāni, dibbāni saddāni suṇ|kāmūpāsamhitāṇaṃ": {
+  "respuesta": {
+   "impreso": "kāmūpasaṃhitānaṃ",
+   "linea": "ca saddānaṃ savanāya piya-rūpānaṃ kāmūpasaṃhitānaṃ"
+  },
+  "crudo": "{\"impreso\": \"kāmūpasaṃhitānaṃ\", \"linea\": \"ca saddānaṃ savanāya piya-rūpānaṃ kāmūpasaṃhitānaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nādhimhi dibbānaṃ rūpānaṃ dassanāya piyā-rūpānaṃ kāmūpasaṃhitānaṃ rajanīyānam, dibbānañ ca saddānaṃ savanāya piya-rūpānaṃ ⟦…⟧ rajanīyānaṃ, puratthimāya disāya dibbāni ca rūpāni pas- sati piya-rūpāni kāmūpasaṃhitāni rajanīyāni, dibbāni saddāni suṇ",
+  "recorte": {
+   "caja": [
+    0,
+    342,
+    1629,
+    694
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 741,
+   "salida": 49
+  },
+  "fecha": "2026-11-01T16:33:52"
+ },
+ "imagen|200|asi tvaṃ anāgatam addhānaṃ, na tvaṃ na bhavissasi, atthi tvaṃ etarahi, na tvaṃ n' atthīti?\" evaṃ puṭṭho ahaṃ bhante evaṃ ⟦…⟧ atītam addhānaṃ nāham nāhosiṃ, bhavissām' ahaṃ anāgatam addhānam nāhaṃ {na} bhavissāmi, atthāhaṃ etarahi nāhaṃ {n' atthī|vyākareyyaṃahosahaṃ": {
+  "respuesta": {
+   "impreso": "vyākareyyaṃ",
+   "linea": "evaṃ vyākareyyaṃ 1: \"Ahos' ahaṃ atītam addhānaṃ"
+  },
+  "crudo": "{\"impreso\": \"vyākareyyaṃ\", \"linea\": \"evaṃ vyākareyyaṃ 1: \\\"Ahos' ahaṃ atītam addhānaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nasi tvaṃ anāgatam addhānaṃ, na tvaṃ na bhavissasi, atthi tvaṃ etarahi, na tvaṃ n' atthīti?\" evaṃ puṭṭho ahaṃ bhante evaṃ ⟦…⟧ atītam addhānaṃ nāham nāhosiṃ, bhavissām' ahaṃ anāgatam addhānam nāhaṃ {na} bhavissāmi, atthāhaṃ etarahi nāhaṃ {n' atthī",
+  "recorte": {
+   "caja": [
+    0,
+    1154,
+    1629,
+    1471
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 695,
+   "salida": 47
+  },
+  "fecha": "2026-11-01T16:33:57"
+ },
+ "imagen|115|bho samaṇo Gotamo ubhato sujāto mātito ca pitito ca saṃsuddha-gahaṇiko yāva sattamā pitāmahā-yugā akkhitto anupakkuṭṭho ⟦…⟧ iminā p' aṅgena na arahati so bhavaṃ Gotamo amhākaṃ dassanāya upasaṃkamituṃ, atha kho mayam eva arahāma taṃ bhavantaṃ Go|jātivadena": {
+  "respuesta": {
+   "impreso": "jāti-vadena,",
+   "linea": "anupakkuṭṭho jāti-vadena, iminā p'aṅgena na arahati so"
+  },
+  "crudo": "{\"impreso\": \"jāti-vadena,\", \"linea\": \"anupakkuṭṭho jāti-vadena, iminā p'aṅgena na arahati so\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nbho samaṇo Gotamo ubhato sujāto mātito ca pitito ca saṃsuddha-gahaṇiko yāva sattamā pitāmahā-yugā akkhitto anupakkuṭṭho ⟦…⟧ iminā p' aṅgena na arahati so bhavaṃ Gotamo amhākaṃ dassanāya upasaṃkamituṃ, atha kho mayam eva arahāma taṃ bhavantaṃ Go",
+  "recorte": {
+   "caja": [
+    0,
+    594,
+    1629,
+    909
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 680,
+   "salida": 47
+  },
+  "fecha": "2026-11-01T17:35:51"
+ },
+ "imagen|9|chāna-vijjāya micchājīvena jīvikaṃ kappenti -- seyyathīdaṃ ‘Raññaṃ niyyānaṃ bhavissati, raññaṃ aniyyānaṃ bhavis- sati -- ⟦…⟧ raññaṃ upayānaṃ6 bhavissati, bāhirānaṃ raññaṃ apayānaṃ bhavissati -- {Bāhirānaṃ}|abbhantarānaṃ": {
+  "respuesta": {
+   "impreso": "Abbhantarānaṃ",
+   "linea": "sati — Abbhantarānaṃ raññaṃ upayānaṃ⁶ bhavissati,"
+  },
+  "crudo": "{\"impreso\": \"Abbhantarānaṃ\", \"linea\": \"sati — Abbhantarānaṃ raññaṃ upayānaṃ⁶ bhavissati,\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nchāna-vijjāya micchājīvena jīvikaṃ kappenti -- seyyathīdaṃ ‘Raññaṃ niyyānaṃ bhavissati, raññaṃ aniyyānaṃ bhavis- sati -- ⟦…⟧ raññaṃ upayānaṃ6 bhavissati, bāhirānaṃ raññaṃ apayānaṃ bhavissati -- {Bāhirānaṃ}",
+  "recorte": {
+   "caja": [
+    0,
+    1771,
+    1629,
+    2115
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 716,
+   "salida": 43
+  },
+  "fecha": "2026-11-01T17:36:05"
+ }
+}

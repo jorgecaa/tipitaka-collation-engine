@@ -1,0 +1,118 @@
+# Unit tables
+
+A unit table is the bridge between a project unit and the locators used by each
+edition. This repository includes three:
+
+| File | Rows | Use |
+|---|---|---|
+| `data/units/sn56.json` | 5 | SN 56.11 plus the next four rows |
+| `data/units/tipitaka.json` | 6,995 | complete table; the standalone targets do not use it |
+| `data/units/sn1.json` | 272 | 271 SN I units plus the `SN 12.1` sentinel |
+
+The build copies the selected table to `data/derived/foureditions.json`, the path
+the engine reads.
+
+## Row format
+
+A row follows the Four Editions unit table. Example:
+
+```json
+{
+  "id": "SN 1.1",
+  "pitaka": "Sutta",
+  "book": "SN",
+  "title": "Oghataraṇasuttaṃ",
+  "cst": {
+    "file": "s0301m",
+    "paragraph": "1",
+    "pages": {
+      "myanmar": {"volume": 1, "page": 1},
+      "vri": {"volume": 1, "page": 2},
+      "pts": {"volume": 1, "page": 1},
+      "thai": {"volume": 1, "page": 2}
+    }
+  },
+  "se": {"ref": "(Se) S I 1", "file": "15-Samyutta-1.txt", "lines": "12-34"},
+  "ke": {"ref": "(Kh) 29 1", "file": "29-sn1.txt", "lines": "11-41"},
+  "bjt": {"id": "sn 1. 1. 1. 1.", "file": "sn-1", "page": 2},
+  "sc": {"id": "sn1.1", "link": "https://suttacentral.net/sn1.1/pli/ms"},
+  "sources": ["cst", "sc", "bjt", "se", "pts", "ke"]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | project unit identifier |
+| `title` | Pāli title |
+| `cst` | VRI file, paragraph and page marks |
+| `pts` | PTS citation |
+| `se` | Thai file and line span |
+| `ke` | Cambodian file and line span |
+| `bjt` | Buddha Jayanti file and page |
+| `sc` | SuttaCentral id and link for Mᵉ |
+| `sources` | which editions the row links |
+| `flags` | quality caveats from the source table |
+
+The engine’s readers use the locators directly:
+
+- `cst.file` + `cst.paragraph` → `sources/vri.py`;
+- `se.file` + `se.lines` → `sources/se.py`;
+- `ke.file` + `ke.lines` → `sources/ke.py`;
+- `pts.ref` → `sources/pts.py`;
+- `bjt.file` + `bjt.page` → `sources/bjt.py`;
+- `sc.id` → `sources/ms.py`.
+
+## Flags
+
+Flags are notes about quality. No use of the flags in the table below was found in
+the SN 56.11 and SN I collation code, which reads the locators as they are. The meanings below are only
+those the names state; the table's builder is not part of this repository.
+
+| Flag | Meaning of the name |
+|---|---|
+| `ke:pagina-inferida` | Cambodian page inferred |
+| `ke:parcial` | partial Cambodian coverage |
+| `ke:tramos-unidos` | Cambodian spans joined |
+| `ke:no-confirma` | Cambodian text does not confirm the link |
+| `ke:ausente` | no Cambodian text |
+| `enlace:corregido` | link corrected |
+
+Check the source text before trusting an inferred locator. `duplicada:…` does affect
+the engine (`alignment/collate.py`), and `quarantine` affects `regenerate`.
+
+## Why the extra rows
+
+`collate.texts()` reads the VRI from the unit’s paragraph to the **next unit’s
+paragraph**. The next row bounds the span and the page windows.
+
+- For SN 56.11, the table includes SN 56.12–56.15.
+- For SN I, the table includes all 271 SN I rows and the first SN II row
+  (`SN 12.1`) as a sentinel.
+- The volume loop collates only the first 271 rows; the sentinel is not built.
+
+## Sentinel behaviour
+
+For the last SN I unit, the next row is `SN 12.1` in another VRI file. The
+span logic cannot find a later paragraph in `s0301m`, so it extends to the end of
+the file. The sentinel still bounds the PTS and BJT page windows.
+
+## Adding a unit
+
+1. Add the row with all locators.
+2. Add a following row if the unit needs a bound.
+3. Add the required source files to the corresponding lock.
+4. Run `fetch`, then `build` or the volume target.
+5. Update the expected counts and tests if the new unit is part of a fixed
+   target.
+
+## Adding a volume
+
+1. Create `data/units/<volume>.json` with the volume rows and one sentinel.
+2. Create a lock with `expected_units`, `expected`, `sentinel`, `sample_unit` and
+   sources. `expected` is the count the check enforces (for the volume target, `apparatus`).
+3. Reuse `tipitaka_collation_engine.volume.build()` and point it at the new units and lock, or add a
+   target-specific module.
+4. Keep the sentinel out of the collated count.
+
+The unit table is a scientific input. Do not rewrite locators without checking
+the source text; a wrong locator silently changes the base passage.

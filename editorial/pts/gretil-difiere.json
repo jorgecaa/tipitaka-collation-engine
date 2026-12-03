@@ -1,0 +1,320 @@
+{
+ "que_es": "Palabras en que el cuerpo de la página difiere, en letras, entre los archivos de GRETIL y la base de datos de la PTS (medido el 2026-10-11 con las dos a la vista, antes de dejar la base). Para que Jorge mire qué imprime el libro. «gretil» y «base»: lo que trae cada una; «antes»: las palabras que preceden.",
+ "casos": [
+  {
+   "volumen": "DN II",
+   "pagina": 20,
+   "gretil": "",
+   "base": "pad",
+   "antes": ""
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 95,
+   "gretil": "dhḍ",
+   "base": "dhd",
+   "antes": "abhisaṅgī yamp āvuso"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 95,
+   "gretil": "dhḍ",
+   "base": "dhd",
+   "antes": "paṭippharati yamp āvuso"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 96,
+   "gretil": "dhḍ",
+   "base": "dhd",
+   "antes": "pātukaroti yamp āvuso"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 96,
+   "gretil": "dhḍ",
+   "base": "dhd",
+   "antes": "mānī yamp āvuso"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 97,
+   "gretil": "dhṣ",
+   "base": "dhs",
+   "antes": "apaḷāsī yamp āvuso"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 97,
+   "gretil": "dhṣ",
+   "base": "dhs",
+   "antes": "anatimānī yamp āvuso"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 172,
+   "gretil": "crossvabbhācitametanti",
+   "base": "vabbhācitametanti",
+   "antes": "ito pubbe evarūpaṃ"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 284,
+   "gretil": "cūḷāssapurasuttaṃ",
+   "base": "cūḷaassapurasuttaṃ",
+   "antes": "vato bhāsitaṃ abhinandunti"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 81,
+   "gretil": "bhikkhūsaṃgheṣanti",
+   "base": "bhikkhūsaṃghesanti",
+   "antes": "bhikkhavesanti bhikkhū imasmiṃ"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 236,
+   "gretil": "ṃicchāpaṭi",
+   "base": "micchāpaṭi",
+   "antes": "taccho anatthasaṃhito sadukkho"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 279,
+   "gretil": "ṇo",
+   "base": "no",
+   "antes": "ti aniccaṃ bhante"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 284,
+   "gretil": "ṣamanupassati",
+   "base": "samanupassati",
+   "antes": "n etaṃ mama"
+  },
+  {
+   "volumen": "SN II",
+   "pagina": 109,
+   "gretil": "vaḍḍhçoḥijjhānakhantiyā atthāyasmato musīlassa paccattam eva ñānaṃ bhavapaccayā jātīti pe upādānapaccayā bhavo pe taṇhāpaccayā upādānanti pe vedanāpaccayā taṇhāti pe phassapaccayā vedanāti pe saḷāyatanapaccayā phassoti pe nāmarūpapaccayā saḷāyatananti pe viññāṇapaccayā nāmarūpanti pe saṅkhārapaccayā viññāṇanti pe avijjāpaccayā saṅkhārāti aññatreva āvuso saviṭṭha saddhāya aññatra ruciyā aññatra anussavā aññatra ākāraparivitakkā aññatra dit thinijjhānakhantiyā aham etaṃ jānāmi aham etam passāmi avijjāpaccayā saṅkhārāti aññatreva āvuso musīla saddhāya pe aññatra diṭ ṭhinijjhānakkhantiyā atthāyasmato musīlassa paccattam eva ñāṇaṃ jātinirodhā jarāmaraṇanirodhoti aññatreva āvuso saviṭṭha saddhāya aññatra ruciyā aññatra anussavā aññatra ākāraparivitakkā aññatra diṭ ṭhinijjhānakhantiyā aham etaṃ jānāmi aham etam passāmi jātinirodhā jarāmaraṇanirodhoti aññatreva āvuso musīla saddhāya aññatra ruciyā aññatra anussavā aññatra ākāraparivitakkā aññatra diṭ ṭhinijjhānakhantiyā atthāyasmato musīlassa paccattam eva ñāṇaṃ bhavanirodhā jātinirodhoti upādānanirodhā bhavanirodhoti pe taṇhā nirodhā upādānanirodhoti pe vedanānirodhā taṇhā nirodhoti pe phassanirodhā vedanānirodhoti pe saḷāyatananirodhā phassanirodhoti pe nāmarūpanirodhā saḷāyatananirodho",
+   "base": "vaḍḍhessanti te upadhiṃ vaḍḍhessanti ye upadhiṃ vaḍḍhessanti te dukkhaṃ vaḍḍhessanti te na parimuccissanti jātiyā jarāmaraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi na parimuccissanti dukkhasmā",
+   "antes": "ḍhessanti ye taṇhaṃ"
+  },
+  {
+   "volumen": "SN II",
+   "pagina": 109,
+   "gretil": "pe viññānanirodhā namarūpa",
+   "base": "vadāmi ye pi hi keci bhikkhave etarahi samaṇā vā brāh maṇā vā yaṃ loke piyarūpaṃ sātarupaṃ tam niccato passanti sukhato passanti attato passanti ārogyato pas santi khemato passanti te taṇhaṃ vaḍḍhenti ye taṇham vaḍḍhenti te upadhiṃ vaḍḍhenti ye upadhim vaḍḍhenti te dukkhaṃ vaḍḍhenti ye dukkhaṃ vaḍḍhenti te na parimuccanti jātiyā jarāmaraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi na parimuc canti dukkhasmā ti vadāmi",
+   "antes": "nāmarūpanirodhā saḷāyatananirodho ti"
+  },
+  {
+   "volumen": "SN II",
+   "pagina": 194,
+   "gretil": "ḥrena",
+   "base": "rena",
+   "antes": "kassapo itarītarena cīva"
+  },
+  {
+   "volumen": "SN III",
+   "pagina": 4,
+   "gretil": "sokaparidevadukkhadomanassupḥyāsā",
+   "base": "sokaparidevadukkhadomanassupāyāsā",
+   "antes": "vipariṇāmaññathā bhāvā nuppajjanti"
+  },
+  {
+   "volumen": "SN III",
+   "pagina": 218,
+   "gretil": "cahpter ii",
+   "base": "",
+   "antes": "maraṇā ti pe"
+  },
+  {
+   "volumen": "SN III",
+   "pagina": 221,
+   "gretil": "ii",
+   "base": "iii",
+   "antes": "dutiyavārena desitā chapter"
+  },
+  {
+   "volumen": "SN III",
+   "pagina": 222,
+   "gretil": "ii",
+   "base": "iv",
+   "antes": "suttantā vitthāretabbā chapter"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 172,
+   "gretil": "iv",
+   "base": "v",
+   "antes": "tena pavuccatīti chapter"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 207,
+   "gretil": "ḥvedanā",
+   "base": "vedanā",
+   "antes": "katamā tisso sukhā"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 324,
+   "gretil": "",
+   "base": "o",
+   "antes": "saññamasam bhūtāni ca"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 377,
+   "gretil": "",
+   "base": "o",
+   "antes": "pi na upetīti"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 383,
+   "gretil": "ḥ",
+   "base": "",
+   "antes": "yathābhūtam sammappaññāya daṭṭhabbaṃ"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 386,
+   "gretil": "viharantipe isipatanemigadāye",
+   "base": "viharanti isipatane migadāye pe",
+   "antes": "mahā koṭṭhiko bārāṇasiyaṃ"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 178,
+   "gretil": "iv",
+   "base": "vi",
+   "antes": "sīlaṭṭhitivaggo tatiyo chapter"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 193,
+   "gretil": "",
+   "base": "i",
+   "antes": "suddhikavaggo pathamo suddhikam"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 228,
+   "gretil": "ṣeyyathāpi",
+   "base": "seyyathāpi",
+   "antes": ""
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 335,
+   "gretil": "bhagavā",
+   "base": "bbhagavā",
+   "antes": "kho sambahulā bhikkhū"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 6,
+   "gretil": "cittaṃḥ",
+   "base": "cittaṃ",
+   "antes": "atthāya saṃvattati yathayidaṃ"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 180,
+   "gretil": "",
+   "base": "assosuṃ kho",
+   "antes": "brāhmaṇagāmo tad avasari"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 215,
+   "gretil": "x",
+   "base": "",
+   "antes": "pahānaṃ paññāpema dosassa"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 244,
+   "gretil": "x",
+   "base": "",
+   "antes": "ti yathābhūtaṃ pajānāti"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 293,
+   "gretil": "x",
+   "base": "",
+   "antes": "kammena anavajjena manokammena"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 294,
+   "gretil": "x",
+   "base": "",
+   "antes": ""
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 294,
+   "gretil": "x",
+   "base": "",
+   "antes": "vacīkammena samena manokammena"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 294,
+   "gretil": "x",
+   "base": "",
+   "antes": "vacīkammena asucinā manokammena"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 94,
+   "gretil": "saṇṭhapetabbaṃ",
+   "base": "saṇṭhapetabbam",
+   "antes": "kho āvuso cittaṃ"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 209,
+   "gretil": "chedanavadhabandhanaviparāmosāalopasahasākārā",
+   "base": "chedanavadhabandhanaviparāmosaālopasahasākārā",
+   "antes": "ukkoṭanavañcananikatisāciyogā paṭivirato hoti"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 237,
+   "gretil": "hāsukkavipākaṃ",
+   "base": "haasukkavipākaṃ",
+   "antes": "kammaṃ akaṇhasukkaṃ akaṇ"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 100,
+   "gretil": "ṃanasā",
+   "base": "manasā",
+   "antes": "kāyena phoṭṭhabbaṃ phusitvā"
+  },
+  {
+   "volumen": "AN IV",
+   "pagina": 232,
+   "gretil": "ḥyato",
+   "base": "yato",
+   "antes": ""
+  },
+  {
+   "volumen": "AN V",
+   "pagina": 193,
+   "gretil": "ḥoti",
+   "base": "hoti",
+   "antes": "jīvaṃ aññaṃ sarīraṃ"
+  },
+  {
+   "volumen": "AN V",
+   "pagina": 221,
+   "gretil": "ṣammāvāyāmassa",
+   "base": "sammāvāyāmassa",
+   "antes": "micchāājīvo niddhanto hoti"
+  }
+ ]
+}

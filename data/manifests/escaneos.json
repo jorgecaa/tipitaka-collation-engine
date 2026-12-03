@@ -1,0 +1,1922 @@
+{
+  "bjt": {
+    "an-1": {
+      "bookId": 22,
+      "desfase": 35,
+      "prefijo": "AN1_Page_"
+    },
+    "an-10": {
+      "bookId": 27,
+      "desfase": 25,
+      "prefijo": "AN6_Page_"
+    },
+    "an-10-2": {
+      "bookId": 27,
+      "desfase": 25,
+      "prefijo": "AN6_Page_"
+    },
+    "an-10-3": {
+      "bookId": 27,
+      "desfase": 25,
+      "prefijo": "AN6_Page_"
+    },
+    "an-10-4": {
+      "bookId": 27,
+      "desfase": 25,
+      "prefijo": "AN6_Page_"
+    },
+    "an-10-5": {
+      "bookId": 27,
+      "desfase": 25,
+      "prefijo": "AN6_Page_"
+    },
+    "an-11": {
+      "bookId": 27,
+      "desfase": 25,
+      "prefijo": "AN6_Page_"
+    },
+    "an-2": {
+      "bookId": 22,
+      "desfase": 35,
+      "prefijo": "AN1_Page_"
+    },
+    "an-3": {
+      "bookId": 22,
+      "desfase": 35,
+      "prefijo": "AN1_Page_"
+    },
+    "an-3-2": {
+      "bookId": 22,
+      "desfase": 35,
+      "prefijo": "AN1_Page_"
+    },
+    "an-3-3": {
+      "bookId": 22,
+      "desfase": 35,
+      "prefijo": "AN1_Page_"
+    },
+    "an-4": {
+      "bookId": 23,
+      "desfase": 19,
+      "prefijo": "AN2_Page_"
+    },
+    "an-4-2": {
+      "bookId": 23,
+      "desfase": 19,
+      "prefijo": "AN2_Page_"
+    },
+    "an-4-3": {
+      "bookId": 23,
+      "desfase": 19,
+      "prefijo": "AN2_Page_"
+    },
+    "an-4-4": {
+      "bookId": 23,
+      "desfase": 19,
+      "prefijo": "AN2_Page_"
+    },
+    "an-4-5": {
+      "bookId": 23,
+      "desfase": 19,
+      "prefijo": "AN2_Page_"
+    },
+    "an-5": {
+      "bookId": 24,
+      "desfase": 19,
+      "prefijo": "AN3_Page_"
+    },
+    "an-5-2": {
+      "bookId": 24,
+      "desfase": 19,
+      "prefijo": "AN3_Page_"
+    },
+    "an-5-3": {
+      "bookId": 24,
+      "desfase": 19,
+      "prefijo": "AN3_Page_"
+    },
+    "an-5-4": {
+      "bookId": 24,
+      "desfase": 19,
+      "prefijo": "AN3_Page_"
+    },
+    "an-5-5": {
+      "bookId": 24,
+      "desfase": 19,
+      "prefijo": "AN3_Page_"
+    },
+    "an-6": {
+      "bookId": 25,
+      "desfase": 17,
+      "prefijo": "AN4_Page_"
+    },
+    "an-6-2": {
+      "bookId": 25,
+      "desfase": 17,
+      "prefijo": "AN4_Page_"
+    },
+    "an-7": {
+      "bookId": 25,
+      "desfase": 17,
+      "prefijo": "AN4_Page_"
+    },
+    "an-7-2": {
+      "bookId": 25,
+      "desfase": 17,
+      "prefijo": "AN4_Page_"
+    },
+    "an-8": {
+      "bookId": 26,
+      "desfase": 19,
+      "prefijo": "AN5_Page_"
+    },
+    "an-8-2": {
+      "bookId": 26,
+      "desfase": 19,
+      "prefijo": "AN5_Page_"
+    },
+    "an-9": {
+      "bookId": 26,
+      "desfase": 19,
+      "prefijo": "AN5_Page_"
+    },
+    "anya-vm": {
+      "bookId": 45,
+      "desfase": 35,
+      "prefijo": "AP01_Page_"
+    },
+    "anya-vm-12": {
+      "bookId": 46,
+      "desfase": 21,
+      "prefijo": "AP02_Page_"
+    },
+    "ap-dhk": {
+      "bookId": 51,
+      "desfase": 15,
+      "prefijo": "AP07_Page_"
+    },
+    "ap-dhs": {
+      "bookId": 45,
+      "desfase": 35,
+      "prefijo": "AP01_Page_"
+    },
+    "ap-dhs-3": {
+      "bookId": 45,
+      "desfase": 35,
+      "prefijo": "AP01_Page_"
+    },
+    "ap-dhs-5": {
+      "bookId": 45,
+      "desfase": 35,
+      "prefijo": "AP01_Page_"
+    },
+    "ap-kvu": {
+      "bookId": 48,
+      "desfase": 29,
+      "prefijo": "AP04_Page_"
+    },
+    "ap-kvu-1-2": {
+      "bookId": 48,
+      "desfase": 29,
+      "prefijo": "AP04_Page_"
+    },
+    "ap-kvu-11": {
+      "bookId": 50,
+      "desfase": 11,
+      "prefijo": "AP06_Page_"
+    },
+    "ap-kvu-15": {
+      "bookId": 50,
+      "desfase": 11,
+      "prefijo": "AP06_Page_"
+    },
+    "ap-kvu-19": {
+      "bookId": 50,
+      "desfase": 11,
+      "prefijo": "AP06_Page_"
+    },
+    "ap-kvu-2": {
+      "bookId": 48,
+      "desfase": 29,
+      "prefijo": "AP04_Page_"
+    },
+    "ap-kvu-3": {
+      "bookId": 49,
+      "desfase": 11,
+      "prefijo": "AP05_Page_"
+    },
+    "ap-kvu-5": {
+      "bookId": 49,
+      "desfase": 11,
+      "prefijo": "AP05_Page_"
+    },
+    "ap-kvu-8": {
+      "bookId": 49,
+      "desfase": 11,
+      "prefijo": "AP05_Page_"
+    },
+    "ap-pat": {
+      "bookId": 55,
+      "desfase": 63,
+      "prefijo": "AP11_Page_"
+    },
+    "ap-pat-1-12": {
+      "bookId": 56,
+      "desfase": -515,
+      "prefijo": "AP12_Page_"
+    },
+    "ap-pat-2": {
+      "bookId": 56,
+      "desfase": -515,
+      "prefijo": "AP12_Page_"
+    },
+    "ap-pat-2-47": {
+      "bookId": 56,
+      "desfase": -515,
+      "prefijo": "AP12_Page_"
+    },
+    "ap-pat-2-83": {
+      "bookId": 57,
+      "desfase": -1120,
+      "prefijo": "AP13_Page_"
+    },
+    "ap-pat-3": {
+      "bookId": 57,
+      "desfase": -1120,
+      "prefijo": "AP13_Page_"
+    },
+    "ap-pat-4": {
+      "bookId": 57,
+      "desfase": -1120,
+      "prefijo": "AP13_Page_"
+    },
+    "ap-pug": {
+      "bookId": 51,
+      "desfase": 15,
+      "prefijo": "AP07_Page_"
+    },
+    "ap-vbh": {
+      "bookId": 46,
+      "desfase": 21,
+      "prefijo": "AP02_Page_"
+    },
+    "ap-vbh-10": {
+      "bookId": 47,
+      "desfase": 15,
+      "prefijo": "AP03_Page_"
+    },
+    "ap-vbh-14": {
+      "bookId": 47,
+      "desfase": 15,
+      "prefijo": "AP03_Page_"
+    },
+    "ap-vbh-17": {
+      "bookId": 47,
+      "desfase": 15,
+      "prefijo": "AP03_Page_"
+    },
+    "ap-vbh-2": {
+      "bookId": 46,
+      "desfase": 21,
+      "prefijo": "AP02_Page_"
+    },
+    "ap-vbh-6": {
+      "bookId": 46,
+      "desfase": 21,
+      "prefijo": "AP02_Page_"
+    },
+    "ap-yam": {
+      "bookId": 52,
+      "desfase": 21,
+      "prefijo": "AP08_Page_"
+    },
+    "ap-yam-10": {
+      "bookId": 54,
+      "desfase": 13,
+      "prefijo": "AP10_Page_"
+    },
+    "ap-yam-10-3": {
+      "bookId": 54,
+      "desfase": 13,
+      "prefijo": "AP10_Page_"
+    },
+    "ap-yam-10-3-4": {
+      "bookId": 54,
+      "desfase": 13,
+      "prefijo": "AP10_Page_"
+    },
+    "ap-yam-10-4": {
+      "bookId": 54,
+      "desfase": 13,
+      "prefijo": "AP10_Page_"
+    },
+    "ap-yam-3": {
+      "bookId": 52,
+      "desfase": 21,
+      "prefijo": "AP08_Page_"
+    },
+    "ap-yam-4": {
+      "bookId": 52,
+      "desfase": 21,
+      "prefijo": "AP08_Page_"
+    },
+    "ap-yam-6": {
+      "bookId": 53,
+      "desfase": 17,
+      "prefijo": "AP09_Page_"
+    },
+    "ap-yam-7": {
+      "bookId": 53,
+      "desfase": 17,
+      "prefijo": "AP09_Page_"
+    },
+    "ap-yam-7-5": {
+      "bookId": 53,
+      "desfase": 17,
+      "prefijo": "AP09_Page_"
+    },
+    "ap-yam-8": {
+      "bookId": 53,
+      "desfase": 17,
+      "prefijo": "AP09_Page_"
+    },
+    "atta-an-1": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "atta-an-1-14-3": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "atta-an-1-15": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "atta-an-10": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "atta-an-11": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "atta-an-2": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "atta-an-3": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "atta-an-4": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "atta-an-5": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "atta-an-6": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "atta-an-7": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "atta-an-8": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "atta-an-9": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "atta-ap-dhk": {
+      "bookId": 43,
+      "desfase": 17,
+      "prefijo": "KN16_Page_"
+    },
+    "atta-ap-dhs": {
+      "bookId": 41,
+      "desfase": 11,
+      "prefijo": "KN14_Page_"
+    },
+    "atta-ap-dhs-3": {
+      "bookId": 41,
+      "desfase": 11,
+      "prefijo": "KN14_Page_"
+    },
+    "atta-ap-kvu": {
+      "bookId": 43,
+      "desfase": 17,
+      "prefijo": "KN16_Page_"
+    },
+    "atta-ap-pat": {
+      "bookId": 44,
+      "desfase": 21,
+      "prefijo": "KN17_Page_"
+    },
+    "atta-ap-pug": {
+      "bookId": 43,
+      "desfase": 17,
+      "prefijo": "KN16_Page_"
+    },
+    "atta-ap-vbh": {
+      "bookId": 42,
+      "desfase": 25,
+      "prefijo": "KN15_Page_"
+    },
+    "atta-ap-vbh-8": {
+      "bookId": 42,
+      "desfase": 25,
+      "prefijo": "KN15_Page_"
+    },
+    "atta-ap-yam": {
+      "bookId": 44,
+      "desfase": 21,
+      "prefijo": "KN17_Page_"
+    },
+    "atta-dn-1": {
+      "bookId": 5,
+      "desfase": -509,
+      "prefijo": "VP05_Page_"
+    },
+    "atta-dn-1-2": {
+      "bookId": 5,
+      "desfase": -509,
+      "prefijo": "VP05_Page_"
+    },
+    "atta-dn-2": {
+      "bookId": 5,
+      "desfase": -509,
+      "prefijo": "VP05_Page_"
+    },
+    "atta-dn-2-4": {
+      "bookId": 5,
+      "desfase": -509,
+      "prefijo": "VP05_Page_"
+    },
+    "atta-dn-3": {
+      "bookId": 6,
+      "desfase": 15,
+      "prefijo": "VP06_Page_"
+    },
+    "atta-kn-ap": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "atta-kn-ap-1-2": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "atta-kn-bv": {
+      "bookId": 38,
+      "desfase": 11,
+      "prefijo": "KN11_Page_"
+    },
+    "atta-kn-cp": {
+      "bookId": 39,
+      "desfase": 27,
+      "prefijo": "KN12_Page_"
+    },
+    "atta-kn-cp-3": {
+      "bookId": 39,
+      "desfase": 27,
+      "prefijo": "KN12_Page_"
+    },
+    "atta-kn-dhp": {
+      "bookId": 17,
+      "desfase": 19,
+      "prefijo": "SN2_Page_"
+    },
+    "atta-kn-dhp-19": {
+      "bookId": 17,
+      "desfase": 19,
+      "prefijo": "SN2_Page_"
+    },
+    "atta-kn-dhp-4": {
+      "bookId": 17,
+      "desfase": 19,
+      "prefijo": "SN2_Page_"
+    },
+    "atta-kn-dhp-9": {
+      "bookId": 17,
+      "desfase": 19,
+      "prefijo": "SN2_Page_"
+    },
+    "atta-kn-iti": {
+      "bookId": 20,
+      "desfase": 25,
+      "prefijo": "SN5_Page_"
+    },
+    "atta-kn-iti-3": {
+      "bookId": 20,
+      "desfase": 25,
+      "prefijo": "SN5_Page_"
+    },
+    "atta-kn-jat": {
+      "bookId": 27,
+      "desfase": 25,
+      "prefijo": "AN6_Page_"
+    },
+    "atta-kn-jat-1-6": {
+      "bookId": 27,
+      "desfase": 25,
+      "prefijo": "AN6_Page_"
+    },
+    "atta-kn-jat-14": {
+      "bookId": 31,
+      "desfase": 31,
+      "prefijo": "KN4_Page_"
+    },
+    "atta-kn-jat-17": {
+      "bookId": 32,
+      "desfase": 27,
+      "prefijo": "KN5_Page_"
+    },
+    "atta-kn-jat-2": {
+      "bookId": 28,
+      "desfase": 25,
+      "prefijo": "KN1_Page_"
+    },
+    "atta-kn-jat-21": {
+      "bookId": 32,
+      "desfase": 27,
+      "prefijo": "KN5_Page_"
+    },
+    "atta-kn-jat-22": {
+      "bookId": 33,
+      "desfase": 11,
+      "prefijo": "KN6_Page_"
+    },
+    "atta-kn-jat-22-5": {
+      "bookId": 33,
+      "desfase": 11,
+      "prefijo": "KN6_Page_"
+    },
+    "atta-kn-jat-22-9": {
+      "bookId": 33,
+      "desfase": 11,
+      "prefijo": "KN6_Page_"
+    },
+    "atta-kn-jat-3": {
+      "bookId": 28,
+      "desfase": 25,
+      "prefijo": "KN1_Page_"
+    },
+    "atta-kn-jat-4": {
+      "bookId": 29,
+      "desfase": 17,
+      "prefijo": "KN2_Page_"
+    },
+    "atta-kn-jat-6": {
+      "bookId": 29,
+      "desfase": 17,
+      "prefijo": "KN2_Page_"
+    },
+    "atta-kn-jat-9": {
+      "bookId": 30,
+      "desfase": 17,
+      "prefijo": "KN3_Page_"
+    },
+    "atta-kn-khp": {
+      "bookId": 16,
+      "desfase": 23,
+      "prefijo": "SN1_Page_"
+    },
+    "atta-kn-mn": {
+      "bookId": 34,
+      "desfase": 19,
+      "prefijo": "KN7_Page_"
+    },
+    "atta-kn-mn-6": {
+      "bookId": 34,
+      "desfase": 19,
+      "prefijo": "KN7_Page_"
+    },
+    "atta-kn-nc": {
+      "bookId": 35,
+      "desfase": 23,
+      "prefijo": "KN8_Page_"
+    },
+    "atta-kn-nett": {
+      "bookId": 40,
+      "desfase": 17,
+      "prefijo": "KN13_Page_"
+    },
+    "atta-kn-ps": {
+      "bookId": 36,
+      "desfase": 15,
+      "prefijo": "KN9_Page_"
+    },
+    "atta-kn-ps-1-1-2": {
+      "bookId": 36,
+      "desfase": 15,
+      "prefijo": "KN9_Page_"
+    },
+    "atta-kn-ps-1-2": {
+      "bookId": 36,
+      "desfase": 15,
+      "prefijo": "KN9_Page_"
+    },
+    "atta-kn-ps-2": {
+      "bookId": 36,
+      "desfase": 15,
+      "prefijo": "KN9_Page_"
+    },
+    "atta-kn-pv": {
+      "bookId": 23,
+      "desfase": 19,
+      "prefijo": "AN2_Page_"
+    },
+    "atta-kn-snp": {
+      "bookId": 21,
+      "desfase": 21,
+      "prefijo": "SN6_Page_"
+    },
+    "atta-kn-snp-2": {
+      "bookId": 21,
+      "desfase": 21,
+      "prefijo": "SN6_Page_"
+    },
+    "atta-kn-snp-3": {
+      "bookId": 21,
+      "desfase": 21,
+      "prefijo": "SN6_Page_"
+    },
+    "atta-kn-thag": {
+      "bookId": 24,
+      "desfase": 19,
+      "prefijo": "AN3_Page_"
+    },
+    "atta-kn-thag-15": {
+      "bookId": 25,
+      "desfase": 17,
+      "prefijo": "AN4_Page_"
+    },
+    "atta-kn-thag-2": {
+      "bookId": 24,
+      "desfase": 19,
+      "prefijo": "AN3_Page_"
+    },
+    "atta-kn-thag-5": {
+      "bookId": 24,
+      "desfase": 19,
+      "prefijo": "AN3_Page_"
+    },
+    "atta-kn-thig": {
+      "bookId": 26,
+      "desfase": 19,
+      "prefijo": "AN5_Page_"
+    },
+    "atta-kn-ud": {
+      "bookId": 19,
+      "desfase": 23,
+      "prefijo": "SN4_Page_"
+    },
+    "atta-kn-ud-4": {
+      "bookId": 19,
+      "desfase": 23,
+      "prefijo": "SN4_Page_"
+    },
+    "atta-kn-vv": {
+      "bookId": 22,
+      "desfase": 35,
+      "prefijo": "AN1_Page_"
+    },
+    "atta-kn-vv-4": {
+      "bookId": 22,
+      "desfase": 35,
+      "prefijo": "AN1_Page_"
+    },
+    "atta-mn-1": {
+      "bookId": 7,
+      "desfase": 21,
+      "prefijo": "VP07_Page_"
+    },
+    "atta-mn-1-1-6": {
+      "bookId": 7,
+      "desfase": 21,
+      "prefijo": "VP07_Page_"
+    },
+    "atta-mn-1-2": {
+      "bookId": 8,
+      "desfase": 19,
+      "prefijo": "VP08_Page_"
+    },
+    "atta-mn-1-4": {
+      "bookId": 8,
+      "desfase": 19,
+      "prefijo": "VP08_Page_"
+    },
+    "atta-mn-2": {
+      "bookId": 9,
+      "desfase": 11,
+      "prefijo": "VP09_Page_"
+    },
+    "atta-mn-2-3": {
+      "bookId": 9,
+      "desfase": 11,
+      "prefijo": "VP09_Page_"
+    },
+    "atta-mn-3": {
+      "bookId": 10,
+      "desfase": 13,
+      "prefijo": "DN1_Page_"
+    },
+    "atta-sn-1": {
+      "bookId": 11,
+      "desfase": 13,
+      "prefijo": "DN2_Page_"
+    },
+    "atta-sn-1-5": {
+      "bookId": 11,
+      "desfase": 13,
+      "prefijo": "DN2_Page_"
+    },
+    "atta-sn-2": {
+      "bookId": 12,
+      "desfase": 13,
+      "prefijo": "DN3_Page_"
+    },
+    "atta-sn-3": {
+      "bookId": 12,
+      "desfase": 13,
+      "prefijo": "DN3_Page_"
+    },
+    "atta-sn-4": {
+      "bookId": 13,
+      "desfase": 17,
+      "prefijo": "MN1_Page_"
+    },
+    "atta-sn-5": {
+      "bookId": 13,
+      "desfase": 17,
+      "prefijo": "MN1_Page_"
+    },
+    "atta-vp-cv": {
+      "bookId": 3,
+      "desfase": 29,
+      "prefijo": "VP03_Page_"
+    },
+    "atta-vp-mv": {
+      "bookId": 3,
+      "desfase": 29,
+      "prefijo": "VP03_Page_"
+    },
+    "atta-vp-pct": {
+      "bookId": 2,
+      "desfase": 17,
+      "prefijo": "VP02_Page_"
+    },
+    "atta-vp-prj": {
+      "bookId": 1,
+      "desfase": 23,
+      "prefijo": "VP01_Page_"
+    },
+    "atta-vp-prj-2": {
+      "bookId": 1,
+      "desfase": 23,
+      "prefijo": "VP01_Page_"
+    },
+    "atta-vp-prj-3": {
+      "bookId": 1,
+      "desfase": 23,
+      "prefijo": "VP01_Page_"
+    },
+    "atta-vp-pv": {
+      "bookId": 3,
+      "desfase": 29,
+      "prefijo": "VP03_Page_"
+    },
+    "dn-1": {
+      "bookId": 10,
+      "desfase": 13,
+      "prefijo": "DN1_Page_"
+    },
+    "dn-1-11": {
+      "bookId": 10,
+      "desfase": 13,
+      "prefijo": "DN1_Page_"
+    },
+    "dn-1-3": {
+      "bookId": 10,
+      "desfase": 13,
+      "prefijo": "DN1_Page_"
+    },
+    "dn-1-6": {
+      "bookId": 10,
+      "desfase": 13,
+      "prefijo": "DN1_Page_"
+    },
+    "dn-2": {
+      "bookId": 11,
+      "desfase": 13,
+      "prefijo": "DN2_Page_"
+    },
+    "dn-2-3": {
+      "bookId": 11,
+      "desfase": 13,
+      "prefijo": "DN2_Page_"
+    },
+    "dn-2-4": {
+      "bookId": 11,
+      "desfase": 13,
+      "prefijo": "DN2_Page_"
+    },
+    "dn-2-7": {
+      "bookId": 11,
+      "desfase": 13,
+      "prefijo": "DN2_Page_"
+    },
+    "dn-3": {
+      "bookId": 12,
+      "desfase": 13,
+      "prefijo": "DN3_Page_"
+    },
+    "dn-3-10": {
+      "bookId": 12,
+      "desfase": 13,
+      "prefijo": "DN3_Page_"
+    },
+    "dn-3-5": {
+      "bookId": 12,
+      "desfase": 13,
+      "prefijo": "DN3_Page_"
+    },
+    "kn-ap": {
+      "bookId": 39,
+      "desfase": 27,
+      "prefijo": "KN12_Page_"
+    },
+    "kn-ap-1-19": {
+      "bookId": 39,
+      "desfase": 27,
+      "prefijo": "KN12_Page_"
+    },
+    "kn-ap-1-33": {
+      "bookId": 39,
+      "desfase": 27,
+      "prefijo": "KN12_Page_"
+    },
+    "kn-ap-1-41": {
+      "bookId": 40,
+      "desfase": 17,
+      "prefijo": "KN13_Page_"
+    },
+    "kn-ap-1-45": {
+      "bookId": 40,
+      "desfase": 17,
+      "prefijo": "KN13_Page_"
+    },
+    "kn-ap-1-5": {
+      "bookId": 39,
+      "desfase": 27,
+      "prefijo": "KN12_Page_"
+    },
+    "kn-ap-1-53": {
+      "bookId": 40,
+      "desfase": 17,
+      "prefijo": "KN13_Page_"
+    },
+    "kn-ap-2": {
+      "bookId": 41,
+      "desfase": 11,
+      "prefijo": "KN14_Page_"
+    },
+    "kn-bv": {
+      "bookId": 42,
+      "desfase": 25,
+      "prefijo": "KN15_Page_"
+    },
+    "kn-cp": {
+      "bookId": 42,
+      "desfase": 25,
+      "prefijo": "KN15_Page_"
+    },
+    "kn-dhp": {
+      "bookId": 28,
+      "desfase": 25,
+      "prefijo": "KN1_Page_"
+    },
+    "kn-iti": {
+      "bookId": 28,
+      "desfase": 25,
+      "prefijo": "KN1_Page_"
+    },
+    "kn-jat": {
+      "bookId": 32,
+      "desfase": 27,
+      "prefijo": "KN5_Page_"
+    },
+    "kn-jat-11": {
+      "bookId": 32,
+      "desfase": 27,
+      "prefijo": "KN5_Page_"
+    },
+    "kn-jat-15": {
+      "bookId": 33,
+      "desfase": 11,
+      "prefijo": "KN6_Page_"
+    },
+    "kn-jat-18": {
+      "bookId": 33,
+      "desfase": 11,
+      "prefijo": "KN6_Page_"
+    },
+    "kn-jat-22": {
+      "bookId": 34,
+      "desfase": 19,
+      "prefijo": "KN7_Page_"
+    },
+    "kn-jat-22-10": {
+      "bookId": 34,
+      "desfase": 19,
+      "prefijo": "KN7_Page_"
+    },
+    "kn-jat-22-6": {
+      "bookId": 34,
+      "desfase": 19,
+      "prefijo": "KN7_Page_"
+    },
+    "kn-jat-5": {
+      "bookId": 32,
+      "desfase": 27,
+      "prefijo": "KN5_Page_"
+    },
+    "kn-khp": {
+      "bookId": 28,
+      "desfase": 25,
+      "prefijo": "KN1_Page_"
+    },
+    "kn-mn": {
+      "bookId": 35,
+      "desfase": 23,
+      "prefijo": "KN8_Page_"
+    },
+    "kn-mn-14": {
+      "bookId": 35,
+      "desfase": 23,
+      "prefijo": "KN8_Page_"
+    },
+    "kn-mn-6": {
+      "bookId": 35,
+      "desfase": 23,
+      "prefijo": "KN8_Page_"
+    },
+    "kn-nc": {
+      "bookId": 36,
+      "desfase": 15,
+      "prefijo": "KN9_Page_"
+    },
+    "kn-nc-18": {
+      "bookId": 36,
+      "desfase": 15,
+      "prefijo": "KN9_Page_"
+    },
+    "kn-nc-5": {
+      "bookId": 36,
+      "desfase": 15,
+      "prefijo": "KN9_Page_"
+    },
+    "kn-nett": {
+      "bookId": 43,
+      "desfase": 17,
+      "prefijo": "KN16_Page_"
+    },
+    "kn-nett-3-3": {
+      "bookId": 43,
+      "desfase": 17,
+      "prefijo": "KN16_Page_"
+    },
+    "kn-petk": {
+      "bookId": 44,
+      "desfase": 21,
+      "prefijo": "KN17_Page_"
+    },
+    "kn-petk-6": {
+      "bookId": 44,
+      "desfase": 21,
+      "prefijo": "KN17_Page_"
+    },
+    "kn-ps": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "kn-ps-1-1-17": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "kn-ps-1-2": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "kn-ps-1-3": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "kn-ps-1-4": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "kn-ps-1-5": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "kn-ps-1-6": {
+      "bookId": 37,
+      "desfase": 21,
+      "prefijo": "KN10_Page_"
+    },
+    "kn-ps-2": {
+      "bookId": 38,
+      "desfase": 11,
+      "prefijo": "KN11_Page_"
+    },
+    "kn-ps-3": {
+      "bookId": 38,
+      "desfase": 11,
+      "prefijo": "KN11_Page_"
+    },
+    "kn-pv": {
+      "bookId": 30,
+      "desfase": 271,
+      "prefijo": "KN3_Page_"
+    },
+    "kn-snp": {
+      "bookId": 29,
+      "desfase": 17,
+      "prefijo": "KN2_Page_"
+    },
+    "kn-snp-2": {
+      "bookId": 29,
+      "desfase": 17,
+      "prefijo": "KN2_Page_"
+    },
+    "kn-snp-3": {
+      "bookId": 29,
+      "desfase": 17,
+      "prefijo": "KN2_Page_"
+    },
+    "kn-snp-4": {
+      "bookId": 29,
+      "desfase": 17,
+      "prefijo": "KN2_Page_"
+    },
+    "kn-snp-5": {
+      "bookId": 29,
+      "desfase": 17,
+      "prefijo": "KN2_Page_"
+    },
+    "kn-thag": {
+      "bookId": 31,
+      "desfase": 31,
+      "prefijo": "KN4_Page_"
+    },
+    "kn-thag-11": {
+      "bookId": 31,
+      "desfase": 31,
+      "prefijo": "KN4_Page_"
+    },
+    "kn-thig": {
+      "bookId": 31,
+      "desfase": 362,
+      "prefijo": "KN4_Page_"
+    },
+    "kn-ud": {
+      "bookId": 28,
+      "desfase": 25,
+      "prefijo": "KN1_Page_"
+    },
+    "kn-vv": {
+      "bookId": 30,
+      "desfase": 17,
+      "prefijo": "KN3_Page_"
+    },
+    "mn-1": {
+      "bookId": 13,
+      "desfase": 17,
+      "prefijo": "MN1_Page_"
+    },
+    "mn-1-2": {
+      "bookId": 13,
+      "desfase": 17,
+      "prefijo": "MN1_Page_"
+    },
+    "mn-1-3": {
+      "bookId": 13,
+      "desfase": 17,
+      "prefijo": "MN1_Page_"
+    },
+    "mn-1-4": {
+      "bookId": 13,
+      "desfase": 17,
+      "prefijo": "MN1_Page_"
+    },
+    "mn-1-5": {
+      "bookId": 13,
+      "desfase": 17,
+      "prefijo": "MN1_Page_"
+    },
+    "mn-2": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "mn-2-2": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "mn-2-3": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "mn-2-4": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "mn-2-5": {
+      "bookId": 14,
+      "desfase": 13,
+      "prefijo": "MN2_Page_"
+    },
+    "mn-3": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "mn-3-2": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "mn-3-3": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "mn-3-4": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "mn-3-5": {
+      "bookId": 15,
+      "desfase": 13,
+      "prefijo": "MN3_Page_"
+    },
+    "sn-1": {
+      "bookId": 16,
+      "desfase": 23,
+      "prefijo": "SN1_Page_"
+    },
+    "sn-1-3": {
+      "bookId": 16,
+      "desfase": 23,
+      "prefijo": "SN1_Page_"
+    },
+    "sn-1-7": {
+      "bookId": 16,
+      "desfase": 23,
+      "prefijo": "SN1_Page_"
+    },
+    "sn-2": {
+      "bookId": 17,
+      "desfase": 19,
+      "prefijo": "SN2_Page_"
+    },
+    "sn-2-1-5": {
+      "bookId": 17,
+      "desfase": 19,
+      "prefijo": "SN2_Page_"
+    },
+    "sn-2-2": {
+      "bookId": 17,
+      "desfase": 19,
+      "prefijo": "SN2_Page_"
+    },
+    "sn-2-5": {
+      "bookId": 17,
+      "desfase": 19,
+      "prefijo": "SN2_Page_"
+    },
+    "sn-3": {
+      "bookId": 18,
+      "desfase": 25,
+      "prefijo": "SN3_Page_"
+    },
+    "sn-3-1-2": {
+      "bookId": 18,
+      "desfase": 25,
+      "prefijo": "SN3_Page_"
+    },
+    "sn-3-1-3": {
+      "bookId": 18,
+      "desfase": 25,
+      "prefijo": "SN3_Page_"
+    },
+    "sn-3-2": {
+      "bookId": 18,
+      "desfase": 25,
+      "prefijo": "SN3_Page_"
+    },
+    "sn-3-7": {
+      "bookId": 18,
+      "desfase": 25,
+      "prefijo": "SN3_Page_"
+    },
+    "sn-4": {
+      "bookId": 19,
+      "desfase": 23,
+      "prefijo": "SN4_Page_"
+    },
+    "sn-4-1-12": {
+      "bookId": 19,
+      "desfase": 23,
+      "prefijo": "SN4_Page_"
+    },
+    "sn-4-2": {
+      "bookId": 19,
+      "desfase": 23,
+      "prefijo": "SN4_Page_"
+    },
+    "sn-4-8": {
+      "bookId": 19,
+      "desfase": 23,
+      "prefijo": "SN4_Page_"
+    },
+    "sn-5": {
+      "bookId": 20,
+      "desfase": 25,
+      "prefijo": "SN5_Page_"
+    },
+    "sn-5-11": {
+      "bookId": 21,
+      "desfase": 21,
+      "prefijo": "SN6_Page_"
+    },
+    "sn-5-12": {
+      "bookId": 21,
+      "desfase": 21,
+      "prefijo": "SN6_Page_"
+    },
+    "sn-5-2": {
+      "bookId": 20,
+      "desfase": 25,
+      "prefijo": "SN5_Page_"
+    },
+    "sn-5-3": {
+      "bookId": 20,
+      "desfase": 25,
+      "prefijo": "SN5_Page_"
+    },
+    "sn-5-4": {
+      "bookId": 20,
+      "desfase": 25,
+      "prefijo": "SN5_Page_"
+    },
+    "sn-5-7": {
+      "bookId": 21,
+      "desfase": 21,
+      "prefijo": "SN6_Page_"
+    },
+    "vp-cv": {
+      "bookId": 6,
+      "desfase": 15,
+      "prefijo": "VP06_Page_"
+    },
+    "vp-cv-3": {
+      "bookId": 6,
+      "desfase": 15,
+      "prefijo": "VP06_Page_"
+    },
+    "vp-cv-5": {
+      "bookId": 7,
+      "desfase": 21,
+      "prefijo": "VP07_Page_"
+    },
+    "vp-cv-8": {
+      "bookId": 7,
+      "desfase": 21,
+      "prefijo": "VP07_Page_"
+    },
+    "vp-mv": {
+      "bookId": 4,
+      "desfase": 75,
+      "prefijo": "VP04_Page_"
+    },
+    "vp-mv-2": {
+      "bookId": 4,
+      "desfase": 75,
+      "prefijo": "VP04_Page_"
+    },
+    "vp-mv-4": {
+      "bookId": 4,
+      "desfase": 75,
+      "prefijo": "VP04_Page_"
+    },
+    "vp-mv-6": {
+      "bookId": 5,
+      "desfase": -509,
+      "prefijo": "VP05_Page_"
+    },
+    "vp-mv-7": {
+      "bookId": 5,
+      "desfase": -509,
+      "prefijo": "VP05_Page_"
+    },
+    "vp-mv-9": {
+      "bookId": 5,
+      "desfase": -509,
+      "prefijo": "VP05_Page_"
+    },
+    "vp-pct": {
+      "bookId": 2,
+      "desfase": 17,
+      "prefijo": "VP02_Page_"
+    },
+    "vp-pct-1-1-5": {
+      "bookId": 2,
+      "desfase": 17,
+      "prefijo": "VP02_Page_"
+    },
+    "vp-pct-1-2": {
+      "bookId": 2,
+      "desfase": 17,
+      "prefijo": "VP02_Page_"
+    },
+    "vp-pct-2": {
+      "bookId": 3,
+      "desfase": 29,
+      "prefijo": "VP03_Page_"
+    },
+    "vp-pct-2-4": {
+      "bookId": 3,
+      "desfase": 29,
+      "prefijo": "VP03_Page_"
+    },
+    "vp-prj": {
+      "bookId": 1,
+      "desfase": 23,
+      "prefijo": "VP01_Page_"
+    },
+    "vp-prj-2-3": {
+      "bookId": 1,
+      "desfase": 23,
+      "prefijo": "VP01_Page_"
+    },
+    "vp-prj-3": {
+      "bookId": 1,
+      "desfase": 23,
+      "prefijo": "VP01_Page_"
+    },
+    "vp-prj-3-4": {
+      "bookId": 1,
+      "desfase": 23,
+      "prefijo": "VP01_Page_"
+    },
+    "vp-prj-4": {
+      "bookId": 1,
+      "desfase": 23,
+      "prefijo": "VP01_Page_"
+    },
+    "vp-pv": {
+      "bookId": 8,
+      "desfase": 19,
+      "prefijo": "VP08_Page_"
+    },
+    "vp-pv-14": {
+      "bookId": 9,
+      "desfase": 11,
+      "prefijo": "VP09_Page_"
+    },
+    "vp-pv-2": {
+      "bookId": 8,
+      "desfase": 19,
+      "prefijo": "VP08_Page_"
+    },
+    "vp-pv-5": {
+      "bookId": 9,
+      "desfase": 11,
+      "prefijo": "VP09_Page_"
+    }
+  },
+  "faltan": [],
+  "pts": {
+    "AN I": {
+      "archivo": "Anguttara Nikaya/PTS-Anguttara-Nikaya-part-I-Morris-1885.pdf",
+      "desfase": 11,
+      "raiz": "pts"
+    },
+    "AN II": {
+      "archivo": "Anguttara Nikaya/PTS-Anguttara-Nikaya-part-II-Morris-1888.pdf",
+      "desfase": 6,
+      "raiz": "pts"
+    },
+    "AN III": {
+      "archivo": "Anguttara Nikaya/PTS-Anguttara-Nikaya-part-III-Hardy-1895.pdf",
+      "desfase": 7,
+      "raiz": "pts"
+    },
+    "AN IV": {
+      "archivo": "Anguttara Nikaya/PTS-Anguttara-Nikaya-part-IV-Hardy-1899.pdf",
+      "desfase": 7,
+      "raiz": "pts"
+    },
+    "AN V": {
+      "archivo": "Anguttara Nikaya/PTS-Anguttara-Nikaya-part-V-Hardy1900.pdf",
+      "desfase": 13,
+      "raiz": "pts"
+    },
+    "Bv": {
+      "archivo": "Khuddaka Nikaya/PTS/Bv_Cp.pdf",
+      "desfase": 8,
+      "raiz": "pts"
+    },
+    "Cp": {
+      "archivo": "Khuddaka Nikaya/PTS/Bv_Cp.pdf",
+      "desfase": 138,
+      "raiz": "pts"
+    },
+    "DN I": {
+      "archivo": "Digha Nikaya/The Dīgha Nikāya, Vol. 1 (PALI) - T.W.R. Davids et col., PTS,London-1890 (272p).pdf",
+      "desfase": 10,
+      "raiz": "pts"
+    },
+    "DN II": {
+      "archivo": "Digha Nikaya/The Dīgha Nikāya, Vol. 2 (PALI) - T.W.R. Davids et col., PTS,London-1903 (396p).pdf",
+      "desfase": 9,
+      "raiz": "pts"
+    },
+    "DN III": {
+      "archivo": "Digha Nikaya/PTS-Digha-Nikaya-Vol-III-Carpenter-1910.pdf",
+      "desfase": 4,
+      "raiz": "pts"
+    },
+    "Dhp": {
+      "archivo": "data/raw/scans/Dhammapada-ed-PTS.pdf",
+      "desfase": 14,
+      "faltan": [
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "raiz": "repo"
+    },
+    "Dhs": {
+      "archivo": "Abhidhamma/Dhammasangani-PTS-Muller-1885.pdf",
+      "desfase": 17,
+      "raiz": "pts"
+    },
+    "Dhātuk": {
+      "archivo": "Abhidhamma/Dhatukatha-PTS-Gooneratne-1987.pdf",
+      "desfase": 4,
+      "raiz": "pts",
+      "desde": 1,
+      "hasta": 113,
+      "fuente": "https://dn710604.ca.archive.org/0/items/dhatukathapakaranaitcommentaryedmoundrowlandgooneratnepalitextsociety1987_115_S/Dhatu%20Katha%20Pakarana%20%26%20it%20Commentary%20%20Edmound%20Rowland%20Gooneratne%20Pali%20Text%20Society%201987.pdf"
+    },
+    "It": {
+      "archivo": "Khuddaka Nikaya/Itivuttaka (PALI) - E. Windisch, PTS,London-1889 (160p).pdf",
+      "desfase": 8,
+      "raiz": "pts"
+    },
+    "Ja I": {
+      "partes": [
+        {
+          "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 1, Text (PALI) - V. Fausboll et col., Trübner&Co.,London-1877 (528p).pdf",
+          "desfase": 12,
+          "hasta": 187,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 1, Text (PALI) - V. Fausboll et col., Trübner&Co.,London-1877 (528p).pdf",
+          "desde": 188,
+          "desfase": 14,
+          "hasta": 419,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 1, Text (PALI) - V. Fausboll et col., Trübner&Co.,London-1877 (528p).pdf",
+          "desde": 420,
+          "desfase": 16,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "Ja II": {
+      "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 2, Text (PALI) - V. Fausboll et col., Trübner&Co.,London-1879 (458p).pdf",
+      "desfase": 6,
+      "raiz": "pts"
+    },
+    "Ja III": {
+      "faltan": [
+        74,
+        75
+      ],
+      "partes": [
+        {
+          "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 3, Text (PALI) - V. Jausboll et col., Trübner&Co.,London-1883 (549p).pdf",
+          "desfase": 7,
+          "hasta": 75,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 3, Text (PALI) - V. Jausboll et col., Trübner&Co.,London-1883 (549p).pdf",
+          "desde": 76,
+          "desfase": 5,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "Ja IV": {
+      "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 4, Text (PALI) - V. Fausboll et col., Trübner&Co.,London-1887 (509p).pdf",
+      "desfase": 9,
+      "raiz": "pts"
+    },
+    "Ja V": {
+      "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 5, Text (PALI) - V. Fausboll et col., Trübner&Co.,London-1891 (519p).pdf",
+      "desfase": 7,
+      "raiz": "pts"
+    },
+    "Ja VI": {
+      "archivo": "Khuddaka Nikaya/Jataka/The Jātaka, Together with Its Commentary, Being Tales of the Anterior Births of Gotama Buddha, Vol. 6, Text (PALI) - V. Fausboll et col., Trübner&Co.,London-1896 (606p).pdf",
+      "desfase": 9,
+      "raiz": "pts"
+    },
+    "Khp": {
+      "archivo": "Khuddaka Nikaya/khuddakapatha.pdf",
+      "desde": 1,
+      "desfase": 5,
+      "hasta": 9,
+      "raiz": "pts"
+    },
+    "Kv": {
+      "desde": 1,
+      "hasta": 628,
+      "fuente": "https://ia801404.us.archive.org/26/items/in.ernet.dli.2015.343996/2015.343996.Kathavatthu-.pdf",
+      "partes": [
+        {
+          "archivo": "Abhidhamma/Kathavatthu-PTS-Taylor-I-II-1979.pdf",
+          "desfase": 25,
+          "desde": 1,
+          "hasta": 316,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Abhidhamma/Kathavatthu-PTS-Taylor-I-II-1979.pdf",
+          "desfase": 27,
+          "desde": 317,
+          "hasta": 628,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "MN I": {
+      "archivo": "Majjhima Nikaya/PTS-Majjhima-Nikaya-Vol-I-Trenckner-1888.pdf",
+      "desfase": 6,
+      "raiz": "pts"
+    },
+    "MN II": {
+      "partes": [
+        {
+          "archivo": "Majjhima Nikaya/PTS-Majjhima-Nikaya-Vol-II-part-1-Chalmers-1896.pdf",
+          "desfase": 2,
+          "hasta": 144,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Majjhima Nikaya/PTS-Majjhima-Nikaya-Vol-II-part-2-Chalmers-1898.pdf",
+          "desde": 145,
+          "desfase": -142,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "MN III": {
+      "partes": [
+        {
+          "archivo": "Majjhima Nikaya/PTS-Majjhima-Nikaya-Vol-III-part-1-Chalmers-1899.pdf",
+          "desfase": 4,
+          "hasta": 124,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Majjhima Nikaya/PTS-Majjhima-Nikaya-Vol-III-part-2-Chalmers-1900.pdf",
+          "desde": 125,
+          "desfase": -123,
+          "hasta": 220,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Majjhima Nikaya/PTS-Majjhima-Nikaya-Vol-III-part-3-Chalmers-1902.pdf",
+          "desde": 221,
+          "desfase": -219,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "Mil": {
+      "archivo": "Khuddaka Nikaya/The Milindapañho, being Dialogues Between King Milinda and the Buddhist Sage Nāgasena (PALI) - V. Trenckner, WilliamsAndNorgate,London-1880 (440p).pdf",
+      "desfase": 9,
+      "raiz": "pts"
+    },
+    "Nidd I": {
+      "faltan": [
+        464,
+        465
+      ],
+      "partes": [
+        {
+          "archivo": "Khuddaka Nikaya/Niddesa/Mahaniddesa-PTS-1978-344003.pdf",
+          "desde": 1,
+          "desfase": 13,
+          "hasta": 463,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Khuddaka Nikaya/Niddesa/Mahaniddesa-PTS-1978-344003.pdf",
+          "desde": 466,
+          "desfase": 11,
+          "hasta": 535,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "Nidd II": {
+      "archivo": "Khuddaka Nikaya/Niddesa, 2. Cullaniddesa (PALI) - W. Stede, PTS,ByHumphreyMilford,London-1918 (318p).pdf",
+      "desfase": 23,
+      "raiz": "pts"
+    },
+    "Patis I": {
+      "archivo": "Khuddaka Nikaya/Paṭisambhidāmagga, Vol. 1 (PALI) - A.C. Taylor, PTS,London-1905 (201p).pdf",
+      "desfase": 5,
+      "raiz": "pts"
+    },
+    "Patis II": {
+      "archivo": "Khuddaka Nikaya/Paṭisambhidāmagga, Vol. 2 (PALI) - A.C. Taylor, PTS,London-1907 (254p).pdf",
+      "desfase": 6,
+      "raiz": "pts"
+    },
+    "Peṭ": {
+      "archivo": "Khuddaka Nikaya/Petakopadesa-PTS-Arabinda-Barua.pdf",
+      "desde": 1,
+      "desfase": 10,
+      "hasta": 260,
+      "raiz": "pts"
+    },
+    "Pv": {
+      "archivo": "Khuddaka Nikaya/PTS/Vv-Pv.pdf",
+      "desde": 1,
+      "desfase": 186,
+      "hasta": 95,
+      "raiz": "pts"
+    },
+    "SN I": {
+      "partes": [
+        {
+          "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-1-Feer-1884.pdf",
+          "desfase": 13,
+          "hasta": 71,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-1-Feer-1884.pdf",
+          "desde": 72,
+          "desfase": 15,
+          "hasta": 235,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-1-Feer-1884.pdf",
+          "desde": 236,
+          "desfase": 17,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "SN II": {
+      "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-2-Feer-1888.pdf",
+      "desfase": 12,
+      "raiz": "pts"
+    },
+    "SN III": {
+      "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-3-Feer-1890.pdf",
+      "desfase": 12,
+      "raiz": "pts"
+    },
+    "SN IV": {
+      "archivo": "Samyutta Nikaya/samyuttanikaya4-old-best.pdf",
+      "desfase": 11,
+      "raiz": "pts"
+    },
+    "SN V": {
+      "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+      "desfase": 9,
+      "raiz": "pts"
+    },
+    "Snp": {
+      "archivo": "Khuddaka Nikaya/Sutta-Nipāta (Suttanipata), (New Ed.) (PALI) - D. Andersen et col., PTSByGeoffreyCumberlege,London-1913 (234p).pdf",
+      "desfase": 9,
+      "hasta": 223,
+      "raiz": "pts"
+    },
+    "Ap": {
+      "faltan": [
+        268,
+        269
+      ],
+      "partes": [
+        {
+          "archivo": "Khuddaka Nikaya/PTS/Ap1.pdf",
+          "desfase": 12,
+          "hasta": 269,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Khuddaka Nikaya/PTS/Ap1.pdf",
+          "desde": 270,
+          "desfase": 10,
+          "hasta": 338,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Khuddaka Nikaya/PTS/Ap2.pdf",
+          "desde": 339,
+          "desfase": -324,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "Thag": {
+      "archivo": "Khuddaka Nikaya/The Thera-Gāthā, (Stanzas Ascribed to Elders of the Buddhist Order of Reculuses) (PALI) - H. Oldenberg et col., PTS,London-1883 (132p).pdf",
+      "desfase": 11,
+      "hasta": 122,
+      "raiz": "pts"
+    },
+    "Thig": {
+      "archivo": "Khuddaka Nikaya/The Therī-Gāthā, (Stanzas Ascribed to Elders of the Buddhist Order of Reculuses) (PALI) - H. Oldenberg et col. (PRT 120-221), PTS,London-1883 (109p).pdf",
+      "desde": 123,
+      "desfase": -113,
+      "raiz": "pts"
+    },
+    "Ud": {
+      "archivo": "Khuddaka Nikaya/Udânaṃ (PALI) - P. Steinthal, PTS,London-1885 (110p).pdf",
+      "desfase": 6,
+      "raiz": "pts"
+    },
+    "Vin I": {
+      "partes": [
+        {
+          "archivo": "Vinaya Pitaka/The Vinaya Piṭakaṃ, one of the Principal Buddhist Holy Scriptures in the Pâli Language, Vol. 1, The Mahâvagga (PALI) - H. Oldenberg, WilliamsAndNorgate,London-1879 (455p).pdf",
+          "desfase": 57,
+          "hasta": 14,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Vinaya Pitaka/The Vinaya Piṭakaṃ, one of the Principal Buddhist Holy Scriptures in the Pâli Language, Vol. 1, The Mahâvagga (PALI) - H. Oldenberg, WilliamsAndNorgate,London-1879 (455p).pdf",
+          "desde": 15,
+          "desfase": 59,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "Vin II": {
+      "archivo": "Vinaya Pitaka/The Vinaya Piṭakaṃ, one of the Principal Buddhist Holy Scriptures in the Pali Language, Vol. 2, The Cullavagga (PALI) - H. Oldenberg, WillamsAndNorgate,London-1880 (338p).pdf",
+      "desfase": 7,
+      "raiz": "pts"
+    },
+    "Vin III": {
+      "archivo": "Vinaya Pitaka/The Vinaya Piṭakaṃ, one of the Principal Buddhist Holy Scriptures in the Pâli Language, Vol. 3, The Suttavibhanga (PALI) - H. Oldenberg, WilliamsAndNorgate,London-1881 (347p).pdf",
+      "desfase": 6,
+      "raiz": "pts"
+    },
+    "Vin IV": {
+      "faltan": [
+        208,
+        209,
+        210
+      ],
+      "partes": [
+        {
+          "archivo": "Vinaya Pitaka/The Vinaya Piṭakaṃ, one of the Principal Buddhist Holy Scriptures in the Pâli Language, Vol. 4 (PALI) - H. Oldenberg, WilliamsAndNogate,London-1882 (372p).pdf",
+          "desfase": 5,
+          "hasta": 210,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Vinaya Pitaka/The Vinaya Piṭakaṃ, one of the Principal Buddhist Holy Scriptures in the Pâli Language, Vol. 4 (PALI) - H. Oldenberg, WilliamsAndNogate,London-1882 (372p).pdf",
+          "desde": 211,
+          "desfase": 3,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "Vin V": {
+      "archivo": "Vinaya Pitaka/The Vinaya Piṭakaṃ, one of the Principal Buddhist Holy Scriptures in the Pâli Language, Vol. 5, The Parivâra (PALI) - H. Oldenberg, WilliamsAndNorgate,London-1883 (238p).pdf",
+      "desfase": 5,
+      "raiz": "pts"
+    },
+    "Vv": {
+      "partes": [
+        {
+          "archivo": "Khuddaka Nikaya/PTS/Vv-Pv.pdf",
+          "desde": 1,
+          "desfase": 16,
+          "hasta": 64,
+          "raiz": "pts"
+        },
+        {
+          "archivo": "Khuddaka Nikaya/PTS/Vv-Pv.pdf",
+          "desde": 65,
+          "desfase": 18,
+          "hasta": 135,
+          "raiz": "pts"
+        }
+      ]
+    },
+    "Nett": {
+      "archivo": "netti.pdf",
+      "desfase": 42,
+      "desde": 1,
+      "hasta": 289,
+      "raiz": "pts"
+    },
+    "Vibh": {
+      "archivo": "Abhidhamma/Vibhanga-PTS-Rhys-Davids-1978.pdf",
+      "desfase": 23,
+      "raiz": "pts",
+      "desde": 1,
+      "hasta": 436,
+      "fuente": "https://ia601009.us.archive.org/7/items/in.ernet.dli.2015.343994/2015.343994.The-Second.pdf"
+    },
+    "Pp": {
+      "archivo": "Abhidhamma/Puggalapannatti-PTS-Morris-1883.pdf",
+      "desfase": 19,
+      "raiz": "pts",
+      "desde": 1,
+      "hasta": 74,
+      "fuente": "https://dn760105.eu.archive.org/0/items/in.gov.ignca.9161/9161.pdf"
+    },
+    "Yam I": {
+      "archivo": "Abhidhamma/Yamaka-PTS-I.pdf",
+      "desfase": 25,
+      "raiz": "pts",
+      "desde": 1,
+      "hasta": 378,
+      "fuente": "https://ia801507.us.archive.org/28/items/in.ernet.dli.2015.343995/2015.343995.The-Sixth.pdf"
+    },
+    "Yam II": {
+      "archivo": "Abhidhamma/Yamaka-PTS-II.pdf",
+      "desfase": 13,
+      "raiz": "pts",
+      "desde": 1,
+      "hasta": 215,
+      "fuente": "https://dn760107.eu.archive.org/0/items/in.ernet.dli.2015.343997/2015.343997.The-Sixth.pdf"
+    },
+    "Tikap I": {
+      "archivo": "Khuddaka Nikaya/PTS/Tikap-1.pdf",
+      "desfase": 16,
+      "raiz": "pts"
+    },
+    "Tikap II": {
+      "archivo": "Khuddaka Nikaya/PTS/Tikap-2.pdf",
+      "desfase": -62,
+      "raiz": "pts"
+    }
+  },
+  "roots": {
+    "bjt": "bjt",
+    "pts": "pts",
+    "repo": "repo"
+  },
+  "url_bjt": "https://pitaka.lk/bjt/newbooks/{bookId}/{prefijo}{pagina:03d}.jpg",
+  "version": 1
+}

@@ -1,0 +1,6 @@
+{
+ "que_es": "Correcciones de Jorge al Theragāthā y la Therīgāthā del BJT, contra el escaneo y verificadas; `bjt.py` las aplica al leer, sin tocar el corpus. Hecho por `revisa_bjt.py --capa`.",
+ "hecho": "2026-10-18T12:51:37",
+ "correcciones": [],
+ "retiradas_2026_11_09": "118 correcciones retiradas: enviadas a tipitaka.lk y ya revisadas por ellos (commits 6e73693, 7522a65 y 358b6c1); copia en .trash/bjt-capas-antes-2026-11-09/. Jorge, 2026-11-09."
+}

@@ -1,0 +1,60 @@
+
+:root{--z:1.4;--f:#fbfaf7;--t:#222;--g:#666;--l:#ddd;--m:#ffe08a;--a:#1d5fa8}
+*{box-sizing:border-box} html,body{height:100%;margin:0}
+body{font:15px/1.45 system-ui,sans-serif;background:var(--f);color:var(--t);display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--l);flex-wrap:wrap}
+header b{font-size:19px} header .ref{color:var(--g)} select,button,input{font:inherit}
+button{padding:4px 10px;border:1px solid #bbb;background:#fff;border-radius:5px;cursor:pointer}
+button:hover{background:#f0efe9} button.si{background:#dff0d8} button.no{background:#f7dada} button.du{background:#fff3c4}
+button.puesta{outline:3px solid var(--a)}
+main{flex:1;display:grid;grid-template-columns:minmax(330px,1fr) minmax(360px,1.25fr) minmax(300px,.9fr);min-height:0}
+section{overflow:auto;padding:10px;border-right:1px solid var(--l)}
+h3{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--g)}
+h3:first-child{margin-top:0}
+#texto{white-space:pre-wrap;font:calc(16px*var(--z))/1.6 "Gentium Plus",Georgia,serif}
+#aparato{white-space:pre-wrap;font:calc(13px*var(--z))/1.45 "Gentium Plus",Georgia,serif;color:#444}
+/* While editing: enlarge sheet and book side by side, moving other content aside. */
+main.editando{grid-template-columns:minmax(420px,1fr) minmax(420px,1fr)}
+main.editando>section:last-child{display:none}
+#izq h3{display:flex;align-items:center;gap:6px} #izq h3 #titizq{flex:1} #editar{float:none!important}
+#tam{margin-right:0} #tam button{padding:1px 9px;font-size:13px;text-transform:none}
+#filtrosw{position:relative} #filtros{position:absolute;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid var(--l);border-radius:6px;box-shadow:0 4px 14px #0003;padding:10px 12px;display:flex;flex-direction:column;gap:9px;z-index:20;min-width:270px} #filtros[hidden]{display:none} #filtros label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--g)} #filtros label:has(input[type=checkbox]){flex-direction:row;align-items:center;gap:6px} #filtrosb.activos{border-color:var(--a);color:var(--a);font-weight:600}
+mark{background:var(--m);padding:1px 2px;border-radius:3px;outline:2px solid #e0a800}
+#img{width:100%;cursor:zoom-in;border:1px solid var(--l)} #img.grande{width:190%;cursor:zoom-out}
+.img2{width:100%;cursor:zoom-in;border:1px solid var(--l);margin-top:4px} .img2.grande{width:190%;cursor:zoom-out}
+#izq #sigue h3{display:block} #sigue .sigue{white-space:pre-wrap;font:calc(16px*var(--z))/1.6 "Gentium Plus",Georgia,serif;border-top:2px dashed var(--l);padding-top:4px}
+.par{margin:2px 0;padding:3px 6px;border:1px solid var(--l);border-radius:5px;background:#fff}
+.par a{color:var(--a);cursor:pointer;text-decoration:underline dotted}
+.par .f{font:16px "Gentium Plus",Georgia,serif;cursor:pointer;color:var(--a)}
+.gris{color:var(--g);font-size:13px} .aviso{background:#fff3c4;padding:4px 8px;border-radius:5px}
+iframe{width:100%;height:340px;border:1px solid var(--l);background:#fff}
+#decide{padding:8px 10px;border-top:2px solid #bbb;background:#fff}
+#pregunta{font-size:16px;margin-bottom:6px} #f2{font:bold 19px "Gentium Plus",Georgia,serif;background:var(--m);padding:0 5px;border-radius:3px}
+.ops{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.caja{border:1px solid #d9a0a0;background:#fbeeee;border-radius:6px;padding:5px 8px;display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.caja.puesta{outline:3px solid var(--a)}
+#libro{width:230px;font:18px "Gentium Plus",Georgia,serif;padding:3px 6px}
+#letras button{padding:1px 7px;font:17px "Gentium Plus",Georgia,serif;margin-left:2px}
+#dicho{margin:6px 0 2px;font-weight:600;min-height:1.3em}
+#barraguarda{position:sticky;bottom:-10px;z-index:5;background:var(--f);padding:8px 0;margin-top:4px;border-top:1px solid var(--l)}
+#hojaw{display:flex;align-items:stretch;background:#fff;border-radius:5px}
+#hojai{position:relative;flex:1;min-width:0}
+/* Ruler: text line numbers (1, 5, 10, 15…) aligned with lines for scan comparison. */
+#regla{width:38px;flex:none;position:relative;overflow:hidden;border:2px solid transparent;border-right:0;font:calc(14px*var(--z))/normal "Gentium Plus",Georgia,serif;color:var(--g)}
+#reglai,#regla2i{position:absolute;left:0;right:4px;top:0}
+#verw{display:flex;align-items:flex-start} #verw #texto{flex:1;min-width:0}
+#regla2{width:38px;flex:none;position:relative;align-self:stretch;font:calc(14px*var(--z))/normal "Gentium Plus",Georgia,serif;color:var(--g)}
+#reglai div,#regla2i div{position:absolute;right:0;font-variant-numeric:tabular-nums}
+#hoja,#fondo{display:block;width:100%;font:calc(16px*var(--z))/1.7 "Gentium Plus",Georgia,serif;padding:10px;border:2px solid var(--a);border-radius:5px;margin:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;overflow-y:scroll;letter-spacing:normal}
+#hoja{position:relative;height:calc(100vh - 380px);min-height:320px;background:transparent}
+/* The hidden background layer repeats sheet text to underline instances during editing. */
+#fondo{position:absolute;inset:0;pointer-events:none;color:transparent;border-color:transparent}
+#fondo .o{text-decoration:underline wavy #1d5fa8;text-decoration-thickness:2px;text-underline-offset:3px}
+#editar{float:right;text-transform:none;letter-spacing:0;font-size:13px}
+#corregida .par{background:#e9f5e3} ins{background:#cfeec4;text-decoration:none} del{background:#f7dada}
+kbd{font:12px monospace;border:1px solid #bbb;border-radius:3px;padding:0 4px;background:#fff}
+.tabs button.act{background:var(--a);color:#fff}
+
+/* what the GRETIL layer corrected: underlined, not editable (Jorge, 2026-11-16) */
+u.l{text-decoration:underline solid #2a8a3a;text-decoration-thickness:2px;text-underline-offset:3px}
+#fondo u.l{text-decoration:underline solid #2a8a3a;text-decoration-thickness:2px;text-underline-offset:3px}

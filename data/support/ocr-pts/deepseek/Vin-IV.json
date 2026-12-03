@@ -1,0 +1,220 @@
+{
+ "imagen|112|ā, āpatti pācittiyassa. ║1║ udake hāsadhamme hāsadhammasaññī, āpatti pācittiyassa. udake hāsadhamme vematiko . . . udake ⟦…⟧ , āpatti pācittiyassa. heṭṭhāgopphake udake kīḷati, āpatti dukkaṭassa. nāvāya kīḷati, āpatti dukkaṭassa. hatthena vā pād|hāsadhammeahāsadhammasaññī": {
+  "respuesta": {
+   "impreso": "",
+   "linea": "",
+   "no_json": true
+  },
+  "crudo": "{\"impreso\": \"hāsadhammasaññī\", \"linea\": \"udake hāsadhamme vematiko . . . udake hāsadhamme ahā-\"}\n\nWait, I need to check the exact line. The passage has \"udake ⟦…⟧ , āpatti pācittiyassa.\" The image shows \"udake hāsadhamme ahā-\" at the end of the line, then next line \"sadhammasaññī, āpatti pācittiyassa.\" So the gap is filled by \"hāsadhamme ahā-\" plus continuation? Actually the digital passage: \"udake hāsadhamme vematiko . . . udake ⟦…⟧ , āpatti pācittiyassa.\" The printed text: \"udake hāsadhamme vematiko . . . udake hāsadhamme ahā-sadhammasaññī, āpatti pācittiyassa.\" So the gap corresponds to \"hāsadhamme ahā-sadhammasaññī\" but with hyphen line break. The printed in the gap: \"hāsadhamme ahā-\" then line break \"sadhammasaññī\". But the gap is before comma. So impreso should be \"hāsadhamme ahā-sadhammasaññī\"? But the image shows \"ahā-\" at end of line and \"sadhammasaññī\" next line. The digital has \"udake ⟦…⟧ , āpatti\". So the gap includes \"hāsadhamme ahā-sadhammasaññī\". However the line printed entire: \"udake hāsadhamme vematiko . . . udake hāsadhamme ahā-\" is one line? Let's see image lines:\n\nLine 1: \"pâcittiyassa. ||1||\"\nLine 2: \"udake hâsadhamme hâsadhammasaññî, âpatti pâcittiyassa.\"\nLine 3: \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\"\nLine 4: \"sadhammasaññî, âpatti pâcittiyassa. heṭṭhâgopphake udake\"\n...\n\nSo the gap in digital is after \"udake\" and before \", āpatti\". The printed has \"hāsadhamme ahā-sadhammasaññī\" spanning lines 3-4. So impreso = \"hāsadhamme ahā-sadhammasaññī\" but with hyphen? The book prints \"ahâ-\" with circumflex? Image shows \"ahâ-\" (a with circumflex? Actually \"ahâ-\" looks like a with circumflex). The digital uses \"ā\" macron. The instruction: transcribe exactly as printed, with diacritics as seen. So \"hâsadhamme ahâ-sadhammasaññî\"? Wait check: line 3 \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\" yes hâsadhamme with circumflex a? The image shows \"hâsadhamme\" with â? Actually \"hâsadhamme\" - the a has circumflex? In PTS old, â for long a. The image: \"hâsadhamme\" yes looks like â. And \"ahâ-\" with â. Then \"sadhammasaññî\" with î? Image shows \"saññî\" with î circumflex? Yes \"saññî\". So impreso: \"hâsadhamme ahâ-sadhammasaññî\". But the gap is exactly \"hāsadhamme ahā-sadhammasaññī\"? The digital has \"hāsadhamme\" with ā macron, but printed has â circumflex. So we must use printed diacritics: â, î. So impreso = \"hâsadhamme ahâ-sadhammasaññî\". However the hyphen is a line-break hyphen; the book prints \"ahâ-\" at end of line. Should we include hyphen? The gap is in the digital text, which likely omitted the hyphen? The digital passage: \"udake ⟦…⟧ , āpatti\" - the gap probably corresponds to \"hāsadhamme ahā-sadhammasaññī\" without hyphen? But the printed has hyphen due to line break. The instruction: \"Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra\". The hueco is in the digital copy, which is a continuous text. The printed book has line break and hyphen. But the hueco in digital is a single position; the printed equivalent spans a line break. We need to give what the book prints in that place. Since the book prints \"ahâ-\" then newline \"sadhammasaññî\", the exact characters in the gap include the hyphen? The digital gap likely represents the missing text \"hāsadhamme ahā-sadhammasaññī\" but the hyphen is not part of the word? Actually in the printed, \"ahâ-\" is a hyphenated word \"ahâsadhammasaññî\" split across lines. The hyphen is a line-break hyphen, not part of the word. But the instruction says transcribe exactly what the book prints in the place of the gap, letter by letter. The gap in digital is before the comma. The printed text at that point: after \"udake \" comes \"hâsadhamme ahâ-\" then line break then \"sadhammasaññî\". So the characters printed in the gap (the missing part) are \"hâsadhamme ahâ-sadhammasaññî\" if we include the hyphen? But the hyphen is printed. However the digital copy likely would have \"hāsadhamme ahāsadhammasaññī\" without hyphen. The gap marker ⟦…⟧ replaces the missing text. We need to output what the book prints in that place. Since the book prints a hyphen at line end, but that hyphen is not part of the word; it's a line-break hyphen. The instruction: \"No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ?\". So we should transcribe exactly the printed characters that correspond to the gap. The gap is a contiguous span in the digital text. In the printed book, that span is \"hâsadhamme ahâ-sadhammasaññî\" but with a line break. The line break is not a character. The hyphen is a character printed. So impreso should include the hyphen? But the hyphen is at the end of line 3, and the gap in digital is before the comma. The digital text: \"udake ⟦…⟧ , āpatti\". The printed: \"udake hâsadhamme ahâ-\" newline \"sadhammasaññî, âpatti\". So the characters between \"udake \" and \", âpatti\" are \"hâsadhamme ahâ-sadhammasaññî\" (including hyphen). But is the hyphen part of the gap? The gap marker replaces the missing text; the missing text in digital would be \"hāsadhamme ahāsadhammasaññī\" (no hyphen). The printed has a hyphen due to line break. The instruction says transcribe exactly what the book prints in the place of the gap. The place of the gap in the printed book is the sequence of characters from after \"udake \" to before \", âpatti\". That sequence includes the hyphen. So impreso = \"hâsadhamme ahâ-sadhammasaññî\". But wait, the printed line 3 ends with \"ahâ-\" and line 4 begins \"sadhammasaññî\". The hyphen is printed. So yes.\n\nHowever, the line \"la línea impresa entera\" - which line? The line containing the gap? The gap spans two lines. The instruction says \"la línea impresa entera\". Probably the line where the gap occurs? But the gap is in the digital copy, not aligned to a printed line. We need to give the entire printed line that contains the gap? The gap is in the middle of a sentence. The printed line that contains the start of the gap is line 3: \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". That is the line where the gap begins. But the gap continues to next line. The instruction: \"la línea impresa entera\" - likely the line of the printed book that corresponds to the passage line? The passage is a digital copy with a gap. We need to provide the printed line that contains the gap? Or the entire line as printed? The example format: {\"impreso\": \"...\", \"linea\": \"...\"}. The \"linea\" should be the entire printed line where the gap is? But the gap spans a line break. The printed line that contains the gap's start is line 3. However the gap's content includes the end of line 3 and beginning of line 4. The \"linea\" might be the line of the printed book that contains the gap? But the gap is not a single line. Alternatively, \"linea\" could be the entire line of the digital passage? No, \"la línea impresa entera\" means the entire printed line. Since the gap is in the digital passage, the corresponding printed line is the line that contains the gap? But the gap is not a printed line. I think we should provide the entire printed line that contains the gap's location. The gap is after \"udake \" in the digital passage. In the printed book, that \"udake \" is at the beginning of line 3? Actually line 3: \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". The gap is after the second \"udake \" in that line. So the printed line containing the gap is line 3. So \"linea\" should be the entire line 3: \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". But wait, the digital passage has \"udake hāsadhamme vematiko . . . udake ⟦…⟧ , āpatti\". The printed line 3 has \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". So the gap corresponds to \"hâsadhamme ahâ-\" plus next line \"sadhammasaññî\". But the printed line 3 ends with \"ahâ-\". So the entire printed line 3 is as above. However, the gap also includes \"sadhammasaññî\" from line 4. But the \"linea\" is singular. I think the intended answer is to give the printed line that contains the gap, which is line 3. But the gap's content includes part of line 4. The instruction says \"la línea impresa entera\" - maybe the line of the printed book that corresponds to the digital passage line? The digital passage is a single line? Actually the digital passage is given as a continuous string. The printed book has multiple lines. The gap is in the digital passage. We need to find the printed line that contains the gap. Since the gap is after \"udake \" and before \", āpatti\", the printed line that contains that \"udake \" is line 3. So \"linea\" = \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". But is that the entire line? Yes, from start to end of line 3. However, the digital passage also has \"ā, āpatti pācittiyassa. ║1║\" at the beginning, which corresponds to line 1 and line 2? The passage starts with \"ā, āpatti pācittiyassa. ║1║ udake hāsadhamme hāsadhammasaññī, āpatti pācittiyassa. udake hāsadhamme vematiko . . . udake ⟦…⟧ , āpatti pācittiyassa. heṭṭhāgopphake udake kīḷati, āpatti dukkaṭassa. nāvāya kīḷati, āpatti dukkaṭassa. hatthena vā pād\". This spans multiple printed lines. The gap is in the middle. The \"linea\" should be the entire printed line where the gap is? But the gap is not a single line. I think the safest is to provide the printed line that contains the gap's start, which is line 3. But the instruction says \"la línea impresa entera\" - maybe it means the entire line of the printed book that contains the gap, i.e., the line that has the gap marker? But the gap marker is not in the printed book. Alternatively, the \"linea\" could be the entire line of the digital passage? No, \"impresa\" means printed. So we need to give the printed line. Since the gap spans a line break, perhaps the intended answer is to give the printed line that contains the gap's location, which is line 3. But the gap's content includes \"sadhammasaññî\" from line 4. However, the \"impreso\" field should contain exactly what the book prints in the gap, which is \"hâsadhamme ahâ-sadhammasaññî\" (with hyphen). The \"linea\" field should contain the entire printed line that contains the gap? But the gap is not contained in one line. Maybe the \"linea\" is the entire printed line where the gap begins? I'll go with line 3 as the line. But let's check the image: line 3 is \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". That is the line. So \"linea\" = \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". However, the digital passage has \"udake hāsadhamme vematiko . . . udake ⟦…⟧ , āpatti\". The printed line 3 has \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". So the gap is after \"udake \" and before \", āpatti\". The printed line 3 ends with \"ahâ-\". So the gap's content in line 3 is \"hâsadhamme ahâ-\". But the gap also includes \"sadhammasaññî\" from line 4. So the \"impreso\" should be \"hâsadhamme ahâ-sadhammasaññî\". But wait, the printed has \"ahâ-\" with hyphen, then newline \"sadhammasaññî\". So the exact characters printed in the gap are \"hâsadhamme ahâ-sadhammasaññî\" if we concatenate. But the hyphen is a line-break hyphen. Should we include it? The instruction says \"letra por letra, con los diacríticos tal como se ven\". The hyphen is not a letter with diacritic, but it is a character. I think we should include it because it is printed. However, the digital copy likely would not have the hyphen. The gap marker replaces the missing text. The missing text in the digital copy is \"hāsadhamme ahāsadhammasaññī\" (no hyphen). The printed book has a hyphen due to line break. The instruction says \"Transcribe exactamente lo que el libro imprime en el lugar del hueco\". The lugar del hueco is the position in the digital text. The printed book at that position has the characters \"hâsadhamme ahâ-\" then line break then \"sadhammasaññî\". So the exact characters printed in that place include the hyphen. So impreso = \"hâsadhamme ahâ-sadhammasaññî\". But note the diacritics: printed uses â (circumflex) for long a, î for long i. The digital uses ā, ī. So we must use â, î. Also check \"hâsadhamme\" - the first a in \"hâsadhamme\" is â? Image shows \"hâsadhamme\" with â? Actually \"hâsadhamme\" - the a after h is â? Yes. And \"ahâ-\" has â. \"sadhammasaññî\" has î. So impreso = \"hâsadhamme ahâ-sadhammasaññî\". But wait, the printed line 3 has \"hâsadhamme\" twice? First \"udake hâsadhamme vematiko\" then \"udake hâsadhamme ahâ-\". So the gap is after the second \"udake \". So the gap content is \"hâsadhamme ahâ-sadhammasaññî\". That seems correct.\n\nNow \"linea\": the entire printed line that contains the gap? The gap is in line 3. So linea = \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". But is that the entire line? Yes, from start to end. However, the digital passage also has \"ā, āpatti pācittiyassa. ║1║\" at the beginning, which corresponds to line 1 and line 2? The passage starts with \"ā, āpatti pācittiyassa. ║1║\" which is the end of line 1? Actually line 1 in image: \"pâcittiyassa. ||1||\" and line 2: \"udake hâsadhamme hâsadhammasaññî, âpatti pâcittiyassa.\" So the digital passage starts with \"ā, āpatti pācittiyassa. ║1║\" which is the end of line 1? No, line 1 is \"pâcittiyassa. ||1||\" and before that there is \"duppayo...\". The digital passage starts with \"ā, āpatti pâcittiyassa. ║1║\" which is likely the end of the previous line? Actually the image shows line 1: \"pâcittiyassa. ||1||\" and above that \"duppayo...\". So the digital passage starts with \"ā, āpatti pâcittiyassa. ║1║\" which is the end of the line before line 1? No, line 1 is \"pâcittiyassa. ||1||\". The digital has \"ā, āpatti pācittiyassa. ║1║\" which includes \"ā, āpatti\" before \"pācittiyassa\". That suggests the digital passage starts mid-line. The printed line 1 is \"pâcittiyassa. ||1||\" but the digital has \"ā, āpatti pācittiyassa. ║1║\" so the printed line 1 might be \"ā, āpatti pâcittiyassa. ||1||\"? But the image shows line 1 as \"pâcittiyassa. ||1||\" with no \"ā, āpatti\" before it? Actually the image crop starts with \"duppayo... pâcittiyassa. ||1||\" so the line above is cut off. The digital passage starts with \"ā, āpatti pācittiyassa. ║1║\" which is likely the end of the line above line 1? No, line 1 is \"pâcittiyassa. ||1||\". The digital has \"ā, āpatti pācittiyassa. ║1║\" which includes \"ā, āpatti\" before \"pācittiyassa\". That means the printed line 1 might actually be \"ā, āpatti pâcittiyassa. ||1||\"? But the image shows line 1 as \"pâcittiyassa. ||1||\" with no \"ā, āpatti\" before it? Let's look at the image: the first visible line is \"duppayo... pâcittiyassa. ||1||\" but the left part is cut off. The second line is \"udake hâsadhamme hâsadhammasaññî, âpatti pâcittiyassa.\" So the digital passage starts with \"ā, āpatti pācittiyassa. ║1║\" which corresponds to the end of the first visible line? Actually the first visible line in the image is \"duppayo... pâcittiyassa. ||1||\" and the digital has \"ā, āpatti pācittiyassa. ║1║\" which is likely the same line but with \"ā, āpatti\" before \"pācittiyassa\". So the printed line 1 is \"ā, āpatti pâcittiyassa. ||1||\"? But the image shows \"pâcittiyassa. ||1||\" at the end of the line, and before that there is \"duppayo...\". So the line is \"duppayo ... pâcittiyassa. ||1||\". The digital passage starts with \"ā, āpatti pācittiyassa. ║1║\" which is not the same as the image's line 1. There is a discrepancy. The digital passage might be from a different edition or the gap is in a different place. The instruction says: \"Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧.\" So the digital passage is from the same page. The gap is in the digital passage. We need to find the corresponding printed text in the image. The image shows the printed page. The digital passage has \"udake ⟦…⟧ , āpatti pācittiyassa.\" which corresponds to the printed line 3 and 4: \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-sadhammasaññî, âpatti pâcittiyassa.\" So the gap is filled by \"hâsadhamme ahâ-sadhammasaññî\". The printed line that contains the gap is line 3: \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". But the gap also includes \"sadhammasaññî\" from line 4. The \"linea\" field should be the entire printed line that contains the gap? Since the gap spans two lines, perhaps the intended \"linea\" is the entire printed line where the gap is located, which is line 3. But the gap's content includes part of line 4. I think the answer should be:\n\n{\"impreso\": \"hâsadhamme ahâ-sadhammasaññî\", \"linea\": \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\"}\n\nBut wait, the printed line 3 has \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\" and line 4 has \"sadhammasaññî, âpatti pâcittiyassa. heṭṭhâgopphake udake\". The gap is before \", âpatti\". So the printed line that contains the comma is line 4. The gap's content ends with \"sadhammasaññî\" which is at the beginning of line 4. So the printed line that contains the end of the gap is line 4. But the gap starts in line 3. The instruction says \"la línea impresa entera\" - singular. Maybe it means the entire printed line that corresponds to the digital passage line? The digital passage is a single line? Actually the digital passage is given as a continuous string, but it represents multiple printed lines. The gap is in the middle. I think the most reasonable is to provide the printed line that contains the gap's location, which is line 3, because the gap marker is after \"udake \" which is in line 3. However, the gap's content includes the end of line 3 and beginning of line 4. To be safe, I'll provide the entire printed line 3 as \"linea\". But let's check the exact text of line 3 from the image: \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". Yes. So I'll go with that.\n\nBut wait, the digital passage has \"udake hāsadhamme vematiko . . . udake ⟦…⟧ , āpatti\". The printed line 3 has \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\". So the gap is after \"udake \" and before \", āpatti\". The printed line 3 ends with \"ahâ-\". So the gap's content in line 3 is \"hâsadhamme ahâ-\". But the gap also includes \"sadhammasaññî\" from line 4. So the \"impreso\" should be \"hâsadhamme ahâ-sadhammasaññî\". The hyphen is printed at the end of line 3. So I'll include it.\n\nThus final answer: {\"impreso\": \"hâsadhamme ahâ-sadhammasaññî\", \"linea\": \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\"}\n\nBut note: the printed line 3 has \"hâsadhamme\" with â? Yes. And \"ahâ-\" with â. And \"sadhammasaññî\" with î. So correct.\n\nI'll output JSON.<｜end▁of▁thinking｜>{\"impreso\": \"hâsadhamme ahâ-sadhammasaññî\", \"linea\": \"udake hâsadhamme vematiko . . . udake hâsadhamme ahâ-\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nā, āpatti pācittiyassa. ║1║ udake hāsadhamme hāsadhammasaññī, āpatti pācittiyassa. udake hāsadhamme vematiko . . . udake ⟦…⟧ , āpatti pācittiyassa. heṭṭhāgopphake udake kīḷati, āpatti dukkaṭassa. nāvāya kīḷati, āpatti dukkaṭassa. hatthena vā pād",
+  "recorte": {
+   "caja": [
+    0,
+    1556,
+    1629,
+    1861
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 696,
+   "salida": 5789
+  },
+  "fecha": "2026-11-01T17:16:22"
+ },
+ "imagen|125|pāṇake sappāṇakasaññī paribhuñjati, āpatti pācittiyassa. sappāṇake vematiko paribhuñjati, āpatti dukkaṭassa. sappā- ṇake ⟦…⟧ paribhuñjati, anāpatti. apāṇake sappā- ṇakasaññī, āpatti dukkaṭassa. apāṇake vematiko, āpatti dukkaṭassa. apāṇake apāṇak|asappāṇakasaññī": {
+  "respuesta": {
+   "impreso": "asappāṇakasaññī",
+   "linea": "ṇake asappāṇakasaññī paribhuñjati, anāpatti. apāṇake sappā-"
+  },
+  "crudo": "{\"impreso\": \"asappāṇakasaññī\", \"linea\": \"ṇake asappāṇakasaññī paribhuñjati, anāpatti. apāṇake sappā-\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\npāṇake sappāṇakasaññī paribhuñjati, āpatti pācittiyassa. sappāṇake vematiko paribhuñjati, āpatti dukkaṭassa. sappā- ṇake ⟦…⟧ paribhuñjati, anāpatti. apāṇake sappā- ṇakasaññī, āpatti dukkaṭassa. apāṇake vematiko, āpatti dukkaṭassa. apāṇake apāṇak",
+  "recorte": {
+   "caja": [
+    0,
+    1743,
+    1629,
+    2055
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 693,
+   "salida": 51
+  },
+  "fecha": "2026-11-01T17:16:33"
+ },
+ "imagen|130|sativassa- saññī, anāpatti. ║2║ anāpatti ūnavīsativassaṃ paripuṇṇavīsativassasaññī upa- sampādeti, paripuṇṇavīsativassaṃ ⟦…⟧ upasampā- deti, ummattakassa, ādikammikassā 'ti. ║3║2║ pañcamaṃ.|paripuṇṇasaññī": {
+  "respuesta": {
+   "impreso": "paripuṇṇasaññī",
+   "linea": "sampādeti, paripuṇṇavīsativassaṃ paripuṇṇasaññī upasampā-"
+  },
+  "crudo": "{\"impreso\": \"paripuṇṇasaññī\", \"linea\": \"sampādeti, paripuṇṇavīsativassaṃ paripuṇṇasaññī upasampā-\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nsativassa- saññī, anāpatti. ║2║ anāpatti ūnavīsativassaṃ paripuṇṇavīsativassasaññī upa- sampādeti, paripuṇṇavīsativassaṃ ⟦…⟧ upasampā- deti, ummattakassa, ādikammikassā 'ti. ║3║2║ pañcamaṃ.",
+  "recorte": {
+   "caja": [
+    0,
+    1928,
+    1629,
+    2230
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 675,
+   "salida": 52
+  },
+  "fecha": "2026-11-01T17:16:41"
+ },
+ "imagen|137|yātha: yo pana bhikkhu jānaṃ tathāvādinā bhikkhunā akaṭānudhammena taṃ diṭṭhiṃ appaṭinissaṭṭhena saddhiṃ saṃbhuñjeyya vā ⟦…⟧ vā saha vā seyyaṃ kappeyya, pācittiyan ti. ║1║ yo panā 'ti . . . adhippeto bhikkhū 'ti. jānāti nāma sāmaṃ vā jānāti aññe|saṃvāseyya": {
+  "respuesta": {
+   "impreso": "samvâseyya",
+   "linea": "sambhuñjeyya vâ samvâseyya vâ saha vâ seyyaṃ"
+  },
+  "crudo": "{\"impreso\": \"samvâseyya\", \"linea\": \"sambhuñjeyya vâ samvâseyya vâ saha vâ seyyaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nyātha: yo pana bhikkhu jānaṃ tathāvādinā bhikkhunā akaṭānudhammena taṃ diṭṭhiṃ appaṭinissaṭṭhena saddhiṃ saṃbhuñjeyya vā ⟦…⟧ vā saha vā seyyaṃ kappeyya, pācittiyan ti. ║1║ yo panā 'ti . . . adhippeto bhikkhū 'ti. jānāti nāma sāmaṃ vā jānāti aññe",
+  "recorte": {
+   "caja": [
+    0,
+    1181,
+    1629,
+    1533
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 741,
+   "salida": 41
+  },
+  "fecha": "2026-11-01T17:16:49"
+ },
+ "imagen|279|kkhuniyo . . . dhā- ressanti. n' etaṃ bhikkhave appasannānaṃ . . . uddisantu: udakasāṭikaṃ pana bhikkhuniyā kārayamānāya ⟦…⟧ kāretabbā. tatr' idaṃ pamāṇaṃ: dīghaso catasso vidatthiyo sugatavidatthiyā, tiriyaṃ dve vidatthiyo. taṃ atikkāmentiyā ch|pāmāṇikā": {
+  "respuesta": {
+   "impreso": "pâmâ- ṇikâ",
+   "linea": "ṇikâ kâretabbâ. tattr' idaṃ pamâṇaṃ : dîghaso catasso"
+  },
+  "crudo": "{\"impreso\": \"pâmâ- ṇikâ\", \"linea\": \"ṇikâ kâretabbâ. tattr' idaṃ pamâṇaṃ : dîghaso catasso\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nkkhuniyo . . . dhā- ressanti. n' etaṃ bhikkhave appasannānaṃ . . . uddisantu: udakasāṭikaṃ pana bhikkhuniyā kārayamānāya ⟦…⟧ kāretabbā. tatr' idaṃ pamāṇaṃ: dīghaso catasso vidatthiyo sugatavidatthiyā, tiriyaṃ dve vidatthiyo. taṃ atikkāmentiyā ch",
+  "recorte": {
+   "caja": [
+    0,
+    664,
+    1629,
+    969
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 683,
+   "salida": 47
+  },
+  "fecha": "2026-11-01T17:17:12"
+ },
+ "imagen|307|a. aparikkhittassa ārā- massa upacāraṃ okkamantiyā āpatti pācittiyassa. ║1║ sabhikkhuke sabhikkhukasaññā santaṃ bhikkhuṃ ⟦…⟧ ārāmaṃ pavisati, āpatti pācittiyassa. sabhikkhuke vematikā . . . āpatti dukkaṭassa. sabhikkhuke abhikkhu- kasaññā . . .|ānāpucchā": {
+  "respuesta": {
+   "impreso": "anāpucchā",
+   "linea": "pucchā ārāmaṃ pavisati, āpatti pācittiyassa. sabhikkhuke"
+  },
+  "crudo": "{\"impreso\": \"anāpucchā\", \"linea\": \"pucchā ārāmaṃ pavisati, āpatti pācittiyassa. sabhikkhuke\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\na. aparikkhittassa ārā- massa upacāraṃ okkamantiyā āpatti pācittiyassa. ║1║ sabhikkhuke sabhikkhukasaññā santaṃ bhikkhuṃ ⟦…⟧ ārāmaṃ pavisati, āpatti pācittiyassa. sabhikkhuke vematikā . . . āpatti dukkaṭassa. sabhikkhuke abhikkhu- kasaññā . . .",
+  "recorte": {
+   "caja": [
+    0,
+    1944,
+    1629,
+    2246
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 688,
+   "salida": 46
+  },
+  "fecha": "2026-11-01T17:17:23"
+ },
+ "imagen|342|hāyanti khīyanti vipācenti: kathaṃ hi nāma bhikkhuni- yo bhikkhuniyā ummaddāpessanti pi parimaddāpessanti pi, seyyathāpi ⟦…⟧ . assosuṃ kho bhikkhu- niyo tesaṃ manussānaṃ . . . vipācentānaṃ. yā tā bhi- kkhuniyo appicchā . . . vipācenti: kathaṃ hi|gihikāmabhoginiyoti": {
+  "respuesta": {
+   "impreso": "gihikâmabhoginiyo 'ti",
+   "linea": "seyyathâpi gihikâmabhoginiyo 'ti. assosuṃ kho bhikkhu-"
+  },
+  "crudo": "{\"impreso\": \"gihikâmabhoginiyo 'ti\", \"linea\": \"seyyathâpi gihikâmabhoginiyo 'ti. assosuṃ kho bhikkhu-\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nhāyanti khīyanti vipācenti: kathaṃ hi nāma bhikkhuni- yo bhikkhuniyā ummaddāpessanti pi parimaddāpessanti pi, seyyathāpi ⟦…⟧ . assosuṃ kho bhikkhu- niyo tesaṃ manussānaṃ . . . vipācentānaṃ. yā tā bhi- kkhuniyo appicchā . . . vipācenti: kathaṃ hi",
+  "recorte": {
+   "caja": [
+    0,
+    651,
+    1629,
+    1007
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 723,
+   "salida": 46
+  },
+  "fecha": "2026-11-01T17:17:38"
+ }
+}

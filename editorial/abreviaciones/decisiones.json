@@ -1,0 +1,4 @@
+{
+ "que_es": "Abreviaciones difíciles del XML: decisiones de Jorge (revisa_abreviaciones.py). Cada entrada fija el texto que debe imprimirse para un par lema|lectura; 'modo' dice de dónde salió (nueva, antigua, entera, otra, dudoso).",
+ "decisiones": {}
+}

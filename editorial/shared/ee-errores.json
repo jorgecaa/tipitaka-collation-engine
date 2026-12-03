@@ -1,0 +1,3255 @@
+{
+ "meta": {
+  "fuente": "Ee.err.txt",
+  "diccionario": "DoP (Cone)",
+  "fuente_pdf": "01_a.pdf–31_bh.pdf",
+  "descripcion": "Lecturas erróneas (*w.r.*) que el Dictionary of Pāli (Cone) atribuye a la edición europea (Ee, PTS), con la obra, la referencia del DoP y la corrección.",
+  "fecha": "2026-10-19",
+  "entradas": 118,
+  "volumenes_activos": [
+   "dn",
+   "mn",
+   "sn",
+   "an",
+   "snp",
+   "thag",
+   "thig"
+  ],
+  "nota": "Están todas las entradas. En el DoP el guion (o `~`) tras una palabra remite al lema: eso va en `remisiones`; `marcadores` son signos como `-ṭh-`; `correcciones` solo lleva formas completas. Estas listas **no pasan por el 4-1** (el 4-1 es de la blacklist personal). El flujo filtra por `obras[].volumen` y no sustituye lecturas: usa la forma errónea."
+ },
+ "entradas": [
+  {
+   "id": 1,
+   "linea": 8,
+   "formas_erroneas": [
+    "akhyātavasena"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ākhyātavasena"
+   ],
+   "remisiones": [
+    "ākhyāta-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Kaṅkhāvitaraṇī",
+     "abreviatura": "Kkh",
+     "referencia": "20,26",
+     "volumen": "kkh"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`akhyātavasena`**: En `Ee` en *Kaṅkhāvitaraṇī* (Kkh 20,26) es *w.r.* (o variante errónea) por **`ākhyāta-`**."
+  },
+  {
+   "id": 2,
+   "linea": 9,
+   "formas_erroneas": [
+    "agacchati",
+    "agacchanti"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "āgacchati",
+    "āgacchanti"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Apadāna",
+     "abreviatura": "Ap",
+     "referencia": "160,9",
+     "volumen": "ap"
+    },
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "Sv",
+     "referencia": "865,26",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`agacchati` / `agacchanti`**: En `Ee` en *Apadāna* (Ap 160,9) y *Sumaṅgalavilāsinī* (Sv 865,26) son *w.r.* por **`āgacchati`** / **`āgacchanti`**."
+  },
+  {
+   "id": 3,
+   "linea": 10,
+   "formas_erroneas": [
+    "agaṭṭitāni"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "aghaṭṭitāni"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Itivuttaka-aṭṭhakathā",
+     "abreviatura": "It-a",
+     "referencia": "I 133,24",
+     "volumen": "iti-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`agaṭṭitāni`**: En `Ee` en *Itivuttaka-aṭṭhakathā* (It-a I 133,24) es *w.r.* por **`aghaṭṭitāni`**."
+  },
+  {
+   "id": 4,
+   "linea": 11,
+   "formas_erroneas": [
+    "agaṇhaka-itthi"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [],
+   "remisiones": [
+    "agaṇhanaka-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "Sp",
+     "referencia": "468,25",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`agaṇhaka-itthi`**: En `Ee` en *Samantapāsādikā* (Sp 468,25) es probablemente *w.r.* por **`agaṇhanaka-`**."
+  },
+  {
+   "id": 5,
+   "linea": 12,
+   "formas_erroneas": [
+    "añjātapakkho"
+   ],
+   "ediciones": [
+    "Ee",
+    "Ce"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "ajāta-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Cariyāpiṭaka-aṭṭhakathā",
+     "abreviatura": "Cp-a",
+     "referencia": "233,10",
+     "volumen": "cp-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`añjātapakkho`**: En `Ee` (y `Ce`) en *Cariyāpiṭaka-aṭṭhakathā* (Cp-a 233,10) es *w.r.* por **`ajāta-`**."
+  },
+  {
+   "id": 6,
+   "linea": 13,
+   "formas_erroneas": [
+    "añjānissati"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "sañjānissati"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Paṭisambhidāmagga-aṭṭhakathā",
+     "abreviatura": "Ps",
+     "referencia": "III 335,14",
+     "volumen": "ps-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`añjānissati`**: En `Ee` en *Paṭisambhidāmagga-aṭṭhakathā* (Ps III 335,14) es *w.r.* por **`sañjānissati`**."
+  },
+  {
+   "id": 7,
+   "linea": 14,
+   "formas_erroneas": [
+    "ati-añjituṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "ati-añchituṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Manorathapūraṇī",
+     "abreviatura": "Mp",
+     "referencia": "I 244,8",
+     "volumen": "an-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ati-añjituṃ`**: En `Ee` en *Manorathapūraṇī* (Mp I 244,8) es probablemente *w.r.* por **`ati-añchituṃ`**."
+  },
+  {
+   "id": 8,
+   "linea": 15,
+   "formas_erroneas": [
+    "ati-anusikkhissati"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "anusikkhissati",
+    "anusikkhati"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "II 99,10´",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ati-anusikkhissati`**: En `Ee` en *Jātaka* II 99,10´ es *w.r.* por **`anusikkhissati`** o **`anusikkhati`**."
+  },
+  {
+   "id": 9,
+   "linea": 16,
+   "formas_erroneas": [
+    "anatthakaraṇāya"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "anatthakaratāya",
+    "anatthakaraṇatāya"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "II 101,16",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`anatthakaraṇāya`**: En `Ee` en *Jātaka* II 101,16 es *w.r.* por **`anatthakaratāya`** / **`anatthakaraṇatāya`**."
+  },
+  {
+   "id": 10,
+   "linea": 17,
+   "formas_erroneas": [
+    "anācārī"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ārācārī"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Aṅguttara Nikāya",
+     "abreviatura": "",
+     "referencia": "I 211,35",
+     "volumen": "an"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`anācārī`**: En `Ee` en *Aṅguttara Nikāya* I 211,35 es *w.r.* por **`ārācārī`**."
+  },
+  {
+   "id": 11,
+   "linea": 18,
+   "formas_erroneas": [
+    "anussaritā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ananussaritā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samyutta Nikāya",
+     "abreviatura": "",
+     "referencia": "II 183,12",
+     "volumen": "sn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`anussaritā`**: En `Ee` en *Samyutta Nikāya* II 183,12 es *w.r.* por **`ananussaritā`**."
+  },
+  {
+   "id": 12,
+   "linea": 19,
+   "formas_erroneas": [
+    "anejanto"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "anejaṃ te"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samyutta Nikāya",
+     "abreviatura": "",
+     "referencia": "III 83,20*",
+     "volumen": "sn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`anejanto`**: En `Ee` en *Samyutta Nikāya* III 83,20* es *w.r.* por **`anejaṃ te`**."
+  },
+  {
+   "id": 13,
+   "linea": 20,
+   "formas_erroneas": [
+    "abhitthapita"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "abhitthavita"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Apadāna-aṭṭhakathā",
+     "abreviatura": "Ap-a",
+     "referencia": "30,11",
+     "volumen": "ap-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`abhitthapita`**: En `Ee` en *Apadāna-aṭṭhakathā* (Ap-a 30,11) es *w.r.* por **`abhitthavita`**."
+  },
+  {
+   "id": 14,
+   "linea": 21,
+   "formas_erroneas": [
+    "abhittharayamāno"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "abhittarayamāno"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Paramatthajotikā",
+     "abreviatura": "",
+     "referencia": "II 207,10",
+     "volumen": "pj"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`abhittharayamāno`**: En `Ee` en *Paramatthajotikā* II 207,10 es *w.r.* por **`abhittarayamāno`**."
+  },
+  {
+   "id": 15,
+   "linea": 22,
+   "formas_erroneas": [
+    "abhipaṭṭhanā",
+    "abhipaṭṭhayanti",
+    "abhipaṭṭheti"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "abhipatthanā",
+    "abhipattheti"
+   ],
+   "remisiones": [],
+   "marcadores": [
+    "-th-"
+   ],
+   "obras": [
+    {
+     "nombre": "Itivuttaka-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "",
+     "volumen": "iti-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`abhipaṭṭhanā` / `abhipaṭṭhayanti` / `abhipaṭṭheti`**: En `Ee` en *Itivuttaka-aṭṭhakathā* son *w.r.* por las formas correctas con **`-th-`** (**`abhipatthanā`**, **`abhipattheti`**)."
+  },
+  {
+   "id": 16,
+   "linea": 23,
+   "formas_erroneas": [
+    "abhipattika"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "abhisattika"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samyutta Nikāya",
+     "abreviatura": "",
+     "referencia": "I 200,17*",
+     "volumen": "sn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`abhipattika`**: En `Ee` en *Samyutta Nikāya* I 200,17* es *w.r.* por **`abhisattika`**."
+  },
+  {
+   "id": 17,
+   "linea": 24,
+   "formas_erroneas": [
+    "abhipattiyana-"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "abhipattiyanalakkhaṇā"
+   ],
+   "remisiones": [
+    "abhipatthiyana-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Netti-pakaraṇa",
+     "abreviatura": "",
+     "referencia": "28,10",
+     "volumen": "nett"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`abhipattiyana-`**: En `Ee` en *Netti-pakaraṇa* 28,10 es *w.r.* por **`abhipattiyanalakkhaṇā`** / **`abhipatthiyana-`**."
+  },
+  {
+   "id": 18,
+   "linea": 25,
+   "formas_erroneas": [
+    "abhibhavanā ti"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "abhipatthanā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sāratthappakāsinī",
+     "abreviatura": "",
+     "referencia": "II 174,19",
+     "volumen": "sn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`abhibhavanā ti`**: En `Ee` en *Sāratthappakāsinī* II 174,19 es *w.r.* por **`abhipatthanā`**."
+  },
+  {
+   "id": 19,
+   "linea": 26,
+   "formas_erroneas": [
+    "abhinindriya"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ahīnindriya"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [],
+   "nota": "",
+   "texto": "* **`abhinindriya`**: En `Ee` es *w.r.* por **`ahīnindriya`**."
+  },
+  {
+   "id": 20,
+   "linea": 27,
+   "formas_erroneas": [
+    "abhiharāka"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "abhihāraka"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "Sp",
+     "referencia": "827,19",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`abhiharāka`**: En `Ee` en *Samantapāsādikā* (Sp 827,19) es *w.r.* por **`abhihāraka`**."
+  },
+  {
+   "id": 21,
+   "linea": 28,
+   "formas_erroneas": [
+    "ayathāva-māna"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "a-yāthāva-māna"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Abhidhammatthasaṅgaha",
+     "abreviatura": "As",
+     "referencia": "372,17",
+     "volumen": "as"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ayathāva-māna`**: En `Ee` en *Abhidhammatthasaṅgaha* (As 372,17) es *w.r.* por **`a-yāthāva-māna`**."
+  },
+  {
+   "id": 22,
+   "linea": 29,
+   "formas_erroneas": [
+    "ayathā-sambhavaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "a-yathā-sabhāvaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Paṭisambhidāmagga",
+     "abreviatura": "",
+     "referencia": "II 75,22",
+     "volumen": "ps"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ayathā-sambhavaṃ`**: En `Ee` en *Paṭisambhidāmagga* II 75,22 es *w.r.* por **`a-yathā-sabhāvaṃ`**."
+  },
+  {
+   "id": 23,
+   "linea": 30,
+   "formas_erroneas": [
+    "arā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ārā ārā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "V 78,8*",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "(en *ārā arā*)",
+   "texto": "* **`arā`** (en *ārā arā*): En `Ee` en *Jātaka* V 78,8* es *w.r.* por **`ārā ārā`**."
+  },
+  {
+   "id": 24,
+   "linea": 31,
+   "formas_erroneas": [
+    "arīyato"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "araṇīyato"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Udāna-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "136,32",
+     "volumen": "ud-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`arīyato`**: En `Ee` en *Udāna-aṭṭhakathā* 136,32 es *w.r.* por **`araṇīyato`**."
+  },
+  {
+   "id": 25,
+   "linea": 32,
+   "formas_erroneas": [
+    "arīhatattā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "arīnaṃ hatattā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Aṅguttara Nikāya",
+     "abreviatura": "",
+     "referencia": "IV 145,1",
+     "volumen": "an"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`arīhatattā`**: En `Ee` en *Aṅguttara Nikāya* IV 145,1 es probablemente *w.r.*, quizá por **`arīnaṃ hatattā`** (conjetura de Cone; `Be` lee `ārakattā`, `Ce` `arahattā`, `Se` lo omite)."
+  },
+  {
+   "id": 26,
+   "linea": 33,
+   "formas_erroneas": [
+    "avakkalitaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "avakkhalitaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Paramatthajotikā",
+     "abreviatura": "",
+     "referencia": "III 372,25",
+     "volumen": "pj"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`avakkalitaṃ`**: En `Ee` en *Paramatthajotikā* III 372,25 es *w.r.* por **`avakkhalitaṃ`**."
+  },
+  {
+   "id": 27,
+   "linea": 34,
+   "formas_erroneas": [
+    "ayyirakule"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "ayira-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Vimanavatthu-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "178,12",
+     "volumen": "vv-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ayyirakule`**: En `Ee` en *Vimanavatthu-aṭṭhakathā* 178,12 es *w.r.* por **`ayira-`**."
+  },
+  {
+   "id": 28,
+   "linea": 35,
+   "formas_erroneas": [
+    "ārahattā",
+    "ārahatatā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ārakattā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "1060,2",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ārahattā` / `ārahatatā`**: En `Ee` en *Sumaṅgalavilāsinī* 1060,2 es *w.r.* por **`ārakattā`**."
+  },
+  {
+   "id": 29,
+   "linea": 36,
+   "formas_erroneas": [
+    "ārakkhikāyaṭṭhiṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "ārakkhayaṭṭhiṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "II 415,6´",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ārakkhikāyaṭṭhiṃ`**: En `Ee` en *Jātaka* II 415,6´ es probablemente *w.r.* por **`ārakkhayaṭṭhiṃ`**."
+  },
+  {
+   "id": 30,
+   "linea": 37,
+   "formas_erroneas": [
+    "ārakkheyya"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "arakkheyya"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Dīgha Nikāya",
+     "abreviatura": "",
+     "referencia": "III 217,8",
+     "volumen": "dn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ārakkheyya`**: En `Ee` en *Dīgha Nikāya* III 217,8 es *w.r.* por **`arakkheyya`**."
+  },
+  {
+   "id": 31,
+   "linea": 38,
+   "formas_erroneas": [
+    "itthatā",
+    "itthatāyā ti"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "itthatta",
+    "itthattāyā ti"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Peṭakopadesa",
+     "abreviatura": "",
+     "referencia": "67,12",
+     "volumen": "pet"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`itthatā` / `itthatāyā ti`**: En `Ee` en *Peṭakopadesa* 67,12 es *w.r.* por **`itthatta`** / **`itthattāyā ti`**."
+  },
+  {
+   "id": 32,
+   "linea": 39,
+   "formas_erroneas": [
+    "itoparāyano"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ito paraṃ yato"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "V 336,22*",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`itoparāyano`**: En `Ee` en *Jātaka* V 336,22* es *w.r.* por **`ito paraṃ yato`**."
+  },
+  {
+   "id": 33,
+   "linea": 40,
+   "formas_erroneas": [
+    "itīhi"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ītīhi"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Paṭisambhidāmagga-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "578,11",
+     "volumen": "ps-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`itīhi`**: En `Ee` en *Paṭisambhidāmagga-aṭṭhakathā* 578,11 es *w.r.* por **`ītīhi`**."
+  },
+  {
+   "id": 34,
+   "linea": 41,
+   "formas_erroneas": [
+    "ita"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "na"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Paṭisambhidāmagga-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "V 25,24",
+     "volumen": "ps-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ita`**: En `Ee` en *Paṭisambhidāmagga-aṭṭhakathā* V 25,24 es *w.r.* por **`na`**."
+  },
+  {
+   "id": 35,
+   "linea": 42,
+   "formas_erroneas": [
+    "itthā",
+    "itthatā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "itthatta"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Peṭakopadesa",
+     "abreviatura": "",
+     "referencia": "67,12",
+     "volumen": "pet"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`itthā` / `itthatā`**: En `Ee` en *Peṭakopadesa* 67,12 es *w.r.* por **`itthatta`**."
+  },
+  {
+   "id": 36,
+   "linea": 43,
+   "formas_erroneas": [
+    "ikkhinikākammaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "ikkhaṇikā-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "Sp",
+     "referencia": "511,1",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ikkhinikākammaṃ`**: En `Ee` en *Samantapāsādikā* (Sp 511,1) es *w.r.* por **`ikkhaṇikā-`**."
+  },
+  {
+   "id": 37,
+   "linea": 44,
+   "formas_erroneas": [
+    "iṅghāḷakhuyā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "iṅgālakhuyā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Therīgāthā",
+     "abreviatura": "",
+     "referencia": "386",
+     "volumen": "thig"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`iṅghāḷakhuyā`**: En `Ee` en *Therīgāthā* 386 es *w.r.* por **`iṅgālakhuyā`**."
+  },
+  {
+   "id": 38,
+   "linea": 45,
+   "formas_erroneas": [
+    "anicchamātakā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "anicchakā",
+    "anicchamānakā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "205,2",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`anicchamātakā`**: En `Ee` en *Samantapāsādikā* 205,2 es *w.r.* por **`anicchakā`** / **`anicchamānakā`**."
+  },
+  {
+   "id": 39,
+   "linea": 46,
+   "formas_erroneas": [
+    "idamaṭṭhī"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "idam-atthī"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Visuddhimagga",
+     "abreviatura": "",
+     "referencia": "81,11",
+     "volumen": "vism"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`idamaṭṭhī`**: En `Ee` en *Visuddhimagga* 81,11 es *w.r.* por **`idam-atthī`**."
+  },
+  {
+   "id": 40,
+   "linea": 47,
+   "formas_erroneas": [
+    "indake"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "sa-indake",
+    "sahindake"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "V 276,24´",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`indake`**: En `Ee` en *Jātaka* V 276,24´ es *w.r.* por **`sa-indake`** / **`sahindake`**."
+  },
+  {
+   "id": 41,
+   "linea": 48,
+   "formas_erroneas": [
+    "indana"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "indhana"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Visuddhimagga",
+     "abreviatura": "",
+     "referencia": "505,24",
+     "volumen": "vism"
+    },
+    {
+     "nombre": "Itivuttaka-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "I 86,16",
+     "volumen": "iti-a"
+    },
+    {
+     "nombre": "Buddhavaṃsa-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "166,11",
+     "volumen": "bv-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`indana`**: En `Ee` en *Visuddhimagga* 505,24, *Itivuttaka-aṭṭhakathā* I 86,16, *Buddhavaṃsa-aṭṭhakathā* 166,11 es *w.r.* por **`indhana`**."
+  },
+  {
+   "id": 42,
+   "linea": 49,
+   "formas_erroneas": [
+    "irīyati",
+    "irīyana"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "iriyati",
+    "iriyana"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "147,1, 174,29",
+     "volumen": "vin-a"
+    },
+    {
+     "nombre": "Sāratthappakāsinī",
+     "abreviatura": "",
+     "referencia": "II 251,26",
+     "volumen": "sn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`irīyati` / `irīyana`**: En `Ee` en *Samantapāsādikā* 147,1, 174,29, *Sāratthappakāsinī* II 251,26 son *w.r.* por **`iriyati`** / **`iriyana`**."
+  },
+  {
+   "id": 43,
+   "linea": 50,
+   "formas_erroneas": [
+    "iriyatāya"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "iriyanāya"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Theragāthā-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "I 129,6",
+     "volumen": "thag-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`iriyatāya`**: En `Ee` en *Theragāthā-aṭṭhakathā* I 129,6 es *w.r.* por **`iriyanāya`**."
+  },
+  {
+   "id": 44,
+   "linea": 51,
+   "formas_erroneas": [
+    "irīṇe"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "iriṇe",
+    "vane"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "V 70,2*, VI 560,35*",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`irīṇe`**: En `Ee` en *Jātaka* V 70,2*, VI 560,35* es *w.r.* por **`iriṇe`** / **`vane`**."
+  },
+  {
+   "id": 45,
+   "linea": 52,
+   "formas_erroneas": [
+    "issaro si"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "irīyasi"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "VI 362,7*",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`issaro si`**: En `Ee` en *Jātaka* VI 362,7* es *w.r.* por **`irīyasi`**."
+  },
+  {
+   "id": 46,
+   "linea": 53,
+   "formas_erroneas": [
+    "issatta",
+    "issattaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "issattha",
+    "issatthaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samyutta Nikāya",
+     "abreviatura": "",
+     "referencia": "I 100,8*",
+     "volumen": "sn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`issatta` / `issattaṃ`**: En `Ee` (y `Be`) en *Samyutta Nikāya* I 100,8* es *w.r.* por **`issattha`** / **`issatthaṃ`**."
+  },
+  {
+   "id": 47,
+   "linea": 54,
+   "formas_erroneas": [
+    "issayittatam"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "issāyitatta"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Dhammasaṅgaṇi",
+     "abreviatura": "",
+     "referencia": "1121",
+     "volumen": "dhs"
+    },
+    {
+     "nombre": "Aṭṭhasālinī",
+     "abreviatura": "",
+     "referencia": "373,11",
+     "volumen": "dhs-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`issayittatam`**: En `Ee` en *Dhammasaṅgaṇi* 1121 / *Aṭṭhasālinī* 373,11 es *w.r.* por **`issāyitatta`**."
+  },
+  {
+   "id": 48,
+   "linea": 55,
+   "formas_erroneas": [
+    "issara-kāraṇa-"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "issara-karaṇa-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "V 238,7, 238,26",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`issara-kāraṇa-`**: En `Ee` en *Jātaka* V 238,7, 238,26 es *w.r.* por **`issara-karaṇa-`**."
+  },
+  {
+   "id": 49,
+   "linea": 56,
+   "formas_erroneas": [
+    "īsa"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "manuscrita",
+   "correcciones": [
+    "issa",
+    "isa"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "IV 209,3*",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "(aplicado a león)",
+   "texto": "* **`īsa`** (aplicado a león): En `Ee` en *Jātaka* IV 209,3* es una lectura errónea manuscrita por **`issa`** / **`isa`**."
+  },
+  {
+   "id": 50,
+   "linea": 57,
+   "formas_erroneas": [
+    "īso"
+   ],
+   "ediciones": [
+    "Ee",
+    "Ce"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "īsaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "VI 218,20*",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`īso`**: En `Ee` (y `Ce`) en *Jātaka* VI 218,20* es *w.r.* por **`īsaṃ`**."
+  },
+  {
+   "id": 51,
+   "linea": 58,
+   "formas_erroneas": [
+    "īhi"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "īhiti"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sāratthappakāsinī",
+     "abreviatura": "",
+     "referencia": "III 64,22",
+     "volumen": "sn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`īhi`**: En `Ee` en *Sāratthappakāsinī* III 64,22 es *w.r.* por **`īhiti`** (`īhī ti`)."
+  },
+  {
+   "id": 52,
+   "linea": 59,
+   "formas_erroneas": [
+    "īhitika",
+    "īhata"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "īhita"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "174,25, 174,28",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`īhitika` / `īhata`**: En `Ee` en *Samantapāsādikā* 174,25, 174,28 es *w.r.* por **`īhita`**."
+  },
+  {
+   "id": 53,
+   "linea": 60,
+   "formas_erroneas": [
+    "ukkanthito",
+    "ukkhaṇṭhito"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ukkaṇṭhito"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "VI 27,5",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ukkanthito` / `ukkhaṇṭhito`**: En `Ee` en *Jātaka* VI 27,5 es *w.r.* por **`ukkaṇṭhito`**."
+  },
+  {
+   "id": 54,
+   "linea": 61,
+   "formas_erroneas": [
+    "ukkhaṃsāvakaṃse"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "ukkaṃsâ-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samyutta Nikāya",
+     "abreviatura": "",
+     "referencia": "III 212,10",
+     "volumen": "sn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ukkhaṃsāvakaṃse`**: En `Ee` en *Samyutta Nikāya* III 212,10 es *w.r.* por **`ukkaṃsâ-`**."
+  },
+  {
+   "id": 55,
+   "linea": 62,
+   "formas_erroneas": [
+    "ukkhitasmiṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ukkhittasmiṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sāratthappakāsinī",
+     "abreviatura": "",
+     "referencia": "II 247,27",
+     "volumen": "sn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ukkhitasmiṃ`**: En `Ee` en *Sāratthappakāsinī* II 247,27 es *w.r.* por **`ukkhittasmiṃ`**."
+  },
+  {
+   "id": 56,
+   "linea": 63,
+   "formas_erroneas": [
+    "ukkhitarajena"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "uṭṭhitarajena"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sāratthappakāsinī",
+     "abreviatura": "",
+     "referencia": "III 95,20",
+     "volumen": "sn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ukkhitarajena`**: En `Ee` en *Sāratthappakāsinī* III 95,20 es probablemente *w.r.* por **`uṭṭhitarajena`**."
+  },
+  {
+   "id": 57,
+   "linea": 64,
+   "formas_erroneas": [
+    "uddekaniko"
+   ],
+   "ediciones": [
+    "Ee",
+    "Se"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "udañcaniko"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Majjhima Nikāya",
+     "abreviatura": "",
+     "referencia": "II 39,24",
+     "volumen": "mn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`uddekaniko`**: En `Ee` (y `Se`) en *Majjhima Nikāya* II 39,24 es probablemente *w.r.* por **`udañcaniko`**."
+  },
+  {
+   "id": 58,
+   "linea": 65,
+   "formas_erroneas": [
+    "uddasudha"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "uddhasudhā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Vinaya",
+     "abreviatura": "",
+     "referencia": "II 152,26",
+     "volumen": "vin"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`uddasudha`**: En `Ee` en *Vinaya* II 152,26 es *w.r.* por **`uddhasudhā`**."
+  },
+  {
+   "id": 59,
+   "linea": 66,
+   "formas_erroneas": [
+    "opamaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "opammaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Apadāna",
+     "abreviatura": "",
+     "referencia": "256,22",
+     "volumen": "ap"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`opamaṃ`**: En `Ee` en *Apadāna* 256,22 es *w.r.* por **`opammaṃ`**."
+  },
+  {
+   "id": 60,
+   "linea": 67,
+   "formas_erroneas": [
+    "otaretabbā",
+    "otaretuṃ",
+    "otaretvā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "otāretabbā",
+    "otāretuṃ",
+    "otāretvā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Peṭakopadesa",
+     "abreviatura": "",
+     "referencia": "79,5, 100,1",
+     "volumen": "pet"
+    },
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "97,10",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`otaretabbā` / `otaretuṃ` / `otaretvā`**: En `Ee` en *Peṭakopadesa* 79,5, 100,1 y *Sumaṅgalavilāsinī* 97,10 son *w.r.* por **`otāretabbā`**, **`otāretuṃ`**, **`otāretvā`**."
+  },
+  {
+   "id": 61,
+   "linea": 68,
+   "formas_erroneas": [
+    "odhasata-"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "odhasta-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samyutta Nikāya",
+     "abreviatura": "",
+     "referencia": "IV 176,17",
+     "volumen": "sn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`odhasata-`**: En `Ee` en *Samyutta Nikāya* IV 176,17 es *w.r.* por **`odhasta-`**."
+  },
+  {
+   "id": 62,
+   "linea": 69,
+   "formas_erroneas": [
+    "obhata-"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "odhasta-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "680,31",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`obhata-`**: En `Ee` en *Sumaṅgalavilāsinī* 680,31 es *w.r.* por **`odhasta-`**."
+  },
+  {
+   "id": 63,
+   "linea": 70,
+   "formas_erroneas": [
+    "ekomūsikāya"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "eka-mūsikāya"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sāratthappakāsinī",
+     "abreviatura": "",
+     "referencia": "I 332,23",
+     "volumen": "sn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ekomūsikāya`**: En `Ee` en *Sāratthappakāsinī* I 332,23 es *w.r.* por **`eka-mūsikāya`**."
+  },
+  {
+   "id": 64,
+   "linea": 71,
+   "formas_erroneas": [
+    "etta"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ettha"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Paramatthajotikā",
+     "abreviatura": "",
+     "referencia": "I 212,13",
+     "volumen": "pj"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`etta`**: En `Ee` en *Paramatthajotikā* I 212,13 es *w.r.* por **`ettha`**."
+  },
+  {
+   "id": 65,
+   "linea": 72,
+   "formas_erroneas": [
+    "ettavāre"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "ekavāre"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Paṭisambhidāmagga-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "IV 115,16",
+     "volumen": "ps-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ettavāre`**: En `Ee` en *Paṭisambhidāmagga-aṭṭhakathā* IV 115,16 es probablemente *w.r.* por **`ekavāre`**."
+  },
+  {
+   "id": 66,
+   "linea": 73,
+   "formas_erroneas": [
+    "ettāvā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ettāvatā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Itivuttaka-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "I 166,32",
+     "volumen": "iti-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ettāvā`**: En `Ee` en *Itivuttaka-aṭṭhakathā* I 166,32 es *w.r.* por **`ettāvatā`**."
+  },
+  {
+   "id": 67,
+   "linea": 74,
+   "formas_erroneas": [
+    "etthake"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ettake"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "IV 110,28´ y 339,16´",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`etthake`**: En `Ee` en *Jātaka* IV 110,28´ y 339,16´ es *w.r.* por **`ettake`**."
+  },
+  {
+   "id": 68,
+   "linea": 75,
+   "formas_erroneas": [
+    "ettho"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "etto"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "IV 380,26* y 381,1´",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ettho`**: En `Ee` en *Jātaka* IV 380,26* y 381,1´ es *w.r.* por **`etto`**."
+  },
+  {
+   "id": 69,
+   "linea": 76,
+   "formas_erroneas": [
+    "evakārī"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "evaṃkārī"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Apadāna",
+     "abreviatura": "",
+     "referencia": "595,14",
+     "volumen": "ap"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`evakārī`**: En `Ee` en *Apadāna* 595,14 es *w.r.* por **`evaṃkārī`**."
+  },
+  {
+   "id": 70,
+   "linea": 77,
+   "formas_erroneas": [
+    "eva-rūpo"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "evaṃrūpa"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Majjhima Nikāya",
+     "abreviatura": "",
+     "referencia": "III 188,1 y ss.",
+     "volumen": "mn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`eva-rūpo`**: En `Ee` en *Majjhima Nikāya* III 188,1 y ss. es *w.r.* por **`evaṃrūpa`**."
+  },
+  {
+   "id": 71,
+   "linea": 78,
+   "formas_erroneas": [
+    "esita(r)"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "esitāraṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sāratthappakāsinī",
+     "abreviatura": "",
+     "referencia": "I 85,13",
+     "volumen": "sn-a"
+    }
+   ],
+   "nota": "(`esānaṃ`)",
+   "texto": "* **`esita(r)`** (`esānaṃ`): En `Ee` en *Sāratthappakāsinī* I 85,13 es *w.r.* por **`esitāraṃ`** (`pariyesitāraṃ`)."
+  },
+  {
+   "id": 72,
+   "linea": 79,
+   "formas_erroneas": [
+    "essa"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "esa"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Aṭṭhasālinī",
+     "abreviatura": "",
+     "referencia": "25,8*",
+     "volumen": "dhs-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`essa`**: En `Ee` en *Aṭṭhasālinī* 25,8* es *w.r.* por **`esa`**."
+  },
+  {
+   "id": 73,
+   "linea": 80,
+   "formas_erroneas": [
+    "ehipassavidhaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ehipassavidhiṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Visuddhimagga",
+     "abreviatura": "",
+     "referencia": "216,25",
+     "volumen": "vism"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ehipassavidhaṃ`**: En `Ee` en *Visuddhimagga* 216,25 es *w.r.* por **`ehipassavidhiṃ`**."
+  },
+  {
+   "id": 74,
+   "linea": 81,
+   "formas_erroneas": [
+    "ehibhikkhavo"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ehibhikkhū"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Apadāna",
+     "abreviatura": "",
+     "referencia": "483,23",
+     "volumen": "ap"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ehibhikkhavo`**: En `Ee` en *Apadāna* 483,23 es *w.r.* por **`ehibhikkhū`**."
+  },
+  {
+   "id": 75,
+   "linea": 82,
+   "formas_erroneas": [
+    "ehi sāgatatanti"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ehi sāgatan ti"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Saddanīti",
+     "abreviatura": "",
+     "referencia": "743,18",
+     "volumen": "saddaniti"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ehi sāgatatanti`**: En `Ee` en *Saddanīti* 743,18 es *w.r.* por **`ehi sāgatan ti`**."
+  },
+  {
+   "id": 76,
+   "linea": 83,
+   "formas_erroneas": [
+    "etadisikā",
+    "etadisikāya"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "etādisikā",
+    "etādisikāya"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samyutta Nikāya",
+     "abreviatura": "",
+     "referencia": "I 202,6*",
+     "volumen": "sn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`etadisikā` / `etadisikāya`**: En `Ee` en *Samyutta Nikāya* I 202,6* es *w.r.* por **`etādisikā`** / **`etādisikāya`**."
+  },
+  {
+   "id": 77,
+   "linea": 88,
+   "formas_erroneas": [
+    "ekaṭṭha"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ekaṭṭhe"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Aṭṭhasālinī",
+     "abreviatura": "",
+     "referencia": "353,10",
+     "volumen": "dhs-a"
+    }
+   ],
+   "nota": "(`ekasese`)",
+   "texto": "* **`ekaṭṭha`** (`ekasese`): En `Ee` en *Aṭṭhasālinī* 353,10 es *w.r.* por **`ekaṭṭhe`**."
+  },
+  {
+   "id": 78,
+   "linea": 89,
+   "formas_erroneas": [
+    "eka-duka-"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "ekaka-duka-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "974,33",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`eka-duka-`**: En `Ee` en *Sumaṅgalavilāsinī* 974,33 es *w.r.* por **`ekaka-duka-`**."
+  },
+  {
+   "id": 79,
+   "linea": 90,
+   "formas_erroneas": [
+    "ek’-eka-vasena"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ekaka-vasena"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "977,6",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ek’-eka-vasena`**: En `Ee` en *Sumaṅgalavilāsinī* 977,6 es *w.r.* por **`ekaka-vasena`**."
+  },
+  {
+   "id": 80,
+   "linea": 91,
+   "formas_erroneas": [
+    "eka-kabaḷa"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "eka-kabaḷa"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "561,31",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "(`°-bala`)",
+   "texto": "* **`eka-kabaḷa`** (`°-bala`): En `Ee` en *Sumaṅgalavilāsinī* 561,31 es *w.r.* por **`eka-kabaḷa`**."
+  },
+  {
+   "id": 81,
+   "linea": 92,
+   "formas_erroneas": [
+    "ekaka"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ekaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Dhātukathā",
+     "abreviatura": "",
+     "referencia": "65,1*",
+     "volumen": "dhatuk"
+    }
+   ],
+   "nota": "(`~aṃ`)",
+   "texto": "* **`ekaka`** (`~aṃ`): En `Ee` en *Dhātukathā* 65,1* es *w.r.* por **`ekaṃ`**."
+  },
+  {
+   "id": 82,
+   "linea": 93,
+   "formas_erroneas": [
+    "eka-kasita-matte"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "eka-karīsa-matte"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Visuddhimagga",
+     "abreviatura": "",
+     "referencia": "383,10",
+     "volumen": "vism"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`eka-kasita-matte`**: En `Ee` en *Visuddhimagga* 383,10 es *w.r.* por **`eka-karīsa-matte`**."
+  },
+  {
+   "id": 83,
+   "linea": 94,
+   "formas_erroneas": [
+    "ekudd-"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "Ekudana-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Dhammapada-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "III 384,7",
+     "volumen": "dhp-a"
+    }
+   ],
+   "nota": "(`Ekudd-`)",
+   "texto": "* **`ekudd-`** (`Ekudd-`): En `Ee` en *Dhammapada-aṭṭhakathā* III 384,7 es *w.r.* por **`Ekudana-`**."
+  },
+  {
+   "id": 84,
+   "linea": 95,
+   "formas_erroneas": [
+    "esika°"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "īsikā-ṭṭhāyi-ṭṭhitā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Papañcasūdanī",
+     "abreviatura": "",
+     "referencia": "III 228,21",
+     "volumen": "mn-a"
+    },
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "105,11",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`esika°`**: En `Ee` en *Papañcasūdanī* III 228,21 / *Sumaṅgalavilāsinī* 105,11 es *w.r.* por **`īsikā-ṭṭhāyi-ṭṭhitā`**."
+  },
+  {
+   "id": 85,
+   "linea": 100,
+   "formas_erroneas": [
+    "kudārikā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "kuṭhārikā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Petavatthu-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "240,27",
+     "volumen": "pv-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`kudārikā`**: En `Ee` en *Petavatthu-aṭṭhakathā* 240,27 es *w.r.* por **`kuṭhārikā`**."
+  },
+  {
+   "id": 86,
+   "linea": 101,
+   "formas_erroneas": [
+    "koṭinī"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "ākoṭanī"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "VI 254,23",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`koṭinī`**: En `Ee` en *Jātaka* VI 254,23 es probablemente *w.r.* por **`ākoṭanī`**."
+  },
+  {
+   "id": 87,
+   "linea": 102,
+   "formas_erroneas": [
+    "koṭṭhita"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "koṭṭitamaṃ",
+    "koṭṭāpana"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "615,10",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`koṭṭhita`**: En `Ee` en *Samantapāsādikā* 615,10 es *w.r.* por **`koṭṭitamaṃ`** / **`koṭṭāpana`**."
+  },
+  {
+   "id": 88,
+   "linea": 103,
+   "formas_erroneas": [
+    "kiḷatī ti",
+    "kiḷanaṭṭhāne",
+    "kiḷanto",
+    "kiḷitvā",
+    "kiḷeyyaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "kīḷ-",
+    "kilam-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Itivuttaka-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "I 71,19",
+     "volumen": "iti-a"
+    },
+    {
+     "nombre": "Sāratthappakāsinī",
+     "abreviatura": "",
+     "referencia": "I 38,22",
+     "volumen": "sn-a"
+    },
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "475,5",
+     "volumen": "vin-a"
+    },
+    {
+     "nombre": "Aṅguttara Nikāya",
+     "abreviatura": "",
+     "referencia": "V 202,14-16",
+     "volumen": "an"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`kiḷatī ti` / `kiḷanaṭṭhāne` / `kiḷanto` / `kiḷitvā` / `kiḷeyyaṃ`**: En `Ee` en *Itivuttaka-aṭṭhakathā* I 71,19, *Sāratthappakāsinī* I 38,22, *Samantapāsādikā* 475,5, *Aṅguttara Nikāya* V 202,14-16 son *w.r.* por formas con **`kīḷ-`** / **`kilam-`**."
+  },
+  {
+   "id": 89,
+   "linea": 104,
+   "formas_erroneas": [
+    "kivatakā",
+    "kivattakā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "kīvatakā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Niddesa",
+     "abreviatura": "",
+     "referencia": "I 467,7, 467,26",
+     "volumen": "nidd"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`kivatakā` / `kivattakā`**: En `Ee` en *Niddesa* I 467,7, 467,26 son *w.r.* por **`kīvatakā`**."
+  },
+  {
+   "id": 90,
+   "linea": 105,
+   "formas_erroneas": [
+    "chejjādi-"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "chajjādi-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Vimanavatthu-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "139,15",
+     "volumen": "vv-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`chejjādi-`**: En `Ee` en *Vimanavatthu-aṭṭhakathā* 139,15 es *w.r.* por **`chajjādi-`**."
+  },
+  {
+   "id": 91,
+   "linea": 106,
+   "formas_erroneas": [
+    "cheḍḍetvā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "chaḍḍetvā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "349,21",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`cheḍḍetvā`**: En `Ee` en *Samantapāsādikā* 349,21 es *w.r.* por **`chaḍḍetvā`**."
+  },
+  {
+   "id": 92,
+   "linea": 107,
+   "formas_erroneas": [
+    "chettattā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "chedako",
+    "chettā"
+   ],
+   "remisiones": [
+    "chetta(r)"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Udāna-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "382,10",
+     "volumen": "ud-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`chettattā`**: En `Ee` en *Udāna-aṭṭhakathā* 382,10 es *w.r.* por **`chetta(r)`** / **`chedako`** / **`chettā`**."
+  },
+  {
+   "id": 93,
+   "linea": 108,
+   "formas_erroneas": [
+    "chedakāni"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "chedanakāni"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "1348,34",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`chedakāni`**: En `Ee` en *Samantapāsādikā* 1348,34 es *w.r.* por **`chedanakāni`**."
+  },
+  {
+   "id": 94,
+   "linea": 109,
+   "formas_erroneas": [
+    "thokakaṃ",
+    "thokatokakaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "thokakaṃ",
+    "thokathokaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Dhammapada",
+     "abreviatura": "",
+     "referencia": "121, 239",
+     "volumen": "dhp"
+    },
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "II 21,20",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`thokakaṃ` / `thokatokakaṃ`**: En `Ee` en *Dhammapada* 121, 239 y *Jātaka* II 21,20 es *w.r.* por **`thokakaṃ`** / **`thokathokaṃ`**."
+  },
+  {
+   "id": 95,
+   "linea": 110,
+   "formas_erroneas": [
+    "thomam"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "thomaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Buddhavaṃsa",
+     "abreviatura": "",
+     "referencia": "6:11",
+     "volumen": "bv"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`thomam`**: En `Ee` en *Buddhavaṃsa* 6:11 es probablemente *w.r.* por **`thomaṃ`**."
+  },
+  {
+   "id": 96,
+   "linea": 111,
+   "formas_erroneas": [
+    "dakkhiṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "addasaṃ",
+    "addakkhiṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "V 173,5*",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`dakkhiṃ`**: En `Ee` en *Jātaka* V 173,5* es *w.r.* por **`addasaṃ`** / **`addakkhiṃ`**."
+  },
+  {
+   "id": 97,
+   "linea": 112,
+   "formas_erroneas": [
+    "diyana",
+    "diyama"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "diyamana",
+    "dīyana"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "920,25",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`diyana` / `diyama`**: En `Ee` en *Sumaṅgalavilāsinī* 920,25 es *w.r.* por **`diyamana`** / **`dīyana`**."
+  },
+  {
+   "id": 98,
+   "linea": 113,
+   "formas_erroneas": [
+    "dveḷhakā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "dvedhakājātā",
+    "dvedhajātā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Vinaya",
+     "abreviatura": "",
+     "referencia": "III 117,6",
+     "volumen": "vin"
+    },
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "905,10",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`dveḷhakā`**: En `Ee` en *Vinaya* III 117,6 / *Samantapāsādikā* 905,10 es *w.r.* por **`dvedhakājātā`** / **`dvedhajātā`**."
+  },
+  {
+   "id": 99,
+   "linea": 114,
+   "formas_erroneas": [
+    "nihārena"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "nīhārena"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Vinaya",
+     "abreviatura": "",
+     "referencia": "I 13,4",
+     "volumen": "vin"
+    },
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "1373,15",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`nihārena`**: En `Ee` en *Vinaya* I 13,4 y *Samantapāsādikā* 1373,15 es *w.r.* por **`nīhārena`**."
+  },
+  {
+   "id": 100,
+   "linea": 115,
+   "formas_erroneas": [
+    "nihitapaccāmitto"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "nihatapaccāmitto"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Dīgha Nikāya",
+     "abreviatura": "",
+     "referencia": "I 69,34, 172,11, 181,20",
+     "volumen": "dn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`nihitapaccāmitto`**: En `Ee` en *Dīgha Nikāya* I 69,34, 172,11, 181,20 es *w.r.* por **`nihatapaccāmitto`**."
+  },
+  {
+   "id": 101,
+   "linea": 116,
+   "formas_erroneas": [
+    "nihitādhikaraṇaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "nihatādhikaraṇaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "1349,13",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`nihitādhikaraṇaṃ`**: En `Ee` en *Samantapāsādikā* 1349,13 es *w.r.* por **`nihatādhikaraṇaṃ`**."
+  },
+  {
+   "id": 102,
+   "linea": 117,
+   "formas_erroneas": [
+    "aññayena"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "aññāyena"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Petavatthu-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "279,10",
+     "volumen": "pv-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`aññayena`**: En `Ee` en *Petavatthu-aṭṭhakathā* 279,10 es *w.r.* por **`aññāyena`**."
+  },
+  {
+   "id": 103,
+   "linea": 118,
+   "formas_erroneas": [
+    "o-hiyaka"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "ohiyyako"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "663,8 (ad Vin III 208,22)",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`o-hiyaka`**: En `Ee` en *Samantapāsādikā* 663,8 (ad Vin III 208,22) es *w.r.* por **`ohiyyako`**."
+  },
+  {
+   "id": 104,
+   "linea": 119,
+   "formas_erroneas": [
+    "pacchāgacchati",
+    "pacchāgacchi",
+    "pacchāgaccheyya",
+    "pacchāgañchī",
+    "pacchāgantvā",
+    "pacchāgamanaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [],
+   "remisiones": [
+    "paccā-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Dīgha Nikāya",
+     "abreviatura": "",
+     "referencia": "I 222,31",
+     "volumen": "dn"
+    },
+    {
+     "nombre": "Kathāvatthu",
+     "abreviatura": "",
+     "referencia": "624,15",
+     "volumen": "kv"
+    },
+    {
+     "nombre": "Dīgha Nikāya",
+     "abreviatura": "",
+     "referencia": "I 81,27",
+     "volumen": "dn"
+    },
+    {
+     "nombre": "Aṅguttara Nikāya",
+     "abreviatura": "",
+     "referencia": "I 278,24",
+     "volumen": "an"
+    },
+    {
+     "nombre": "Dhammapada-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "IV 121,11",
+     "volumen": "dhp-a"
+    },
+    {
+     "nombre": "Manorathapūraṇī",
+     "abreviatura": "",
+     "referencia": "III 198,26",
+     "volumen": "an-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`pacchāgacchati` / `pacchāgacchi` / `pacchāgaccheyya` / `pacchāgañchī` / `pacchāgantvā` / `pacchāgamanaṃ`**: En `Ee` en *Dīgha Nikāya* I 222,31, *Kathāvatthu* 624,15, *Dīgha Nikāya* I 81,27, *Aṅguttara Nikāya* I 278,24, *Dhammapada-aṭṭhakathā* IV 121,11, *Manorathapūraṇī* III 198,26 son *w.r.* por formas con **`paccā-`** (`paccāgacchati`, etc.)."
+  },
+  {
+   "id": 105,
+   "linea": 120,
+   "formas_erroneas": [
+    "paricalikatā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "pacalāyikatā",
+    "pacalikatā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Peṭakopadesa",
+     "abreviatura": "",
+     "referencia": "137,6",
+     "volumen": "pet"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`paricalikatā`**: En `Ee` en *Peṭakopadesa* 137,6 es *w.r.* por **`pacalāyikatā`** / **`pacalikatā`**."
+  },
+  {
+   "id": 106,
+   "linea": 121,
+   "formas_erroneas": [
+    "paricāraṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "parivāraṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Samantapāsādikā",
+     "abreviatura": "",
+     "referencia": "888,10",
+     "volumen": "vin-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`paricāraṃ`**: En `Ee` en *Samantapāsādikā* 888,10 es *w.r.* por **`parivāraṃ`**."
+  },
+  {
+   "id": 107,
+   "linea": 122,
+   "formas_erroneas": [
+    "paricārabhūto"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [],
+   "remisiones": [
+    "parivāra-"
+   ],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Theragāthā-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "II 268,23",
+     "volumen": "thag-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`paricārabhūto`**: En `Ee` en *Theragāthā-aṭṭhakathā* II 268,23 es probablemente *w.r.* por **`parivāra-`**."
+  },
+  {
+   "id": 108,
+   "linea": 123,
+   "formas_erroneas": [
+    "ekasatarājaparicāro"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "ekasatarājaparivāro"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "VI 459,17",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`ekasatarājaparicāro`**: En `Ee` en *Jātaka* VI 459,17 es probablemente *w.r.* por **`ekasatarājaparivāro`**."
+  },
+  {
+   "id": 109,
+   "linea": 124,
+   "formas_erroneas": [
+    "iṭṭhamattam"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "itthimattam"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "629,8",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`iṭṭhamattam`**: En `Ee` en *Sumaṅgalavilāsinī* 629,8 es *w.r.* por **`itthimattam`**."
+  },
+  {
+   "id": 110,
+   "linea": 125,
+   "formas_erroneas": [
+    "pariyāpeti"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "parihāpeti"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Visuddhimagga",
+     "abreviatura": "",
+     "referencia": "69,28*",
+     "volumen": "vism"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`pariyāpeti`**: En `Ee` en *Visuddhimagga* 69,28* es *w.r.* por **`parihāpeti`**."
+  },
+  {
+   "id": 111,
+   "linea": 126,
+   "formas_erroneas": [
+    "pilālapiṇḍaṃ"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "palālapiṇḍaṃ"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Jātaka",
+     "abreviatura": "",
+     "referencia": "I 382,29",
+     "volumen": "ja"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`pilālapiṇḍaṃ`**: En `Ee` en *Jātaka* I 382,29 es *w.r.* por **`palālapiṇḍaṃ`**."
+  },
+  {
+   "id": 112,
+   "linea": 127,
+   "formas_erroneas": [
+    "pasāretā"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "pasādetā"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Niddesa",
+     "abreviatura": "",
+     "referencia": "I 178,3",
+     "volumen": "nidd"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`pasāretā`**: En `Ee` en *Niddesa* I 178,3 es *w.r.* por **`pasādetā`**."
+  },
+  {
+   "id": 113,
+   "linea": 128,
+   "formas_erroneas": [
+    "pāṭihārikanti"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "paṭihārakan ti"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "938,4",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`pāṭihārikanti`**: En `Ee` en *Sumaṅgalavilāsinī* 938,4 es *w.r.* por **`paṭihārakan ti`**."
+  },
+  {
+   "id": 114,
+   "linea": 129,
+   "formas_erroneas": [
+    "pāṭhena"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "pāyena"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "275,10",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`pāṭhena`**: En `Ee` en *Sumaṅgalavilāsinī* 275,10 es *w.r.* por **`pāyena`**."
+  },
+  {
+   "id": 115,
+   "linea": 130,
+   "formas_erroneas": [
+    "brūmetū ti"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "bravitū ti"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Peṭakopadesa",
+     "abreviatura": "",
+     "referencia": "195,39",
+     "volumen": "pet"
+    },
+    {
+     "nombre": "Sumaṅgalavilāsinī",
+     "abreviatura": "",
+     "referencia": "265,14",
+     "volumen": "dn-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`brūmetū ti`**: En `Ee` en *Peṭakopadesa* 195,39 y *Sumaṅgalavilāsinī* 265,14 es *w.r.* por **`bravitū ti`**."
+  },
+  {
+   "id": 116,
+   "linea": 131,
+   "formas_erroneas": [
+    "brūyati"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "brūhayati"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Peṭakopadesa",
+     "abreviatura": "",
+     "referencia": "182,7",
+     "volumen": "pet"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`brūyati`**: En `Ee` en *Peṭakopadesa* 182,7 es probablemente *w.r.* por **`brūhayati`**."
+  },
+  {
+   "id": 117,
+   "linea": 132,
+   "formas_erroneas": [
+    "brūhanto"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "w.r.",
+   "correcciones": [
+    "brūhento"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Udāna-aṭṭhakathā",
+     "abreviatura": "",
+     "referencia": "321,14",
+     "volumen": "ud-a"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`brūhanto`**: En `Ee` en *Udāna-aṭṭhakathā* 321,14 es *w.r.* por **`brūhento`**."
+  },
+  {
+   "id": 118,
+   "linea": 133,
+   "formas_erroneas": [
+    "brūhayamāno"
+   ],
+   "ediciones": [
+    "Ee"
+   ],
+   "certeza": "probable",
+   "correcciones": [
+    "anubrūhayamāno"
+   ],
+   "remisiones": [],
+   "marcadores": [],
+   "obras": [
+    {
+     "nombre": "Majjhima Nikāya",
+     "abreviatura": "",
+     "referencia": "III 117,2",
+     "volumen": "mn"
+    }
+   ],
+   "nota": "",
+   "texto": "* **`brūhayamāno`**: En `Ee` en *Majjhima Nikāya* III 117,2 es probablemente *w.r.* por **`anubrūhayamāno`**."
+  }
+ ]
+}

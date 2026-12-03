@@ -1,0 +1,622 @@
+{
+ "imagen|94|Ja_XI.1(=455).9: Tato so naḷiniṃ gantvā sītaṃ kuñjarasevitaṃ soṇḍāya udakam āhatvā mātaraṃ ⟦…⟧ . ║ Ja_XI:9 ║ So kira nāgo bandhanā mutto thokaṃ vissamitvā rañño dasarājadhamma- gāthāya dhammaṃ desetvā ‘appamatto hoh|abhisiñcathāti": {
+  "respuesta": {
+   "impreso": "abhisificathā 'ti.",
+   "linea": "soṇḍāya udakam āhatvā³ mātaraṃ abhisificathā 'ti. 9."
+  },
+  "crudo": "{\"impreso\": \"abhisificathā 'ti.\", \"linea\": \"soṇḍāya udakam āhatvā³ mātaraṃ abhisificathā 'ti. 9.\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nJa_XI.1(=455).9: Tato so naḷiniṃ gantvā sītaṃ kuñjarasevitaṃ soṇḍāya udakam āhatvā mātaraṃ ⟦…⟧ . ║ Ja_XI:9 ║ So kira nāgo bandhanā mutto thokaṃ vissamitvā rañño dasarājadhamma- gāthāya dhammaṃ desetvā ‘appamatto hoh",
+  "recorte": {
+   "caja": [
+    0,
+    328,
+    1708,
+    635
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 696,
+   "salida": 47
+  },
+  "fecha": "2026-11-01T16:46:49"
+ },
+ "imagen|120|aṃ ṭhito pabbajjaṃ yācanto Ja_XI.6(=460).1: Mittāmaccaparibbūḷhaṃ ahaṃ vande rathesabhaṃ, pabbajissaṃ mahārāja, taṃ devo ⟦…⟧ ║ Ja_XI:70 ║ paṭhamaṃ gātham āha. Tattha paribbūḷhan ti parivāritaṃ, taṃ devoti mama pabbajjaṃ devo anujānātū 'ti attho.|anumaññatūti": {
+  "respuesta": {
+   "impreso": "anumāññātū 'ti",
+   "linea": "pabbajissaṃ mahārāja ¹⁷, taṃ devo anumāññātū 'ti 70."
+  },
+  "crudo": "{\"impreso\": \"anumāññātū 'ti\", \"linea\": \"pabbajissaṃ mahārāja ¹⁷, taṃ devo anumāññātū 'ti 70.\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\naṃ ṭhito pabbajjaṃ yācanto Ja_XI.6(=460).1: Mittāmaccaparibbūḷhaṃ ahaṃ vande rathesabhaṃ, pabbajissaṃ mahārāja, taṃ devo ⟦…⟧ ║ Ja_XI:70 ║ paṭhamaṃ gātham āha. Tattha paribbūḷhan ti parivāritaṃ, taṃ devoti mama pabbajjaṃ devo anujānātū 'ti attho.",
+  "recorte": {
+   "caja": [
+    0,
+    1445,
+    1708,
+    1816
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 750,
+   "salida": 50
+  },
+  "fecha": "2026-11-01T16:47:06"
+ },
+ "imagen|156|Ja_XII.2(=465).7: Agge ca chetvā majjhe ca pacchā ⟦…⟧ , evaṃ me chijjamānassa na dukkhaṃ maraṇaṃ siyā ti. ║ Ja_XII:7 ║ Tattha evaṃ hetaṃ udapādīti yadi evaṃ etaṃ cittaṃ tava|mūlaṃvichindatha": {
+  "respuesta": {
+   "impreso": "mūlaṃ vichindatha",
+   "linea": "7. Agge ca chetvā majjhe ca pacchā mūlaṃ vichindatha¹,"
+  },
+  "crudo": "{\"impreso\": \"mūlaṃ vichindatha\", \"linea\": \"7. Agge ca chetvā majjhe ca pacchā mūlaṃ vichindatha¹,\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nJa_XII.2(=465).7: Agge ca chetvā majjhe ca pacchā ⟦…⟧ , evaṃ me chijjamānassa na dukkhaṃ maraṇaṃ siyā ti. ║ Ja_XII:7 ║ Tattha evaṃ hetaṃ udapādīti yadi evaṃ etaṃ cittaṃ tava",
+  "recorte": {
+   "caja": [
+    0,
+    219,
+    1708,
+    577
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 713,
+   "salida": 45
+  },
+  "fecha": "2026-11-01T16:47:18"
+ },
+ "imagen|233|esehi kuñjaraṃ dantiṃ ettāvatā padeso sakkā nāgena-m-upagantuṃ. ║ Ja_XIII:73 ║ Ja_XIII.6(=479).8: Taṃ sutvā rājā Kāliṅgo ⟦…⟧ nisāmetvā sampesesi nāgaṃ, ñassāma mayaṃ yathā idaṃ vacanaṃ. ║ Ja_XIII:74 ║ Ja_XIII.6(=479).9: Sampesito va rañña ñāgo k|veyyañjaniyavaco": {
+  "respuesta": {
+   "impreso": "veyyañjaniyavaco",
+   "linea": "8. Taṃ sutvā rājā Kāliṅgo veyyañjaniyavaco nisāmetvā"
+  },
+  "crudo": "{\"impreso\": \"veyyañjaniyavaco\", \"linea\": \"8. Taṃ sutvā rājā Kāliṅgo veyyañjaniyavaco nisāmetvā\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nesehi kuñjaraṃ dantiṃ ettāvatā padeso sakkā nāgena-m-upagantuṃ. ║ Ja_XIII:73 ║ Ja_XIII.6(=479).8: Taṃ sutvā rājā Kāliṅgo ⟦…⟧ nisāmetvā sampesesi nāgaṃ, ñassāma mayaṃ yathā idaṃ vacanaṃ. ║ Ja_XIII:74 ║ Ja_XIII.6(=479).9: Sampesito va rañña ñāgo k",
+  "recorte": {
+   "caja": [
+    0,
+    1559,
+    1583,
+    1871
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 694,
+   "salida": 52
+  },
+  "fecha": "2026-11-01T16:47:32"
+ },
+ "imagen|249|a attano mukhaṃ rakkhituṃ nāsakkhin\" ti paridevi. Idaṃ tāva dassetuṃ tatiyaṃ gātham āha: Ja_XIII.8(=481).3: Kim ev' ahaṃ ⟦…⟧ Kareyya saṃ bhātaraṃ Kālikā yaṃ, naggo v' ahaṃ vatthayugañ ca jīno, ayam pi attho bahu tādiso vā 'ti. ║ Ja_XIII:106 ║|tuṇḍilamānupuccheyyaṃ": {
+  "respuesta": {
+   "impreso": "Tuṇḍilam ānupuccheyyaṃ",
+   "linea": "3. Kim ev' ahaṃ Tuṇḍilam ānupuccheyyaṃ"
+  },
+  "crudo": "{\"impreso\": \"Tuṇḍilam ānupuccheyyaṃ\", \"linea\": \"3. Kim ev' ahaṃ Tuṇḍilam ānupuccheyyaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\na attano mukhaṃ rakkhituṃ nāsakkhin\" ti paridevi. Idaṃ tāva dassetuṃ tatiyaṃ gātham āha: Ja_XIII.8(=481).3: Kim ev' ahaṃ ⟦…⟧ Kareyya saṃ bhātaraṃ Kālikā yaṃ, naggo v' ahaṃ vatthayugañ ca jīno, ayam pi attho bahu tādiso vā 'ti. ║ Ja_XIII:106 ║",
+  "recorte": {
+   "caja": [
+    0,
+    1621,
+    1633,
+    2000
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 770,
+   "salida": 44
+  },
+  "fecha": "2026-11-01T16:47:40"
+ },
+ "imagen|303|XIV.4(=487).10: Akhettabandhū amamo nirāso nillobhapāpo bhavalobhakhīṇo evaṃkaro brāhmaṇo hoti khemī, dhamme ṭhitaṃ tena ⟦…⟧ . ║ Ja_XIV:71 ║ Tattha akhettabandhū ti akhetto abandhū khettavatthugāmanigama- pariggahena c' eva ñātibandhavagottaband|amāpayiṃsūti": {
+  "respuesta": {
+   "impreso": "amāpayiṃsū",
+   "linea": "dhamme ṭhitaṃ tena amāpayiṃsū² 'ti.  71."
+  },
+  "crudo": "{\"impreso\": \"amāpayiṃsū\", \"linea\": \"dhamme ṭhitaṃ tena amāpayiṃsū² 'ti.  71.\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nXIV.4(=487).10: Akhettabandhū amamo nirāso nillobhapāpo bhavalobhakhīṇo evaṃkaro brāhmaṇo hoti khemī, dhamme ṭhitaṃ tena ⟦…⟧ . ║ Ja_XIV:71 ║ Tattha akhettabandhū ti akhetto abandhū khettavatthugāmanigama- pariggahena c' eva ñātibandhavagottaband",
+  "recorte": {
+   "caja": [
+    0,
+    506,
+    1708,
+    850
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 751,
+   "salida": 44
+  },
+  "fecha": "2026-11-01T16:47:51"
+ },
+ "imagen|329|tava bhojanena attho n' atthi. Taṃ sutvā kapoṭo dve gāthā abhāsi: Ja_XIV.7(=490).2: Ahaṃ pure giddhigato kapoṭiyā asmiṃ ⟦…⟧ ramāma, ath' aggahī sākuṇiko kapoṭiṃ, akāmako tāya vinā ahosiṃ. ║ Ja_XIV:127 ║ Ja_XIV.7(=490).3: Nānābhavā vippayogena t|pakesasmiṃubho": {
+  "respuesta": {
+   "impreso": "padesasmiṃ ubho",
+   "linea": "asmiṃ padesasmiṃ ubho ramāma,"
+  },
+  "crudo": "{\"impreso\": \"padesasmiṃ ubho\", \"linea\": \"asmiṃ padesasmiṃ ubho ramāma,\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\ntava bhojanena attho n' atthi. Taṃ sutvā kapoṭo dve gāthā abhāsi: Ja_XIV.7(=490).2: Ahaṃ pure giddhigato kapoṭiyā asmiṃ ⟦…⟧ ramāma, ath' aggahī sākuṇiko kapoṭiṃ, akāmako tāya vinā ahosiṃ. ║ Ja_XIV:127 ║ Ja_XIV.7(=490).3: Nānābhavā vippayogena t",
+  "recorte": {
+   "caja": [
+    0,
+    1422,
+    1427,
+    1766
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 691,
+   "salida": 33
+  },
+  "fecha": "2026-11-01T16:48:01"
+ },
+ "imagen|331|ṃ agañchiṃ, tato janā nikkhamitvāna gāmā kodaṇḍakena paripothayiṃsu maṃ. ║ Ja_XIV:137 ║ Ja_XIV.7(=490).13: So bhinnasīso ⟦…⟧ paccāgamāsiṃ sakaṃ niketaṃ, tasmā ahaṃ posathaṃ pālayāmi, atricchatā mā punar āgamāsīti. ║ Ja_XIV:138 ║ Tattha anujjugām|ruhirakkhitaṃgo": {
+  "respuesta": {
+   "impreso": "ruhirakkhitaṅgo",
+   "linea": "12. So bhinnasīso ruhirakkhitaṅgo⁵"
+  },
+  "crudo": "{\"impreso\": \"ruhirakkhitaṅgo\", \"linea\": \"12. So bhinnasīso ruhirakkhitaṅgo⁵\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nṃ agañchiṃ, tato janā nikkhamitvāna gāmā kodaṇḍakena paripothayiṃsu maṃ. ║ Ja_XIV:137 ║ Ja_XIV.7(=490).13: So bhinnasīso ⟦…⟧ paccāgamāsiṃ sakaṃ niketaṃ, tasmā ahaṃ posathaṃ pālayāmi, atricchatā mā punar āgamāsīti. ║ Ja_XIV:138 ║ Tattha anujjugām",
+  "recorte": {
+   "caja": [
+    0,
+    874,
+    1456,
+    1256
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 734,
+   "salida": 40
+  },
+  "fecha": "2026-11-01T16:48:14"
+ },
+ "imagen|362|dassāma yattha dinnaṃ mahapphalaṃ. ║ Ja_XIV:237 ║ Ja_XIV.12(=495).17: Parūḷhakacchanakhalomā paṃkadantā rajassirā okiṇṇā ⟦…⟧ yācakā vicaranti te, ║ Ja_XIV:238 ║ Ja_XIV.12(=495).18: Khāṇughātasamā rāja, te pi vuccanti brāhmaṇā, akkhātā te mahārāj|rajaraṇūhi": {
+  "respuesta": {
+   "impreso": "rajareṇūhi",
+   "linea": "okiṇṇā rajareṇūhi ¹³ yācakā vicaranti te, 238."
+  },
+  "crudo": "{\"impreso\": \"rajareṇūhi\", \"linea\": \"okiṇṇā rajareṇūhi ¹³ yācakā vicaranti te, 238.\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\ndassāma yattha dinnaṃ mahapphalaṃ. ║ Ja_XIV:237 ║ Ja_XIV.12(=495).17: Parūḷhakacchanakhalomā paṃkadantā rajassirā okiṇṇā ⟦…⟧ yācakā vicaranti te, ║ Ja_XIV:238 ║ Ja_XIV.12(=495).18: Khāṇughātasamā rāja, te pi vuccanti brāhmaṇā, akkhātā te mahārāj",
+  "recorte": {
+   "caja": [
+    0,
+    1723,
+    1708,
+    2077
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 756,
+   "salida": 42
+  },
+  "fecha": "2026-11-01T16:48:21"
+ },
+ "imagen|363|dhuañjanaṃ uccāvacāni paṇiyāni vipaṇenti janādhipa, ║ Ja_XIV:243 ║ Ja_XIV.12(=495).23: Vāṇijakasamā rāja, te pi vuccanti ⟦…⟧ , akkhātā te mahārāja, tādise nipatānase. ║ Ja_XIV:244 ║ Ja_XIV.12(=495).24: Apetā te bāhmaññā, [iti rājā Koravyo] na te|trāhmaṇā": {
+  "respuesta": {
+   "impreso": "brāhmaṇā",
+   "linea": "Vāṇijakasamā rāja, te pi vuccanti brāhmaṇā,"
+  },
+  "crudo": "{\"impreso\": \"brāhmaṇā\", \"linea\": \"Vāṇijakasamā rāja, te pi vuccanti brāhmaṇā,\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\ndhuañjanaṃ uccāvacāni paṇiyāni vipaṇenti janādhipa, ║ Ja_XIV:243 ║ Ja_XIV.12(=495).23: Vāṇijakasamā rāja, te pi vuccanti ⟦…⟧ , akkhātā te mahārāja, tādise nipatānase. ║ Ja_XIV:244 ║ Ja_XIV.12(=495).24: Apetā te bāhmaññā, [iti rājā Koravyo] na te",
+  "recorte": {
+   "caja": [
+    0,
+    859,
+    1541,
+    1206
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 720,
+   "salida": 40
+  },
+  "fecha": "2026-11-01T16:48:31"
+ },
+ "imagen|363|ti janādhipa, ║ Ja_XIV:243 ║ Ja_XIV.12(=495).23: Vāṇijakasamā rāja, te pi vuccanti trāhmaṇā, akkhātā te mahārāja, tādise ⟦…⟧ . ║ Ja_XIV:244 ║ Ja_XIV.12(=495).24: Apetā te bāhmaññā, [iti rājā Koravyo] na te vuccanti brāhmaṇā, aññe Vidhūra pariyes|nipatānase": {
+  "respuesta": {
+   "impreso": "nipakāmase",
+   "linea": "akkhatā te mahārāja, tādise nipakāmase. 244."
+  },
+  "crudo": "{\"impreso\": \"nipakāmase\", \"linea\": \"akkhatā te mahārāja, tādise nipakāmase. 244.\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nti janādhipa, ║ Ja_XIV:243 ║ Ja_XIV.12(=495).23: Vāṇijakasamā rāja, te pi vuccanti trāhmaṇā, akkhātā te mahārāja, tādise ⟦…⟧ . ║ Ja_XIV:244 ║ Ja_XIV.12(=495).24: Apetā te bāhmaññā, [iti rājā Koravyo] na te vuccanti brāhmaṇā, aññe Vidhūra pariyes",
+  "recorte": {
+   "caja": [
+    0,
+    918,
+    1541,
+    1269
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 720,
+   "salida": 36
+  },
+  "fecha": "2026-11-01T16:48:39"
+ },
+ "imagen|363|dakkhiṇaṃ samma dassāma yattha dinnaṃ mahapphalaṃ. ║ Ja_XIV:246 ║ Ja_XIV.12(=495).26: Kasiṃ vāṇijjaṃ kārenti, posayanti ⟦…⟧ , kumāriyo pavecchanti, vivāhant'9 āvahanti ca, ║ Ja_XIV:247 ║ Ja_XIV.12(=495).27: Samā Ambaṭṭhavessehi, te pi vuccanti|ajaḷake": {
+  "respuesta": {
+   "impreso": "ajeḷake",
+   "linea": "16. Kasiṃ vāṇijjaṃ kārenti, posayanti ajeḷake,"
+  },
+  "crudo": "{\"impreso\": \"ajeḷake\", \"linea\": \"16. Kasiṃ vāṇijjaṃ kārenti, posayanti ajeḷake,\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\ndakkhiṇaṃ samma dassāma yattha dinnaṃ mahapphalaṃ. ║ Ja_XIV:246 ║ Ja_XIV.12(=495).26: Kasiṃ vāṇijjaṃ kārenti, posayanti ⟦…⟧ , kumāriyo pavecchanti, vivāhant'9 āvahanti ca, ║ Ja_XIV:247 ║ Ja_XIV.12(=495).27: Samā Ambaṭṭhavessehi, te pi vuccanti",
+  "recorte": {
+   "caja": [
+    0,
+    1388,
+    1492,
+    1689
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 666,
+   "salida": 41
+  },
+  "fecha": "2026-11-01T16:48:43"
+ },
+ "imagen|395|ojentu ve rājarathe sukate cittasibbane, kacchaṃ nāgānaṃ bandhatha, gīveyyaṃ paṭimuñcatha. ║ Ja_XV:30 ║ Ja_XV.2(=498).7: ⟦…⟧ bherimudiṅgasaṃkhe, sīghāni yānāni ca yojayantu, ajj' ev' ahaṃ assamaṃ taṃ gamissaṃ yatth' eva dakkhissaṃ isiṃ nisinnan|āhaññaruṃ": {
+  "respuesta": {
+   "impreso": "Āhaññaruṃ",
+   "linea": "7. Āhaññaruṃ⁷ bherimudiṅgasaṃkhe,"
+  },
+  "crudo": "{\"impreso\": \"Āhaññaruṃ\", \"linea\": \"7. Āhaññaruṃ⁷ bherimudiṅgasaṃkhe,\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nojentu ve rājarathe sukate cittasibbane, kacchaṃ nāgānaṃ bandhatha, gīveyyaṃ paṭimuñcatha. ║ Ja_XV:30 ║ Ja_XV.2(=498).7: ⟦…⟧ bherimudiṅgasaṃkhe, sīghāni yānāni ca yojayantu, ajj' ev' ahaṃ assamaṃ taṃ gamissaṃ yatth' eva dakkhissaṃ isiṃ nisinnan",
+  "recorte": {
+   "caja": [
+    0,
+    1210,
+    1708,
+    1564
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 751,
+   "salida": 41
+  },
+  "fecha": "2026-11-01T16:48:50"
+ },
+ "imagen|404|anibbako mayha vaṇiṃ anuttaraṃ: dadāhi me cakkhupathāni yācito, dadāhi me cakkhupathaṃ anuttaraṃ yam āhu nettaṃ purisena ⟦…⟧ . ║ Ja_XV:56 ║ Ja_XV.3(=499).5: Yena atthena āgañchi yam attham abhipatthayaṃ te te ijjhantu saṃkappā: labha cakkhūni br|duccayaṃ": {
+  "respuesta": {
+   "impreso": "duccayaṃ",
+   "linea": "yam āhu nettaṃ purisena duccayaṃ². 56."
+  },
+  "crudo": "{\"impreso\": \"duccayaṃ\", \"linea\": \"yam āhu nettaṃ purisena duccayaṃ². 56.\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nanibbako mayha vaṇiṃ anuttaraṃ: dadāhi me cakkhupathāni yācito, dadāhi me cakkhupathaṃ anuttaraṃ yam āhu nettaṃ purisena ⟦…⟧ . ║ Ja_XV:56 ║ Ja_XV.3(=499).5: Yena atthena āgañchi yam attham abhipatthayaṃ te te ijjhantu saṃkappā: labha cakkhūni br",
+  "recorte": {
+   "caja": [
+    0,
+    552,
+    1708,
+    866
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 703,
+   "salida": 34
+  },
+  "fecha": "2026-11-01T16:48:58"
+ },
+ "imagen|435|e mittaṃ yādisañ c' ūpasevati so pi tādisako hoti sahavāso hi tādiso. ║ Ja_XV:161 ║ Ja_XV.7(=503).24: Sevamāno sevamānaṃ ⟦…⟧ samphusaṃ paraṃ saro diddho kalāpaṃ va alittam upalimpati. ║ Ja_XV:162 ║ Ja_XV.7(=503).25: Upalepabhayā dhīro n' eva pāp|saphuṭṭho": {
+  "respuesta": {
+   "impreso": "samphuṭṭho",
+   "linea": "24. Sevamāno¹⁸ sevamānaṃ samphuṭṭho samphusaṃ¹⁹ paraṃ"
+  },
+  "crudo": "{\"impreso\": \"samphuṭṭho\", \"linea\": \"24. Sevamāno¹⁸ sevamānaṃ samphuṭṭho samphusaṃ¹⁹ paraṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\ne mittaṃ yādisañ c' ūpasevati so pi tādisako hoti sahavāso hi tādiso. ║ Ja_XV:161 ║ Ja_XV.7(=503).24: Sevamāno sevamānaṃ ⟦…⟧ samphusaṃ paraṃ saro diddho kalāpaṃ va alittam upalimpati. ║ Ja_XV:162 ║ Ja_XV.7(=503).25: Upalepabhayā dhīro n' eva pāp",
+  "recorte": {
+   "caja": [
+    0,
+    1559,
+    1708,
+    1877
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 715,
+   "salida": 48
+  },
+  "fecha": "2026-11-01T16:49:06"
+ },
+ "imagen|438|mpurisā ahesuṃ. ║ Ja_XV:167 ║ Ja_XV.8(=504).3: Himaccaye Hemavatāya tīre kim idhaṭṭhitā mantayavho abhiṇhaṃ, pucchāmi vo ⟦…⟧ : kathaṃ vo jānanti manussaloke ti. ║ Ja_XV:168 ║ Tattha sāḷūrasaṃghan ti sunakhagaṇaṃ, himaccaye ti catunnaṃ hemantamās|mānusadenavaṇṇe": {
+  "respuesta": {
+   "impreso": "mānusadehavāṇṇe",
+   "linea": "pucchāmi vo mānusadehavāṇṇe:"
+  },
+  "crudo": "{\"impreso\": \"mānusadehavāṇṇe\", \"linea\": \"pucchāmi vo mānusadehavāṇṇe:\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nmpurisā ahesuṃ. ║ Ja_XV:167 ║ Ja_XV.8(=504).3: Himaccaye Hemavatāya tīre kim idhaṭṭhitā mantayavho abhiṇhaṃ, pucchāmi vo ⟦…⟧ : kathaṃ vo jānanti manussaloke ti. ║ Ja_XV:168 ║ Tattha sāḷūrasaṃghan ti sunakhagaṇaṃ, himaccaye ti catunnaṃ hemantamās",
+  "recorte": {
+   "caja": [
+    0,
+    1472,
+    1683,
+    1827
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 747,
+   "salida": 37
+  },
+  "fecha": "2026-11-01T16:49:17"
+ },
+ "imagen|440|V.8(=504).10: Yam imaṃ nadiṃ passasi sīghasotaṃ nānādumacchadanaṃ selakūṭaṃ tam me piyo uttari vassakāle mamañ ca maññaṃ ⟦…⟧ . ║ Ja_XV:175 ║ Ja_XV.8(=504).11: Ahañ ca aṃkolakaṃ ocināmi atimuttakaṃ sattaliyothikañ ca, piyo ca me hohiti mālabhārī|anubhadhatīti": {
+  "respuesta": {
+   "impreso": "anubandhatīti",
+   "linea": "mamañ ca maññaṃ anubandhatīti. 175."
+  },
+  "crudo": "{\"impreso\": \"anubandhatīti\", \"linea\": \"mamañ ca maññaṃ anubandhatīti. 175.\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nV.8(=504).10: Yam imaṃ nadiṃ passasi sīghasotaṃ nānādumacchadanaṃ selakūṭaṃ tam me piyo uttari vassakāle mamañ ca maññaṃ ⟦…⟧ . ║ Ja_XV:175 ║ Ja_XV.8(=504).11: Ahañ ca aṃkolakaṃ ocināmi atimuttakaṃ sattaliyothikañ ca, piyo ca me hohiti mālabhārī",
+  "recorte": {
+   "caja": [
+    43,
+    507,
+    1700,
+    872
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 740,
+   "salida": 36
+  },
+  "fecha": "2026-11-01T16:49:28"
+ },
+ "imagen|451|na sādhu. ║ Ja_XV:209 ║ Ja_XV.9(=505).20: Nisamma khattiyo kayirā nānisamma disampati, nisammakārino rāja yaso kittī ca ⟦…⟧ . ║ Ja_XV:210 ║ Ja_XV.9(=505).21: Nisamma daṇḍaṃ paṇayeyya issaro, vegā kataṃ tapate bhūmipāla, sammāpaṇidhi ca narassa|viḍḍhati": {
+  "respuesta": {
+   "impreso": "vaḍḍhati",
+   "linea": "nisammakārino rāja yaso kittī' ca vaḍḍhati. 210."
+  },
+  "crudo": "{\"impreso\": \"vaḍḍhati\", \"linea\": \"nisammakārino rāja yaso kittī' ca vaḍḍhati. 210.\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nna sādhu. ║ Ja_XV:209 ║ Ja_XV.9(=505).20: Nisamma khattiyo kayirā nānisamma disampati, nisammakārino rāja yaso kittī ca ⟦…⟧ . ║ Ja_XV:210 ║ Ja_XV.9(=505).21: Nisamma daṇḍaṃ paṇayeyya issaro, vegā kataṃ tapate bhūmipāla, sammāpaṇidhi ca narassa",
+  "recorte": {
+   "caja": [
+    0,
+    778,
+    1631,
+    1121
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 731,
+   "salida": 40
+  },
+  "fecha": "2026-11-01T16:49:43"
+ },
+ "imagen|451|idhi ca narassa atthā anānutappā te bhavanti pacchā. ║ Ja_XV:211 ║ Ja_XV.9(=505).22: Anānutappāni hi ye karonti vibhajja ⟦…⟧ loke viññūpasatthāni sukhudrayāni bhavanti vaddhānumatāni tāni. ║ Ja_XV:212 ║ Ja_XV.9(=505).23: Āgañchu dovārikā khaggab|kammāyatanāmi": {
+  "respuesta": {
+   "impreso": "kammāyatanāni",
+   "linea": "vibhajja kammāyatanāni loke"
+  },
+  "crudo": "{\"impreso\": \"kammāyatanāni\", \"linea\": \"vibhajja kammāyatanāni loke\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nidhi ca narassa atthā anānutappā te bhavanti pacchā. ║ Ja_XV:211 ║ Ja_XV.9(=505).22: Anānutappāni hi ye karonti vibhajja ⟦…⟧ loke viññūpasatthāni sukhudrayāni bhavanti vaddhānumatāni tāni. ║ Ja_XV:212 ║ Ja_XV.9(=505).23: Āgañchu dovārikā khaggab",
+  "recorte": {
+   "caja": [
+    0,
+    1129,
+    1320,
+    1484
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 670,
+   "salida": 33
+  },
+  "fecha": "2026-11-01T16:49:50"
+ },
+ "imagen|494|to va sayati sa gacchaṃ na nivattati. ║ Ja_XV:320 ║ Ja_XV.14(=510).2: Na yujjhamānā na balena vassitā narā na jīranti na ⟦…⟧ , sabbaṃ hi taṃ jātijarāy' upaddutaṃ, tam me matī hoti: carāmi dhammaṃ. ║ Ja_XV:321 ║ Ja_XV.14(=510).3: Caturaṅginiṃ sen|cīpimīyare": {
+  "respuesta": {
+   "impreso": "câpi miyare",
+   "linea": "narā na jīranti² na câpi miyare,"
+  },
+  "crudo": "{\"impreso\": \"câpi miyare\", \"linea\": \"narā na jīranti² na câpi miyare,\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nto va sayati sa gacchaṃ na nivattati. ║ Ja_XV:320 ║ Ja_XV.14(=510).2: Na yujjhamānā na balena vassitā narā na jīranti na ⟦…⟧ , sabbaṃ hi taṃ jātijarāy' upaddutaṃ, tam me matī hoti: carāmi dhammaṃ. ║ Ja_XV:321 ║ Ja_XV.14(=510).3: Caturaṅginiṃ sen",
+  "recorte": {
+   "caja": [
+    0,
+    436,
+    1614,
+    795
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 732,
+   "salida": 34
+  },
+  "fecha": "2026-11-01T16:50:00"
+ }
+}

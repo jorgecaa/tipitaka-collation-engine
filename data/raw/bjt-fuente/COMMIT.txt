@@ -1,0 +1,2 @@
+48993aad79dad496a0537dd2be70eff4b033d3e8 2026-11-26 15:30:33 +0530 Nettippakaraṇa, Peṭakopadesa (BJT source): typed Pāḷi corrected from the print, CST and the BJT Sinhala
+sha256 914513a462fc9e9ff5e9892e3df3d68a591e1ddd6578f920d1bcf54f25fa9eeb

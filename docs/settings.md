@@ -1,0 +1,39 @@
+# Settings
+
+Most users need none of these. “Internal” means the program sets it for itself or
+it belongs to a tool outside the main builds.
+
+| Variable | Effect |
+|---|---|
+| `TIPITAKA_ENGINE_HOME` | project folder |
+| `TIPITAKA_DEMO_HOME` | older name for the same setting |
+| `FOUREDITIONS_HOME` | workspace folder; set by the CLI |
+| `FOUREDITIONS_CONFIG` | TOML file with paths and resources |
+| `FOUREDITIONS_ALINEADOR` | `c` (set by the CLI) asks for the compiled aligner |
+| `FOUREDITIONS_COLMENA` | `c` (set by the CLI) asks for the compiled abbreviation walk |
+| `FOUREDITIONS_PURE_PY` | `1` ignores all compiled Python modules |
+| `FOUREDITIONS_COLLATE_PY` | `1` ignores the compiled `collate` module |
+| `FOUREDITIONS_MS`, `FOUREDITIONS_KE` | set to `1` by the CLI; `0` turns off Mᵉ or Kᵉ |
+| `FOUREDITIONS_MS_SPAN`, `FOUREDITIONS_KE_SPAN` | `0` turns off the longer Mᵉ or Kᵉ window |
+| `FOUREDITIONS_PTS` | PTS source; default `gretil` |
+| `FOUREDITIONS_PTS_LIMPIO` | `0` does not use the cleaned PTS files |
+| `FOUREDITIONS_CACHE_LEXICO_PTS` | `0` does not keep the hyphen counts on disk |
+| `FOUREDITIONS_SALIDAS` | output folder; set by `regenerate` |
+| `FOUREDITIONS_VERIFY_CORES` | processes used for verification |
+| `FOUREDITIONS_DPD` | path of a DPD database |
+| `FOUREDITIONS_WORD_INDEX` | folder of the word-index PDFs |
+| `FOUREDITIONS_SCANS_PTS`, `FOUREDITIONS_SCANS_BJT`, `FOUREDITIONS_SCANS_REPO` | scan folders |
+| `FOUREDITIONS_EMBEDDER` | model folder for one verification criterion |
+| `FOUREDITIONS_ACTOR` | name recorded in review decisions |
+| `COLACIONADA_PROCESOS` | worker processes for `regenerate`; default: all processors |
+| `COLACIONADA_RSS_MAX_MB` | memory limit per worker; default 1800 |
+| `COLACIONADA_DESTINO` | XML output folder; set by `sn1-full` |
+| `COLACIONADA_CONSERVA_FUSION` | `1` keeps clear vowel fusions |
+| `COLACIONADA_SIN_CACHE` | `1` disables caches (`--no-cache`) |
+| `COLACIONADA_REVISA` | `0` skips the reviewer (`--no-review`) |
+| `COLACIONADA_VEREDICTOS` | `0` ignores saved verdicts (`--review-all`) |
+| `COLACIONADA_SUBVARIANTES` | `1` adds apparatus reports (`--with-subvariants`) |
+| `COLACIONADA_NO_REVISAR` | units the reviewer skips |
+| `COLACIONADA_CACHE_POR_UNIDAD` | `0` turns off the per-unit cache |
+| `COLACIONADA_VUELTA_ENTERA` | `1` repeats whole verification rounds |
+| `COLACIONADA_CACHE`, `COLACIONADA_CLAVES_VALIDAS`, `COLACIONADA_VERDAD`, `COLACIONADA_VUELTAS` | internal |

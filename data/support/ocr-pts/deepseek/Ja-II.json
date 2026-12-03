@@ -1,0 +1,33 @@
+{
+ "imagen|365|o ekaṃ lolabhikkhuṃ ārabbha kathesi. Dve pi vatthūni purimasadisān' eva. Gāthāpi Ja_III,3.5(=275).1: Kāyaṃ balākā rucirā ⟦…⟧ , caṇḍo kāko sakhā mayhaṃ, tassa c' etaṃ kulāvakaṃ. ║ Ja_III:73 ║ Ja_III,3.5(=275).2: Nanu maṃ samma jānāsi dija sāmākab|kākānīḷasmiacchati": {
+  "respuesta": {
+   "impreso": "kākānīḷasmiṃ acchati",
+   "linea": "1. Kāyaṃ balākā rucirā kākānīḷasmiṃ acchati, 5"
+  },
+  "crudo": "{\"impreso\": \"kākānīḷasmiṃ acchati\", \"linea\": \"1. Kāyaṃ balākā rucirā kākānīḷasmiṃ acchati, 5\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\no ekaṃ lolabhikkhuṃ ārabbha kathesi. Dve pi vatthūni purimasadisān' eva. Gāthāpi Ja_III,3.5(=275).1: Kāyaṃ balākā rucirā ⟦…⟧ , caṇḍo kāko sakhā mayhaṃ, tassa c' etaṃ kulāvakaṃ. ║ Ja_III:73 ║ Ja_III,3.5(=275).2: Nanu maṃ samma jānāsi dija sāmākab",
+  "recorte": {
+   "caja": [
+    0,
+    461,
+    1707,
+    790
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 717,
+   "salida": 55
+  },
+  "fecha": "2026-11-01T16:44:02"
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@pnfo/pali-converter",
+  "version": "1.2.0",
+  "description": "convert pali content from one script to another",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "NODE_OPTIONS='--experimental-vm-modules' jest",
+    "publish": "npm publish --access public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pnfo/pali-converter.git"
+  },
+  "keywords": [
+    "pali",
+    "script",
+    "converter",
+    "roman",
+    "sinhala",
+    "burmese",
+    "thai"
+  ],
+  "author": "pathnirvana",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/pnfo/pali-converter/issues"
+  },
+  "homepage": "https://github.com/pnfo/pali-converter#readme",
+  "devDependencies": {
+    "jest": "^29.3.1"
+  }
+}

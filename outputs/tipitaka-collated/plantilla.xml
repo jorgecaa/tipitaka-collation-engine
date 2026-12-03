@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  tipitaka-collated · plantilla de lo que se añade a los XML de la VRI
+
+  Los archivos de esta carpeta son los `vri-xml/*.mul.xml` de DN, MN, SN y AN
+  SIN NINGÚN CAMBIO, más elementos <note> nuestros. Quitándolos sale el original
+  byte a byte (UTF-16, CRLF), y `colacionada.py` lo comprueba antes de escribir.
+  Las <note> de la propia VRI (sin atributo `type`) quedan tal cual.
+
+  Los visores muestran el texto de un <note> entre llaves.
+
+  **De dónde sale lo que se dice de la PTS (Ee).** Del texto de la Pali Text
+  Society tal como lo distribuye GRETIL: (C) Pali Text Society y Dhammakaya
+  Foundation, 2015; entrada digital de la Dhammakaya Foundation (1989-1996);
+  licencia Creative Commons Atribución-CompartirIgual 4.0 Internacional
+  (CC BY-SA 4.0). Las lecturas que las notas atribuyen a Eᵉ se citan de ahí,
+  corregidas contra el escaneo del libro donde se comprobó
+  (`revision-pts/correcciones-gretil.json`).
+
+  Siglas: Be = VRI (la base), Se = tailandesa, Ee = PTS, Ce = BJT (cingalesa),
+  Ke = camboyana (Kᵉ en el texto visible; desde el 2026-11-20, PLAN-khmer-fase3.md).
+
+  **De dónde sale lo que se dice de la camboyana (Ke).** Del texto extraído sin
+  OCR de los PDF digitales de la edición por el proyecto «Edición de Camboya
+  (Pali-Camboyano)» (manifiesto canon 1.5), exportado a texto y versionado en
+  este proyecto (`data/raw/khmer/Canonical/`). Su aparato propio no se lee.
+  `Xe-vl` (y `Xe-vl2`, …) = lo que el aparato de esa edición declara de testigos
+  que no se cotejan, impreso `Xᵉ ᵛ·ˡ·`: una subvariante. Vienen de tres
+  aparatos, el de la VRI (Be), el de la PTS (Ee) y el del BJT (Ce); no se leen
+  las siglas ni se nombra al testigo. El aparato tailandés no se usa (decisión
+  editorial: en parte copia al birmano), así que no hay `Sᵉ ᵛ·ˡ·`.
+  **Desde el 2026-10-11 las subvariantes están APAGADAS: el XML no trae
+  ninguna.** Se apoyan en nuestra copia de las notas al pie de cada edición,
+  que no está cotejada con el libro. Lo que hay es lo que sale de cotejar los
+  cuatro textos entre sí. Vuelven con `colacionada.py ‑‑todos
+  ‑‑con-subvariantes`, y lo dicho arriba describe cómo se escriben entonces.
+
+-->
+<plantilla>
+
+  <!-- 0 · UNA POR ARCHIVO, delante de la primera nota de unidad (2026-11-14). ===
+       De qué copia sale cada sigla: edición, copia digital, versión y capas de
+       corrección de este proyecto que se leen con ella. Solo las siglas que el
+       archivo usa. El texto visible es fijo; lo que importa va en los atributos. -->
+  <note type="collation-sources"
+        Be="VRI (Chaṭṭha Saṅgāyana), github.com/VipassanaTech/tipitaka-xml, romn/s0201m.mul.xml, commit …"
+        Se="Syāmaraṭṭha (Thai Royal edition), digital text of github.com/jorgecaa/tipitaka.rte, Canonical/ …: 12-Majjhima-1.txt"
+        Ee="PTS printed edition, text of GRETIL (…; CC BY-SA 4.0): majjn1ou.htm, …; read with this project's corrections against the scans (…)"
+        Ce="Buddha Jayanti Tripiṭaka (BJT), text of github.com/pathnirvana/tipitaka.lk, public/static/text, commit …; read with this project's corrections against the scans (…): mn-1, …"
+        Ke="Cambodian edition (Kambūja), digital text extracted without OCR from the born-digital PDFs … (data/raw/khmer/Canonical): 21-mn1.txt"
+        Ms="Mahāsaṅgīti, SuttaCentral bilara-data, root/pli/ms (CC0), commit …; written Mᵉ in the visible text">sources of the sigla</note>
+
+  <!-- 1 · UNA POR UNIDAD, delante de su primera palabra. ===================== -->
+  <note type="collation-unit"
+        status="collated"
+        unit="MN 1"
+        Be="s0201m:1"
+        Be-page-M="1.1" Be-page-V="1.1" Be-page-P="1.1" Be-page-T="1.1"
+        Se="12-Majjhima-1.txt:11-254 (Se) M I 1"
+        Ee="M i 1,3"
+        Ce="mn-1:2"
+        Ke="21-mn1.txt:12-310 (Kh) 21 1"
+        sc="mn1">MN 1: 48 entries</note>
+  <!--
+    status   collated     cotejada: le siguen sus notas de entrada, numeradas desde 1
+             quarantine   no cotejada (cuarentena del catastro): no lleva entradas
+    unit     el id de la unidad en `foureditions.json`, en la numeración del
+             proyecto, que sigue la del índice tailandés. NO es la de SuttaCentral
+             ni la que la VRI pone en sus títulos: en el SN 35 «SN 35.35» es el
+             Upassaṭṭhasutta, «10. Upassaṭṭhasuttaṃ» en la VRI, sn35.52 en SuttaCentral
+    Be       archivo:párrafo de la VRI (`cst_ref`): número de PÁRRAFO, no de sutta
+    Be-page-M|V|P|T   dónde empieza la unidad en las cuatro paginaciones que trae
+                      la VRI (impresión birmana, VRI, PTS, tailandesa): volumen.página
+    Se       archivo:líneas de la edición tailandesa, y su cita
+    Ee       la cita PTS (volumen y página)
+    Ce       archivo:página del BJT
+    Ke       archivo:líneas de la edición camboyana, y su cita `(Kh) volumen página`
+    sc       el id de SuttaCentral, en su propia numeración. Si la fila no lo trae, se
+             toma de la única otra fila que apunta al mismo párrafo de la VRI y lo
+             tiene (24 unidades, casi todas del SN 35); si son varias, no se pone
+    Solo van los que la unidad tiene.
+  -->
+
+  <!-- 2 · UNA POR ENTRADA. ==================================================
+       La entrada mínima (Jorge, 2026-10-10): el lema si hace falta, las siglas y
+       la lectura, como las imprime `tex.py` (NORMA-aparato.md, al estilo de
+       Jackson), y la referencia de página. Nada más: ni posición ni la lectura
+       entera de cada testigo; eso sale de `python3 tex.py <unidad>` (el acta). -->
+
+  <!-- 2a · una lectura: tras la palabra que anota -->
+  <note type="collation" n="1" q="0.99" Be="1.1" Se="1.1">Sᵉ desissāmi</note>
+
+  <!-- 2b · lema de más de una palabra: tras la última, con el lema delante -->
+  <note type="collation" n="3" q="0.96" except="Se" Be="1.2" Ce="1.2" Ee="1.1" Se="1.1">pathaviṃ pathavito] Cᵉ Eᵉ Sᵉ paṭhaviṃ paṭhavito throughout</note>
+
+  <!-- 2c · una omisión -->
+  <note type="collation" n="7" q="0.96" Be="1.3" Ee="1.2">ayañhi … aññamaññassa] Eᵉ omits</note>
+
+  <!-- 2d · el testigo abrevia: tras la palabra después de la cual pone su marca,
+       y sin lema, porque no se afirma hasta dónde llega lo abreviado -->
+  <note type="collation" n="8" q="0.99" Be="1.72" Ce="1.136" Ee="1.56">Cᵉ Eᵉ insert …pe…</note>
+
+  <!-- 2a' · una lectura de la camboyana: su página, y `Ke-page="inferred"`
+       cuando la edición no imprime ese número -->
+  <note type="collation" n="5" Be="1.2" Ke="14.2" Ke-page="inferred" Se="1.1">Kᵉ Sᵉ ujuvipaccanikavādā</note>
+
+  <!-- 2e · una adición: el testigo lee la palabra de la base y algo más -->
+  <note type="collation" n="9" Be="1.4" Se="1.5">Sᵉ inserts kho</note>
+
+  <!-- 2f · in full: la base abrevia con su marca y el testigo lo escribe entero -->
+  <note type="collation" n="12" Be="1.77" Ce="1.140">Cᵉ in full</note>
+
+  <!-- 2h · `unknown`: de cada edición que la nota no cita ni da como lectura de la
+       base, por qué no dice nada de ella. Aquí: la tailandesa omite esa palabra y
+       la omisión se apartó; de la Mahāsaṅgīti no se leyó texto hasta ese sitio.
+       Cada nota dice algo de las seis ediciones (2026-11-27) -->
+  <note type="collation" n="13" q="0.99" agree3="Ee" agree2="" concord="Be Ce Ke" Be="1.80" Ee="1.81" Ce="1.82" Se="1.83" unknown="Se:omits Ms:unreached">Eᵉ nibbānaṃ</note>
+
+  <!-- 2g · sobre un TÍTULO o un colofón de la VRI: el testigo titula de otra
+       manera el mismo sitio. Lleva `part="heading"`, porque no es una lectura
+       del texto. No se anota que los demás «omiten» un subtítulo que solo tiene
+       la VRI, ni un título emparejado con una palabra del cuerpo. -->
+  <note type="collation" n="61" q="0.99" part="heading" Be="1.50" Ee="1.40" Se="1.71">Eᵉ Sᵉ vatthūpamasuttaṃ</note>
+
+  <!--
+    n       número de la entrada, desde 1 en cada unidad (para citarla; no se ve)
+    part    solo en las notas sobre un título o un colofón de la VRI:
+            `heading`. Sin él, la nota habla del texto.
+    alone   `alone="Be"`: en esa palabra la que está SOLA es la base. Las otras
+            ediciones (Cᵉ, Eᵉ, Sᵉ, y Kᵉ donde la unidad tiene texto camboyano
+            cotejado) traen lo mismo entre sí —la misma lectura, o todas
+            omiten— y la VRI lee distinto. Sin él, difiere una edición o
+            varias, o todas pero no igual.
+    except  en una nota con `throughout`: los testigos que en alguna aparición
+            leen otra cosa, anotada allí (`except="Se"`). Es el `similarly
+            throughout, except as noted` del PDF, que aquí no se escribe.
+    legacy  `legacy="C¹ B²"`: la nota lleva lo que declara el aparato propio de
+            la VRI, con las siglas de quien lo firma allí: `sī.` = C¹
+            (manuscritos cingaleses), `ka.` = B¹ (algunos manuscritos birmanos),
+            `ma.` = B² (manuscritos birmanos). Entra siempre, concuerden las
+            rutas o no (si no, esa sigla no figura en `agree3` ni en `agree2`);
+            su <note> sigue al lado. `pī.` (la PTS), `syā.` y, desde que la
+            camboyana se coteja, `kaṃ.` no se escriben: lo que dice la VRI de
+            ediciones cotejadas se usa aparte. (Desde el 2026-10-28 el aparato
+            de la VRI no se escribe: `VRI_VL`.)
+    q       el puntaje de fiabilidad de la nota (0–1): la proporción de entradas
+            filológicamente válidas entre las fabricadas con las mismas señales
+            (`fiabilidad.json`, `medir_fiabilidad.py`). Solo entran al XML las
+            afirmaciones que llegan a 0,93; si la nota lleva varias, es el menor.
+            Excepción: la lectura de dos o más palabras por otras tantas y la
+            nota doble entran con su puntaje, aunque sea menor, cuando la
+            comprobación contra el texto del testigo dice que trae esa lectura
+            (medidas contra la edición revisada del Saṃyutta IV coinciden con
+            ella igual que las demás). Por eso hay notas con `q` bajo 0,93.
+            Toda nota lo lleva: nada entra sin puntaje. El de lo que declara
+            un aparato (`ᵛ·ˡ·`) es el de la palabra que lleva la llamada de su
+            nota al pie, comprobada como cualquier lectura.
+    agree3, agree2  la concordancia de las rutas de `verifica.py` para cada
+            testigo de la nota (2026-11-11; antes, `proved`). Lo que la nota
+            afirma de ese testigo se reconstruye en el sitio que cita por las
+            tres rutas (`agree3`, concordancia triple) o por dos de ellas
+            (`agree2`, concordancia doble). Por su sigla, `agree3="Ce"
+            agree2="Ee"`; lo que declara un aparato, `Ee-vl`, que tiene dos
+            rutas y como mucho llega a `agree2`. **Las rutas comparten fuentes
+            de error** (la misma página, el mismo texto normalizado): la
+            concordancia no es una verdad demostrada. Al XML solo entra lo que
+            tiene concordancia doble o triple: todo testigo que la nota cita
+            está en uno de los dos (salvo lo del aparato propio de la VRI,
+            `legacy`, que entra siempre), y lo demás quedó apartado, con su
+            motivo, en `REVISION-MANUAL.tsv` (no es falso: solo una ruta, o
+            ninguna, lo reconstruyó; `in full` no tiene ruta todavía y por eso
+            no hay ninguna). Con `colacionada.py ‑‑todos ‑‑sin-filtrar` entra
+            todo y los atributos dicen cuáles; vacíos, ninguno.
+            `CONCORDANCIA.tsv` da la de cada afirmación.
+    concord  **los testigos que leen como la base en el sitio de la nota**
+            (Jorge, 2026-11-24; PLAN-concordancia-con-la-base.md). Por su
+            sigla, `concord="Be Ce Se"`: en la palabra o palabras del lema,
+            Cᵉ y Sᵉ leen lo mismo que la VRI. **Bᵉ va siempre, la primera**
+            (Jorge, 2026-11-27: «deja Be, es importante que esté»): el lema es
+            su lectura; no es una afirmación comprobada ni se cuenta. «Lo mismo» es idéntico tras
+            normalizar la notación, o con solo estas diferencias: el `ti` de
+            cita separado, `ṃy`/`ññ`, la nasal asimilada en la juntura
+            (`evaṃnāmo`/`evannāmo`), la niggahīta ante `h` (`evañhi`/`evaṃ hi`),
+            la `m` final (y en la PTS la `n` final y la `ṅ` ante `s`/`h`) por
+            `ṃ`, y la división de palabras pura (mismas letras, solo cambia
+            el espacio).
+            Lo da el cotejo y lo comprueba `verification/concord.py` en la
+            página de ese testigo, por dos de tres rutas, como una lectura (no
+            tiene que ver con `agree3`/`agree2`, que hablan de lo que la nota
+            afirma). Un testigo que ni varía en la nota ni está en `concord`
+            queda como «no se sabe»: no se cotejó ahí (fuera de su ventana,
+            abreviando), lee con una diferencia que la nota no escribe, o no
+            se demostró. Desde el 2026-11-26, `unknown` dice cuál de esas
+            cosas le pasa. Quitarlo devuelve el XML anterior.
+    unknown **por qué la nota no dice nada de cada edición que no cita ni nombra en `concord`**
+            (Jorge, 2026-11-26; PLAN-ediciones-sin-decir.md). Una nota cita a
+            las ediciones que leen una variante y nombra en `concord` a las que
+            leen el lema como la base. De cualquier otra edición dice por qué no
+            figura en ella, de modo que cada nota diga algo de las seis
+            (Jorge, 2026-11-27: «siempre deben salir las seis y decir algo»). Por su sigla y una causa,
+            `unknown="Ce:unreached Ee:base Ke:abbreviates Se:variant"`. Las
+            causas son una lista cerrada:
+            `unreached` su texto no llega a ese sitio (queda más allá de lo
+            que se leyó de ella);
+            `abbreviates` abrevia ahí: un silencio que el cotejo nombra así, o
+            su marca `…pe…`, que el aparato no escribe a propósito;
+            `omits` omite el lema, y la omisión se apartó;
+            `variant` lee otra cosa, y la lectura se apartó (el motivo está en
+            `REVISION-MANUAL.tsv`);
+            `spelling` solo grafía o división de palabras, que el aparato no
+            escribe a propósito;
+            `base` el cotejo la lee como la base ahí, y la verificación no la
+            confirmó;
+            `infull` escribe entero donde la base abrevia: todavía no hay
+            ruta que lo demuestre en su sitio;
+            `heading` la nota es sobre un título o colofón de la VRI: que los
+            demás lo omitan no se anota (solo un título contra otro título);
+            `unavailable` la unidad no la coteja: la edición no tiene lugar para
+            ella en la tabla (el libro no está en esa edición, o la unidad no
+            está enlazada), o su texto no entró al cotejo (lo apartó el control
+            de testigos, está excluido por decisión, no hay versos…). No dice
+            que la edición omita nada (2026-11-27).
+            Con `-like-X` (`Se:variant-like-Ce`): su lectura es la de X, que
+            la nota cita. Una edición que otra nota cita con el mismo lema en
+            la misma palabra no se escribe: de ella se dice allí. Tampoco la de
+            la que no se sabe nada, que se cuenta en `REVISION.md` (no debe de
+            haber ninguna). Sin nada que decir, no hay atributo. Lo escribe
+            `apparatus/unknown.py` al final de `colacionada.py --todos`, y solo
+            cambia ese atributo. Quitarlo devuelve el XML anterior.
+    silencio**Qué significa que un testigo no aparezca en una nota** (Jorge,
+            2026-10-16, como declara Jackson en su prefacio en vez de marcarlo
+            en cada sitio). El aparato solo escribe lo que concuerda. Que un
+            testigo no figure en una nota, o que no haya nota, quiere decir que
+            no hay ninguna diferencia suya CON CONCORDANCIA DOBLE O TRIPLE en ese lugar, no que lea
+            como la VRI. No se escriben, por decisión editorial: las nasales y
+            `ṃy`/`ññ`; la unión, la división y el sandhi; y la grafía, salvo la
+            primera de cada tipo por libro o cuando las otras coinciden (Kᵉ incluida donde la unidad la tiene).
+            Lo que se comprobó y no se pudo demostrar está, con su motivo, en
+            `REVISION-MANUAL.tsv`. Desde el 2026-11-26, cada nota dice en
+            `unknown` por qué no figura en ella cada edición.
+    Be Ce Ee Ke Se  la referencia: dónde está la entrada en esa edición,
+            volumen.página (`Ee="1.56"` = PTS, volumen 1 del nikāya, página 56).
+            Siempre la de la VRI (Be), y la de cada testigo que la entrada cita.
+            Be, Ee y Se salen de las marcas de página <pb> que la propia VRI trae
+            en ese punto (V, P y T). La VRI no marca las páginas del BJT: Ce sale
+            del cotejo, que sigue cada palabra del texto cingalés hasta la página
+            de donde se leyó; su volumen es el impreso, contado por donde la
+            paginación vuelve a empezar (el 6 del Saṃyutta es la segunda parte
+            de su volumen 5). Ke, igual: la página camboyana de donde se leyó
+            la palabra; `Ke-page="inferred"` si la edición no imprime ese número
+            (el proyecto de Camboya lo infirió de las páginas vecinas).
+    lema    de una palabra no se escribe: es la que precede a la nota. De dos, las
+            dos; de tres o más, la primera y la última
+    siglas  delante de la lectura y en orden alfabético; `Xᵉ ᵛ·ˡ·` = lo que el
+            aparato de esa edición (Ee, Ce) declara de testigos que no se cotejan
+    lectura la palabra ENTERA (no es para el papel); `omits` / `inserts X` / `inserts …pe…`
+            / `in full` / `throughout` (la lectura vale para todas las apariciones
+            del tramo en la unidad; las que leen otra cosa llevan su nota)
+    freq    en cada <rdg> con `reading` de Cᵉ, Eᵉ, Kᵉ, Sᵉ y Mᵉ (`Ms`): cuántas veces
+            está esa lectura en todo el corpus de esa edición (nuestra copia), para
+            ver cuán atestiguada está (2026-11-24). Se cuenta en la notación del
+            cotejo y sin tener en cuenta la división de palabras (`appaṇihitanti`
+            cuenta también `appaṇihitan ti`); la página es la unidad (lo que corta
+            un salto de página no se cuenta ahí) y la aparición del propio sitio
+            cuenta. No sale del DPD: tablas propias (`tools/frecuencias.sh`,
+            `apparatus/frequency.py`). Las omisiones no la llevan.
+    concord-freq  en la nota: para cada edición de `concord`, en su orden, cuántas
+            veces está el lema en todo su corpus (`concord-freq="Be:30 Ce:29 Ee:32
+            Ms:31"`; 2026-11-27; la de Bᵉ, en el texto de la VRI). Se cuenta como `freq` y, además, con las
+            convenciones que el cotejo toma por una sola escritura
+            (`canonical_sandhi`: `ññ` = `ṃy`, nasal final o ante consonante =
+            `ṃ`, `ṃ` ante vocal = `m`). Da 0 cuando la edición solo trae el lema
+            pegado a otra palabra (`janavasabho` dentro de `janavasabhoti`) o
+            cortado por un salto de página.
+    note    en un <rdg>: el Dictionary of Pāli (Margaret Cone) da esa lectura de
+            esa edición por errónea en ese lugar, sin dar forma correcta
+            (2026-11-24). Su grado, dicho en inglés, y su cita, sin copiar su
+            texto: `note="perhaps wrong reading at D I 11,19 (see s.v. 'jivhā',
+            DoP)"` (libro, volumen, página y renglón de la PTS; `*` verso, `´`
+            desde el pie; s.v. = la entrada del DoP). La lectura no se aparta: el
+            proyecto no decide qué lectura es válida.
+  <note type="collation-dop" wit="Be Ee">perhaps wrong reading at Ja III 172,7*
+            (see s.v. 'pavecchati', DoP)</note>
+            lo mismo donde no hay <rdg> que lo lleve: tras la palabra de la VRI,
+            cuando Cone da por errónea también la base (Bᵉ) o la lectura de la
+            edición se apartó del XML. `wit`: las ediciones que Cone nombra.
+  -->
+</plantilla>

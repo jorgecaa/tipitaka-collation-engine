@@ -1,0 +1,108 @@
+# Modules
+
+The project has two code layers:
+
+- `src/tipitaka_collation_engine/` — the CLI and build orchestration;
+- `src/foureditions/` — the copied Four Editions engine (133 Python files,
+  trimmed to the collation path).
+
+The orchestration layer is fully described below. The engine layer is described at the
+level of the modules on the main collation path; the rest is readable in place.
+
+## Orchestration modules
+
+| Module | Main functions | Responsibility |
+|---|---|---|
+| `paths.py` | `find_root`, `configure`, `ensure_dirs` | project root, engine environment, directories |
+| `fetch.py` | `fetch`, `fetch_sn1`, `_fetch_ms` | download, hash verification, BJT transliteration, MS manifest |
+| `workspace.py` | `prepare_table`, `configure_engine`, `load_units` | reduced unit table and one-volume GRETIL/PTS setup |
+| `collation.py` | `run`, `run_unit`, `_unit_cutoff`, `_direct_alignment`, `variant_rows`, `stats` | calls the engine, filters title variants, flattens results |
+| `trace.py` | `Tracer`, `publish` | wraps engine functions and writes `05-engine/` |
+| `tei.py` | `write`, `_unit_content` | TEI XML, inline apparatus |
+| `report.py` | `reset`, `publish` | single-unit tables, provenance copy, `REPORT.md` |
+| `volume.py` | `build`, `publish_volume` | loops over SN I, writes tables in `build/sn1/` |
+| `cli.py` | `main`, `_do_*` | command-line interface and checks |
+| `__main__.py` | — | runs `cli.main` |
+
+## Engine layout
+
+```text
+src/foureditions/
+├── alignment/      collation orchestration, normalization, alignment, blocks
+├── sources/        VRI, Thai, Khmer, PTS/GRETIL, BJT, Mahāsaṅgīti readers
+├── apparatus/      sigla composition
+├── config/         path resolution
+├── verification/   corruption checks used by readers
+├── rendering/      OCR support module required by the PTS clean cache
+├── review/         scan policy and persistence helpers used by PTS
+├── web/            scan-link helper, plus leftover review pages (no runnable web application)
+├── accelerators/   optional Cython sources (compiled by `make cython`) and fallback helpers
+└── _vendor/        RangeSet adaptation
+```
+
+`src/sandhi_engine/` is the required sandhi splitter: a C engine, its Cython wrapper
+and its data. `alignment/collate.py` opens it with `sandhi_engine.load()`.
+
+## Key engine modules
+
+| Module | Functions | Role |
+|---|---|---|
+| `alignment/collate.py` | `texts`, `variantes`, `_collate`, `blocks`, `trim_window`, `_for_collation`, `_junta_ms` | the collation path |
+| `alignment/pali_norm.py` | `document`, `normalize`, `vocabulary_overlap` | extraction assembly and notation conversion |
+| `alignment/colony.py` | `swarm` | abbreviation-span walk |
+| `alignment/expansion.py` | `spans_in_base` | expansion-based span location |
+| `alignment/anchors.py` | anchor and block helpers | block construction |
+| `alignment/sequences.py`, `elementary.py`, `peyyala.py` | sequence and abbreviation helpers | preparation |
+| `sources/vri.py` | `paragraph`, `paragraphs`, `at`, `page` | VRI XML reader |
+| `sources/se.py` | `_body_of`, `_pages`, `page`, `at` | Thai reader |
+| `sources/ke.py` | `_body_of`, `sheets_of`, `page_text` | Khmer reader |
+| `sources/pts.py` | `page`, `book`, `parse_ref` | PTS reader, from GRETIL |
+| `sources/gretil.py` | `page`, `numbers`, `corrections` | GRETIL parsing and PTS corrections |
+| `sources/bjt.py` | `page`, `clean`, `book` | Buddha Jayanti reader |
+| `sources/ms.py` | `link`, `span`, `segments` | Mahāsaṅgīti reader |
+| `apparatus/sigla.py` | `of_edition`, `name_of` | sigla `Bᵉ` … `Mᵉ` |
+| `config/runtime.py` | `project_path`, `workspace_root` | workspace mapping |
+
+## Reader assumptions
+
+Each reader accepts one digitisation format. The table states what it assumes
+and what breaks when another digitisation of the same edition is supplied. The
+unit-table fields that feed these readers are in [units.md](units.md); the
+origins and licences are in [sources.md](sources.md).
+
+| Reader | Input assumption | Locator consumed | Failure mode |
+|---|---|---|---|
+| `sources/vri.py` | UTF-16 TEI XML from `romn/`, with four `<pb>` paginations (`myanmar`, `vri`, `pts`, `thai`) and `suddha`/`romn` text | `cst.file` + `cst.paragraph` | a different XML schema, a missing pagination or a renumbered paragraph changes the span and the page marks silently |
+| `sources/se.py` | Thai line layout: `page number:`, `---` page separators and `footnote:` markers | `se.file` + `se.lines` | a different page marker or line numbering shifts the unit and its page citations |
+| `sources/ke.py` | the same Thai-style layout in the local Khmer copy, plus `ke-volumes.json`, `ke-headers.json` and `ke-page-basis.json` | `ke.file` + `ke.lines` | wrong sidecar maps place the page boundary on another line; the text still builds |
+| `sources/pts.py`, `sources/gretil.py` | the GRETIL ZIP (`2_pali.zip`), its HTML page tables per volume, and the correction layer in `editorial/pts/` | `pts.ref` (printed page) | different GRETIL markup or page tables break page lookup; correction keys are `volumen`/`pagina` |
+| `sources/bjt.py` | Buddha Jayanti JSON; the leaf page is computed as `first_page + 2*i` | `bjt.file` + `bjt.page` | a different JSON schema or page convention shifts every leaf page and the window |
+| `sources/ms.py` | SuttaCentral `root/` and `html/` pairing; segment exclusions are applied | `sc.id` | a different bilara layout breaks the link; excluded segments would enter the witness |
+
+## Call order
+
+```text
+cli.main
+  ├─ fetch.fetch / fetch_sn1
+  ├─ workspace.prepare_table
+  ├─ workspace.configure_engine
+  ├─ collation.run / volume.build
+  │    └─ collation.run_unit
+  │         ├─ collate.texts
+  │         └─ collate.variantes
+  │              └─ collate._collate
+  ├─ tei.write / tei.volume_*
+  └─ report.publish / volume.publish_volume
+```
+
+## What is not documented module by module
+
+The engine has 133 Python files. Not all are on the standalone collation path: research, the full
+review application, the web interface and OCR workflows are removed or unused;
+accelerators are used only when compiled. This documentation covers the modules that the two build
+targets execute. For any other module, read its docstring and the call sites in
+`alignment/collate.py`.
+
+The engine retains upstream Spanish comments and some Spanish field names. This
+repository does not rewrite them; see [glossary.md](glossary.md) for the fields that
+surface in JSON.

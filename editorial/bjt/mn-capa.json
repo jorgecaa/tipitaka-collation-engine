@@ -1,0 +1,6 @@
+{
+ "que_es": "Correcciones de Jorge al Majjhima del BJT, dadas como lista (página, referencia de tipitaka.lk, palabra → corrección) el 2026-10-27, «hasta que ellos las actualicen». YA ENVIADAS a tipitaka.lk hace meses (Jorge, 2026-10-27): no entran en la tanda por enviar; la lista completa está en revision-bjt/enviadas-antes.tsv. `bjt.py` las aplica al leer, sin tocar el corpus. Cada una se colocó buscando la palabra en la página dada (una sola aparición en la entrada); la de p. 426 estaba citada como mn-2-3-7 y está en mn-3-4. Quedan fuera las que no se encontraron o necesitan decisión de Jorge (ver CLAUDE.md).",
+ "hecho": "2026-10-27T18:37:33",
+ "correcciones": [],
+ "retiradas_2026_11_09": "20 correcciones retiradas: enviadas a tipitaka.lk y ya revisadas por ellos (commits 6e73693, 7522a65 y 358b6c1); copia en .trash/bjt-capas-antes-2026-11-09/. Jorge, 2026-11-09."
+}

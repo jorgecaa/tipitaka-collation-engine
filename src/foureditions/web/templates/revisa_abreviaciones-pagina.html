@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Abreviaciones difíciles · XML</title>
+<style><!-- asset:revisa_abreviaciones-pagina-0.css --></style></head><body>
+<header><h1>Abreviaciones difíciles del XML</h1>
+<div class="barra"><div id="prog" style="width:0%"></div></div>
+<span class="cuenta" id="cuenta"></span></header>
+<div class="filtros">
+ <input id="busca" placeholder="buscar lema, unidad, fragmento…">
+ <select id="libro"><option value="">todos los libros</option></select>
+ <select id="largo"><option value="2">fragmento ≤ 2</option><option value="3">≤ 3</option><option value="4" selected>≤ 4</option></select>
+ <label><input type="checkbox" id="pends" checked> solo sin decidir</label>
+ <label><input type="checkbox" id="ti"> incluir diferencias de ti</label>
+</div>
+<div class="cols">
+ <div id="lista"></div>
+ <div class="panel" id="panel"><p class="cuenta">Elige un caso de la izquierda.</p></div>
+</div>
+<footer><a href="/pendiente">/pendiente</a><a href="/">inicio</a><a href="/pts">revisión de la PTS</a>
+La decisión se guarda en <code>revision-abreviaciones/decisiones.json</code> y se aplica al regenerar el XML. La lista se rehace si cambia el XML: tras regenerar, recarga la página; los casos que la política nueva ya resolvió dejan de aparecer.</footer>
+<script><!-- asset:revisa_abreviaciones-pagina-1.js --></script></body></html>

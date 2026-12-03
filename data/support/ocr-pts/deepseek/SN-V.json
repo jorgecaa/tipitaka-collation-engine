@@ -1,0 +1,33 @@
+{
+ "imagen|72|aggaparināmiṃ ║ la [pe] ║ upekhāsambojjhaṅgam bhāveti vivekaº virāgaº nirodhanis- sitaṃ9 vossagapariṇamiṃ ║ 4. Tassime10 ⟦…⟧ bojjhaṅge bhāvayato kāmāsavā pi cittaṃ vimuccati ║ bhavāsavā pi cittaṃ vimuccati ║ avijjāsavā pi cittaṃ vimuccati ║ Vimu|satta": {
+  "respuesta": {
+   "impreso": "satta",
+   "linea": "4. Tassime¹⁰ satta bojjhaṅge bhāvayato kāmāsavā pi cittaṃ"
+  },
+  "crudo": "{\"impreso\": \"satta\", \"linea\": \"4. Tassime¹⁰ satta bojjhaṅge bhāvayato kāmāsavā pi cittaṃ\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\naggaparināmiṃ ║ la [pe] ║ upekhāsambojjhaṅgam bhāveti vivekaº virāgaº nirodhanis- sitaṃ9 vossagapariṇamiṃ ║ 4. Tassime10 ⟦…⟧ bojjhaṅge bhāvayato kāmāsavā pi cittaṃ vimuccati ║ bhavāsavā pi cittaṃ vimuccati ║ avijjāsavā pi cittaṃ vimuccati ║ Vimu",
+  "recorte": {
+   "caja": [
+    0,
+    1277,
+    1594,
+    1607
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 691,
+   "salida": 44
+  },
+  "fecha": "2026-11-01T17:36:10"
+ }
+}

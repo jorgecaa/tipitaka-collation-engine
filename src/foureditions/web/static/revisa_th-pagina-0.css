@@ -1,0 +1,29 @@
+
+:root{--azul:#2f4f8f;--verde:#2e7d32;--naranja:#c66a00;--amarillo:#ffe680}
+body{font-family:'Gentium Plus','Gentium',serif;margin:0;padding:14px 18px;background:#fbfaf7;color:#222}
+.cab{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+h1{font-size:1.15em;margin:0}
+.barra{flex:1;min-width:200px;height:10px;background:#e6e6e6;border-radius:5px;overflow:hidden}
+.barra div{height:100%;background:var(--verde)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}}
+.pregunta{font-size:1.3em;margin:0 0 4px}
+.donde{color:#444;margin:0 0 10px}
+.vri{background:#fff;border:2px solid var(--azul);border-radius:8px;padding:10px 12px;font-size:1.15em;line-height:1.5;margin-bottom:12px}
+.vri .et,.zona .et{display:block;font-family:sans-serif;font-size:.75em;color:#777;margin-bottom:4px}
+.zona{background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px 10px;max-height:46vh;overflow:auto}
+.pieza{display:flex;gap:10px;padding:6px 8px;border:2px solid transparent;border-radius:6px;cursor:pointer;margin:2px 0;line-height:1.45}
+.pieza:hover{background:#f3f6fc}
+.pieza .n{font-family:sans-serif;font-size:.78em;color:var(--azul);min-width:8.5em}
+.pieza.ctx{opacity:.55}
+.pieza.sel{border-color:var(--verde);background:#eef7ee}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.btn{flex:1 1 0;min-width:150px;font:inherit;font-size:1.05em;font-weight:bold;color:#fff;border:none;border-radius:10px;padding:12px 14px;cursor:pointer}
+.btn small{display:block;font-weight:normal;font-size:.78em;opacity:.92}
+.verde{background:var(--verde)}.gris{background:#5f6368}.ambar{background:#9a7400}
+.msg{margin-top:10px;font-weight:bold}
+.nav{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#555}
+.nav button{font:inherit;padding:3px 10px}
+.escaneo{position:sticky;top:8px}
+.escaneo img{width:100%;border:1px solid #ccc;border-radius:4px;background:#fff}
+.porque{color:#666;font-size:.9em}

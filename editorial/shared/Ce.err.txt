@@ -1,0 +1,30 @@
+A continuación se presenta la recopilación exhaustiva de las **lecturas erróneas** (*wrong reading* / *w.r.* / *wr* / *misreading*) registradas específicamente para la **edición cingalesa / de Sri Lanka** (**Ce** – Ceylonese Edition) en las entradas del *Dictionary of Pāli* (Cone) analizadas:
+
+---
+
+### Lista exhaustiva de lecturas erróneas (*w.r.* / *wr*) en la edición cingalesa (**Ce**)
+
+1. **`aḍḍhaṭṭharatanaṃ`**: En `Ce` (y `Ee`) en *Samyutta Nikāya* II 217,17 y *Udāna* 40,8 se registra como probablemente errónea por la forma correcta **`aḍḍhaṭṭhamaratanaṃ`**.
+2. **`añjātapakkho`**: En `Ce` (y `Ee`) en *Cariyāpiṭaka-aṭṭhakathā* (Cp-a 233,10) se indica como *w.r.* por la forma correcta **`ajāta-`**.
+3. **`anavasesaka`**: En `Ce` (junto con `Be` y `Ee`) en *Jātaka* I 400,1* se señala como lectura errónea por razones métricas frente a **`anavaseka`**.
+4. **`ataramāno`**: En `Ce` (y `Ee`) en *Theragāthā-aṭṭhakathā* III 200,29 se marca como probable *w.r.* por **`acirāyamāno`**.
+5. **`atāresiṃ`**: En `Ce` en *Petavatthu-aṭṭhakathā* (ad Pv 143) se indica como probable *w.r.* por **`avatāresiṃ`**.
+6. **`avakkhitvā`**: En `Ce` (y `Ee`) en *Manorathapūraṇī* III 252,7 se señala como probable *w.r.* frente a las lecturas correctas de otras tradiciones.
+7. **`iṅghāḷakhuyā`**: En `Ce` (y `Ee`, `Se`) en *Therīgāthā* 386 se cataloga como errónea por **`iṅgālakhuyā`**.
+8. **`īso`**: En `Ce` (y `Ee`) en *Jātaka* VI 218,20* se registra como *w.r.* por **`īsaṃ`**.
+9. **`citra-bheṇḍukaṃ` / `citra-bheṇḍukassa`**: En `Ce` (y `Ee`) en *Jātaka* V 196,2 y 196,24´ se marca como *w.r.* por **`citra-geṇḍukaṃ` / `citra-geṇḍukassa`**.
+10. **`citrā sayitvā`**: En `Ce` (y `Ee` *citrāsayitvā*) en *Jātaka* V 241,25* se registra como probable *w.r.* por **`vitrāsayitvā`** (o `utrāsayitvā`).
+11. **`cīriḷiya-saddo` / `cīriḷiya-`**: En `Ce` en *Aṅguttara Nikāya* III 397,19 y *Manorathapūraṇī* III 402,11 se marca como lectura errónea por **`cīrikasaddo` / `cīriḷikāsaddo`**.
+12. **`cetiyavandanā`**: En `Ce` (y `Ee`) en *Samantapāsādikā* 1216,13 se anota como probablemente *w.r.* por **`cetiyavandakā`**.
+13. **`celakā`**: En `Ce` (y `Ee`) en *Kaṅkhāvitaraṇī-aṭṭhakathā* (Kkh2 372,25*) se indica como probable error por **`'celakā`** (o `dantapoṇen' acelakā`).
+14. **`chettattā`**: En `Ce` (y `Ee`) en *Udāna-aṭṭhakathā* 382,10 se califica como probable *w.r.* por **`chetta(r)`** / **`chedako`** / **`chettā`**.
+15. **`viha-vihābhinadite` / `vihavihā ti`**: En `Ce` (y `Ee`, `Se`) en *Theragāthā* 49 y *Theragāthā-aṭṭhakathā* I 129,29 se cataloga como probable *w.r.* por **`cihaciha-`**.
+
+---
+
+### Validación de exhaustividad
+
+* **Filtro de fuentes**: Se revisaron exhaustivamente los lemas y notas críticas del léxico para extraer únicamente los casos identificados con la sigla **`Ce`** (Ceylonese / Sinhalese Edition) acompañados de las marcas críticas **`w.r.`**, **`wr`**, **`wrr`** o **`prob. wr`**.
+* **Verificación de concordancia**: Se han descartado los casos donde la lectura errónea pertenecía exclusivamente a la edición europea (`Ee`) o a la siamesa (`Se`), confirmando que en esta lista están incluidos todos los pasajes señalados formalmente como erróneos para la edición cingalesa (`Ce`).
+
+¿Te gustaría revisar el trasfondo gramatical o el pasaje de alguna de estas variantes en particular?

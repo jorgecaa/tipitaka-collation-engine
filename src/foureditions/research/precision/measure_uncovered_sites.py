@@ -1,0 +1,235 @@
+"""What the sites the published XML does not cover are (step 1 of making the three coverage
+measures converge; Jorge, 2026-11-28: «haz los tres pasos, empezando por el 1»).
+
+`measure_coverage_bound` counts as a site every non-equal block between the base and a witness
+(minus the declared identities) and as covered the sites a published claim touches.  Recall is
+T / (T + (1 − p)·U), where U are the uncovered sites and p the share of them that are not
+readings the XML should carry by its own written rules.  This classifies **every** uncovered
+site of the same 60-unit PPS sample, mechanically, in this order (first that applies):
+
+  grafía por regla        the form rule's spelling pairs, doubled consonant, `vya`/`bya`
+                          (already out of S in `measure_coverage_bound`; listed, not counted)
+  idéntica (lista)        `collate.same_reading`: identical by Jorge's list (word division,
+                          `ṃy`/`ññ`, final `m`, separated `ti`…) — noise S should not hold
+  sandhi (canónica…)      `collate.canonical_sandhi` equal: the niggahīta before a vowel, nasals
+                          at word ends — what the collation undoes as sandhi before comparing
+  rótulo o colofón        the base or the witness words are a heading, a colophon or a closing
+                          ordinal (word patterns; `collated` sets these aside, «TITULOS_APARTE»
+                          and the closing-ordinal rule)
+  in full                 the witness carries words within 3 words of the base's abbreviation mark
+                          (the XML writes no `in full`: no route demonstrates it)
+  abreviación del testigo the witness prints an abbreviation mark at the site and lacks base
+                          words (the XML writes one `inserts …pe…` at the mark, not one per site)
+  borde de ventana        witness surplus within 10 base words of the unit's edge
+  elisión                 `collated.is_elision` (the XML's elision rule)
+  unión                   `collated.only_juncture` (the XML's union/division rule)
+  nota vecina             a published claim of the same witness within 3 base words (difflib
+                          and the collation cut the same difference at different words)
+  apartada por el filtro  the collation composed a note of that witness there (the cached
+                          record) and the XML's filters set it aside: a real loss of the filter
+  sin nota compuesta      nothing above: the collation composed nothing of that witness there
+
+The first nine are not losses of the XML under its rules; the last two are.  Weighted as the
+coverage estimate (each site 1/words of its unit), 95 % intervals by a bootstrap over units.
+Writes `var/investigacion/uncovered-sites.tsv` (every site, with its context) and
+`research/precision/uncovered_sites.json`.  Named `measure_`: outside the collation
+fingerprint.  Recollates nothing.
+
+    python -m foureditions.research.precision.measure_uncovered_sites
+"""
+from __future__ import annotations
+
+import csv
+import difflib
+import glob
+import json
+import os
+import pickle
+import random
+import re
+import sys
+
+from foureditions.config.runtime import workspace_root
+from foureditions.research.precision import measure_coverage_bound as cb
+
+ROOT = workspace_root()
+OUT_TSV = os.path.join(ROOT, 'var', 'investigacion', 'uncovered-sites.tsv')
+OUT_JSON = os.path.join(ROOT, 'research', 'precision', 'uncovered_sites.json')
+NOISE = ('idéntica (lista)', 'sandhi (canónica del cotejo)', 'rótulo o colofón', 'in full', 'abreviación del testigo',
+         'borde de ventana', 'elisión', 'unión', 'nota vecina')
+LOSS = ('apartada por el filtro', 'sin nota compuesta')
+HEADING = re.compile(
+    r'(niṭṭhit|suttaṃ$|suttanta[ṃ]?$|vaggo$|vaggassa|vaggaṃ$|uddān|pāḷi$|pāli$|^namo$|^tassa$'
+    r'|sikkhāpad|kaṇḍaṃ$|kaṇḍo$|kathā$|nipāto$|paṇṇāsakaṃ$|saṃyuttaṃ$|pāḷiyā$|^bhagavato$|^arahato$'
+    r'|^sammāsambuddhassa$|^paṭhamaṃ$|^dutiyaṃ$|^tatiyaṃ$|^catutthaṃ$|^pañcamaṃ$|^chaṭṭhaṃ$'
+    r'|^sattamaṃ$|^aṭṭhamaṃ$|^navamaṃ$|^dasamaṃ$|ekādasamaṃ$|dvādasamaṃ$|samattaṃ$|samatto$)')
+COLUMNS = ['unit', 'words', 'witness', 'i1', 'i2', 'base', 'reading', 'class', 'context']
+
+
+def marks_map(text) -> tuple:
+    """Collation words of a text and the word indices where an abbreviation mark stood.
+    Counted token by token through `collate._for_collation`, checked equal to the whole."""
+    from foureditions.alignment import collate as co
+    words, marks = [], set()
+    for tok in str(text).split():
+        if '…' in tok:
+            marks.add(len(words))
+        words.extend(co._for_collation(tok).split())
+    return words, marks
+
+
+def blocks(base: list, wit: list) -> list:
+    """As `measure_coverage_bound.sites`, with the witness coordinates."""
+    cb_, cw = [cb.canon(x) for x in base], [cb.canon(x) for x in wit]
+    out = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, cb_, cw, autojunk=False).get_opcodes():
+        if tag == 'equal' or (tag == 'insert' and (i1 == 0 or i1 == len(base))):
+            continue
+        if cb.letters(cb_[i1:i2]) == cb.letters(cw[j1:j2]):
+            continue
+        out.append((i1, i2, j1, j2))
+    return out
+
+
+def near(spans, i1, i2, reach) -> bool:
+    return any(a < i2 + reach and b > i1 - reach for a, b in spans)
+
+
+def classify(uid: str, folder: str, notes: dict) -> tuple:
+    from foureditions.alignment import collate as co
+    from foureditions.apparatus import collated
+    _, acta = pickle.load(open(os.path.join(folder, re.sub(r'\W', '_', uid) + '.pkl'), 'rb'))
+    base = acta['lema_base']
+    n = len(base)
+    U = co._units()
+    txt = co.texts(U, co.locate(U, uid), {}, sheets={})
+    bw, bmarks = marks_map(txt['vri'])
+    if bw != base:
+        bmarks = set()          # coordinates do not match: no base marks (counted below)
+    published, composed = {}, {}
+    for k, e in notes.items():
+        if k.rsplit('|', 1)[0] != uid:
+            continue
+        note = acta['notas'][e['k']]
+        L = max(len((note.get('lema') or '').split()), 1)
+        for w in e['lecturas']:
+            published.setdefault(w, []).append((note['posicion'] - L, note['posicion']))
+    for note in acta['notas']:
+        L = max(len((note.get('lema') or '').split()), 1)
+        for w in note.get('testigos') or {}:
+            composed.setdefault(w, []).append((note['posicion'] - L, note['posicion']))
+    found = {}
+    for w in acta.get('cotejados') or []:
+        t = txt.get(cb.KEY.get(w))
+        if not t:
+            continue
+        ww, wmarks = marks_map(t)
+        found[w] = (ww, wmarks, blocks(base, ww))
+    readings = {}
+    for w, (ww, _, bl) in found.items():
+        if w in ('Se', 'Ee', 'Ce', 'Ke'):
+            for i1, i2, j1, j2 in bl:
+                readings.setdefault((i1, i2), {})[w] = ' '.join(ww[j1:j2]).lower()
+    editions = [w for w in found if w in ('Se', 'Ee', 'Ce', 'Ke')]
+    rows, counts = [], {}
+    for w, (ww, wmarks, bl) in found.items():
+        pub, comp = published.get(w, []), composed.get(w, [])
+        counts[w] = {'S': len(bl), 'T': 0}
+        for i1, i2, j1, j2 in bl:
+            if cb.covered((i1, i2), pub):
+                counts[w]['T'] += 1
+                continue
+            lem, rd = ' '.join(base[i1:i2]), ' '.join(ww[j1:j2])
+            same = readings.get((i1, i2), {})
+            cls = None
+            if i2 - i1 == 1 and not (len(same) == len(editions) and len(set(same.values())) == 1) \
+                    and cb.spelling_by_rule(base[i1], rd, w == 'Ee'):
+                cls = 'grafía por regla'
+            elif lem and rd and co.same_reading(rd, lem, w):
+                cls = 'idéntica (lista)'
+            elif lem and rd and co.canonical_sandhi(rd) == co.canonical_sandhi(lem):
+                cls = 'sandhi (canónica del cotejo)'
+            elif any(HEADING.search(x) for x in base[i1:i2] + ww[j1:j2]) and \
+                    (not rd or not lem or i2 - i1 <= 3 or j2 - j1 <= 3):
+                cls = 'rótulo o colofón'
+            elif (j2 - j1) - (i2 - i1) >= 2 and any(abs(i1 - m) <= 3 or abs(i2 - m) <= 3 for m in bmarks):
+                cls = 'in full'
+            elif (i2 - i1) - (j2 - j1) >= 1 and any(j1 - 1 <= m <= j2 + 1 for m in wmarks):
+                cls = 'abreviación del testigo'
+            elif (i1 < 10 or i2 > n - 10) and (j2 - j1) > (i2 - i1):
+                cls = 'borde de ventana'
+            elif lem and rd and collated.is_elision(lem, rd):
+                cls = 'elisión'
+            elif lem and rd and collated.only_juncture(lem, rd):
+                cls = 'unión'
+            elif near(pub, i1, i2, 3):
+                cls = 'nota vecina'
+            elif near(comp, i1, i2, 0) or (i1 == i2 and near(comp, i1, i1 + 1, 0)):
+                cls = 'apartada por el filtro'
+            else:
+                cls = 'sin nota compuesta'
+            ctx = ' '.join(base[max(0, i1 - 4):i1]) + ' [' + lem + '] ' + ' '.join(base[i2:i2 + 4])
+            rows.append({'unit': uid, 'words': n, 'witness': w, 'i1': i1, 'i2': i2,
+                         'base': lem, 'reading': rd, 'class': cls, 'context': ctx})
+    return rows, counts, bw == base
+
+
+def summarize(units: dict, sample: list) -> dict:
+    """Weighted shares (each site 1/words of its unit, each unit as often as drawn)."""
+    def tally(us):
+        T = Uw = 0.0
+        cls = {}
+        for u in us:
+            d = units[u]
+            w = 1.0 / d['words']
+            for c in d['counts'].values():
+                T += c['T'] * w
+            for r in d['rows']:
+                if r['class'] == 'grafía por regla':
+                    continue
+                Uw += w
+                cls[r['class']] = cls.get(r['class'], 0.0) + w
+        p = sum(cls.get(c, 0.0) for c in NOISE) / Uw if Uw else 0.0
+        recall = T / (T + (1 - p) * Uw) if T + Uw else 0.0
+        return T, Uw, cls, p, recall
+    T, Uw, cls, p, recall = tally(sample)
+    rnd = random.Random(cb.SEED)
+    bs = sorted(tally([rnd.choice(sample) for _ in sample])[3:] for _ in range(2000))
+    ps = sorted(x[0] for x in bs)
+    rs = sorted(x[1] for x in bs)
+    return {'p_noise': p, 'p_noise_95': [ps[49], ps[1949]],
+            'recall': recall, 'recall_95': [rs[49], rs[1949]],
+            'shares': {k: v / Uw for k, v in sorted(cls.items(), key=lambda x: -x[1])}}
+
+
+def main():
+    folder = max(glob.glob(os.path.join(cb.CACHE, '*/')), key=os.path.getmtime)
+    sizes = cb.frame(folder)
+    sample = cb.pps(sizes, 60, cb.SEED)
+    notes = json.load(open(cb.SIDECAR))
+    units = {}
+    for u in sample:
+        if u in units:
+            continue
+        print(u, file=sys.stderr, flush=True)
+        rows, counts, marks_ok = classify(u, folder, notes)
+        units[u] = {'words': sizes[u], 'rows': rows, 'counts': counts, 'marks_ok': marks_ok}
+    os.makedirs(os.path.dirname(OUT_TSV), exist_ok=True)
+    with open(OUT_TSV, 'w', newline='', encoding='utf-8') as fh:
+        wr = csv.DictWriter(fh, COLUMNS, delimiter='\t')
+        wr.writeheader()
+        for u in units.values():
+            wr.writerows(u['rows'])
+    res = {'sample': sample, 'units_without_base_marks': [u for u, d in units.items() if not d['marks_ok']],
+           'all': summarize(units, sample), 'by_witness': {}}
+    for w in cb.KEY:
+        sub = {u: {'words': d['words'], 'counts': {w: d['counts'][w]} if w in d['counts'] else {},
+                   'rows': [r for r in d['rows'] if r['witness'] == w]} for u, d in units.items()}
+        res['by_witness'][w] = summarize(sub, sample)
+    json.dump(res, open(OUT_JSON, 'w'), ensure_ascii=False, indent=1)
+    print(json.dumps({k: res[k] for k in ('units_without_base_marks', 'all', 'by_witness')},
+                     ensure_ascii=False, indent=1))
+
+
+if __name__ == '__main__':
+    main()

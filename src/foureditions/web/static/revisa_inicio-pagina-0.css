@@ -1,0 +1,22 @@
+
+:root{--fondo:#f7f4ee;--tinta:#2b2a27;--gris:#7a746a;--linea:#e2dbcd;--barra:#e9e2d4;--hecho:#3f7d4e;--enlace:#1f5c99}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fondo:#1d1b18;--tinta:#e8e3d8;--gris:#a29b8e;
+ --linea:#36322c;--barra:#36322c;--hecho:#5fa36f;--enlace:#7fb3e6}}
+:root[data-theme="dark"]{--fondo:#1d1b18;--tinta:#e8e3d8;--gris:#a29b8e;--linea:#36322c;--barra:#36322c;--hecho:#5fa36f;--enlace:#7fb3e6}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:1.3em;font-weight:600;margin:0 0 4px}
+.sub{color:var(--gris);margin:0 0 20px;font-size:14px}
+.fila{display:grid;grid-template-columns:minmax(180px,1fr) minmax(250px,1fr) minmax(250px,1fr);gap:14px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--linea)}
+.nom b{font-weight:600}.nom span{color:var(--gris);font-size:13px;margin-left:6px}
+.barra{height:6px;background:var(--barra);border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--hecho)}
+.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--gris);font-size:14px}
+.num b{color:var(--tinta)}.num a{color:var(--enlace);text-decoration:none;margin-left:8px}
+.num a{white-space:nowrap}
+.listo{opacity:.55}
+.edicion{font-size:14px}.edicion>a{color:var(--enlace);font-weight:600;text-decoration:none}.detalle{margin-left:8px;color:var(--gris);font-size:12px}.cifras{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:4px;font-size:12px;font-variant-numeric:tabular-nums}.cifras span{white-space:nowrap}
+@media (max-width:800px){.fila{grid-template-columns:1fr 1fr;gap:8px}.nom{grid-column:1/-1}.cifras{flex-wrap:wrap;gap:3px 10px}}
+
+.cifras a{color:var(--enlace);text-decoration:none;white-space:nowrap}.cifras a:hover{text-decoration:underline}
+.respaldo{display:block;font-weight:600;font-size:.85em;margin:5px 0}.respaldo.sin_scan{color:#a22}.respaldo.parcial{color:#875600}.respaldo.disponible{color:#17613d}.motivo-scan{display:block;font-size:.78em;max-width:42em;color:#666;margin-bottom:5px}

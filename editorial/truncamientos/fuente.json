@@ -1,0 +1,33 @@
+{
+ "que_es": "Decisiones de Jorge sobre las formas que la copia de la PTS imprime con punto y que la regla de truncamientos del cotejo podría tomar por abreviatura (truncations_source). «abreviatura»: el libro imprime la palabra cortada, no es lectura; «palabra»: no es abreviatura, se coteja como palabra; «dudoso»: decide la regla. Clave: volumen|forma. Las lee collate._printed_truncations en la próxima regeneración.",
+ "respuestas": {
+  "Vin I|adh": {
+   "estado": "abreviatura",
+   "con_punto": 1,
+   "sin_punto": 0,
+   "paginas": [
+    317
+   ],
+   "fecha": "2026-11-14T16:22:19",
+   "nota": "adhammikaṃ",
+   "provenance": {
+    "actor": "Jorge",
+    "method": "human_review"
+   }
+  },
+  "Vin I|ajinacammap": {
+   "estado": "abreviatura",
+   "con_punto": 1,
+   "sin_punto": 0,
+   "paginas": [
+    186
+   ],
+   "fecha": "2026-11-14T16:24:17",
+   "nota": "ajinacammaparikkhaṭā",
+   "provenance": {
+    "actor": "Jorge",
+    "method": "human_review"
+   }
+  }
+ }
+}

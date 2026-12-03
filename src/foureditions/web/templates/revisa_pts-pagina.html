@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Revisión de la PTS</title>
+<style><!-- asset:revisa_pts-pagina-0.css --></style></head><body>
+<header>
+ <button id="ant" title="Anterior (←)">←</button><button id="sig" title="Siguiente (→)">→</button>
+ <b id="forma"></b><span class="ref" id="ref"></span><span id="etq"></span>
+ <span style="flex:1"></span>
+ <span id="librosw" style="position:relative"><button id="librosb" title="Libros que se pueden revisar aquí: volúmenes de la PTS (GRETIL) y páginas del BJT">Libros ▾</button>
+  <div id="libros" hidden style="position:absolute;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid var(--l);border-radius:6px;box-shadow:0 4px 14px #0003;padding:10px 12px;z-index:30;width:430px;max-height:70vh;overflow:auto;font-size:13px"></div></span>
+ <a href="/recovery" title="Lo perdido el 21 de octubre, el respaldo y lo que falta en la capa de GRETIL">Recovery</a>
+ <span id="cuenta" class="gris"></span>
+ <select id="recorrido" title="Qué revisar: cada recorrido es una tarea distinta; entre paréntesis, lo que queda por responder en él"><option value="0">Palabras del texto</option><option value="1">Notas al pie</option><option value="2">GRETIL frente a la base</option><option value="3">Páginas leídas por OCR</option><option value="4">Correcciones a GRETIL por aprobar</option><option value="5">Navegar libremente por las páginas</option><option value="6">Lecturas de la PTS con forma imposible</option><option value="7">Diferencias que se descartarían: ¿cambian el sentido?</option></select>
+ <input id="irpag" type="number" min="1" placeholder="ir a la pág." title="Ir a esta página del volumen (Intro)" style="width:110px;display:none">
+ <select id="vista" title="Qué casos mostrar de este recorrido"><option value="pend">Pendientes</option><option value="todas">Todas</option>
+  <option value="coincide">Coincide</option><option value="difiere">Difiere del libro</option><option value="no_lectura">No es una lectura</option><option value="omitir">Omitir</option><option value="cambia">Cambia el sentido</option><option value="errata_testigo">Errata del testigo</option><option value="errata_vri">Errata de la VRI</option><option value="dudoso">Dudosas</option></select>
+ <span id="filtrosw"><button id="filtrosb" title="Volumen, alcance y ruido: solo salen los que valen para este recorrido">Filtros ▾</button>
+  <div id="filtros" hidden>
+   <label id="f_vol">Volumen<select id="vol"><option value="">Todos los volúmenes</option></select></label>
+   <label id="f_alc">Casos del recorrido<select id="alcance"><option value="xml">Los que tocan una nota del XML</option><option value="todos">Todos los casos</option><option value="abiertos">Abiertos el 21 en el 8202 (trabajo perdido)</option></select></label>
+  </div></span>
+</header>
+<main>
+ <section id="izq"><h3><span id="titizq">Nuestra copia de la PTS</span> <button id="editar">Editar la hoja <kbd>e</kbd></button><span id="tam" title="Tamaño de la letra del texto"><button id="menos">A−</button><button id="mas">A+</button></span></h3>
+  <div id="corregida"></div><div id="sinmarca"></div>
+  <div id="ver"><div id="verw"><div id="regla2" aria-hidden="true"><div id="regla2i"></div></div><div id="texto" title="Doble clic para editar la hoja"></div></div><div id="sigue"></div></div>
+  <div id="edicion" style="display:none">
+   <p class="gris">Corrige el texto dentro de cada renglón. Los saltos de renglón se conservan. <u class="l">Lo subrayado en verde</u> corresponde a correcciones aprobadas de GRETIL.</p>
+   <div id="hojaw"><div id="regla" aria-hidden="true"><div id="reglai"></div></div><div id="hojai"><div id="fondo" aria-hidden="true"></div><textarea id="hoja" spellcheck="false"></textarea></div></div>
+   <div id="barraguarda"><button class="no" id="guardahoja">Guardar la hoja <kbd>Ctrl</kbd>+<kbd>Intro</kbd></button> <button id="cancela">Cancelar <kbd>Esc</kbd></button> <button id="deshace">Volver a la copia</button></div>
+  </div>
+  <h3 id="titotra"></h3><div id="aparato"></div></section>
+ <section><h3>El libro (escaneo) <span class="gris">— clic para ampliar</span></h3><div id="sinimg"></div><img id="img" alt=""><div id="sigueimg"></div></section>
+ <section>
+  <h3>El DPD en línea <span class="gris">— dpdict.net, hoy</span></h3><div id="dpdweb"></div>
+  <h3>Formas parecidas que el DPD reconoce</h3><div id="parecidas"></div>
+  <h3>Lo que dice el cotejo de la PTS con esta forma</h3><div id="cotejo"></div>
+  <h3>Diccionarios</h3>
+  <div class="tabs" id="tabs"></div>
+  <div style="margin:4px 0"><input id="buscar" placeholder="buscar una palabra" style="width:100%"></div>
+  <iframe id="dic"></iframe>
+  <p class="gris" id="pie"></p>
+ </section>
+</main>
+<div id="decide">
+ <div id="pregunta">¿Qué imprime el libro donde nuestra copia dice <span id="f2"></span>?</div>
+ <div class="ops">
+  <button class="si" id="si" data-e="coincide">Lo mismo: la copia está bien <kbd>c</kbd></button>
+  <span class="caja" id="caja">Otra cosa en esta palabra. Corrige aquí las letras:
+   <input id="libro"><button type="button" id="salto" title="Insertar salto de renglón en la lectura" aria-label="Insertar salto de renglón en la lectura">\n</button><span id="letras"></span><span id="dpdlibro" class="gris"></span>
+   <button class="no" id="guarda">Guardar corrección <kbd>Intro</kbd></button></span>
+  <button class="no" id="omitir" data-e="omitir" style="display:none">Omitir esta lectura: es errata <kbd>o</kbd></button>
+  <button class="no" id="cambia" data-e="cambia" style="display:none">Sí cambia el sentido: se conserva <kbd>s</kbd></button>
+  <button class="no" id="err_t" data-e="errata_testigo" style="display:none">La lectura del testigo es incorrecta <kbd>t</kbd></button>
+  <button class="no" id="err_b" data-e="errata_vri" style="display:none">La de la VRI es incorrecta <kbd>b</kbd></button>
+  <button class="du" data-e="dudoso">No lo sé, después <kbd>u</kbd></button>
+  <span id="notabox" style="display:none"><input id="nota" placeholder="nota para volver después (opcional)" style="width:300px"></span>
+  <span id="fuente-box" style="display:none"><input id="fuente" placeholder="fuente autorizada (obligatoria sin escaneo)" style="width:300px"></span>
+  <span id="yadicho"></span>
+  <button id="nolectura" data-e="no_lectura" style="display:none">La copia está bien, pero eso no es una lectura: es texto del editor <kbd>n</kbd></button>
+  <button id="editar2">Hay que unir, separar o cambiar más: editar la hoja <kbd>e</kbd></button>
+  <button data-e="">Borrar mi respuesta</button>
+ </div>
+ <div id="dicho"></div>
+ <div class="gris">Tu respuesta se guarda al instante y pasa al caso siguiente. El texto de la copia no se cambia todavía: aquí solo queda anotado qué hay que corregir. Con ← y → vuelves a cualquier caso y puedes cambiar la respuesta.</div>
+</div>
+<script><!-- asset:revisa_pts-pagina-1.js --></script></body></html>

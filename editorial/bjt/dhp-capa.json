@@ -1,0 +1,6 @@
+{
+ "que_es": "Corrección de Jorge al Dhammapada del BJT, contra el escaneo; `bjt.py` la aplica al leer, sin tocar el corpus. Añadida a mano el 2026-10-23 a petición de Jorge, SIN la segunda pasada (`/bjt-dhp-verifica`): `revisa_bjt_dhp.py --capa` solo escribe las verificadas, pero conserva las marcadas `sin_segunda_pasada` hasta que se verifiquen.",
+ "hecho": "2026-10-23T11:52:11",
+ "correcciones": [],
+ "retiradas_2026_11_23": "1 correcciones retiradas: tipitaka.lk ya las tiene en su texto (commit a29259f del 2026-11-23; ap-kvu p. 42 con un punto final de más); copia en .trash/capas-bjt-antes-de-vaciar-2026-11-23/. Jorge, 2026-11-23."
+}

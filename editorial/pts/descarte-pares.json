@@ -1,0 +1,2665 @@
+{
+ "que_es": "Pares (palabra de la VRI > lectura de una palabra de otra edición) que la regla de descarte por forma alcanza, con la decisión y su motivo. `colacionada.py` aparta del XML las afirmaciones de los pares «descarta». Hecho por `errata/descarte_muestra.py`; solo crece.",
+ "pares": {
+  "abhikkhaṇanto>abhikkhananto": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "abhinimminantānaṃ>abhinimmiṇantānaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "abhinimmineyya>abhinimmiṇeyya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "abhinīlanetto>abhinīlaṇetto": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "acalā>acaḷā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "adaliddoti>adaḷiddoti": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "aggaḷantarikāya>aggalantarikāya": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "aggaḷaphalake>aggalaphalake": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "aggaḷaṃ>aggalaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "ajeḷakapaṭiggahaṇā>ajelakapaṭiggahaṇā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "ajeḷakā>ajelakā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "akatapāpānaṃ>akatapāpāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "akhaṇḍāni>akhaṇḍāṇi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "amataparāyaṇaṃ>amataparāyanam": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "amataparāyaṇaṃ>amataparāyanaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "amataparāyaṇāni>amataparāyanāni": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ambāṭakavane>ambātakavane": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "anabhinatassa>anabhiṇatassa": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "anabhisambhuṇamānā>anabhisambhunamānā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "anaṅgaṇe>anaṅgane": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "anelagalāya>anelagaḷāya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "anelagalāya>aneḷagalāya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "anelagaḷāya>anelagalāya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "anelakaṃ>aneḷakaṃ": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "anelamūgo>aneḷamūgo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "aneḷakaṃ>anelakaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "aneḷamūgatā>anelamūgatā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "aneḷamūgo>anelamūgo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "aneḷamūgā>anelamūgā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "anonamanto>anoṇamanto": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "antalikkhe>antaḷikkhe": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "antalikkhā>antaḷikkhā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "anudahanti>anuḍahanti": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "anunnaḷo>anunnalo": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "anunnaḷā>anunnalā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "anurakkhaṇā>anurakkhanā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "anurakkhaṇāppadhānaṃ>anurakkhanāppadhānaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "anāthapiṇḍikassa>anāthapindikassa": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "apaccavekkhaṇā>apaccavekkhanā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "apaccavekkhaṇāya>apaccavekkhanāya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "apagatakāḷakaṃ>apagatakālakaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "apariḷāho>aparilāho": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "apariṇatabhojī>aparinatabhojī": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "apathavī>apaṭhavī": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "apaḷāso>apalāso": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "apaḷāsī>apalāsī": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "appahīnattā>appahīṇattā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "appahīne>appahīṇe": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "appahīnā>appahīṇā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "appahīnāni>appahīṇāni": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "appamāṇo>appamāno": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "appannapānabhojane>appannapāṇabhojane": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "appatirūpaṃ>appaṭirūpaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appatisso>appaṭisso": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "appatissā>appaṭissā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "appaṭibhānaṃ>appaṭibhāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appaṭibhāne>appaṭibhāṇe": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appaṭibhāno>appaṭibhāṇo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appaṭibhānā>appaṭibhāṇā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appaṭikuṭṭhaṃ>appatikuṭṭhaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appaṭikuṭṭho>appatikuṭṭho": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appaṭikuṭṭhā>appatikuṭṭhā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appaṭikuṭṭhāni>appatikuṭṭhāni": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "appaṭivattiyaṃ>appativattiyaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "appaṭivattiyo>appativattiyo": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "appaṭivedhā>appativedhā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "appaṭivānaṃ>appaṭivāṇaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "appaṭivānitā>appaṭivāṇitā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "appaṭivāniñca>appaṭivāṇiñca": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "appaṭivāno>appaṭivāṇo": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "appaṭivānī>appativānī": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "appaṭivānī>appaṭivāṇī": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "apphuṭaṃ>apphutaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "aranemi>araṇemi": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "ariyañāṇaṃ>ariyañānam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "asanaṃ>asanam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "asaniyā>asaṇiyā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "asaṭho>asatho": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "assakhaḷuṅkassa>assakhaluṅkassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "assakhaḷuṅke>assakhaluṅke": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "assakhaḷuṅko>assakhaluṅko": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "assakhaḷuṅkā>assakhaluṅkā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "assavanatā>assavaṇatā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "atilīnā>atilīṇā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "attabhāvapaṭilābhaṃ>attabhāvapatilābhaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "atīradakkhiniyā>atīradakkhiṇiyā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "avaṇṇakodhatamoṇatā>avaṇṇakodhatamonatā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "avipariṇāmadhammā>aviparināmadhammā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "avippaṭisāro>avippatisāro": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "avāpuraṇaṃ>avāpuranam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "aññatarena>aññatareṇa": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "aññāṇaṃ>aññānam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "aññāṇaṃ>aññāṇam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "aññāṇāya>aññānāya": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "aḍḍhatelasehi>aḍḍhateḷasehi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "aṅgulipatodakena>aṅgulipaṭodakena": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "aṇaṇa>aṇana": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "aṭṭhacattālīsavassāni>aṭṭhacattāḷīsavassāni": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "balānīkaṃ>balāṇīkaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "bhatā>bhaṭā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "bhaṇati>bhanati": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "bhaṇato>bhanato": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "bhesakaḷāvane>bhesakalāvane": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "bhikkhuniyo>bhikkhuṇiyo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "bhikkhunī>bhikkhuṇī": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "bhīruttānagatena>bhīruttāṇagatena": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "brahmacāriniyo>brahmacāriṇiyo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "brahmanimantanikaṃteva>brahmanimantaṇikanteva": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "brahmuno>brahmuṇo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "brahmunā>brahmuṇā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "brāhmaṇa>brāhmana": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "brāhmaṇagahapatikānaṃ>brāhmaṇagahapatikānam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "brāhmaṇakumārena>brāhmaṇakumāreṇa": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "brāhmaṇamahāsālaṃ>brāhmaṇamahāsāḷaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "brāhmaṇamahāsālo>brāhmaṇamahāsāḷo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "brāhmaṇamahāsālā>brāhmaṇamahāsāḷā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "bārāṇasiyaṃ>bārānasiyaṃ": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "cakkhuviññāṇaṃ>cakkhuviññānaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "cattālīsa>cattāḷīsa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "cattālīsabhikkhusahassāni>cattāḷīsabhikkhusahassāni": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "cattālīsadanto>cattāḷīsadanto": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "cattālīsampi>cattāḷīsampi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "cattālīsampi>cattāḷīsaṃpi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "cattālīsavassasahassāni>cattāḷīsavassasahassāni": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "cetopaṇidhi>cetopanidhi": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "chandarāgappahānaṃ>chandarāgappahāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "cābhinataṃ>cābhiṇataṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "cāpanataṃ>cāpaṇataṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "daddulabhakkhāpi>dadduḷabhakkhāpi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "dakkhiṇajāṇumaṇḍalaṃ>dakkhiṇajānumaṇḍalaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "dakkhiṇato>dakkhinato": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "dakkhiṇeyyaṃ>dakkhineyyaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "dakkhiṇā>dakkhinā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "daṇḍamāṇavakāni>daṇḍamānavakāni": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "daṇḍaparāyanaṃ>daṇḍaparāyaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "daṇḍaparāyaṇaṃ>daṇḍaparāyanaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "devakatasobbho>devakaṭasobbho": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "devamanussānaṃ>devamanussāṇam": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "dhammaṭṭhitiñāṇaṃ>dhammaṭṭhitiñānaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "dhammānaṃ>dhammāṇam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "diṭṭhadhammanibbānappatto>diṭṭhadhammanibbāṇappatto": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "diṭṭhigahanaṃ>diṭṭhigahaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "diṭṭhipaḷāso>diṭṭhipalāso": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "dukkaṭakammakārī>dukkatakammakārī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "dukkaṭakārinā>dukkatakārinā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "dukkaṭaṃ>dukkataṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "duppaññaeḷamūgasandosahetu>duppaññaelamūgasandosahetu": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "duppaṭimantiyā>duppatimantiyā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "dāruṇe>dārune": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "dāruṇo>dāruno": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "dūteyyapahinagamanānuyogā>dūteyyapahiṇagamanānuyogā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "ekacchiggalaṃ>ekacchiggaḷaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ekacchiggale>ekacchiggaḷe": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ekacchiggaḷaṃ>ekacchiggalaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ekacchiggaḷe>ekacchiggale": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ekantasavanena>ekantasavaṇena": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "ekanāḷāyaṃ>ekanālāyam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "ekanāḷāyaṃ>ekanālāyaṃ": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "ekasataṃ>ekasatam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "evampi>evaṃpi": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "gahananissito>gahaṇanissito": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "gahanañhetaṃ>gahaṇañhetaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "gahanūpavicārā>gahaṇūpavicārā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "ghānasamphassaviññāṇāyatanaṃ>ghāṇasamphassaviññāṇāyatanam": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "ghānaṃ>ghāṇam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "ghānena>ghāṇena": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "ghāṇaviññāṇaṃtveva>ghānaviññāṇantveva": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "gihipatirūpakā>gihipaṭirūpakā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "gijjhakūṭe>gijjhakūte": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "gijjhakūṭā>gijjhakūtā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "goghātakasūnaṃ>goghātakasūṇaṃ": {
+   "decision": "conserva",
+   "motivo": "Jorge: cambia el sentido"
+  },
+  "gopariṇāyakā>goparināyakā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "gopānasivaṅkaṃ>gopāṇasivaṅkaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "gopānasiyo>gopāṇasiyo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "gopānasiyopi>gopāṇasiyopi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "gopāṇasiyo>gopānasiyo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "gotamaṃ>gotamam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "gāmaṇi>gāmani": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "gāmaṇiṃ>gāmaniṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "haliddavasanaṃ>haliddavasaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "hatthikalabhehi>hatthikaḷabhehi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "hatthikalabhāpi>hatthikaḷabhāpi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "hārahārinī>hārahāriṇī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "idaṃ>idam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "ikkhaṇikā>ikkhanikā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "indriyānaṃ>indriyāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "ittaradassanena>ittaradassaṇena": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "janapadakalyāṇiṃ>janapadakalyāniṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "jotijotiparāyano>jotijotiparāyaṇo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "jotiparāyaṇo>jotiparāyano": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "jātarūparajatapaṭiggahaṇā>jātarūparajaṭapaṭiggahaṇā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "jīraṇatā>jīranatā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kabaḷīkāre>kabalīkāre": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kakkhaḷaṃ>kakkhalaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "kalyāṇamittaṃ>kalyānamittam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kalyāṇapaṭibhāno>kalyāṇapaṭibhāṇo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kalyāṇasahāyatā>kalyānasahāyatā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "kalyāṇaṃ>kalyāṇam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "kalyāṇādhimuttikehi>kalyānādhimuttikehi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "karaṇīyaṃ>karanīyaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "karaṇīyo>karanīyo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "karaṇīyādhikaraṇīyesu>karanīyādhikaranīyesu": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "karaṇīyādhikaraṇīyesu>karanīyādhikaraṇīyesu": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kathaṃ>katham": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "kathāpābhataṃ>kathāpābhaṭaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kaṃsapāti>kaṃsapāṭi": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "kaṃsapātisahassāni>kaṃsapāṭisahassāni": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "kaṇhasukkasappatibhāgesu>kaṇhasukkasappaṭibhāgesu": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "kaṇhasukkasappaṭibhāgā>kaṇhasukkasappatibhāgā": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "khajjopanakena>khajjopaṇakena": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khajjopanako>khajjopaṇako": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khalamūsikāyo>khaḷamūsikāyo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "khananto>khaṇanto": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "khanasi>khaṇasi": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "khanatha>khaṇatha": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "khanati>khaṇati": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "khaṇante>khanante": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "khaṇanti>khananti": {
+   "decision": "conserva",
+   "motivo": "Jorge: cambia el sentido"
+  },
+  "khaṇasi>khanasi": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "khaṇati>khanati": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "kheḷagatampi>khelagatampi": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "kheḷena>khelena": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "kheḷo>khelo": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "khāṇumatake>khānumatake": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "khāṇumatakā>khānumatakā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "khāṇumataṃ>khānumataṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khāṇumate>khānumate": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khāṇumatā>khānumatā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khīranikā>khīraṇikā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khīṇavādo>khīnavādo": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "khīṇā>khīnā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khīṇāsavassa>khīnāsavassa": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khīṇāsavo>khīnāsavo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "khīṇāsavā>khīnāsavā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kimikāḷāya>kimikālāya": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "kiṃkārapaṭissāvī>kiṃkārapatissāvī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "koviḷāro>kovilāro": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "kukkulanirayassa>kukkuḷanirayassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "kukkulanirayo>kukkuḷanirayo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "kukkuḷaṃ>kukkulaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "kukkuḷā>kukkulā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "kumbhathūṇaṃ>kumbhathūnaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "kusinārāyaṃ>kusiṇārāyaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kuveranaḷinī>kuveranalinī": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "kāmaguṇānaṃ>kāmagunānaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kāmarāgappahānāya>kāmarāgappahāṇāya": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "kāraṇaṃ>kāranaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kāyasamācāraṃpāhaṃ>kāyasamācārampāhaṃ": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "kāyaviññāṇasmiṃ>kāyaviññānasmiṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kāyārammaṇo>kāyārammano": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "kūṭāgārasālāyaṃ>kūṭāgārasāḷāyaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "lambacūḷake>lambacūlake": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "lambacūḷakā>lambacūlakā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "lohaguḷaṃ>lohagulaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "macchikāsaṇḍe>macchikāsande": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "maggāmaggañāṇadassanahetu>maggāmaggañānadassanahetu": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "mahāpathaviyā>mahāpaṭhaviyā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "mahāpathaviṃ>mahāpaṭhaviṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "mahāpathavī>mahāpaṭhavī": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "mahāsālarukkho>mahāsāḷarukkho": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "mahāsālo>mahāsāḷo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "manasākaṭe>manasākate": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "mantanaṃ>mantaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "mantāṇiputtassa>mantāniputtassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "mantāṇiputtaṃ>mantāniputtaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "mantāṇiputto>mantāniputto": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "mantāṇī>mantānī": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "manussadaliddo>manussadaḷiddo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "manussagahane>manussagahaṇe": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "maraṇe>marane": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "masāṇānipi>masānānipi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "mattikāguḷikaṃ>mattikāgulikaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "mayaṃ>mayam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "mañcapīṭhaṃ>mañcapīthaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "maṃtāṇā>maṃtānā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "maṅguliṃ>maṅguḷiṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "maṇicūḷako>maṇicūlako": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "maṇḍalamāḷe>maṇḍalamāle": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "maṇḍalamāḷo>maṇḍalamālo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "mettacittaṃ>mettacittam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "mittapatirūpako>mittapaṭirūpako": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "mittapatirūpakā>mittapaṭirūpakā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "mittaṃ>mittam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "mudutalunahatthapādo>mudutaluṇahatthapādo": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "mudutalunahatthapādo>mudutaḷunahatthapādo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "mudutalunahatthapādo>mudutaḷuṇahatthapādo": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "mudutalunahatthapādā>mudutaluṇahatthapādā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "mudutalunahatthapādā>mudutaḷuṇahatthapādā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "mudutalunaṅguliyassa>mudutaḷuṇaṅguliyassa": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "muggapaṭibhastāni>muggapatibhastāni": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "māgaṇḍiya>māgandiya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "māgaṇḍiyapañhe>māgandiyapañhe": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "māgaṇḍiyassa>māgandiyassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "māgaṇḍiyaṃ>māgandiyaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "māgaṇḍiyena>māgandiyena": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nappatirūpaṃ>nappaṭirūpaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "naḷerupucimandamūle>naḷerupucimaṇḍamūle": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "nemantaniko>nemantaṇiko": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "nettatappanaṃ>nettatappaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nibbānagamanaṃ>nibbāṇagamanaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nibbānamevajjhagamuṃ>nibbāṇamevajjhagamuṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "nibbānaparāyanā>nibbānaparāyaṇā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nibbānaparāyaṇaṃ>nibbānaparāyanaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nibbānapattiyā>nibbāṇapattiyā": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "nibbānapaṭisaṃyuttāya>nibbāṇapaṭisaṃyuttāya": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nibbānasseva>nibbāṇasseva": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nibbāne>nibbāṇe": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nibbānā>nibbāṇā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nibbānāya>nibbāṇāya": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "niddākilamathapaṭivinodanā>niddākiḷamathapaṭivinodanā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nigaṇṭhaparisāya>niganthaparisāya": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "nigaṇṭhaputtaṃ>niganthaputtaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "nigaṇṭhaputto>niganthaputto": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "nigaṇṭhassa>niganthassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭhaṃ>niganthaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭhe>niganthe": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭhehi>niganthehi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭhena>niganthena": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭhesu>niganthesu": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭhesupi>niganthesupi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭho>nigantho": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭhā>niganthā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nigaṇṭhānaṃ>niganthānaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nikhaṇāhi>nikhanāhi": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "nillāletvā>nillāḷetvā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nimantanaṃ>nimantaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "nimmānaratino>nimmāṇaratino": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nimmānaratī>nimmāṇaratī": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nimmānaratīnampi>nimmāṇaratīnampi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nimmānaratīnaṃ>nimmāṇaratīnaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nippothento>nippoṭhento": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "nipuṇe>nipune": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "niraggaḷaṃ>niraggalaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "niraggaḷo>niraggalo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "nissaraṇapariyesanaṃ>nissaraṇapariyesaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "nissaraṇañca>nissaranañca": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "nivuṭā>nivutā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "niyyāniko>niyyāṇiko": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "niyyānikā>niyyāṇikā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nābhihaṭaṃ>nābhihataṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "nāgānañca>nāgāṇañca": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "nāssuḷārānaṃ>nāssuḷārāṇam": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "nātisaṇikaṃ>nātisanikaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "nīhataṃ>nīhaṭaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ohārinī>ohāriṇī": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "okiriniṃ>okiriṇiṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "okkamaniyā>okkamaṇiyā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "ophuṇeyya>ophuneyya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ophuṇāmi>ophunāmi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ophuṭo>ophuto": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "opuni>opuṇi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ovādapatikaro>ovādapaṭikaro": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ovādapaṭikarāya>ovādapatikarāya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paccavekkhaṇanimittaṃ>paccavekkhananimittaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "paccavekkhaṇattho>paccavekkhanattho": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "paccavekkhaṇā>paccavekkhanā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paccavekkhaṇānimittaṃ>paccavekkhanānimittaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pacchimasopānakaḷevarā>pacchimasopāṇakaḷevarā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pagghariṇī>paggharinī": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paheṇakāni>pahenakāni": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "pahānamāha>pahāṇamāha": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pahānappadhānaṃ>pahāṇappadhānaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pahānasaññaṃ>pahāṇasaññaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pahānasaññā>pahāṇasaññā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pahānasaññī>pahāṇasaññī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pahānañca>pahāṇañca": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahānaṃ>pahāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahānā>pahāṇā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahānāya>pahāṇāya": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "pahīnajātimaraṇo>pahīṇajātimaraṇo": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "pahīnamānassa>pahīṇamānassa": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pahīnaṃ>pahīṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahīne>pahīṇe": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahīno>pahīṇo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahīnā>pahīṇā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahīnāni>pahīṇāni": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahīnāti>pahīṇāti": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pahīnāya>pahīṇāya": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pamiṇanti>paminanti": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "pamāṇakaraṇo>pamāṇakarano": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "papaṭikagandhe>papatikagandhe": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "parikkhīṇabhavasaṃyojanā>parikkhīnabhavasaṃyojanā": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "parikkhīṇaṃ>parikkhīnam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "parikkhīṇo>parikkhīno": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "parinetvā>pariṇetvā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "parinibbānasamaye>parinibbāṇasamaye": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "parinibbānena>parinibbāṇena": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "parinibbānā>parinibbāṇā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "paripphuṭāni>paripphutāni": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paripātetvā>paripāṭetvā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "paripūrakāriniyo>paripūrakāriṇiyo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "parisasobhano>parisasobhaṇo": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "parisasobhanā>parisasobhaṇā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "parittāṇaṃ>parittānaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "pariyantakate>pariyantakaṭe": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "pariyesanaṃpāhaṃ>pariyesanampāhaṃ": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "pariyosānakalyāṇaṃ>pariyosāṇakalyāṇam": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "pariyosānakalyāṇā>pariyosānakalyānā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "pariyāpuṇāti>pariyāpunāti": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pariṇatabhojī>parinatabhojī": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "pariṇatoti>parinatoti": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "pariṇāyakaratanameva>parināyakaratanameva": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "pariṇāyakaratanappamukhāni>parināyakaratanappamukhāni": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pariṇāyakaratanassa>parināyakaratanassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "pariṇāyakaratanaṃ>parināyakaratanaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "pariṇāyakasampanno>parināyakasampanno": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "pariṇāyako>parināyako": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "parāyanaṃ>parāyaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "pañcaṅgavippahīne>pañcaṅgavippahīṇe": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pañcaṅgavippahīno>pañcaṅgavippahīṇo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pañhāpaṭibhānāni>pañhāpaṭibhāṇāni": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "paṭibhānado>paṭibhāṇado": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭibhānakaṃ>paṭibhāṇakaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭibhānakūṭe>paṭibhāṇakūṭe": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "paṭibhānakūṭo>paṭibhāṇakūṭo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "paṭibhānapaṭisambhidā>paṭibhāṇapaṭisambhidā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "paṭibhānassa>paṭibhāṇassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭibhānavantānaṃ>paṭibhāṇavantānaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭibhānavā>paṭibhāṇavā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭibhānaṃ>paṭibhāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭibhānena>paṭibhāṇena": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭibhāneyyakānaṃ>paṭibhāṇeyyakānaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "paṭippaṇāmeyya>paṭippanāmeyya": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "paṭisallānarato>paṭisallāṇarato": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "paṭisallānasāruppāni>paṭisallāṇasāruppāni": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "paṭisallāne>paṭisallāṇe": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭisallānā>paṭisallāṇā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭisallānārāmo>paṭisallāṇārāmo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "paṭisallīṇo>paṭisallīno": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "paṭivirato>paṭiviraṭo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "paṭivānarūpā>paṭivāṇarūpā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pemanīyā>pemaṇīyā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pettaṇiko>pettaniko": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "phagguna>phagguṇa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "phaggunassa>phagguṇassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "phaggunaṃ>phagguṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "phagguno>phagguṇo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "phalikamaye>phaḷikamaye": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "phalikamayo>phaḷikamayo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "phalikamayāni>phaḷikamayāni": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "phaḷubījaṃ>phalubījaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "pheṇapiṇḍaṃ>phenapiṇḍam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pheṇuddehakaṃ>phenuddehakaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "phusitaggaḷaṃ>phusitaggalaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "phuṭo>phuto": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "phuṭā>phutā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "phāsuḷiyo>phāsuliyo": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pisuṇavāco>pisunavāco": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pisuṇavācā>pisunavācā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pisuṇaṃ>pisunaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "pisuṇā>pisunā": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "pisuṇāvāco>pisunāvāco": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pisuṇāya>pisunāya": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "piṇḍapātapaṭikkanto>piṇḍapātapatikkanto": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "piṇḍapātapaṭikkantā>piṇḍapātapatikkantā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pokkharaṇī>pokkharanī": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "purisakhaḷuṅke>purisakhaluṅke": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "purisakhaḷuṅko>purisakhaluṅko": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "purisakhaḷuṅkā>purisakhaluṅkā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "puttakāraṇā>puttakāranā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pāhunakāni>pāhuṇakāni": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pāhune>pāhuṇe": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pāhuneyyo>pāhuṇeyyo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "pākatindriyo>pākaṭindriyo": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "pākatindriyā>pākaṭindriyā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "pāpasāmaṇerī>pāpasāmanerī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pārāyanaṃ>pārāyaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "pārāyane>pārāyaṇe": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "pāsāṇasakkharā>pāsānasakkharā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pāsāṇaṃ>pāsānaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "pāṇātipāto>pāṇāṭipāto": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pāṭihāriyāni>pāṭihāriyāṇi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "pūtilatāya>pūtilaṭāya": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "ramaṇīyā>ramanīyā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "rasapathaviyā>rasapaṭhaviyā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "rasapathaviṃ>rasapaṭhaviṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "rasapathavī>rasapaṭhavī": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "rukkhagahanaṃ>rukkhagahaṇam": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "rukkhagahanaṃ>rukkhagahaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "rukkhamūlagahanaṃ>rukkhamūlagahaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "rājakaraṇīyāni>rājakaraṇīyāṇi": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "rūpasaññānaṃ>rūpasaññāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "rūpiyapātisahassāni>rūpiyapāṭisahassāni": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "rūpānaṃ>rūpāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "sabbākāraparipūrāni>sabbākāraparipūrāṇi": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "sacchikaraṇīyā>sacchikaranīyā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "saccānurakkhaṇā>saccānurakkhanā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "saddhammasavanassa>saddhammasavaṇassa": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "saddhammasavanassāhaṃ>saddhammasavaṇassāhaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "saddhammasavane>saddhammasavaṇe": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sakkapatirūpako>sakkapaṭirūpako": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "sakkharakathalampi>sakkharakaṭhalampi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sakkharakathalāpi>sakkharakaṭhalāpi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sakkharakaṭhalampi>sakkharakathalampi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sakkharakaṭhalā>sakkharakathalā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sakkharakaṭhalāpi>sakkharakathalāpi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sakkāyadiṭṭhippahānāya>sakkāyadiṭṭhippahāṇāya": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sakuṇī>sakunī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sakyaputtiyapaṭiñño>sakyaputtiyapatiñño": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sakyaputtiyānaṃ>sakyaputtiyāṇam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "salaḷāgāre>salalāgāre": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "samaṇa>samana": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "samaṇabrāhmaṇā>samaṇabrāhmanā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "samaṇassa>samanassa": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "samaṇañca>samanañca": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "samaṇesu>samanesu": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "samaṇo>samano": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "samaṇā>samanā": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "sambodhiparāyanā>sambodhiparāyaṇā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sambodhiparāyaṇaṃ>sambodhiparāyanaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sambodhiparāyaṇo>sambodhiparāyano": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sambodhiparāyaṇā>sambodhiparāyanā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sammāñāṇaṃ>sammāñānam": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "sampadāletvā>sampadāḷetvā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sampalibhaggehi>sampaḷibhaggehi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "sampalibhaggāni>sampaḷibhaggāni": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "samuddapoṇā>samuddaponā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "samugghātaṃ>samugghāṭam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "sanaṅkumārena>sanaṃkumāreṇa": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "sanaṅkumārena>sanaṅkumāreṇa": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "sanighaṇḍukeṭubhānaṃ>sanighaṇḍuketubhānaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sappatisso>sappaṭisso": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sappatissā>sappaṭissā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "saraparittāṇaṃ>saraparittānaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "saraṇaṃ>saranaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sassamaṇabrāhmaṇiyā>sassamaṇabrāhmaniyā": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "satataṃ>sataṭaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "savanañca>savaṇañca": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "savanaṃ>savaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "savanenapi>savaṇenapi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "savanānaṃ>savaṇānaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "savanānuttariyaṃ>savaṇānuttariyaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "savanāya>savaṇāya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "savanīyena>savaṇīyena": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "saḷāyatanapaccayā>saḷāyataṇapaccayā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "saṃkelāyati>saṃkeḷāyati": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "saṃvasati>saṃvasaṭi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "saṅghapariṇāyakā>saṅghaparināyakā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "saṅghātaṃ>saṅghāṭaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "saṅghāṭanikaṃ>saṅghātanikaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "saṅghāṭipattacīvaradhāraṇaṃ>saṅghātipattacīvaradhāraṇaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "saṅghāṭipattacīvaradhāraṇe>saṅghātipattacīvaradhāraṇe": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "saṅghāṭiṃ>saṅghātiṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "saṅkhārānaṃ>saṅkhārāṇam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "saṅkhārānaṃ>saṅkhārāṇañ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "silāguḷaṃ>silāgulaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "siṅghāṇikā>siṅghānikā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "siṅghāṭakaṃ>siṅghātakam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "siṅghāṭakaṃ>siṅghātakaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "sopānakaḷevaraṃ>sopāṇakaḷevaraṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sopānassa>sopāṇassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sopānaṃ>sopāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sopānāni>sopāṇāni": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "soṇadaṇḍaṃ>soṇaḍaṇḍaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "soṇḍikākiḷañjaṃ>soṇḍikākilañjaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sukasāḷikasaddettha>sukasālikasaddettha": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sukatadukkaṭānaṃ>sukatadukkatānaṃ": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "sukatadukkaṭānaṃ>sukaṭadukkaṭānam": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "sukatadukkaṭānaṃ>sukaṭadukkaṭānaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "sukhumattacotthatā>sukhumattacotthaṭā": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "sunīhataṃ>sunīhaṭaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "supinaṃ>supiṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "suppatikāraṃ>suppaṭikāraṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "suppaṭividdho>suppatividdho": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "susukāḷakeso>susukālakeso": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "suttaguḷe>suttagule": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "suvaṇṇapātisahassāni>suvaṇṇapāṭisahassāni": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "suṇāti>suṇāṭi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "sīhahanu>sīhahaṇu": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "sīlapaññāṇañca>sīlapaññānañca": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "tamaparāyaṇo>tamaparāyano": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "tappatirūpī>tappaṭirūpī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "tathāgataṃ>tathāgaṭaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "taṇḍulapaṭibhastāni>taṇḍulapatibhastāni": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "tesaṃ>tesam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "thūṇūpanītāni>thūnūpanītāni": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "tintiṇo>tintino": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "tipakkhavasanaṃ>tipakkhavasaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "tiṇagahanaṃ>tiṇagahaṇaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "tālacchiggaḷena>tālacchiggalena": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "tāvatiṃsānaṃ>tāvaṭiṃsānaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "ubbhatakaṃ>ubbhaṭakaṃ": {
+   "decision": "conserva",
+   "motivo": "los diccionarios solo tienen la grafía del testigo"
+  },
+  "udakamaṇiko>udakamaniko": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "udakorohanānuyogamanuyutto>udakorohaṇānuyogamanuyutto": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "uddissakataṃ>uddissakaṭaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ugghātito>ugghāṭito": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ugghātitāpi>ugghāṭitāpi": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "unnaḷo>unnalo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "unnaḷā>unnalā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "upavāna>upavāṇa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "upavānañca>upavāṇañca": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "upavānena>upavāṇena": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "upavāno>upavāṇo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "upavāṇa>upavāna": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "upavāṇassa>upavānassa": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "upavāṇaṃ>upavānaṃ": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "upavāṇo>upavāno": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "uppātaṃ>uppāṭaṃ": {
+   "decision": "conserva",
+   "motivo": "Jorge: cambia el sentido"
+  },
+  "urattāḷiṃ>urattāliṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "uruvelā>uruveḷā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "uruveḷā>uruvelā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "usīranāḷimattānipi>usīraṇāḷimattānipi": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "utupariṇāmajāni>utuparināmajāni": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "uṇṇatāvanato>uṇṇatāvaṇato": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "vacīsamācāraṃpāhaṃ>vacīsamācārampāhaṃ": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "vanagahanaṃ>vanagahaṇaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "vaṭṭanāvaḷī>vaṭṭanāvalī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vehāsaṃ>vehāsam": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "vekhanasasuttaṃ>vekhaṇasasuttaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "vekhanaso>vekhaṇaso": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "veramaṇiyā>veramaniyā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "vetāḷaṃ>vetālaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "veyyākaraṇāya>veyyākaranāya": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "vicitakāḷakaṃ>vicitakālakaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vicāraṇaṃ>vicāranaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "vigatamalamaccherena>vigatamalamacchereṇa": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vinaḷīkatā>vinalīkatā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "vipariṇamanti>viparinamanti": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vipariṇāmadhammaṃ>viparināmadhammam": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "vipariṇāmadhammaṃ>viparināmadhammaṃ": {
+   "decision": "conserva",
+   "motivo": "la traen 2 o más ediciones"
+  },
+  "vipariṇāmadhamme>viparināmadhamme": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vippahānena>vippahāṇena": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "vippariṇāmadhammaṃ>vipparināmadhammaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vippasannāni>vippasannāṇi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "vippaṭisārī>vippatisārī": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vitakkasaṅkhārasaṇṭhānaṃ>vitakkasaṅkhārasanthānaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vitakkavicārānaṃ>vitakkavicārāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "vivaraṇā>vivaranā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vivaṭo>vivato": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "viññāṇassa>viññānassa": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "viññāṇavantaṃ>viññānavantam": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "viññāṇavantaṃ>viññānavantaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "viññāṇaṃ>viññānam": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "viññāṇaṃ>viññānaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "viññāṇe>viññāne": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "viññāṇupādānakkhandho>viññānupādānakkhandho": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vossaggapariṇāmiṃ>vossaggaparināmiṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vossaggārammaṇaṃ>vossaggārammanaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "vusitaṃ>vusiṭaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "vāterito>vāteriṭo": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "yathākāmakaraṇīyo>yathākāmakaranīyo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "yathāpaccayampi>yathāpaccayaṃpi": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "yaññavāṭassa>yaññavātassa": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "yaññavāṭe>yaññavāte": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "yaññavāṭo>yaññavāto": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "ācikkhaṇā>ācikkhanā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "ādikalyāṇaṃ>ādikalyānaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "āghātetvā>āghāṭetvā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "āhato>āhaṭo": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "āhuneyyassa>āhuṇeyyassa": {
+   "decision": "descarta",
+   "motivo": "Jorge: la lectura del testigo es una errata"
+  },
+  "āhuneyyo>āhuṇeyyo": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "āhuneyyā>āhuṇeyyā": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "ākoṭesi>ākotesi": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "āloletvā>āloḷetvā": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "āloḷenti>ālolenti": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "ānāpānassati>ānāpāṇassati": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "āpattiṃ>āpattim": {
+   "decision": "descarta",
+   "motivo": "niggahīta escrita m"
+  },
+  "āpaṇaṃ>āpanaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "ārammaṇaṃ>ārammanaṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "ārohaṇāya>ārohanāya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "āvaraṇā>āvaranā": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  },
+  "āvuneyya>āvuṇeyya": {
+   "decision": "descarta",
+   "motivo": "el DPD las da por variantes fonéticas"
+  },
+  "āvunituṃ>āvuṇituṃ": {
+   "decision": "descarta",
+   "motivo": "regla de forma, sin preguntar"
+  },
+  "āyuppamāṇaṃ>āyuppamānaṃ": {
+   "decision": "descarta",
+   "motivo": "Jorge: no cambia el sentido"
+  },
+  "ṭhānaṃ>ṭhāṇaṃ": {
+   "decision": "descarta",
+   "motivo": "los diccionarios solo tienen la grafía de la VRI"
+  }
+ }
+}

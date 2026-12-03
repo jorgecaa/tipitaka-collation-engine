@@ -1,0 +1,646 @@
+[
+ {
+  "unidad": "Bv 11",
+  "testigo": "Ce",
+  "base": "tatthevassa thūpavaro",
+  "testigo_palabras": "tattheva jinathūpavaro",
+  "motivo": "A partía «tattheva jinathūpavaro» por palabras y se perdía la lectura de C0 «tattheva jinathūpavaro» (pérdida parcial)"
+ },
+ {
+  "unidad": "Ja 387",
+  "testigo": "Ke",
+  "base": "ācariyāva jānanti",
+  "testigo_palabras": "ācariyā pajānanti",
+  "motivo": "A partía «ācariyā pajānanti» por palabras y se perdía la lectura de C0 «ācariyā pajānanti» (pérdida parcial)"
+ },
+ {
+  "unidad": "Ja 387",
+  "testigo": "Se",
+  "base": "ācariyāva jānanti",
+  "testigo_palabras": "ācariyā pajānanti",
+  "motivo": "A partía «ācariyā pajānanti» por palabras y se perdía la lectura de C0 «ācariyā pajānanti» (pérdida parcial)"
+ },
+ {
+  "unidad": "Ja 505",
+  "testigo": "Ee",
+  "base": "cirassaṃ passāmi",
+  "testigo_palabras": "cirass apassāmi",
+  "motivo": "A partía «cirass apassāmi» por palabras y se perdía la lectura de C0 «cirass apassāmi» (pérdida)"
+ },
+ {
+  "unidad": "Ja 517",
+  "testigo": "Ce",
+  "base": "anumattampi dukkaṭaṃ",
+  "testigo_palabras": "aṇumattampi dukkataṃ",
+  "motivo": "A partía «aṇumattampi dukkataṃ» por palabras y se perdía la lectura de C0 «aṇumattampi dukkataṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "Ja 538",
+  "testigo": "Ee",
+  "base": "gacchaṃ nupanivattati",
+  "testigo_palabras": "gacchan nūpanivattati",
+  "motivo": "A partía «gacchan nūpanivattati» por palabras y se perdía la lectura de C0 «gacchan nūpanivattati» (pérdida parcial)"
+ },
+ {
+  "unidad": "Kv I.1",
+  "testigo": "Ee",
+  "base": "upalabbhanti saccikaṭṭhaparamatthena",
+  "testigo_palabras": "upalabbhati saccikaṭṭhaparamaṭṭhena",
+  "motivo": "A partía «upalabbhati saccikaṭṭhaparamaṭṭhena» por palabras y se perdía la lectura de C0 «upalabbhati saccikaṭṭhaparamaṭṭhena» (pérdida parcial)"
+ },
+ {
+  "unidad": "Kv I.12",
+  "testigo": "Ce",
+  "base": "kaṅkheyyāti atthi",
+  "testigo_palabras": "kaṅkhyoti atthī",
+  "motivo": "A partía «kaṅkhyoti atthī» por palabras y se perdía la lectura de C0 «kaṅkhyoti atthī» (pérdida)"
+ },
+ {
+  "unidad": "Nett 37",
+  "testigo": "Ee",
+  "base": "tatrūpapattiyā saṃvattati",
+  "testigo_palabras": "tatrupapattiyā samvattati",
+  "motivo": "A partía «tatrupapattiyā samvattati» por palabras y se perdía la lectura de C0 «tatrupapattiyā samvattati» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātaaññamaññanissayaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātanissayavippayuttaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātanissayavippayuttātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātanissayavippayuttātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātanissayavippayuttātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātaaññamaññanissayavipākaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññanissayavipākātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātāññamaññanissayavipākātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātāññamaññanissayavipākātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātaaññamaññanissayavipākasampayuttaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññanissayavipākasampayuttātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātāññamaññanissayavipākasampayuttātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātāññamaññanissayavipākasampayuttātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātaaññamaññanissayavipākavippayuttaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññanissayavipākavippayuttātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātāññamaññanissayavipākavippayuttātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātāññamaññanissayavipākavippayuttātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātaaññamaññanissayaindriyamaggaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññenissayaindriyamaggātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātāññamaññenissayaindriyamaggātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātāññamaññenissayaindriyamaggātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātaaññamaññanissayaindriyamaggasampayuttaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññanissayaindriyamaggasampayuttātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātāññamaññanissayaindriyamaggasampayuttātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātāññamaññanissayaindriyamaggasampayuttātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātanissayaindriyamaggavippayuttaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātanissayaindriyamaggavippayuttātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātanissayaindriyamaggavippayuttātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātanissayaindriyamaggavippayuttātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātaaññamaññanissayavipākaindriyamaggaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññanissayavipākaindriyamaggātthiavigatanti nāarammaṇe",
+  "motivo": "A partía «hetusahajātāññamaññanissayavipākaindriyamaggātthiavigatanti nāarammaṇe» por palabras y se perdía la lectura de C0 «hetusahajātāññamaññanissayavipākaindriyamaggātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Peṭ 17.2",
+  "testigo": "Ee",
+  "base": "saṭṭhivassasahassāni yathārūpī",
+  "testigo_palabras": "satthivassasahassāni yathārūpi",
+  "motivo": "A partía «satthivassasahassāni yathārūpi» por palabras y se perdía la lectura de C0 «satthivassasahassāni yathārūpi» (pérdida parcial)"
+ },
+ {
+  "unidad": "Peṭ 17.8",
+  "testigo": "Ce",
+  "base": "abyāpajjena viharāmīti",
+  "testigo_palabras": "abyāpajjhena vihārāmīti",
+  "motivo": "A partía «abyāpajjhena vihārāmīti» por palabras y se perdía la lectura de C0 «abyāpajjhena vihārāmīti» (pérdida parcial)"
+ },
+ {
+  "unidad": "Peṭ 17.8",
+  "testigo": "Ee",
+  "base": "majjhanhikasamaye sāyanhasamaye",
+  "testigo_palabras": "majjhantikasamaye sāyaṇhasamaye",
+  "motivo": "A partía «majjhantikasamaye sāyaṇhasamaye» por palabras y se perdía la lectura de C0 «majjhantikasamaye sāyaṇhasamaye» (pérdida parcial)"
+ },
+ {
+  "unidad": "Ps 2.3",
+  "testigo": "Ke",
+  "base": "majjhanhikasamayaṃ sāyanhasamayaṃ",
+  "testigo_palabras": "majjhantikasamayaṃ sāyaṇhasamayaṃ",
+  "motivo": "A partía «majjhantikasamayaṃ sāyaṇhasamayaṃ» por palabras y se perdía la lectura de C0 «majjhantikasamayaṃ sāyaṇhasamayaṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "Ps 2.3",
+  "testigo": "Se",
+  "base": "majjhanhikasamayaṃ sāyanhasamayaṃ",
+  "testigo_palabras": "majjhantikasamayaṃ sāyaṇhasamayaṃ",
+  "motivo": "A partía «majjhantikasamayaṃ sāyaṇhasamayaṃ» por palabras y se perdía la lectura de C0 «majjhantikasamayaṃ sāyaṇhasamayaṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "Tha-ap 290",
+  "testigo": "Ce",
+  "base": "pabbajjaṃ upagantvāna byasanupasamāyahaṃ",
+  "testigo_palabras": "pabbajja mupagantvāna vyasanūpasamāyahaṃ",
+  "motivo": "A partía «pabbajja mupagantvāna vyasanūpasamāyahaṃ» por palabras y se perdía la lectura de C0 «pabbajja mupagantvāna» (pérdida parcial)"
+ },
+ {
+  "unidad": "Tha-ap 3",
+  "testigo": "Ee",
+  "base": "taḷākāsuṃ sunimmitā",
+  "testigo_palabras": "taḷākā susunimmitā",
+  "motivo": "A partía «taḷākā susunimmitā» por palabras y se perdía la lectura de C0 «taḷākā susunimmitā» (pérdida)"
+ },
+ {
+  "unidad": "Tha-ap 399",
+  "testigo": "Ee",
+  "base": "ca te",
+  "testigo_palabras": "ete",
+  "motivo": "A partía «ete» por palabras y se perdía la lectura de C0 «ete» (pérdida)"
+ },
+ {
+  "unidad": "Tha-ap 420",
+  "testigo": "Ce",
+  "base": "saṅghārāmaṃ upāgamiṃ",
+  "testigo_palabras": "saṅghārāma mupāgamiṃ",
+  "motivo": "A partía «saṅghārāma mupāgamiṃ» por palabras y se perdía la lectura de C0 «saṅghārāma mupāgamiṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "Tha-ap 431",
+  "testigo": "Ee",
+  "base": "pathabyā rajjaṃ",
+  "testigo_palabras": "pathavyā rajjam",
+  "motivo": "A partía «pathavyā rajjam» por palabras y se perdía la lectura de C0 «pathavyā rajjam» (pérdida)"
+ },
+ {
+  "unidad": "Tha-ap 538",
+  "testigo": "Ke",
+  "base": "kapaṇoti vimhito",
+  "testigo_palabras": "kapaṇo suvimhito",
+  "motivo": "A partía «kapaṇo suvimhito» por palabras y se perdía la lectura de C0 «kapaṇo suvimhito» (pérdida parcial)"
+ },
+ {
+  "unidad": "Tha-ap 538",
+  "testigo": "Se",
+  "base": "kapaṇoti vimhito",
+  "testigo_palabras": "kapaṇo suvimhito",
+  "motivo": "A partía «kapaṇo suvimhito» por palabras y se perdía la lectura de C0 «kapaṇo suvimhito» (pérdida parcial)"
+ },
+ {
+  "unidad": "AN 4.234",
+  "testigo": "Ee",
+  "base": "kammaṃ akaṇhaasukkaṃ",
+  "testigo_palabras": "akaṇhamasukkaṃ",
+  "motivo": "corpus: A (recolocado, Ee) movía «akaṇhamasukkaṃ» y se perdía la afirmación de C0 de Ee «akaṇhaasukkavipākaṃ → akaṇhaasukkavipākaṃ kammaṃ» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "AN 5.49",
+  "testigo": "Ee",
+  "base": "deva kālaṅkatāti",
+  "testigo_palabras": "kālakatā ti",
+  "motivo": "corpus: A (tramo, Ee) movía «kālakatā ti» y se perdía la afirmación de C0 de Ke «kālaṅkatāti → kālakatāti» (pérdida)"
+ },
+ {
+  "unidad": "AN 7.68",
+  "testigo": "Ce",
+  "base": "na dhammānudhammappaṭipanno",
+  "testigo_palabras": "dhammānudhammapaṭipanno",
+  "motivo": "corpus: A (recolocado, Ce) movía «dhammānudhammapaṭipanno» y se perdía la afirmación de C0 de Ce «eko → eko na» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "AN 7.68",
+  "testigo": "Se",
+  "base": "na dhammānudhammappaṭipanno",
+  "testigo_palabras": "dhammānudhammapaṭipanno",
+  "motivo": "corpus: A (recolocado, Se) movía «dhammānudhammapaṭipanno» y se perdía la afirmación de C0 de Se «eko → eko na» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "AN 8.2",
+  "testigo": "Ce",
+  "base": "ca kaṅkhāṭhāniyesu",
+  "testigo_palabras": "kaṅkhāṭhānīyesu",
+  "motivo": "corpus: A (recolocado, Ce) movía «kaṅkhāṭhānīyesu» y se perdía la afirmación de C0 de Ce «sīlavā → sīlavā ca» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "Bv 27",
+  "testigo": "Ce",
+  "base": "uttarā aggupaṭṭhikupāsikā",
+  "testigo_palabras": "aggupaṭṭhīkupāsikā",
+  "motivo": "corpus: A (recolocado, Ce) movía «aggupaṭṭhīkupāsikā» y se perdía la afirmación de C0 de Ce «aggupaṭṭhākupāsakā → aggupaṭṭhākupāsakā uttarā» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "DN 1",
+  "testigo": "Ee",
+  "base": "tiṃsampi saṃvaṭṭavivaṭṭāni cattālīsampi",
+  "testigo_palabras": "cattārīsam pi",
+  "motivo": "corpus: A (tramo, Ee) movía «cattārīsam pi» y se perdía la afirmación de C0 de Ce «cattālīsampi → cattārīsampi» (pérdida)"
+ },
+ {
+  "unidad": "DN 14",
+  "testigo": "Ce",
+  "base": "sāyanhasamayaṃ paṭisallānā",
+  "testigo_palabras": "sāyaṇhasamayaṃ patisallānā",
+  "motivo": "corpus: A (recolocado, Ce) movía «sāyaṇhasamayaṃ patisallānā» y se perdía la afirmación de C0 de Ce «sāyanhasamayaṃ paṭisallānā → sāyaṇhasamayaṃ patisallānā» (pérdida parcial)"
+ },
+ {
+  "unidad": "DN 16",
+  "testigo": "Ke",
+  "base": "ambagāmo yena jambugāmo",
+  "testigo_palabras": "hatthiggāmo ambaggāmo jambuggāmo",
+  "motivo": "corpus: A (tramo, Ke) movía «hatthiggāmo ambaggāmo jambuggāmo» y se perdía la afirmación de C0 de Se «yena → omits» (pérdida)"
+ },
+ {
+  "unidad": "DN 24",
+  "testigo": "Ee",
+  "base": "kālaṅkato ca kālakañcikā",
+  "testigo_palabras": "kālakato kālakañjā",
+  "motivo": "corpus: A (recolocado, Ee) movía «kālakato kālakañjā» y se perdía la afirmación de C0 de Ee «kālakañcikā nāma → kālakañjā nāmā» (pérdida parcial)"
+ },
+ {
+  "unidad": "MN 114",
+  "testigo": "Ke",
+  "base": "rūpaṃpāhaṃ sāriputta",
+  "testigo_palabras": "rūpaṃpahaṃ sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «rūpaṃpahaṃ sārīputta» y se perdía la afirmación de C0 de Ke «dhammaṃpāhaṃ sāriputta → dhammaṃpahaṃ sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "MN 114",
+  "testigo": "Ke",
+  "base": "saddaṃpāhaṃ sāriputta",
+  "testigo_palabras": "saddaṃpahaṃ sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «saddaṃpahaṃ sārīputta» y se perdía la afirmación de C0 de Ke «dhammaṃpāhaṃ sāriputta → dhammaṃpahaṃ sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "MN 114",
+  "testigo": "Ke",
+  "base": "gandhaṃpāhaṃ sāriputta",
+  "testigo_palabras": "gandhaṃpahaṃ sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «gandhaṃpahaṃ sārīputta» y se perdía la afirmación de C0 de Ke «dhammaṃpāhaṃ sāriputta → dhammaṃpahaṃ sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "MN 114",
+  "testigo": "Ke",
+  "base": "rasaṃpāhaṃ sāriputta",
+  "testigo_palabras": "rasaṃpahaṃ sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «rasaṃpahaṃ sārīputta» y se perdía la afirmación de C0 de Ke «dhammaṃpāhaṃ sāriputta → dhammaṃpahaṃ sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "MN 114",
+  "testigo": "Ke",
+  "base": "phoṭṭhabbaṃpāhaṃ sāriputta",
+  "testigo_palabras": "phoṭṭhabbaṃpahaṃ sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «phoṭṭhabbaṃpahaṃ sārīputta» y se perdía la afirmación de C0 de Ke «dhammaṃpāhaṃ sāriputta → dhammaṃpahaṃ sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "MN 114",
+  "testigo": "Ke",
+  "base": "dhammaṃpāhaṃ sāriputta",
+  "testigo_palabras": "dhammaṃpahaṃ sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «dhammaṃpahaṃ sārīputta» y se perdía la afirmación de C0 de Ke «dhammaṃpāhaṃ sāriputta → dhammaṃpahaṃ sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "MN 114",
+  "testigo": "Ke",
+  "base": "cīvaraṃpāhaṃ sāriputta",
+  "testigo_palabras": "cīvaraṃpahaṃ sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «cīvaraṃpahaṃ sārīputta» y se perdía la afirmación de C0 de Ke «dhammaṃpāhaṃ sāriputta → dhammaṃpahaṃ sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "MN 114",
+  "testigo": "Ke",
+  "base": "puggalaṃpāhaṃ sāriputta",
+  "testigo_palabras": "puggalaṃpahaṃ sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «puggalaṃpahaṃ sārīputta» y se perdía la afirmación de C0 de Ke «dhammaṃpāhaṃ sāriputta → dhammaṃpahaṃ sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "MN 139",
+  "testigo": "Ke",
+  "base": "ye kāmapaṭisandhisukhino",
+  "testigo_palabras": "kāmappaṭisandhisukhino",
+  "motivo": "corpus: A (recolocado, Ke) movía «kāmappaṭisandhisukhino» y se perdía la afirmación de C0 de Ke «dhammadesanā → dhammadesanā va ye» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "MN 143",
+  "testigo": "Se",
+  "base": "ānanda devaputtoti",
+  "testigo_palabras": "devaputto naññoti",
+  "motivo": "corpus: A (tramo, Se) movía «devaputto naññoti» y se perdía la afirmación de C0 de Ee «devaputtoti → devaputto nañño ti» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "MN 143",
+  "testigo": "Ke",
+  "base": "ānanda devaputtoti",
+  "testigo_palabras": "devaputto naññoti",
+  "motivo": "corpus: A (tramo, Ke) movía «devaputto naññoti» y se perdía la afirmación de C0 de Ee «devaputtoti → devaputto nañño ti» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "MN 91",
+  "testigo": "Ce",
+  "base": "kuṇḍalāvaṭṭāni dakkhiṇāvaṭṭakajātāni brahmujugatto",
+  "testigo_palabras": "kuṇḍalāvattāni padakkhiṇāvattakajātāni brahmujjugatto",
+  "motivo": "corpus: A (recolocado, Ce) movía «kuṇḍalāvattāni padakkhiṇāvattakajātāni brahmujjugatto» y se perdía la afirmación de C0 de Ce «kuṇḍalāvaṭṭāni dakkhiṇāvaṭṭakajātāni → kuṇḍalāvattāni padakkhiṇāvattakajātāni» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "naārammaṇe",
+  "testigo_palabras": "nāarammaṇe",
+  "motivo": "corpus: A (recolocado, Se) movía «nāarammaṇe» y se perdía la afirmación de C0 de Se «hetusahajātaaññamaññanissayaatthiavigatanti naārammaṇe → hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetu sahajātaaññamaññanissayasampayuttaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññanissayasampayuttātthiavigatanti nāarammaṇe",
+  "motivo": "corpus: A (recolocado, Se) movía «hetusahajātāññamaññanissayasampayuttātthiavigatanti nāarammaṇe» y se perdía la afirmación de C0 de Se «hetusahajātaaññamaññanissayaatthiavigatanti naārammaṇe → hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetusahajātaaññamaññanissayavipākaindriyamaggavippayuttaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetusahajātāññamaññanissayavipākaindriyamaggavippayutta atthiavigatanti nāarammaṇe",
+  "motivo": "corpus: A (recolocado, Se) movía «hetusahajātāññamaññanissayavipākaindriyamaggavippayutta atthiavigatanti nāarammaṇe» y se perdía la afirmación de C0 de Se «hetusahajātaaññamaññanissayaatthiavigatanti naārammaṇe → hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "hetādhipati sahajātanissayavipākaindriyamaggavippayuttaatthiavigatanti naārammaṇe",
+  "testigo_palabras": "hetuadhipatisahajātanissayavipākaindriyamaggavippayuttātthiavigatanti nāarammaṇe",
+  "motivo": "corpus: A (recolocado, Se) movía «hetuadhipatisahajātanissayavipākaindriyamaggavippayuttātthiavigatanti nāarammaṇe» y se perdía la afirmación de C0 de Se «hetusahajātaaññamaññanissayaatthiavigatanti naārammaṇe → hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Paṭṭh I.3",
+  "testigo": "Se",
+  "base": "saindriyamaggaghaṭanā hetusahajātaaññamaññanissayaindriyamaggasampayuttaatthiavigatanti",
+  "testigo_palabras": "hetusahajātāññamaññanissayaindriyamaggasampayuttātthiavigatanti",
+  "motivo": "corpus: A (recolocado, Se) movía «hetusahajātāññamaññanissayaindriyamaggasampayuttātthiavigatanti» y se perdía la afirmación de C0 de Se «hetusahajātaaññamaññanissayaindriyamaggasampayuttaatthiavigatanti naārammaṇe → hetusahajātāññamaññanissayaindriyamaggasampayuttātthiavigatanti nāarammaṇe» (pérdida parcial)"
+ },
+ {
+  "unidad": "Ps 3.10",
+  "testigo": "Ce",
+  "base": "mātikākathā niṭṭhitā tassuddānaṃ",
+  "testigo_palabras": "tatruddānaṃ bhavati",
+  "motivo": "corpus: A (tramo, Ce) movía «tatruddānaṃ bhavati» y se perdía la afirmación de C0 de Ke «mātikākathā → mātikakathā» (pérdida)"
+ },
+ {
+  "unidad": "SN 11.5",
+  "testigo": "Ee",
+  "base": "vepacitti asurindaṃ",
+  "testigo_palabras": "vepacittim asurindam",
+  "motivo": "corpus: A (recolocado, Ee) movía «vepacittim asurindam» y se perdía la afirmación de C0 de Ee «vepacitti asurindaṃ → vepacittim asurindam» (pérdida)"
+ },
+ {
+  "unidad": "SN 12.67",
+  "testigo": "Ee",
+  "base": "asayaṅkāraṃ aparaṅkāraṃ",
+  "testigo_palabras": "asayamkāram aparaṅkāram",
+  "motivo": "corpus: A (recolocado, Ee) movía «asayamkāram aparaṅkāram» y se perdía la afirmación de C0 de Ee «asayaṅkāraṃ aparaṅkāraṃ → asayamkāram aparaṅkāram» (pérdida)"
+ },
+ {
+  "unidad": "SN 12.67",
+  "testigo": "Ee",
+  "base": "asayaṅkāraṃ aparaṅkāraṃ",
+  "testigo_palabras": "asayaṅkāram aparaṅkāram",
+  "motivo": "corpus: A (recolocado, Ee) movía «asayaṅkāram aparaṅkāram» y se perdía la afirmación de C0 de Ee «asayaṅkāraṃ aparaṅkāraṃ → asayamkāram aparaṅkāram» (pérdida)"
+ },
+ {
+  "unidad": "SN 13.11",
+  "testigo": "Ce",
+  "base": "ca dve",
+  "testigo_palabras": "duve",
+  "motivo": "corpus: A (recolocado, Ce) movía «duve» y se perdía la afirmación de C0 de Ce «ca → duve» (pérdida)"
+ },
+ {
+  "unidad": "SN 16.2",
+  "testigo": "Ee",
+  "base": "sāyanhasamayaṃ paṭisallānā",
+  "testigo_palabras": "sāyaṇhasamayam patisallānā",
+  "motivo": "corpus: A (recolocado, Ee) movía «sāyaṇhasamayam patisallānā» y se perdía la afirmación de C0 de Ee «sāyanhasamayaṃ paṭisallānā → sāyaṇhasamayam patisallānā» (pérdida parcial)"
+ },
+ {
+  "unidad": "SN 21.4",
+  "testigo": "Ee",
+  "base": "tuṇhībhūto saṅkasāyati",
+  "testigo_palabras": "tunhībhūto saṅkāsāyati",
+  "motivo": "corpus: A (recolocado, Ee) movía «tunhībhūto saṅkāsāyati» y se perdía la afirmación de C0 de Ee «tuṇhībhūto saṅkasāyati → tunhībhūto saṅkāsāyati» (pérdida parcial)"
+ },
+ {
+  "unidad": "SN 22.101",
+  "testigo": "Se",
+  "base": "bhāvanānuyogaṃ anuyuttassa",
+  "testigo_palabras": "bhāvanānuyoga manuyuttassa",
+  "motivo": "corpus: A (recolocado, Se) movía «bhāvanānuyoga manuyuttassa» y se perdía la afirmación de C0 de Se «bhāvanānuyogaṃ anuyuttassa → bhāvanānuyoga manuyuttassa» (pérdida)"
+ },
+ {
+  "unidad": "SN 22.127",
+  "testigo": "Ee",
+  "base": "mahākoṭṭhiko sāyanhasamayaṃ paṭisallānā",
+  "testigo_palabras": "mahākoṭṭhito sāyaṇhasamayam patisallāṇā",
+  "motivo": "corpus: A (recolocado, Ee) movía «mahākoṭṭhito sāyaṇhasamayam patisallāṇā» y se perdía la afirmación de C0 de Ee «sāyanhasamayaṃ paṭisallānā → sāyaṇhasamayam patisallāṇā» (pérdida parcial)"
+ },
+ {
+  "unidad": "SN 22.7",
+  "testigo": "Ee",
+  "base": "na rūpavipariṇāmānuparivattijā",
+  "testigo_palabras": "rūpavipariṇāmānuparivattajā",
+  "motivo": "corpus: A (recolocado, Ee) movía «rūpavipariṇāmānuparivattajā» y se perdía la afirmación de C0 de Ee «cittaṃ → cittaṃ na» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "SN 22.7",
+  "testigo": "Ee",
+  "base": "na vedanāvipariṇāmānuparivattijā",
+  "testigo_palabras": "vedanāvipariṇāmānuparivattajā",
+  "motivo": "corpus: A (recolocado, Ee) movía «vedanāvipariṇāmānuparivattajā» y se perdía la afirmación de C0 de Ee «cittaṃ → cittaṃ na» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "SN 22.7",
+  "testigo": "Ee",
+  "base": "na saṅkhāravipariṇāmānuparivattijā",
+  "testigo_palabras": "saṅkhāravipariṇāmānuparivattajā",
+  "motivo": "corpus: A (recolocado, Ee) movía «saṅkhāravipariṇāmānuparivattajā» y se perdía la afirmación de C0 de Ee «cittaṃ → cittaṃ na» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "SN 22.7",
+  "testigo": "Ee",
+  "base": "na viññāṇavipariṇāmānuparivattijā",
+  "testigo_palabras": "viññāṇavipariṇāmānuparivattajā",
+  "motivo": "corpus: A (recolocado, Ee) movía «viññāṇavipariṇāmānuparivattajā» y se perdía la afirmación de C0 de Ee «cittaṃ → cittaṃ na» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "SN 23.9",
+  "testigo": "Ee",
+  "base": "anabhāvaṅkataṃ āyatiṃ",
+  "testigo_palabras": "anabhāvakatam āyatim",
+  "motivo": "corpus: A (recolocado, Ee) movía «anabhāvakatam āyatim» y se perdía la afirmación de C0 de Ee «anabhāvaṅkataṃ āyatiṃ → anabhāvakatam āyatim» (pérdida)"
+ },
+ {
+  "unidad": "SN 4.24",
+  "testigo": "Ee",
+  "base": "kānici visūkāyikāni",
+  "testigo_palabras": "sukāyikāni",
+  "motivo": "corpus: A (recolocado, Ee) movía «sukāyikāni» y se perdía la afirmación de C0 de Ee «vipphanditāni → vipphanditāni kānici kānici» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "SN 44.6",
+  "testigo": "Ke",
+  "base": "sāriputto sāyanhasamayaṃ",
+  "testigo_palabras": "sārīputto sāyaṇhasamayaṃ",
+  "motivo": "corpus: A (recolocado, Ke) movía «sārīputto sāyaṇhasamayaṃ» y se perdía la afirmación de C0 de Ke «sāriputto sāyanhasamayaṃ → sārīputto sāyaṇhasamayaṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "SN 44.6",
+  "testigo": "Se",
+  "base": "sāriputto sāyanhasamayaṃ",
+  "testigo_palabras": "sārīputto sāyaṇhasamayaṃ",
+  "motivo": "corpus: A (recolocado, Se) movía «sārīputto sāyaṇhasamayaṃ» y se perdía la afirmación de C0 de Se «sāriputto sāyanhasamayaṃ → sārīputto sāyaṇhasamayaṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "SN 46.8",
+  "testigo": "Se",
+  "base": "sāriputto sāyanhasamayaṃ paṭisallānā",
+  "testigo_palabras": "sārīputto sāyaṇhasamayaṃ paṭisallāṇā",
+  "motivo": "corpus: A (recolocado, Se) movía «sārīputto sāyaṇhasamayaṃ paṭisallāṇā» y se perdía la afirmación de C0 de Se «sāriputto sāyanhasamayaṃ → sārīputto sāyaṇhasamayaṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "SN 52.5",
+  "testigo": "Ke",
+  "base": "asekhenāvuso sāriputta",
+  "testigo_palabras": "asekkhenāvuso sārīputta",
+  "motivo": "corpus: A (recolocado, Ke) movía «asekkhenāvuso sārīputta» y se perdía la afirmación de C0 de Ke «asekhenāvuso sāriputta → asekkhenāvuso sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "SN 52.5",
+  "testigo": "Se",
+  "base": "asekhenāvuso sāriputta",
+  "testigo_palabras": "asekkhenāvuso sārīputta",
+  "motivo": "corpus: A (recolocado, Se) movía «asekkhenāvuso sārīputta» y se perdía la afirmación de C0 de Se «asekhenāvuso sāriputta → asekkhenāvuso sārīputta» (pérdida)"
+ },
+ {
+  "unidad": "SN 55.24",
+  "testigo": "Ee",
+  "base": "niyato sambodhiparāyaṇoti",
+  "testigo_palabras": "sambodhiparāyano ti",
+  "motivo": "corpus: A (tramo, Ee) movía «sambodhiparāyano ti» y se perdía la afirmación de C0 de Ee «niyato → omits» (pérdida)"
+ },
+ {
+  "unidad": "SN 55.7",
+  "testigo": "Ee",
+  "base": "evaṃadhippāyā puttasambādhasayanaṃ",
+  "testigo_palabras": "evamadhippāyā puttasambādhasayanam",
+  "motivo": "corpus: A (recolocado, Ee) movía «evamadhippāyā puttasambādhasayanam» y se perdía la afirmación de C0 de Ee «evaṃadhippāyā puttasambādhasayanaṃ → evamadhippāyā puttasambādhasayanam» (pérdida)"
+ },
+ {
+  "unidad": "Tha-ap 393",
+  "testigo": "Ee",
+  "base": "uppādetvā vihare",
+  "testigo_palabras": "upānetvā vihāre",
+  "motivo": "corpus: A (recolocado, Ee) movía «upānetvā vihāre» y se perdía la afirmación de C0 de Ee «uppādetvā vihare → uppādayitvāna vihāre» (pérdida parcial)"
+ },
+ {
+  "unidad": "Tha-ap 393",
+  "testigo": "Ee",
+  "base": "ñāṇaṃ uppādetvā vihare",
+  "testigo_palabras": "ñāṇam upānetvā vihāre",
+  "motivo": "corpus: A (recolocado, Ee) movía «ñāṇam upānetvā vihāre» y se perdía la afirmación de C0 de Ee «uppādetvā vihare → uppādayitvāna vihāre» (pérdida parcial)"
+ },
+ {
+  "unidad": "Tha-ap 8",
+  "testigo": "Ee",
+  "base": "rakkhāya senāpaccaṃ",
+  "testigo_palabras": "senāpaccam",
+  "motivo": "corpus: A (recolocado, Ee) movía «senāpaccam» y se perdía la afirmación de C0 de Ee «jānituṃ → jānituṃ rakkhāya» (sin correspondencia palabra a palabra)"
+ },
+ {
+  "unidad": "Ud 7.10",
+  "testigo": "Ke",
+  "base": "ca itthisatāni kālaṅkatāni",
+  "testigo_palabras": "itthīsatāni kālakatāni honti",
+  "motivo": "corpus: A (tramo, Ke) movía «itthīsatāni kālakatāni honti» y se perdía la afirmación de C0 de Ee «ca → omits» (pérdida)"
+ },
+ {
+  "unidad": "Vin II.115",
+  "testigo": "Ke",
+  "base": "kathessanti seyyathidaṃ",
+  "testigo_palabras": "kathessati seyyathīdaṃ",
+  "motivo": "corpus: A (recolocado, Ke) movía «kathessati seyyathīdaṃ» y se perdía la afirmación de C0 de Ke «kathessanti seyyathidaṃ → kathessati seyyathīdaṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "Vin II.115",
+  "testigo": "Se",
+  "base": "kathessanti seyyathidaṃ",
+  "testigo_palabras": "kathessati seyyathīdaṃ",
+  "motivo": "corpus: A (recolocado, Se) movía «kathessati seyyathīdaṃ» y se perdía la afirmación de C0 de Se «kathessanti seyyathidaṃ → kathessati seyyathīdaṃ» (pérdida parcial)"
+ },
+ {
+  "unidad": "Vin V.66",
+  "testigo": "Ee",
+  "base": "cīvaranidahako bhikkhu",
+  "testigo_palabras": "cīvaranidāhakā bhikkhū",
+  "motivo": "corpus: A (recolocado, Ee) movía «cīvaranidāhakā bhikkhū» y se perdía la afirmación de C0 de Ee «cīvaranidahako bhikkhu → cīvaranidāhakā bhikkhū» (pérdida parcial)"
+ },
+ {
+  "unidad": "Vin V.66",
+  "testigo": "Ke",
+  "base": "cīvaranidahako bhikkhu",
+  "testigo_palabras": "cīvaranidāhakā bhikkhū",
+  "motivo": "corpus: A (recolocado, Ke) movía «cīvaranidāhakā bhikkhū» y se perdía la afirmación de C0 de Ke «cīvaranidahako bhikkhu → cīvaranidāhakā bhikkhū» (pérdida parcial)"
+ },
+ {
+  "unidad": "Vin V.66",
+  "testigo": "Se",
+  "base": "cīvaranidahako bhikkhu",
+  "testigo_palabras": "cīvaranidāhakā bhikkhū",
+  "motivo": "corpus: A (recolocado, Se) movía «cīvaranidāhakā bhikkhū» y se perdía la afirmación de C0 de Se «cīvaranidahako bhikkhu → cīvaranidāhakā bhikkhū» (pérdida parcial)"
+ },
+ {
+  "unidad": "Vin V.93",
+  "testigo": "Se",
+  "base": "karonti dhammapatirūpakena",
+  "testigo_palabras": "karoti dhammapaṭirūpakena",
+  "motivo": "corpus: A (recolocado, Se) movía «karoti dhammapaṭirūpakena» y se perdía la afirmación de C0 de Se «karonti dhammapatirūpakena → karoti dhammapaṭirūpakena» (pérdida parcial)"
+ },
+ {
+  "unidad": "Vin V.93",
+  "testigo": "Se",
+  "base": "dhammapatirūpakena",
+  "testigo_palabras": "dhammapaṭirūpakena",
+  "motivo": "corpus: A (recolocado, Se) movía «dhammapaṭirūpakena» y se perdía la afirmación de C0 de Se «karonti dhammapatirūpakena → karoti dhammapaṭirūpakena» (pérdida parcial)"
+ },
+ {
+  "unidad": "Vin VI.105",
+  "testigo": "Ce",
+  "base": "atthapaccatthike assāsetuṃ saññāpetuṃ",
+  "testigo_palabras": "attapaccatthike aññāpetuṃ assāpetuṃ",
+  "motivo": "corpus: A (tramo, Ce) movía «attapaccatthike aññāpetuṃ assāpetuṃ» y se perdía la afirmación de C0 de Ee «assāsetuṃ → omits» (pérdida)"
+ },
+ {
+  "unidad": "Vv 17",
+  "testigo": "Se",
+  "base": "pure kesakārikā",
+  "testigo_palabras": "pesakārikā",
+  "motivo": "corpus: A (recolocado, Se) movía «pesakārikā» y se perdía la afirmación de C0 de Se «tattha → tattha pure» (sin correspondencia palabra a palabra)"
+ }
+]

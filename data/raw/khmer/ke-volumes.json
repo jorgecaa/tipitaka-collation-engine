@@ -1,0 +1,676 @@
+{
+  "volumes": [
+    {
+      "number": 1,
+      "id": "vin1",
+      "title": "Mahāvibhaṅga Paṭhamabhāga",
+      "file": "001 - Mahāvibhaṅga Paṭhamabhāga.pdf",
+      "canonical_file": "vin1.json"
+    },
+    {
+      "number": 2,
+      "id": "vin2",
+      "title": "Mahāvibhaṅga Dutiyabhāga",
+      "file": "002 - Mahāvibhaṅga Dutiyabhāga.pdf",
+      "canonical_file": "vin2.json"
+    },
+    {
+      "number": 3,
+      "id": "vin3",
+      "title": "Mahāvibhaṅga Tatiyabhāga",
+      "file": "003 - Mahāvibhaṅga Tatiyabhāga.pdf",
+      "canonical_file": "vin3.json"
+    },
+    {
+      "number": 4,
+      "id": "vin4",
+      "title": "Mahāvibhaṅga Catutthabhāga Pācittiyakaṇḍa Pāṭidesanīyakaṇḍa Sekhiyakaṇḍa Adhikaraṇasamathakaṇḍa",
+      "file": "004 - Mahāvibhaṅga Catutthabhāga Pācittiyakaṇḍa Pāṭidesanīyakaṇḍa Sekhiyakaṇḍa Adhikaraṇasamathakaṇḍa.pdf",
+      "canonical_file": "vin4.json"
+    },
+    {
+      "number": 5,
+      "id": "vin5",
+      "title": "Bhikkhunīvibhaṅga Paccekabhāga",
+      "file": "005 - Bhikkhunīvibhaṅga Paccekabhāga.pdf",
+      "canonical_file": "vin5.json"
+    },
+    {
+      "number": 6,
+      "id": "vin6",
+      "title": "Mahāvagga Paṭhamabhāga Mahākhandhaka Uposathakkhandhaka",
+      "file": "006 - Mahāvagga Paṭhamabhāga Mahākhandhaka Uposathakkhandhaka.pdf",
+      "canonical_file": "vin6.json"
+    },
+    {
+      "number": 7,
+      "id": "vin7",
+      "title": "Mahāvagga Dutiyabhāga",
+      "file": "007 - Mahāvagga Dutiyabhāga.pdf",
+      "canonical_file": "vin7.json"
+    },
+    {
+      "number": 8,
+      "id": "vin8",
+      "title": "Mahāvagga Tatiyabhāga",
+      "file": "008 - Mahāvagga Tatiyabhāga.pdf",
+      "canonical_file": "vin8.json"
+    },
+    {
+      "number": 9,
+      "id": "vin9",
+      "title": "Cullavagga Paṭhamabhāga",
+      "file": "009 - Cullavagga Paṭhamabhāga.pdf",
+      "canonical_file": "vin9.json"
+    },
+    {
+      "number": 10,
+      "id": "vin10",
+      "title": "Cullavagga Dutiyabhāga",
+      "file": "010 - Cullavagga Dutiyabhāga.pdf",
+      "canonical_file": "vin10.json"
+    },
+    {
+      "number": 11,
+      "id": "vin11",
+      "title": "Cullavagga Tatiyabhāga",
+      "file": "011 - Cullavagga Tatiyabhāga.pdf",
+      "canonical_file": "vin11.json"
+    },
+    {
+      "number": 12,
+      "id": "vin12",
+      "title": "Parivāra Paṭhamabhāga",
+      "file": "012 - Parivāra Paṭhamabhāga.pdf",
+      "canonical_file": "vin12.json"
+    },
+    {
+      "number": 13,
+      "id": "vin13",
+      "title": "Parivāra Dutiyabhāga",
+      "file": "013 - Parivāra Dutiyabhāga.pdf",
+      "canonical_file": "vin13.json"
+    },
+    {
+      "number": 14,
+      "id": "dn1",
+      "title": "Dīghanikāya Paṭhamabhāga Sīlakkhandhavagga",
+      "file": "014 - Dīghanikāya Paṭhamabhāga Sīlakkhandhavagga.pdf",
+      "canonical_file": "dn1.json"
+    },
+    {
+      "number": 15,
+      "id": "dn2",
+      "title": "Dīghanikāya Dutiyabhāga Sīlakkhandhavagga",
+      "file": "015 - Dīghanikāya Dutiyabhāga Sīlakkhandhavagga.pdf",
+      "canonical_file": "dn2.json"
+    },
+    {
+      "number": 16,
+      "id": "dn3",
+      "title": "Dīghanikāya Tatiyabhāga Mahāvagga",
+      "file": "016 - Dīghanikāya Tatiyabhāga Mahāvagga.pdf",
+      "canonical_file": "dn3.json"
+    },
+    {
+      "number": 17,
+      "id": "dn4",
+      "title": "Dīghanikāya Catutthabhāga Mahāvagga",
+      "file": "017 - Dīghanikāya Catutthabhāga Mahāvagga.pdf",
+      "canonical_file": "dn4.json"
+    },
+    {
+      "number": 18,
+      "id": "dn5",
+      "title": "Dīghanikāya Pañcamabhāga Pāṭikavagga",
+      "file": "018 - Dīghanikāya Pañcamabhāga Pāṭikavagga.pdf",
+      "canonical_file": "dn5.json"
+    },
+    {
+      "number": 19,
+      "id": "dn6",
+      "title": "Dīghanikāya Pāṭikavagga Chaṭṭhabhāga",
+      "file": "019 - Dīghanikāya Pāṭikavagga Chaṭṭhabhāga.pdf",
+      "canonical_file": "dn6.json"
+    },
+    {
+      "number": 20,
+      "id": "mn1",
+      "title": "Majjhimanikāya Mūlapaṇṇāsaka Paṭhamabhāga",
+      "file": "020 - Majjhimanikāya Mūlapaṇṇāsaka Paṭhamabhāga.pdf",
+      "canonical_file": "mn1.json"
+    },
+    {
+      "number": 21,
+      "id": "mn2",
+      "title": "Majjhimanikāya Mūlapaṇṇāsaka Dutiyabhāga",
+      "file": "021 - Majjhimanikāya Mūlapaṇṇāsaka Dutiyabhāga.pdf",
+      "canonical_file": "mn2.json"
+    },
+    {
+      "number": 22,
+      "id": "mn3",
+      "title": "Majjhimanikāya Mūlapaṇṇāsaka Tatiyabhāga",
+      "file": "022 - Majjhimanikāya Mūlapaṇṇāsaka Tatiyabhāga.pdf",
+      "canonical_file": "mn3.json"
+    },
+    {
+      "number": 23,
+      "id": "mn4",
+      "title": "Majjhimanikāya Majjhimapaṇṇāsaka Catutthabhāga",
+      "file": "023 - Majjhimanikāya Majjhimapaṇṇāsaka Catutthabhāga.pdf",
+      "canonical_file": "mn4.json"
+    },
+    {
+      "number": 24,
+      "id": "mn5",
+      "title": "Majjhimanikāya Majjhimapaṇṇāsaka Pañcamabhāga",
+      "file": "024 - Majjhimanikāya Majjhimapaṇṇāsaka Pañcamabhāga.pdf",
+      "canonical_file": "mn5.json"
+    },
+    {
+      "number": 25,
+      "id": "mn6",
+      "title": "Majjhimanikāya Majjhimapaṇṇāsaka Chaṭṭhabhāga",
+      "file": "025 - Majjhimanikāya Majjhimapaṇṇāsaka Chaṭṭhabhāga.pdf",
+      "canonical_file": "mn6.json"
+    },
+    {
+      "number": 26,
+      "id": "mn7",
+      "title": "Majjhimanikāya Uparipaṇṇāsaka Sattamabhāga",
+      "file": "026 - Majjhimanikāya Uparipaṇṇāsaka Sattamabhāga.pdf",
+      "canonical_file": "mn7.json"
+    },
+    {
+      "number": 27,
+      "id": "mn8",
+      "title": "Majjhimanikāya Uparipaṇṇāsaka Aṭṭhamabhāga",
+      "file": "027 - Majjhimanikāya Uparipaṇṇāsaka Aṭṭhamabhāga.pdf",
+      "canonical_file": "mn8.json"
+    },
+    {
+      "number": 28,
+      "id": "mn9",
+      "title": "Majjhimanikāya Uparipaṇṇāsaka Navamabhāga",
+      "file": "028 - Majjhimanikāya Uparipaṇṇāsaka Navamabhāga.pdf",
+      "canonical_file": "mn9.json"
+    },
+    {
+      "number": 29,
+      "id": "sn1",
+      "title": "Sanyuttanikāya Sagāthavagga Paṭhamabhāga",
+      "file": "029 - Sanyuttanikāya Sagāthavagga Paṭhamabhāga.pdf",
+      "canonical_file": "sn1.json"
+    },
+    {
+      "number": 30,
+      "id": "sn2",
+      "title": "Saṃyuttanikāya Sagāthavagga Dutiyabhāga",
+      "file": "030 - Saṃyuttanikāya Sagāthavagga Dutiyabhāga.pdf",
+      "canonical_file": "sn2.json"
+    },
+    {
+      "number": 31,
+      "id": "sn3",
+      "title": "Saṃyuttanikāya Nidānavagga Tatiyabhāga",
+      "file": "031 - Saṃyuttanikāya Nidānavagga Tatiyabhāga.pdf",
+      "canonical_file": "sn3.json"
+    },
+    {
+      "number": 32,
+      "id": "sn4",
+      "title": "Saṃyuttanikāya Nidānavagga Catutthabhāga",
+      "file": "032 - Saṃyuttanikāya Nidānavagga Catutthabhāga.pdf",
+      "canonical_file": "sn4.json"
+    },
+    {
+      "number": 33,
+      "id": "sn5",
+      "title": "Saṃyuttanikāya",
+      "file": "033 - Saṃyuttanikāya.pdf",
+      "canonical_file": "sn5.json"
+    },
+    {
+      "number": 34,
+      "id": "sn6",
+      "title": "Saṃyuttanikāya Khandhavāravagga Chaṭṭhabhāga",
+      "file": "034 - Saṃyuttanikāya Khandhavāravagga Chaṭṭhabhāga.pdf",
+      "canonical_file": "sn6.json"
+    },
+    {
+      "number": 35,
+      "id": "sn7",
+      "title": "Saṃyuttanikāya Saļāyatanavagga Sattamabhāga",
+      "file": "035 - Saṃyuttanikāya Saļāyatanavagga Sattamabhāga.pdf",
+      "canonical_file": "sn7.json"
+    },
+    {
+      "number": 36,
+      "id": "sn8",
+      "title": "Saṃyuttanikāya Saļāyatanavagga Aṭṭhamabhāga",
+      "file": "036 - Saṃyuttanikāya Saļāyatanavagga Aṭṭhamabhāga.pdf",
+      "canonical_file": "sn8.json"
+    },
+    {
+      "number": 37,
+      "id": "sn9",
+      "title": "Saṃyuttanikāya Mahāvāravagga Navamabhāga",
+      "file": "037 - Saṃyuttanikāya Mahāvāravagga Navamabhāga.pdf",
+      "canonical_file": "sn9.json"
+    },
+    {
+      "number": 38,
+      "id": "sn10",
+      "title": "Saṃyuttanikāya Mahāvāravagga Dasamabhāga",
+      "file": "038 - Saṃyuttanikāya Mahāvāravagga Dasamabhāga.pdf",
+      "canonical_file": "sn10.json"
+    },
+    {
+      "number": 39,
+      "id": "sn11",
+      "title": "Saṃyuttanikāya Mahāvāravagga Ekādasamabhāga",
+      "file": "039 - Saṃyuttanikāya Mahāvāravagga Ekādasamabhāga.pdf",
+      "canonical_file": "sn11.json"
+    },
+    {
+      "number": 40,
+      "id": "an1",
+      "title": "Aṅguttaranikāya Eka- dukanipāta Paṭhamabhāga",
+      "file": "040 - Aṅguttaranikāya Eka- dukanipāta Paṭhamabhāga.pdf",
+      "canonical_file": "an1.json"
+    },
+    {
+      "number": 41,
+      "id": "an2",
+      "title": "Aṅguttaranikāya Tikanipāta Dutiyabhāga",
+      "file": "041 - Aṅguttaranikāya Tikanipāta Dutiyabhāga.pdf",
+      "canonical_file": "an2.json"
+    },
+    {
+      "number": 42,
+      "id": "an3",
+      "title": "Aṅguttaranikāya Catukkanipāta Tatiyabhāga",
+      "file": "042 - Aṅguttaranikāya Catukkanipāta Tatiyabhāga.pdf",
+      "canonical_file": "an3.json"
+    },
+    {
+      "number": 43,
+      "id": "an4",
+      "title": "Aṅguttaranikāya Catukkanipāta Catutthabhāga",
+      "file": "043 - Aṅguttaranikāya Catukkanipāta Catutthabhāga.pdf",
+      "canonical_file": "an4.json"
+    },
+    {
+      "number": 44,
+      "id": "an5",
+      "title": "Aṅguttaranikāya Pañcakanipāta Pañcamabhāga",
+      "file": "044 - Aṅguttaranikāya Pañcakanipāta Pañcamabhāga.pdf",
+      "canonical_file": "an5.json"
+    },
+    {
+      "number": 45,
+      "id": "an6",
+      "title": "Aṅguttaranikāya Pañcakanipāta Chaṭṭhabhāga",
+      "file": "045 - Aṅguttaranikāya Pañcakanipāta Chaṭṭhabhāga.pdf",
+      "canonical_file": "an6.json"
+    },
+    {
+      "number": 46,
+      "id": "an7",
+      "title": "Aṅguttaranikāya Chakkanipāta Sattamabhāga",
+      "file": "046 - Aṅguttaranikāya Chakkanipāta Sattamabhāga.pdf",
+      "canonical_file": "an7.json"
+    },
+    {
+      "number": 47,
+      "id": "an8",
+      "title": "Aṅguttaranikāya Sattakanipāta Aṭṭhamabhāga",
+      "file": "047 - Aṅguttaranikāya Sattakanipāta Aṭṭhamabhāga.pdf",
+      "canonical_file": "an8.json"
+    },
+    {
+      "number": 48,
+      "id": "an9",
+      "title": "Aṅguttaranikāya Aṭṭhakanipāta Navamabhāga",
+      "file": "048 - Aṅguttaranikāya Aṭṭhakanipāta Navamabhāga.pdf",
+      "canonical_file": "an9.json"
+    },
+    {
+      "number": 49,
+      "id": "an10",
+      "title": "Aṅguttaranikāya Navakanipāta Dasamabhāga",
+      "file": "049 - Aṅguttaranikāya Navakanipāta Dasamabhāga.pdf",
+      "canonical_file": "an10.json"
+    },
+    {
+      "number": 50,
+      "id": "an11",
+      "title": "Aṅguttaranikāya Dasakanipāta Ekādasamabhāga",
+      "file": "050 - Aṅguttaranikāya Dasakanipāta Ekādasamabhāga.pdf",
+      "canonical_file": "an11.json"
+    },
+    {
+      "number": 51,
+      "id": "an12",
+      "title": "Aṅguttaranikāya Dasakanipāta Dvādasamabhāga",
+      "file": "051 - Aṅguttaranikāya Dasakanipāta Dvādasamabhāga.pdf",
+      "canonical_file": "an12.json"
+    },
+    {
+      "number": 52,
+      "id": "khp-dhp-ud1",
+      "title": "Khuddakanikāya Khuddakapāṭha, Dhammapadagāthā Udāna",
+      "file": "052 - Khuddakanikāya Khuddakapāṭha, Dhammapadagāthā Udāna.pdf",
+      "canonical_file": "khp-dhp-ud1.json"
+    },
+    {
+      "number": 53,
+      "id": "iti1",
+      "title": "Khuddakanikāya Itivuttaka Dutiyabhāga",
+      "file": "053 - Khuddakanikāya Itivuttaka Dutiyabhāga.pdf",
+      "canonical_file": "iti1.json"
+    },
+    {
+      "number": 54,
+      "id": "snp1",
+      "title": "Khuddakanikāya Suttanipāta Tatiyabhāga",
+      "file": "054 - Khuddakanikāya Suttanipāta Tatiyabhāga.pdf",
+      "canonical_file": "snp1.json"
+    },
+    {
+      "number": 55,
+      "id": "vv1",
+      "title": "Khuddakanikāya Vimānavatthu Catutthabhāga",
+      "file": "055 - Khuddakanikāya Vimānavatthu Catutthabhāga.pdf",
+      "canonical_file": "vv1.json"
+    },
+    {
+      "number": 56,
+      "id": "pv-thag1",
+      "title": "Khuddakanikāya Petavatthu Theragāthā Pañcamabhāga",
+      "file": "056 - Khuddakanikāya Petavatthu Theragāthā Pañcamabhāga.pdf",
+      "canonical_file": "pv-thag1.json"
+    },
+    {
+      "number": 57,
+      "id": "thag-thig1",
+      "title": "Khuddakanikāya Theragāthā Therīgāthā Chaṭṭhabhāga",
+      "file": "057 - Khuddakanikāya Theragāthā Therīgāthā Chaṭṭhabhāga.pdf",
+      "canonical_file": "thag-thig1.json"
+    },
+    {
+      "number": 58,
+      "id": "ja1",
+      "title": "Khuddakanikāya Jāṭaka Sattamabhāga",
+      "file": "058 - Khuddakanikāya Jāṭaka Sattamabhāga.pdf",
+      "canonical_file": "ja1.json"
+    },
+    {
+      "number": 59,
+      "id": "ja2",
+      "title": "Khuddakanikāya Jāṭaka Aṭṭhamabhāga",
+      "file": "059 - Khuddakanikāya Jāṭaka Aṭṭhamabhāga.pdf",
+      "canonical_file": "ja2.json"
+    },
+    {
+      "number": 60,
+      "id": "ja3",
+      "title": "Khuddakanikāya Jāṭaka Navamabhāga",
+      "file": "060 - Khuddakanikāya Jāṭaka Navamabhāga.pdf",
+      "canonical_file": "ja3.json"
+    },
+    {
+      "number": 61,
+      "id": "ja4",
+      "title": "Khuddakanikāya Jāṭaka Dasamabhāga",
+      "file": "061 - Khuddakanikāya Jāṭaka Dasamabhāga.pdf",
+      "canonical_file": "ja4.json"
+    },
+    {
+      "number": 62,
+      "id": "ja5",
+      "title": "Khuddakanikāya Jāṭaka Ekādasamabhāga",
+      "file": "062 - Khuddakanikāya Jāṭaka Ekādasamabhāga.pdf",
+      "canonical_file": "ja5.json"
+    },
+    {
+      "number": 63,
+      "id": "ja6",
+      "title": "Khuddakanikāya Jāṭaka Dvādasamabhāga",
+      "file": "063 - Khuddakanikāya Jāṭaka Dvādasamabhāga.pdf",
+      "canonical_file": "ja6.json"
+    },
+    {
+      "number": 64,
+      "id": "mnd1",
+      "title": "Khuddakanikāya Mahāniddesa Paṭhamabhāga",
+      "file": "064 - Khuddakanikāya Mahāniddesa Paṭhamabhāga.pdf",
+      "canonical_file": "mnd1.json"
+    },
+    {
+      "number": 65,
+      "id": "mnd2",
+      "title": "Khuddakanikāya Mahāniddesa Dutiyabhāga",
+      "file": "065 - Khuddakanikāya Mahāniddesa Dutiyabhāga.pdf",
+      "canonical_file": "mnd2.json"
+    },
+    {
+      "number": 66,
+      "id": "mnd3",
+      "title": "Khuddakanikāya Mahāniddesa Tatiyabhāga",
+      "file": "066 - Khuddakanikāya Mahāniddesa Tatiyabhāga.pdf",
+      "canonical_file": "mnd3.json"
+    },
+    {
+      "number": 67,
+      "id": "cnd1",
+      "title": "Khuddakanikāya Cūḷaniddesa Paṭhamabhāga",
+      "file": "067 - Khuddakanikāya Cūḷaniddesa Paṭhamabhāga.pdf",
+      "canonical_file": "cnd1.json"
+    },
+    {
+      "number": 68,
+      "id": "cnd2",
+      "title": "Khuddakanikāya Cūḷaniddesa Dutiyabhāga",
+      "file": "068 - Khuddakanikāya Cūḷaniddesa Dutiyabhāga.pdf",
+      "canonical_file": "cnd2.json"
+    },
+    {
+      "number": 69,
+      "id": "ps1",
+      "title": "Khuddakanikāya Paṭisambhidᾱmagga Paṭhamabhāga",
+      "file": "069 - Khuddakanikāya Paṭisambhidᾱmagga Paṭhamabhāga.pdf",
+      "canonical_file": "ps1.json"
+    },
+    {
+      "number": 70,
+      "id": "ps2",
+      "title": "Khuddakanikāya Paṭisambhidᾱmagga Dutiyabhāga",
+      "file": "070 - Khuddakanikāya Paṭisambhidᾱmagga Dutiyabhāga.pdf",
+      "canonical_file": "ps2.json"
+    },
+    {
+      "number": 71,
+      "id": "ps3",
+      "title": "Khuddakanikāya Paṭisambhidᾱmagga Tatiyabhāga",
+      "file": "071 - Khuddakanikāya Paṭisambhidᾱmagga Tatiyabhāga.pdf",
+      "canonical_file": "ps3.json"
+    },
+    {
+      "number": 72,
+      "id": "ap1",
+      "title": "Khuddakanikāya Apadāna Paṭhamabhāga",
+      "file": "072 - Khuddakanikāya Apadāna Paṭhamabhāga.pdf",
+      "canonical_file": "ap1.json"
+    },
+    {
+      "number": 73,
+      "id": "ap2",
+      "title": "Khuddakanikāya Apadāna Dutiyabhāga",
+      "file": "073 - Khuddakanikāya Apadāna Dutiyabhāga.pdf",
+      "canonical_file": "ap2.json"
+    },
+    {
+      "number": 74,
+      "id": "ap3",
+      "title": "Khuddakanikāya Apadāna Tatiyabhāga",
+      "file": "074 - Khuddakanikāya Apadāna Tatiyabhāga.pdf",
+      "canonical_file": "ap3.json"
+    },
+    {
+      "number": 75,
+      "id": "ap4",
+      "title": "Khuddakanikāya Apadᾱna Catutthabhāga",
+      "file": "075 - Khuddakanikāya Apadᾱna Catutthabhāga.pdf",
+      "canonical_file": "ap4.json"
+    },
+    {
+      "number": 76,
+      "id": "ap5",
+      "title": "Khuddakanikāya Apadᾱna Pañcamabhāga",
+      "file": "076 - Khuddakanikāya Apadᾱna Pañcamabhāga.pdf",
+      "canonical_file": "ap5.json"
+    },
+    {
+      "number": 77,
+      "id": "bv-cp1",
+      "title": "Khuddakanikāya Buddhavaṃsa Cariyᾱpitaka",
+      "file": "077 - Khuddakanikāya Buddhavaṃsa Cariyᾱpitaka.pdf",
+      "canonical_file": "bv-cp1.json"
+    },
+    {
+      "number": 78,
+      "id": "dhs1",
+      "title": "Dhammasaṅgaṇi Pathamabhᾱga",
+      "file": "078 - Dhammasaṅgaṇi Pathamabhᾱga.pdf",
+      "canonical_file": "dhs1.json"
+    },
+    {
+      "number": 79,
+      "id": "dhs2",
+      "title": "Dhammasaṅgaṇi Dutiyabhᾱga",
+      "file": "079 - Dhammasaṅgaṇi Dutiyabhᾱga.pdf",
+      "canonical_file": "dhs2.json"
+    },
+    {
+      "number": 80,
+      "id": "vb1",
+      "title": "Vibhaṅga Pathamabhᾱga",
+      "file": "080 - Vibhaṅga Pathamabhᾱga.pdf",
+      "canonical_file": "vb1.json"
+    },
+    {
+      "number": 81,
+      "id": "vb2",
+      "title": "Vibhaṅga Dutiyabhᾱga",
+      "file": "081 - Vibhaṅga Dutiyabhᾱga.pdf",
+      "canonical_file": "vb2.json"
+    },
+    {
+      "number": 82,
+      "id": "vb3",
+      "title": "Vibhaṅga Tatiyabhᾱga",
+      "file": "082 - Vibhaṅga Tatiyabhᾱga.pdf",
+      "canonical_file": "vb3.json"
+    },
+    {
+      "number": 83,
+      "id": "dhk-pug1",
+      "title": "Dhᾱtukathᾱ Puggalappaññatti",
+      "file": "083 - Dhᾱtukathᾱ Puggalappaññatti.pdf",
+      "canonical_file": "dhk-pug1.json"
+    },
+    {
+      "number": 84,
+      "id": "kv1",
+      "title": "Kathᾱvatthu Pathamabhᾱga",
+      "file": "084 - Kathᾱvatthu Pathamabhᾱga.pdf",
+      "canonical_file": "kv1.json"
+    },
+    {
+      "number": 85,
+      "id": "kv2",
+      "title": "Kathᾱvatthu Dutiyabhᾱga",
+      "file": "085 - Kathᾱvatthu Dutiyabhᾱga.pdf",
+      "canonical_file": "kv2.json"
+    },
+    {
+      "number": 86,
+      "id": "kv3",
+      "title": "Kathᾱvatthu Tatiyabhᾱga",
+      "file": "086 - Kathᾱvatthu Tatiyabhᾱga.pdf",
+      "canonical_file": "kv3.json"
+    },
+    {
+      "number": 87,
+      "id": "yam1",
+      "title": "Yamaka Paṭhamabhᾱga",
+      "file": "087 - Yamaka Paṭhamabhᾱga.pdf",
+      "canonical_file": "yam1.json"
+    },
+    {
+      "number": 88,
+      "id": "yam2",
+      "title": "Yamaka Dutiyabhᾱga",
+      "file": "088 - Yamaka Dutiyabhᾱga.pdf",
+      "canonical_file": "yam2.json"
+    },
+    {
+      "number": 89,
+      "id": "yam3",
+      "title": "Yamaka Tatiyabhᾱga",
+      "file": "089 - Yamaka Tatiyabhᾱga.pdf",
+      "canonical_file": "yam3.json"
+    },
+    {
+      "number": 90,
+      "id": "yam4",
+      "title": "Yamaka Catutthabhᾱga",
+      "file": "090 - Yamaka Catutthabhᾱga.pdf",
+      "canonical_file": "yam4.json"
+    },
+    {
+      "number": 91,
+      "id": "yam5",
+      "title": "Yamaka Pañcamabhᾱga",
+      "file": "091 - Yamaka Pañcamabhᾱga.pdf",
+      "canonical_file": "yam5.json"
+    },
+    {
+      "number": 92,
+      "id": "yam6",
+      "title": "Yamaka Chaṭṭhabhᾱga",
+      "file": "092 - Yamaka Chaṭṭhabhᾱga.pdf",
+      "canonical_file": "yam6.json"
+    },
+    {
+      "number": 93,
+      "id": "yam7",
+      "title": "Yamaka Sattamabhᾱga",
+      "file": "093 - Yamaka Sattamabhᾱga.pdf",
+      "canonical_file": "yam7.json"
+    },
+    {
+      "number": 94,
+      "id": "patthana1",
+      "title": "Paṭṭhᾱna Paṭhamabhᾱga",
+      "file": "094 - Paṭṭhᾱna Paṭhamabhᾱga.pdf",
+      "canonical_file": "patthana1.json"
+    },
+    {
+      "number": 95,
+      "id": "patthana2",
+      "title": "Paṭṭhᾱna Dutiyabhᾱga",
+      "file": "095 - Paṭṭhᾱna Dutiyabhᾱga.pdf",
+      "canonical_file": "patthana2.json"
+    },
+    {
+      "number": 96,
+      "id": "patthana3",
+      "title": "Paṭṭhᾱna Tatiyabhᾱga",
+      "file": "096 - Paṭṭhᾱna Tatiyabhᾱga.pdf",
+      "canonical_file": "patthana3.json"
+    }
+  ]
+}

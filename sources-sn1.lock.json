@@ -1,0 +1,141 @@
+{
+  "volume": "SN I",
+  "title": "Saṃyutta Nikāya I — Sagāthāvagga",
+  "units": "data/units/sn1.json",
+  "expected_units": 271,
+  "expected": {
+    "variants": 4339
+  },
+  "sentinel": "SN 12.1",
+  "sample_unit": "SN 1.20",
+  "note": "Whole-volume test of the collation engine. Sources are pinned by commit and SHA-256.",
+  "sources": [
+    {
+      "id": "vri",
+      "edition": "vri",
+      "siglum": "Bᵉ",
+      "name": "VRI / Chaṭṭha Saṅgāyana (Burmese)",
+      "url": "https://raw.githubusercontent.com/VipassanaTech/tipitaka-xml/eb6870b121c8709ede35f354478c6d9876b63288/romn/s0301m.mul.xml",
+      "commit": "eb6870b121c8709ede35f354478c6d9876b63288",
+      "commit_date": "2026-11-24T13:13:41Z",
+      "sha256": "135d651617cdbc1242a0fc66b5988b124a24a0104a1225f432a4ca1e32b4f9f6",
+      "dest": "data/raw/vri-xml/s0301m.mul.xml",
+      "locator": "s0301m, SN I volume",
+      "license": "Non-commercial use with attribution (Vipassana Research Institute)"
+    },
+    {
+      "id": "se",
+      "edition": "se",
+      "siglum": "Sᵉ",
+      "name": "Syāmaraṭṭha / Thai Royal edition",
+      "url": "https://raw.githubusercontent.com/jorgecaa/tipitaka.rte/a8903ac76dcab9d0c643f0e9d508b98631621338/Canonical/15-Samyutta-1.txt",
+      "commit": "a8903ac76dcab9d0c643f0e9d508b98631621338",
+      "commit_date": "2026-08-06T16:01:27-04:00",
+      "sha256": "852231817111288d79404c003c29171e9c4355723e37360f7769096167533d21",
+      "dest": "data/raw/Canonical/15-Samyutta-1.txt",
+      "locator": "15-Samyutta-1.txt, SN I volume",
+      "license": "Unlicense / public domain"
+    },
+    {
+      "id": "bjt",
+      "edition": "bjt",
+      "siglum": "Cᵉ",
+      "name": "Buddha Jayanti (Sinhalese)",
+      "url": "https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/48993aad79dad496a0537dd2be70eff4b033d3e8/public/static/text/sn-1.json",
+      "commit": "48993aad79dad496a0537dd2be70eff4b033d3e8",
+      "commit_date": "2026-11-26T10:00:33Z",
+      "sha256": "66fb9d064db85ab8d0cdfff0b3e6c91cf790141ee34b9666cb19490513233957",
+      "derived_sha256": "2f11d1df63161563f04562099b7c8a263590a0867bdaa390997f9d1fead0df7a",
+      "derived_dest": "data/raw/bjt-roman/sn-1.json",
+      "locator": "sn-1, SN I volume",
+      "license": "CC BY-ND 4.0 (Buddha Jayanti Pali Text, tipitaka.lk); read and transliterated without modifying the original"
+    },
+    {
+      "id": "gretil",
+      "edition": "pts",
+      "siglum": "Eᵉ",
+      "name": "PTS / GRETIL",
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/2_pali.zip",
+      "sha256": "c334e2718a6a19a0222fab431494c19164bdbb71a3dbe6744675b4d0f502897f",
+      "archive_member": "2_pali/1_tipit/2_sut/3_samyu/samyu1ou.htm",
+      "member_sha256": "b095ddae22856c798e784dc5ed52d2263b9d40017928df85ce60f2c71f294b8a",
+      "dest": "data/raw/gretil/Pali Text Society Edition (Ee)/2_sut/3_samyu/samyu1ou.htm",
+      "locator": "S I, PTS pages",
+      "license": "CC BY-SA 4.0 (Pali Text Society and Dhammakaya Foundation)"
+    },
+    {
+      "id": "ms",
+      "edition": "ms",
+      "siglum": "Mᵉ",
+      "name": "Mahāsaṅgīti (SuttaCentral)",
+      "commit": "f6d46478c00fe266557f4520d0ca6cf3af7a9f05",
+      "commit_date": "2026-12-01T15:18:41Z",
+      "manifest": "data/manifests/ms-sn1.sha256",
+      "sha256": "0711c3c51a0685fea8ae2ff924255b5cc55c11039d6ab41606b0bab54978e887",
+      "dest_root": "data/raw/ms-pli",
+      "locator": "sn1.*, segments",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "ke",
+      "edition": "ke",
+      "siglum": "Kᵉ",
+      "name": "Cambodian (Kambūja)",
+      "local": "data/local/khmer/29-sn1.txt",
+      "sha256": "c5abe2ee5bd8e79d882bfffecce91c35f1a020ef0c229708428ed6a11e8d9a5d",
+      "dest": "data/raw/khmer/Canonical/29-sn1.txt",
+      "locator": "29-sn1.txt; 30-sn2.txt, SN I volume",
+      "license": "Free distribution; Taipei group (Cambodian Edition). No charge."
+    },
+    {
+      "id": "bjt3",
+      "edition": "bjt",
+      "siglum": "Cᵉ",
+      "name": "Buddha Jayanti (Sinhalese)",
+      "url": "https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/48993aad79dad496a0537dd2be70eff4b033d3e8/public/static/text/sn-1-3.json",
+      "commit": "48993aad79dad496a0537dd2be70eff4b033d3e8",
+      "commit_date": "2026-11-26T10:00:33Z",
+      "sha256": "87329902115bf4a0c2fdc8c6013291f10f8cbbfd2b05b4b5353cd04b7abce226",
+      "derived_sha256": "c43fa14bc3b87bef98e1ccf598a46179aad16f993146ad8ef9098cbe110ccb8b",
+      "derived_dest": "data/raw/bjt-roman/sn-1-3.json",
+      "locator": "sn-1-3, SN I volume",
+      "license": "CC BY-ND 4.0 (Buddha Jayanti Pali Text, tipitaka.lk); read and transliterated without modifying the original"
+    },
+    {
+      "id": "bjt7",
+      "edition": "bjt",
+      "siglum": "Cᵉ",
+      "name": "Buddha Jayanti (Sinhalese)",
+      "url": "https://raw.githubusercontent.com/pathnirvana/tipitaka.lk/48993aad79dad496a0537dd2be70eff4b033d3e8/public/static/text/sn-1-7.json",
+      "commit": "48993aad79dad496a0537dd2be70eff4b033d3e8",
+      "commit_date": "2026-11-26T10:00:33Z",
+      "sha256": "0bf33ff7dd3aa658af4f8c920bcad365d0a0616fe6ce09cdbb4dacc449b92f5b",
+      "derived_sha256": "d4ef41bdbc42e241e853b04fe3fed1e9c07ef8d40182e586fe9e4f41ddb2445f",
+      "derived_dest": "data/raw/bjt-roman/sn-1-7.json",
+      "locator": "sn-1-7, SN I volume",
+      "license": "CC BY-ND 4.0 (Buddha Jayanti Pali Text, tipitaka.lk); read and transliterated without modifying the original"
+    }
+  ],
+  "support": [
+    {
+      "local": "data/local/khmer/ke-volumes.json",
+      "dest": "data/raw/khmer/ke-volumes.json",
+      "sha256": "771c7f869fac4ada5fa90aabb506e099faa0a8b2b5835fbfbed5b03dca4af2fd"
+    },
+    {
+      "local": "data/local/khmer/ke-headers.json",
+      "dest": "data/raw/khmer/ke-headers.json",
+      "sha256": "0a56e5a94bc2b7f6bbf27476df44339437fab8c6faf2338cf09d8a1c529f4dfc"
+    },
+    {
+      "local": "data/local/khmer/ke-page-basis.json",
+      "dest": "data/raw/khmer/ke-page-basis.json",
+      "sha256": "33987ca8ad36bef97b66004c81a5f4da8a78f0ecba5fdcd322df2987cde2c50d"
+    },
+    {
+      "local": "data/local/khmer/30-sn2.txt",
+      "dest": "data/raw/khmer/Canonical/30-sn2.txt",
+      "sha256": "63d97105299e1c3beef720cae45e94c0ebd91c4d17bbe648fcd97aafcac67951"
+    }
+  ]
+}

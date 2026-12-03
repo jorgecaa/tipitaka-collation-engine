@@ -1,0 +1,816 @@
+{
+ "que_es": "Las lecturas de la PTS del XML con una palabra de forma imposible (`morfologia`: `no_pali`, sin atestiguar en ningún corpus). Se recorren en la herramienta de revisión; lo que se responde va a `decisiones.json` («omitir», «mantener», «dudoso») y no cambia nada más. Hecho por `errata/lecturas_imposibles.py`.",
+ "hecho": "2026-10-15T10:26:41",
+ "casos": [
+  {
+   "archivo": "s0403m3.mul.xml",
+   "unidad": "AN 7.83",
+   "nota_n": 4,
+   "volumen": "AN IV",
+   "pagina": 143,
+   "forma": "ekaṃsen",
+   "marcadas": [
+    "ekaṃsen"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ ekaṃsen",
+   "nota": "Eᵉ ekaṃsen",
+   "id": "AN 7.83#4#ekaṃsen"
+  },
+  {
+   "archivo": "s0203m.mul.xml",
+   "unidad": "MN 106",
+   "nota_n": 1,
+   "volumen": "MN II",
+   "pagina": 261,
+   "forma": "kammassadhamman",
+   "marcadas": [
+    "kammassadhamman"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ kammassadhamman",
+   "nota": "Cᵉ kammāsadammaṃ; Eᵉ kammassadhamman",
+   "id": "MN 106#1#kammassadhamman"
+  },
+  {
+   "archivo": "s0301m.mul.xml",
+   "unidad": "SN 2.8",
+   "nota_n": 3,
+   "volumen": "SN I",
+   "pagina": 49,
+   "forma": "kayirath",
+   "marcadas": [
+    "kayirath"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ kayirath enaṃ",
+   "nota": "Eᵉ kayirath enaṃ",
+   "id": "SN 2.8#3#kayirath"
+  },
+  {
+   "archivo": "s0101m.mul.xml",
+   "unidad": "DN 2",
+   "nota_n": 27,
+   "volumen": "DN I",
+   "pagina": 51,
+   "forma": "kañcid",
+   "marcadas": [
+    "kañcid"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ kañcid eva",
+   "nota": "Eᵉ kañcid eva",
+   "id": "DN 2#27#kañcid"
+  },
+  {
+   "archivo": "s0101m.mul.xml",
+   "unidad": "DN 3",
+   "nota_n": 197,
+   "volumen": "DN I",
+   "pagina": 103,
+   "forma": "kañcid",
+   "marcadas": [
+    "kañcid"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ kañcid eva",
+   "nota": "Eᵉ kañcid eva",
+   "id": "DN 3#197#kañcid"
+  },
+  {
+   "archivo": "s0203m.mul.xml",
+   "unidad": "MN 101",
+   "nota_n": 87,
+   "volumen": "MN II",
+   "pagina": 219,
+   "forma": "kir",
+   "marcadas": [
+    "kir"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ kir",
+   "nota": "Eᵉ kir",
+   "id": "MN 101#87#kir"
+  },
+  {
+   "archivo": "s0203m.mul.xml",
+   "unidad": "MN 101",
+   "nota_n": 118,
+   "volumen": "MN II",
+   "pagina": 221,
+   "forma": "kir",
+   "marcadas": [
+    "kir"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ kir",
+   "nota": "Eᵉ kir",
+   "id": "MN 101#118#kir"
+  },
+  {
+   "archivo": "s0101m.mul.xml",
+   "unidad": "DN 3",
+   "nota_n": 134,
+   "volumen": "DN I",
+   "pagina": 98,
+   "forma": "kismicid",
+   "marcadas": [
+    "kismicid"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ kismicid eva throughout",
+   "nota": "Cᵉ kismicideva throughout; Eᵉ kismicid eva throughout",
+   "id": "DN 3#134#kismicid"
+  },
+  {
+   "archivo": "s0203m.mul.xml",
+   "unidad": "MN 130",
+   "nota_n": 22,
+   "volumen": "MN III",
+   "pagina": 182,
+   "forma": "pañcavidhābandhanan",
+   "marcadas": [
+    "pañcavidhābandhanan"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ pañcavidhābandhanan",
+   "nota": "Eᵉ pañcavidhābandhanan",
+   "id": "MN 130#22#pañcavidhābandhanan"
+  },
+  {
+   "archivo": "s0402m3.mul.xml",
+   "unidad": "AN 4.177",
+   "nota_n": 2,
+   "volumen": "AN II",
+   "pagina": 164,
+   "forma": "paṭhavīdhātur",
+   "marcadas": [
+    "paṭhavīdhātur"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ paṭhavīdhātū paṭhavīdhātur evesā",
+   "nota": "pathavīdhātu pathavīdhāturevesā] Eᵉ paṭhavīdhātū paṭhavīdhātur evesā; Sᵉ paṭhavīdhātu paṭhavīdhātudevesā",
+   "id": "AN 4.177#2#paṭhavīdhātur"
+  },
+  {
+   "archivo": "s0303m.mul.xml",
+   "unidad": "SN 22.62",
+   "nota_n": 16,
+   "volumen": "SN III",
+   "pagina": 72,
+   "forma": "saṃkīyant",
+   "marcadas": [
+    "saṃkīyant"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ saṃkīyant",
+   "nota": "Eᵉ saṃkīyant",
+   "id": "SN 22.62#16#saṃkīyant"
+  },
+  {
+   "archivo": "s0101m.mul.xml",
+   "unidad": "DN 1",
+   "nota_n": 110,
+   "volumen": "DN I",
+   "pagina": 11,
+   "forma": "sir",
+   "marcadas": [
+    "sir"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ sir avhāyanaṃ",
+   "nota": "Cᵉ sirivhānaṃ; Eᵉ sir avhāyanaṃ; Sᵉ sirīvhāyanaṃ",
+   "id": "DN 1#110#sir"
+  },
+  {
+   "archivo": "s0101m.mul.xml",
+   "unidad": "DN 2",
+   "nota_n": 268,
+   "volumen": "DN I",
+   "pagina": 69,
+   "forma": "sir",
+   "marcadas": [
+    "sir"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ sir avhāyanaṃ",
+   "nota": "Cᵉ sirivhānaṃ; Eᵉ sir avhāyanaṃ",
+   "id": "DN 2#268#sir"
+  },
+  {
+   "archivo": "s0203m.mul.xml",
+   "unidad": "MN 144",
+   "nota_n": 30,
+   "volumen": "MN III",
+   "pagina": 266,
+   "forma": "tasmātih",
+   "marcadas": [
+    "tasmātih"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ tasmātih",
+   "nota": "Eᵉ tasmātih",
+   "id": "MN 144#30#tasmātih"
+  },
+  {
+   "archivo": "s0203m.mul.xml",
+   "unidad": "MN 120",
+   "nota_n": 9,
+   "volumen": "MN III",
+   "pagina": 100,
+   "forma": "tatr",
+   "marcadas": [
+    "tatr"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ tatr uppattiyā",
+   "nota": "Cᵉ tatrūpapattiyā; Eᵉ tatr uppattiyā",
+   "id": "MN 120#9#tatr"
+  },
+  {
+   "archivo": "s0305m.mul.xml",
+   "unidad": "SN 51.20",
+   "nota_n": 30,
+   "volumen": "SN V",
+   "pagina": 279,
+   "forma": "vivaṭen",
+   "marcadas": [
+    "vivaṭen"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ vivaṭen",
+   "nota": "Eᵉ vivaṭen",
+   "id": "SN 51.20#30#vivaṭen"
+  },
+  {
+   "archivo": "s0203m.mul.xml",
+   "unidad": "MN 138",
+   "nota_n": 30,
+   "volumen": "MN III",
+   "pagina": 226,
+   "forma": "vivicc",
+   "marcadas": [
+    "vivicc"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ vivicc",
+   "nota": "Eᵉ vivicc",
+   "id": "MN 138#30#vivicc"
+  },
+  {
+   "archivo": "s0404m2.mul.xml",
+   "unidad": "AN 9.42",
+   "nota_n": 10,
+   "volumen": "AN IV",
+   "pagina": 449,
+   "forma": "viviccev",
+   "marcadas": [
+    "viviccev"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ viviccev",
+   "nota": "Eᵉ viviccev",
+   "id": "AN 9.42#10#viviccev"
+  },
+  {
+   "archivo": "s0302m.mul.xml",
+   "unidad": "SN 12.63",
+   "nota_n": 28,
+   "volumen": "SN II",
+   "pagina": 99,
+   "forma": "yaññad",
+   "marcadas": [
+    "yaññad"
+   ],
+   "como_es": "acaba en consonante",
+   "lectura": "Eᵉ yaññad eva",
+   "nota": "yaṃ yadeva] Eᵉ yaññad eva",
+   "id": "SN 12.63#28#yaññad"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.46",
+   "nota_n": 31,
+   "volumen": "AN IV",
+   "pagina": 266,
+   "forma": "bhojaniyañ",
+   "marcadas": [
+    "bhojaniyañ"
+   ],
+   "como_es": "acaba en ñ o ṅ",
+   "lectura": "Eᵉ khādaniyaṃ bhojaniyañ cassa",
+   "nota": "khādanīyaṃ bhojanīyañcassa] Eᵉ khādaniyaṃ bhojaniyañ cassa",
+   "id": "AN 8.46#31#bhojaniyañ"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.48",
+   "nota_n": 3,
+   "volumen": "AN IV",
+   "pagina": 268,
+   "forma": "bhojaniyañ",
+   "marcadas": [
+    "bhojaniyañ"
+   ],
+   "como_es": "acaba en ñ o ṅ",
+   "lectura": "Eᵉ khādaniyaṃ bhojaniyañ cassa",
+   "nota": "khādanīyaṃ bhojanīyañcassa] Eᵉ khādaniyaṃ bhojaniyañ cassa",
+   "id": "AN 8.48#3#bhojaniyañ"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.49",
+   "nota_n": 8,
+   "volumen": "AN IV",
+   "pagina": 270,
+   "forma": "bhojaniyañ",
+   "marcadas": [
+    "bhojaniyañ"
+   ],
+   "como_es": "acaba en ñ o ṅ",
+   "lectura": "Eᵉ khādaniyaṃ bhojaniyañ cassa",
+   "nota": "khādanīyaṃ bhojanīyañcassa] Eᵉ khādaniyaṃ bhojaniyañ cassa",
+   "id": "AN 8.49#8#bhojaniyañ"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.60",
+   "nota_n": 3,
+   "volumen": "AN IV",
+   "pagina": 293,
+   "forma": "dīghajānuñ",
+   "marcadas": [
+    "dīghajānuñ"
+   ],
+   "como_es": "acaba en ñ o ṅ",
+   "lectura": "Eᵉ dīghajānuñ",
+   "nota": "Eᵉ dīghajānuñ",
+   "id": "AN 8.60#3#dīghajānuñ"
+  },
+  {
+   "archivo": "s0302m.mul.xml",
+   "unidad": "SN 12.67",
+   "nota_n": 41,
+   "volumen": "SN II",
+   "pagina": 115,
+   "forma": "saṅkhārāṇañ",
+   "marcadas": [
+    "saṅkhārāṇañ"
+   ],
+   "como_es": "acaba en ñ o ṅ",
+   "lectura": "Eᵉ saṅkhārāṇañ",
+   "nota": "Eᵉ saṅkhārāṇañ",
+   "id": "SN 12.67#41#saṅkhārāṇañ"
+  },
+  {
+   "archivo": "s0403m3.mul.xml",
+   "unidad": "AN 7.54",
+   "nota_n": 4,
+   "volumen": "AN IV",
+   "pagina": 68,
+   "forma": "cchambhati",
+   "marcadas": [
+    "cchambhati"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ cchambhati throughout",
+   "nota": "Eᵉ cchambhati throughout",
+   "id": "AN 7.54#4#cchambhati"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.16",
+   "nota_n": 5,
+   "volumen": "AN IV",
+   "pagina": 196,
+   "forma": "cchādeti",
+   "marcadas": [
+    "cchādeti"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ cchādeti",
+   "nota": "Eᵉ cchādeti; Sᵉ hāpeti",
+   "id": "AN 8.16#5#cchādeti"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.61",
+   "nota_n": 9,
+   "volumen": "AN IV",
+   "pagina": 295,
+   "forma": "ppamajjati",
+   "marcadas": [
+    "ppamajjati"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppamajjati",
+   "nota": "Eᵉ ppamajjati",
+   "id": "AN 8.61#9#ppamajjati"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.61",
+   "nota_n": 14,
+   "volumen": "AN IV",
+   "pagina": 295,
+   "forma": "ppamajjati",
+   "marcadas": [
+    "ppamajjati"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppamajjati",
+   "nota": "Eᵉ ppamajjati",
+   "id": "AN 8.61#14#ppamajjati"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.77",
+   "nota_n": 12,
+   "volumen": "AN IV",
+   "pagina": 327,
+   "forma": "ppamajjati",
+   "marcadas": [
+    "ppamajjati"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppamajjati",
+   "nota": "Eᵉ ppamajjati",
+   "id": "AN 8.77#12#ppamajjati"
+  },
+  {
+   "archivo": "s0404m1.mul.xml",
+   "unidad": "AN 8.77",
+   "nota_n": 18,
+   "volumen": "AN IV",
+   "pagina": 327,
+   "forma": "ppamajjati",
+   "marcadas": [
+    "ppamajjati"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppamajjati",
+   "nota": "Eᵉ ppamajjati",
+   "id": "AN 8.77#18#ppamajjati"
+  },
+  {
+   "archivo": "s0403m1.mul.xml",
+   "unidad": "AN 5.142",
+   "nota_n": 7,
+   "volumen": "AN III",
+   "pagina": 166,
+   "forma": "ppavaḍḍhanti",
+   "marcadas": [
+    "ppavaḍḍhanti"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppavaḍḍhanti",
+   "nota": "Eᵉ ppavaḍḍhanti",
+   "id": "AN 5.142#7#ppavaḍḍhanti"
+  },
+  {
+   "archivo": "s0403m1.mul.xml",
+   "unidad": "AN 5.142",
+   "nota_n": 9,
+   "volumen": "AN III",
+   "pagina": 167,
+   "forma": "ppavaḍḍhanti",
+   "marcadas": [
+    "ppavaḍḍhanti"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppavaḍḍhanti",
+   "nota": "Eᵉ ppavaḍḍhanti",
+   "id": "AN 5.142#9#ppavaḍḍhanti"
+  },
+  {
+   "archivo": "s0404m3.mul.xml",
+   "unidad": "AN 10.96",
+   "nota_n": 26,
+   "volumen": "AN V",
+   "pagina": 198,
+   "forma": "ppaṭibhāseyya",
+   "marcadas": [
+    "ppaṭibhāseyya"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ na ppaṭibhāseyya",
+   "nota": "Cᵉ Sᵉ nappaṭibhāseyya; Eᵉ na ppaṭibhāseyya",
+   "id": "AN 10.96#26#ppaṭibhāseyya"
+  },
+  {
+   "archivo": "s0404m3.mul.xml",
+   "unidad": "AN 10.27",
+   "nota_n": 20,
+   "volumen": "AN V",
+   "pagina": 50,
+   "forma": "ppaṭikkosimha",
+   "marcadas": [
+    "ppaṭikkosimha"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ abhinandimha na ppaṭikkosimha",
+   "nota": "abhinandimhā nappaṭikkosimhā] Cᵉ abhinandimha na paṭikkosimha; Eᵉ abhinandimha na ppaṭikkosimha",
+   "id": "AN 10.27#20#ppaṭikkosimha"
+  },
+  {
+   "archivo": "s0404m4.mul.xml",
+   "unidad": "AN 11.17",
+   "nota_n": 12,
+   "volumen": "AN V",
+   "pagina": 348,
+   "forma": "ppaṭipajjati",
+   "marcadas": [
+    "ppaṭipajjati"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppaṭipajjati",
+   "nota": "Eᵉ ppaṭipajjati",
+   "id": "AN 11.17#12#ppaṭipajjati"
+  },
+  {
+   "archivo": "s0404m4.mul.xml",
+   "unidad": "AN 11.17",
+   "nota_n": 14,
+   "volumen": "AN V",
+   "pagina": 349,
+   "forma": "ppaṭipajjati",
+   "marcadas": [
+    "ppaṭipajjati"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppaṭipajjati",
+   "nota": "Eᵉ ppaṭipajjati",
+   "id": "AN 11.17#14#ppaṭipajjati"
+  },
+  {
+   "archivo": "s0404m4.mul.xml",
+   "unidad": "AN 11.17",
+   "nota_n": 18,
+   "volumen": "AN V",
+   "pagina": 349,
+   "forma": "ppaṭivinodenti",
+   "marcadas": [
+    "ppaṭivinodenti"
+   ],
+   "como_es": "empieza con consonante doble",
+   "lectura": "Eᵉ ppaṭivinodenti",
+   "nota": "Eᵉ ppaṭivinodenti",
+   "id": "AN 11.17#18#ppaṭivinodenti"
+  },
+  {
+   "archivo": "s0303m.mul.xml",
+   "unidad": "SN 22.53",
+   "nota_n": 12,
+   "volumen": "SN III",
+   "pagina": 53,
+   "forma": "anabhisaṅsaṅkhacca",
+   "marcadas": [
+    "anabhisaṅsaṅkhacca"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ anabhisaṅsaṅkhacca vimuttam",
+   "nota": "Eᵉ anabhisaṅsaṅkhacca vimuttam",
+   "id": "SN 22.53#12#anabhisaṅsaṅkhacca"
+  },
+  {
+   "archivo": "s0304m.mul.xml",
+   "unidad": "SN 43.12",
+   "nota_n": 13,
+   "volumen": "SN IV",
+   "pagina": 362,
+   "forma": "asankhatagami",
+   "marcadas": [
+    "asankhatagami"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ asankhatagami maggo",
+   "nota": "Cᵉ asaṅkhatagāmīmaggo; Eᵉ asankhatagami maggo",
+   "id": "SN 43.12#13#asankhatagami"
+  },
+  {
+   "archivo": "s0302m.mul.xml",
+   "unidad": "SN 12.67",
+   "nota_n": 10,
+   "volumen": "SN II",
+   "pagina": 113,
+   "forma": "asayamkāraṃ",
+   "marcadas": [
+    "asayamkāraṃ"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ asayamkāram aparaṃkāram",
+   "nota": "asayaṃkāraṃ aparaṃkāraṃ] Eᵉ asayamkāram aparaṃkāram",
+   "id": "SN 12.67#10#asayamkāraṃ"
+  },
+  {
+   "archivo": "s0102m.mul.xml",
+   "unidad": "DN 16",
+   "nota_n": 189,
+   "volumen": "DN II",
+   "pagina": 92,
+   "forma": "avinipātadhaṃṃā",
+   "marcadas": [
+    "avinipātadhaṃṃā"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ avinipātadhaṃṃā",
+   "nota": "Eᵉ avinipātadhaṃṃā",
+   "id": "DN 16#189#avinipātadhaṃṃā"
+  },
+  {
+   "archivo": "s0302m.mul.xml",
+   "unidad": "SN 19.21",
+   "nota_n": 13,
+   "volumen": "SN II",
+   "pagina": 262,
+   "forma": "duṭṭhabrāhmaṅo",
+   "marcadas": [
+    "duṭṭhabrāhmaṅo"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ duṭṭhabrāhmaṅo",
+   "nota": "Cᵉ duṭṭhasamaṇabrāhmaṇo; Eᵉ duṭṭhabrāhmaṅo",
+   "id": "SN 19.21#13#duṭṭhabrāhmaṅo"
+  },
+  {
+   "archivo": "s0305m.mul.xml",
+   "unidad": "SN 47.26",
+   "nota_n": 2,
+   "volumen": "SN V",
+   "pagina": 174,
+   "forma": "kanṭakīvane",
+   "marcadas": [
+    "kanṭakīvane"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ kanṭakīvane",
+   "nota": "Cᵉ Sᵉ kaṇṭakīvane; Eᵉ kanṭakīvane",
+   "id": "SN 47.26#2#kanṭakīvane"
+  },
+  {
+   "archivo": "s0203m.mul.xml",
+   "unidad": "MN 102",
+   "nota_n": 36,
+   "volumen": "MN II",
+   "pagina": 230,
+   "forma": "kiñtīti",
+   "marcadas": [
+    "kiñtīti"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ kiñtīti",
+   "nota": "Cᵉ kiñciti; Eᵉ kiñtīti",
+   "id": "MN 102#36#kiñtīti"
+  },
+  {
+   "archivo": "s0301m.mul.xml",
+   "unidad": "SN 3.19",
+   "nota_n": 45,
+   "volumen": "SN I",
+   "pagina": 91,
+   "forma": "nātīsanghaṃ",
+   "marcadas": [
+    "nātīsanghaṃ"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ nātīsanghaṃ",
+   "nota": "Eᵉ nātīsanghaṃ",
+   "id": "SN 3.19#45#nātīsanghaṃ"
+  },
+  {
+   "archivo": "s0201m.mul.xml",
+   "unidad": "MN 45",
+   "nota_n": 9,
+   "volumen": "MN I",
+   "pagina": 306,
+   "forma": "osadhitiṇavanaspatisu",
+   "marcadas": [
+    "osadhitiṇavanaspatisu"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ osadhitiṇavanaspatisu throughout",
+   "nota": "Cᵉ osadhitiṇavanaspatīsu; Eᵉ osadhitiṇavanaspatisu throughout",
+   "id": "MN 45#9#osadhitiṇavanaspatisu"
+  },
+  {
+   "archivo": "s0302m.mul.xml",
+   "unidad": "SN 12.18",
+   "nota_n": 5,
+   "volumen": "SN II",
+   "pagina": 22,
+   "forma": "paramkataṃ",
+   "marcadas": [
+    "paramkataṃ"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ gotamā paramkataṃ",
+   "nota": "gotama paraṃkataṃ] Eᵉ gotamā paramkataṃ",
+   "id": "SN 12.18#5#paramkataṃ"
+  },
+  {
+   "archivo": "s0304m.mul.xml",
+   "unidad": "SN 42.8",
+   "nota_n": 41,
+   "volumen": "SN IV",
+   "pagina": 321,
+   "forma": "patisankāya",
+   "marcadas": [
+    "patisankāya"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ patisankāya",
+   "nota": "Eᵉ patisankāya",
+   "id": "SN 42.8#41#patisankāya"
+  },
+  {
+   "archivo": "s0404m2.mul.xml",
+   "unidad": "AN 9.26",
+   "nota_n": 13,
+   "volumen": "AN IV",
+   "pagina": 405,
+   "forma": "samkampeyya",
+   "marcadas": [
+    "samkampeyya"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ kampeyya na samkampeyya",
+   "nota": "Eᵉ kampeyya na samkampeyya; Sᵉ saṃkampeyya na sampakampeyya",
+   "id": "AN 9.26#13#samkampeyya"
+  },
+  {
+   "archivo": "s0304m.mul.xml",
+   "unidad": "SN 44.6",
+   "nota_n": 12,
+   "volumen": "SN IV",
+   "pagina": 389,
+   "forma": "sankhārarāmassa",
+   "marcadas": [
+    "sankhārarāmassa"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ sankhārarāmassa",
+   "nota": "Eᵉ sankhārarāmassa",
+   "id": "SN 44.6#12#sankhārarāmassa"
+  },
+  {
+   "archivo": "s0304m.mul.xml",
+   "unidad": "SN 44.5",
+   "nota_n": 5,
+   "volumen": "SN IV",
+   "pagina": 387,
+   "forma": "sankāresu",
+   "marcadas": [
+    "sankāresu"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ sankāresu",
+   "nota": "Eᵉ sankāresu",
+   "id": "SN 44.5#5#sankāresu"
+  },
+  {
+   "archivo": "s0102m.mul.xml",
+   "unidad": "DN 14",
+   "nota_n": 298,
+   "volumen": "DN II",
+   "pagina": 37,
+   "forma": "taṅhakkhayo",
+   "marcadas": [
+    "taṅhakkhayo"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ taṅhakkhayo",
+   "nota": "Cᵉ Sᵉ taṇhakkhayo; Eᵉ taṅhakkhayo",
+   "id": "DN 14#298#taṅhakkhayo"
+  },
+  {
+   "archivo": "s0304m.mul.xml",
+   "unidad": "SN 40.10",
+   "nota_n": 35,
+   "volumen": "SN IV",
+   "pagina": 278,
+   "forma": "tenupasankami",
+   "marcadas": [
+    "tenupasankami"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ moggalāno tenupasankami",
+   "nota": "mahāmoggallāno tenupasaṅkami] Eᵉ moggalāno tenupasankami",
+   "id": "SN 40.10#35#tenupasankami"
+  },
+  {
+   "archivo": "s0101m.mul.xml",
+   "unidad": "DN 11",
+   "nota_n": 88,
+   "volumen": "DN I",
+   "pagina": 216,
+   "forma": "tāvatiṅsā",
+   "marcadas": [
+    "tāvatiṅsā"
+   ],
+   "como_es": "otra forma",
+   "lectura": "Eᵉ kevaddha tāvatiṅsā",
+   "nota": "kevaṭṭa tāvatiṃsā] Eᵉ kevaddha tāvatiṅsā",
+   "id": "DN 11#88#tāvatiṅsā"
+  }
+ ]
+}

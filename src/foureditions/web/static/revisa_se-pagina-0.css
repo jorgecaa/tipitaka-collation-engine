@@ -1,0 +1,32 @@
+
+:root{--f:#f6f5f1;--t:#1d1d1d;--g:#6b6b6b;--l:#d8d6cf;--verde:#bfe8b0;--verdeb:#4c9a3a;--rojo:#c0392b;--azul:#0b5a8a;--naranja:#b0570c}
+*{box-sizing:border-box} body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--l);padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:19px;margin:0} .gris{color:var(--g)} a{color:var(--azul)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #bbb;background:#fff;padding:8px 14px}
+button:hover{background:#f0f0f0} button.grande{font-size:17px;padding:12px 20px;font-weight:600}
+button.si{background:var(--verdeb);color:#fff;border-color:var(--verdeb)} button.si:hover{background:#3f8430}
+button.no{background:#fff;color:var(--rojo);border-color:var(--rojo)} button.duda{color:#6b5a00;border-color:#b59d1a}
+#guia{background:#fffbe6;border:1px solid #eadf9f;border-radius:8px;padding:10px 14px;margin:12px 18px}
+#estado{margin:0 18px 6px;font-size:15px}
+#capa{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;padding:0 18px}
+.caja{background:#fff;border:1px solid var(--l);border-radius:10px;padding:12px 14px;min-width:0}
+.caja h2{font-size:15px;margin:0 0 8px;color:var(--g);font-weight:600}
+.pali{font:18px/1.7 "Gentium Plus","Charis SIL",Georgia,serif}
+.pali b{color:var(--azul);font-weight:400} .pali b.propia{color:#fff;background:var(--naranja);border-radius:4px;padding:0 3px}
+#vri{max-height:66vh;overflow:auto}
+#se{max-height:66vh;overflow:auto;user-select:none;cursor:crosshair;position:relative}
+.ln{display:flex;gap:10px;border-left:5px solid transparent;padding:1px 6px 1px 4px;border-radius:3px}
+.ln:hover{background:#eef4fb}
+.ln .n{color:var(--g);min-width:3.6em;text-align:right;font:13px/2 system-ui}
+.ln.ind{border-left-color:var(--rojo)}
+.ln.sel{background:var(--verde)} .ln.sel:hover{background:#aee09c}
+.ln.ini{box-shadow:inset 0 3px 0 var(--verdeb)} .ln.fin{box-shadow:inset 0 -3px 0 var(--verdeb)}
+.ln.ini.fin{box-shadow:inset 0 3px 0 var(--verdeb),inset 0 -3px 0 var(--verdeb)}
+#acciones{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 18px}
+#chequeo{list-style:none;margin:8px 0 0;padding:0;font-size:15px} #chequeo li{margin:2px 0}
+.ok{color:var(--verdeb);font-weight:600} .mal{color:var(--rojo);font-weight:600}
+.leyenda span{display:inline-block;padding:0 8px;border-radius:4px;margin-right:6px}
+#nota{width:22em;padding:6px} #ayuda{font-size:13px}
+kbd{border:1px solid #bbb;border-radius:3px;padding:0 4px;font-size:12px;background:#f4f4f4}
+@media(max-width:1000px){#capa{grid-template-columns:1fr}}

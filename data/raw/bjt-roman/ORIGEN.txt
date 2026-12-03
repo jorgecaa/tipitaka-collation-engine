@@ -1,0 +1,1 @@
+github.com/pathnirvana/tipitaka.lk, public/static/text, commit 48993aad79dad496a0537dd2be70eff4b033d3e8 2026-11-26 15:30:33 +0530 Nettippakaraṇa, Peṭakopadesa (BJT source): typed Pāḷi corrected from the print, CST and the BJT Sinhala

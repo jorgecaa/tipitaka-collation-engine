@@ -1,0 +1,377 @@
+{
+    "මඡසං": [
+        "මරම්මඡට්ඨසඞගීතිපිටක පොත්ථකං",
+        14683,
+        "Burmese Chaṭṭhasaṅgāyana (Sixth Council) edition"
+    ],
+    "PTS": [
+        "Pali Text Society Edition",
+        4810,
+        "Pali Text Society (PTS) edition"
+    ],
+    "ස්‍යා": [
+        "ස්‍යාම (තායි) අක්ඛර මුද්දිත පොත්ථකං",
+        6579,
+        "Siamese (Thai) script printed edition"
+    ],
+    "ස්‍යා.පා": [
+        "ස්‍යාම (තායි) අක්ඛර මුද්දිත පාරාජිකාපාළි",
+        9,
+        "Siamese (Thai) printed edition, Pārājika-pāḷi"
+    ],
+    "සී": [
+        "සීහළක්ඛර තාලපණ්ණපොත්ථකං",
+        307,
+        "Sinhalese-script palm-leaf manuscript"
+    ],
+    "සී.මොප": [
+        "මොල්ලිගොඩ - පවචනොදය පොත්ථකාලය - තාලපණ්ණපොත්ථකං",
+        145,
+        "Palm-leaf MS, Pravacanodaya Library, Molligoda"
+    ],
+    "සී.පැවි": [
+        "‘පැල්මඩුල්ල’ මහාවිහාර - සීහළ තාලපණ්ණපොත්ථකං",
+        490,
+        "Sinhalese palm-leaf MS, Mahāvihāra, Pelmadulla"
+    ],
+    "සී.පවි": [
+        "‘ගාල්ල’ පරමානන්ද විහාර - සීහළ තාලපණ්ණපොත්ථකං",
+        487,
+        "Sinhalese palm-leaf MS, Paramānanda Vihāra, Galle"
+    ],
+    "සී.පාසි": [
+        "‘පානදුර - වලාන’ සිරි සිද්ධත්ථාරාම පොත්ථකාලය - තාලපණ්ණපොත්ථකං",
+        78,
+        "Palm-leaf MS, Siri Siddhatthārāma Library, Panadura–Walana"
+    ],
+    "සී.කඩ": [
+        "‘කඩවැද්දුව’ පුරාණ විහාර - තාලපණ්ණපොත්ථකං",
+        0,
+        "Palm-leaf MS, Purāṇa Vihāra, Kadawedduwa"
+    ],
+    "සී.අවි": [
+        "‘අම්බලන්ගොඩ’ - මහාවිහාර - තාලපණ්ණපොත්ථකං",
+        201,
+        "Palm-leaf MS, Mahāvihāra, Ambalangoda"
+    ],
+    "සී.ජවි": [
+        "‘හික්කඩු’ - ජනනන්දාරාම විහාර - තාලපණ්ණපොත්ථකං",
+        128,
+        "Palm-leaf MS, Jananandārāma Vihāra, Hikkaduwa"
+    ],
+    "සී.තොවි": [
+        "‘තොටගමු’ - මහාවිහාර - තාලපණ්ණපොත්ථකං",
+        200,
+        "Palm-leaf MS, Mahāvihāra, Totagamuwa"
+    ],
+    "සී.විවි": [
+        "විදුරුපොල විහාරෙ තාලපණ්ණපොත්ථකං",
+        421,
+        "Palm-leaf MS, Vidurupola Vihāra"
+    ],
+    "සී.විපි": [
+        "විද්‍යාලඞ්කාර පිරිවෙන තාලපණ්ණපොත්ථකං",
+        419,
+        "Palm-leaf MS, Vidyālaṅkāra Pirivena"
+    ],
+    "සී.පන": [
+        "පනලිය විහාරෙ තාලපණ්ණපොත්ථකං",
+        246,
+        "Palm-leaf MS, Panaliya Vihāra"
+    ],
+    "සී.වට්": [
+        "වට්ටාරම විහාරෙ තාලපණ්ණපොත්ථකං",
+        453,
+        "Palm-leaf MS, Vaṭṭārama Vihāra"
+    ],
+    "සී.කයි": [
+        "කයිකාවල විහාරෙ තාලපණ්ණපොත්ථකං",
+        293,
+        "Palm-leaf MS, Kayikāvala Vihāra"
+    ],
+    "සී.සෙලු": [
+        "සෙලුත්තරාරාම තාලපණ්ණපොත්ථකං",
+        373,
+        "Palm-leaf MS, Seluttarārāma"
+    ],
+    "සී.වැඅ": [
+        "",
+        108,
+        ""
+    ],
+    "මනුප": [
+        "මහනුවර පත්තිරිප්පුව - රාජකීය පොත්ථකාලයායතන තාලපණ්ණපොත්ථකං",
+        301,
+        "Palm-leaf MS, Royal Library (Pattirippuwa), Kandy"
+    ],
+    "සීමු": [
+        "සීහළක්ඛර මුද්දිතපොත්ථකං",
+        2689,
+        "Sinhalese-script printed edition"
+    ],
+    "සීමු1": [
+        "බෙන්තර සද්ධාතිස්සත්‍ථෙර සංසොධිත සීහළක්ඛර මුද්දිතපොත්ථකං 1910-1929",
+        89,
+        "Sinhalese printed ed., ed. Bentara Saddhātissa Thera, 1910–1929"
+    ],
+    "සීමු2": [
+        "බේරුවල මෙධාසිරි මහාස්ථවිර සංස්කරණය. බු: ව: 2472 මුද්‍රණය",
+        72,
+        "Sinhalese printed ed., ed. Beruwala Medhāsiri Mahāthera, B.E. 2472"
+    ],
+    "සීමු3": [
+        "බණ්ඩරමුල්ලේ අමරසීහත්‍ථෙර සංසොධිත සීහළක්ඛර මුද්දිතපොත්ථකං",
+        222,
+        "Sinhalese printed ed., ed. Baṇḍaramulle Amarasīha Thera"
+    ],
+    "සීමු4": [
+        "බොරුග්ගමුවෙ සිරිරෙවතත්‍ථෙර සංසොධිත සීහළක්ඛර මුද්දිතපොත්ථකං",
+        0,
+        "Sinhalese printed ed., ed. Boruggamuwe Sirirevata Thera"
+    ],
+    "සීමු5": [
+        "සිංහලාක්ෂර මුද්‍රණය බු: ව: 2484",
+        37,
+        "Sinhalese-script printed edition, B.E. 2484"
+    ],
+    "සීමු6": [
+        "ථෙරගාථා, ධර්මසෙන මුද්‍රණය",
+        164,
+        "Theragāthā, Dharmasena edition"
+    ],
+    "සීමු7": [
+        "බෞද්ධසම්මෙලන සීහළක්ඛර මුද්දිතපොත්ථකං",
+        66,
+        "Sinhalese printed ed., Bauddha Sammelana (Buddhist Congress)"
+    ],
+    "සීමු8": [
+        "සීහළක්ඛර මුද්දිත, නැදුන්විහාරතිපිටකගන්ථමාලාය මජ්ඣිමනිකායො 1959",
+        350,
+        "Sinhalese printed ed., Nædunvihāra Tipiṭaka Granthamālā, Majjhima Nikāya, 1959"
+    ],
+    "සීමු9": [
+        "විජ්ජාලඞ්කාර තිපිටක මණ්ඩල සීහළක්ඛර මුද්දිතපොත්ථකං",
+        103,
+        "Sinhalese printed ed., Vijjālaṅkāra Tipiṭaka Maṇḍala"
+    ],
+    "සීමු10": [
+        "1916 සීහළක්ඛර මුද්දිත මහානිද්දෙසපාළි",
+        155,
+        "Sinhalese printed ed., Mahāniddesa-pāḷi, 1916"
+    ],
+    "සීමු11": [
+        "1933 සීහළක්ඛර මුද්දිත මහානිද්දෙසපාළි",
+        440,
+        "Sinhalese printed ed., Mahāniddesa-pāḷi, 1933"
+    ],
+    "සිරිමු": [
+        "සිරිපාද ත්‍රිපිටක මුද්‍රණය සිරිපාද තිපිටක සීහළක්ඛර මුද්දිතපොත්ථකං",
+        162,
+        "Siripāda Tipiṭaka printed edition (Sinhalese script)"
+    ],
+    "හෙමු": [
+        "හේවාවිතාරණ මුද්දිතපොත්ථකං 1930 - 1953",
+        379,
+        "Hewavitarana printed edition, 1930–1953"
+    ],
+    "බුජමු": [
+        "බුද්ධ ජයන්ති මුද්දිතපොත්ථකං",
+        33,
+        "Buddha Jayanti printed edition"
+    ],
+    "දීනි": [
+        "දීඝනිකායපාළි",
+        5,
+        "Dīgha Nikāya"
+    ],
+    "සුනි": [
+        "මුද්දිත සුත්තනිපාතපාළි",
+        83,
+        "Sutta Nipāta (printed text)"
+    ],
+    "සනි": [
+        "සංයුත්තනිකායපාළි",
+        13,
+        "Saṃyutta Nikāya"
+    ],
+    "අනි": [
+        "අඞ්ගුත්තරනිකායපාළි",
+        12,
+        "Aṅguttara Nikāya"
+    ],
+    "උදාන": [
+        "උදානපාළි",
+        6,
+        "Udāna"
+    ],
+    "ථෙ": [
+        "ථෙරගාථා",
+        285,
+        "Theragāthā"
+    ],
+    "ථෙරී": [
+        "ථෙරීගාථා",
+        3,
+        "Therīgāthā"
+    ],
+    "මනි": [
+        "මජ්ඣිමනිකායපාළි",
+        1,
+        "Majjhima Nikāya"
+    ],
+    "ජාතක": [
+        "ජාතකපාළි",
+        3,
+        "Jātaka"
+    ],
+    "ධම්මපද": [
+        "ධම්මපදපාළි",
+        1,
+        "Dhammapada"
+    ],
+    "චුල්ලවග්ග": [
+        "චුල්ලවග්ගපාළි",
+        7,
+        "Cullavagga"
+    ],
+    "විසු": [
+        "මුද්දිත විසුද්ධිමග්ගො",
+        17,
+        "Visuddhimagga (printed text)"
+    ],
+    "කාම්": [
+        "කාම්බෝජ අක්ඛර මුද්දිතපොත්ථකං",
+        125,
+        "Cambodian (Khmer) script printed edition"
+    ],
+    "නාගා": [
+        "නාගාක්ඛර මුද්දිත පොත්ථකං",
+        54,
+        "Nāgarī script printed edition"
+    ],
+    "අට්ඨකථා": [
+        "අට්ඨකථා",
+        234,
+        "Commentary (Aṭṭhakathā)"
+    ],
+    "අ.බුද්": [
+        "මධුරත්ථවිලාසිනී, බුද්ධවංසට්ඨකථා",
+        85,
+        "Madhuratthavilāsinī (Buddhavaṃsa commentary)"
+    ],
+    "අ.අඞ්ගු": [
+        "මනොරථපූරණී, අඞ්ගුත්තරනිකායට්ඨකථා",
+        1,
+        "Manorathapūraṇī (Aṅguttara Nikāya commentary)"
+    ],
+    "අ.ජා": [
+        "සීහළක්ඛර මුද්දිත ජාතකට්ඨකථා",
+        33,
+        "Jātaka commentary (Sinhalese printed ed.)"
+    ],
+    "අ.පඤ්ච": [
+        "සීහළක්ඛර මුද්දිත පඤ්චප්පකරණට්ඨකථා",
+        6,
+        "Pañcappakaraṇa commentary (Sinhalese printed ed.)"
+    ],
+    "අ.සුනි": [
+        "මුද්දිත පරමත්ථජොතිකා, සුත්තනිපාතට්ඨකථා",
+        7,
+        "Paramatthajotikā (Sutta Nipāta commentary)"
+    ],
+    "අ.ථෙ": [
+        "පරමත්ථදීපනී, ථෙරගාථාට්ඨකථා/ථෙරීගාථාට්ඨකථා",
+        101,
+        "Paramatthadīpanī (Thera-/Therīgāthā commentary)"
+    ],
+    "අ.චරි": [
+        "පරමත්ථදීපනී, චරියාපිටකට්ඨකථා",
+        11,
+        "Paramatthadīpanī (Cariyāpiṭaka commentary)"
+    ],
+    "අ.නිද්": [
+        "මුද්දිත සද්ධම්මපජ්ජොතිකා, නිද්දෙසට්ඨකථා",
+        170,
+        "Saddhammapajjotikā (Niddesa commentary)"
+    ],
+    "අ.පටි": [
+        "සද්ධම්මපකාසිනි, පටිසම්භිදාමග්ගට්ඨකථා",
+        33,
+        "Saddhammapakāsinī (Paṭisambhidāmagga commentary)"
+    ],
+    "අ.විභ": [
+        "සම්මොහවිනොදනි, විභඞ්ගට්ඨකථා",
+        2,
+        "Sammohavinodanī (Vibhaṅga commentary)"
+    ],
+    "අ.නෙ": [
+        "නෙත්තිප්පකරණට්ඨකථා",
+        3,
+        "Nettippakaraṇa commentary"
+    ],
+    "අ.ධසං": [
+        "අත්ථසාලිනි, ධම්මසඞ්ගණී අට්ඨකථා",
+        12,
+        "Atthasālinī (Dhammasaṅgaṇī commentary)"
+    ],
+    "අ.දීනි": [
+        "සුමඞ්ගලවිලාසිනී, දීඝනිකායට්ඨකථා",
+        3,
+        "Sumaṅgalavilāsinī (Dīgha Nikāya commentary)"
+    ],
+    "අ.පු": [
+        "අට්ඨකථාගතානි - පොරාණකපාඨන්තරානි",
+        119,
+        "Commentarial / ancient variant readings"
+    ],
+    "මව": [
+        "මහාවංස",
+        0,
+        "Mahāvaṃsa"
+    ],
+    "කත්‍ථචි": [
+        "ගන්ථන්තරානි",
+        385,
+        "in some other texts"
+    ],
+    "සබ්බත්‍ථ": [
+        "",
+        98,
+        "in all [texts]"
+    ],
+    "කෙසුචි": [
+        "",
+        44,
+        "in some [texts]"
+    ],
+    "බහූසු": [
+        "",
+        43,
+        "in many [texts]"
+    ],
+    "බෞසස": [
+        "",
+        10,
+        ""
+    ],
+    "පූජා": [
+        "",
+        6,
+        ""
+    ],
+    "සිත්‍රි": [
+        "",
+        10,
+        ""
+    ],
+    "උද්දාන": [
+        "",
+        8,
+        "uddāna (summary verse)"
+    ],
+    "HO": [
+        "",
+        7,
+        ""
+    ]
+}

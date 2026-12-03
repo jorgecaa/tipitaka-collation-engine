@@ -1,0 +1,5962 @@
+#!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
+"""collate — print a unit in the principal edition with its variant apparatus.
+
+PILOT. VRI is the base; the other three editions are witnesses. CollateX
+performs collation. Output is a classical critical apparatus: base text,
+followed by differing readings with their sigla.
+
+    python3 collate.py "MN 116"
+    python3 collate.py "MN 116" --json
+
+Sigla follow customary Pāli scholarship:
+
+    Be  VRI / Chaṭṭha Saṅgāyana (Burmese)      ← base
+    Se  Syāmaraṭṭha (Thai)
+    Ee  Pali Text Society (European)
+    Ce  Buddha Jayanti (Sinhala)
+
+Two qualifications determine the output:
+
+1. **Read VRI from this unit's paragraph to the next unit's paragraph.**
+   The table's `cst_ref` identifies only the first, formerly yielding one
+   third of MN 116. Use the whole span to make collation comparable.
+
+2. **PTS and BJT citations identify pages**, which also contain other
+   units' text. Record claims only where the BASE has a reading; discard
+   surrounding excess rather than report an enormous addition.
+"""
+from __future__ import annotations
+from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
+
+# **This module can run compiled by Cython** (`PLAN-cython-colacion.md`, phase 6; see
+# `accelerators/pure.py`): imported, it gives way to its compiled copy when that copy is sealed
+# to this very source. The rest of this file then runs in the discarded `.py`, and the sandhi
+# engine's model is taken from the compiled module instead of being loaded twice.
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.collate')
+
+from .anchors import _increasing, anchors, _ngram_anchors, _walk, align
+import collections
+import dataclasses
+import difflib
+import functools
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass
+from typing import Optional
+
+# Prefer OUR CollateX copy to the installed one (Jorge, 2026-08-13). Versioned
+# under `vendor/collatex`; `vendor/LEEME.md` records its origin and changes.
+# Patching `site-packages` would be overwritten by the next `pip install`,
+# absent from diffs, and change alignment for unrelated software on this
+# machine. Here, history records the change, confined to this project.
+
+from foureditions.sources import bjt as _bjt
+from foureditions.alignment import colony
+from foureditions.alignment import cython_aligner
+from foureditions.alignment import pali_norm as pn
+from foureditions.alignment import sequences
+from foureditions.alignment import elementary
+from foureditions.apparatus import sigla as siglas
+from foureditions.sources import pts as _pts
+
+try:                                    # phonological metric for Pāli
+    from abugida import distance as _distance, edit_tag as _label
+except ImportError:                     # without it, collation works without this reading analysis
+    _distance = _label = None
+
+#: **The bundled sandhi splitter, always** (2026-12-03): `sandhi_engine`, inside this
+#: repository. A copy installed elsewhere is never used, and a missing one is an error:
+#: without it SN I has 4,346 variants instead of 4,332.
+SANDHI_IN_C = True
+if _COMPILED_MODULE is not None:        # the compiled module already loaded the engine
+    _sandhi_c = _COMPILED_MODULE._sandhi_c
+else:
+    import sandhi_engine as _sandhi_engine
+    _sandhi_c = _sandhi_engine.load()
+_sandhi = _motor_sandhi = _sandhi_c.rank
+
+#: **One C engine per thread** (2026-11-25). A `sandhi_c.Sandhi` remembers the
+#: thread that created it and raises `SandhiError` when called from another; the
+#: call below swallowed it and the junction stayed undone. It happened in pool
+#: workers that `multiprocessing.Pool(maxtasksperchild=…)` replaces from its
+#: handler thread: the child inherits the engine but runs in that thread's ident
+#: (bench: MN 70 34 junctions instead of 44, Vin I.33 8 instead of 11, Nidd I 5
+#: 9 instead of 13; 150 errors in one Vin I.33 run). `clon()` gives each thread
+#: its own workspace over the shared model.
+_SANDHI_OF_THREAD = {}
+
+
+def _sandhi_rank(word: str, k: int):
+    if _sandhi_c is None or not SANDHI_IN_C:
+        return _motor_sandhi(word, k=k)       # the Python engine: no thread check
+    import threading
+    tid = threading.get_ident()
+    engine = _SANDHI_OF_THREAD.get(tid)
+    if engine is None:
+        try:
+            _sandhi_c.rank('kho', k=1)          # the creating thread uses it as is
+            engine = _sandhi_c
+        except Exception:
+            engine = _sandhi_c.clon()
+        _SANDHI_OF_THREAD[tid] = engine
+    return engine.rank(word, k=k)
+
+SANDHI_CANDIDATES = 8                   # number of its readings examined
+
+# Derived from `siglas.EDITIONS`: this map and those in `gaia` and `tex`
+# formerly duplicated the same information.
+SIGLUM = siglas.INTERNAL
+BASE = 'vri'
+
+# Four editions. Remove the chosen base from witnesses: if Cᵉ is the base,
+# Bᵉ becomes a witness. Treat all alike. No exceptions are needed now that each
+# span ends at the NEXT unit's reference. Previously Eᵉ and Cᵉ used a fixed
+# two-page window, truncated within units and converting subsequent text
+# to "omission" —Cᵉ reached 95 % silence—, requiring suppression.
+# Correct windows yield comparable omission proportions across all three
+# (Sᵉ 54 %, Eᵉ 59 %, Cᵉ 52 %), making the exception redundant.
+WITNESSES = ('vri', 'se', 'ke', 'pts', 'bjt', 'ms')
+#: **SuttaCentral Mahāsaṅgīti, fifth witness** (Jorge, 2026-10-15), siglum `Ms`.
+#: Obtain text from `ms.py` through the unit's SuttaCentral id link
+#: (`ms.link`); cite segments (`mn1:3.2`), not pages.
+#: **Enabled by default since phase 6** (2026-10-15), with note verification
+#: (`verifica.py`) and exclusion/attestation rules implemented.
+#: `FOUREDITIONS_MS=0` disables it, restoring four-edition output.
+MS_WITNESS = os.environ.get('FOUREDITIONS_MS', '1') != '0'
+#: **Cambodian edition, witness Kᵉ** (2026-11-20, `docs/planes/PLAN-khmer-fase3.md`),
+#: collated together with Cᵉ/Eᵉ/Sᵉ (Jorge, DECIDE 3). `FOUREDITIONS_KE=0`
+#: leaves it out, to measure what it changes in the other witnesses' notes.
+KE_WITNESS = os.environ.get('FOUREDITIONS_KE', '1') != '0'
+TABLE = project_path('foureditions.json')
+
+
+@dataclass(frozen=True)
+class Variant:
+    """A variant location: the base reading and the other witnesses' readings."""
+    position: int                       # base word number
+    base: str
+    readings: dict                      # siglum → reading (empty = silence)
+    lectura: dict = None                # siglum → (distance, phonological label)
+    abbreviate: tuple = ()                # sigla abbreviating rather than omitting here
+    always: tuple = ()                 # sigla reading identically at ALL
+                                        # occurrences of the lemma within this unit
+    #: Occurrences of THIS span in the unit, for `always` sigla: the scope
+    #: declared by the note's count —`(24×)`—. Count the base lemma's literal
+    #: form, which readers can independently count. Store here rather than
+    #: infer during printing: the collapse decision and count
+    #: constitute one datum.
+    reach: tuple = ()
+    #: Index assigned when pruning retains the entry, returned by composition
+    #: in the record (`source`): identity enabling ACCOUNTABILITY —each retained
+    #: entry must appear on the page or be counted by a named mechanism—.
+    #: Assigned in `tex.poda`, where the list becomes fixed, and survives
+    #: subsequent `replace` calls.
+    indice: int = None
+    #: Entry merged from SEVERAL consecutive columns expressing the same claim
+    #: by `tex._una_por_racha`, which has access to the blocks.
+    #: `tex._mark` composes it differently: call at the first word, where the
+    #: gap begins, underline across the span. Leave omissions already occupying
+    #: ONE column unchanged: their lemma governs, and full underlining
+    #: covered half a line (measured: 23, 72, 125 words in DN 32).
+    run: bool = False
+    #: Source locus for each `v.l.` clause (key → locus: `s0201m:19`,
+    #: `9:178`, `mn-1:18`). **Lets the reviewer consult sources without the
+    #: aligner**: the citation supplies coordinates in the reporting apparatus.
+    #: Without it, the reviewer would need to relocate the note, precisely
+    #: what it cannot do —it does not share collation coordinates—. Empty for
+    #: collation variants, whose source is collation itself.
+    citations: dict = None
+    #: Sigla writing the FULL passage abbreviated by the base's mark on this
+    #: word (N16, `in full`; phase 4 of PLAN-collate-norma.md). Store reading
+    #: as `Y passage` for the record and reviewer; `tex` prints
+    #: only `in full`, following the model.
+    complete: tuple = ()
+    #: Sigla whose OWN abbreviation mark immediately precedes this lemma:
+    #: the witness prints the preceding word, marks abbreviation, then falls
+    #: silent. Print `inserts …pe…` only here (see `witness_marks`).
+    mark: tuple = ()
+    #: siglum → THIS witness's page containing the entry, in its citation format
+    #: (`mn-1:136`, `MN I 56`). Only page-based witnesses (Eᵉ, Cᵉ), and only
+    #: when the word can be traced to its page (`witness_pages`).
+    page: dict = None
+    #: siglum → word address of the reading in THIS witness (phase B of
+    #: PLAN-direccion-por-palabra.md): `{'start': (ref, ordinal), 'end':
+    #: (ref, ordinal), 'check': 'literal' | 'division' | 'transformed'}`.
+    #: `ref` is the sheet citation (`mn-1:136`, `MN I 56`, `9:178`, `mn1:3.2`)
+    #: and `ordinal` the 1-based word number in that sheet's text as
+    #: `texts` delivers it (`page_words`). Only readings, never silences.
+    #: Readings without provenance are counted in the report, not here.
+    address: dict = None
+    #: Sigla that read the lemma AS THE BASE here, by Jorge's list of what is
+    #: identical (`same_reading`; PLAN-concordancia-con-la-base.md): collated,
+    #: with text on every word of the lemma, and not among `readings`. A
+    #: witness neither here nor in `readings` is unknown, not concordant.
+    concord: tuple = ()
+    #: siglum → page of each `concord` witness at the lemma's last word, in its
+    #: citation format (as `page`): where the verification looks for it
+    #: (phase 3 of PLAN-concordancia-con-la-base.md). Never compared.
+    concord_page: dict = None
+    #: siglum → what the collation knows of a collated witness on the lemma's words when it is
+    #: in neither `readings` nor `concord` (PLAN-ediciones-sin-decir.md, phase 1: the note is
+    #: to say of every edition what is known of it). `'om.'` and `'abbr.'`: silent on every
+    #: word, an omission or an abbreviation; `'fuera'`: the text read of it for the unit does
+    #: not reach the lemma; `'otro'`: text of its own that was not made a reading (a difference
+    #: undone before composing — sandhi, division, spelling—, a misaligned one), or silent on
+    #: some words and not on others; `'igual'`: a reading that is the base by Jorge's list
+    #: (`same_reading`: notation). `None`: nothing of the kind to say.
+    quiet: dict = None
+
+    @property
+
+    def distance(self):
+        """Shortest phonological distance between the base and any reading.
+
+        Provided by `abugida` on a calibrated scale: 0 is alternate spelling
+        of the same word, 0.333 vowel lengthening, 0.470 an algebraic change
+        (aspiration, voicing, degemination); above 1 indicates another
+        reading rather than transmission. None if measurement is unavailable.
+        """
+        ds = [d for d, _ in (self.lectura or {}).values() if d is not None]
+        return min(ds) if ds else None
+
+    def silent(self, siglum: str) -> str:
+        """How to describe a witness's absence of text here.
+
+        `om.` asserts omission; a witness abbreviating an earlier formula
+        does not omit it, but avoids repeating it. Distinguish these cases
+        through the abbreviation mark present before its removal.
+        """
+        return 'abbr.' if siglum in self.abbreviate else 'om.'
+
+    def __str__(self) -> str:
+        parts = ' | '.join(f'{v or self.silent(s)} {s}'
+                            for s, v in self.readings.items())
+        return f'{self.base or "om."} ] {parts}'
+
+
+# ---------------------------------------------------------------- texts
+#: Project table, read ONCE. Previously its 5.7 MB of JSON was requested on
+#: every call: the suite requests it nine times and every consumer —`gaia`,
+#: `expansion`, `verdad`, `colmena`, `testimonio`— reread it. Only
+#: `build_json.py` writes `foureditions.json`, without using this function,
+#: so the cache cannot become stale.
+#:
+#: **Read-only: consumers must not modify it**. Return the same object to avoid
+#: copying 5.7 MB per call; external mutation would affect every consumer.
+_TABLE = None
+
+
+def _units():
+    """The table's 6,995 units, already read (cached; do not mutate)."""
+    global _TABLE
+    if _TABLE is None:
+        # shared with the other reader of the table (`config.unit_table`, 2026-11-24)
+        from foureditions.config import unit_table
+        _TABLE = unit_table.load(TABLE)
+    return _TABLE
+
+
+def layout_base(units: list, i: int) -> list:
+    """Layout of the BASE edition's span, whichever edition it is.
+
+    Return [(type, text)] with compositor-supported types: 'bodytext' prose,
+    'gatha1'…'gathalast' verse, 'subhead' heading. Editions encode them
+    differently —VRI XML `rend`, BJT entry `type`—; convert them here to
+    one representation.
+    """
+    if BASE == 'vri':
+        return layout_vri(units, i)
+    if BASE == 'bjt':
+        return _layout_bjt(units, i)
+    return [('bodytext', texts(units, i).get(BASE, ''))]
+
+
+_BJT_KIND = {'paragraph': 'bodytext', 'unindented': 'bodytext',
+              'gatha': 'gatha1', 'heading': 'subhead', 'centered': 'subhead'}
+
+
+def _layout_bjt(units: list, i: int) -> list:
+    """BJT span from its page to the next unit's page."""
+    u = units[i]
+    b = u.get('bjt', {})
+    end = _until_the_next(units, i, _bjt_page)
+    if not b.get('file') or b.get('page') is None or end is None:
+        return []
+    out = []
+    for n in range(b['page'], end + 1, 2):        # BJT page numbers advance by two
+        p = _bjt.page(b['file'], n)
+        if not p:
+            continue
+        for e in p.entries:
+            t = _bjt.clean(e.text)
+            if t:
+                out.append((_BJT_KIND.get(e.type, 'bodytext'), t))
+    return out
+
+
+def _hint(c: dict) -> Optional[str]:
+    """Printed Burmese page disambiguating a repeated paranum."""
+    pg = (c.get('pages') or {}).get('myanmar')
+    return f"{pg['volume']}.{pg['page']:04d}" if pg else None
+
+
+UNITS_IT_LOOKS_AT = 50      # rows examined when seeking the span end
+
+
+def _vri_span(units: list, i: int) -> list:
+    """VRI passages forming unit `i`, from its passage to the next unit's.
+
+    The table stores only each unit's START; infer its end from the next
+    unit's start. Two measured pitfalls complicate this:
+
+    1. **The next paranum may not occur verbatim in XML.** Ranges ('43-51')
+       and subdivisions ('73.3') belong to foureditions, not VRI. Comparing
+       raw numbers never stopped the span, consuming the entire file:
+       SN 35.33 yielded 62,610 words. Resolve the next unit through
+       `vri.paragraph`, like this unit, with its necessary Jātaka/Apadāna
+       page hint, correctly falling back to the base passage. Affected
+       98 units.
+
+    2. **The next paranum may occur EARLIER.** Table and XML orders may
+       differ, or two units may share a passage. This also never stopped:
+       SN 45.108 yielded 62,159 words. Compare file POSITIONS rather than
+       nonunique numbers; keep searching rows for a genuinely later
+       position. Affected 125 units.
+
+    If no subsequent row resolves, this is the file's last unit and extends
+    to its end, legitimately for DN 23 or DN 34. If some resolve but none
+    follows, the span **cannot be bounded**: return empty rather than the
+    entire file. Like `vri.paragraph` on ambiguous numbers, prefer no data
+    to invented data.
+    """
+    from foureditions.sources import vri as _vri
+    c = units[i].get('cst', {})
+    if not c.get('file') or not c.get('paragraph'):
+        return []
+    try:
+        _vri.file(c['file'])
+    except _vri.VRIError:
+        return []
+    inicio = _vri.paragraph(c['file'], c['paragraph'], page=_hint(c), rango=True)
+    if inicio is None:
+        return []
+
+    passages = list(_vri.paragraphs(c['file']))
+    where = {id(p): k for k, p in enumerate(passages)}
+    desde = where.get(id(inicio))
+    if desde is None:
+        return []
+
+    hasta, some_resolved, siguiente = None, False, None
+    for v in units[i + 1:i + 1 + UNITS_IT_LOOKS_AT]:
+        d = v.get('cst', {})
+        if d.get('file') != c['file'] or not d.get('paragraph'):
+            continue
+        # **Duplicate rows do not bound spans** (2026-10-31): they repeat units elsewhere
+        # (`duplicada:<canonical>`) and inherit those paragraphs. SN 45.105–108 and 111–114
+        # are Ogha suttas (paragraphs 171–180): SN 45.104 and 45.110 read through them,
+        # ~60 unrelated suttas, with inseparable notes among those of SN 45.139–160
+        if any(f.startswith('duplicada:') for f in v.get('flags', ())):
+            continue
+        p = _vri.paragraph(d['file'], d['paragraph'], page=_hint(d), rango=True)
+        if p is None:
+            continue
+        some_resolved = True
+        k = where.get(id(p))
+        if k is not None and k > desde:
+            hasta, siguiente = k, v
+            break
+
+    if hasta is not None:
+        return _before_paragraphless(units, i, _by_title(units[i], siguiente, passages,
+                                                                     desde, hasta))
+    if not some_resolved:
+        return _before_paragraphless(units, i, _by_title(units[i], None, passages,
+                                                                     desde, len(passages)))
+    return []                           # next unit exists but is not later: cannot bound
+
+
+#: **A row without a paragraph must not enter the preceding unit** (Jorge, 2026-10-26:
+#: "leave it; the code should exclude it from collation"). Vv 33 (Guttilavimāna) lacks
+#: a table VRI paragraph, so Vv 32 extended to Vv 34, including its ~300 paragraphs.
+#: Leave the table unchanged: end the span at the VRI subheading matching the next
+#: row's title ("5. Guttilavimānaṃ", paragraph 326). Without that heading,
+#: retain the previous span.
+BEFORE_PARAGRAPHLESS = ('Vv',)
+
+
+def _before_paragraphless(units: list, i: int, tr: list) -> list:
+    u = units[i]
+    if u.get('book') not in BEFORE_PARAGRAPHLESS or i + 1 >= len(units) or not tr:
+        return tr
+    v = units[i + 1]
+    d = v.get('cst') or {}
+    if v.get('book') != u.get('book') or d.get('paragraph') or d.get('file') != u['cst'].get('file'):
+        return tr
+    for k, p in enumerate(tr):
+        j = _title_in(p, v.get('title'))
+        if j is not None and (k or j):
+            return tr[:k] + ([_cut(p, hasta=j)] if j else [])
+    return tr
+
+
+#: **Bound Sutta Nipāta by headings rather than paragraphs** (Jorge,
+#: 2026-10-16). VRI numbers only verses; unnumbered text —a sutta's colophon,
+#: the next title and opening prose— belongs to the preceding final verse:
+#: paragraph 75 contains Khaggavisāṇa's final verse,
+#: "Khaggavisāṇasuttaṃ tatiyaṃ niṭṭhitaṃ", "4. Kasibhāradvājasuttaṃ" and 1.4's
+#: "Evaṃ me sutaṃ…". Across 73 units, the title lies in the preceding paragraph
+#: in 50, within its own paragraph after the previous sutta in 18, and is not
+#: a subheading in 5 (vagga openings). Start at the title's `subhead` block;
+#: end the preceding unit immediately before it.
+#: **Likewise Cariyāpiṭaka** (2026-10-29): each cariya title ("2. Saṅkhacariyā") belongs
+#: to the preceding final verse after its colophon. Across 35 units, each bounded span
+#: starts at its title (the three vagga openings at their first verse) and ends at its
+#: colophon, or Cp 10/20 at pāramī closing verses; Cp 35 at the book's close.
+#: **Likewise Jātaka** (2026-10-29): titles ("51.Mahāsīlavajātakaṃ") occur in the preceding
+#: final verse's paragraph after its colophon; each nipāta's first jātaka lacks a title
+#: and starts at its first verse.
+CUT_BY_TITLE = ('Dhp', 'Snp', 'Thag', 'Thig', 'Cp', 'Ja', 'Vin')
+
+
+def _title_plain(s: str) -> str:
+    import unicodedata
+    s = re.sub(r'^\s*[\d\-–.() ]+', '', s or '')
+    s = unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z]', '', s)
+
+
+def _title_in(pair, title: str):
+    """Index of the `subhead` block in `par` matching `titulo`, or None."""
+    t = _title_plain(title)
+    for j, (k, b) in enumerate(zip(pair.kinds or (), pair.blocks or ())):
+        if k == 'subhead' and t and _title_plain(b) == t:
+            return j
+    return None
+
+
+def _cut(pair, desde: int = 0, hasta: int = None):
+    """Passage retaining only blocks `desde:hasta`, with note positions
+    recounted from the first remaining block."""
+    bl = pair.blocks[desde:hasta]
+    kn = (pair.kinds or ())[desde:hasta]
+    before = len(' '.join(pair.blocks[:desde]).split())
+    length = len(' '.join(bl).split())
+    notes = [(n, w - before) for n, w in zip(pair.notes, pair.note_words or ())
+             if before <= w < before + length + (1 if hasta is None else 0)]
+    return dataclasses.replace(pair, crudo='\n'.join(bl), blocks=tuple(bl), kinds=tuple(kn),
+                               notes=tuple(n for n, _ in notes),
+                               note_words=tuple(w for _, w in notes))
+
+
+def _by_title(u: dict, siguiente, passages: list, desde: int, hasta: int) -> list:
+    """`pasajes[desde:hasta]`, bounded by this unit's title and the next
+    title in books covered by `CUT_BY_TITLE`."""
+    tr = list(passages[desde:hasta])
+    if u.get('book') not in CUT_BY_TITLE or not tr:
+        return tr
+    title = u.get('title')
+    # start: in its paragraph after other text, or in the preceding paragraph
+    j = _title_in(tr[0], title)
+    if j:
+        tr[0] = _cut(tr[0], desde=j)
+    elif j is None and desde > 0:
+        j = _title_in(passages[desde - 1], title)
+        if j is not None:
+            tr.insert(0, _cut(passages[desde - 1], desde=j))
+    # end: next title, in the last passage or the following one
+    if siguiente is not None:
+        ts = siguiente.get('title')
+        j = _title_in(tr[-1], ts)
+        if j is not None:
+            if j == 0:
+                tr.pop()
+            else:
+                tr[-1] = _cut(tr[-1], hasta=j)
+        elif hasta < len(passages):
+            j = _title_in(passages[hasta], ts)
+            if j:
+                tr.append(_cut(passages[hasta], hasta=j))
+    return tr
+
+
+def complete_vri_text(units: list, i: int) -> Optional[str]:
+    """Text of unit `i`'s VRI span. None if it could not be bounded."""
+    span = _vri_span(units, i)
+    return '\n'.join(p.text for p in span) or None
+
+
+def layout_vri(units: list, i: int) -> list:
+    """Base span using VRI layout: [(rend, text)].
+
+    `rend` is the XML's own type —'bodytext' prose, 'gatha1'…'gathalast'
+    stanza lines, 'subhead' heading—, the edition's proposed layout.
+    Respecting it distinguishes an edition from a word dump.
+    """
+    out = []
+    for p in _vri_span(units, i):
+        out.extend(p.layout)
+    return out
+
+
+def base_paragraphs(units: list, i: int) -> list:
+    """PASSAGE NUMBER for each span block, in the same order.
+
+    VRI numbers passages at their start —`<p rend="bodytext" n="1"><hi
+    rend="paranum">1</hi>`—, its self-citation reference (`s0201m:178`). Return
+    one entry per block, aligned with `layout_base` and `base_directions`.
+
+    **Numbers label PASSAGES, not `<p>` elements**. Two consequences measured
+    in `VRI.md`: subsequent unnumbered `<p>` elements share the passage
+    number —MN 116 passage 133 has seven blocks—; in verse, the numbered
+    `<p>` is **empty**, with text in following `<p rend="gatha…">` elements,
+    so transfer the number from its empty block to the first nonempty one.
+
+    Numbers alone are NOT addresses in some books —Jātaka and Apadāna
+    restart numbering per section, `VRI.md` §6—, but are within a file,
+    and a catalog unit belongs to one file.
+    """
+    out = []
+    if BASE != 'vri':
+        return [None for _block in (layout_base(units, i) or [])]
+    for p in _vri_span(units, i):
+        for _rend, _text in p.layout:
+            out.append(p.number)
+    return out
+
+
+def base_blocks(units: list, i: int) -> list:
+    """Span blocks with ALL information declared by the edition.
+
+    Return `[(rend, text, address, passage number)]`; address is base page
+    and line —`base_directions`—, number the block's passage
+    —`base_paragraphs`—. Supply them together because the compositor needs
+    them together; separate extraction required three traversals and
+    reliance on their agreement.
+    """
+    out = []
+    for (rend, text, direction), paragraph in zip(base_directions(units, i),
+                                                 base_paragraphs(units, i)):
+        out.append((rend, text, direction, paragraph))
+    return out
+
+
+def base_directions(units: list, i: int) -> list:
+    """ADDRESS for each span block: base page and line.
+
+    Return `[(rend, text, 'page,line')]`, one entry per `layout_base` block
+    in the same order, giving each apparatus entry the edition's address.
+
+    **Coordinates belong to the BASE, not this composition**, the function's
+    purpose (Jorge, 2026-10-04: "the numbering does not follow philological
+    standards"). Apparatus addresses use edition page and line —`M I 92,15`
+    identifies PTS, not the reprint's sheet—; reledmac's generated number
+    belongs to THIS composition. On MN 2, the PDF has four pages versus
+    eight base pages; that number identifies nothing outside this document.
+
+    PAGE is the edition's declared printed page (`p.pages['V']`,
+    'volume.page' with four page digits); LINE **is the paragraph number
+    within that page**, not a physical line: VRI XML has no line breaks,
+    only numbered `<p>` paragraphs. Physical lines are absent from the data.
+    Explicitly distinguish these: labeling a paragraph a "line" would
+    misrepresent the data.
+    """
+    if BASE != 'vri':
+        # Other bases do not declare pages in this form; invent no coordinate:
+        # return an empty address, declared by the compositor.
+        return [(rend, text, None) for rend, text in layout_base(units, i)]
+    out, page, words, vista, abre = [], None, 0, None, 0
+    for p in _vri_span(units, i):
+        pag = (p.pages or {}).get('V')
+        for rend, text in p.layout:
+            if pag and pag != vista:
+                # On page opening, record its START in collation words.
+                vista, page, abre = pag, pag, words
+            elif page is None:
+                page = pag
+            # Store the offset on EVERY page block, not only the first: composition
+            # subtracts it from lemma position for a continuous line number;
+            # zero offsets on later blocks reversed the subtraction
+            # —`1.0010,58` for a lemma opening the page—.
+            out.append((rend, text, f'{page}:{abre}' if page else None))
+            # Counts MUST use COLLATION words: `tex` counts variant positions on
+            # `_for_collation(pn.normalize(...))`, and subtracts this offset from
+            # that same count. TEXT words would put the two values in different
+            # alphabets —the project's first trap—,
+            # shifting the reported line.
+            words += len(_for_collation(pn.normalize(text, BASE,
+                                                       fold_case=False)).split())
+    return out
+
+
+# Printed-page capacity measured on 300–400 pages per edition: median
+# 190 PTS words, 154 BJT words. Deliberately use the LOWER DECILE, not
+# the median: a short window turns unreached text into "omission", the
+# defect this repairs; an oversized window only adds excess text,
+# already handled by collation, which records claims
+# only where the BASE reads.
+WORDS_PER_PAGE = {'pts': 133, 'bjt': 101}
+STEP = {'pts': 1, 'bjt': 2}         # BJT numbers leaves: 196, 198, 200…
+MARGIN = 2                          # padding pages on either side
+MAXIMUM_PAGES = 12                # default cap if base length is unknown
+
+
+def limit(edicion: str, words: int) -> int:
+    """Maximum page-number advance for a witness window.
+
+    Derived from base-unit length, not a round number: DN 22's 3,773 base
+    words cannot fit twelve PTS pages. The old fixed cap reached only one
+    third of the unit, reporting the remainder as witness omission.
+    Measured DN 22 overlap: line-cited Sᵉ 0.88, page-cited Eᵉ only 0.33.
+    """
+    if not words:
+        return MAXIMUM_PAGES
+    sheets = -(-words // WORDS_PER_PAGE[edicion])
+    return (sheets + MARGIN) * STEP[edicion]
+
+
+def _until_the_next(units: list, i: int, pagina,
+                        limit_: int = MAXIMUM_PAGES) -> Optional[int]:
+    """End of unit `i`, inferred from the next unit's START.
+
+    The table stores only starts, sufficient since one unit ends where the
+    next begins. `page(u)` returns this edition's (book, page), or None
+    if the unit lacks it.
+
+    Include the next unit's starting page, usually also containing this
+    unit's end. Prevent SHORTFALL rather than excess: premature truncation
+    turns all subsequent text into "omission".
+
+    If the next unit does NOT bound the span —different volume, backward
+    page, or absent—, extend to `tope_`. Previously only two pages were
+    read, truncating 46 PTS and 272 BJT volume-final units: DN 23 has
+    6,610 base words but Eᵉ supplied 190, Cᵉ 124. Excess is harmless:
+    nonexistent pages are skipped, extra text handled by collation.
+    Shortfall invents omissions.
+    """
+    aqui = pagina(units[i])
+    if aqui is None:
+        return None
+    book, desde = aqui
+    for v in units[i + 1:]:
+        there = pagina(v)
+        if there is None:
+            continue
+        book2, hasta = there
+        if book2 != book:
+            break                       # volume change: does not bound the span
+        if hasta >= desde:
+            return min(hasta, desde + limit_)
+        break                           # next unit goes backwards: does not bound the span
+    return desde + limit_
+
+
+#: Correct the PTS starting page using VRI marks (`texts`)
+VRI_PTS_PAGE = True
+#: **Books whose VRI P marks refer to an edition other than GRETIL's** (2026-10-29):
+#: Cariyāpiṭaka (pp. 73–102 versus 1–37), Buddhavaṃsa (pp. 1–68, Morris, versus 1–102,
+#: Jayawickrama). These marks do not locate the window start; Cp never triggered the
+#: adjustment (its mark is later), Bv did (Bv 3, 4…).
+PTS_OTHER_PAGINATION = ('Cp', 'Bv')
+
+
+#: **Sutta Nipāta uses the VRI mark** (Jorge, 2026-10-16). The table cites PTS
+#: Sn by sutta number (`Sn 1.1`), not page, previously yielding an empty window.
+#: Use the PTS page marked in the unit's first VRI paragraph (`cst.pages.pts`).
+#: Across 55 catalog units, the sutta starts on that page in 42, the next in 11,
+#: across both in 2, never the preceding page. Thus the window through the next
+#: unit always contains it;
+#: collation trims excess.
+PTS_SN_BY_VRI = True
+_SN_PTS = 26                # Sutta Nipāta book in `pts`
+#: Likewise Thag/Thig, cited by verse (`Th 1`, `Thī 31`):
+#: `pts` book 29 is "Th & Th" (Thag pp. 1–115, Thig pp. 123–174).
+PTS_TH_BY_VRI = True
+_TH_PTS = 29
+#: Likewise Udāna (2026-10-26), cited by sutta (`Ud 1.1`). VRI P marks DO refer to
+#: GRETIL's edition (Steinthal 1885): across 80 suttas, 74 start on the marked page,
+#: 6 one page later; the mark is never after the start.
+PTS_UD_BY_VRI = True
+_UD_PTS = 24
+#: Likewise Itivuttaka (2026-10-26), cited as `It 5`; VRI P marks refer to GRETIL's
+#: edition (Windisch 1889). Across 112 suttas, starts occur on the marked page
+#: in 106 and one page later in 6, never before the marked page.
+PTS_IT_BY_VRI = True
+_IT_PTS = 25
+#: Likewise Thī-apadāna (2026-10-26), `Thī-ap 2`: VRI P marks refer to GRETIL's edition
+#: (Lilley, book 40, complete Apadāna). Across 40 units, 34 start on the marked page,
+#: 6 one page later, never earlier.
+PTS_THIAP_BY_VRI = True
+_AP_PTS = 40
+#: Likewise Paṭisambhidāmagga (2026-10-29), `Ps 1.1`: two `pts` volumes (Patis I and II);
+#: VRI P marks refer to GRETIL's Taylor edition. Across 30 kathā, the first GRETIL label
+#: (`Paṭis_I,II…`) occurs one page after VRI's mark in 29 (title on the preceding page);
+#: Indriyakathā is the exception: VRI marks volume I's final page (196),
+#: whereas GRETIL opens volume II (p. 1).
+PTS_PS_BY_VRI = True
+PS_OTHER_VOLUME = {'Ps 1.4': ('Patis II', 1)}
+#: Likewise Milindapañha (2026-10-30), page-cited (`Mil 25`), with VRI P marks using
+#: GRETIL's Trenckner pagination. Across 248 sections (`capa_mil.py`), the table page
+#: is one page after the section start in 61 (opening at the preceding page's foot);
+#: the row paragraph's VRI mark identifies the starting page in 222, one earlier
+#: in 26, never later. Start windows at VRI's marked page.
+PTS_MIL_BY_VRI = True
+#: Likewise Vinaya (2026-11-01): VRI P marks use GRETIL's Oldenberg pagination, including
+#: volume (`3.0001` = Vin III 1). Across 811 rows with passages, section openings
+#: (first twelve words, searched across pages −1…+2) occur on the marked page
+#: in 641 (alone or, through repeated formulas, also elsewhere), only later in 86,
+#: only earlier in 4 (losing the opening), nowhere in 80. Table pages are one after
+#: the mark in 500 of 567. Start at VRI's mark, also providing PTS text for the
+#: 244 rows lacking table citations.
+PTS_VIN_BY_VRI = True
+_VIN_ROMAN_NUMERAL = {'1': 'Vin I', '2': 'Vin II', '3': 'Vin III', '4': 'Vin IV', '5': 'Vin V'}
+#: Likewise Abhidhamma (2026-11-01). Dhammasaṅgaṇī, Vibhaṅga, Dhātukathā, Puggalapaññatti
+#: and Kathāvatthu VRI P marks use GRETIL PTS pagination, with volume `0` (file identifies
+#: the book). Across 206 passage-bearing rows, section openings (first twelve words on
+#: pages −1…+2) occur on the marked page in 128, later in 65, nowhere on those four
+#: pages in 13, never only earlier; table pages lag the mark by 1–4 pages in
+#: 195 of 196 (12 in one case). Start windows at the mark.
+#: Yamaka has no P marks: start one page before the table citation
+#: (ten section-bearing rows: openings on preceding page in 6, cited page in 1,
+#: nowhere in −3…+3 in 4, whose opening lists differ in PTS). Paṭṭhāna has
+#: neither marks nor table citations: no PTS witness.
+PTS_ABH_BY_VRI = True
+ABHIDHAMMA = ('Dhs', 'Vibh', 'Dhātuk', 'Kv', 'Yam', 'Paṭṭh')
+#: Books whose PTS never enters the collation (Jorge, 2026-11-16: «el Yamaka PTS»
+#: is banned for its excess of abbreviations): no PTS witness, the other editions
+#: are collated as always.
+PTS_BANNED = ('Yam',)
+_ABH_BOOK_PTS = {'abh01m': 'Dhs', 'abh02m': 'Vibh', 'abh03m1': 'Dhātuk', 'abh03m2': 'Pp',
+                  'abh03m3': 'Kv'}
+
+
+def _pts_page(u):
+    r = u.get('pts', {}).get('ref')
+    if u.get('book') == 'Vin' and PTS_VIN_BY_VRI and (u.get('cst') or {}).get('paragraph'):
+        from foureditions.sources import vri as _vri
+        pair = _vri.paragraph(u['cst']['file'], u['cst']['paragraph'], page=_hint(u['cst']))
+        v, _, n = ((pair.pages or {}).get('P') or '').partition('.') if pair else ('', '', '')
+        if v in _VIN_ROMAN_NUMERAL and n.isdigit() and _pts.book(_VIN_ROMAN_NUMERAL[v]):
+            return (_pts.book(_VIN_ROMAN_NUMERAL[v]).book_no, int(n))
+        return None
+    if u.get('book') in ABHIDHAMMA:
+        f = (u.get('cst') or {}).get('file')
+        if not PTS_ABH_BY_VRI or not (u.get('cst') or {}).get('paragraph'):
+            return None
+        if f in _ABH_BOOK_PTS:
+            from foureditions.sources import vri as _vri
+            pair = _vri.paragraph(f, u['cst']['paragraph'], page=_hint(u['cst']))
+            v, _, n = ((pair.pages or {}).get('P') or '').partition('.') if pair else ('', '', '')
+            return (_pts.book(_ABH_BOOK_PTS[f]).book_no, int(n)) if n.isdigit() else None
+        if u['book'] in PTS_BANNED:
+            return None
+        if u['book'] == 'Yam' and r:
+            x = _pts.parse_ref(r.split(' – ')[0])
+            return (x.book_no, max(1, x.page_no - 1)) if x.resolvable else None
+        return None
+    if not r:
+        return None
+    if u.get('book') in ('Nidd I', 'Nidd II'):
+        # **Niddesas by number** (2026-10-26). Table `Nidd I 2` identifies a unit,
+        # misread by `parse_ref` as page 2: resolve first. Mahāniddesa uses each
+        # niddesa's first-verse GRETIL page (`gretil.niddesa_pages`; VRI P marks
+        # are one page earlier in three inspected cases). PTS Cūḷaniddesa prints
+        # only root verses and VRI has no page marks: use Jorge's layer
+        # (`revision-cnd/paginas-pts.json`, each page located in VRI).
+        m = re.match(r'Nidd I+ (\d+)$', u.get('id', ''))
+        if not m:
+            return None
+        if u['book'] == 'Nidd I':
+            from foureditions.sources import gretil as _gretil
+            p = _gretil.niddesa_pages('Nidd I').get(int(m.group(1)))
+        else:
+            p = _cnd_page(u)
+        return (_pts.book(u['book']).book_no, p) if p else None
+    x = _pts.parse_ref(r.split(' – ')[0])
+    if x.resolvable and u.get('book') == 'Mil' and PTS_MIL_BY_VRI \
+            and (u.get('cst') or {}).get('paragraph'):
+        from foureditions.sources import vri as _vri
+        pair = _vri.paragraph(u['cst']['file'], u['cst']['paragraph'], page=_hint(u['cst']))
+        m = ((pair.pages or {}).get('P') or '') if pair else ''
+        if '.' in m:
+            return (x.book_no, int(m.split('.')[1]))
+    if x.resolvable:
+        return (x.book_no, x.page_no)
+    if x.kind == 'unit' and u.get('book') == 'Dhp':
+        # **Dhammapada by verse number** (Jorge, 2026-10-23). Table citations use verses
+        # (`Dhp 1-20`); VRI P marks do NOT refer to this text (1914 edition; 2/60 match).
+        # Obtain the page from GRETIL `// Dhp_N //` marks (`gretil.verse_pages`),
+        # at the vagga's first verse.
+        from foureditions.sources import gretil as _gretil
+        m = re.match(r'Dhp (\d+)-', u.get('id', ''))
+        p = _gretil.verse_pages('Dhp').get(m.group(1)) if m else None
+        return (_pts.book('Dhp').book_no, p) if p else None
+    if x.kind == 'unit' and u.get('book') == 'Khp':
+        # **Khuddakapāṭha by chapter** (2026-10-24): table `Khp 5`; VRI P marks use another
+        # text (Khp 8, VRI p. 6, starts on GRETIL p. 7). Obtain the page from
+        # GRETIL chapter Roman numerals (`gretil.chapter_pages`).
+        from foureditions.sources import gretil as _gretil
+        m = re.match(r'Khp (\d+)$', u.get('id', ''))
+        p = _gretil.chapter_pages('Khp').get(int(m.group(1))) if m else None
+        return (_pts.book('Khp').book_no, p) if p else None
+    if x.kind == 'unit' and u.get('book') in ('Vv', 'Pv'):
+        # **Vimānavatthu by number** (2026-10-26): table `Vv 5`; VRI P marks use another
+        # edition (Jayawickrama 1977; 27/84 match). Use the first verse's
+        # GRETIL page (`gretil.vimana_pages`).
+        from foureditions.sources import gretil as _gretil
+        # Likewise Petavatthu (2026-10-26): its GRETIL labels verses `Vv_I,1[=1].1`;
+        # VRI P marks use another edition (12/50 match; 31 mark one page earlier).
+        book = u['book']
+        m = re.match(book + r' (\d+)$', u.get('id', ''))
+        p = _gretil.vimana_pages(book).get(int(m.group(1))) if m else None
+        return (_pts.book(book).book_no, p) if p else None
+    if x.kind == 'unit' and u.get('book') == 'Cp':
+        # **Cariyāpiṭaka by vagga and cariya** (2026-10-29): table `Cp 1.1`; VRI P marks
+        # use other pagination (pp. 73–102 versus GRETIL 1–37). Use the first verse's
+        # GRETIL page (`gretil.cariya_pages`).
+        from foureditions.sources import gretil as _gretil
+        m = re.match(r'Cp (\d+)\.(\d+)$', r.split(' – ')[0])
+        p = _gretil.cariya_pages('Cp').get((int(m.group(1)), int(m.group(2)))) if m else None
+        return (_pts.book('Cp').book_no, p) if p else None
+    if x.kind == 'unit' and u.get('book') == 'Bv':
+        # **Buddhavaṃsa by chapter** (2026-10-29): table `Bv 3`; VRI P marks use other
+        # pagination (pp. 1–68 versus GRETIL 1–102). Use the first verse's
+        # GRETIL page (`gretil.buddhavamsa_pages`).
+        from foureditions.sources import gretil as _gretil
+        m = re.match(r'Bv (\d+)$', r.split(' – ')[0])
+        p = _gretil.buddhavamsa_pages().get(int(m.group(1))) if m else None
+        return (_pts.book('Bv').book_no, p) if p else None
+    if x.kind == 'unit' and u.get('book') == 'Ps':
+        if not PTS_PS_BY_VRI:
+            return None
+        if u.get('id') in PS_OTHER_VOLUME:
+            book, p = PS_OTHER_VOLUME[u['id']]
+            return (_pts.book(book).book_no, p)
+        t = ((u.get('cst') or {}).get('pages') or {}).get('pts') or {}
+        if t.get('volume') not in (1, 2) or not t.get('page'):
+            return None
+        return (_pts.book('Patis I' if t['volume'] == 1 else 'Patis II').book_no, int(t['page']))
+    if x.kind == 'unit' and u.get('book') in ('Snp', 'Thag', 'Thig', 'Ud', 'Iti', 'Thī-ap'):
+        book = {'Snp': _SN_PTS, 'Ud': _UD_PTS, 'Iti': _IT_PTS, 'Thī-ap': _AP_PTS}.get(u.get('book'), _TH_PTS)
+        if not {'Snp': PTS_SN_BY_VRI, 'Ud': PTS_UD_BY_VRI, 'Iti': PTS_IT_BY_VRI,
+          'Thī-ap': PTS_THIAP_BY_VRI}.get(u.get('book'), PTS_TH_BY_VRI):
+            return None
+        p = (((u.get('cst') or {}).get('pages') or {}).get('pts') or {}).get('page')
+        if not p and (u.get('cst') or {}).get('paragraph'):
+            # absent from table (Snp 1.1, six Thī duplicates, Thig 1.1):
+            # read the paragraph itself for its VRI P page mark
+            from foureditions.sources import vri as _vri
+            pair = _vri.paragraph(u['cst']['file'], u['cst']['paragraph'])
+            m = ((pair.pages or {}).get('P') or '') if pair else ''
+            p = int(m.split('.')[1]) if '.' in m else None
+        return (book, int(p)) if p else None
+    return None
+
+
+
+_CND = project_path('revision-cnd', 'paginas-pts.json')
+
+
+@functools.lru_cache(maxsize=1)
+def _cnd_flow() -> tuple:
+    """PTS Cūḷaniddesa pages located in VRI by Jorge: ordered `[(index, page)]`,
+    indexed in `colacionada.walk` words (without mark corrections, as
+    originally located), plus each word's ending position in raw XML."""
+    from foureditions.apparatus import collated as _cl
+    from foureditions.sources import vri as _vri
+    if not os.path.exists(_CND):
+        return (), (), ''
+    d = json.load(open(_CND, encoding='utf-8'))['decisiones']
+    marks = tuple(sorted((v['indice'], int(p)) for p, v in d.items() if v.get('estado') == 'marcada'))
+    raw = _vri.crudo('s0516m')
+    return marks, tuple(x[1] for x in _cl.walk(raw, corrige=False)), raw
+
+
+def _cnd_index(c: dict) -> Optional[int]:
+    """Cūḷaniddesa paragraph start in `colacionada.walk` words (numbers
+    repeat: search after its Burmese page)."""
+    import bisect
+    _, sites, raw = _cnd_flow()
+    pm = ((c.get('pages') or {}).get('myanmar') or {}).get('page')
+    if not raw or not c.get('paragraph') or not pm:
+        return None
+    pb = raw.find('<pb ed="M" n="0.%04d"' % int(pm))
+    m = re.compile(r'<p [^>]*n="%s"' % re.escape(c['paragraph'])).search(raw, pb) if pb >= 0 else None
+    return bisect.bisect_left(sites, m.start()) if m else None
+
+
+def _cnd_page(u) -> Optional[int]:
+    """First PTS page Jorge located **within** the row's VRI span, from its
+    paragraph to the next row's. PTS Cūḷaniddesa prints root verses:
+    Pārāyana together at the start (pp. 1–56, before any niddesa),
+    Khaggavisāṇa within its niddesa (pp. 57–72). Thus among unquarantined
+    rows only Khaggavisāṇa (Nidd II 23) has a window; Pārāyana niddesas
+    lack one because PTS does not print them, so collate without PTS."""
+    marks, sites, _ = _cnd_flow()
+    i = _cnd_index(u.get('cst') or {})
+    if i is None or not marks:
+        return None
+    end = min((k for k in _cnd_starts() if k > i), default=len(sites))
+    inside = [p for k, p in marks if i <= k < end]
+    return inside[0] if inside else None
+
+
+@functools.lru_cache(maxsize=1)
+def _cnd_starts() -> tuple:
+    """Starting location of each Cūḷaniddesa table row (duplicates share locations)."""
+    rows = [u for u in json.load(open(TABLE, encoding='utf-8')) if u.get('book') == 'Nidd II']
+    return tuple(sorted({k for k in (_cnd_index(u.get('cst') or {}) for u in rows) if k is not None}))
+
+
+#: **One-page differences require evidence** (Jorge, 2026-10-16). When the table
+#: PTS page follows the VRI mark by one page, start at VRI's page only if the
+#: unit opening occurs there and NOT on the table page (`_start_only_in`).
+#: Across the four nikāyas, among 454 such units, 292 open on the table page,
+#: 31 only on the preceding page (median 56 PTS words previously lost),
+#: 62 on both (repeated formulas), 68 on neither;
+#: leave those 130 unchanged.
+PTS_ONE_PAGE = True
+
+
+def _plain(t: str) -> list:
+    """Words of `t` in `_start_only_in` comparison form: ready for
+    collation, lowercased and without diacritics (PTS writes `pañcimani`)."""
+    import unicodedata
+    return [''.join(c for c in unicodedata.normalize('NFD', w)
+                    if not unicodedata.combining(c))
+            for w in _for_collation(t).lower().split()]
+
+
+def _start_only_in(vri_span, libro, before: int, table: int) -> bool:
+    """Do unit words 2–6 (word 1 may be a title) occur on PTS page `before`
+    but not `tabla`? Ignore diacritics and spaces."""
+    B = _plain(' '.join(x.text for x in vri_span))[:12]
+    if len(B) < 6:
+        return False
+    key = ''.join(B[1:6])
+    try:
+        en_antes = key in ''.join(_plain(_pts.text(libro, before, before)))
+        en_tabla = key in ''.join(_plain(_pts.text(libro, table, table)))
+    except Exception:
+        return False
+    return en_antes and not en_tabla
+
+
+def _bjt_page(u):
+    b = u.get('bjt', {})
+    if not b.get('file') or b.get('page') is None:
+        return None
+    return (b['file'], b['page'])
+
+
+
+def _gretil_transcribed() -> tuple:
+    from foureditions.sources import gretil as _g
+    return _g.TRANSCRIBED
+
+
+def texts(units: list, i: int, report: dict = None,
+           sheets: dict = None) -> dict:
+    """A unit's four texts, normalized to base notation.
+
+    For page-cited Eᵉ and Cᵉ, spans extend through the next unit's page,
+    not a fixed window, bounding all three witnesses alike. If the next
+    unit cannot bound it, derive window extension from base length rather
+    than a round number (see `limit`).
+    """
+    if report is None:
+        report = {}
+    u = units[i]
+    d = pn.document(u)
+    raw = dict(d.raw or {})
+    if not KE_WITNESS:
+        raw.pop('ke', None)
+    # Pieces divide each edition's text by its citation unit —VRI PASSAGE,
+    # others page— and attach the citation. This lets an ant report
+    # abbreviation locations,
+    # not merely counts.
+    pieces = {}
+    vri_span = _vri_span(units, i)
+    completo = '\n'.join(x.text for x in vri_span) or None
+    if completo:
+        raw['vri'] = completo
+        # VRI cites passages, not pages: `s0201m:178`. Its four embedded paginations
+        # (M Burmese, V own, P PTS, T Thai) describe another edition's pages,
+        # not its own self-citation scheme.
+        pieces['vri'] = [(f'{x.file}:{x.number}', x.text) for x in vri_span]
+    elif BASE == 'vri':
+        # Unbounded span: retain the table's single passage, a unit fragment.
+        # Report rather than conceal this.
+        report['tramo base sin acotar'] = 1
+    if BASE == 'bjt':                     # read the entire base, not a window
+        # BJT only: the sole alternative to VRI with its own base reader.
+        # Requesting `layout_base` for Thai or PTS bases caused mutual recursion:
+        # `texts` called `layout_base`, which called `texts` again,
+        # making `--edition se` and `--edition ee` raise RecursionError.
+        # For those editions, `document` already supplies the entire unit,
+        # with no layout to compose.
+        bl = layout_base(units, i)
+        if bl:
+            raw[BASE] = '\n'.join(t for _, t in bl)
+
+    # Unit length for sizing page windows. Use an edition NOT cited by page
+    # —VRI, read paragraph to paragraph, or Thai, read by lines—, since the
+    # unit is the same across editions and one edition estimates another's
+    # size adequately. Measuring the base itself would be circular for Eᵉ
+    # or Cᵉ: its text is already a window,
+    # so the window would size itself.
+    medida = max(len(raw.get(e, '').split()) for e in ('vri', 'se')) \
+        or len(raw.get(BASE, '').split())
+
+    pg = _pts_page(u)
+    # **Correct the PTS starting page through VRI** (Jorge, 2026-10-16).
+    # VRI marks PTS page locations (`<pb ed="P">`); at a sutta opening,
+    # the mark is direct evidence. In 38 units, table pages lag by two or more
+    # (AN 3.58–65, SN 45.49–83, SN 35.71 by 17), omitting sutta openings.
+    # If VRI's page is 2–20 pages earlier, start there.
+    # **Leave one-page differences unchanged** (405 units): ambiguous
+    # because the mark identifies the paragraph start. Adjusting introduced
+    # preceding-sutta endings (MN 116 counted two MN 115 abbreviation marks).
+    # Collation trims excess. Beyond 20 pages, do not adjust: it may identify
+    # the preceding volume's last page
+    # (MN 77: VRI retains M I 524 while the sutta opens at M II 1).
+    if VRI_PTS_PAGE and pg and vri_span and (vri_span[0].pages or {}).get('P') \
+            and u.get('book') not in PTS_OTHER_PAGINATION:
+        try:
+            vp = int(vri_span[0].pages['P'].split('.')[1])
+        except (ValueError, IndexError):
+            vp = None
+        if vp and 2 <= pg[1] - vp <= 20:
+            report['pts: página de inicio tomada de la VRI'] = pg[1] - vp
+            pg = (pg[0], vp)
+        elif vp and pg[1] - vp == 1 and PTS_ONE_PAGE \
+                and _start_only_in(vri_span, pg[0], vp, pg[1]):
+            report['pts: página de inicio tomada de la VRI'] = 1
+            pg = (pg[0], vp)
+    ja_pts = None
+    if u.get('book') == 'Ja':
+        # **PTS Jātaka: verses only** (Jorge, 2026-10-29: "Fausbøll added commentary,
+        # but commentary is outside Tipiṭaka"). GRETIL embeds verses in commentary prose;
+        # verse labels separate them (`emparejar_ja.pts_pieces`, already normalized).
+        # Without verses —unrepeated jātakas, Ja 5 embedded in prose— there is no PTS
+        # witness ("if an edition lacks them, simply do not collate it").
+        # No page window.
+        raw.pop('pts', None)
+        ja_pts = _pts_ja(u, report)
+        pg = None
+    if pg is None and u.get('book') in ('Nidd I', 'Nidd II'):
+        # `document` read the table's unit citation (`Nidd II 5`) as a page through
+        # `parse_ref`: without its own page, PTS has no span here.
+        raw.pop('pts', None)
+    end = None if pg is None else _until_the_next(units, i, _pts_page, limit('pts', medida))
+    if pg and end is not None:
+        # The window cap may exceed the book's end: nonexistent pages are not gaps
+        # (Peṭakopadesa's last unit reached p. 264 in a 260-page book).
+        end = min(end, _pts.book(pg[0]).last_page)
+        ps = [(n, _pts.page(pg[0], n)) for n in range(pg[1], end + 1)]
+        if _pts.book(pg[0]).abbr in _gretil_transcribed() and any(not p for _, p in ps):
+            # **Reviewed transcriptions require a complete window**: an unreviewed page
+            # is a gap that would read as "Eᵉ omits". Without every page, exclude PTS
+            # from this unit and report the count.
+            report['pts: ventana con páginas sin revisar, sin testigo'] = sum(1 for _, p in ps if not p)
+            raw.pop('pts', None)
+            ps = []
+        pieces['pts'] = [(f'{_pts.book(pg[0]).abbr} {n}', p.text)
+                         for n, p in ps if p and p.text]
+        # same pages without database-braced material: their difference
+        # identifies words absent from the printed book
+        pieces[WITHOUT_BRACES] = [(f'{_pts.book(pg[0]).abbr} {n}', p.without_braces)
+                              for n, p in ps if p and p.text]
+        t = ' '.join(p.text for _, p in ps if p)
+        if t:
+            raw['pts'] = t
+
+    pb = _bjt_page(u)
+    end_b = _until_the_next(units, i, _bjt_page, limit('bjt', medida))
+    if pb and end_b is not None:
+        ps = [(n, _bjt.page(pb[0], n)) for n in range(pb[1], end_b + 1)]
+        pieces['bjt'] = [(f'{pb[0]}:{n}', _bjt.clean(p.text)) for n, p in ps if p]
+        t = ' '.join(_bjt.clean(p.text) for _, p in ps if p)
+        if t:
+            raw['bjt'] = t
+
+    if 'se' in raw:
+        # by page (phase B of PLAN-direccion-por-palabra.md), so that Sᵉ words
+        # get a sheet address like the others; `Se=` still comes from the
+        # VRI's T marks. Falls back to one piece if the span cannot be read.
+        pieces['se'] = _se_pages(u) or [((u.get('se') or {}).get('ref', 'Se'), raw['se'])]
+
+    if 'ke' in raw:
+        # by page (phase 3 of PLAN-khmer-fase3.md): `Ke=` and the word
+        # addresses name the page each Cambodian word was read from; only
+        # the locator's lines, so the pieces joined are the body collated
+        k = u.get('ke') or {}
+        from foureditions.sources import ke as _ke
+        ubicacion = f"{k['file']}:{k['lines']}"
+        hojas_ke = _ke.sheets_of(ubicacion)
+        if KE_SPAN and (KE_AFTER.get(u.get('id')) or ()):
+            # the unit's text goes on in files its locator does not name (`KE_AFTER`)
+            for nombre in KE_AFTER[u['id']]:
+                try:
+                    n = len(_ke._raw(nombre))
+                    mas = _ke.sheets_of(f'{nombre}:1-{n}')
+                except _ke.KEError:
+                    report.setdefault('texto camboyano tras el localizador que no está en la copia',
+                                      []).append(nombre)
+                    continue
+                if mas:
+                    hojas_ke = hojas_ke + mas
+                    raw['ke'] = raw['ke'] + ' ' + _ke._body_of(f'{nombre}:1-{n}')
+        pieces['ke'] = _ke_pieces(hojas_ke) or [(k.get('ref', 'Ke'), raw['ke'])]
+
+    if MS_WITNESS:
+        from foureditions.sources import ms as _ms
+        ids, _ = _ms.link(u, units)
+        if ids and MS_SPAN and u.get('id') not in MS_NO_SPAN:
+            # read to where the unit ends, not to the end of the row's id (`ms.span`). The
+            # unit is measured by its base words, which is what the Mahāsaṅgīti is read
+            # against: `medida` takes the Thai's lines when they are longer, and they often
+            # cover more than the unit (804 units more seemed short by it: 914 for 110)
+            # `get`: a unit without text in the VRI (SN 12.83, in quarantine) has none, and
+            # the assembling of its file reads this unit's texts all the same
+            siguen = [x for x in _ms.span(u, units, i, len(raw.get('vri', '').split()))[0]
+                      if x not in ids]
+            if siguen:
+                report['ids del Mahāsaṅgīti leídos tras el enlazado'] = len(siguen)
+            ids = ids + siguen
+        if ids:
+            # by segment, attaching each word's source segment (Ms citation,
+            # analogous to PTS/BJT pages)
+            segs = [(k, x) for i_ in ids for k, x in _ms.segments(i_, con_rotulos=True)]
+            if segs:
+                pieces['ms'] = segs
+                raw['ms'] = ' '.join(x for _, x in segs)
+
+    # Pass PTS volume to normalization: notation is PER VOLUME, not edition.
+    # `pa` marks abbreviation in Feer's Saṃyutta but is absent from the other
+    # eleven books. Without that information, marks are missed and their
+    # tokens reach this function as apparent words.
+    pts_book = pg[0] if pg else None
+    if sheets is not None:
+        sheets.update({e: [(r, pn.normalize(x, 'pts' if e == WITHOUT_BRACES else e,
+                                           libro=pts_book
+                                           if e in ('pts', WITHOUT_BRACES) else None))
+                          for r, x in v]
+                      for e, v in pieces.items() if v})
+    out = {e: pn.normalize(t, e, libro=pts_book if e == 'pts' else None)
+           for e, t in raw.items() if t}
+    if sheets is not None and pieces.get('ke'):
+        # word addresses count the words of the whole Cambodian page, as
+        # for the Thai (the pieces above are the unit's lines only)
+        from foureditions.sources import ke as _ke
+        whole = [(r, _ke.page_text(r)) for r in dict.fromkeys(r for r, _ in pieces['ke'])]
+        if all(x for _, x in whole):
+            sheets[ADDRESS_SHEETS + 'ke'] = [(r, pn.normalize(x, 'ke')) for r, x in whole]
+    if sheets is not None:
+        sheets[UNIT_ID] = u.get('id')
+    if sheets is not None and out.get('se'):
+        # the unit's own Thai span as one piece, for the colony and the
+        # expansion (see `SE_SPAN`); the per-page sheets above are for addresses
+        sheets[SE_SPAN] = [((u.get('se') or {}).get('ref', 'Se'), out['se'])]
+    if TRUNCATED_OUT and out.get('pts'):
+        out['pts'] = _without_truncated(out['pts'])
+    if PRINTED_ELISION and pn.SIGNS and out.get('pts') and raw.get('pts'):
+        _record_elisions(out['pts'], _printed_elisions(raw['pts'], pts_book))
+    if PRINTED_TRUNCATION and out.get('pts') and raw.get('pts'):
+        _record_truncations(out['pts'], _printed_truncations(raw['pts'], pts_book))
+    if ja_pts:
+        t, con, sin = ja_pts
+        out['pts'] = t
+        if PRINTED_ELISION and pn.SIGNS:
+            # verses arrive normalized: read elision from each printed verse
+            from foureditions.alignment import pair_ja
+            _record_elisions(t, frozenset().union(*(
+                _printed_elisions(x, lb)
+                for lb, x in pair_ja.printed_pts_verses(int(u['id'].split()[1])))))
+        if sheets is not None:           # already normalized: do not call `normalize` again
+            sheets['pts'], sheets[WITHOUT_BRACES] = con, sin
+            # the word address names the verse, not only its page (see `ADDRESS_SHEETS`)
+            from foureditions.alignment import pair_ja
+            labels = pair_ja.pts_piece_labels(int(u['id'].split()[1]))
+            if len(labels) == len(con):
+                sheets[ADDRESS_SHEETS + 'pts'] = [(f'{r}/{lb}', x)
+                                                  for (r, x), lb in zip(con, labels)]
+    return out
+
+
+#: Prefix of the `sheets` key whose pieces number the word addresses when they
+#: differ from the witness's sheets (2026-11-13, option (c) of Jorge). The PTS
+#: Jātaka is read as its verses (`pair_ja.pts_pieces`), each cited by its page
+#: (`Ja VI 164`), which several verses share; each piece is numbered from 1, so
+#: `Ja VI 164#12` did not say which verse. For the address the reference carries
+#: GRETIL's verse label: `Ja VI 164/Ja_XXII.10(=547).785#12`. The page
+#: citation (`Ee=`), the colony and the braces keep the page.
+ADDRESS_SHEETS = 'dirección·'
+
+
+def _address_sheets(sheets, e: str):
+    """The pieces whose words the addresses of witness `e` count."""
+    sheets = sheets or {}
+    return sheets.get(ADDRESS_SHEETS + e) or sheets.get(e)
+
+
+#: Key in `sheets` for the Thai span of the unit as one piece (2026-11-13).
+#: Phase B made the Thai sheets whole pages (`_se_pages`) so its words get an
+#: address; the colony walks the sheets it is given, and a whole page carries
+#: the neighbouring units' text and their `.pe.` marks, which moved Sᵉ
+#: abbreviation spans (SN 35.115: 33 → 72) and 23 Sᵉ omissions in the
+#: published XML. The colony and the expansion walk this span, as before.
+SE_SPAN = 'se·tramo'
+
+
+#: **Window exceptions** (2026-11-24, Jorge: «tratalas como excepción en el
+#: cotejo… donde sea más barato y eficaz»). Units whose witness window carries a
+#: neighbouring unit's text that the anchor trim leaves in, so notes land on
+#: another sutta's repetition of the formula (PLAN-concordancia-con-la-base.md).
+#: Each entry gives where the unit's own text starts and ends in that witness,
+#: as word addresses of its sheets (ref, ordinal), read case by case; there the
+#: window is cut to those words and the anchor trim is not run. Every other
+#: unit collates as before. Add an entry for a new case; no rule is involved.
+UNIT_ID = 'unidad·id'
+NOT_COLLATED = 'no se coteja'    # the witness is left out of that unit
+WINDOW_EXCEPTIONS = {
+    ('SN 19.3', 'pts'): (('SN II 256', 47), ('SN II 256', 67)),
+    ('SN 38.2', 'bjt'): (('sn-4-2:474', 118), ('sn-4-2:474', 194)),
+    ('SN 38.2', 'pts'): (('SN IV 252', 53), ('SN IV 252', 134)),
+    # the PTS prints this sutta as a skeleton with «°» (`catuhi° °sambodhiparāyano`),
+    # which the collation does not read as abbreviation: not collated here
+    ('SN 55.48', 'pts'): NOT_COLLATED,
+    ('Vin V.118', 'bjt'): (('vp-mv-9:832', 2), ('vp-mv-9:832', 120)),
+    ('Vin V.119', 'bjt'): (('vp-mv-9:832', 122), ('vp-mv-9:832', 240)),
+    ('Vin IV.35', 'pts'): (('Vin I 76', 124), ('Vin I 76', 183)),
+    ('Vin IV.52', 'pts'): (('Vin I 88', 133), ('Vin I 88', 159)),
+    ('Vin VIII.17', 'bjt'): (('vp-pv:102', 108), ('vp-pv:104', 60)),
+    ('Kv I.90', 'bjt'): (('ap-kvu-11:84', 2), ('ap-kvu-11:88', 3)),
+    ('SN 34.9', 'pts'): (('SN III 268', 49), ('SN III 268', 139)),
+    ('SN 48.47', 'bjt'): (('sn-5-4:394', 2), ('sn-5-4:394', 71)),
+    ('AN 5.10', 'pts'): (('AN III 8', 77), ('AN III 9', 53)),
+    ('AN 1.150-169', 'pts'): (('AN I 20', 76), ('AN I 21', 193)),
+    ('Vin I.18', 'pts'): (('Vin III 116', 95), ('Vin III 119', 66)),
+    ('SN 31.3', 'bjt'): (('sn-3-7:506', 2), ('sn-3-7:506', 90)),
+    ('SN 45.122-126', 'bjt'): (('sn-5:90', 2), ('sn-5:90', 100)),
+    ('AN 1.98-139', 'pts'): (('AN I 16', 93), ('AN I 19', 84)),
+    ('Vin VIII.32', 'bjt'): (('vp-pv:140', 99), ('vp-pv:142', 48)),
+}
+
+#: **Note exceptions** (2026-11-24): runs of notes the aligner misplaces INSIDE
+#: the unit, where no window cut can help, read case by case. Per (unit, siglum):
+#: (first, last base position as `Variant.position`, base word at each, reason).
+#: The siglum's readings in that span are not printed; if the base words no
+#: longer stand there (the VRI changed) nothing is removed and the report says so.
+NOTE_EXCEPTIONS = {
+    # The VRI writes the cakkhu–sota, –ghāna, –itthi blocks in full and abridges
+    # cakkhu–purisa as «sadisaṃ»; the Thai writes all four. The aligner shifts
+    # the series one block (sota→ghāna, ghāna→itthi, itthi→purisa), ~20 notes.
+    ('Yam II.5', 'Se'): [(34077, 34257, 'sotindriyaṃ', 'itthindriyañca',
+                          'serie desplazada un bloque')],
+    # Third block (pacchimikāya): the VRI writes each «dvīhatīhaṃ vasitvā» item as
+    # a full paragraph; Sᵉ and Kᵉ list them after the two «tadaheva» paragraphs,
+    # and the aligner pairs the VRI's paragraphs with those («tadaheva»).
+    ('Vin IV.117', 'Se'): [(769, 769, 'vasitvā', 'vasitvā', 'testigo abrevia la serie'),
+                           (810, 810, 'vasitvā', 'vasitvā', 'testigo abrevia la serie')],
+    # «ahiriko … pe … anottāpī»: the reading lands on the refrain the PTS
+    # abridges, and the next word is said to be omitted
+    ('AN 5.10', 'Ee'): [(40, 41, 'āpajjituṃ', 'anottappī', 'nota junto a la marca …pe…')],
+    # The VRI writes suttas 1 and 2 whole (each with its negative closing) and
+    # lists 3–10 under a third closing; the BJT lists all ten under one closing
+    # and then the positive series. The VRI's third closing is paired with the
+    # BJT's positive one («bahujanahitāya … puññaṃ … ṭhapentīti»).
+    ('AN 1.150-169', 'Ce'): [(108, 121, 'bahujanaahitāya', 'apuññaṃ',
+                              'cierre emparejado con el positivo')],
+    ('Vin IV.117', 'Ke'): [(769, 769, 'vasitvā', 'vasitvā', 'testigo abrevia la serie'),
+                           (810, 810, 'vasitvā', 'vasitvā', 'testigo abrevia la serie')],
+}
+
+#: **Read the Mahāsaṅgīti to where the unit ends** (phase 1 of
+#: docs/planes/PLAN-ediciones-sin-decir.md): `ms.span` instead of `ms.link` in `texts`, the
+#: rule the pages already follow (`_until_the_next`). Measured (`research/precision/
+#: measure_window.py`: 110 units, 103,126 words of Mᵉ read before and 790,087 after; the gate
+#: opens in 47 units; no entry of another edition moves, because Mᵉ is collated apart).
+#: **On by default since 2026-11-25**, by Jorge's order («enciende»); nothing is published until
+#: he orders the regeneration. `FOUREDITIONS_MS_SPAN=0` reads off.
+MS_SPAN = os.environ.get('FOUREDITIONS_MS_SPAN', '1') != '0'
+
+#: **Units where the Mahāsaṅgīti's window is not read** (2026-11-26), though `MS_SPAN` is on.
+#: With the window the edition takes part in the joint collation of units it did not reach.
+#: There its «escribe entero» entries take lemmas of ten and more words, and what Cᵉ and Sᵉ
+#: read inside them is composed as `otro`, without a reading: their notes are lost. The first
+#: measure of the window (2026-11-25) compared the entries as the collation gives them, and
+#: saw none of it: 0 moved. Composed as the regeneration composes (`collated.aparato`;
+#: `research/precision/measure_window.py`, `window_displaces.tsv`), 738 claims of the other
+#: editions are lost in 53 of the 110 units the window reads, and the first regeneration with
+#: it on took 470 published notes of Cᵉ and Sᵉ out of the XML, 433 of them in Paṭṭh VI. So, as
+#: `KE_AFTER`, a table read unit by unit with what was measured of each: claims of the other
+#: editions lost and gained with the window on, and claims of Mᵉ gained. In the other 57
+#: units nothing is lost. To read the window in one of these: take it out and regenerate.
+#: While the composition does not keep a reading inside the lemma of another's, the table
+#: is what makes true that Mᵉ gains without moving what is others'.
+MS_NO_SPAN = frozenset({
+    'Dhs I.9',      # lose 3, gain 7; Mᵉ +147
+    'Dhs I.11',     # lose 2, gain 4; Mᵉ +88
+    'Kv I.27',      # lose 2
+    'Kv I.31',      # lose 2
+    'Kv I.35',      # lose 2
+    'Kv I.37',      # lose 1
+    'Kv I.48',      # lose 1
+    'Kv I.51',      # lose 2
+    'Kv I.53',      # lose 8; Mᵉ +6
+    'Kv I.60',      # lose 1
+    'Kv I.61',      # lose 1; Mᵉ +3
+    'Kv I.67',      # lose 1; Mᵉ +2
+    'Kv I.68',      # lose 2
+    'Kv I.71',      # lose 4; Mᵉ +2
+    'Kv I.75',      # lose 3; Mᵉ +2
+    'Kv I.76',      # lose 20; Mᵉ +8
+    'Kv I.77',      # lose 5; Mᵉ +2
+    'Kv I.84',      # lose 2; Mᵉ +1
+    'Kv I.85',      # lose 1; Mᵉ +1
+    'Kv I.88',      # lose 2; Mᵉ +1
+    'Kv I.94',      # lose 1; Mᵉ +1
+    'Kv I.96',      # lose 1; Mᵉ +2
+    'Kv I.97',      # lose 2; Mᵉ +2
+    'Kv I.102',     # lose 1
+    'Kv I.123',     # lose 7; Mᵉ +5
+    'Kv I.124',     # lose 10; Mᵉ +6
+    'Kv I.132',     # lose 1; Mᵉ +2
+    'Kv I.141',     # lose 1
+    'Kv I.144',     # lose 2
+    'Kv I.147',     # lose 1; Mᵉ +1
+    'Kv I.151',     # lose 2; Mᵉ +2
+    'Paṭṭh I.3',    # lose 14, gain 2; Mᵉ +979
+    'Paṭṭh III.1',  # lose 5; Mᵉ +483
+    'Paṭṭh VI.4',   # lose 2, gain 1; Mᵉ +5
+    'Paṭṭh VI.9',   # lose 1; Mᵉ +32
+    'Paṭṭh VI.10',  # lose 4, gain 5; Mᵉ +119
+    'Paṭṭh VI.11',  # lose 127; Mᵉ +187
+    'Paṭṭh VI.12',  # lose 42; Mᵉ +82
+    'Paṭṭh VI.13',  # lose 57; Mᵉ +131
+    'Paṭṭh VI.15',  # lose 3, gain 21; Mᵉ +14
+    'Paṭṭh VI.16',  # lose 13; Mᵉ +36
+    'Paṭṭh VI.17',  # lose 66; Mᵉ +247
+    'Paṭṭh VI.18',  # lose 132; Mᵉ +167
+    'Paṭṭh VI.19',  # lose 107; Mᵉ +177
+    'Paṭṭh VI.20',  # lose 45, gain 1; Mᵉ +162
+    'Vin II.123',   # lose 1, gain 1; Mᵉ +1
+    'Vin III.121',  # lose 6, gain 10; Mᵉ −6
+    'Vin VIII.38',  # lose 3, gain 2; Mᵉ +7
+    'Vin VIII.56',  # lose 3; Mᵉ +114
+    'Yam I.2',      # lose 3; Mᵉ +124
+    'Yam I.3',      # lose 3; Mᵉ +103
+    'Yam I.5',      # lose 4, gain 1; Mᵉ +110
+    'Yam I.6',      # lose 3; Mᵉ +98
+})
+
+#: **Cambodian text after the locator** (the same phase). The Cambodian is cited by the
+#: lines of its index (`ke-loci.tsv`), which name 93.0 % of the copy's lines. Three files are
+#: named by no locator: each continues a unit whose locator stops at the previous volume
+#: (`ke:multi-volumen`), and in those three units lie 3,816 of the 6,566 cells of Kᵉ without
+#: a reading. Not a rule: of the six multi-volume units, in the other three the next volume
+#: is another book (Kv I.77, Vin IV.105, Vin VIII.56), and in 121 more units the text no
+#: locator names after the locator is read beyond the base already (phase 0a). So, as
+#: `WINDOW_EXCEPTIONS`, a table read case by case: unit → the files read after its locator,
+#: with what was measured of each. A file is read only if the copy has it: one that is
+#: missing is reported and its entry does not apply.
+KE_AFTER = {
+    'Paṭṭh I.3': ('96-patthana3.txt',),      # 18,485 words: 37 % of the base read, 67 % with it
+    'Yam I.7': ('90-yam4.txt',),             # 20,880 words: 60 % read, 107 % with it
+    'Yam II.5': ('93-yam7.txt',),            # 25,437 words: 63 % read, 111 % with it
+}
+#: **On by default since 2026-11-25**, by Jorge's order («enciende Ke en la regeneración y que
+#: quede encendido por defecto»), given what was measured (`research/precision/measure_window.py`):
+#: in the three units Kᵉ goes from 665 readings to 2,854, and 249 entries of the other editions
+#: move (`window_moves.tsv`), because the Cambodian now takes part in the joint collation.
+#: `FOUREDITIONS_KE_SPAN=0` reads off.
+KE_SPAN = os.environ.get('FOUREDITIONS_KE_SPAN', '1') != '0'
+
+
+def _note_exceptions(out: list, base_words: list, unit, report: dict) -> list:
+    """`out` without the readings `NOTE_EXCEPTIONS` names for this unit."""
+    for (u, sig), spans in NOTE_EXCEPTIONS.items():
+        if u != unit:
+            continue
+        for a, b, wa, wb, _ in spans:
+            if not (0 < a <= b <= len(base_words)
+                    and base_words[a - 1] == wa and base_words[b - 1] == wb):
+                report['excepción de nota sin su sitio'] = \
+                    report.get('excepción de nota sin su sitio', 0) + 1
+                continue
+            for k, v in enumerate(out):
+                if a <= v.position <= b and sig in v.readings:
+                    l = dict(v.readings)
+                    l.pop(sig)
+                    out[k] = dataclasses.replace(v, readings=l)
+                    report['lecturas quitadas por excepción de nota'] = \
+                        report.get('lecturas quitadas por excepción de nota', 0) + 1
+    return out
+
+
+def _window_exception(t, sheets, e: str, report: dict):
+    """`t` cut to the words between the unit's exception borders, or None."""
+    bounds = WINDOW_EXCEPTIONS.get(((sheets or {}).get(UNIT_ID), e))
+    if not bounds:
+        return None
+    if bounds == NOT_COLLATED:
+        report['testigo fuera por excepción'] = \
+            report.get('testigo fuera por excepción', 0) + 1
+        return Text([])
+    order = {r: i for i, (r, _) in enumerate(_address_sheets(sheets, e) or ())}
+    lo, hi = ((order.get(r), o) for r, o in bounds)
+    if lo[0] is None or hi[0] is None:
+        report['excepción de ventana sin su hoja'] = \
+            report.get('excepción de ventana sin su hoja', 0) + 1
+        return None
+    keep = [w for w in t.split() if getattr(w, 'origin', None)
+            and lo <= (order.get(w.origin[0][0], -1), w.origin[0][1])
+            and (order.get(w.origin[-1][0], len(order)), w.origin[-1][1]) <= hi]
+    n = len(t.split()) - len(keep)
+    report['palabras cortadas por excepción de ventana'] = \
+        report.get('palabras cortadas por excepción de ventana', 0) + n
+    return Text(keep)
+
+
+def _walk_sheets(sheets) -> dict:
+    """`sheets` as the colony and the expansion walk them: Sᵉ as its span."""
+    if not sheets or SE_SPAN not in sheets:
+        return sheets or {}
+    return {**sheets, 'se': sheets[SE_SPAN]}
+
+
+def _se_pages(u: dict) -> list:
+    """`(ref, raw page text)` of the Thai pages the unit's span touches,
+    `ref` = `volume:page` (`9:178`), raw so that `texts` normalizes it like
+    the other sheets."""
+    from foureditions.sources import se as _se
+    loc = u.get('se') or {}
+    if not loc.get('file') or not loc.get('lines'):
+        return []
+    try:
+        a, b = (int(x) for x in str(loc['lines']).split('-')[:2])
+        vol = _se.volume(loc['file'])
+    except (ValueError, KeyError):
+        return []
+    out = []
+    for n, p in sorted(_se._pages(vol.filename).items()):
+        if p.last_line < a or p.first_line > b:
+            continue
+        out.append((f'{vol.number}:{n}', p.crudo))
+    return out
+
+
+def _ke_pieces(pages: list) -> list:
+    """The Cambodian pages, with what crosses a page break moved back to the
+    page where it starts, so that normalizing page by page gives the words
+    of normalizing the whole body. A `.pe.` mark or an editor's
+    parenthesis can be cut by the page break (SN 54.3, SN 56.43, Yam II.5:
+    6 of 5,997 units); the first tokens of the next page go back until the
+    two pages normalize as their join does (at most 40 tokens, else the
+    pages stay as they are)."""
+    out = [list(x) for x in pages]
+    for j in range(1, len(out)):
+        prev, nxt = out[j - 1], out[j]
+        toks = nxt[1].split()
+        for n in range(0, min(40, len(toks)) + 1):
+            a = prev[1] + (' ' + ' '.join(toks[:n]) if n else '')
+            b = ' '.join(toks[n:])
+            if (pn.normalize(a, 'ke') + ' ' + pn.normalize(b, 'ke')).split() == \
+                    pn.normalize(a + ' ' + b, 'ke').split():
+                prev[1], nxt[1] = a, b
+                break
+    return [(r, x) for r, x in out if x.strip()]
+
+
+#: report recording PTS Jātaka witness-gate passage by `texts` (see `variantes`)
+JA_GATE = 'pts: puerta con los versos de la VRI'
+
+
+def _pts_ja(u, report: dict):
+    """`(text, pieces, unbraced pieces)` for a Jātaka row's PTS verses, or None.
+
+    **Apply the witness gate here against VRI verses**: base text also has
+    titles, colophons and vagga indexes absent from PTS verses, excluding
+    identical short jātakas (Ja 100 overlap 0.29 against the whole unit).
+    Keep `WITNESS_THRESHOLD`; `variantes` does not reapply the PTS gate when
+    the report includes `JA_GATE`."""
+    from foureditions.alignment import pair_ja
+    n = int(u['id'].split()[1])
+    con, sin, _ = pair_ja.pts_pieces(n)
+    if not con:
+        report['pts: el jātaka no tiene versos en la PTS'] = 1
+        return None
+    t = ' '.join(x for _, x in con)
+    s = pn.vocabulary_overlap(pn.normalize(pair_ja.vri_jataka_text(n), 'vri'), t)
+    if s < WITNESS_THRESHOLD:
+        report.setdefault('testigos descartados', {})[SIGLUM['pts']] = round(s, 3)
+        return None
+    report[JA_GATE] = round(s, 3)
+    return t, con, sin
+
+
+# ---------------------------------------------------------------- collation
+# External sandhi is not a variant. `evaṃ cāhaṃ`, `evaṃcāhaṃ`, `evamcāhaṃ` and
+# `evañcāhaṃ` represent the same sequence: word boundaries and nasal spelling
+# before the next consonant differ through a language rule, not a distinct
+# reading. Recording these in an apparatus misrepresents
+# the editions' disagreement.
+_CONSONANTS = 'kgcjṭḍtdpbmnñṅṇyrlḷvshṭṭ'
+_NASALS = 'ṃṁmnñṅṇ'
+_BEFORE_CONSONANT = re.compile(f'[{_NASALS}](?=[{_CONSONANTS}])')
+#: WORD end, not string end: whole two-word lemmas previously normalized only
+#: their final nasal, distinguishing PTS `dhātūnam evam` from VRI `dhātūnaṃ evaṃ`
+#: (Jorge, 2026-10-31: "niggahīta was often written m… no difference here").
+#: Before adjustment, 258 XML clauses asserted only this difference.
+_FINAL = re.compile(f'[{_NASALS}](?=\\s|$)')
+#: Niggahīta before a vowel becomes `m` after space removal (`evaṃ assa` = `evamassa`):
+#: otherwise word-final normalization broke equivalence already achieved by joining (`evam assa`).
+_BEFORE_VOWEL = re.compile('ṃ(?=[aāiīuūeo])')
+
+
+#: Whitespace pattern, **compiled once**. A string argument made `re.sub` call
+#: `re.compile` on every invocation, inside the aligner's inner loop:
+#: profiling the two heaviest `test_collate` tests showed
+#: **18.3 million compilations**, taking 9.5 s alone.
+_SPACES = re.compile(r'\s+')
+
+#: **The preparation of the collation in C** (`PLAN-cython-colacion.md`, phase 4):
+#: `canonical_sandhi`, `_for_collation_of`, `abbreviate_after`, `_tokens` and `trim_window` (and,
+#: in `anchors`, the anchors) go through `accelerators.prep_fast` when it is compiled, checked
+#: against the Python (`*_py`) by input/output tests. `False`, or without the `.so`, the Python.
+PREP_IN_C = True
+#: **CollateX in C** (phase 5): `_collate` takes its alignment table from
+#: `cython_aligner.table` (`collatex_fast.collate_table`), the same table as
+#: `collate(col, output='json')`. `False`, or without the `.so`, CollateX itself.
+ALIGN_IN_C = True
+try:
+    from foureditions.accelerators import prep_fast as _prep_fast
+except ImportError:
+    _prep_fast = None
+
+#: **Roman numerals are removed only from the PTS, where its signals still stand**
+#: (Jorge, 2026-11-23: «aplica la regla»). Removing every loose Roman-shaped word here,
+#: in every edition, also removed Pāli: `ye nu ke ci kho` (Ud 6.2, PTS) reached the
+#: collation as `ye nu ke kho`; `suddhi vi saṃvijjati` (Ja 524, BJT) as `suddhi
+#: saṃvijjati`; the VRI's `kena | ci pariyāyena`. Measured over the five editions'
+#: texts: the VRI and the BJT never number with Roman letters (3 and 97 loose
+#: Roman-shaped words, all Pāli or pieces of it), the Thai and the Mahāsaṅgīti have
+#: none, the Khmer 21 syllables of its OCR. So the rule moved to
+#: `pali_norm._pts_numerals`, scoped to the PTS and read before case, apostrophes and
+#: signs are gone. `False` restores the old removal here.
+ROMAN_ONLY_PTS = True
+if _prep_fast is not None and hasattr(_prep_fast, 'set_strip_roman'):
+    _prep_fast.set_strip_roman(not ROMAN_ONLY_PTS)
+
+#: Cached results. This **pure** function is called millions of times by the aligner
+#: on a vocabulary of a few thousand forms; memoization replaces calculation with
+#: lookup. Same profile: `canonical_sandhi` took 18.3 s exclusive, 79.8 s inclusive,
+#: out of a 242 s test.
+@functools.lru_cache(maxsize=100_000)
+def canonical_sandhi(t: str) -> str:
+    """Comparison form for readings differing only in sandhi.
+
+    Remove spaces —junctions may be written joined or separately— and unify
+    nasals before consonants or at word ends: the same niggahīta, whether
+    assimilated to the following place of articulation or not.
+
+    **`ṃy` and `ññ` are equivalent** (Jorge, 2026-10-16: "some editions read
+    ṃy, others ññ, but there is no difference… notation and rules"):
+    `sakaṃyeva`/`sakaññeva`, `saṃyojana`/`saññojana`. Apply AFTER nasal
+    normalization, which already equates `ṃ ñ` with `ññ` (`sadisānaṃ ñeva` /
+    `sadisānaññeva`); applying earlier broke it (2026-10-16, 69 reappearing
+    notes). Before adjustment, 698 XML claims (493 notes) asserted only this.
+
+    **Memoized**, for a measured reason: 18.3 million inner-loop calls in
+    two tests on only a few thousand distinct forms. Bound cache memory
+    because full reconstruction also compares millions of distinct phrases.
+    Eviction leaves this pure function unchanged.
+    """
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.canonical_sandhi(t)
+    return _canonical_sandhi_py(t)
+
+
+def _canonical_sandhi_py(t: str) -> str:
+    ya = _BEFORE_VOWEL.sub('m', _BEFORE_CONSONANT.sub('ṃ', _SPACES.sub('', _FINAL.sub('ṃ', (t or '').lower()))))
+    # `ññ` is already `ṃñ` here (existing nasal rule: `ṃ ñ` =
+    # `ññ`); render as `ṃy`
+    return ya.replace('ṃñ', 'ṃy')
+
+
+def _without_point(t: str) -> str:
+    """Word form ignoring place-of-articulation differences: `ṭ`→`t`, `ṇ`→`n`.
+
+    Canon editions spell the same word with retroflex or dental letters
+    —`paṭhavi` versus `pathavi`, `paṭipanno` versus `patipanno`—, an edition
+    spelling rather than a junction or reading difference. Use **only**
+    when checking word identity, never to decide whether two readings
+    constitute the same sequence.
+    """
+    return (t or '').replace('ṭ', 't').replace('ḍ', 'd').replace('ṇ', 'n')
+
+
+MINIMUM_TRANSPOSITION = 2        # one entry leaves no order to change
+
+
+#: **Rows and variants in C** (`PLAN-cython-colacion.md`, phase 6): `transposed` and `_cell` go
+#: through `accelerators.rows_fast` when it is compiled. `False`, or without the `.so`, the
+#: Python (`*_py`).
+ROWS_IN_C = True
+try:
+    from foureditions.accelerators import rows_fast as _rows_fast
+except ImportError:
+    _rows_fast = None
+
+
+def transposed(vars_: list) -> dict:
+    if not (ROWS_IN_C and _rows_fast is not None):
+        return transposed_py(vars_)
+    out = {}
+    for s in {t for v in vars_ for t in v.readings}:
+        runs, current = [], []
+        for k, x in enumerate(vars_):
+            if s not in x.readings:
+                continue
+            if x.readings[s]:
+                current.append(k)
+            else:
+                if current:
+                    runs.append(current)
+                current = []
+        if current:
+            runs.append(current)
+        spans, codes = [], {}
+
+        def code(w):
+            f = canonical_sandhi(w)
+            c = codes.get(f)
+            if c is None:
+                c = codes[f] = len(codes)
+            return c
+
+        for run in runs:
+            if len(run) < MINIMUM_TRANSPOSITION:
+                continue
+            lemmas = [tuple(code(w) for w in vars_[k].base.split()) for k in run]
+            readings = [tuple(code(w) for w in vars_[k].readings[s].split()) for k in run]
+            for a, b in _rows_fast.windows(lemmas, readings, MINIMUM_TRANSPOSITION, len(codes)):
+                spans.append((run[a], run[b]))
+        if spans:
+            out[s] = spans
+    return out
+
+
+def transposed_py(vars_: list) -> dict:
+    """Identify TRANSPOSITIONS rather than several substitutions.
+
+    In DN 9, editions list cardinal directions differently; the apparatus
+    printed `pacchimāya ] uttarāya`, `uttarāya ] dakkhiṇāya`,
+    `dakkhiṇāya ] pacchimāya`: three nonexistent lexical disagreements.
+    The actual difference is one of order. Claiming that an edition reads
+    *uttarāya* where another has *pacchimāya* is false.
+
+    **Read CollateX's own output, not a second aligner.** Consecutive entries
+    constitute a transposition when witness readings contain THE SAME WORDS
+    as lemmas in another order: multiset equality, arithmetic on entries,
+    not a second opinion about alignment. This avoids choosing whichever
+    aligner gives a convenient result, forbidden by project rules.
+
+    Compare through `canonical_sandhi`, the module's standard, so junctions
+    or assimilated nasals do not prevent recognition.
+
+    CollateX's built-in transposition detection **is unusable**: it raises
+    `AttributeError` because `additions` is never populated; populating it
+    changes nothing. `TranspositionDetection.detect()` merely constructs
+    two sets and calls `print()`. With that patch, DN 9 and Iti 1 tables
+    remain identical. See `vendor/LEEME.md`.
+
+    **Intervening OTHER-witness entries do not break runs** (Jorge,
+    2026-08-14). Previously consecutive `vars_` indices defined runs, so
+    unrelated variants between permuted items disabled the rule. Fabricated
+    ground truth identified this as the cause of rare triggering: MN 1's
+    three Sᵉ entries formed the exact cycle (`assutavā` → `akovido` →
+    `sappurisadhammassa` → `assutavā`), interrupted by a Cᵉ respelling.
+    With variant locations on 10 % of words, this is frequent, explaining
+    "1 span in 8,526 locations" better than rare transposition.
+
+    Skipping has a justification, not a tolerance: absent witness readings
+    mean **agreement with the base**, so nothing between permuted items
+    differs for that witness. No distance limit is needed; intervening
+    text agrees. SILENCE (empty reading) does break runs, since the material
+    is no longer the same set and cannot be permuted.
+
+    Return {siglum: [(start, end), …]} indexed into `vars_`.
+    """
+    out = {}
+    for s in {t for v in vars_ for t in v.readings}:
+        # This witness's entries, skipping those not naming it —agreement with the
+        # base— and breaking on SILENCE, when the material no longer forms
+        # the same set.
+        runs, current = [], []
+        for k, x in enumerate(vars_):
+            if s not in x.readings:
+                continue
+            if x.readings[s]:
+                current.append(k)
+            else:
+                if current:
+                    runs.append(current)
+                current = []
+        if current:
+            runs.append(current)
+
+        spans = []
+        for run in runs:
+            # **Test every window, not only run prefixes.** Formerly short runs made
+            # this immaterial; now unrelated entries do not split runs, a run may
+            # span half a unit with the permuted triple in its middle.
+            # Prefix-only checks missed it, confirmed in MN 1,
+            # where the three Sᵉ entries form the exact cycle
+            # without triggering recognition.
+            a = 0
+            while a < len(run):
+                for b in range(len(run), a + MINIMUM_TRANSPOSITION - 1, -1):
+                    cuales = run[a:b]
+                    lemmas = [canonical_sandhi(w) for k in cuales
+                             for w in vars_[k].base.split()]
+                    lect = [canonical_sandhi(w) for k in cuales
+                            for w in vars_[k].readings[s].split()]
+                    if len(lemmas) >= MINIMUM_TRANSPOSITION and lemmas != lect \
+                            and sorted(lemmas) == sorted(lect):
+                        spans.append((cuales[0], cuales[-1]))
+                        a = b
+                        break
+                else:
+                    a += 1
+        if spans:
+            out[s] = spans
+    return out
+
+
+def sandhi_only(base: str, reading: str) -> bool:
+    """Are base and reading the same sequence with different external sandhi?"""
+    return bool(base) and bool(reading) and \
+        canonical_sandhi(base) == canonical_sandhi(reading)
+
+
+#: Aspirates use two characters but are ONE Pāli letter: `bhattagge` starts
+#: with `bh` (Jorge, 2026-10-15: `Eᵉ bh bh` for `bhattagge bhuttāvī` escaped
+#: filtering in 17 MN I clauses because only single-character initials
+#: were recognized). No Pāli word consists solely of an aspirate.
+ASPIRATES = ('kh', 'gh', 'ch', 'jh', 'ṭh', 'ḍh', 'th', 'dh', 'ph', 'bh')
+
+
+def a_letter(w: str) -> bool:
+    """Is `w` a single Pāli letter: one character or an aspirate?"""
+    return (len(w) == 1 and w.isalpha()) or w in ASPIRATES
+
+
+def is_abbreviation(reading: str) -> bool:
+    """Does the reading contain isolated letters indicating editorial abbreviation?
+
+    Pāli has no single-letter words —even `ca`, `ti`, `pi` have two—,
+    so an isolated letter must be an initial abbreviating an earlier
+    formula. Across five suttas, 59 isolated letters occurred, **all**
+    in PTS and none in the other three editions.
+
+    `Eᵉ c u ti` conveys no collation difference: unwritten "cittassa
+    upakkileso ti". One isolated letter suffices to exclude the entire
+    reading, since abbreviation occurs in groups.
+    """
+    return any(a_letter(w) for w in (reading or '').split())
+
+
+def only_abbreviation(base: str, reading: str) -> bool:
+    """Is the reading an initial-letter abbreviation of the base?
+
+    PTS avoids repeating earlier formulas by printing initials:
+    `c u` for VRI `cittassa upakkileso`, `c p` for `cittaṃ pariyādāya`.
+    A printing convention related to peyyāla, not a distinct reading;
+    recording it filled the apparatus with meaningless "Eᵉ c u" entries.
+
+    Require each reading word to equal either the corresponding base
+    word's initial or the word itself: `c u` abbreviates `cittassa
+    upakkileso`, but `ca` abbreviates nothing.
+    """
+    b, l = (base or '').split(), (reading or '').split()
+    if not b or len(b) != len(l) or b == l:
+        return False
+    initials = 0
+    for x, y in zip(b, l):
+        if y == x:
+            continue
+        if a_letter(y) and x.startswith(y):
+            initials += 1
+            continue
+        return False
+    return initials > 0
+
+
+def _measure(base: str, reading: str):
+    """(distance, label) between readings, using abugida.
+
+    Word by word only: the metric compares FORMS, not phrases. Collation
+    cells may hold entire sequences —76 of 150 in AN 3.65—, producing
+    meaningless distances around 60 or 90, subsequently published as
+    distances by `--json`. For multiword cells, abstain, the only honest
+    result available.
+    """
+    if _distance is None or not base or not reading:
+        return (None, '')
+    if len(base.split()) > 1 or len(reading.split()) > 1:
+        return (None, '')               # a sequence, not one form
+    # **This exception handles measured behavior, not speculation** (2026-10-07):
+    # compiled `abugida` uses its C core, 24.8× faster with identical values,
+    # but STRICTER: it rejects non-Pāli graphemes such as an attached `2`.
+    # It is not an exact drop-in replacement; degrade to "not comparable"
+    # rather than fail. Across eight units, the core rejected none of
+    # the 1,308 individual forms
+    # actually measured here.
+    try:
+        return (_distance(base, reading), _label(base, reading) or '')
+    except Exception:
+        return (None, '')          # outside the IAST alphabet: not comparable
+
+
+def _undo_assimilation(words: list, forms: set, report: dict) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.undo_assimilation(sys.modules[__name__], list(words), forms, report)
+    return _undo_assimilation_py(words, forms, report)
+
+
+def _undo_assimilation_py(words: list, forms: set, report: dict) -> list:
+    """Word-final `-mme` represents TWO elements: `-ṃ` and `me` (Jorge, 2026-10-01).
+
+    Joining a niggahīta-final word to the next assimilates and doubles
+    the nasal: `paṭhaviṃ` + `meti` becomes `paṭhavimmeti`, not
+    `paṭhaviṃmeti`. Editions divide it differently:
+
+        base (VRI)   pathaviṃ meti
+        PTS          paṭhavimme ti
+        Thai         paṭhavimmeti
+
+    Neither witness form matched both base words, causing comparison of
+    one word with three: `for maññi Eᵉ reads maññī paṭhavimme ti`.
+
+    **One rule, guarded by base evidence** to prevent invention:
+
+      1. `Xṃ` is a base word — restore its nasal;
+      2. `me` is a base word — the particle exists;
+      3. `me` + tail is a base word — reconstruct the base's junction.
+
+    `sammāpaṭipanno` fails condition 3 (`panno` absent from base), so stays
+    unsplit; `paṭhavimme ti` and `paṭhavimmeti` satisfy all three. Compare
+    condition 1 **ignoring place of articulation** —`_without_point`— since
+    editions use `ṭ` or `t` in the same word, not a junction difference.
+
+    Witness word counts remain unchanged: split one word and join another.
+    Only boundary placement changes, as alignment requires.
+    """
+    if not words:
+        return words
+    canonical = {canonical_sandhi(x) for x in forms}
+    neutral = {_without_point(x) for x in forms}
+    out, i, n = [], 0, 0
+    while i < len(words):
+        w = words[i]
+        sig = words[i + 1] if i + 1 < len(words) else ''
+        # Try both junction forms: particle in the next word (`paṭhavimme` + `ti`)
+        # or attached at the end (`paṭhavimmeti`). The tail must be a base word;
+        # try longest to shortest,
+        # avoiding a split of `iti` into `ti`.
+        attempts = []
+        if sig:
+            attempts.append((w, sig, 0))
+        for tail in ('iti', 'ti'):
+            if len(w) > len(tail) + 3 and w.endswith(tail):
+                attempts.append((w[:-len(tail)], tail, len(tail)))
+        for body_, tail, sobra in attempts:
+            if not body_.endswith('mme') or body_ in forms:
+                continue
+            head = body_[:-3]
+            # Two discriminating conditions; the first distinguishes a junction
+            # from an accidental `-mme` ending: the PRECEDING portion must be a
+            # base word, as must `me` + tail.
+            # `paṭhavi` and `meti` exist → reconstruct `paṭhavimme ti`.
+            # `sammāpaṭipan` does not → retain `sammāpaṭipanno`.
+            #
+            # **Do not require standalone `me`**, the incorrect first attempt:
+            # the `pathaviṃ meti` base never writes isolated `me`, preventing
+            # the rule from solving its intended case. Presence of the
+            # particle is established by `me` + tail
+            # forming a base word, the second condition.
+            if _without_point(canonical_sandhi(head + 'ṃ')) in neutral \
+                    and canonical_sandhi('me' + tail) in canonical:
+                out.append(Word(head + 'ṃ', origin_of(w)))
+                out.append(_wjoin((w,) if sobra else (w, sig), 'me' + tail))
+                n += 1
+                i += 2 if not sobra else 1
+                break
+        else:
+            out.append(w)
+            i += 1
+    if n:
+        report['asimilaciones deshechas'] = \
+            report.get('asimilaciones deshechas', 0) + n
+    return out
+
+
+# Romanized Pāli vowels and three niggahīta spellings: the same alphabet
+# measured by `censo_divisiones.py` (PLAN-divisiones.md), keeping joins
+# here and census categories there comparable.
+_JUNCTURE_VOWELS = 'aāiīuūeo'
+_NIGGAHITA_JUNCTURE = 'ṃṁm'
+
+
+_LOOSE = {'base': None, 'r': {}}   # see `_join_divisions`
+#: Attach `Variant.concord` (PLAN-concordancia-con-la-base.md, phase 1).
+CONCORD = True
+ROW_TAP = None    # a list here receives (position, cells, witnesses with a mark after the row)
+
+
+#: **Join PTS apostrophe-marked elision for collation** (Jorge, 2026-10-31,
+#: option 2, `INFORME-apostrofo.md`). With `pali_norm.SIGNS`, PTS elisions arrive
+#: divided (`tatr’ amhi`, `kimpan’ imass’ āyasmato`): apostrophes mark lost vowels,
+#: and comparison form preserves printed words. If concatenated letters form a word
+#: in the base **or another edition of the unit** (`tatramhi` in Cᵉ/Sᵉ, VRI `tatrāmhi`),
+#: collate both pieces as one **with PTS letters**. Two printed pieces of evidence:
+#: one edition's apostrophe, another's joined word. Without that joined word, do not join.
+#: Witness text and word counts remain unchanged; pass junctions separately through
+#: `_ELISIONS`, indexed by the normalized text containing them.
+PRINTED_ELISION = True
+_ELISIONS: dict = {}
+_PRINTED_WORD = re.compile(r"’?[^\W\d_](?:[^\W\d_]|’|-(?=[^\W\d_]))*’?")
+
+
+def _printed_elisions(raw: str, libro=None) -> frozenset:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.printed_elisions(sys.modules[__name__], raw, libro)
+    return _printed_elisions_py(raw, libro)
+
+
+def _printed_elisions_py(raw: str, libro=None) -> frozenset:
+    """Pairs `(before, after)` of collation words separated by a printed PTS
+    elision apostrophe: at the first word's end (`tatr’ amhi`) or second
+    word's start (`kho ’haṃ`). Elision inside one printed word (`c’-eva`)
+    already arrives joined and requires no treatment."""
+    impreso = pn.normalize(raw, 'pts', libro=libro, signs=True)
+    pals = _PRINTED_WORD.findall(impreso)
+    pairs = set()
+    for a, b in zip(pals, pals[1:]):
+        if a.endswith('’') or b.startswith('’'):
+            x = _for_collation(pn.for_comparison(a)).split()
+            y = _for_collation(pn.for_comparison(b)).split()
+            if x and y:
+                pairs.add((x[-1], y[0]))
+    return frozenset(pairs)
+
+
+#: **A word PTS prints cut short, with its point, is an abbreviation, not a
+#: reading** (2026-11-13, docs/planes/PLAN-defectos-fase4.md phase 1). PTS
+#: abbreviates repeated words by truncation: `āp.` for `āpatti`, `dukkhas. ca`
+#: for `dukkhasaccañca` (Yamaka, Parivāra). Normalization drops the point and
+#: `āp` reached collation as a reading (4,833 published; `is_abbreviation`
+#: only knows single letters). The evidence is printed: the word is followed
+#: by a point and ends in a consonant no Pāli word ends in (neither a vowel
+#: nor `ṃ`, nor the nasals PTS writes for the niggahīta), and in the window
+#: the form stands with its point more often than without (the point is
+#: dropped before a mark or a note call: `dukkhas…pe…`, `dukkhas,1`; 2 of 64
+#: on Yam I 170–180). Carried apart, as the
+#: printed elision, indexed by the normalized text. A truncation ending in a
+#: vowel is not seen by this rule. Nothing is expanded: PTS does not print
+#: the whole word. **The PTS's abbreviation sign `°` is the same evidence**
+#: (Jorge, 2026-11-24: «resuelve el punto 3»; Feer's Saṃyutta, 998 words with
+#: `°` after them): `apā° dug° vi°` is `apāyaṃ duggatiṃ vinipātaṃ` (SN 55.26,
+#: published as «Eᵉ apā dug vi nirayam uppajjati» once `vi` stopped being
+#: taken for a numeral). There the sign itself says the word is cut, so its
+#: last letter is not asked; the count in the window still is, which keeps out
+#: whole words the PTS prints with the sign (`samayena°`, `sambuddhassa°`).
+PRINTED_TRUNCATION = True
+_TRUNCATIONS: dict = {}
+_UNIT_CUT: frozenset = frozenset()     # the unit being collated (set by `variantes`)
+_CUT_WORD = re.compile(r"(’?[^\W\d_](?:[^\W\d_]|’|-(?=[^\W\d_]))*’?)([.°]?)")
+_WORD_FINAL = frozenset('aāiīuūeoṃmnñṅ')
+
+
+#: **A PTS word with the sign `°` stays out of the collation** (Jorge, 2026-11-24: «° es un
+#: signo ortográfico auxiliar»; «para el cotejo en sí, recomiendo quitar la palabra truncada
+#: completa del cotejo»; «necesitamos sacar esas palabras del cotejo»; «para los espacios
+#: vacíos restantes puedes reemplazarlo por algún tipo de null o empty para no afectar la
+#: alineación»). Feer prints `apā° dug° vi°` for `apāyaṃ duggatiṃ vinipātaṃ`, and the sign also
+#: stands before a word (`°anusayasamugghāṭanatthaṃ`). Without its sign the word cannot be told
+#: from a corruption of the whole one (`vi`, `nandi`), so the whole printed word, sign included,
+#: is replaced in the witness text the collation reads by an empty token, `TRUNCATED_TOKEN`,
+#: which matches no word: it keeps the word's place in the alignment (removing the word let the
+#: aligner join its gap to the next word: `apāyaṃ duggatiṃ vinipātaṃ nirayaṃ] Eᵉ nirayam`), and
+#: any PTS reading that holds it is withdrawn at the end of `variantes` and counted
+#: (`TRUNCATION_HOLE`). 1,314 words with the sign in the PTS text, Saṃyutta 1,273 and
+#: Nettippakaraṇa 41. The page itself is not touched. `False` collates them as before.
+TRUNCATED_OUT = True
+TRUNCATED_TOKEN = 'qnullq'               # letters no Pāli word has; one per removed word
+TRUNCATION_HOLE = 'lecturas de la PTS donde estaba una palabra con °, no afirmadas'
+WITHDRAWN_TAP = None                     # diagnosis only: list to collect what is withdrawn
+
+
+def _truncated_word(w: str) -> bool:
+    return '°' in w
+
+
+def _without_truncated(t: str) -> str:
+    """The normalized PTS text with each word carrying `°` replaced by `TRUNCATED_TOKEN`."""
+    return ' '.join(TRUNCATED_TOKEN if _truncated_word(w) else w for w in t.split())
+
+
+#: a kept edge word must resemble its base word this much (`rapidfuzz.fuzz.ratio` on the
+#: canonical forms), or the stretch is not taken as the same words read otherwise
+TRUNCATED_EDGE_LIKE = 60
+
+
+def _trim_truncated(v) -> list:
+    """What can be kept of a variant whose one reading holds `TRUNCATED_TOKEN`: the words
+    before the first token, set against the lemma's first words, and the words after the
+    last, set against its last words, each as a variant of its own when it differs
+    (`bhedā paraṃ maraṇā apāyaṃ duggatiṃ vinipātaṃ nirayaṃ upapajjati] qnullq qnullq
+    uppajjati` → `upapajjati] uppajjati`). Each edge word must resemble its base word
+    (`TRUNCATED_EDGE_LIKE`); words between tokens are not kept. `None` if nothing can be
+    kept so (other witnesses in the variant, an edge that does not fit); `[]` if the
+    edges are the base's words. `position` is where the lemma ends."""
+    if len(v.readings) != 1:
+        return None
+    (s, r), = v.readings.items()
+    rw, bw = r.split(), v.base.split()
+    tok = [k for k, w in enumerate(rw) if w == TRUNCATED_TOKEN]
+    head, tail = rw[:tok[0]], rw[tok[-1] + 1:]
+    if len(head) + len(tail) > len(bw) - 1:   # the tokens must stand for base words
+        return None
+    from rapidfuzz import fuzz
+    def fits(a, b):
+        return all(fuzz.ratio(canonical_sandhi(x), canonical_sandhi(y)) >= TRUNCATED_EDGE_LIKE
+                   for x, y in zip(a, b))
+    out = []
+    for words, lemma, end in ((head, bw[:len(head)], v.position - (len(bw) - len(head))),
+                              (tail, bw[len(bw) - len(tail):], v.position)):
+        if not words:
+            continue
+        if not fits(words, lemma):
+            return None
+        if canonical_sandhi(' '.join(words)) == canonical_sandhi(' '.join(lemma)):
+            continue
+        out.append(dataclasses.replace(
+            v, position=end, base=' '.join(lemma), readings={s: ' '.join(words)},
+            lectura=None,
+            address={k: x for k, x in (v.address or {}).items() if k != s} or None))
+    return out
+
+
+def _withdraw_truncated(variants: list, report: dict) -> list:
+    """Drop each reading that holds `TRUNCATED_TOKEN` (and a variant left with none),
+    except what `_trim_truncated` keeps of it."""
+    out = []
+    for v in variants:
+        bad = [s for s, r in v.readings.items() if r and TRUNCATED_TOKEN in r.split()]
+        if bad and (w := _trim_truncated(v)):
+            report[TRUNCATION_HOLE + ', recortadas'] = \
+                report.get(TRUNCATION_HOLE + ', recortadas', 0) + 1
+            out.extend(w)
+            continue
+        if bad:
+            if WITHDRAWN_TAP is not None:
+                WITHDRAWN_TAP.append(v)
+            report[TRUNCATION_HOLE] = report.get(TRUNCATION_HOLE, 0) + len(bad)
+            v = dataclasses.replace(v, readings={s: r for s, r in v.readings.items()
+                                                 if s not in bad})
+            if not v.readings:
+                continue
+        out.append(v)
+    return out
+
+
+def _printed_truncations(raw: str, libro=None) -> frozenset:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.printed_truncations(sys.modules[__name__], raw, libro)
+    return _printed_truncations_py(raw, libro)
+
+
+def _printed_truncations_py(raw: str, libro=None) -> frozenset:
+    """Collation words the PTS window prints cut short: followed by a point,
+    ending in a letter that closes no Pāli word, two letters or more, and
+    printed in the window with the point more often than without."""
+    impreso = pn.normalize(raw, 'pts', libro=libro, signs=True)
+    cut, whole = collections.Counter(), collections.Counter()
+    for m in _CUT_WORD.finditer(impreso):
+        ws = _for_collation(pn.for_comparison(m.group(1))).split()
+        if not ws:
+            continue
+        whole.update(ws[:-1])
+        w = ws[-1]
+        if m.group(2) and not m.group(1).endswith('’') and len(w) > 1 \
+                and not a_letter(w) and (m.group(2) == '°' or w[-1] not in _WORD_FINAL):
+            cut[w] += 1
+        else:
+            whole[w] += 1
+    # Jorge's decision on the scan, form by form, wins over the count
+    # (`truncations_source`, 2026-11-14); undecided forms keep the rule.
+    from foureditions.alignment import truncations_source as ts
+    out = set()
+    for w, n in cut.items():
+        d = ts.decision(libro, w)
+        if d == 'abreviatura' or (not d and n > whole[w]):
+            out.add(w)
+    return frozenset(out)
+
+
+def _record_truncations(text: str, words: frozenset) -> None:
+    if len(_TRUNCATIONS) > 256:
+        _TRUNCATIONS.clear()
+    _TRUNCATIONS[text] = words
+
+
+def truncated(base: str, reading: str, cut: frozenset):
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.truncated(base, reading, cut)
+    return truncated_py(base, reading, cut)
+
+
+def truncated_py(base: str, reading: str, cut: frozenset):
+    """None if the reading has no word PTS prints cut short; otherwise whether
+    every such word is the beginning of a word of the base lemma (or of the
+    lemma written as one word): True abbreviates the base, False does not."""
+    ws = [w for w in (reading or '').split() if w in cut]
+    if not ws:
+        return None
+    b = (base or '').split()
+    b.append(''.join(b))
+    return all(any(x.startswith(w) and x != w for x in b) for w in ws)
+
+
+class Word(str):
+    """A witness word that knows where it comes from: `origin` is the tuple of
+    sheet addresses `(ref, ordinal)` it was read from —one for a word of the
+    module, several when the preparation joined words, empty when no sheet
+    word could be assigned (counted, never guessed). Equal and hashed as its
+    text, so every comparison of the collation is unchanged."""
+    __slots__ = ('origin',)
+
+    def __new__(cls, text, origin=()):
+        self = str.__new__(cls, text)
+        self.origin = tuple(origin)
+        return self
+
+    def __reduce__(self):
+        return (Word, (str(self), self.origin))
+
+
+def origin_of(w) -> tuple:
+    return getattr(w, 'origin', ())
+
+
+def _wjoin(group, text: str = None) -> Word:
+    """One word made of several: the text (by default their concatenation)
+    with the union of their origins, in order."""
+    return Word(''.join(group) if text is None else text,
+                tuple(o for w in group for o in origin_of(w)))
+
+
+def _wsplit(text: str, source) -> list:
+    """Pieces of `text` (space-separated), each carrying the whole origin of
+    the word they were cut from."""
+    o = origin_of(source)
+    return [Word(x, o) for x in text.split()]
+
+
+class Text(str):
+    """A whitespace-joined text whose words keep their origins: `split()`
+    without arguments returns the `Word` list it was built from. As a string
+    it is exactly `' '.join(words)`, so nothing that reads it as text changes."""
+    __slots__ = ('words',)
+
+    def __new__(cls, words):
+        words = [w if isinstance(w, Word) else Word(w) for w in words if w != '']
+        self = str.__new__(cls, ' '.join(words))
+        self.words = tuple(words)
+        return self
+
+    def split(self, sep=None, maxsplit=-1):
+        if sep is None and maxsplit == -1:
+            return list(self.words)
+        return str.split(self, sep, maxsplit)
+
+    def __reduce__(self):
+        return (Text, (list(self.words),))
+
+
+def _tjoin(cells) -> Text:
+    """`' '.join(cells)` keeping the words' origins."""
+    return Text([w for c in cells if c for w in c.split()])
+
+
+#: **Sheets and words with origin as arrays of codes** (`PLAN-cython-colacion.md`, phase 2):
+#: `_with_origins` and `_sheet_span` go through `accelerators.words_fast` when it is compiled.
+#: Same pairing (`sequences.blocks` over codes, equal exactly when forms are), same result;
+#: `False`, or without the `.so`, the Python code below.
+WORDS_IN_C = True
+try:
+    from foureditions.accelerators import vocab_fast as _vocab_fast, words_fast as _words_fast
+except ImportError:
+    _words_fast = None
+
+
+def _with_origins(window: str, sheets_e: list) -> Text:
+    """The witness window as `Word`s with their sheet address (DECIDE 0 of
+    the plan, option (i)): the window's words are paired with the sheets'
+    words —equal lists pair one to one; otherwise `sequences.blocks`, and
+    an unpaired window word gets no origin."""
+    if WORDS_IN_C and _words_fast is not None:
+        return _words_fast.Words.with_origins(
+            window, _words_fast.Sheets(sheets_e, _vocab_fast.Vocab())).to_text()
+    return _with_origins_py(window, sheets_e)
+
+
+def _with_origins_py(window: str, sheets_e: list) -> Text:
+    words = window.split()
+    if not sheets_e:
+        return Text(words)
+    pal, adr = [], []
+    for ref, text in sheets_e:
+        ws = text.split()
+        pal.extend(ws)
+        adr.extend((ref, k) for k in range(1, len(ws) + 1))
+    if pal == words:
+        return Text([Word(w, (a,)) for w, a in zip(words, adr)])
+    out = [None] * len(words)
+    for a, b, n in sequences.blocks(pal, words):
+        for k in range(n):
+            out[b + k] = Word(words[b + k], (adr[a + k],))
+    return Text([x if x is not None else Word(w) for x, w in zip(out, words)])
+
+
+def _for_collation_words(t: Text) -> Text:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.for_collation_words(sys.modules[__name__], t)
+    return _for_collation_words_py(t)
+
+
+def _for_collation_words_py(t: Text) -> Text:
+    """`_for_collation`, word by word, keeping origins. The whole-text result
+    is the reference: if the per-word pieces differ from it (never seen in
+    the sample; a mark spanning two words would do it) the whole-text words
+    are kept and paired with the pieces by `sequences.blocks`."""
+    whole = _for_collation(str(t)).split()
+    pieces = [Word(x, origin_of(w)) for w in t.split()
+              for x in _for_collation_of(w).split()]
+    if [str(x) for x in pieces] == whole:
+        return Text(pieces)
+    out = [Word(w) for w in whole]
+    for a, b, n in sequences.blocks([str(x) for x in pieces], whole):
+        for k in range(n):
+            out[b + k] = Word(whole[b + k], pieces[a + k].origin)
+    return Text(out)
+
+
+def _join_elisions(words: list, elisions: frozenset, otras, report: dict) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.join_elisions(sys.modules[__name__], list(words), elisions, otras, report)
+    return _join_elisions_py(words, elisions, otras, report)
+
+
+def _join_elisions_py(words: list, elisions: frozenset, otras, report: dict) -> list:
+    """Join witness words separated by a printed elision apostrophe **before
+    all other joins**, when another edition writes the joined word (`otras`,
+    including base; compared through `canonical_sandhi`). Other joining rules
+    ignore apostrophes and previously consumed the piece: `kareyya n’ atthi`
+    became `kareyyaṃ atthi` (`n` treated as `kareyya`'s final nasal; DN 2).
+
+    **Always join a single-letter piece to its successor** (`p’ atthāya`,
+    `p’ ahaṃ`, `v’ etaṃ`, `kh’ ajja`: aspirates count as one, as in
+    `a_letter`). Pāli has no single-letter words, so the print establishes
+    the join. Otherwise `is_abbreviation` treats it as an abbreviation initial,
+    dropping the whole reading (MN 69 `yassa p’ atthāya`, DN 24 `p’ ahaṃ`:
+    29 cases in 12 sampled units). The sole join not requiring another
+    edition's joined form."""
+    out, i = [], 0
+    while i < len(words):
+        for n in (3, 2):
+            group = words[i:i + n]
+            if len(group) == n and all((group[k], group[k + 1]) in elisions
+                                       for k in range(n - 1)) \
+                    and (canonical_sandhi(''.join(group)) in otras
+                         or (n == 2 and a_letter(group[0]))):
+                out.append(_wjoin(group))
+                report['elisiones impresas juntadas'] = \
+                    report.get('elisiones impresas juntadas', 0) + 1
+                i += n
+                break
+        else:
+            out.append(words[i])
+            i += 1
+    return out
+
+
+def _record_elisions(text: str, pairs: frozenset) -> None:
+    if len(_ELISIONS) > 256:
+        _ELISIONS.clear()
+    _ELISIONS[text] = pairs
+
+
+#: **Retain divisions clarifying ambiguous vowel fusion** (Jorge, 2026-10-15):
+#: witness `yāva āḷāhanā` explains VRI `yāvāḷāhanā`, whose long `ā` may represent `a` + `ā`.
+#: Only short plus long forms of the SAME vowel, in either order
+#: (`a`+`ā`, `ā`+`a`, `i`+`ī`, `ī`+`i`, `u`+`ū`, `ū`+`u`), when VRI has the fused long vowel.
+#: Explicit exclusions: `a`+`a`, `i`+`i`, `ā`+`i`. Other divisions remain suppressed:
+#: PTS conventionally splits (`etad avoca`, `pabbatan ti`), which would fill the apparatus.
+#: **Disabled by default** (`COLACIONADA_CONSERVA_FUSION=1` enables measurement).
+KEEP_FUSION = os.environ.get('COLACIONADA_CONSERVA_FUSION') == '1'
+_CLEAR_FUSION = {('a', 'ā'): 'ā', ('ā', 'a'): 'ā', ('i', 'ī'): 'ī', ('ī', 'i'): 'ī',
+                 ('u', 'ū'): 'ū', ('ū', 'u'): 'ū'}
+
+
+#: If the base has a sequence both separate AND joined (`na hi`, `nahi`), leave separate
+#: witness forms unjoined (2026-10-31; fabricated-truth measurement, `PLAN-kn-alineacion.md`, phase 8).
+BOTH_DIVISIONS = True
+
+
+def _join_divisions(base_txt: str, txt_witness: str, report: dict,
+                    elisions: frozenset = frozenset(), otras: set = frozenset()) -> str:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.join_divisions(sys.modules[__name__], base_txt, txt_witness, report,
+                                         elisions, otras)
+    return _join_divisions_py(base_txt, txt_witness, report, elisions, otras)
+
+
+def _join_divisions_py(base_txt: str, txt_witness: str, report: dict,
+                       elisions: frozenset = frozenset(), otras: set = frozenset()) -> str:
+    """Rejoin witness text where the base writes one word.
+
+    PTS systematically divides forms joined elsewhere —`etad avoca`,
+    `aññā va`, `pabbatan ti`—, a convention rather than a variant. Direct
+    collation introduces two spurious columns per case and shifts alignment.
+    Join before collation, where correction costs least.
+
+    Work in both directions: PTS splits `etadavoca` into `etad avoca` and
+    joins `manasi karotha` into `manasikarotha`. Match base division.
+
+    Require the joined form to exist in the base: zero abugida distance,
+    the same word with different boundaries.
+    """
+    forms = set(base_txt.split())
+    base_p = base_txt.split()
+    # base-separated forms, indexed by their concatenation
+    separa, ngrams = {}, set()
+    for n in (2, 3):
+        for j in range(len(base_p) - n + 1):
+            separa.setdefault(''.join(base_p[j:j + n]), ' '.join(base_p[j:j + n]))
+            ngrams.add(' '.join(base_p[j:j + n]))
+
+    # Same two indexes, with junction differences neutralized. Joining words
+    # assimilates and doubles niggahīta: `āpaṃ` + `meti` becomes `āpammeti`,
+    # not `āpaṃmeti`. Literal lookup misses the form, leaving the junction
+    # unresolved, at the cost of TWO apparatus entries:
+    # the entire joined sequence as a positive reading, its other half as
+    # false omission (43 MN 1 cases, all with `meti`).
+    #
+    # Use the existing same-sequence/different-sandhi rule `canonical_sandhi`.
+    # It introduces no new assumptions beyond accepted nasal and space
+    # equivalence,
+    # requiring no threshold calibration.
+    forms_s = {canonical_sandhi(w): w for w in forms}
+    split_s = {canonical_sandhi(k): v for k, v in separa.items()}
+
+    # **Three additional closed junction rules from PLAN-divisiones.md phase 2**,
+    # measured in the catalog (`censo_divisiones.py`): witness division reverses
+    # base vowel fusion (`anekapariyāyena āvuso` for `…yenāvuso`, MN 22 §234),
+    # niggahīta before a vowel
+    # (`evaṃ`+`assa`→`evamassa`, NOT equated by `canonical_sandhi`, which only
+    # unifies pre-CONSONANT or word-final nasals), or a doubled consonant
+    # (`na`+`paṭihaññati`→`nappaṭihaññati`). **Deliberately exclude the plan's
+    # vowel-elision proposal**: phase 0 found zero actual cases in the
+    # entire catalog, leaving no measured evidence
+    # for implementation without inventing an unobserved phenomenon.
+    #
+    # Index all three from the BASE, like `split`/`separa_s`, avoiding scanning
+    # for every witness pair. For each base word and each internal position
+    # permitting the phenomenon, store the reconstructing (prefix, suffix)
+    # pair. Lookup is exact, not heuristic:
+    # test the same formula measured by `censo_divisiones._mechanism`,
+    # letter by letter, never through orthographic neutralization:
+    # `paṭhavi`/`pathavi` still do not match.
+    vowel_fusion, nasal_vowel, geminate = {}, {}, {}
+    for w in forms:
+        for j in range(1, len(w) - 1):
+            if w[j] in _JUNCTURE_VOWELS:
+                vowel_fusion.setdefault((w[:j], w[j + 1:]), []).append(w)
+            if w[j] in _NIGGAHITA_JUNCTURE and j + 1 < len(w) \
+                    and w[j + 1] in _JUNCTURE_VOWELS:
+                nasal_vowel.setdefault((w[:j], w[j + 1:]), []).append(w)
+            if w[j] == w[j + 1] and w[j] not in _JUNCTURE_VOWELS \
+                    and w[j - 1] in _JUNCTURE_VOWELS:
+                geminate[(w[:j], w[j + 1:])] = w
+
+    def _unique(candidatas: list, j: int, valid: tuple) -> Optional[str]:
+        """The base word reconstructing the junction, or none.
+
+        A `(prefix, suffix)` key removes position `j`'s letter, so base words
+        differing only there (`bhagavati`/`bhagavāti`; `samaṃ`/`sāmaṃ`)
+        share ONE key. Previously, the last word traversed in a string set
+        won; order varies with `PYTHONHASHSEED`, making `bhagavā iti` yield
+        `bhagavāti` or `bhagavati` —`bhagavā ti` is a quotation, `bhagavati`
+        another word—; likewise `sa āmaṃ` (Jorge, 2026-10-15; `DN 16`, `DN 30`).
+        With multiple candidates, accept only the one whose position has
+        a witness letter (`validas`), reconstructing letter by letter.
+        Without ONE unique candidate, do not join: retaining division is
+        the worst outcome, independent of random seeds."""
+        if len(candidatas) == 1:
+            return candidatas[0]
+        good = [w for w in candidatas if w[j] in valid]
+        return good[0] if len(good) == 1 else None
+
+    def _join_phonological(a: str, b: str) -> Optional[str]:
+        """Do `a` + `b` form a base word through one of the three junctions?
+        Test in catalog frequency ORDER, most to least frequent; first
+        match wins. No actual case reconstructs DIFFERENT words through
+        two junctions, so ordering adds no decision beyond the index.
+        (Between junctions; within one, see `_unica`.)"""
+        if not a or not b:
+            return None
+        if a[-1] in _JUNCTURE_VOWELS and b[0] in _JUNCTURE_VOWELS:
+            eq = _unique(vowel_fusion.get((a[:-1], b[1:]), []), len(a) - 1, (a[-1], b[0]))
+            if eq:
+                if KEEP_FUSION and _CLEAR_FUSION.get((a[-1], b[0])) == eq[len(a) - 1]:
+                    return None             # division clarifies fusion: retain the witness form
+                return eq
+        if a[-1] in _NIGGAHITA_JUNCTURE and b[0] in _JUNCTURE_VOWELS:
+            eq = _unique(nasal_vowel.get((a[:-1], b), []), len(a) - 1, (a[-1],))
+            if eq:
+                return eq
+        if a[-1] in _JUNCTURE_VOWELS:
+            eq = geminate.get((a, b))
+            if eq:
+                return eq
+        return None
+
+    # **Reverse nasal assimilation at junctions** (Jorge, 2026-10-01).
+    # A separate step BEFORE the loop: not a per-pair
+    # token decision: it changes the token list traversed by the loop.
+    words = txt_witness.split()
+    elididas = set()
+    if elisions:
+        words = _join_elisions_py(words, elisions, otras, report)
+        elididas = set(words) - set(txt_witness.split())
+    words = _undo_assimilation_py(words, forms, report)
+
+    # **Each word is queried thirteen times** (DN 1: 22,708 `_by_sandhi` calls
+    # for 1,738 distinct forms; `sandhisplitter` accounts for **52 % of collation**,
+    # 18.5 s out of 35). Results depend only on the word and the two unit-specific
+    # indexes, so this dictionary replaces thirteen calls without changing
+    # results. Cache empty strings as negative results,
+    # avoiding repeated rejected queries.
+    #
+    # **Valid across calls while the base is unchanged** (phase 4b,
+    # PLAN-collate-norma.md): indexes depend only on `base_txt`, so results
+    # agree for all three witnesses and marked text checking `in full`,
+    # whose repeated traversal cost 6–8 % of `tex.py`
+    # in DN 1 and DN 34.
+    if _LOOSE['base'] != base_txt:
+        _LOOSE['base'], _LOOSE['r'] = base_txt, {}
+    loose: dict = _LOOSE['r']
+
+    out, i = [], 0
+    while i < len(words):
+        unido = None
+        for n in (3, 2):
+            if i + n > len(words):
+                continue
+            joined = ''.join(words[i:i + n])
+            if BOTH_DIVISIONS and ' '.join(words[i:i + n]) in ngrams:
+                # the base also writes this sequence separately: without position, its
+                # intended division is unknown; joining invented disagreement
+                # (Mil 3.1.1: `na hi` versus `nahi`, both in base; 2026-10-31)
+                break
+            if joined in forms:
+                unido = joined
+                break
+            eq = forms_s.get(canonical_sandhi(joined))   # same sequence, different junction
+            if eq:
+                unido = eq
+                break
+            if n == 2:
+                # Phase 2's three junctions exclude vowel elision,
+                # which lacks measured evidence; they are vowel fusion,
+                # niggahīta before a vowel, and doubled consonants.
+                # Only TWO words, never three: phase 0 found
+                # no real three-word case.
+                eq = _join_phonological(words[i], words[i + 1])
+                if eq:
+                    unido = eq
+                    break
+        if unido:                                   # witness split: join
+            out.append(_wjoin(words[i:i + n], unido))
+            report['divisiones unidas'] = report.get('divisiones unidas', 0) + 1
+            i += n
+        elif words[i] in separa and words[i] not in forms:
+            out.extend(_wsplit(separa[words[i]], words[i]))   # witness joined: split
+            report['divisiones unidas'] = report.get('divisiones unidas', 0) + 1
+            i += 1
+        elif words[i] not in forms and \
+                split_s.get(canonical_sandhi(words[i])):
+            out.extend(_wsplit(split_s[canonical_sandhi(words[i])], words[i]))
+            report['junturas de sandhi'] = report.get('junturas de sandhi', 0) + 1
+            i += 1
+        else:
+            # printed-elision joins preserve PTS letters: sandhi splitting would restore an
+            # unprinted vowel (`kho ’haṃ` → `khohaṃ` → `kho ahaṃ`, DN 24)
+            suelto = '' if words[i] in elididas else loose.get(words[i])
+            if suelto is None:
+                suelto = _by_sandhi(words[i], forms, ngrams) or ''
+                loose[words[i]] = suelto
+            if suelto:
+                out.extend(_wsplit(suelto, words[i]))
+                report['junturas de sandhi'] = report.get('junturas de sandhi', 0) + 1
+            else:
+                out.append(words[i])
+            i += 1
+    return Text(out)
+
+
+_PROPOSALS: dict = {}
+
+
+def _by_sandhi(word: str, forms: set, ngrams: set) -> Optional[str]:
+    """Reverse a sandhi junction only when reconstructing base text.
+
+    `sandhisplitter` proposes decompositions with probabilities. Inspect
+    its best candidates rather than trusting the first; **accept only
+    a sequence already written by the base**. This fallback cannot invent
+    text; at worst it finds nothing. It recovers what literal joining
+    misses: `evambhante` is not concatenated `evaṃbhante`, since the nasal
+    assimilates at the junction.
+    """
+    if _sandhi is None or word in forms or len(word) < 6:
+        return None
+    if _motor_sandhi is None:
+        return None
+    # Engine proposals depend only on the word: query once per process
+    # (2026-11-01; in DN 1, Dhs I.2 and Ja 547, one in four queries repeated a word).
+    # Decisions about base n-grams remain unit-specific.
+    word = str(word)            # the engine is external: plain text, never a `Word`
+    candidates = _PROPOSALS.get(word)
+    if candidates is None:
+        try:
+            proposals = _sandhi_rank(word, k=SANDHI_CANDIDATES)
+        except Exception:
+            return None
+        # kept as what is used of them (2026-11-24): the proposals of two parts or more,
+        # joined, in the engine's order, in one string separated by newlines — the probability
+        # and the one-part proposals were never read. The full proposals took ~2.4 KB a word
+        # (70 MB after 300 units, measured)
+        candidates = '\n'.join(' '.join(parts) for parts, _ in proposals if len(parts) >= 2)
+        # bounded like `_FOR_COLLATION` (2026-11-24): it grew with every unit a worker
+        # collated (29,672 words after 300 units, measured); emptied, it only asks again
+        if len(_PROPOSALS) > 50000:
+            _PROPOSALS.clear()
+        _PROPOSALS[word] = candidates
+    if candidates:
+        for candidate in candidates.split('\n'):
+            if candidate in ngrams:
+                return candidate
+    return None
+
+
+# ------------------------------------------------------ anchor-based trimming
+ANCHOR_MARGIN = 20       # word margin on either side of the anchored span
+
+
+
+
+
+
+#: **Trim by unique bigrams too, with a margin that shrinks near the edge**
+#: (PLAN-concordancia-con-la-base.md, «la causa en el cotejo», 2026-11-24). Where the
+#: witness page carries a neighbouring unit with nearly the same text (SN 38.1 / 38.2,
+#: SN 55.47 / 55.48, Vin V.118 / V.119) single words are rarely unique in the window,
+#: the few anchors cluster far from the unit's edges and the extrapolated edge plus a
+#: fixed 20-word margin leaves the neighbour's text inside; where the witness abridges
+#: its own unit, the aligner then reads the base against the neighbour (notes in the
+#: wrong repetition). Unique bigrams (`_ngram_anchors`) anchor the edges themselves,
+#: and the margin is no wider than half the stretch extrapolated, plus two words.
+TRIM_BY_NGRAMS = False   # under measurement (2026-11-24); see PLAN-concordancia-con-la-base.md
+
+
+def trim_window(base_txt: str, txt_witness: str) -> str:
+    if TRIM_BY_NGRAMS:
+        return trim_window_ngrams(base_txt, txt_witness)
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.trim_window(base_txt, txt_witness, ANCHOR_MARGIN, Text)
+    return trim_window_py(base_txt, txt_witness)
+
+
+def trim_window_py(base_txt: str, txt_witness: str) -> str:
+    """Retain only the witness span corresponding to the base.
+
+    Page-cited Eᵉ/Cᵉ windows contain neighboring units before and after the
+    target. Former minimum-to-maximum coverage retained them: a single
+    distant anchor stretched coverage across the window. Extra text can
+    align inside the unit and appear as a reading: AN 3.65 Eᵉ "read" the
+    next sutta's opening in twenty- and forty-word fragments; Cᵉ accumulated
+    131 "omissions" caused solely by its window.
+
+    Derive boundaries from anchors: if the first corresponds to base word
+    `b0`, retain that many preceding witness words, and analogously after
+    the last. Allow `ANCHOR_MARGIN` because editions express the same text
+    with differing word counts.
+
+    **Require at least two anchors to trim**. Extra text is already
+    discarded by collation, which records only where the base reads;
+    blind trimming would invent omissions, the defect this repairs.
+    """
+    base, test = base_txt.split(), txt_witness.split()
+    moorings = anchors(base, test)
+    if len(moorings) < 2:
+        return txt_witness
+    (b0, w0), (b1, w1) = moorings[0], moorings[-1]
+    desde = max(0, w0 - b0 - ANCHOR_MARGIN)
+    hasta = min(len(test), w1 + (len(base) - b1) + ANCHOR_MARGIN)
+    return Text(test[desde:hasta])
+
+
+def _unique_pairs(base: list, test: list, n: int) -> set:
+    """Every `(base index, witness index)` of an n-gram that occurs once in
+    each, before any chain is taken (`anchors` and `_ngram_anchors` return
+    only their increasing chain)."""
+    import collections as _c
+    ga = [' '.join(base[i:i + n]) for i in range(len(base) - n + 1)]
+    gb = [' '.join(test[i:i + n]) for i in range(len(test) - n + 1)]
+    ca, cb = _c.Counter(ga), _c.Counter(gb)
+    where = {g: i for i, g in enumerate(ga) if ca[g] == 1}
+    return {(where[g], j) for j, g in enumerate(gb) if cb[g] == 1 and g in where}
+
+
+#: The end edge fixed the same way moved Cᵉ's end in Dhs I.2 and Vin I.33 (bench,
+#: 2026-11-24: Cᵉ read against the previous items of a repeated list): off.
+TRIM_END_EDGE = False
+TRIM_EDGE = 0.25    # share of the base, at each end, where an anchor fixes that edge
+
+
+def trim_window_ngrams(base_txt: str, txt_witness: str) -> str:
+    """`trim_window` with unique words and unique bigrams as anchors
+    (`TRIM_BY_NGRAMS`). An anchor in the base's first (last) `TRIM_EDGE` fixes
+    the start (end): the anchors beyond it are dropped before the increasing
+    chain is taken, so that a neighbouring unit written in full, which shares
+    more words with the base than the witness's own abridged unit (SN 38.1
+    against 38.2), cannot carry the chain. An edge anchor needs two more pairs
+    on its diagonal within 30 words (`run`). The margin past an edge is no wider
+    than half the stretch extrapolated, plus two words."""
+    base, test = base_txt.split(), txt_witness.split()
+    pairs = sorted(_unique_pairs(base, test, 1) | _unique_pairs(base, test, 2))
+    if not pairs:
+        return txt_witness
+    n = len(base)
+    first = [q for q in pairs if q[0] <= TRIM_EDGE * n]
+    last = [q for q in pairs if q[0] >= (1 - TRIM_EDGE) * n - 1]
+    def run(q, sign):
+        # a supported anchor: two more pairs within 30 base words on its inner
+        # side, on the same diagonal (±5): a lone unique bigram can be chance
+        d = q[1] - q[0]
+        return sum(1 for r in pairs if r is not q and 0 < sign * (r[0] - q[0]) <= 30
+                   and abs((r[1] - r[0]) - d) <= 5) >= 2
+    s0 = next((q for q in first if run(q, 1)), None)
+    e0 = next((q for q in reversed(last) if run(q, -1)), None) if TRIM_END_EDGE else None
+    if s0 and e0 and s0[1] > e0[1]:
+        s0 = e0 = None
+    keep = [q for q in pairs if (not s0 or q[1] >= s0[1]) and (not e0 or q[1] <= e0[1])]
+    chain = _increasing(keep)
+    if s0 and (not chain or chain[0] != s0) and (not chain or (s0[0] < chain[0][0] and s0[1] < chain[0][1])):
+        chain = [s0] + list(chain)
+    if e0 and (not chain or chain[-1] != e0) and (not chain or (e0[0] > chain[-1][0] and e0[1] > chain[-1][1])):
+        chain = list(chain) + [e0]
+    if len(chain) < 2:
+        return txt_witness
+    (b0, w0), (b1, w1) = chain[0], chain[-1]
+    tail = n - 1 - b1
+    # the full margin: a narrower one (2 + b0 // 2) cut 23 words of MN 70's own
+    # text on fabricated truth (2026-11-24), where the witness writes more words
+    # than the base before the first anchor
+    desde = max(0, w0 - b0 - ANCHOR_MARGIN)
+    hasta = min(len(test), w1 + tail + 1 + (min(ANCHOR_MARGIN, 2 + tail // 2)
+                                            if TRIM_END_EDGE else ANCHOR_MARGIN))
+    return Text(test[desde:hasta])
+
+
+# ------------------------------------------- word-by-word alignment
+# Match edition words to locate in a witness
+# the text occurring at a given base position.
+#
+# Two complementary ideas, neither requiring thresholds: unique n-grams
+# establish correspondences despite displacement; between anchors,
+# a two-pointer traversal follows short spans
+# without cumulative drift.
+LOOK = 40                 # lookahead words for resynchronization
+
+
+
+
+
+
+
+
+WORDS_PER_BLOCK = 400   # minimum word count making splitting worthwhile
+
+
+#: **Largest collated span** (Jorge, 2026-11-01). Measured that day: Paṭṭh I.3's
+#: 13,000-word span can be collated (~10 min, 2.8 GB with the Python cube);
+#: unanchored Yamaka spans of 14,443, 44,211 and 52,966 words exceed aligner-table
+#: capacity, which grows with the base×witness product. This cap excludes those
+#: three —Jorge chose error status for them—, preserving previous collations:
+#: a choice based on these figures, not a memory measurement.
+BLOCK_LIMIT = 14000
+
+
+class TooBigBlock(Exception):
+    """An unanchored span exceeds `BLOCK_LIMIT`: report that the unit is not collated."""
+
+
+class _Uncollated(str):
+    """A witness fragment left uncollated within a span: empty for collation,
+    but retaining skipped words (`skipped`) so later witness positions
+    —marks, pages, braces— remain correct."""
+    skipped = 0
+
+
+def blocks(base_txt: str, prepared: dict, aparte: bool = False) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.blocks(sys.modules[__name__], base_txt, prepared, aparte)
+    return blocks_py(base_txt, prepared, aparte)
+
+
+def blocks_py(base_txt: str, prepared: dict, aparte: bool = False) -> list:
+    """`_blocks_by_anchors` spans, none exceeding `BLOCK_LIMIT`.
+
+    **Oversized spans** (2026-11-01, Jorge: "implement your proposals")
+    are split **internally** with the same rule: words unique within that
+    span in base and each witness. If still oversized, **leave the blocking
+    witness uncollated there**: exclude the fewest witnesses permitting
+    valid subspans, then minimize the largest resulting fragment.
+    Paṭṭh II.1's Sinhala witness abbreviates (26,000 versus 70,000 words),
+    omitting unique words shared by the others; excluding it splits
+    45,608 words into at most 2,660-word spans. **Do not guess its text's
+    location**: assert nothing about that witness there, declaring
+    `testigo sin cotejar en un tramo`. Otherwise raise `TooBigBlock`.
+
+    **Separate Mahāsaṅgīti collation** (`aparte`, one witness) has no other
+    witness to exclude: if unsplittable, leave Ms uncollated in that span
+    only; Cᵉ/Eᵉ/Sᵉ already have separate collation. In Paṭṭh II.1, an
+    unsplittable 53,529-word Ms span formerly lost the entire unit.
+    For ordinary collation, excluding all witnesses means refusal (Yamaka).
+
+    Only oversized spans are affected; others preserve existing behavior.
+    """
+    excluded = []
+    for base_segment, segs in _blocks_by_anchors(base_txt, prepared):
+        n = len(base_segment.split())
+        if n <= BLOCK_LIMIT:
+            excluded.append((base_segment, segs))
+            continue
+        chunks = _blocks_by_anchors(base_segment, segs, always=True)
+        if max(len(b.split()) for b, _ in chunks) <= BLOCK_LIMIT:
+            excluded.extend(chunks)
+            continue
+        excluded.extend(_without_blocker(base_segment, segs, n, aparte))
+    return excluded
+
+
+def _without_blocker(base_segment: str, segs: dict, n: int, aparte: bool = False) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.without_blocker(sys.modules[__name__], base_segment, segs, n, aparte)
+    return _without_blocker_py(base_segment, segs, n, aparte)
+
+
+def _without_blocker_py(base_segment: str, segs: dict, n: int, aparte: bool = False) -> list:
+    import itertools
+    sigla = sorted(segs)
+    for k in range(1, len(sigla) + (1 if aparte else 0)):
+        best = None
+        for excluded_ in itertools.combinations(sigla, k):
+            rest = {s: t for s, t in segs.items() if s not in excluded_}
+            if not rest:           # separate collation without its sole witness: entire span
+                best = (n, excluded_, [(base_segment, {})])
+                break
+            chunks = _blocks_by_anchors(base_segment, rest, always=True)
+            mayor = max(len(b.split()) for b, _ in chunks)
+            if mayor <= BLOCK_LIMIT and (best is None or mayor < best[0]):
+                best = (mayor, excluded_, chunks)
+        if best:
+            _, excluded_, chunks = best
+            out = []
+            for j, (b, sg) in enumerate(chunks):
+                sg = dict(sg)
+                for s in excluded_:
+                    x = _Uncollated('')
+                    x.skipped = len(segs[s].split()) if j == 0 else 0
+                    sg[s] = x
+                out.append((b, sg))
+            return out
+    if not aparte:
+        out = _cut_by_own_anchors(base_segment, segs)
+        if out:
+            return out
+    raise TooBigBlock(
+        f'un tramo de {n} palabras sin anclas para partirlo en trozos de '
+        f'{BLOCK_LIMIT} como mucho, ni apartando testigos')
+
+
+#: n-gram length of each witness's own anchors with the base, for spans that
+#: share no anchor among all witnesses (Jorge, 2026-11-14: «doy luz verde a la
+#: propuesta»). Measured on Yam II.3, I.7, II.5: with 5 the PTS keeps more cuts
+#: than with 8 (I.7: 0 against ~18,000 PTS words left uncollated).
+OWN_ANCHOR_NGRAM = 5
+#: candidate cut positions of a witness with many of them are thinned to one in
+#: this many base words (the plan's cost, not its result, depends on it).
+_OWN_ANCHOR_STEP = 25
+
+
+def _cuttable(base: list, witness: list, n: int = OWN_ANCHOR_NGRAM) -> dict:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.cuttable(list(base), list(witness), n)
+    return _cuttable_py(base, witness, n)
+
+
+def _cuttable_py(base: list, witness: list, n: int = OWN_ANCHOR_NGRAM) -> dict:
+    """`{base position b: witness position}` where the witness can be cut
+    exactly before base word `b`: `b - 1` and `b` lie inside the witness's own
+    unique n-gram anchors with consecutive witness positions, or the witness
+    prints nothing between two anchors that enclose `b` (it is silent there:
+    any cut between them takes none of its words to the wrong side)."""
+    m = {}
+    for a, j in _ngram_anchors(base, witness, n):
+        for k in range(n):
+            m.setdefault(a + k, j + k)
+    out = {b: m[b] for b in m if b - 1 in m and m[b] == m[b - 1] + 1}
+    ks = sorted(m)
+    for a1, a2 in zip(ks, ks[1:]):
+        if a2 - a1 > 1 and m[a2] == m[a1] + 1:
+            for b in range(a1 + 1, a2 + 1):
+                out.setdefault(b, m[a2])
+    return out
+
+
+def _cut_by_own_anchors(base_segment: str, segs: dict) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.cut_by_own_anchors(sys.modules[__name__], base_segment, segs)
+    return _cut_by_own_anchors_py(base_segment, segs)
+
+
+def _cut_by_own_anchors_py(base_segment: str, segs: dict) -> list:
+    """Split a span that no anchor common to every witness can split
+    (2026-11-14; the Yamaka's Yam I.7, II.3, II.5): **each witness is placed
+    by its own anchors with the base** —unique 5-grams, kept in their
+    increasing chain—, not by anchors all must share. The Thai, which carries
+    the whole text, gives cuts everywhere; the PTS and the BJT, which abridge,
+    only where their own n-grams fall.
+
+    Cuts are chosen by dynamic programming over candidate positions: blocks
+    of at most `BLOCK_LIMIT` base words, minimizing the witness words that
+    cannot be cut at both ends of their block. A witness not cuttable at a
+    boundary is **left uncollated** over the blocks between its two nearest
+    cuts (`_Uncollated`, its words counted as skipped in the first), as
+    `_without_blocker` does: nothing is said of it there. Returns `[]` when
+    no plan keeps every block under the cap."""
+    import bisect
+    base = base_segment.split()
+    L = len(base)
+    words = {s: t.split() for s, t in segs.items()}
+    C = {s: _cuttable(base, w) for s, w in words.items()}
+    K = {s: sorted(c) for s, c in C.items()}
+    cand = {0, L}
+    for s, c in C.items():
+        cand |= set(c) if len(c) < 5000 else {b for b in c if b % _OWN_ANCHOR_STEP == 0}
+    cand = sorted(b for b in cand if 0 <= b <= L)
+
+    def cut_at(s, b):
+        return b == 0 or b == L or b in C[s]
+
+    def wpos_before(s, p):
+        if p == 0:
+            return 0
+        k = bisect.bisect_right(K[s], p) - 1
+        return C[s][K[s][k]] if k >= 0 else 0
+
+    def wpos_after(s, q):
+        if q == L:
+            return len(words[s])
+        k = bisect.bisect_left(K[s], q)
+        return C[s][K[s][k]] if k < len(K[s]) else len(words[s])
+
+    INF = float('inf')
+    best, prev = [INF] * len(cand), [-1] * len(cand)
+    best[0] = 0
+    for qi in range(1, len(cand)):
+        q = cand[qi]
+        for pi in range(bisect.bisect_left(cand, q - BLOCK_LIMIT), qi):
+            if best[pi] == INF:
+                continue
+            p = cand[pi]
+            cost = sum(max(0, wpos_after(s, q) - wpos_before(s, p))
+                       for s in C if not (cut_at(s, p) and cut_at(s, q)))
+            v = best[pi] + cost + 1e-6          # fewer blocks on a tie
+            if v < best[qi]:
+                best[qi], prev[qi] = v, pi
+    if best[-1] == INF:
+        return []
+    bounds, k = [], len(cand) - 1
+    while k > 0:
+        bounds.append(cand[k])
+        k = prev[k]
+    bounds = [0] + sorted(bounds)
+    out = [(' '.join(base[p:q]), {}) for p, q in zip(bounds, bounds[1:])]
+    for s, w in words.items():
+        own = [k for k, b in enumerate(bounds) if cut_at(s, b)]
+        wp = {k: (0 if bounds[k] == 0 else len(w) if bounds[k] == L else C[s][bounds[k]])
+              for k in own}
+        for k0, k1 in zip(own, own[1:]):
+            if k1 == k0 + 1:
+                out[k0][1][s] = Text(w[wp[k0]:wp[k1]])
+                continue
+            for k in range(k0, k1):
+                x = _Uncollated('')
+                x.skipped = wp[k1] - wp[k0] if k == k0 else 0
+                out[k][1][s] = x
+    return out
+
+
+def _blocks_by_anchors(base_txt: str, prepared: dict, always: bool = False) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.blocks_by_anchors(sys.modules[__name__], base_txt, prepared, always)
+    return _blocks_by_anchors_py(base_txt, prepared, always)
+
+
+def _blocks_by_anchors_py(base_txt: str, prepared: dict, always: bool = False) -> list:
+    """Split base and witnesses into separately collated spans.
+
+    Aligner cost is approximately QUADRATIC: measured 474 words take 2.4 s,
+    1,760 take 34.7 s, 3,764 take 225.5 s —98 % of DN 22 time—. Splitting
+    into spans of a few hundred words makes cost practically linear:
+    each span is inexpensive and few spans are needed.
+
+    Split **only at anchors**, words occurring once in base and once in
+    every witness. Shared text at corresponding locations prevents splitting
+    variant locations: there is no disagreement at the boundary.
+
+    Without enough shared anchors, return one block, preserving previous
+    behavior.
+    """
+    base = base_txt.split()
+    # Require room for TWO blocks: splitting barely oversized units costs more
+    # in anchor search than it saves —MN 116 took 7.4 s split, 3.5 s whole—;
+    # quadratic cost matters only for large input.
+    if (len(base) < 2 * WORDS_PER_BLOCK and not always) or not prepared:
+        return [(base_txt, dict(prepared))]
+
+    # base position → each witness position, where ALL are anchored
+    por_testigo = {s: dict(anchors(base, t.split()))
+                   for s, t in prepared.items()}
+    # (written so that Cython's compiler, which crashes on `sorted(x if c else [])`, takes it)
+    comunes = (sorted(set.intersection(*[set(d) for d in por_testigo.values()]))
+               if por_testigo else [])
+    if not comunes:
+        return [(base_txt, dict(prepared))]
+
+    cuts, last = [], 0
+    for b in comunes:
+        if b - last >= WORDS_PER_BLOCK:
+            cuts.append(b)
+            last = b
+    if not cuts:
+        return [(base_txt, dict(prepared))]
+
+    out, desde = [], 0
+    words = {s: t.split() for s, t in prepared.items()}
+    desde_t = {s: 0 for s in prepared}
+    for b in cuts + [len(base)]:
+        segment = {}
+        for s in prepared:
+            hasta_t = por_testigo[s][b] if b in por_testigo[s] else len(words[s])
+            segment[s] = Text(words[s][desde_t[s]:hasta_t])
+            desde_t[s] = hasta_t
+        out.append((' '.join(base[desde:b]), segment))
+        desde = b
+    return out
+
+
+def _tokens(t: str) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.tokens(t)
+    return _tokens_py(t)
+
+
+def _tokens_py(t: str) -> list:
+    """CollateX tokens of a prepared text, tokenized exactly as its own
+    `WordPunctuationTokenizer` does (`\\w+\\s*|\\W+`), each carrying `w`,
+    the index of the word it belongs to, so `_cell` can give the cell back
+    its `Word`s. Checked 2026-11-12 on five units: the collation with tokens
+    is the one with plain text."""
+    out = []
+    for k, w in enumerate(t.split()):
+        for piece in re.findall(r'\w+\s*|\W+', w + ' '):
+            out.append({'t': piece, 'n': piece.rstrip(), 'w': k})
+    return out
+
+
+def _cell(cell, words: list = None) -> str:
+    """Text of a CollateX cell: token list, each a dict with form in 't'.
+    Empty when the witness reads nothing there.
+
+    **Each token already carries its space** —CollateX gives `t: 'kho '`—,
+    so plain `' '.join` adds an extra space for each multiword cell:
+    `'kho '` + `' '` + `'ahaṃ '` yields `'kho  ahaṃ '`. Found incidentally
+    during PLAN-divisiones.md phase 3; repair approved in phase 5
+    (2026-10-08): one call site in `_collate`; all consumers of `Variante.base`
+    and `.readings` use `.split()` or `.replace(' ', '')`, neither distinguishing
+    single from double spaces. Strip EACH token and omit empty tokens,
+    so joining inserts exactly one space, also valid for tokens originally
+    lacking trailing spaces.
+    """
+    if not cell:
+        return ''
+    out = []
+    for t in cell:
+        piece = (t.get('t', '') if isinstance(t, dict) else str(t)).strip()
+        if not piece:
+            continue
+        k = t.get('w') if isinstance(t, dict) else None
+        src = words[k] if words is not None and k is not None and k < len(words) else None
+        out.append(Word(piece, origin_of(src)))
+    return Text(out)
+
+
+_PUNCTUATION = re.compile(r'[^\w\s…]+')
+_DIGIT = re.compile(r'(?<!\S)\d+(?!\S)')
+
+# ROMAN sutta numbers behave like standalone digits but escaped filtering
+# because they use letters. PTS numbers suttas and sections this way;
+# AN III p. 258's collation text began
+# `ccxxiii pañcime bhikkhave ādīnavā…`.
+#
+# Across sixteen cataloged volumes: 1,551 candidates in 957,792 words,
+# 1,529 (98 %) WELL-FORMED Roman numerals —357 in AN III alone, 4.8 per thousand;
+# 165 in DN III; none in MN II—. All inspected contexts are enumerations
+# (`vi mahāli sutta`, `vi catasso appamaññāyo`,
+# `vi cha saññā kāyā`), never Pāli.
+#
+# Safety follows from the other measured group: 22 candidates NOT forming
+# valid Roman numerals —`icc` 18 times, `vivicc`, `divi`,
+# `mic`, `vici`— ARE Pāli fragments, automatically rejected by the strict
+# pattern. No calibration or exception list is needed.
+#
+# Require at least two letters: `is_abbreviation` handles single initials
+# using the argument that Pāli
+# has no single-letter words.
+_ROMAN_NUMERAL = re.compile(
+    r'(?<!\S)m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})(?!\S)',
+    re.I)
+
+# Abbreviation mark in target notation. Text arrives NORMALIZED;
+# `pali_norm` converts each edition's actual forms to `…pe…`. `peyyala`
+# determines which forms are marks, based on measurements.
+# This pattern therefore recognizes only VRI notation,
+# without guessing.
+#
+# Formerly also searched standalone `pe` and `la` across all four editions,
+# improperly borrowing notation between them: `la` marks abbreviation in PTS
+# but is text in Thai.
+#
+# VRI attaches marks to words: remove the MARK, not the token,
+# since discarding all `pariyāyo…pe…` would erase `pariyāyo`.
+# Try `…pe…` before `…` in alternation,
+# counting one actual mark only once.
+_PEYYALA = re.compile(r'…pe…|…')
+
+
+def count_peyyala(t: str) -> int:
+    """Count abbreviation marks in normalized text."""
+    return len(_PEYYALA.findall(_PUNCTUATION.sub(' ', t or '')))
+
+
+def _inspected(tramos: dict, paradas: dict, t: str) -> set:
+    """Indices of witness spans STARTING at its own abbreviation mark.
+
+    Inspect the label once per span: a start where the ant stopped rests
+    on printed edition evidence; any other start rests only on discovery.
+
+    **Return indices, not a new list**: `topes` indexes span truncations;
+    filtering would shift indices and silently apply `_bound` to the
+    wrong span, the worst failure mode.
+    """
+    sites = (paradas or {}).get(t) or ()
+    return {k for k, (a, _) in enumerate((tramos or {}).get(t) or ())
+            if a in sites}
+
+
+def _inside(tramos: dict, topes: dict, t: str, desde: int, hasta: int,
+            only: set = None) -> bool:
+    """Like `colmena.inside`, with span ends already bounded by earlier
+    printed witness text (see `_bound`). Reuse its overlap criterion:
+    duplicate rules for one concept become unsynchronized."""
+    ts = (tramos or {}).get(t) or ()
+    end = (topes or {}).get(t) or {}
+    return any((only is None or k in only) and a <= hasta and desde <= end.get(k, b)
+               for k, (a, b) in enumerate(ts))
+
+
+def _bound(tramos: dict, topes: dict, t: str, posicion: int) -> None:
+    """Witness prints at `position`: end each containing span immediately
+    before it. Leave later-starting spans unchanged —that would trim their
+    starts, whereas measured failures concern ends—; retain spans even if
+    the reading is their first word, leaving them empty, meaning no
+    abbreviation occurred there."""
+    ts = (tramos or {}).get(t) or ()
+    end = topes.setdefault(t, {})
+    for k, (a, b) in enumerate(ts):
+        limit = end.get(k, b)
+        if a <= posicion <= limit:
+            end[k] = posicion - 1
+
+
+def abbreviate_after(t: str) -> set:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.abbreviate_after(t)
+    return abbreviate_after_py(t)
+
+
+def abbreviate_after_py(t: str) -> set:
+    """Words after which this edition places abbreviation marks.
+
+    The witness's own mark is the only direct evidence distinguishing
+    abbreviation from omission. Record before removal: marks are not words
+    and disappear from collation, but their former presence prevents
+    labeling mere nonrepetition `om.`.
+
+    VRI attaches marks to preceding words (`pariyāyo…pe…`); others separate
+    them (`evaṃ …pe… hoti`). Record the preceding word in both cases.
+    """
+    clean = _PUNCTUATION.sub(' ', t or '')
+    out = set()
+    for m in _PEYYALA.finditer(clean):
+        before = clean[:m.start()].split()
+        if before:
+            previa = _PEYYALA.sub('', before[-1]).strip()
+            if previa:
+                out.add(previa)
+    return out
+
+
+_FOR_COLLATION: dict = {}
+
+
+def _for_collation(t: str) -> str:
+    """Cached `_for_collation_of` (2026-11-01): eight of ten calls repeated
+    previously prepared text."""
+    ya = _FOR_COLLATION.get(t)
+    if ya is None:
+        if len(_FOR_COLLATION) > 50000:
+            _FOR_COLLATION.clear()
+        ya = _FOR_COLLATION[t] = _for_collation_of(t)
+    return ya
+
+
+def _for_collation_of(t: str) -> str:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.for_collation_of(t)
+    return _for_collation_of_py(t)
+
+
+def _for_collation_of_py(t: str) -> str:
+    """Text ready for CollateX: without punctuation, abbreviation marks,
+    or standalone Arabic/Roman numbers.
+
+    Editions punctuate differently —Thai rarely uses commas, PTS questions
+    where VRI asserts—; this is notation, not text. Collating punctuation
+    turns every comma into a variant, obscuring genuine readings.
+
+    Remove digits for the same reason, with an additional guarantee:
+    **Pāli is not written in digits**, so no genuine reading can be lost.
+    Sutta numbers and footnote calls survive normalization —Sᵉ "reading"
+    `65` in AN 3.65, Eᵉ retaining `3` within a sentence—, each generating
+    meaningless variants. Remove standalone numbers, not digits attached
+    to words, which belong to `pali_norm`; duplication would interfere.
+
+    Remove abbreviation marks likewise: **each edition chooses where to
+    abbreviate**; comparing marks compares printing conventions, not
+    readings. Of MN 1's 451 variant locations, **161 concerned marks**,
+    with meaningless `… ] om. Eᵉ | om. Cᵉ` entries. Former deliberate
+    preservation —punctuation patterns exempt `…`— is reversed on this
+    evidence. The information remains counted per edition by
+    `count_peyyala` and declared in the headnote.
+
+    `tex.form()` uses this function too, excluding marks and numbers from
+    the parallel printed-text traversal, preventing lemma displacement.
+    Hence filtering belongs here rather than in callers.
+    """
+    t = _PEYYALA.sub(' ', _PUNCTUATION.sub(' ', t))
+    t = _DIGIT.sub(' ', t)
+    if not ROMAN_ONLY_PTS:
+        t = _ROMAN_NUMERAL.sub(lambda m: ' ' if len(m.group(0)) > 1 else m.group(0), t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+# Minimum base vocabulary recurring in a witness to justify collation.
+# Below it, the reference points outside this unit, not merely to different
+# readings; collation produces a plausible but meaningless apparatus.
+# Iti 1 was collated against Udāna, with twenty-word entries
+# and "distances" of 80.
+#
+# Threshold 0.30 occupies a measured gap. Across 200 units, Cᵉ forms two groups:
+# 98 below 0.30, 66 above 0.45, **none** between. Set the threshold in that
+# gap, minimizing its role. Excludes those 98, three of 144 Eᵉ witnesses,
+# and none of the 200
+# Sᵉ witnesses.
+#
+# Deliberately lower than quarantine's 0.5: quarantine asks textual identity,
+# here only whether the witness concerns this unit. A weaker question;
+# overexclusion loses genuine readings,
+# so admission requires less evidence.
+WITNESS_THRESHOLD = 0.30
+
+
+def _report_total(report: dict, otro: dict) -> None:
+    """Merge separate Mahāsaṅgīti collation reports with the other witnesses:
+    sum counts and combine per-siglum dictionaries."""
+    for k, v in otro.items():
+        if isinstance(v, dict):
+            d = report.setdefault(k, {})
+            for kk, vv in v.items():
+                d[kk] = d.get(kk, 0) + vv if isinstance(vv, (int, float)) else vv
+        elif isinstance(v, (int, float)) and not isinstance(v, bool):
+            report[k] = report.get(k, 0) + v
+        else:
+            report.setdefault(k, v)
+
+
+_HOMORGANIC = {**dict.fromkeys('kgṅ', 'ṅ'), **dict.fromkeys('cjñ', 'ñ'),
+               **dict.fromkeys('ṭḍṇ', 'ṇ'), **dict.fromkeys('tdn', 'n'),
+               **dict.fromkeys('pbm', 'm')}
+
+
+def _identical_key(text: str, siglum: str) -> str:
+    """Letters of `text` with ONLY the differences Jorge counts as identical
+    (2026-11-24) removed: word division (spaces), a quotative `ti` written
+    apart (a case of division), `ṃy`/`ññ`, the niggahīta assimilated to the
+    following stop (`evaṃnāmo` = `evannāmo`), a word-final `m` for `ṃ`, and
+    two PTS notations of the niggahīta: word-final `n` and `ṅ` before
+    `s`/`h`. Since 2026-11-25 (Jorge: «ocurre un sandhi de niggahitā, -ñha ->
+    -ṃ ha que está documentado. por ejemplo evañhi = evaṃ hi»), the niggahīta
+    before `h`, written `ñh` or `ṃh`. Nothing else: no vowel junction, elision,
+    double/single consonant, `vya`/`bya`.
+
+    The notations of the niggahīta are read word by word: **pure division is
+    asked first, in `same_reading`**, since here a piece ending in `m` or `n`
+    is taken for a word."""
+    words = []
+    for w in str(text).lower().split():
+        w = re.sub(r'm$', 'ṃ', w)
+        if siglum == 'Ee':
+            w = re.sub(r'n$', 'ṃ', w)
+        words.append(w)
+    t = ''.join(words)
+    if siglum == 'Ee':
+        t = re.sub(r'ṅ(?=[sh])', 'ṃ', t)
+    t = t.replace('ññ', 'ṃy')
+    t = t.replace('ñh', 'ṃh')
+    return re.sub(r'ṃ(?=([kgṅcjñṭḍṇtdnpbm]))',
+                  lambda m: _HOMORGANIC[m.group(1)], t)
+
+
+def same_reading(witness: str, base: str, siglum: str = '') -> bool:
+    """Does the witness read the same as the base, by Jorge's list?"""
+    witness, base = str(witness).lower(), str(base).lower()
+    if witness == base:
+        return True
+    # **Pure word division first** (2026-11-25; the plan: «la división de palabras pura (mismas
+    # letras, solo cambia el espacio)»). Asked only of the key, it failed wherever a piece ends
+    # in `m`, or in `n` in the PTS: read word by word, `evam evaṃ` became `evaṃevaṃ` (the base,
+    # `evamevaṃ`) and the elided negative `n atthi` —the apostrophe of the printed `n' atthi` is
+    # gone in the normalised text— became `ṃatthi` (the base, `natthi`). Jorge, 2026-11-25:
+    # «son la misma palabra». Measured on the corpus: only those cases change.
+    if ''.join(witness.split()) == ''.join(base.split()):
+        return True
+    return _identical_key(witness, siglum) == _identical_key(base, '')
+
+
+#: What the collation knows of a witness on a base word when it does not read the base by
+#: Jorge's list there (`agree`); one code per witness and lemma in `Variant.quiet`.
+SAME, OTHER, BEYOND = 'igual', 'otro', 'fuera'
+SILENCE = ('om.', 'abbr.')
+
+
+def hushed(codes) -> str:
+    """The one code of a witness over the several base words of a lemma (`Variant.quiet`):
+    the base by Jorge's list on every word; silent on every word, an omission or an
+    abbreviation; beyond its text on every one. Any other mixture —text of its own, some
+    words as the base and others not— is `OTHER`: not a clean omission. A row of the
+    collation gives one code to every word of its base cell; mixtures come from the notes
+    the composition joins."""
+    codes = list(codes)
+    if not codes or all(c == SAME for c in codes):
+        return SAME
+    if all(c == BEYOND for c in codes):
+        return BEYOND
+    if all(c in SILENCE for c in codes):
+        return 'abbr.' if 'abbr.' in codes else 'om.'
+    return OTHER
+
+
+def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
+          en_llave: set, coverage: dict, i: int, row, split_order: dict, class_b: dict) -> None:
+    """Write in `quiet`, for every word of a base row, what each witness of the block has
+    there when it is not the base by Jorge's list (`Variant.quiet`). It reads what the row's
+    loop decided and decides nothing: a cell with text is `OTHER`; an empty one is `'abbr.'`
+    when the loop found the witness abbreviating there, `BEYOND` outside its coverage (its
+    text read for the unit ends before or begins after), `OTHER` when the loop set that
+    silence aside as no omission (half of a reordering; beside text the witness prints), and
+    `'om.'` otherwise. A witness of the unit absent from the block's rows writes nothing:
+    there it is beyond its text."""
+    n = len(base.split())
+    for t, v in cells.items():
+        if t == SIGLUM[BASE]:
+            continue
+        if v:
+            if t not in en_llave and same_reading(str(v), str(base), t):
+                continue                        # the base by Jorge's list (`agree`)
+            code = OTHER
+        elif t in abbreviate:
+            code = 'abbr.'
+        elif not coverage[t][0] <= i <= coverage[t][1]:
+            code = BEYOND
+        elif (id(row), t) in split_order.get(id(row), ()) \
+                or (id(row), t) in class_b.get(id(row), ()):
+            code = OTHER
+        else:
+            code = 'om.'
+        for p in range(position - n + 1, position + 1):
+            quiet.setdefault(p, {})[t] = code
+        if FUSION_KEEPS_CELLS and code == OTHER and v and n == 1:
+            _CF_CELL_TEXT[(position, t)] = str(v)
+
+
+def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=()) -> list:
+    """`Variant.concord` from the per-word map of identical witnesses: those
+    identical on EVERY word of the lemma, less those with a reading. And, given the
+    per-word map of what the others have (`quiet`, `_hush`) and the sigla of the witnesses
+
+    the unit collated, `Variant.quiet`: of each of them that is not concordant, the one
+    code of its lemma's words (`hushed`), **whether or not it carries a reading**: the
+    composition and the filter may take its reading or its omission away from the entry,
+    and of what remains the note must be able to tell (`callan` in the acta says it of
+    those without a reading; PLAN-ediciones-sin-decir.md). Until 2026-11-26 a witness
+    with a reading had no code, and when it lost it afterwards it left no trace."""
+    out = []
+    for v in vs:
+        n = max(1, len(v.base.split()))
+        positions = range(v.position - n + 1, v.position + 1)
+        sets = [agree.get(p, ()) for p in positions]
+        c = set(sets[0]).intersection(*sets[1:]) - set(v.readings)
+        last = agree.get(v.position) or {}
+        pages = {t: last[t] for t in c if isinstance(last, dict) and last.get(t)}
+        callan = {}
+        if quiet is not None:
+            for t in witnesses:
+                if t in c:
+                    continue
+                code = hushed([(quiet.get(p) or {}).get(t)
+                               or (SAME if t in (agree.get(p) or {}) else BEYOND)
+                               for p in positions])
+                callan[t] = code
+        if c or callan:
+            v = dataclasses.replace(v, concord=tuple(sorted(c)), concord_page=pages or None,
+                                    quiet=callan or None)
+        out.append(v)
+    return out
+
+
+def _junta_ms(vs: list, ms_variants: list) -> list:
+    """Place Ms readings in other witnesses' notes sharing base position
+    and lemma, or in their own note. **One note per lemma**: composition
+    discards second notes on the same word (`tex._casa`), preventing separate
+    placement. Preserve other-witness claims through `tex.poda` (prune Ms-only
+    notes separately), `tex._collapse_always` (exclude Ms from other witnesses'
+    `throughout` requirements), and `v.l.` clauses (never attach to Ms-only notes)."""
+    def join(a, b):
+        return {**(a or {}), **(b or {})} or None
+    por = {(v.position, v.base): k for k, v in enumerate(vs)}
+    out = list(vs)
+    for m in ms_variants:
+        k = por.get((m.position, m.base))
+        if k is None:
+            out.append(m)
+            continue
+        v = out[k]
+        out[k] = dataclasses.replace(
+            v, readings={**v.readings, **m.readings}, lectura=join(v.lectura, m.lectura),
+            abbreviate=tuple(v.abbreviate) + tuple(x for x in m.abbreviate if x not in v.abbreviate),
+            citations=join(v.citations, m.citations), complete=tuple(v.complete) + tuple(m.complete),
+            mark=tuple(v.mark) + tuple(m.mark), page=join(v.page, m.page),
+            address=join(v.address, m.address))
+    return sorted(out, key=lambda v: v.position)
+
+
+def variantes(txt: dict, report: dict = None,
+              sheets: dict = None, aparte: bool = False,
+              agree: dict = None, quiet: dict = None, collated: list = None) -> list[Variant]:
+    """Collate through CollateX and return witness disagreements.
+
+    First apply the gate: **exclude and report witnesses whose references
+    do not identify this unit**. Later filters assume all four columns
+    concern one passage.
+
+    Two subsequent filters make the apparatus meaningful:
+
+    - Record claims only where the BASE has a reading. Extra PTS/BJT text
+      from neighboring pages belongs to other units, not this unit's variants.
+    - Inspect each witness only between its first and last readings.
+      Outside coverage its page window has ended; reporting `om.` for
+      unreached text would misrepresent absence as omission.
+    """
+    quiet, collated = ({} if quiet is None else quiet), ([] if collated is None else collated)
+    # **Collate Mahāsaṅgīti separately** (2026-10-15): adding it to the other three
+    # shifted their CollateX alignment (DN 2 lost 15 readings and gained 29).
+    # Separate collation preserves Cᵉ/Eᵉ/Sᵉ claims exactly; merge Ms claims
+    # into notes sharing the same word (`_junta_ms`),
+    # without changing other witnesses' claims.
+    if 'ms' in txt and BASE in txt and BASE != 'ms' and any(
+            e in txt for e in WITNESSES if e not in (BASE, 'ms')):
+        own = agree is None
+        agree = {} if own else agree
+        vs = variantes({e: t for e, t in txt.items() if e != 'ms'}, report, sheets,
+                       agree=agree, quiet=quiet, collated=collated)
+        propio, ms_agree, ms_quiet, su_puesto = {}, {}, {}, []
+        ms_variants = variantes({BASE: txt[BASE], 'ms': txt['ms']}, propio, sheets,
+                                aparte=True, agree=ms_agree, quiet=ms_quiet, collated=su_puesto)
+        if report is not None:               # no report asked for: nothing to merge into
+            _report_total(report, propio)
+        for p, ss in ms_agree.items():
+            agree.setdefault(p, {}).update(ss)
+        for p, ss in ms_quiet.items():
+            quiet.setdefault(p, {}).update(ss)
+        collated.extend(su_puesto)           # `Ms` when the gate let the Mahāsaṅgīti in
+        out = _junta_ms(vs, ms_variants)
+        return _with_concord(out, agree, quiet, collated) if own and CONCORD else out
+    from collatex import Collation, collate
+    # C aligner, when compiled AND requested (`FOUREDITIONS_ALINEADOR=c`):
+    # without `.so` or the variable, leave Python behavior unchanged.
+    cython_aligner.enable_if_applicable()
+    own_agree = agree is None
+    agree = {} if own_agree else agree
+    if report is None:
+        report = {}
+    if BASE not in txt:
+        return []
+    order, discarded = [BASE], {}
+    for e in WITNESSES:
+        if e == BASE or e not in txt:
+            continue
+        if e == 'pts' and JA_GATE in report:
+            order.append(e)             # passed in `texts`, against verses (`_pts_ja`)
+            continue
+        s = pn.vocabulary_overlap(txt[BASE], txt[e])
+        if s < WITNESS_THRESHOLD:
+            discarded[SIGLUM[e]] = round(s, 3)
+        else:
+            order.append(e)
+    if discarded:
+        report.setdefault('testigos descartados', {}).update(discarded)
+    if len(order) < 2:
+        return []
+    # Count each edition's abbreviations before removing marks,
+    # preserving information lost by excluding them from collation.
+    peyyala = {SIGLUM[e]: n for e in order if (n := count_peyyala(txt[e]))}
+    if peyyala:
+        report['peyyāla'] = peyyala
+    base_txt = _for_collation(txt[BASE])
+    global _UNIT_CUT
+    _UNIT_CUT = _TRUNCATIONS.get(txt.get('pts'), frozenset()) if PRINTED_TRUNCATION \
+        else frozenset()
+    prepared = {}
+    for e in order:
+        if e == BASE:
+            continue
+        elision = _ELISIONS.get(txt[e], frozenset()) if PRINTED_ELISION and e == 'pts' else frozenset()
+        other = {canonical_sandhi(w) for o in order if o != e
+                 for w in _for_collation(txt[o]).split()} if elision else frozenset()
+        t = _join_divisions(base_txt, _for_collation_words(_with_origins(
+            txt[e], _address_sheets(sheets, e))), report, elision, other)
+        trimmed = _window_exception(t, sheets, e, report)
+        if trimmed is None:
+            trimmed = trim_window(base_txt, t)
+        sobra = len(t.split()) - len(trimmed.split())
+        if sobra:
+            report['palabras de ventana recortadas'] = \
+                report.get('palabras de ventana recortadas', 0) + sobra
+        prepared[SIGLUM[e]] = trimmed
+    collated.extend(prepared)             # the witnesses collated in this call, after the gate
+
+    # Record each witness's preceding abbreviation word BEFORE removing
+    # the still-visible mark.
+    tras = {SIGLUM[e]: abbreviate_after(txt[e]) for e in order}
+    # …likewise base abbreviation positions (phase 3, PLAN-collate-norma.md).
+    marks = base_marks(txt[BASE])
+    # Witness text with marks, only when needed for an `in full` candidate,
+    # once per witness.
+    _facts = {}
+    _por_sigla = {SIGLUM[e]: e for e in order}
+
+    def con_marcas(siglum):
+        if siglum not in _facts:
+            e = _por_sigla[siglum]
+            other = {canonical_sandhi(w) for o in order if o != e
+                     for w in _for_collation(txt[o]).split()} if e == 'pts' else None
+            _facts[siglum] = _WithMarks(text_with_marks(txt[e], base_txt, other))
+        return _facts[siglum]
+    # …and each mark's extent, which the preceding word cannot establish.
+    # The colony walks all four editions together; an abbreviating witness
+    # rejoins where the others rediscover it. Repeated formulas within a
+    # span make similarity unable to distinguish occurrences,
+    # while subsequent traversal can.
+    # Walk only editions actually containing this unit. Particularly important
+    # for Cᵉ, whose page pointers fail in many books —the gate excludes
+    # 98 of 165 units—: an ant traversing another forest finds spurious
+    # reunions and declares invented spans.
+    # Reuse the gate already passed rather than repeating its threshold.
+    admitted = {e: t for e, t in txt.items() if e in order}
+    # Two span-location methods, preferring CONTENT evidence. Expanded witness
+    # text contains the skipped passage, avoiding ambiguous joins when
+    # aligning with the base —where repeated formulas deprive the swarm
+    # of a discriminating criterion. Expanded text only locates the span;
+    # it never enters the apparatus. Without a built index,
+    # expansion is unavailable and the swarm walks.
+    from foureditions.alignment import expansion as _exp
+    from foureditions.alignment import index as _ind
+    base_palabras = _for_collation(txt[BASE]).split()
+    #
+    # Use BOTH and combine. Distinct evidence, not redundancy: swarm evidence
+    # starts from the mark and rejoining location; expansion from the witness's
+    # own text written on another page. Each reaches cases the other misses.
+    # The first attempt replaced one with the other and worsened measured
+    # omission rates: Eᵉ 58 % → 61 %, Cᵉ 58 % → 66 %,
+    # losing spans detected
+    # only by the swarm.
+    walkers = []
+    spans = {SIGLUM[e]: list(t) for e, t in
+              colony.swarm(admitted, BASE, _walk_sheets(sheets), walkers).items()}
+    # Report unlocated spans and causes. Otherwise failures are invisible:
+    # the edition abbreviates, the apparatus prints `om.`, and nothing states
+    # that abbreviation was known but its extent unknown.
+    sin_alcance = {}
+    for h in walkers:
+        lost = [p for p in h.unclosed
+                    if p.cause in ('no se sabe dónde vuelve', 'se acaba la base')]
+        if lost:
+            sin_alcance[SIGLUM[h.edicion]] = len(lost)
+    if sin_alcance:
+        report['abrevia sin alcance conocido'] = sin_alcance
+    # **Each mark's location in BASE words**: mandatory label inspection
+    # (Jorge, 2026-08-16: "is there no mandatory label inspection in the flow?").
+    # Previously absent: `abbreviate_after` supplies WORDS, so silence was labeled
+    # abbreviation if the last read word carried a mark anywhere in the text
+    # —671 occurrences versus 144 actual marks. Require the mark
+    # WHERE silence
+    # begins.
+    #
+    # No expensive coordinate conversion: ants already record stops in base
+    # coordinates, the same counted by `_collate`. Use both closed spans
+    # (`memory`) and unclosed stops (`unclosed`):
+    # a mark remains a mark
+    # even without a known endpoint.
+    stops = {}
+    for h in walkers:
+        sites = {r.desde for r in h.memory}
+        sites |= {p.base for p in h.unclosed if p.base >= 0}
+        if sites:
+            stops[SIGLUM[h.edicion]] = sites
+    entries = {SIGLUM[h.edicion]: h.entry for h in walkers if h.entry}
+    if entries:
+        report['palabras de sobra por delante'] = entries
+    if _ind.exists():
+        for e in order:
+            # search index (`indice.py`) lacks Mahāsaṅgīti:
+            # only the colony locates its abbreviations
+            if e == BASE or e == 'ms':
+                continue
+            propias = tuple(r for r, _ in _walk_sheets(sheets).get(e, []))
+            count_exp = {}
+            ts = _exp.spans_in_base(base_palabras, txt[e], e, propias,
+                                     report=count_exp)
+            if count_exp.get('sin abrir'):
+                # ANOTHER count of the same marks, not added to the count above:
+                # swarm enumerates stops, expansion enumerates marks not found
+                # written out. Addition would double-count overlap;
+                # declare separately under distinct names.
+                report.setdefault('peyyāla que no se abre', {})[SIGLUM[e]] = \
+                    count_exp['sin abrir']
+            if ts:
+                report['tramos por expansión'] = \
+                    report.get('tramos por expansión', 0) + len(ts)
+                spans[SIGLUM[e]] = sorted(set(spans.get(SIGLUM[e], []) + ts))
+
+    # Whole collation costs quadratically; block collation nearly sums its
+    # parts' costs. Anchor cuts occur where all four agree,
+    # preventing split variants.
+    chunks = blocks(base_txt, prepared, aparte=aparte)
+    if len(chunks) > 1:
+        report['bloques cotejados'] = len(chunks)
+    # Carry `topes` between blocks like `ultimo`: a span bounded in one block
+    # must not return complete in the next,
+    # where excess formerly accumulated.
+    # Witness marks in their collation-word coordinates, by block:
+    # boundary marks belong to the block containing their preceding word.
+    todas_las_marcas = {s: witness_marks(txt[_por_sigla[s]], base_txt, t)
+                        for s, t in prepared.items()}
+    if any(todas_las_marcas.values()):
+        report['marcas en el texto cotejado'] = {
+            s: len(m) for s, m in todas_las_marcas.items() if m}
+    # Source page for each page-cited witness word; source segment for
+    # segment-cited Mahāsaṅgīti (`mn1:3.2`).
+    pages_t = {s: witness_pages((sheets or {}).get(_por_sigla[s]), t)
+                 for s, t in prepared.items() if _por_sigla[s] in ('pts', 'bjt', 'ms', 'ke')}
+    # sheet words by citation, to check each reading at its address
+    all_sheets = [(ref, text) for s in prepared
+                  for ref, text in _address_sheets(sheets, _por_sigla[s]) or ()]
+    sheet_words = _words_fast.Sheets(all_sheets, _vocab_fast.Vocab()) \
+        if WORDS_IN_C and _words_fast is not None else \
+        {ref: text.split() for ref, text in all_sheets}
+    # PTS words originating in database braces (absent from print).
+    braces_t = {s: witness_braces((sheets or {}).get('pts'),
+                                      (sheets or {}).get(WITHOUT_BRACES), t)
+                for s, t in prepared.items()
+                if _por_sigla[s] == 'pts' and not BRACES_ARE_READING}
+    out, shift, last, limits = [], 0, {}, {}
+    if FUSION_KEEPS_CELLS:
+        _CF_CELL_TEXT.clear()
+    block_starts = set()     # CF: first base position of each block
+    global _CE_UNIT
+    _CE_UNIT = {'base': base_txt.split(), 'wit': {s: t.split() for s, t in prepared.items()},
+                'marks': {s: set(m) for s, m in todas_las_marcas.items()}} if MISALIGNED_EXEMPT else None
+    leidas = {s: 0 for s in prepared}
+    for k, (base_segment, segs) in enumerate(chunks):
+        block_starts.add(shift)
+        if _CE_UNIT is not None:
+            _CE_UNIT['offset'] = dict(leidas)   # CE: witness words before this block
+        marks_t = {}
+        pages = {s: (l, leidas[s]) for s, l in pages_t.items() if l}
+        braces = {s: (l, leidas[s]) for s, l in braces_t.items() if any(l)}
+        for s, segment in segs.items():
+            n = len(segment.split())
+            marks_t[s] = [m - leidas[s] for m in todas_las_marcas.get(s, ())
+                           if leidas[s] < m <= leidas[s] + n]
+            leidas[s] += n
+            if isinstance(segment, _Uncollated):
+                # witness left uncollated in this span (`blocks`): report and
+                # skip its words to preserve subsequent positions
+                leidas[s] += segment.skipped
+                if segment.skipped:
+                    report.setdefault('testigo sin cotejar en un tramo', {})[s] = \
+                        report.get('testigo sin cotejar en un tramo', {}).get(s, 0) \
+                        + segment.skipped
+        # **Do not collate empty witnesses within a block** (2026-10-29): PTS Jātaka has only
+        # verses, while VRI Kuṇāla (Ja 536) contains intervening prose absent from that PTS.
+        # CollateX rejects empty witnesses. Make no claims about them there.
+        vacios = [s for s, segment in segs.items() if not segment.split()]
+        if vacios:
+            report['bloques sin el testigo'] = report.get('bloques sin el testigo', 0) + len(vacios)
+            segs = {s: segment for s, segment in segs.items() if segment.split()}
+            if not segs:
+                shift += len(base_segment.split())
+                continue
+        vs, last = _collate(base_segment, segs, report, tras, last, shift,
+                             primero=(k == 0), postrero=(k == len(chunks) - 1),
+                             tramos=spans, topes=limits, paradas=stops,
+                             marcas=marks, con_marcas=con_marcas,
+                             marcas_t=marks_t, paginas=pages, llaves=braces,
+                             sheet_words=sheet_words, agree=agree, quiet=quiet)
+        out.extend(vs)
+        shift += len(base_segment.split())
+
+    # Transposition is not multiple substitutions. Prune and declare it like
+    # abbreviation: "Eᵉ reads *uttarāya* where base has *pacchimāya*"
+    # is false when an identical list is reordered.
+    # Rare —one three-entry span among 8,526 locations in 48 units—, but false
+    # in all three entries, justifying treatment.
+    for s, spans in transposed(out).items():
+        n = 0
+        for a, b in spans:
+            for k in range(a, b + 1):
+                if s not in out[k].readings:
+                    continue        # unrelated to permutation: leave unchanged and uncounted
+                l = dict(out[k].readings)
+                l.pop(s)
+                out[k] = dataclasses.replace(out[k], readings=l)
+                n += 1
+        report.setdefault('transpone', {})[s] = \
+            report.get('transpone', {}).get(s, 0) + n
+    out = _note_exceptions(out, base_txt.split(), (sheets or {}).get(UNIT_ID), report)
+    out = _coherence(out, report, agree, quiet, block_starts) if FUSION_KEEPS_CELLS else _coherence(out, report)
+    if TRUNCATED_OUT:
+        out = _withdraw_truncated(out, report)
+    out = [v for v in out if v.readings]
+    return _with_concord(out, agree, quiet, collated) if own_agree and CONCORD else out
+
+
+_LONG = str.maketrans({'ā': 'a', 'ī': 'i', 'ū': 'u', 'Ā': 'A', 'Ī': 'I',
+                         'Ū': 'U',
+                         # unify nasals too: `ariyasaccaṃ` and `ariyasaccam` are
+                         # alternate spellings of one word; without this,
+                         # check (b) missed its motivating case.
+                         'ṃ': 'm', 'ṁ': 'm', 'ñ': 'n', 'ṅ': 'n', 'ṇ': 'n'})
+
+
+def _skeleton(word: str) -> str:
+    """Reduce words to a skeleton for containment checks.
+
+    Remove retroflex dots (existing `_without_point`) and vowel length:
+    minimal normalization recognizing `isigili` within `isigilītveva`.
+    Fusion is not literal concatenation —`i` lengthens before the doubled
+    consonant—, so literal comparison misses it.
+    """
+    return _without_point((word or '').lower().translate(_LONG))
+
+
+def _merge(first: str, second: str, word: str) -> bool:
+    """Does this witness word concatenate BOTH base words?
+
+    **Require the complete second ending** (`nando` in `ānandanando`,
+    `tveva` in `aññākoṇḍaññotveva`), but only initial letters of the first
+    word: fusion preserves neither end exactly.
+
+    | base | witness | change to first part |
+    |---|---|---|
+    | `isigili` + `tveva` | `isigilītveva` | `i` lengthens |
+    | `ānando` + `nando` | `ānandanando` | `o` becomes `a` |
+    | `aññāsikoṇḍañño` + `tveva` | `aññākoṇḍaññotveva` | syllable `si` disappears |
+
+    Initially requiring both exact endings missed the last two cases.
+    Requiring both ends prevents invented pairs: formulaic text has many
+    words starting with the lemma, few also ending with its successor.
+    """
+    a, b, x = _skeleton(first), _skeleton(second), _skeleton(word)
+    if len(b) < 4 or len(x) < max(6, len(b) + 3) or not x.endswith(b):
+        return False
+    pref = 0
+    while pref < min(len(a), len(x)) and x[pref] == a[pref]:
+        pref += 1
+    return pref >= min(len(a) - 1, 4) and pref + len(b) <= len(x) + 1
+
+
+#: CE (revised Cᵉ-regression plan, 2026-11-26, §9): exemption of a reading that is the one-word lemma divided in two,
+#: by the witness's own evidence.
+MISALIGNED_EXEMPT = True
+CE_INTERIOR = (1, 3)
+CE_CONTEXT = (2, 12)
+#: unit-level texts for the context check, set by `variantes` before the blocks (base words, witness
+#: words with their origins, witness mark positions in its collation words).
+_CE_UNIT = None
+
+
+def _ce_eq(w, b, t):
+    """Context token equivalence: Jorge's identity list (`same_reading`), nothing new."""
+    return same_reading(str(w), str(b), t)
+
+
+def _ce_exempt(base, v, position, t, report, consumed=None):
+    """Evidence that witness `t`'s cell `v` (one base word, 3..5 witness words) is the lemma divided in
+    two complete fragments with 1..3 interior words, at THIS place. Returns True (exempt) or False, and
+    records the evidence or the reason for abstaining under `report`."""
+    def no(reason, **kw):
+        report.setdefault('exención CE abstenida', []).append(dict(base=str(base).strip(), t=t, reading=str(v),
+                                                                  motivo=reason, **kw))
+        return False
+    base_s, words = str(base).strip(), str(v).split()
+    if len(base_s.split()) != 1:
+        return no('lema de más de una palabra')
+    if not CE_INTERIOR[0] <= len(words) - 2 <= CE_INTERIOR[1]:
+        return no('palabras interiores fuera de 1..3')
+    if not _merge(words[0], words[-1], base_s):
+        return no('la partición en dos fragmentos completos no se demuestra (_merge)')
+    sk_b, sk_last = _skeleton(base_s), _skeleton(words[-1])
+    corte = len(sk_b) - len(sk_last)
+    particion = (sk_b[:corte], sk_b[corte:])
+    # first extreme = first fragment COMPLETE: same letters (skeleton) except at most the last one
+    # (the junction vowel `_merge` already admits: `ānando` + `nando` → `ānandanando`)
+    f1, w0 = particion[0], _skeleton(words[0])
+    comun = 0
+    while comun < min(len(f1), len(w0)) and f1[comun] == w0[comun]:
+        comun += 1
+    if not f1 or abs(len(f1) - len(w0)) > 1 or comun < max(len(f1), len(w0)) - 1:
+        return no('el primer extremo no es el primer fragmento completo', particion=particion, extremo=words[0])
+    U = _CE_UNIT
+    if not U or t not in U['wit']:
+        return no('sin textos de la unidad')
+    bw, ww, marks = U['base'], U['wit'][t], U['marks'].get(t, set())
+    p = position - 1                     # Variant.position is 1-based (as `_hush`)
+    if not 0 <= p < len(bw) or str(bw[p]) != base_s:
+        return no('posición de base incoherente')
+    origins = [origin_of(w) for w in words]
+    if all(origins):
+        j = next((k for k in range(len(ww) - len(words) + 1)
+                  if all(origin_of(ww[k + i]) == origins[i] for i in range(len(words)))), None)
+        como = 'origen'
+    else:
+        # position: witness words read before this block plus those of the block's earlier rows
+        off = (U.get('offset') or {}).get(t)
+        j = None if off is None or consumed is None else off + consumed
+        como = 'posición'
+        if j is not None and [str(x) for x in ww[j:j + len(words)]] != [str(x) for x in words]:
+            j = None
+    if j is None:
+        return no('la celda no se localiza en el texto del testigo (ni por origen ni por posición)')
+    m = len(words)
+    for k in range(CE_CONTEXT[0], CE_CONTEXT[1] + 1):
+        if p - k < 0 or p + 1 + k > len(bw) or j - k < 0 or j + m + k > len(ww):
+            return no('faltan tokens de contexto', k=k)
+        if any(j - k < mk < j + m + k for mk in marks):
+            return no('marca de abreviación del testigo dentro del contexto', k=k)
+        before, after = bw[p - k:p], bw[p + 1:p + 1 + k]
+        if not all(_ce_eq(ww[j - k + i], before[i], t) for i in range(k)) \
+                or not all(_ce_eq(ww[j + m + i], after[i], t) for i in range(k)):
+            return no('el contexto del testigo no corresponde al de la base', k=k)
+        en_base = [q for q in range(k, len(bw) - k)
+                   if str(bw[q]) == base_s and [str(x) for x in bw[q - k:q]] == [str(x) for x in before]
+                   and [str(x) for x in bw[q + 1:q + 1 + k]] == [str(x) for x in after]]
+        rd = [str(x) for x in words]
+        en_testigo = [q for q in range(k, len(ww) - m - k + 1)
+                      if [str(x) for x in ww[q:q + m]] == rd
+                      and all(_ce_eq(ww[q - k + i], before[i], t) for i in range(k))
+                      and all(_ce_eq(ww[q + m + i], after[i], t) for i in range(k))]
+        if len(en_base) == 1 and len(en_testigo) == 1:
+            if en_base != [p] or en_testigo != [j]:
+                return no('la única pareja compatible no es esta', k=k)
+            report.setdefault('exención CE', []).append(dict(
+                base=base_s, t=t, reading=str(v), particion=particion, interiores=words[1:-1],
+                k=k, contexto_antes=[str(x) for x in before], contexto_despues=[str(x) for x in after],
+                posicion_base=position, inicio_testigo=j, localizada_por=como,
+                equivalencias='_merge/_skeleton (sin puntos de retroflejas, cantidad vocálica, nasales) para la '
+                              'partición; same_reading (lista de Jorge) para el contexto'))
+            return True
+        if not en_base or not en_testigo:
+            return no('sin pareja compatible', k=k)
+    return no('ambigüedad persistente con 12 tokens por lado')
+
+
+#: CF (revised Cᵉ-regression plan, 2026-11-26, §8): fusion keeps every witness's correspondences of BOTH cells.
+FUSION_KEEPS_CELLS = True
+#: Rule (b) of `_coherence` (absorbed reading) acts only when the next entry reports the extra word
+#: omitted, as its docstring says (2026-11-27; before, a witness reading the next base word as the
+#: base also triggered it, and a repeated word it prints was lost).
+ABSORBED_NEEDS_OMISSION = True
+#: (base position, siglum) → the witness's own text in a ONE-word row where `_hush` wrote `OTHER` (text
+#: that was not made a reading): its real tokens, for the fusion. Reset by `variantes`.
+_CF_CELL_TEXT = {}
+
+
+def _cell_part(entry, s, agree, quiet):
+    """What witness `s` reads on this single-word entry, from the entry and the per-word map the
+    rows' loop wrote (`agree`, `quiet`, `_hush`): ('lee', tokens), ('silencio', '') or
+    ('sin_dato', code). The base by Jorge's list gives the base's own tokens; an omission the loop
+    declared gives silence; `fuera`, `otro`, `abbr.` or no datum give no tokens."""
+    rd = entry.readings or {}
+    if s in rd:
+        return ('lee', rd[s]) if rd[s] else ('silencio', '')
+    p = entry.position
+    if s in ((agree or {}).get(p) or {}):
+        return ('lee', str(entry.base).strip())
+    q = ((quiet or {}).get(p) or {}).get(s)
+    if q == 'om.':
+        return ('silencio', '')
+    texto = _CF_CELL_TEXT.get((p, s))
+    if q == 'otro' and texto:
+        return ('lee', texto)        # the witness's own tokens in that cell (not made a reading)
+    return ('sin_dato', q or 'sin dato')
+
+
+def _contiguous(x, y):
+    """Address of `x` followed by `y` when both are in one sheet and y starts right after x ends."""
+    if not x or not y:
+        return None
+    (rx, ex), (ry, sy) = x['end'], y['start']
+    if rx != ry or sy != ex + 1:
+        return None
+    return {'start': x['start'], 'end': y['end'],
+            'check': x['check'] if x['check'] == y['check'] else 'transformed'}
+
+
+def _fuse_cells(v, w, t, fused, keep_from, report, agree=None, quiet=None, block_starts=None,
+                alternative=False):
+    """Merged entry over `v.base w.base` for a fusion of witness `t` (reading `fused`), or `None` to
+    abstain (both original entries are kept). Every other witness: ordered concatenation of what it
+    reads on each cell; agreement with the base on both cells leaves it out; no reading is dropped,
+    none is fabricated."""
+    a, b = str(v.base).strip(), str(w.base).strip()
+    if w.position != v.position + 1:
+        report['coherencia: fusión abstenida (no contigua)'] =             report.get('coherencia: fusión abstenida (no contigua)', 0) + 1
+        return None
+    if block_starts is None or w.position in block_starts:
+        report['coherencia: fusión abstenida (bloques distintos)'] =             report.get('coherencia: fusión abstenida (bloques distintos)', 0) + 1
+        return None
+    if alternative:
+        report['coherencia: fusión abstenida (dos ubicaciones compatibles)'] =             report.get('coherencia: fusión abstenida (dos ubicaciones compatibles)', 0) + 1
+        return None
+    if agree is None or quiet is None:
+        report['coherencia: fusión abstenida (sin mapa por palabra)'] =             report.get('coherencia: fusión abstenida (sin mapa por palabra)', 0) + 1
+        return None
+    base_siglum = SIGLUM[BASE]
+    sigla = (set(v.readings or {}) | set(w.readings or {})
+             | set((agree.get(v.position) or {})) | set((agree.get(w.position) or {}))
+             | set((quiet.get(v.position) or {})) | set((quiet.get(w.position) or {}))) - {t, base_siglum}
+    readings, address, page = {t: fused}, {}, {}
+    va, wa = dict(v.address or {}), dict(w.address or {})
+    if t in va or t in wa:
+        address[t] = va.get(t) or wa.get(t)
+    vp, wp = dict(v.page or {}), dict(w.page or {})
+    if t in vp or t in wp:
+        page[t] = vp.get(t) or wp.get(t)
+    for s in sorted(sigla):
+        k1, p1 = _cell_part(v, s, agree, quiet)
+        k2, p2 = _cell_part(w, s, agree, quiet)
+        if k1 == 'sin_dato' or k2 == 'sin_dato':
+            if k1 == k2 and p1 == p2:
+                continue                # same state on both cells (e.g. outside coverage): nothing to say
+            report['coherencia: fusión abstenida (cobertura parcial)'] = \
+                report.get('coherencia: fusión abstenida (cobertura parcial)', 0) + 1
+            return None
+        merged = ' '.join(x for x in (p1, p2) if x)
+        if merged == f'{a} {b}' and k1 == k2 == 'lee' and s not in (v.readings or {}) and s not in (w.readings or {}):
+            continue                     # agrees with the base on both words
+        if k1 == k2 == 'silencio':
+            readings[s] = ''
+            continue
+        readings[s] = merged
+        in1, in2 = s in (v.readings or {}) and bool(v.readings[s]), s in (w.readings or {}) and bool(w.readings[s])
+        if in1 and in2:
+            ad = _contiguous(va.get(s), wa.get(s))
+            if ad:
+                address[s] = ad
+        elif in1 and k2 == 'silencio':
+            if va.get(s):
+                address[s] = va[s]
+        elif in2 and k1 == 'silencio':
+            if wa.get(s):
+                address[s] = wa[s]
+        # a reading built with base tokens on one cell has no witness address for that part: none written
+        for d in (vp, wp):
+            if s in d and s not in page:
+                page[s] = d[s]
+    report['coherencia: fusión con lecturas conservadas'] = \
+        report.get('coherencia: fusión con lecturas conservadas', 0) + 1
+    import dataclasses as _dc
+    return _dc.replace(keep_from, base=f'{a} {b}', position=max(v.position, w.position), readings=readings,
+                       lectura=None, address=address or None, page=page or None,
+                       mark=tuple(dict.fromkeys(tuple(v.mark or ()) + tuple(w.mark or ()))),
+                       complete=tuple(dict.fromkeys(tuple(v.complete or ()) + tuple(w.complete or ()))),
+                       abbreviate=tuple(dict.fromkeys(tuple(v.abbreviate or ()) + tuple(w.abbreviate or ()))))
+
+
+def _other_location(vs, i, t, reading, cell):
+    """Is there a second pair, sharing the cell `cell` (i or i+1) that carries `reading`, where the
+    witness is silent on the other neighbour and `_merge` also holds? Then the data fit two
+    locations and the fusion abstains (§8)."""
+    if cell == i:
+        j = i - 1                        # pair (i-1, i): reading on i, silence on i-1
+        if j < 0:
+            return False
+        u = vs[j]
+        if len(str(u.base).split()) != 1 or u.position + 1 != vs[i].position:
+            return False
+        return (u.readings or {}).get(t) == '' and _merge(str(u.base).strip(), str(vs[i].base).strip(), reading)
+    j = i + 2                            # pair (i+1, i+2): reading on i+1, silence on i+2
+    if j >= len(vs):
+        return False
+    u = vs[j]
+    if len(str(u.base).split()) != 1 or vs[i + 1].position + 1 != u.position:
+        return False
+    return (u.readings or {}).get(t) == '' and _merge(str(vs[i + 1].base).strip(), str(u.base).strip(), reading)
+
+
+def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = None,
+               block_starts: set = None) -> list:
+    """Two apparatus SELF-consistency checks (2026-10-06).
+
+    Tracing three reviewer contradictions exposed four false omissions
+    (`COLACION.md` §3.ter). Neither check reads editions: evidence lies
+    in adjacent entries.
+
+    **a) False omission through fusion.** If an entry reports omission and
+    the next attributes a word containing that supposedly omitted word
+    at either end to the same witness, merge both entries: a division
+    variant, not omission (MN 116 `isigili` "omitted", Sᵉ/Cᵉ reading
+    `isigilītveva` for `tveva`).
+
+    **b) Absorbed reading.** If one entry attributes MORE words than its
+    base and the next reports omission of precisely the extra word,
+    the pairing is wrong: distribute the reading between both entries
+    (SN 56.11 `dukkhasamudayaṃ` attributed `dukkhasamudayam ariyasaccam`,
+    with `ariyasaccaṃ` "omitted").
+
+    Guards against invented formulaic pairs: single-word entries, skeletons
+    of at least five letters, and in (a) attachment at either end. COUNT
+    repairs in the report so composition declares them rather than silently
+    changing claims.
+
+    Inspect only FORWARD (omission before its contradicting reading).
+    Add reverse cases if a census finds them, with measurements.
+    """
+    if report is None:
+        report = {}
+    saltar, changes = set(), {}
+
+    # (b) excess reading followed by an entry reporting that word omitted
+    for i in range(len(vs) - 1):
+        v, w = vs[i], vs[i + 1]
+        if len(v.base.split()) != 1 or len(w.base.split()) != 1:
+            continue
+        for t, reading in (v.readings or {}).items():
+            if not reading:
+                continue
+            nxt = (w.readings or {}).get(t)
+            # the next entry must report the extra word OMITTED (''): a witness absent there
+            # (None) reads the base word, so its extra word is a repetition it prints, not an
+            # absorbed reading (Tha-ap 540 Cᵉ `tadā hi hi`, Vin V.55 Sᵉ `me mahagghāni
+            # mahagghāni`; 2026-11-27). `ABSORBED_NEEDS_OMISSION = False` restores the old test.
+            if (nxt != '') if ABSORBED_NEEDS_OMISSION else nxt:
+                continue
+            parts = reading.split()
+            n = len(v.base.split())
+            if len(parts) <= n:
+                continue
+            sobra = ' '.join(parts[n:])
+            if _skeleton(sobra) != _skeleton(w.base.strip()):
+                continue
+            read_v = dict(v.readings or {})
+            read_v[t] = ' '.join(parts[:n])
+            read_w = dict(w.readings or {})
+            read_w[t] = sobra
+            changes[i] = dataclasses.replace(v, readings=read_v)
+            changes[i + 1] = dataclasses.replace(w, readings=read_w)
+            report['coherencia: lectura repartida'] = \
+                report.get('coherencia: lectura repartida', 0) + 1
+            break
+
+    # (a) fusion: two base words contained in one witness word.
+    #     Drop phonological distance (`lectura=None`): `abugida` measures
+    #     individual word FORMS, not two-word entries.
+    #     Enforced by `test_la_distancia_solo_se_mide_entre_
+    #     palabras_sueltas`; the test was correct.
+    #     —one word at each end— with one reportedly "omitted".
+    #     Inspect BOTH directions, which the apparatus produces:
+    #     MN 116 omission before reading (`isigili` · `isigilītveva`);
+    #     MN 116 and SN 56.11 omission after reading (`ānandanando` · `nando`,
+    #     `aññākoṇḍaññotveva` · `tveva`).
+    for i in range(len(vs) - 1):
+        if i in saltar:
+            continue
+        # CF: read the entries as (b) left them, not the stale list
+        v, w = (changes.get(i, vs[i]), changes.get(i + 1, vs[i + 1])) if FUSION_KEEPS_CELLS else (vs[i], vs[i + 1])
+        if len(v.base.split()) != 1 or len(w.base.split()) != 1:
+            continue
+        a, b = v.base.strip(), w.base.strip()
+        for t, reading in (v.readings or {}).items():
+            if not reading:
+                # omission first: neighbor reading must start
+                # with this word and end with its own
+                si = (w.readings or {}).get(t)
+                if not si or not _merge(a, b, si):
+                    continue
+                if FUSION_KEEPS_CELLS:
+                    fused = _fuse_cells(v, w, t, si, w, report, agree, quiet, block_starts,
+                                        _other_location(vs, i, t, si, i + 1))
+                    if fused is None:
+                        break
+                    changes[i] = fused
+                else:
+                    readings = dict(w.readings or {})
+                    readings[t] = si
+                    changes[i] = dataclasses.replace(
+                        w, base=f'{a} {b}', position=max(v.position, w.position),
+                        readings=readings, lectura=None)
+                changes.pop(i + 1, None)
+                saltar.add(i + 1)
+                report['coherencia: fusión reparada'] = \
+                    report.get('coherencia: fusión reparada', 0) + 1
+                break
+            si = (w.readings or {}).get(t)
+            if si is not None and si == '' and _merge(a, b, reading):
+                if FUSION_KEEPS_CELLS:
+                    fused = _fuse_cells(v, w, t, reading, v, report, agree, quiet, block_starts,
+                                        _other_location(vs, i, t, reading, i))
+                    if fused is None:
+                        break
+                    changes[i] = fused
+                else:
+                    readings = dict(v.readings or {})
+                    readings[t] = reading
+                    changes[i] = dataclasses.replace(
+                        v, base=f'{a} {b}', position=max(v.position, w.position),
+                        readings=readings, lectura=None)
+                changes.pop(i + 1, None)
+                saltar.add(i + 1)
+                report['coherencia: fusión reparada'] = \
+                    report.get('coherencia: fusión reparada', 0) + 1
+                break
+
+    return [changes.get(k, vs[k]) for k in range(len(vs)) if k not in saltar]
+
+
+EDGE_SURPLUS = 10        # lemma-length ratio distinguishing window excess from a reading
+
+
+def _window_surplus(base: str, reading: str, i: int, lo: int, hi: int,
+                      primero: bool, postrero: bool) -> bool:
+    """Is this apparent reading excess window text rather than a reading?
+
+    Symmetric to "an unreached witness does not omit": **a witness that
+    CONTINUES does not thereby give that excess as a variant of the base's
+    last word**. Page-cited Eᵉ/Cᵉ include neighboring units; `trim_window`
+    needs TWO anchors, unavailable in a twenty-word poem. CollateX then
+    attaches all excess to the last base cell, reporting an entire next
+    sutta as a variant of *paṭhamaṃ*: 250 characters of Iti 2.
+
+    The boundary is **the last row shared by base and THIS witness**,
+    identified after two measurements. Not the base's last row: Iti 1
+    excess appears one earlier, followed by a matching next-unit heading.
+    Not the witness's last row: MN 1 continues past base silence, extending
+    coverage beyond the point where the witness deposits its excess.
+
+    Apply only at unit boundaries (`primero`/`postrero`): internal blocks
+    have witness text on both sides, where long spans may be genuine.
+    The omission rule uses the same caution for the same reason.
+
+    MEASURED THRESHOLD: across 54 units in four nikāyas and five Khuddaka
+    books, witness-reading/lemma length exceeds ten **at boundaries in
+    27 of 73 readings, internally in 43 of 7,032** —sixtyfold density—,
+    with a nearly empty gap below (three cases between sixfold and tenfold).
+    Place the threshold in that gap, minimizing decisions like the 0.30
+    witness gate. Also require ten absolute words, preventing rejection of
+    a three-word reading against a one-word lemma on ratio alone.
+
+    Declare exclusions as `palabras de sobra en el borde`, like all pruning:
+    removing apparatus entries does not conceal the finding.
+    """
+    if not ((primero and i == lo) or (postrero and i == hi)):
+        return False
+    nb, nl = len(base.split()), len(reading.split())
+    return nl > 10 and nl > EDGE_SURPLUS * nb
+
+
+#: PLAN-divisiones.md, phase 3. Same `censo_divisiones.py` threshold distinguishing
+#: division-truncated readings from added-word truncation, measured against
+#: harness `division_variante` (fabricated and actual MN 22 §234), where joining
+#: yields 0.909 and 0.95; versus actual added-word MN 22
+#: `cāhaṃ`/`vāhaṃ`+`bhikkhave`, where joining worsens 0.8 to 0.421:
+#: a wide separation between the categories.
+_ORPHAN_FUSION_THRESHOLD = 0.8
+
+
+
+#: A (revised Cᵉ-regression plan, 2026-11-26, phase 4; Jorge: «me parece que A es mejor»): per-witness
+#: correspondences before grouping.
+A_CORRESPONDENCES = True
+A_MAX = 3                     # base words and witness words in one stretch
+#: Stretches where A abstains (Jorge, 2026-11-26/27: «se puede dejar como excepción», «ampliar excepciones»),
+#: keyed by (witness, base words, witness words) wherever that stretch recurs. Each entry carries the unit
+#: where it was found and why. A missing file is an error: A without its exceptions loses readings.
+A_EXCEPTIONS_FILE = project_path('editorial', 'cotejo', 'excepciones-a.json')
+with open(A_EXCEPTIONS_FILE, encoding='utf-8') as _fh:
+    A_EXCEPTIONS = {(e['testigo'], e['base'], e['testigo_palabras']): e for e in json.load(_fh)}
+
+
+def _a_correspondences(rows: list, jb: int, witnesses: list, marcas, marcas_t, report: dict) -> None:
+    """Reread each witness on its own between its rows that match the base exactly, in stretches of 1..A_MAX
+    base words and 1..A_MAX witness words with no abbreviation mark inside, and move its words (same order,
+    same text) to the rows they demonstrably correspond to:
+      - a pair is one witness word and one base word with similarity ≥ `_ORPHAN_FUSION_THRESHOLD` (or the same
+        reading), mutually unique in the stretch;
+      - a one-word-against-one-word stretch between two exact anchors is a forced one-to-one correspondence;
+      - inside a stretch with pairs, a gap with base words and no witness words is an omission; a gap with
+        witness words, abstention;
+      - a crossing (unpaired base words in one gap and witness words in another, or pairs in reversed order)
+        leaves the inside undecided: the stretch becomes ONE row, each witness keeping its words in order;
+      - two witness words that together make one base word are one unit; one witness word covering two base
+        words, abstention;
+      - anything else: abstention, the table stays as the aligner left it, with the reason in the report.
+    No witness's text or word order changes: only which row each word falls in."""
+    if not A_CORRESPONDENCES:
+        return
+    n = len(rows)
+    bpos, k = [], 0                                    # base words before each row
+    for r in rows:
+        bpos.append(k)
+        k += len(str(r[jb]).split())
+    merges = []
+
+    def note(t, a, b, kind, **extra):
+        # the log is created on first use: an empty one in a report that `variantes` merges into `None`
+        # (the Mahāsaṅgīti collated apart, no report asked for) is a value, and `_report_total` needs a dict
+        report.setdefault('A: correspondencias', []).append(dict(t=t, filas=(a, b), base=' '.join(str(rows[x][jb]) for x in range(a, b + 1) if str(rows[x][jb]).strip()),
+                        testigo=' '.join(str(rows[x][j_of[t]]) for x in range(a, b + 1) if str(rows[x][j_of[t]]).strip()),
+                        decision=kind, **extra))
+        key = 'A: ' + kind.split(':')[0]
+        report[key] = report.get(key, 0) + 1
+
+    j_of = {t: j for j, t in enumerate(witnesses)}
+    for j, t in enumerate(witnesses):
+        if j == jb:
+            continue
+        anchors = [i for i in range(n) if str(rows[i][jb]).strip() and str(rows[i][j]).strip()
+                   and same_reading(str(rows[i][j]), str(rows[i][jb]))]
+        wpos, k = [], 0                                # witness words before each row
+        for r in rows:
+            wpos.append(k)
+            k += len(str(r[j]).split())
+        ms = set((marcas_t or {}).get(t) or ())
+        for x, y in zip(anchors, anchors[1:]):
+            a, b = x + 1, y - 1
+            if a > b:
+                continue
+            B = [(i, w) for i in range(a, b + 1) for w in str(rows[i][jb]).split()]
+            W = [w for i in range(a, b + 1) for w in rows[i][j].split()] if any(str(rows[i][j]).strip() for i in range(a, b + 1)) else []
+            if not B or not W:
+                continue
+            _k = (t, ' '.join(str(w) for _, w in B), ' '.join(str(w) for w in W))
+            if _k in A_EXCEPTIONS:
+                note(t, a, b, 'excepción: ' + A_EXCEPTIONS[_k]['motivo'])
+                continue
+            if len(B) > A_MAX or len(W) > A_MAX:
+                note(t, a, b, 'abstención: tramo largo')
+                continue
+            w0 = wpos[a]
+            if any(w0 < m < w0 + len(W) + 1 for m in ms) or any(bpos[a] < m <= bpos[b] + len(str(rows[b][jb]).split()) for m in (marcas or ())):
+                note(t, a, b, 'abstención: marca de abreviación en el tramo')
+                continue
+            if any(len(str(rows[i][jb]).split()) > 1 for i in range(a, b + 1)):
+                note(t, a, b, 'abstención: fila de base de varias palabras')
+                continue
+            # division and compound (`_merge`, the collation's rule, or the same letters, `same_reading`): two
+            # witness words that together make one base word are ONE unit; one witness word covering two base
+            # words falls in two rows: abstention (the collation and `_coherence` settle it)
+            def junta(x, y, w):
+                return _merge(str(x), str(y), str(w)) or same_reading(str(x) + str(y), str(w))
+            if any(junta(B[p][1], B[p + 1][1], w) for p in range(len(B) - 1) for w in W):
+                note(t, a, b, 'abstención: compuesto (una palabra del testigo por dos de la base)')
+                continue
+            units, q = [], 0
+            while q < len(W):
+                if q + 1 < len(W) and any(junta(W[q], W[q + 1], bw) for _, bw in B):
+                    units.append([W[q], W[q + 1]]); q += 2
+                else:
+                    units.append([W[q]]); q += 1
+            W = [Text(u) for u in units]
+            # pairs mutually unique by similarity
+            ok = [[(same_reading(str(w), str(bw)) or sequences.ratio(str(w), str(bw)) >= _ORPHAN_FUSION_THRESHOLD)
+                   for (_, bw) in B] for w in W]
+            pairs = []
+            for q, fila in enumerate(ok):
+                if sum(fila) == 1:
+                    p = fila.index(True)
+                    if sum(ok[q2][p] for q2 in range(len(W))) == 1:
+                        pairs.append((p, q))
+            pairs.sort(key=lambda pq: pq[1])
+            crossed = any(p2 < p1 for (p1, _), (p2, _) in zip(pairs, pairs[1:]))
+            # gaps between pairs
+            edges = [(-1, -1)] + pairs + [(len(B), len(W))]
+            gaps = [(list(range(p1 + 1, p2)), list(range(q1 + 1, q2))) for (p1, q1), (p2, q2) in zip(edges, edges[1:])]
+            if not crossed and pairs:
+                base_alone = [g for g, (gb, gw) in enumerate(gaps) if gb and not gw]
+                wit_alone = [g for g, (gb, gw) in enumerate(gaps) if gw and not gb]
+                crossed = bool(base_alone and wit_alone and min(base_alone) != min(wit_alone))
+            if crossed:
+                merges.append((a, b))
+                note(t, a, b, 'tramo: una correspondencia (interior ambiguo: orden o adición sin decidir)',
+                     parejas=[(str(B[p][1]), str(W[q])) for p, q in pairs])
+                continue
+            if not pairs and not (len(B) == 1 and len(W) == 1):
+                note(t, a, b, 'abstención: nada emparejado')
+                continue
+            assign = {p: [q] for p, q in pairs}
+            bad = None
+            for gb, gw in gaps:
+                if gw and len(gb) == 1 and len(gw) == 1 and len(B) == 1 and len(W) == 1:
+                    assign[gb[0]] = gw          # forced one-to-one: only when it is the whole stretch
+                elif gw:
+                    bad = 'abstención: palabras del testigo sin correspondencia uno a uno'
+                    break
+            if bad:
+                note(t, a, b, bad)
+                continue
+            new = {i: [] for i in range(a, b + 1)}
+            for p, qs in assign.items():
+                new[B[p][0]].extend(w for q in qs for w in W[q].split())
+            cells = {i: Text(new[i]) for i in range(a, b + 1)}
+            if all(str(cells[i]).split() == str(rows[i][j]).split() for i in range(a, b + 1)):
+                continue                                   # the table already said this
+            note(t, a, b, 'recolocado', parejas=[(str(B[p][1]), ' '.join(str(W[q]) for q in qs)) for p, qs in assign.items()])
+            for i in range(a, b + 1):
+                rows[i][j] = cells[i]
+    # join the rows of reorderings (back to front; overlapping stretches join into one)
+    merges.sort()
+    joined = []
+    for a, b in merges:
+        if joined and a <= joined[-1][1]:
+            joined[-1] = (joined[-1][0], max(b, joined[-1][1]))
+        else:
+            joined.append((a, b))
+    for a, b in reversed(joined):
+        row = [_tjoin(rows[x][c] for x in range(a, b + 1)) for c in range(len(witnesses))]
+        rows[a:b + 1] = [row]
+
+def _merge_orphans(rows: list, jb: int, witnesses: list) -> None:
+    """Merge an orphan row —without base reading— WITHIN a witness cell
+    into its neighbor —with base and witness readings— when their union
+    better explains the base word than the neighbor alone.
+
+    PLAN-divisiones.md's "truncated variants": CollateX aligns half a
+    witness reading to a base word, leaving its other half in a baseless
+    column discarded by `_collate` (`if not base: continue`). Only half
+    prints. Motivating case: MN 22 §234, Eᵉ `anekapariyāyena hāvuso`
+    for base `anekapariyāyenāvuso`; previously only `anekapariyāyena` printed.
+
+    **Require a nonempty neighbor**. Empty neighbors are `om.` or page-window
+    boundaries, outside this phase; merging would invent a reading from silence.
+
+    Mutate `rows` in place BEFORE `_collate` reads any row, so `ultimo`,
+    `discrepan`, `_bound` and misalignment filters see the complete reading
+    without fusion-specific handling. Empty the witness's orphan cell,
+    preventing subsequent double counting as added words.
+    """
+    n = len(rows)
+    for j, t in enumerate(witnesses):
+        if t == SIGLUM[BASE]:
+            continue
+        for i in range(n):
+            if rows[i][jb] or not rows[i][j]:
+                continue                        # not an orphan for this witness
+            orphan = rows[i][j]
+            for vecina, side in ((i - 1, 'antes'), (i + 1, 'despues')):
+                if not (0 <= vecina < n):
+                    continue
+                base_neighboring, reading = rows[vecina][jb], rows[vecina][j]
+                if not base_neighboring or not reading:
+                    continue                    # neighbor is silent or is the base
+                joined = (_tjoin((reading, orphan)) if side == 'antes'
+                          else _tjoin((orphan, reading)))
+                glued = elementary.remove(base_neighboring, ' ')
+                r_only = sequences.ratio(elementary.remove(reading, ' '), glued)
+                r_joined = sequences.ratio(elementary.remove(joined, ' '), glued)
+                if r_joined >= _ORPHAN_FUSION_THRESHOLD and r_joined > r_only:
+                    rows[vecina][j] = joined
+                    rows[i][j] = ''
+                    break
+
+
+def base_marks(t: str) -> set:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.base_marks(sys.modules[__name__], t)
+    return base_marks_py(t)
+
+
+def base_marks_py(t: str) -> set:
+    """BASE abbreviation-mark positions in collation words.
+
+    For each mark, return the zero-based index of its following base word
+    in `_for_collation(t)`. Read before that function removes marks, as
+    `abbreviate_after` does for witnesses. One wordwise pass; the phase 1
+    PLAN-collate-norma.md census repeatedly processed whole prefixes and
+    verified positions of 10,785 marks.
+    """
+    out, count = set(), 0
+    for tok in _PUNCTUATION.sub(' ', t or '').split():
+        for m in _PEYYALA.finditer(tok):
+            out.add(count + len(_for_collation(tok[:m.start()]).split()))
+        count += len(_for_collation(tok).split())
+    return out
+
+
+#: PLAN-collate-norma.md, phase 3. Baseless CollateX material is an addition
+#: only if it is none of phase 1's three observed categories:
+#: boundary text, a base-abbreviated passage,
+#: or part of a split replacement.
+EDGE_ANCHOR = 3         # consecutive witness words agreeing with base
+NEAR_MARK = 5      # base-mark proximity within which witness material
+                        # belongs to phase 4, not an addition
+ZONE_IN_FULL = 40         # preceding base words inspected for repeated
+                          # context (phase 4)
+TRANSPOSED_NEIGHBORHOOD = 3  # neighboring rows checked for witness silence matching
+                          # its supplied text, indicating transposition
+#: Silence forming half a reordering is not printed `omits`
+#: (`_split_order`). Switch permits measurement with and without the rule.
+SPLIT_ORDER = True
+#: Maximum words between silence and witness-supplied text.
+SPLIT_ORDER_WORDS = 5
+
+
+def _edge_anchors(rows: list, jb: int, j: int) -> tuple:
+    """First row of the first `EDGE_ANCHOR`-word uninterrupted witness/base
+    agreement run, and last row of the last run.
+
+    These bound additions' windows; `juntos` is insufficient. MN 147's
+    neighboring unit ends with base-opening `evaṃ`, placing a false single-word
+    reunion inside `juntos` before the real unit starts. Three consecutive
+    agreeing words require the unit itself."""
+    def search(order):
+        run, inicio = 0, None
+        for i in order:
+            f = rows[i]
+            if not f[jb]:
+                if f[j]:
+                    run, inicio = 0, None
+                continue
+            if f[j] == f[jb]:
+                inicio = i if inicio is None else inicio
+                run += len(f[jb].split())
+                if run >= EDGE_ANCHOR:
+                    return inicio
+            else:
+                run, inicio = 0, None
+        return None
+    return search(range(len(rows))), search(range(len(rows) - 1, -1, -1))
+
+
+#: Phase 4b, PLAN-collate-norma.md: resolve phase 4's isolated case through
+#: preceding context. Calibrated on 62 fabricated cases with known locations
+#: (`calidad-aparato/aislados.py --fabricadas`): margin 2 recovers 46 with no wrong
+#: locations; 1.5 introduces three errors. EXACT word comparison:
+#: `abugida` recovered 41 with the same zero errors. Long context distinguishes
+#: locations, not phonological similarity, as already observed in `align`.
+CONTEXT_IN_FULL = 10   # base words ending at the mark
+AHEAD_IN_FULL = 16    # witness words preceding each occurrence
+GAP_IN_FULL = 0.5     # extra-word cost on either side
+MARGIN_IN_FULL = 2.0    # required best-versus-second score margin
+BACK_IN_FULL = 30      # additional base words read before the search region
+
+
+#: Witness mark preserved as a word through collation preparation
+#: (`_for_collation`, `_join_divisions`): without numeral letters or punctuation,
+#: using `q`, absent from Pāli.
+_SENTINEL = 'qpeyyalaq'
+
+
+def text_with_marks(t: str, base_txt: str, otras=None) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.text_with_marks(sys.modules[__name__], t, base_txt, otras)
+    return text_with_marks_py(t, base_txt, otras)
+
+
+def text_with_marks_py(t: str, base_txt: str, otras=None) -> list:
+    """Witness words in collation form, retaining abbreviation marks as
+    `_SENTINEL`. Allows checking that `in full` does not abbreviate,
+    since ordinary collation removes marks.
+
+    **Join printed elision as in collation** (`PRINTED_ELISION`, 2026-10-31):
+    previously `tatr’ amhi` remained two words here versus one in collation,
+    breaking wordwise `in full` and `inserts …pe…` checks. `otras` contains
+    other editions' unit words (`canonical_sandhi`), as in `variantes`;
+    without it, use base only."""
+    elision = _ELISIONS.get(t, frozenset()) if PRINTED_ELISION and t else frozenset()
+    if elision and otras is None:
+        otras = {canonical_sandhi(w) for w in _for_collation(base_txt).split()}
+    t = _PEYYALA.sub(f' {_SENTINEL} ', _PUNCTUATION.sub(' ', t or ''))
+    return _join_divisions_py(base_txt, _for_collation(t), {}, elision,
+                           otras or frozenset()).split()
+
+
+class _WithMarks:
+    """Marked witness text, normalized ONCE, with each word's start.
+    Both `in full` checks jump via this index rather than repeatedly
+    scanning and renormalizing full text (formerly 6–8 % of `tex.py`
+    time in DN 1 and DN 34)."""
+
+    def __init__(self, words: list):
+        self.c = [w if w == _SENTINEL else canonical_sandhi(w) for w in words]
+        self.donde = {}
+        for i, w in enumerate(self.c):
+            self.donde.setdefault(w, []).append(i)
+
+
+def _written_without_mark(words, anchor: list, passage: list) -> bool:
+    """Does the witness write pre-mark context followed by the whole passage,
+    without its own mark internally or immediately afterward? This is
+    `in full`'s claim (Jackson: no abbreviation there). Manual phase 4b
+    review found DN 9 Sᵉ `…kho poṭṭhapāda mayā …pe… neva hoti` passing
+    because collation ignores marks; phase 4 bounded this at 6 of 67."""
+    if not isinstance(words, _WithMarks):
+        words = _WithMarks(words)
+    c = words.c
+    pas = [canonical_sandhi(w) for w in passage]
+    n = len(anchor)
+    for i in (words.donde.get(anchor[0], ()) if anchor else ()):
+        if c[i:i + n] != anchor:
+            continue
+        j = i + n
+        for w in pas:
+            if j >= len(c) or c[j] != w:
+                break                   # a mark or a different word
+            j += 1
+        else:
+            if j >= len(c) or c[j] != _SENTINEL:
+                return True
+    return False
+
+
+SIDE_AT_SITE = 6   # witness words on either side of the passage start
+
+
+def _without_mark_at_site(words, previous: list, passage: list,
+                        siguiente: list) -> bool:
+    """Does this witness avoid abbreviation AT THIS LOCATION? In marked
+    text, seek pre-passage context, passage opening, and for short passages
+    following context, skipping marks. Accept an occurrence with no mark
+    between preceding context and passage end. Unlike global
+    `_written_without_mark`, this checks locally: formula `kho poṭṭhapāda mayā`
+    may be unmarked elsewhere while followed by `…pe…` here (DN 9, Sᵉ)."""
+    before = previous[-SIDE_AT_SITE:]
+    seq = before + passage[:SIDE_AT_SITE]
+    if len(passage) <= SIDE_AT_SITE:
+        seq += siguiente[:1]
+    c = [canonical_sandhi(w) for w in seq]
+    if not isinstance(words, _WithMarks):
+        words = _WithMarks(words)
+    t = words.c
+    for i in (words.donde.get(c[0], ()) if c else ()):
+        j, q, mark = i, 0, False
+        while q < len(c) and j < len(t):
+            if t[j] == _SENTINEL:
+                if q == 0:
+                    break
+                if q >= len(before):
+                    mark = True
+                j += 1
+                continue
+            if t[j] != c[q]:
+                break
+            q += 1
+            j += 1
+        if q == len(c) and not mark:
+            return True
+    return False
+
+
+def _ahead_similarity(base: list, witness: list) -> float:
+    """Base words reproduced by `witness`, aligned backward from the end:
+    consume the whole base against any witness suffix; extra words on
+    either side cost `GAP_IN_FULL`. Canonical equality."""
+    a, b = base[::-1], witness[::-1]
+    n, m = len(a), len(b)
+    less = float('-inf')
+    dp = [[less] * (m + 1) for _ in range(n + 1)]
+    dp[0][0] = 0.0
+    for i in range(n + 1):
+        for j in range(m + 1):
+            v = dp[i][j]
+            if v == less:
+                continue
+            if i < n and j < m:
+                dp[i + 1][j + 1] = max(dp[i + 1][j + 1],
+                                       v + (1.0 if a[i] == b[j] else 0.0))
+            if i < n:
+                dp[i + 1][j] = max(dp[i + 1][j], v - GAP_IN_FULL)
+            if j < m:
+                dp[i][j + 1] = max(dp[i][j + 1], v - GAP_IN_FULL)
+    return max(dp[n])
+
+
+def _occurrence_by_context(rows: list, jb: int, j: int, k: int, b: int,
+                            shift: int, c_anchor: list):
+    """Witness text after the occurrence of pre-mark words best reproducing
+    long base context, or `None` if unknown.
+
+    Search phase 4's region, from `ZONE_IN_FULL` base words before the mark
+    through group `b`'s end. A sole occurrence wins; with several, require
+    `MARGIN_IN_FULL` over second best. Return consecutive witness words
+    from there through the group's end: the passage.
+    """
+    base, witness, zone, en = [], [], [], shift
+    for x in range(b + 1):
+        if en >= k - ZONE_IN_FULL - BACK_IN_FULL:
+            for w in rows[x][j].split():
+                witness.append(w)
+                zone.append(x <= b and en >= k - ZONE_IN_FULL)
+        if rows[x][jb]:
+            for w in rows[x][jb].split():
+                if k - CONTEXT_IN_FULL <= en < k:
+                    base.append(canonical_sandhi(w))
+                en += 1
+    c = [canonical_sandhi(w) for w in witness]
+    n = len(c_anchor)
+    fines = [i + n for i in range(len(c) - n + 1)
+             if c[i:i + n] == c_anchor and zone[i]]
+    if not fines:
+        return None
+    if len(fines) > 1:
+        pts = sorted(((_ahead_similarity(base, c[max(0, f - AHEAD_IN_FULL):f]), f)
+                      for f in fines), reverse=True)
+        if pts[0][0] - pts[1][0] < MARGIN_IN_FULL:
+            return None
+        end = pts[0][1]
+    else:
+        end = fines[0]
+    if not witness[end:]:
+        return None
+    return witness[end:], witness[max(0, end - SIDE_AT_SITE):end]
+
+
+def _split_order(rows: list, jb: int, witnesses: list) -> dict:
+    """Silences forming half a reordering: `{id(row): {siglum}}`.
+
+    VRI `khemo maggo`, Thai `maggo khemo` (MN 19): CollateX matches one
+    word and splits the other into a baseless witness column and a
+    witnessless base column. The former was already suppressed by
+    `_additions`, counted as `añadido que el testigo calla al lado` or left
+    beside silence; the latter printed `omits` although present one row
+    earlier. `verdad.py` measured the converse: adjacent swaps become
+    omission plus insertion, 0 of 17 recognized by `transposed`.
+
+    Recognize in CollateX's own table, without another aligner: witness
+    silence plus a baseless row group within `SPLIT_ORDER_WORDS`
+    words containing **exactly identical letters** (`canonical_sandhi`,
+    ignoring spaces).
+
+    **Measure word distance, not row distance.** The first version used
+    three rows, like `_additions`, erasing genuine omissions in fabricated
+    truth (`calidad-aparato/medir_orden.py`): one row may combine a whole
+    agreement span, making an omitted word here and its counterpart moved
+    twenty-five words later "two rows apart".
+
+    **Exact letters, not containment.** Corpus census
+    (`calidad-aparato/censo_orden.py`, 2,768 units, 60 rowwise inspections):
+    exact equality gave 39 of 40 reorderings plus one uncertain case;
+    mere containment in longer text gave 9 of 20, the rest different
+    division, reading, or failed pairing.
+
+    Each witness fragment justifies ONE nearest silence: if the base has
+    `ca` twice and the witness one extra, only one moved; the other remains
+    an omission.
+    """
+    def letters(txt):
+        return ''.join(canonical_sandhi(w) for w in txt.split())
+
+    sb, excluded = SIGLUM[BASE], {}
+    for j, t in enumerate(witnesses):
+        if t == sb:
+            continue
+        groups, i = [], 0
+        while i < len(rows):
+            if not rows[i][jb] and rows[i][j]:
+                a = i
+                while i + 1 < len(rows) and not rows[i + 1][jb]:
+                    i += 1
+                groups.append((a, i, letters(' '.join(
+                    rows[x][j] for x in range(a, i + 1) if rows[x][j]))))
+            i += 1
+        if not groups:
+            continue
+        pairs = []
+        for r, f in enumerate(rows):
+            if not f[jb] or f[j]:
+                continue
+            lemma = letters(f[jb])
+            for g, (a, b, lt) in enumerate(groups):
+                if not lemma or lt != lemma:
+                    continue
+                # distance in WORDS: rows combine whole agreement spans,
+                # so "three rows away" may mean twenty-five words
+                entre = sum(max(len(rows[x][jb].split()), len(rows[x][j].split()))
+                            for x in (range(b + 1, r) if r > b else range(r + 1, a)))
+                if entre <= SPLIT_ORDER_WORDS:
+                    pairs.append((entre, r, g))
+        used_r, used_g = set(), set()
+        for _, r, g in sorted(pairs):
+            if r in used_r or g in used_g:
+                continue
+            used_r.add(r)
+            used_g.add(g)
+            excluded.setdefault(id(rows[r]), set()).add(t)
+    return excluded
+
+
+#: **Text beside the witness's own silence** («clase b», decision P2 withdrawn by Jorge,
+#: 2026-11-22: «no»; docs/planes/PLAN-consulta-informe.md, phase 5). CollateX leaves the
+#: witness's word in a column without base next to the base words it gives as silent: the
+#: XML said the witness omits them while it prints a word there (Vin VII.47: base
+#: `paripphositvā pariphositvā`, PTS `parippositvā`, «Eᵉ omits» twice). When that text resembles
+#: the silent base words as much as an orphan must to be fused (`_ORPHAN_FUSION_THRESHOLD`),
+#: it becomes the witness's reading of them; otherwise no reading is invented and the silence
+#: is not printed either (`_class_b`). Window edges are left alone, as in `_additions`.
+CLASS_B = True
+
+
+def _class_b(rows: list, jb: int, witnesses: list, split_order: dict, primero: bool,
+             postrero: bool, report: dict) -> dict:
+    """`CLASS_B`: `{id(row): {siglum}}`, the silences not to print; mutates `rows` for the
+    text that becomes a reading. After `_split_order` (equal letters are a reordering)."""
+    out = {}
+    if not CLASS_B:
+        return out
+    n = len(rows)
+    for j, t in enumerate(witnesses):
+        if t == SIGLUM[BASE]:
+            continue
+        desde, hasta = _edge_anchors(rows, jb, j)
+        if desde is None:
+            continue
+        i = 0
+        while i < n:
+            if rows[i][jb]:
+                i += 1
+                continue
+            a = i
+            while i + 1 < n and not rows[i + 1][jb]:
+                i += 1
+            b = i
+            i += 1
+            if (primero and a < desde) or (postrero and b > hasta):
+                continue
+            text = _tjoin(rows[x][j] for x in range(a, b + 1))
+            if not str(text).strip():
+                continue
+            cands = [v for v in (a - 1, b + 1) if 0 <= v < n and rows[v][jb] and not rows[v][j]
+                     and t not in split_order.get(id(rows[v]), ())]
+            if not cands:
+                continue
+            glued = elementary.remove(str(text), ' ')
+            score, best = max((sequences.ratio(glued, elementary.remove(rows[v][jb], ' ')), v)
+                              for v in cands)
+            if score >= _ORPHAN_FUSION_THRESHOLD:
+                rows[best][j] = text
+                for x in range(a, b + 1):
+                    rows[x][j] = ''
+                report['añadido junto a un silencio: unido como lectura'] = \
+                    report.get('añadido junto a un silencio: unido como lectura', 0) + 1
+            else:
+                for v in cands:
+                    out.setdefault(id(rows[v]), set()).add(t)
+    return out
+
+
+def _additions(rows: list, jb: int, witnesses: list, shift: int,
+               primero: bool, postrero: bool, marcas: set, report: dict,
+               con_marcas=None) -> tuple:
+    """Attach witness additions to the preceding base row as `Y X` (N18),
+    returning addition cells: `{(id(row), siglum)}`.
+
+    Previously discarded baseless CollateX material (`if not base: continue`)
+    is classified as in the phase 1 census:
+
+    - **Window boundary**: before first or after last agreement run
+      (`_edge_anchors`), in outermost blocks only. Discard as another unit.
+    - **Exactly at a base mark**: witness supplies the full abbreviated
+      passage (N16, phase 4). Attach like an addition but mark separately
+      (`completas`) for `in full` printing.
+    - **Near a mark but not at it**: fragments CollateX displaced a few
+      words (control observed one and five). Count without printing:
+      passage identity is unknown.
+    - **Beside same-witness silence**: half a split replacement (DN 4
+      pattern). Not an addition; repair is question P2. Count, do not print.
+    - **Everything else is an addition**, attached to the preceding base row.
+
+    **Text omitted by the witness a few rows away** is transposition,
+    likewise counted without printing.
+
+    If the preceding row groups words, split to attach only to its last
+    word, provided all witnesses agree exactly with base; other splitting
+    would shift their entries.
+
+    Identify rows by object, not index: splitting shifts later indices;
+    `_collate` traverses the already split rows.
+    """
+    sb = SIGLUM[BASE]
+    añadidas, completas = set(), set()
+    for j, t in enumerate(witnesses):
+        if t == sb:
+            continue
+        desde, hasta = _edge_anchors(rows, jb, j)
+        groups, i = [], 0
+        while i < len(rows):
+            if not rows[i][jb]:
+                a = i
+                while i + 1 < len(rows) and not rows[i + 1][jb]:
+                    i += 1
+                if any(rows[x][j] for x in range(a, i + 1)):
+                    groups.append((a, i))
+            i += 1
+        k_de, position = [], shift
+        for f in rows:
+            k_de.append(position)
+            if f[jb]:
+                position += len(f[jb].split())
+        for a, b in reversed(groups):          # backwards: splitting does not
+            if desde is None or (primero and a < desde) \
+                    or (postrero and b > hasta):  # shift pending groups
+                continue                        # window boundary
+            if not any(rows[x][j] for x in range(a, b + 1)):
+                continue                        # already included in a complete passage
+            k = k_de[a]
+            p, q = a - 1, b + 1
+            # **Exactly at the base mark** (N16, phase 4): witness supplies the
+            # abbreviated passage. Attach to the marked word —VRI attaches marks
+            # to preceding words— only if witness and base agree there.
+            # A different preceding reading leaves its end/passage start ambiguous:
+            # count without printing.
+            en_marca = k in marcas
+            if en_marca and (p < 0 or rows[p][j] != rows[p][jb]):
+                report['en la marca, con otra lectura delante'] = \
+                    report.get('en la marca, con otra lectura delante', 0) + 1
+                continue
+            if not en_marca and any(abs(k - m) <= NEAR_MARK for m in marcas):
+                report['añadido junto a la marca de la base'] = \
+                    report.get('añadido junto a la marca de la base', 0) + 1
+                continue
+            if p < 0:
+                report['añadido sin palabra delante'] = \
+                    report.get('añadido sin palabra delante', 0) + 1
+                continue
+            if not rows[p][j] or (q < len(rows) and not rows[q][j]):
+                report['añadido junto a un silencio'] = \
+                    report.get('añadido junto a un silencio', 0) + 1
+                continue
+            text = _tjoin(rows[x][j] for x in range(a, b + 1))
+            # Text supplied here but omitted a few rows away is not an addition:
+            # the same word reordered (DN 11, Sᵉ `kevaṭṭa so` for `so kevaṭṭa`).
+            # Attaching it would print both `inserts` and
+            # `omits` for one word.
+            calladas = set()
+            for r in (*range(max(0, a - 1 - TRANSPOSED_NEIGHBORHOOD), a),
+                      *range(b + 1, min(len(rows), b + 2 + TRANSPOSED_NEIGHBORHOOD))):
+                if rows[r][jb] and not rows[r][j]:
+                    calladas |= {canonical_sandhi(w) for w in rows[r][jb].split()}
+            if not en_marca and calladas & {canonical_sandhi(w) for w in text.split()}:
+                report['añadido que el testigo calla al lado'] = \
+                    report.get('añadido que el testigo calla al lado', 0) + 1
+                continue
+            # **Full passages may begin BEFORE the marked word** (phase 4; reviewer
+            # contradicted 27 %). A repeated word —`vedanaṃ … vedanaṃ vedanāya…`,
+            # MN 44— may align to its repetition in CollateX, leaving preceding
+            # text baseless immediately before it. The witness reading
+            # then consists of its continuous preceding text,
+            # matched word and following text.
+            sin_partir = False
+            if en_marca:
+                # **Do not trust which repetition CollateX matched to the marked word**
+                # (Jorge, 2026-10-09, option b). Read CONTINUOUS witness text in the
+                # region —preceding row, baseless pre-mark text, marked word—
+                # and search the two words immediately before the base mark.
+                # If unique, the passage is subsequent witness text,
+                # exactly the model's claim.
+                # If absent or repeated, the mark's witness location
+                # remains unknown:
+                # do not print.
+                r = p - 1
+                while r >= 0 and not rows[r][jb]:
+                    r -= 1
+                previas = [x for x in range(r + 1, p) if rows[x][j]]
+                before = _tjoin(rows[x][j] for x in previas)
+                ahead = rows[r][j].split()[-1:] if r >= 0 and rows[r][j] else []
+                followed = ahead + before.split() + rows[p][j].split()
+                base_words = rows[p][jb].split()
+                anchor = (base_words[-2:] if len(base_words) > 1 else
+                         (rows[r][jb].split()[-1:] if r >= 0 else []) + base_words)
+                c_anchor = [canonical_sandhi(w) for w in anchor]
+                c_segment = [canonical_sandhi(w) for w in followed]
+                n_a = len(c_anchor)
+                where = [i for i in range(len(c_segment) - n_a + 1)
+                         if c_segment[i:i + n_a] == c_anchor]
+                # …unique **throughout the region**, not only adjacent to the mark:
+                # countdowns (DN 22, `pañca vassāni` … `cattāri vassāni`) repeat
+                # the preceding context within the passage; the first occurrence
+                # lies in another row. Inspect witness text from `ZONE_IN_FULL`
+                # base words before the mark through its written end;
+                # multiple occurrences leave identity unknown,
+                # so do not print.
+                zone, en = [], shift
+                for x in range(b + 1):          # calculate positions as needed:
+                    if en >= k - ZONE_IN_FULL:  # splitting rows invalidates `k_de`
+                        zone += [canonical_sandhi(w) for w in rows[x][j].split()]
+                    if rows[x][jb]:
+                        en += len(rows[x][jb].split())
+                times = sum(1 for i in range(len(zone) - n_a + 1)
+                            if zone[i:i + n_a] == c_anchor)
+                elegido = None
+                if len(where) != 1 or times > 1:
+                    # Phase 4b: decide using LONG preceding context.
+                    elegido = _occurrence_by_context(rows, jb, j, k, b,
+                                                      shift, c_anchor)
+                    if elegido is None:
+                        report['in full con sitio ambiguo'] = \
+                            report.get('in full con sitio ambiguo', 0) + 1
+                        continue
+                    report['in full situado por el contexto'] = \
+                        report.get('in full situado por el contexto', 0) + 1
+                    text = Text(elegido[0])
+                    previous = elegido[1]
+                    sobra = 0
+                else:
+                    text = Text(followed[where[0] + n_a:] + text.split())
+                    sobra = where[0] - len(ahead)
+                    previous = ([w for x in range(max(0, r - 8), max(0, r))
+                               for w in rows[x][j].split()]
+                              + (rows[r][j].split()[:-1] if r >= 0 else [])
+                              + followed[:where[0] + n_a])
+                if sobra > 0:
+                    report['texto delante de un in full, sin imprimir'] = \
+                        report.get('texto delante de un in full, sin imprimir',
+                                    0) + sobra
+                # **The witness must not abbreviate here either**: marked text must
+                # contain preceding context followed by the complete unmarked passage.
+                siguiente = next((rows[x][j].split() for x in range(b + 1, len(rows))
+                                  if rows[x][j]), [])
+                if con_marcas is None or not _written_without_mark(
+                        con_marcas(t), c_anchor, text.split()) \
+                        or not _without_mark_at_site(con_marcas(t), previous,
+                                                   text.split(), siguiente):
+                    report['in full donde el testigo también abrevia'] = \
+                        report.get('in full donde el testigo también abrevia',
+                                    0) + 1
+                    continue
+                for x in previas:
+                    rows[x][j] = ''
+                rows[p][j] = rows[p][jb]
+                # preceding text already distributed: exclude from reading, but
+                # prevent row splitting (not all witnesses share the junction)
+                sin_partir = bool(previas)
+            n = len(rows[p][jb].split())
+            # Split only when ALL agree with base: identical word counts with
+            # different readings cannot establish correspondence
+            # (MN 27, Eᵉ `saṅgho ti` for `bhagavato sāvakasaṅghoti`
+            # was incorrectly split into `saṅgho` | `ti`).
+            if n > 1 and not sin_partir and all(c == rows[p][jb] for c in rows[p]):
+                head = [Text(c.split()[:-1]) for c in rows[p]]
+                tail = [Text(c.split()[-1:]) for c in rows[p]]
+                rows[p:p + 1] = [head, tail]
+                a, b, p = a + 1, b + 1, p + 1
+            rows[p][j] = _tjoin((rows[p][j], text))
+            for x in range(a, b + 1):
+                rows[x][j] = ''
+            añadidas.add((id(rows[p]), t))
+            if en_marca:
+                completas.add((id(rows[p]), t))
+                report['escrito entero donde la base abrevia'] = \
+                    report.get('escrito entero donde la base abrevia', 0) + 1
+            else:
+                report['adiciones'] = report.get('adiciones', 0) + 1
+    return añadidas, completas
+
+
+def witness_marks(raw: str, base_txt: str, preparado: str) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.witness_marks(sys.modules[__name__], raw, base_txt, preparado)
+    return witness_marks_py(raw, base_txt, preparado)
+
+
+def witness_marks_py(raw: str, base_txt: str, preparado: str) -> list:
+    """Witness abbreviation marks in ITS OWN collation words (`preparado`):
+    `m` locates a mark between words `m-1` and `m`.
+
+    Direct `inserts …pe…` evidence —the witness's printed mark and preceding
+    word— bypasses colony and expansion, which estimate extent and may
+    overreach. Marked text (`text_with_marks`) and collation text share
+    normalization; if wordwise agreement still fails (trimmed windows,
+    mark-blocked junctions), match content and exclude marks whose preceding
+    word cannot be matched, making no claim about them."""
+    sin, position = [], []
+    for w in text_with_marks_py(raw, base_txt):
+        if w == _SENTINEL:
+            if sin and (not position or position[-1] != len(sin)):
+                position.append(len(sin))
+        else:
+            sin.append(w)
+    rec = preparado.split()
+    if not position or not rec:
+        return []
+    if sin == rec:
+        return position
+    a_rec = {}
+    for a, b, n in sequences.blocks(sin, rec):
+        for k in range(n):
+            a_rec[a + k] = b + k
+    return sorted({a_rec[m - 1] + 1 for m in position if m - 1 in a_rec})
+
+
+# **Database-braced PTS words are not attributed to the edition**
+# (Jorge, 2026-10-11: "must be verifiable against a scan… treat them as absent";
+# see `pts._BRACE`). Braces contain corrected forms replacing printed forms,
+# absent from the database. Keep words in collated text —removing them would
+# falsely report "Eᵉ omits" where print contains text—, but count
+# rather than print PTS readings containing them.
+#
+# **Since 2026-11-02, braces ARE readings** (Jorge: "all braces contain valid readings
+# to consider"): GRETIL Vinaya braces include official PTS errata (Pruitt, VinCorr:
+# 176 corrections already braced); the earlier rule suppressed those readings.
+# `LLAVES_SON_LECTURA = False` restores the 2026-10-11 rule.
+BRACES_ARE_READING = True
+WITHOUT_BRACES = 'pts·sin llaves'       # in `sheets`: pages without those words
+BETWEEN_BRACES = 'lecturas de la PTS con una palabra entre llaves, no afirmadas'
+
+
+def witness_braces(sheets_e: list, hojas_sin: list, preparado: str) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.witness_braces(sys.modules[__name__], sheets_e, hojas_sin, preparado)
+    return witness_braces_py(sheets_e, hojas_sin, preparado)
+
+
+def witness_braces_py(sheets_e: list, hojas_sin: list, preparado: str) -> list:
+    """For each PTS collation word, whether it originates in database braces.
+    Match by content, not counts, as in `witness_pages`.
+
+    Each page exists with and without braced words. Differences originate
+    in braces, including partly braced words (`{pubbe-}nivāso`). Match that
+    list against collation text; unmatched junction words count as braced
+    if any word occupying their gap was braced."""
+    rec = preparado.split()
+    if not sheets_e or not hojas_sin or not rec:
+        return [False] * len(rec)
+    # **By position when both lists correspond** (2026-10-31): PTS Jātaka arrives as verse
+    # pieces, several sharing a page (`Ja V 92`). Reference matching compared every piece
+    # with the page's LAST piece; Ja 519 falsely marked 327/493 unbraced words as braced,
+    # suppressing readings. With unique pages, behavior is unchanged.
+    if [r for r, _ in sheets_e] == [r for r, _ in hojas_sin]:
+        pairs = [(t, s) for (_, t), (_, s) in zip(sheets_e, hojas_sin)]
+    else:
+        sin = dict(hojas_sin)
+        pairs = [(t, sin.get(r, t)) for r, t in sheets_e]
+    pal, mark = [], []
+    for text, texto_sin in pairs:
+        con = _for_collation(text).split()
+        rest = _for_collation(texto_sin).split()
+        m = [True] * len(con)
+        for a, b, n in sequences.blocks(con, rest):
+            for k in range(n):
+                m[a + k] = False
+        pal.extend(con)
+        mark.extend(m)
+    out = [False] * len(rec)
+    if not any(mark):
+        return out
+    for op, a0, a1, b0, b1 in sequences.opcodes(pal, rec):
+        if op == 'equal':
+            out[b0:b1] = mark[a0:a1]
+        elif op == 'replace' and any(mark[a0:a1]):
+            out[b0:b1] = [True] * (b1 - b0)
+    return out
+
+
+def witness_pages(sheets_e: list, preparado: str) -> list:
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.witness_pages(sys.modules[__name__], sheets_e, preparado)
+    return witness_pages_py(sheets_e, preparado)
+
+
+def witness_pages_py(sheets_e: list, preparado: str) -> list:
+    """Source page for every page-cited witness collation word: one citation
+    (`mn-1:136`) per `preparado` word, or `None`.
+
+    Witness text combines pages (`texts`), followed by whole-window
+    normalization, junctions (`_join_divisions`) and trimming. Do not count:
+    pass each page through `_for_collation` and match content against
+    collation text. Unmatched words —junctions, normalization joining across
+    pages— inherit the last matched word's page, lying between words of
+    known provenance."""
+    pal, pag = [], []
+    for ref, text in sheets_e or ():
+        w = _for_collation(text).split()
+        pal.extend(w)
+        pag.extend([ref] * len(w))
+    rec = preparado.split()
+    if not pal or not rec:
+        return []
+    out = [None] * len(rec)
+    for a, b, n in sequences.blocks(pal, rec):
+        for k in range(n):
+            out[b + k] = pag[a + k]
+    ultima = None
+    for k, x in enumerate(out):
+        if x is None:
+            out[k] = ultima
+        else:
+            ultima = x
+    return out
+
+
+def _rows_of(rows: list, j: int) -> list:
+    """Row containing each word of witness `j`, in order."""
+    return [i for i, f in enumerate(rows) for _ in f[j].split()]
+
+
+def _part(rows: list, jb: int, fa: list, k: int, untouchable: set,
+           marcas: list):
+    """Split row `fa` after its first `k` words, inserting their new row
+    before it. Return that row, or `None` if unsplittable: additions,
+    `in full`, or any witness/base disagreement prevent identifying cell
+    boundaries. Transfer recorded marks (`[siglum, column, row, preceding
+    cell words]`) to their corresponding half."""
+    if id(fa) in untouchable or any(c and c != fa[jb] for c in fa) \
+            or not 0 < k < len(fa[jb].split()):
+        return None
+    ahead = [Text(c.split()[:k]) for c in fa]
+    for q in range(len(fa)):
+        fa[q] = Text(fa[q].split()[k:])
+    rows.insert(next(i for i, g in enumerate(rows) if g is fa), ahead)
+    for e in marcas:
+        if e[2] is fa and ahead[e[1]]:
+            if e[3] <= k:
+                e[2] = ahead
+            else:
+                e[3] -= k
+    return ahead
+
+
+def _pull(rows: list, jb: int, e: list, untouchable: set, marcas: list) -> None:
+    """Join words left by the aligner before a witness mark to preceding
+    printed witness text (`e`, updated).
+
+    Witness `… dīghaṃ assasāmīti pajānāti …pe…`, base formula repeated four
+    times: the aligner matches `dīghaṃ` to repetition two, `assasāmīti` to
+    three, `pajānāti` to four, displacing the mark eighteen words (MN 10,
+    §107). Keep continuous pre-mark witness text continuous: move each
+    isolated word to the START of silence following printed text, only
+    if base text agrees exactly there. Preserve the same matches, moving
+    the whole gap after them as the mark indicates. Split rows with
+    additional base words (`_part`)."""
+    j = e[1]
+
+    def num(f):
+        return next(i for i, g in enumerate(rows) if g is f)
+    r = num(e[2])
+    con = [i for i in range(r + 1) if rows[i][j]]
+    islands = []
+    while len(con) >= 2 and len(islands) < _ISLANDS:
+        p, x = con[-2], con[-1]
+        if not any(rows[i][jb] and not rows[i][j] for i in range(p + 1, x)):
+            break
+        islands.append(rows[x])
+        con.pop()
+    for fx in reversed(islands):
+        x = num(fx)
+        if fx[jb] != fx[j]:
+            continue                    # not a match: do not move
+        p = max((i for i in range(x) if rows[i][j]), default=-1)
+        a = next((i for i in range(p + 1, x) if rows[i][jb] and not rows[i][j]),
+                 None)
+        if a is None:
+            continue
+        fa, island = rows[a], fx[j].split()
+        pb = fa[jb].split()
+        if pb[:len(island)] != island:
+            continue
+        if len(pb) > len(island):
+            fa = _part(rows, jb, fa, len(island), untouchable, marcas)
+            if fa is None:
+                continue
+        fa[j], fx[j] = fx[j], ''
+        for o in marcas:                # THIS witness's marks in that cell
+            if o[2] is fx and o[1] == j:
+                o[2] = fa
+
+
+_ISLANDS = 12     # isolated words before a mark considered for joining
+
+
+#: **What the witness prints before its mark belongs to the words it prints,
+#: not to the next ones** (2026-11-13, docs/planes/PLAN-defectos-fase4.md phase
+#: 2; Jorge: uncross only with the mark glued and the same letters). Base
+#: `phasso na sukhavedaniyo na dukkhavedaniyo…pe…`, PTS `phasso na
+#: sukhavedanīyo —pe—`: the aligner pairs the witness's `na sukhavedanīyo`
+#: with the base's second pair (`na` = `na`, `sukhavedanīyo` against
+#: `dukkhavedaniyo`) and leaves the first silent: «Eᵉ omits na sukhavedaniyo»,
+#: which the book prints (Kv I.60, p. 353). When a silence is followed, with
+#: no other silence between, by rows of that witness ending at its own mark,
+#: and the witness's words in those rows are, letter for letter (by
+#: `canonical_sandhi`, or without diacritics), the silent base words, the
+#: witness's words go to the silent row and the rows after it stay silent,
+#: with the mark after the words it was printed after. Nothing else is moved.
+UNCROSS_AT_MARK = True
+_UNCROSS_ROWS = 4        # rows between the silence and the mark
+
+
+def _bare(text: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize('NFD', canonical_sandhi(text))
+    return ''.join(ch for ch in s if not unicodedata.combining(ch))
+
+
+def _uncross_at_mark(rows: list, jb: int, anotadas: list, untouchable: set,
+                     report: dict) -> None:
+    for e in anotadas:
+        t, j, f, q = e
+        if f is None or not f[j] or q != len(f[j].split()) or f[j] == f[jb] or not f[jb]:
+            continue                    # the mark closes a row where the witness differs
+        s = next(i for i, g in enumerate(rows) if g is f)
+        r = s - 1
+        while r >= 0 and s - r <= _UNCROSS_ROWS and rows[r][jb] and rows[r][j] \
+                and rows[r][j] == rows[r][jb]:
+            r -= 1
+        if r < 0 or s - r > _UNCROSS_ROWS or not rows[r][jb] or rows[r][j]:
+            continue                    # no silence right before
+        span = rows[r + 1:s + 1]
+        if any(id(g) in untouchable for g in rows[r:s + 1]) \
+                or any(o is not e and o[1] == j and any(o[2] is g for g in rows[r:s + 1])
+                       for o in anotadas):
+            continue
+        said = _tjoin(g[j] for g in span)
+        silent = rows[r][jb]
+        if canonical_sandhi(said) != canonical_sandhi(silent) and _bare(said) != _bare(silent):
+            continue
+        rows[r][j] = said
+        for g in span:
+            g[j] = Text([])
+        e[2], e[3] = rows[r], len(said.split())
+        report['omisión ante la marca, descruzada'] = \
+            report.get('omisión ante la marca, descruzada', 0) + 1
+
+
+#: **A mark that closes a shorter reading splits the row** (2026-11-24,
+#: docs/planes/PLAN-marca-en-lectura.md). Witness `apaṃ …pe…`, base `āpaṃ
+#: āpato saññatvā`: the aligner puts `apaṃ` in one row with the three base
+#: words, the mark closes the witness's cell, and the abbreviated words came
+#: out as part of the reading's lemma (`āpaṃ āpato saññatvā] Eᵉ apaṃ`) or as
+#: `om.`. The row is split where the witness's letters fit a *prefix* of the
+#: base clearly better than the whole base (else it is a division,
+#: `cha vassāni` / `chabbassāni`, and is left whole) and better than any other
+#: prefix; ties are not split.
+SPLIT_AT_MARK = True
+_SPLIT_MIN = 60          # resemblance of the witness to the chosen prefix
+_SPLIT_MARGIN = 10       # over the whole base and over every other prefix
+
+
+def _split_at_mark(rows: list, jb: int, anotadas: list, untouchable: set,
+                   report: dict, shift: int = 0, marcas=()) -> None:
+    from rapidfuzz import fuzz
+
+    def letters(s):
+        return _bare(s).replace(' ', '')
+
+    for e in anotadas:
+        t, j, f, q = e
+        if f is None or not f[j] or not f[jb] or q != len(f[j].split()) \
+                or id(f) in untouchable or f[j] == f[jb]:
+            continue
+        said, base = f[j].split(), f[jb].split()
+        if len(said) >= len(base):
+            continue
+        if any(o is not e and o[2] is f for o in anotadas):
+            continue
+        w = letters(f[j])
+        whole = fuzz.ratio(w, letters(f[jb]))
+        score = [(fuzz.ratio(w, letters(' '.join(base[:k]))), k) for k in range(1, len(base))]
+        score.sort(reverse=True)
+        best, k = score[0]
+        second = score[1][0] if len(score) > 1 else -1
+        if best < _SPLIT_MIN or best < whole + _SPLIT_MARGIN:
+            continue                                  # a division, or not this
+        if best < second + _SPLIT_MARGIN:
+            report['marca tras una lectura, sin partir'] = \
+                report.get('marca tras una lectura, sin partir', 0) + 1
+            continue
+        # the other witnesses must be splittable: silent, or reading as the base
+        if any(c and q2 not in (j, jb) and c != f[jb] for q2, c in enumerate(f)):
+            report['marca tras una lectura, sin partir'] = \
+                report.get('marca tras una lectura, sin partir', 0) + 1
+            continue
+        r = next(i for i, g in enumerate(rows) if g is f)
+        if shift + sum(len(g[jb].split()) for g in rows[:r]) + k in (marcas or ()):
+            continue                                  # the base abbreviates there too
+        ahead = []
+        for q2, c in enumerate(f):
+            if q2 == j:
+                ahead.append(c)
+                f[q2] = Text([])
+            elif c:
+                ahead.append(Text(c.split()[:k]))
+                f[q2] = Text(c.split()[k:])
+            else:
+                ahead.append(Text([]))
+        rows.insert(next(i for i, g in enumerate(rows) if g is f), ahead)
+        e[2], e[3] = ahead, len(said)
+        report['marca tras una lectura, partida'] = \
+            report.get('marca tras una lectura, partida', 0) + 1
+
+
+def _addresses(disagree: dict, sheet_words: dict, report: dict) -> dict:
+    """Word address of each reading in `disagree` (phase B of
+    PLAN-direccion-por-palabra.md): first and last sheet address among its
+    words' origins, and what the sheet carries there —`literal` (the same
+    words), `division` (the same letters, divided otherwise), `transformed`
+    (other letters: the preparation changed them). A reading none of whose
+    words has an origin gets no address and is counted. Silences get none
+    (DECIDE 2). The sheet is looked at exactly at the address, never around."""
+    out = {}
+    for t, v in disagree.items():
+        if not v:
+            continue
+        words = v.split()
+        origins = [o for w in words for o in origin_of(w)]
+        d = report.setdefault('direcciones', {}).setdefault(t, {})
+        if not origins:
+            d['sin origen'] = d.get('sin origen', 0) + 1
+            continue
+        start, end = origins[0], origins[-1]
+        there = _sheet_span(sheet_words, start, end)
+        if there is None:
+            kind = 'transformed'
+        else:
+            prepared_ = [x for w in there for x in _for_collation(w).split()]
+            mine = [str(w) for w in words]
+            if [x.lower() for x in prepared_] == [x.lower() for x in mine]:
+                kind = 'literal'
+            elif ''.join(prepared_).lower() == ''.join(mine).lower():
+                kind = 'division'
+            else:
+                kind = 'transformed'
+        d[kind] = d.get(kind, 0) + 1
+        out[t] = {'start': start, 'end': end, 'check': kind}
+    return out
+
+
+def _sheet_span(sheet_words, start: tuple, end: tuple):
+    """The sheet words from `start` to `end` (1-based ordinals, inclusive),
+    across sheets when the reading crosses a page or segment; `None` if
+    the span cannot be read (unknown sheet, backwards). `sheet_words` is the
+    `{ref: words}` dict or a `words_fast.Sheets` (phase 2), which gives the same."""
+    if _words_fast is not None and isinstance(sheet_words, _words_fast.Sheets):
+        return sheet_words.span(start, end)
+    if not sheet_words or start[0] not in sheet_words or end[0] not in sheet_words:
+        return None
+    if start[0] == end[0]:
+        return sheet_words[start[0]][start[1] - 1:end[1]] if start[1] <= end[1] else None
+    refs = list(sheet_words)
+    a, b = refs.index(start[0]), refs.index(end[0])
+    if a > b:
+        return None
+    out = list(sheet_words[start[0]][start[1] - 1:])
+    for r in refs[a + 1:b]:
+        out.extend(sheet_words[r])
+    out.extend(sheet_words[end[0]][:end[1]])
+    return out
+
+
+def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
+            last: dict, shift: int,
+            primero: bool = True, postrero: bool = True,
+            tramos: dict = None, topes: dict = None,
+            paradas: dict = None, marcas: set = None,
+            con_marcas=None, marcas_t: dict = None,
+            paginas: dict = None, llaves: dict = None,
+            sheet_words: dict = None, agree: dict = None, quiet: dict = None) -> tuple:
+    """Collate ONE block, returning (variants, each witness's last read word).
+
+    `agree` receives, per base word, the witnesses that read the base by Jorge's list
+    there; `quiet`, those that do not and what they have (`_hush`).
+
+    Carry `ultimo` across blocks: identifying abbreviation requires the
+    immediately preceding witness word, possibly in the previous block.
+
+    `primero`/`postrero` identify unit boundaries, needed because an unreached
+    witness does not omit. The rule concerns ITS window boundaries, not
+    arbitrary block cuts: internal blocks have witness coverage on both
+    sides, since anchors are shared by all. Applying boundary logic there
+    suppresses real omissions: one of DN 22's 465, a 26-word Sᵉ/Eᵉ silence,
+    coincided with a cut.
+    """
+    from collatex import Collation, collate
+    # C aligner, when compiled AND requested (`FOUREDITIONS_ALINEADOR=c`):
+    # without `.so` or the variable, preserve Python behavior.
+    cython_aligner.enable_if_applicable()
+    table = None
+    if ALIGN_IN_C:
+        # PLAN-cython-colacion.md, phase 5: the whole `collate(col, output='json')` in C
+        try:
+            table = cython_aligner.table(
+                [(SIGLUM[BASE], base_txt)] + [(s, _tokens(t)) for s, t in prepared.items()])
+        except LookupError:
+            table = None
+    if table is None:
+        col = Collation()
+        col.add_plain_witness(SIGLUM[BASE], base_txt)
+        for s, t in prepared.items():
+            col.add_witness({'id': s, 'tokens': _tokens(t)})
+        table = collate(col, output='json')
+    if isinstance(table, str):          # CollateX returns a JSON string
+        table = json.loads(table)
+    witnesses = table['witnesses']
+    # `table` contains ROWS, one per witness; read collation by columns.
+    columns = list(zip(*table['table']))
+
+    words_of = {s: t.split() for s, t in prepared.items()}
+    if ROWS_IN_C and _rows_fast is not None:
+        rows = _rows_fast.rows(columns, witnesses, words_of, Word, Text)
+    else:
+        rows = [[_cell(c, words_of.get(w)) for c, w in zip(col, witnesses)]
+                for col in columns]
+    # PLAN-divisiones.md, phase 3: first merge CollateX orphans into their
+    # own neighbors. This precedes `coverage`, derived from rows each
+    # witness "sees": fusion changes that coverage, removing the orphan
+    # and making the neighbor contain
+    # the complete reading.
+    jb = witnesses.index(SIGLUM[BASE])
+    before = {t: [w for f in rows for w in f[j].split()] for j, t in enumerate(witnesses)
+              if (marcas_t or {}).get(t)}
+    _merge_orphans(rows, jb, witnesses)
+    _a_correspondences(rows, jb, witnesses, marcas, marcas_t, report)
+    # PLAN-collate-norma.md, phase 3: after fusion —division is not addition—
+    # and before `coverage`, for the same reason as fusion.
+    # Before `_additions`, on the measured post-fusion table. Identify rows
+    # by object; later splitting at a mark loses their identity,
+    # restoring previous silence behavior.
+    split_order = _split_order(rows, jb, witnesses) if SPLIT_ORDER else {}
+    class_b = _class_b(rows, jb, witnesses, split_order, primero, postrero, report)
+    añadidas, completas = _additions(rows, jb, witnesses, shift,
+                                     primero, postrero, marcas or set(), report,
+                                     con_marcas)
+
+    # **Row after which each witness places its mark** (2026-10-10). Word `m-1`
+    # immediately precedes it; that word's row locates the mark in base text.
+    # Before `coverage`, because `_pull` moves cells. If fusion/additions
+    # removed words, original counts remain valid:
+    # row objects are unchanged.
+    after_mark = {}
+    # mark: [siglum, column, row, preceding words in its cell]
+    anotadas = []
+    for j, t in enumerate(witnesses):
+        ms = (marcas_t or {}).get(t)
+        if not ms:
+            continue
+        where = _rows_of(rows, j)
+        # **Fusion and additions may have moved or removed words** (2026-11-13,
+        # PLAN-defectos-fase4.md phase 3a): the row numbers taken before them
+        # no longer name the same rows, and the mark landed on another row
+        # (Vin I.33: 31 of 44 PTS marks of one block, on rows where the
+        # witness is silent; the silence at the mark printed `omits`). The
+        # word before the mark is followed by content into the rows as they
+        # are now; a mark whose word is no longer there is counted.
+        now = [w for f in rows for w in f[j].split()]
+        if now == before[t]:
+            new_of = None
+        else:
+            new_of = {}
+            for a, b, n in sequences.blocks(before[t], now):
+                for k in range(n):
+                    new_of[a + k] = b + k
+        for m in ms:
+            if not 0 < m <= len(before[t]):
+                continue
+            k = m - 1 if new_of is None else new_of.get(m - 1)
+            if k is None:
+                d = report.setdefault('marcas sin su palabra tras la fusión', {})
+                d[t] = d.get(t, 0) + 1
+                continue
+            r = where[k]
+            anotadas.append([t, j, rows[r], k + 1 - where.index(r)])
+    # addition or `in full` rows cannot be split: identified by `id`
+    untouchable = {f for f, _ in añadidas | completas}
+    for e in anotadas:
+        t, j, f, q = e
+        if q < len(f[j].split()):
+            # Mark within a cell: the aligner attached its preceding word to
+            # following text (`cakkhuṃ udapādi …pe… āloko udapādi`, SN 56.11).
+            # If the base cell has its own mark at the same point, both
+            # abbreviate alike and no claim is needed. Otherwise split at
+            # the mark; unsplittable rows remain
+            # unlocated and counted.
+            r = next(i for i, g in enumerate(rows) if g is f)
+            antes_de = sum(len(g[jb].split()) for g in rows[:r])
+            if f[j] == f[jb] and \
+                    (shift + antes_de + q) in (marcas or ()):
+                d = report.setdefault('marcas donde la base abrevia igual', {})
+                d[t] = d.get(t, 0) + 1
+                e[2] = None
+                continue
+            if _part(rows, jb, f, q, untouchable, anotadas) is None:
+                d = report.setdefault('marcas dentro de una lectura', {})
+                d[t] = d.get(t, 0) + 1
+                e[2] = None
+                continue
+        _pull(rows, jb, e, untouchable, anotadas)
+    if SPLIT_AT_MARK:
+        _split_at_mark(rows, jb, anotadas, untouchable, report, shift, marcas)
+    if UNCROSS_AT_MARK:
+        _uncross_at_mark(rows, jb, anotadas, untouchable, report)
+    number = {id(f): i for i, f in enumerate(rows)}
+    for t, j, f, q in anotadas:
+        if f is not None and q == len(f[j].split()):
+            after_mark.setdefault(t, set()).add(number[id(f)])
+
+    # each witness's coverage: first to last reading
+    coverage = {}
+    for j, t in enumerate(witnesses):
+        seen = [i for i, f in enumerate(rows) if f[j]]
+        if not seen:
+            coverage[t] = (0, -1)                  # read nothing in this block
+        else:
+            coverage[t] = (min(seen) if primero else 0,
+                            max(seen) if postrero else len(rows) - 1)
+
+    # First and last rows SHARED by base and each witness: boundaries
+    # used by `_window_surplus`; neither edition's individual boundaries
+    # suffice — see its docstring.
+    together = {}
+    for j, t in enumerate(witnesses):
+        if t == SIGLUM[BASE]:
+            continue
+        k = [n for n, f in enumerate(rows) if f[jb] and f[j]]
+        together[t] = (k[0], k[-1]) if k else (-1, -1)
+
+    out, position = [], shift
+    if topes is None:                   # isolated call: trimming does not persist
+        topes = {}
+    buenos = {}                         # spans passing inspection, by witness
+    # `viva[t]`: witness just placed a mark without resuming text.
+    # State 1 until first silence against a base word —the `inserts …pe…`
+    # location—, then 2 throughout continuing silence.
+    viva = {}
+    # words read by each witness in this block, locating each row in ITS
+    # text and thereby on its page
+    vistas = {t: 0 for t in (paginas or {})}
+    ll_seen = {t: 0 for t in (llaves or {})}
+    for i, row in enumerate(rows):
+        cells = dict(zip(witnesses, row))
+        # witnesses reading a database-braced PTS word in this row:
+        # make no claim about them here
+        en_llave = set()
+        for t in ll_seen:
+            n = len(cells.get(t, '').split())
+            lista, desde = llaves[t]
+            if any(lista[desde + ll_seen[t]:desde + ll_seen[t] + n]):
+                en_llave.add(t)
+            ll_seen[t] += n
+        aqui = {}
+        row_pages = {}                  # witness → (its page list, index of the row's first word, words)
+        for t in vistas:
+            n = len(cells.get(t, '').split())
+            lista, desde = paginas[t]
+            row_pages[t] = (lista, desde + vistas[t], n)
+            # current word, or last read word if silent
+            k = desde + vistas[t] - (0 if n else 1)
+            if lista and 0 <= k < len(lista) and lista[k]:
+                aqui[t] = lista[k]
+            vistas[t] += n
+        # update EVERY row, including base-silent rows: retain the word read
+        # immediately before witness silence.
+        for t, v in cells.items():
+            if v:
+                last[t] = v.split()[-1]
+        if ROW_TAP is not None:              # diagnosis only: the rows as the loop sees them
+            ROW_TAP.append((position, cells, {t for t, s in after_mark.items() if i in s}))
+        base = cells.get(SIGLUM[BASE], '')
+        if not base:
+            for t, v in cells.items():
+                if v and viva.get(t):
+                    if viva[t] == 1:
+                        # after its mark, prints text absent from the base here
+                        d = report.setdefault(
+                            'marcas seguidas de texto que la base no trae', {})
+                        d[t] = d.get(t, 0) + 1
+                    viva.pop(t)
+            for t, sites in after_mark.items():
+                if i in sites:
+                    viva[t] = 1
+            continue                                  # outside the base span
+        position += len(base.split())
+        if agree is not None:
+            same = [t for t, v in cells.items()
+                    if t != SIGLUM[BASE] and v and t not in en_llave
+                    and same_reading(str(v), str(base), t)]
+            if same:
+                # witness → the page of ITS word at each base word, for the verification
+                # of `concord`: an identical run is one row of up to hundreds of words
+                # (SN 22.38: the Ms's whole unit), so the row's first page is not enough
+                # (own names: `i`, `n` and `p` belong to the row loop and are read below)
+                nb_ = len(base.split())
+                for i_, p_ in enumerate(range(position - nb_ + 1, position + 1)):
+                    here_ = {}
+                    for t_ in same:
+                        l_, a_, n_ = row_pages.get(t_, (None, 0, 0))
+                        j_ = a_ + (i_ * n_) // nb_ if n_ else a_ - 1
+                        here_[t_] = l_[j_] if l_ and 0 <= j_ < len(l_) and l_[j_] \
+                            else aqui.get(t_)
+                    agree.setdefault(p_, {}).update(here_)
+        disagree, abbreviate, leen = {}, [], []
+        sin_inspeccion, con_marca = [], []
+        for t, v in cells.items():
+            if t != SIGLUM[BASE] and v and viva.get(t):
+                if viva[t] == 1:
+                    # prints the next word after its mark: no silence to record.
+                    # Either the base abbreviates there too —no claim needed—
+                    # or the aligner left the gap elsewhere.
+                    # Count separately.
+                    equal = (position - len(base.split())) in (marcas or ())
+                    d = report.setdefault(
+                        'marcas donde la base abrevia igual' if equal
+                        else 'marcas sin silencio detrás', {})
+                    d[t] = d.get(t, 0) + 1
+                viva.pop(t)
+            if t == SIGLUM[BASE] or v == base:
+                continue
+            lo, hi = coverage[t]
+            if not (lo <= i <= hi):                   # outside its window
+                continue
+            if _window_surplus(base, v, i, *together[t], primero, postrero):
+                report['palabras de sobra en el borde'] = \
+                    report.get('palabras de sobra en el borde', 0) + len(v.split())
+                continue
+            if sandhi_only(base, v):
+                report['sandhi externo'] = report.get('sandhi externo', 0) + 1
+                continue                      # same sequence, different junction
+            if only_abbreviation(base, v) or is_abbreviation(v):
+                report['abreviatura'] = report.get('abreviatura', 0) + 1
+                continue                      # formula abbreviated by initials
+            if _UNIT_CUT and t == SIGLUM['pts'] and (tr := truncated(base, v, _UNIT_CUT)) is not None:
+                k_ = 'abreviatura por truncamiento' if tr \
+                    else 'truncamiento que no abrevia la base'
+                report[k_] = report.get(k_, 0) + 1
+                leen.append(t)                # it prints here: its span is bounded as before
+                continue                      # word cut short with its point
+            if v and t in en_llave:
+                # Reading contains a database-braced PTS word: corrected form,
+                # not printed form, unverifiable against the scan.
+                # Make no claim about this witness here;
+                # count the exclusion.
+                report[BETWEEN_BRACES] = report.get(BETWEEN_BRACES, 0) + 1
+                continue
+            disagree[t] = v
+            if v:
+                leen.append(t)          # prints text here: bound its span
+            # **Witness's own mark immediately before** (2026-10-10): direct
+            # evidence requiring no span or inspection. First subsequent silence
+            # receives `inserts …pe…`; continuing silences belong
+            # to the same abbreviation.
+            if not v and viva.get(t):
+                abbreviate.append(t)
+                if viva[t] == 1 and (position - len(base.split())) in (marcas or ()):
+                    # **Base abbreviates at the same point** (Jorge, 2026-10-15: "you are
+                    # not detecting …pe… as peyyāla"): MN 9 VRI
+                    # `pahāya…pe… dukkhassantakaro hoti`, Sᵉ/Cᵉ `pahāya …pe…
+                    # ettāvatāpi`. Both abbreviate; skipping VRI's post-mark
+                    # ending does not make the witness mark an `inserts …pe…`.
+                    # Count with the preceding category.
+                    viva[t] = 2
+                    d = report.setdefault('marcas donde la base abrevia igual', {})
+                    d[t] = d.get(t, 0) + 1
+                elif viva[t] == 1:
+                    con_marca.append(t)
+                    viva[t] = 2
+                    d = report.setdefault('marcas con inserts …pe…', {})
+                    d[t] = d.get(t, 0) + 1
+                continue
+            # Half a reordering is not omission: witness has identical letters
+            # one or two rows away (`_split_order`).
+            # Count without printing, like its other half.
+            if not v and t in split_order.get(id(row), ()):
+                del disagree[t]
+                report['cambios de orden partidos'] = \
+                    report.get('cambios de orden partidos', 0) + 1
+                continue
+            # Silence beside text the witness prints there, not like the base words
+            # (`_class_b`): not printed, no reading invented either.
+            if not v and t in class_b.get(id(row), ()):
+                del disagree[t]
+                report['silencio junto a texto del testigo, sin imprimir'] = \
+                    report.get('silencio junto a texto del testigo, sin imprimir', 0) + 1
+                continue
+            # Silence immediately after the witness's own marked word
+            # indicates abbreviation, not omission.
+            if not v and (last.get(t) in tras.get(t, ())
+                          or _inside(tramos, topes, t,
+                                     position - len(base.split()), position - 1)):
+                # **Inspect labels before emitting them** (Jorge, 2026-08-16:
+                # "is there no mandatory label inspection in the flow?" Previously none).
+                # Each preceding signal alone is weak: `abbreviate_after` supplies WORDS,
+                # accepting any occurrence of a word marked elsewhere
+                # —671 occurrences versus 144 actual marks—;
+                # spans also overreach
+                # even after `_bound`.
+                # Inspection adds the missing requirement: **mark at the START
+                # of silence**, in base-word coordinates
+                # already recorded by the ant.
+                #
+                # Failed inspection neither loses evidence nor makes a claim: count,
+                # declare in headnote, print silence as `om.` —as `corrupcion`
+                # reports without deciding.
+                # **Evidence unit is the SPAN, not each fragment.** Requiring a mark
+                # at every fragment start broke MN 14: CollateX split one abbreviation
+                # into about thirty fragments,
+                # only the first starting at the stop. Inspect the span once:
+                # does it start at the ant's mark?
+                # All fragments inherit the result. Swarm spans satisfy this
+                # by construction; content-located
+                # expansion spans may not.
+                if (position - len(base.split())) in (paradas or {}).get(t, ()) \
+                        or _inside(tramos, topes, t, position - len(base.split()),
+                                   position - 1, only=buenos.setdefault(
+                                       t, _inspected(tramos, paradas, t))):
+                    abbreviate.append(t)
+                else:
+                    sin_inspeccion.append(t)
+        if quiet is not None:
+            # what every witness of the block has on these base words (`Variant.quiet`), once
+            # the loop over the witnesses has decided
+            _hush(quiet, cells, position, base, abbreviate, en_llave, coverage, i, row,
+                  split_order, class_b)
+        # **End spans before printed witness text** (Jorge, 2026-08-16).
+        # Abbreviating witnesses do not print omitted formula text; a reading
+        # within a span proves abbreviation has ended there, so truncate before it.
+        # Apply AFTER this row's decision —a reading row is not silence and needs
+        # no label—, affecting subsequent rows
+        # where excess accumulated.
+        #
+        # Across 60 units, excessive extent falls from 79.2 % to 53.5 %;
+        # 115 spans shorten (median 18 words), **MN 14 remains intact**:
+        # Eᵉ's 470-word span has 467 silences, no readings, hence no truncation.
+        # Truncating also at witness/base AGREEMENT was measured and rejected:
+        # excess falls tautologically to 0 % —cut exactly what the metric counts—
+        # and MN 14 loses 46 words through three isolated matches,
+        # alignment noise
+        # inside real abbreviation.
+        for t in leen:
+            _bound(tramos, topes, t, position - len(base.split()))
+        for t, sites in after_mark.items():
+            if i in sites:
+                viva[t] = 1
+        if disagree:
+            # **Do not print readings failing wordwise correspondence with the lemma**
+            # (Jorge, 2026-09-30). CollateX struggles when witnesses join base-separated
+            # text —PTS `paṭhavimme ti` versus VRI `pathaviṃ meti`—, putting the
+            # whole group in one column and **comparing one word with three**:
+            # the entry becomes
+            # `for maññi Eᵉ reads maññī paṭhavimme ti`.
+            #
+            # Root repair requires sequence recognition at junctions; four attempts
+            # were made. Joined indexes use BASE SPELLING, but editions spell the
+            # same sequence differently through `ṭ`/`t` —`paṭhavi`/`pathavi`—,
+            # not neutralized by `canonical_sandhi`: a vocabulary decision,
+            # not a junction.
+            # Broadening keys **erased 78 genuine MN 1 variants** (119 entries to 51),
+            # rewriting witnesses in base spelling
+            # and evaporating variants. Treat the defect where documented:
+            # preserve alignment
+            # and omit composition of the entry.
+            #
+            # **Remove the ENTRY, not just the reading**: removing only a misaligned
+            # witness leaves a lemma claiming edition disagreement through a malformed
+            # entry. A missing entry is a declared gap;
+            # a partial entry
+            # makes an unsupported claim.
+            #
+            # **Only when readings contain MORE words than lemmas**, the unsupported
+            # case: one base word cannot correspond to three witness words.
+            # The reverse —witness joining base-separated words— is ordinary division
+            # convention. Requiring both directions is costly: across DN 1,
+            # MN 1 and MN 14, bidirectional filtering removes **253 readings**
+            # versus **174** here; DN 1 loses 126 entries with broad criteria
+            # versus 105 here.
+            # Saved readings do correspond to their lemmas but previously disappeared
+            # because they shared an entry
+            # with a misaligned witness.
+            cuadran, no_match = {}, {}
+            for t, v in disagree.items():
+                # Three guards, all measured against `test_verdad`'s harness,
+                # prevented this filter from removing
+                # genuine variants:
+                #
+                # · EMPTY cells represent silence, not misalignment, handled
+                #   by omission/abbreviation rules;
+                # · narrow direction —readings with MORE words only— excludes
+                #   ordinary division conventions;
+                # · **at least two extra words**: one-word readings printed as two
+                #   —fabricator `yena` → `tena yena`— are legitimate. A one-word
+                #   threshold lowered entry precision to 0.718,
+                #   below the 0.74 floor. Two extra words remove unsupported
+                #   correspondences:
+                #   one base word versus at least three witness words.
+                # Additions (`Y X`) intentionally contain extra words:
+                # not misalignment, the sole exemption from this filter.
+                if v and len(v.split()) - len(base.split()) >= 2 \
+                        and (id(row), t) not in añadidas \
+                        and not (MISALIGNED_EXEMPT and _ce_exempt(
+                            base, v, position, t, report,
+                            sum(len(str(dict(zip(witnesses, r_)).get(t, '')).split()) for r_ in rows[:i]))):
+                    no_match[t] = v
+                else:
+                    cuadran[t] = v
+            if no_match:
+                for t, v in no_match.items():
+                    report.setdefault('lecturas desalineadas', []).append(
+                        (base.strip(), t, len(base.split()), len(v.split())))
+                disagree = cuadran
+            if not disagree:
+                continue
+            reading = {t: _measure(str(base), str(v)) for t, v in disagree.items()}
+            address = _addresses(disagree, sheet_words, report)
+            disagree = {t: str(v) for t, v in disagree.items()}
+            out.append(Variant(position, str(base), disagree, reading, tuple(abbreviate),
+                                mark=tuple(t for t in con_marca if t in disagree),
+                                page={t: aqui[t] for t in disagree
+                                        if t in aqui} or None,
+                                address=address or None,
+                                complete=tuple(t for t in disagree
+                                               if (id(row), t) in completas)))
+            if abbreviate:
+                report['abreviaciones no llamadas om.'] = \
+                    report.get('abreviaciones no llamadas om.', 0) + len(abbreviate)
+            # Declare failed inspections by edition, preventing readers seeing `om.`
+            # without knowing abbreviation was suspected
+            # but unsupported.
+            for x in sin_inspeccion:
+                report.setdefault('abreviación sin marca en su sitio', {})[x] = \
+                    report.get('abreviación sin marca en su sitio', {}).get(x, 0) + 1
+    for t, n in viva.items():
+        if n == 1:              # block ends without resumed witness text
+            d = report.setdefault('marcas al final de lo cotejado', {})
+            d[t] = d.get(t, 0) + 1
+    return out, last
+
+
+def aparato(units: list, i: int):
+    """(base text, variants, texts, report). Count phenomena resolved before
+    collation so the headnote can declare them."""
+    report = {}
+    sheets = {}
+    txt = texts(units, i, report, sheets=sheets)
+    vs = variantes(txt, report, sheets)
+    if units[i].get('book') == 'Ja' and JA_GATE in report:
+        vs = _without_pts_in_prose(units, i, txt, vs, report)
+    return (txt.get(BASE, ''), vs, txt, report)
+
+
+def _without_pts_in_prose(units: list, i: int, txt: dict, vs: list, report: dict) -> list:
+    """**PTS Jātaka makes no claim about base prose** (2026-10-29). Only its
+    verses are read; VRI prose —Kuṇāla (Ja 536) mūla, 1,281 words, or brief
+    section/vagga index headings elsewhere— is unexamined, not omitted.
+    Remove PTS readings from entries whose lemmas touch nonverse blocks
+    (`rend` not beginning `gatha`, neither title nor colophon); remove
+    entries left without readings. Count collation positions blockwise with
+    the base's `_for_collation(normalize(…))`. If totals disagree with the
+    base, remove nothing and report the mismatch."""
+    sig = SIGLUM['pts']
+    prose, n = set(), 0
+    for rend, t in layout_vri(units, i):
+        k = len(_for_collation(pn.normalize(t, BASE)).split())
+        if not str(rend).startswith('gatha') and rend not in ('subhead', 'centre', 'title'):
+            prose.update(range(n, n + k))
+        n += k
+    if n != len(_for_collation(txt[BASE]).split()):
+        report['pts: prosa de la base sin situar'] = 1
+        return vs
+    out, removed = [], 0
+    for v in vs:
+        # `position` is the lemma END (word after its last): Ja 536 measured
+        # `nekapupphamālyavitate` at collation word 4, entry position 5
+        length = max(1, len((v.base or '').split()))
+        if sig in v.readings and prose.intersection(range(v.position - length, v.position)):
+            removed += 1
+            lect = {s: x for s, x in v.readings.items() if s != sig}
+            if not lect:
+                continue
+            sin = lambda d: {s: x for s, x in d.items() if s != sig} if d else d   # noqa: E731
+            v = dataclasses.replace(v, readings=lect, lectura=sin(v.lectura), page=sin(v.page),
+                                    abbreviate=tuple(s for s in v.abbreviate if s != sig),
+                                    always=tuple(s for s in v.always if s != sig),
+                                    complete=tuple(s for s in v.complete if s != sig),
+                                    mark=tuple(s for s in v.mark if s != sig))
+        out.append(v)
+    if removed:
+        report['pts: lecturas sobre la prosa de la base, quitadas'] = removed
+    return out
+
+
+# ---------------------------------------------------------------- search
+def locate(units: list, query: str) -> Optional[int]:
+    """Find the requested unit's row using `ref`'s tolerant lookup.
+
+    `Dhp 1` is not a table id —master rows group verses as `Dhp 1-20`—;
+    exact equality falsely reported absence. Reuse `ref.py`'s existing
+    tested cascade: exact → SuttaCentral code → containing group → prefix.
+
+    If several units match, report candidates rather than selecting or
+    collating one arbitrarily.
+    """
+    from foureditions.cli import ref as ref
+    found, como = ref.search(units, query)
+    if not found:
+        print(f'no encuentro la unidad {query!r}', file=sys.stderr)
+        return None
+    if len(found) > 1:
+        cuales = ', '.join(u['id'] for u in found[:8])
+        print(f'{query!r} no señala una sola unidad ({como}). Podría ser: '
+              f'{cuales}{" …" if len(found) > 8 else ""}', file=sys.stderr)
+        return None
+    u = found[0]
+    if como != 'exacta':
+        print(f'{query} → {u["id"]} ({como})', file=sys.stderr)
+    return next(k for k, v in enumerate(units) if v is u)
+
+
+# ---------------------------------------------------------------- output
+def print_out(unit: dict, base: str, vars_: list[Variant], txt: dict,
+            report: dict = None) -> None:
+    report = report or {}
+    unidas = report.get('divisiones unidas')
+    excluded = report.get('testigos descartados') or {}
+    print(f"{unit['id']}   {unit.get('title', '')}")
+    cotejados = [e for e in txt if e == BASE or SIGLUM[e] not in excluded]
+    print(f"testigos: {', '.join(f'{SIGLUM[e]} ({pn.NAMES[e]})' for e in cotejados)}")
+    for s, v in excluded.items():
+        print(f"  SIN COTEJAR {s}: el texto al que lleva su referencia no es esta "
+              f"unidad — solo comparte el {v:.0%} de su vocabulario")
+    if report.get('peyyāla'):
+        split = ', '.join(f'{s} {n}' for s, n in report['peyyāla'].items())
+        print(f"  la marca de abreviación (peyyāla) no se coteja; la traen: {split}")
+    if report.get('tramo base sin acotar'):
+        print("  AVISO: el tramo de la base no se ha podido acotar; lo que sigue es "
+              "el pasaje suelto que trae la tabla, no la unidad entera")
+    print(f"base: {len(base.split())} palabras · {len(vars_)} puntos de variante"
+          + (f" · {unidas} divisiones de palabra unidas" if unidas else '') + "\n")
+    print(base, '\n')
+    print('─' * 78)
+    print('APARATO')
+    print('─' * 78)
+    if not vars_:
+        print('  (sin discrepancias)')
+    for v in vars_:
+        print(f'  {v.position:>5}.  {v}')
+
+
+def main(argv: list[str]) -> int:
+    if not argv:
+        print(__doc__.strip())
+        return 2
+    como_json = '--json' in argv
+    q = ' '.join(a for a in argv if not a.startswith('--')).strip()
+    units = _units()
+    i = locate(units, q)
+    if i is None:
+        return 1
+    base, vars_, txt, report = aparato(units, i)
+    if not base:
+        print(f'{units[i]["id"]}: sin texto de la edición base', file=sys.stderr)
+        return 1
+    if como_json:
+        excluded = report.get('testigos descartados') or {}
+        print(json.dumps({'id': units[i]['id'], 'base': base,
+                          # only actually collated witnesses: excluded witnesses belong
+                          # in `report`, preventing assumptions they were examined
+                          'witnesses': {SIGLUM[e]: e for e in txt
+                                        if e == BASE or SIGLUM[e] not in excluded},
+                          'report': report,
+                          'variants': [{'pos': v.position, 'base': v.base,
+                                        'readings': v.readings,
+                                        'distance': v.distance} for v in vars_]},
+                         ensure_ascii=False, indent=1))
+    else:
+        print_out(units[i], base, vars_, txt, report)
+    return 0
+
+
+def _run_as_main():
+    sys.exit(main(sys.argv[1:]))
+
+
+if __name__ == '__main__':
+    _run_as_main()

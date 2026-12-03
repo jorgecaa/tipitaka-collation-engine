@@ -1,0 +1,7 @@
+{
+ "que_es": "Correcciones de Jorge al Majjhima del BJT, contra el escaneo: las notas con Cᵉ sola que respondió «difiere» en /ce-sola-mn el 2026-10-27, con lo que imprime el libro. POR ENVIAR (van en la tanda tras el Aṅguttara; no son las de mn-capa.json, ya enviadas). `bjt.py` las aplica al leer, sin tocar el corpus. Cada una se colocó buscando el texto errado, una sola vez, en la entrada de la página que cita la nota. Las 4 «difiere» de ese día que ya corregía mn-capa.json (MN 94|29, 98|38, 102|3, 129|36) no se repiten aquí.",
+ "hecho": "2026-10-27T21:48:49",
+ "correcciones": [],
+ "retiradas_2026_11_09": "14 correcciones retiradas: enviadas a tipitaka.lk y ya revisadas por ellos (commits 6e73693, 7522a65 y 358b6c1); copia en .trash/bjt-capas-antes-2026-11-09/. Jorge, 2026-11-09.",
+ "retiradas_2026_11_23": "1 correcciones retiradas: tipitaka.lk ya las tiene en su texto (commit a29259f del 2026-11-23; ap-kvu p. 42 con un punto final de más); copia en .trash/capas-bjt-antes-de-vaciar-2026-11-23/. Jorge, 2026-11-23."
+}

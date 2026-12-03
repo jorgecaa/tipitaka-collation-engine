@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Casos de GRETIL</title>
+<style><!-- asset:revisa_atestiguacion-pagina-0.css -->
+.copia{white-space:pre-wrap;font-size:.95em;line-height:1.45;max-height:40vh;overflow:auto;background:#f6f4ec;padding:9px 11px;border-radius:6px}
+mark{background:#ffe680}.corregir{background:#f7dada}.gretil-bien{background:#dff0d8}.dudoso{background:#fff3c4}
+input[type=text]{font-family:inherit;font-size:1.05em;width:70%;padding:3px}
+.obs{margin:8px 0;padding:9px 11px;background:#eef3fb;border-left:3px solid #2f4f8f}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:1100px){.dos{grid-template-columns:1fr}}
+#escaneo{max-width:100%;border:1px solid #ddd}
+.campos p{margin:6px 0}.campos label{display:inline-block;width:11em;color:#555}
+</style></head><body>
+<header><h1 id="titulo"></h1><span class="cuenta" id="cuenta"></span>
+<span class="ayuda">Nada se aplica desde aquí: las respuestas quedan guardadas y se pasan a la capa de GRETIL cuando lo pidas.</span></header>
+<div class="cols"><div id="lista"></div><div class="panel" id="panel">cargando…</div></div>
+<script>
+let D=null,active=0;
+const BASE=location.pathname.replace(/\/$/,''),API='/api'+BASE;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const showLines=s=>String(s??'').replace(/\n/g,'\\n');
+const readLines=s=>s.replace(/\\n/g,'\n');
+function insertLine(id){const el=document.getElementById(id);const i=el.selectionStart,j=el.selectionEnd;el.setRangeText('\\n',i,j,'end');el.focus();}
+const NAMES={'corregir':'corregir','gretil-bien':'GRETIL bien','dudoso':'dudoso'};
+async function load(){D=await (await fetch(API+'/lista')).json();document.getElementById('titulo').textContent=D.titulo;
+ const i=D.casos.findIndex(c=>!c.respuesta.estado);show(i<0?0:i);}
+function render(){
+ const n=D.casos.filter(c=>c.respuesta.estado).length;
+ document.getElementById('cuenta').textContent=`${n} de ${D.casos.length} respondidos`;
+ document.getElementById('lista').innerHTML=D.casos.map((c,i)=>`<div class="caso${i==active?' act':''}" onclick="show(${i})">${esc(c.volumen)} ${c.pagina} · <b>${esc(c.etiqueta)}</b>${c.respuesta.estado?`<span class="est ${c.respuesta.estado}">${NAMES[c.respuesta.estado]}</span>`:''}<br><span class="cuenta">${esc(c.clave)}</span></div>`).join('');
+ const c=D.casos[active],r=c.respuesta;
+ document.getElementById('panel').innerHTML=`
+ <p class="tit">${esc(c.volumen)}, p. ${c.pagina}</p>
+ <p class="donde">${esc(c.antes)}</p>
+ <div class="obs">${esc(c.observacion)}</div>
+ <div class="campos">
+  <p><label>GRETIL trae (exacto):</label><input type="text" id="gretil" value="${esc(showLines(r.gretil||''))}" placeholder="copie la cadena de la copia de abajo"><button type="button" onclick="insertLine('gretil')" title="Insertar salto de línea">\\n</button></p>
+  <p><label>El libro imprime:</label><input type="text" id="libro" value="${esc(showLines(r.libro||''))}"><button type="button" onclick="insertLine('libro')" title="Insertar salto de línea">\\n</button></p>
+  <p class="ayuda">Para «corregir», los dos campos: la cadena de GRETIL debe estar en la página (con su guion y su salto de línea si los tiene, o solo la parte de la palabra que cambia). Escribe <code>\\n</code> o pulsa el botón para representar un salto de línea.</p>
+ </div>
+ <div class="botones">
+  <button class="corregir${r.estado=='corregir'?' sel':''}" onclick="answerCase('corregir')">corregir</button>
+  <button class="gretil-bien${r.estado=='gretil-bien'?' sel':''}" onclick="answerCase('gretil-bien')">GRETIL ya trae lo impreso</button>
+  <button class="dudoso${r.estado=='dudoso'?' sel':''}" onclick="answerCase('dudoso')">dudoso</button>
+  ${r.estado?`<button onclick="answerCase('')">quitar respuesta</button>`:''}</div>
+ ${r.estado=='corregir'?`<p class="ayuda">Guardado: «${esc(r.gretil)}» → «${esc(r.libro)}», ${r.veces_en_pagina} vez/veces en la página.</p>`:''}
+ <textarea id="nota" placeholder="nota (opcional)">${esc(r.nota||'')}</textarea>
+ <div class="dos"><div><p class="ayuda">La copia (GRETIL con las correcciones aprobadas); marcado, el sitio:</p><div class="copia" id="copia">cargando…</div></div>
+ <div><img id="escaneo" src="${BASE}/escaneo?volumen=${encodeURIComponent(c.volumen)}&pagina=${c.pagina}" onerror="this.replaceWith('sin escaneo')"></div></div>`;
+ document.querySelector('.caso.act')?.scrollIntoView({block:'nearest'});
+ loadPage();}
+async function loadPage(){const c=D.casos[active],k=active;
+ const r=await (await fetch(`${API}/pagina?clave=${encodeURIComponent(c.clave)}`)).json();
+ if(k!=active)return;const el=document.getElementById('copia');el.innerHTML=r.texto;
+ el.querySelector('mark')?.scrollIntoView({block:'center'});window.scrollTo(0,0);}
+function show(i){active=i;render();}
+async function answerCase(e){const c=D.casos[active];
+ const gretil=readLines(document.getElementById('gretil').value),libro=readLines(document.getElementById('libro').value),nota=document.getElementById('nota').value;
+ const res=await fetch(API+'/responde',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({clave:c.clave,estado:e,gretil,libro,nota})});
+ const r=await res.json();
+ if(r.error||!r.bien){alert(r.error||'no se guardó');return;}
+ c.respuesta=e?{estado:e,nota,...(e=='corregir'?{gretil,libro:libro.trim(),veces_en_pagina:r.veces_en_pagina}:{})}:{};
+ render();}
+load();
+</script></body></html>

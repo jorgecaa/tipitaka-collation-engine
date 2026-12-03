@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Pendientes de Eᵉ</title>
+<style><!-- asset:revisa_atestiguacion-pagina-0.css -->
+.copia{white-space:pre-wrap;font-size:.95em;line-height:1.45;max-height:34vh;overflow:auto;background:#f6f4ec;padding:9px 11px;border-radius:6px}
+mark{background:#ffe680}.coincide{background:#dff0d8}.difiere{background:#f7dada}.dudoso{background:#fff3c4}
+input[type=text]{font-family:inherit;font-size:1em;width:60%;padding:3px}
+.lectura{font-size:1.25em;margin:8px 0;padding:9px 11px;background:#eef3fb;border-left:3px solid #2f4f8f}
+.lectura .ee{background:#ffe680;font-weight:bold}
+.pags button{font-size:.95em;padding:3px 10px;margin-right:4px;border-radius:5px;border:1px solid #bbb;cursor:pointer;background:#fff}
+.pags button.sel{background:#2f4f8f;color:#fff}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:1100px){.dos{grid-template-columns:1fr}}
+.filtro{margin-left:auto}
+</style></head><body>
+<header><h1>Pendientes de Eᵉ · ¿el libro imprime lo que dice la nota?</h1><span class="cuenta" id="cuenta"></span>
+<label class="filtro"><input type="checkbox" id="solo" onchange="render()"> solo sin responder</label>
+<span class="ayuda">teclas: <b>c</b> coincide · <b>x</b> dudoso · <b>j</b>/<b>k</b> siguiente/anterior · <b>h</b>/<b>l</b> página anterior/siguiente · «difiere» con el campo del libro</span></header>
+<div class="cols"><div id="lista"></div><div class="panel" id="panel">cargando…</div></div>
+<script><!-- asset:revisa_pendientes_ee-pagina-1.js --></script></body></html>

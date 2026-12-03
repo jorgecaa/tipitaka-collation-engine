@@ -1,0 +1,6 @@
+{
+ "que_es": "Correcciones a la cingalesa (SN, DN, AN) que Jorge YA ENVIÓ a tipitaka.lk hace meses (lista en revision-bjt/enviadas-antes.tsv); puestas en la capa el 2026-10-27 a petición suya («sí, a la capa»), hasta que tipitaka.lk las incorpore. `bjt.py` las aplica al leer, sin tocar el corpus. Colocadas buscando la palabra entera, una sola vez en la entrada; varias están en otro archivo que el de la referencia. Fuera: las 4 cuya forma errada ya no está en la copia, cittati y anatthuṃ (ya en dn-capa.json), y saupādisesevā (pendiente de Jorge).",
+ "hecho": "2026-10-27T18:40:44",
+ "correcciones": [],
+ "retiradas_2026_11_09": "11 correcciones retiradas: enviadas a tipitaka.lk y ya revisadas por ellos (commits 6e73693, 7522a65 y 358b6c1); copia en .trash/bjt-capas-antes-2026-11-09/. Jorge, 2026-11-09."
+}

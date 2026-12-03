@@ -1,0 +1,33 @@
+{
+ "imagen|224|║ ║ Nibbin- daṃ virajjati virāgā vimuccati vumuttasmi vimuttam iti ñāṇaṃ hoti ║ ║ Khīṇā jāti vusitam brahmacariyaṃ kataṃ ⟦…⟧ nāparam itthattāyāti pajānāmīti ║ ║ Purimagamanaṃ aṭṭhārasa veyyākaraṇā [ni] ║ Dutiyagamanaṃ chabbīsaṃ vitthāretabbāni ║|karanīyam": {
+  "respuesta": {
+   "impreso": "karaṇīyam",
+   "linea": "karaṇīyam nāparam itthattāyāti pajānāmīti|||"
+  },
+  "crudo": "{\"impreso\": \"karaṇīyam\", \"linea\": \"karaṇīyam nāparam itthattāyāti pajānāmīti|||\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\n║ ║ Nibbin- daṃ virajjati virāgā vimuccati vumuttasmi vimuttam iti ñāṇaṃ hoti ║ ║ Khīṇā jāti vusitam brahmacariyaṃ kataṃ ⟦…⟧ nāparam itthattāyāti pajānāmīti ║ ║ Purimagamanaṃ aṭṭhārasa veyyākaraṇā [ni] ║ Dutiyagamanaṃ chabbīsaṃ vitthāretabbāni ║",
+  "recorte": {
+   "caja": [
+    0,
+    1409,
+    1670,
+    1783
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 752,
+   "salida": 37
+  },
+  "fecha": "2026-11-01T17:35:36"
+ }
+}

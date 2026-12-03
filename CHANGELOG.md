@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 — unreleased
+
+- Builds SN 56.11 (63 variants) and SN I (4,339 variants, tables only).
+- Bundles the sandhi splitter. A missing splitter is now an error.
+- `build` and `clean` remove only what they can make again.
+- States separate licences for code, splitter data and source texts.
+- Reproduces the full SN I XML byte for byte with `regenerate`.
+- Includes the source texts; requires `dpd.db` for the full XML.
+- Documents the engine rules, settings and the `regenerate` command.

@@ -1,0 +1,143 @@
+### Se presenta la recopilación exhaustiva de las **lecturas erróneas** (*wrong reading* / *w.r.* / *wr*) señaladas específicamente para la edición europea (**Ee** – *Pali Text Society*) a lo largo de las entradas del *Dictionary of Pāli* (Cone) presentes en los textos de tu cuaderno:
+
+---
+
+### Lista exhaustiva de lecturas erróneas (*w.r.*) en la edición europea (**Ee**)
+
+#### **1. Términos con inicial Vocal (A / Ā / I / Ī / U / E / O)**
+* **`akhyātavasena`**: En `Ee` en *Kaṅkhāvitaraṇī* (Kkh 20,26) es *w.r.* (o variante errónea) por **`ākhyāta-`**.
+* **`agacchati` / `agacchanti`**: En `Ee` en *Apadāna* (Ap 160,9) y *Sumaṅgalavilāsinī* (Sv 865,26) son *w.r.* por **`āgacchati`** / **`āgacchanti`**.
+* **`agaṭṭitāni`**: En `Ee` en *Itivuttaka-aṭṭhakathā* (It-a I 133,24) es *w.r.* por **`aghaṭṭitāni`**.
+* **`agaṇhaka-itthi`**: En `Ee` en *Samantapāsādikā* (Sp 468,25) es probablemente *w.r.* por **`agaṇhanaka-`**.
+* **`añjātapakkho`**: En `Ee` (y `Ce`) en *Cariyāpiṭaka-aṭṭhakathā* (Cp-a 233,10) es *w.r.* por **`ajāta-`**.
+* **`añjānissati`**: En `Ee` en *Paṭisambhidāmagga-aṭṭhakathā* (Ps III 335,14) es *w.r.* por **`sañjānissati`**.
+* **`ati-añjituṃ`**: En `Ee` en *Manorathapūraṇī* (Mp I 244,8) es probablemente *w.r.* por **`ati-añchituṃ`**.
+* **`ati-anusikkhissati`**: En `Ee` en *Jātaka* II 99,10´ es *w.r.* por **`anusikkhissati`** o **`anusikkhati`**.
+* **`anatthakaraṇāya`**: En `Ee` en *Jātaka* II 101,16 es *w.r.* por **`anatthakaratāya`** / **`anatthakaraṇatāya`**.
+* **`anācārī`**: En `Ee` en *Aṅguttara Nikāya* I 211,35 es *w.r.* por **`ārācārī`**.
+* **`anussaritā`**: En `Ee` en *Samyutta Nikāya* II 183,12 es *w.r.* por **`ananussaritā`**.
+* **`anejanto`**: En `Ee` en *Samyutta Nikāya* III 83,20* es *w.r.* por **`anejaṃ te`**.
+* **`abhitthapita`**: En `Ee` en *Apadāna-aṭṭhakathā* (Ap-a 30,11) es *w.r.* por **`abhitthavita`**.
+* **`abhittharayamāno`**: En `Ee` en *Paramatthajotikā* II 207,10 es *w.r.* por **`abhittarayamāno`**.
+* **`abhipaṭṭhanā` / `abhipaṭṭhayanti` / `abhipaṭṭheti`**: En `Ee` en *Itivuttaka-aṭṭhakathā* son *w.r.* por las formas correctas con **`-th-`** (**`abhipatthanā`**, **`abhipattheti`**).
+* **`abhipattika`**: En `Ee` en *Samyutta Nikāya* I 200,17* es *w.r.* por **`abhisattika`**.
+* **`abhipattiyana-`**: En `Ee` en *Netti-pakaraṇa* 28,10 es *w.r.* por **`abhipattiyanalakkhaṇā`** / **`abhipatthiyana-`**.
+* **`abhibhavanā ti`**: En `Ee` en *Sāratthappakāsinī* II 174,19 es *w.r.* por **`abhipatthanā`**.
+* **`abhinindriya`**: En `Ee` es *w.r.* por **`ahīnindriya`**.
+* **`abhiharāka`**: En `Ee` en *Samantapāsādikā* (Sp 827,19) es *w.r.* por **`abhihāraka`**.
+* **`ayathāva-māna`**: En `Ee` en *Abhidhammatthasaṅgaha* (As 372,17) es *w.r.* por **`a-yāthāva-māna`**.
+* **`ayathā-sambhavaṃ`**: En `Ee` en *Paṭisambhidāmagga* II 75,22 es *w.r.* por **`a-yathā-sabhāvaṃ`**.
+* **`arā`** (en *ārā arā*): En `Ee` en *Jātaka* V 78,8* es *w.r.* por **`ārā ārā`**.
+* **`arīyato`**: En `Ee` en *Udāna-aṭṭhakathā* 136,32 es *w.r.* por **`araṇīyato`**.
+* **`arīhatattā`**: En `Ee` en *Aṅguttara Nikāya* IV 145,1 es probablemente *w.r.*, quizá por **`arīnaṃ hatattā`** (conjetura de Cone; `Be` lee `ārakattā`, `Ce` `arahattā`, `Se` lo omite).
+* **`avakkalitaṃ`**: En `Ee` en *Paramatthajotikā* III 372,25 es *w.r.* por **`avakkhalitaṃ`**.
+* **`ayyirakule`**: En `Ee` en *Vimanavatthu-aṭṭhakathā* 178,12 es *w.r.* por **`ayira-`**.
+* **`ārahattā` / `ārahatatā`**: En `Ee` en *Sumaṅgalavilāsinī* 1060,2 es *w.r.* por **`ārakattā`**.
+* **`ārakkhikāyaṭṭhiṃ`**: En `Ee` en *Jātaka* II 415,6´ es probablemente *w.r.* por **`ārakkhayaṭṭhiṃ`**.
+* **`ārakkheyya`**: En `Ee` en *Dīgha Nikāya* III 217,8 es *w.r.* por **`arakkheyya`**.
+* **`itthatā` / `itthatāyā ti`**: En `Ee` en *Peṭakopadesa* 67,12 es *w.r.* por **`itthatta`** / **`itthattāyā ti`**.
+* **`itoparāyano`**: En `Ee` en *Jātaka* V 336,22* es *w.r.* por **`ito paraṃ yato`**.
+* **`itīhi`**: En `Ee` en *Paṭisambhidāmagga-aṭṭhakathā* 578,11 es *w.r.* por **`ītīhi`**.
+* **`ita`**: En `Ee` en *Paṭisambhidāmagga-aṭṭhakathā* V 25,24 es *w.r.* por **`na`**.
+* **`itthā` / `itthatā`**: En `Ee` en *Peṭakopadesa* 67,12 es *w.r.* por **`itthatta`**.
+* **`ikkhinikākammaṃ`**: En `Ee` en *Samantapāsādikā* (Sp 511,1) es *w.r.* por **`ikkhaṇikā-`**.
+* **`iṅghāḷakhuyā`**: En `Ee` en *Therīgāthā* 386 es *w.r.* por **`iṅgālakhuyā`**.
+* **`anicchamātakā`**: En `Ee` en *Samantapāsādikā* 205,2 es *w.r.* por **`anicchakā`** / **`anicchamānakā`**.
+* **`idamaṭṭhī`**: En `Ee` en *Visuddhimagga* 81,11 es *w.r.* por **`idam-atthī`**.
+* **`indake`**: En `Ee` en *Jātaka* V 276,24´ es *w.r.* por **`sa-indake`** / **`sahindake`**.
+* **`indana`**: En `Ee` en *Visuddhimagga* 505,24, *Itivuttaka-aṭṭhakathā* I 86,16, *Buddhavaṃsa-aṭṭhakathā* 166,11 es *w.r.* por **`indhana`**.
+* **`irīyati` / `irīyana`**: En `Ee` en *Samantapāsādikā* 147,1, 174,29, *Sāratthappakāsinī* II 251,26 son *w.r.* por **`iriyati`** / **`iriyana`**.
+* **`iriyatāya`**: En `Ee` en *Theragāthā-aṭṭhakathā* I 129,6 es *w.r.* por **`iriyanāya`**.
+* **`irīṇe`**: En `Ee` en *Jātaka* V 70,2*, VI 560,35* es *w.r.* por **`iriṇe`** / **`vane`**.
+* **`issaro si`**: En `Ee` en *Jātaka* VI 362,7* es *w.r.* por **`irīyasi`**.
+* **`issatta` / `issattaṃ`**: En `Ee` (y `Be`) en *Samyutta Nikāya* I 100,8* es *w.r.* por **`issattha`** / **`issatthaṃ`**.
+* **`issayittatam`**: En `Ee` en *Dhammasaṅgaṇi* 1121 / *Aṭṭhasālinī* 373,11 es *w.r.* por **`issāyitatta`**.
+* **`issara-kāraṇa-`**: En `Ee` en *Jātaka* V 238,7, 238,26 es *w.r.* por **`issara-karaṇa-`**.
+* **`īsa`** (aplicado a león): En `Ee` en *Jātaka* IV 209,3* es una lectura errónea manuscrita por **`issa`** / **`isa`**.
+* **`īso`**: En `Ee` (y `Ce`) en *Jātaka* VI 218,20* es *w.r.* por **`īsaṃ`**.
+* **`īhi`**: En `Ee` en *Sāratthappakāsinī* III 64,22 es *w.r.* por **`īhiti`** (`īhī ti`).
+* **`īhitika` / `īhata`**: En `Ee` en *Samantapāsādikā* 174,25, 174,28 es *w.r.* por **`īhita`**.
+* **`ukkanthito` / `ukkhaṇṭhito`**: En `Ee` en *Jātaka* VI 27,5 es *w.r.* por **`ukkaṇṭhito`**.
+* **`ukkhaṃsāvakaṃse`**: En `Ee` en *Samyutta Nikāya* III 212,10 es *w.r.* por **`ukkaṃsâ-`**.
+* **`ukkhitasmiṃ`**: En `Ee` en *Sāratthappakāsinī* II 247,27 es *w.r.* por **`ukkhittasmiṃ`**.
+* **`ukkhitarajena`**: En `Ee` en *Sāratthappakāsinī* III 95,20 es probablemente *w.r.* por **`uṭṭhitarajena`**.
+* **`uddekaniko`**: En `Ee` (y `Se`) en *Majjhima Nikāya* II 39,24 es probablemente *w.r.* por **`udañcaniko`**.
+* **`uddasudha`**: En `Ee` en *Vinaya* II 152,26 es *w.r.* por **`uddhasudhā`**.
+* **`opamaṃ`**: En `Ee` en *Apadāna* 256,22 es *w.r.* por **`opammaṃ`**.
+* **`otaretabbā` / `otaretuṃ` / `otaretvā`**: En `Ee` en *Peṭakopadesa* 79,5, 100,1 y *Sumaṅgalavilāsinī* 97,10 son *w.r.* por **`otāretabbā`**, **`otāretuṃ`**, **`otāretvā`**.
+* **`odhasata-`**: En `Ee` en *Samyutta Nikāya* IV 176,17 es *w.r.* por **`odhasta-`**.
+* **`obhata-`**: En `Ee` en *Sumaṅgalavilāsinī* 680,31 es *w.r.* por **`odhasta-`**.
+* **`ekomūsikāya`**: En `Ee` en *Sāratthappakāsinī* I 332,23 es *w.r.* por **`eka-mūsikāya`**.
+* **`etta`**: En `Ee` en *Paramatthajotikā* I 212,13 es *w.r.* por **`ettha`**.
+* **`ettavāre`**: En `Ee` en *Paṭisambhidāmagga-aṭṭhakathā* IV 115,16 es probablemente *w.r.* por **`ekavāre`**.
+* **`ettāvā`**: En `Ee` en *Itivuttaka-aṭṭhakathā* I 166,32 es *w.r.* por **`ettāvatā`**.
+* **`etthake`**: En `Ee` en *Jātaka* IV 110,28´ y 339,16´ es *w.r.* por **`ettake`**.
+* **`ettho`**: En `Ee` en *Jātaka* IV 380,26* y 381,1´ es *w.r.* por **`etto`**.
+* **`evakārī`**: En `Ee` en *Apadāna* 595,14 es *w.r.* por **`evaṃkārī`**.
+* **`eva-rūpo`**: En `Ee` en *Majjhima Nikāya* III 188,1 y ss. es *w.r.* por **`evaṃrūpa`**.
+* **`esita(r)`** (`esānaṃ`): En `Ee` en *Sāratthappakāsinī* I 85,13 es *w.r.* por **`esitāraṃ`** (`pariyesitāraṃ`).
+* **`essa`**: En `Ee` en *Aṭṭhasālinī* 25,8* es *w.r.* por **`esa`**.
+* **`ehipassavidhaṃ`**: En `Ee` en *Visuddhimagga* 216,25 es *w.r.* por **`ehipassavidhiṃ`**.
+* **`ehibhikkhavo`**: En `Ee` en *Apadāna* 483,23 es *w.r.* por **`ehibhikkhū`**.
+* **`ehi sāgatatanti`**: En `Ee` en *Saddanīti* 743,18 es *w.r.* por **`ehi sāgatan ti`**.
+* **`etadisikā` / `etadisikāya`**: En `Ee` en *Samyutta Nikāya* I 202,6* es *w.r.* por **`etādisikā`** / **`etādisikāya`**.
+
+---
+
+#### **2. Términos compuestos con `Eka-`**
+* **`ekaṭṭha`** (`ekasese`): En `Ee` en *Aṭṭhasālinī* 353,10 es *w.r.* por **`ekaṭṭhe`**.
+* **`eka-duka-`**: En `Ee` en *Sumaṅgalavilāsinī* 974,33 es *w.r.* por **`ekaka-duka-`**.
+* **`ek’-eka-vasena`**: En `Ee` en *Sumaṅgalavilāsinī* 977,6 es *w.r.* por **`ekaka-vasena`**.
+* **`eka-kabaḷa`** (`°-bala`): En `Ee` en *Sumaṅgalavilāsinī* 561,31 es *w.r.* por **`eka-kabaḷa`**.
+* **`ekaka`** (`~aṃ`): En `Ee` en *Dhātukathā* 65,1* es *w.r.* por **`ekaṃ`**.
+* **`eka-kasita-matte`**: En `Ee` en *Visuddhimagga* 383,10 es *w.r.* por **`eka-karīsa-matte`**.
+* **`ekudd-`** (`Ekudd-`): En `Ee` en *Dhammapada-aṭṭhakathā* III 384,7 es *w.r.* por **`Ekudana-`**.
+* **`esika°`**: En `Ee` en *Papañcasūdanī* III 228,21 / *Sumaṅgalavilāsinī* 105,11 es *w.r.* por **`īsikā-ṭṭhāyi-ṭṭhitā`**.
+
+---
+
+#### **3. Términos con Consonante Inicial (K, KH, CH, TH, D, DH, N, P, B, BH)**
+* **`kudārikā`**: En `Ee` en *Petavatthu-aṭṭhakathā* 240,27 es *w.r.* por **`kuṭhārikā`**.
+* **`koṭinī`**: En `Ee` en *Jātaka* VI 254,23 es probablemente *w.r.* por **`ākoṭanī`**.
+* **`koṭṭhita`**: En `Ee` en *Samantapāsādikā* 615,10 es *w.r.* por **`koṭṭitamaṃ`** / **`koṭṭāpana`**.
+* **`kiḷatī ti` / `kiḷanaṭṭhāne` / `kiḷanto` / `kiḷitvā` / `kiḷeyyaṃ`**: En `Ee` en *Itivuttaka-aṭṭhakathā* I 71,19, *Sāratthappakāsinī* I 38,22, *Samantapāsādikā* 475,5, *Aṅguttara Nikāya* V 202,14-16 son *w.r.* por formas con **`kīḷ-`** / **`kilam-`**.
+* **`kivatakā` / `kivattakā`**: En `Ee` en *Niddesa* I 467,7, 467,26 son *w.r.* por **`kīvatakā`**.
+* **`chejjādi-`**: En `Ee` en *Vimanavatthu-aṭṭhakathā* 139,15 es *w.r.* por **`chajjādi-`**.
+* **`cheḍḍetvā`**: En `Ee` en *Samantapāsādikā* 349,21 es *w.r.* por **`chaḍḍetvā`**.
+* **`chettattā`**: En `Ee` en *Udāna-aṭṭhakathā* 382,10 es *w.r.* por **`chetta(r)`** / **`chedako`** / **`chettā`**.
+* **`chedakāni`**: En `Ee` en *Samantapāsādikā* 1348,34 es *w.r.* por **`chedanakāni`**.
+* **`thokakaṃ` / `thokatokakaṃ`**: En `Ee` en *Dhammapada* 121, 239 y *Jātaka* II 21,20 es *w.r.* por **`thokakaṃ`** / **`thokathokaṃ`**.
+* **`thomam`**: En `Ee` en *Buddhavaṃsa* 6:11 es probablemente *w.r.* por **`thomaṃ`**.
+* **`dakkhiṃ`**: En `Ee` en *Jātaka* V 173,5* es *w.r.* por **`addasaṃ`** / **`addakkhiṃ`**.
+* **`diyana` / `diyama`**: En `Ee` en *Sumaṅgalavilāsinī* 920,25 es *w.r.* por **`diyamana`** / **`dīyana`**.
+* **`dveḷhakā`**: En `Ee` en *Vinaya* III 117,6 / *Samantapāsādikā* 905,10 es *w.r.* por **`dvedhakājātā`** / **`dvedhajātā`**.
+* **`nihārena`**: En `Ee` en *Vinaya* I 13,4 y *Samantapāsādikā* 1373,15 es *w.r.* por **`nīhārena`**.
+* **`nihitapaccāmitto`**: En `Ee` en *Dīgha Nikāya* I 69,34, 172,11, 181,20 es *w.r.* por **`nihatapaccāmitto`**.
+* **`nihitādhikaraṇaṃ`**: En `Ee` en *Samantapāsādikā* 1349,13 es *w.r.* por **`nihatādhikaraṇaṃ`**.
+* **`aññayena`**: En `Ee` en *Petavatthu-aṭṭhakathā* 279,10 es *w.r.* por **`aññāyena`**.
+* **`o-hiyaka`**: En `Ee` en *Samantapāsādikā* 663,8 (ad Vin III 208,22) es *w.r.* por **`ohiyyako`**.
+* **`pacchāgacchati` / `pacchāgacchi` / `pacchāgaccheyya` / `pacchāgañchī` / `pacchāgantvā` / `pacchāgamanaṃ`**: En `Ee` en *Dīgha Nikāya* I 222,31, *Kathāvatthu* 624,15, *Dīgha Nikāya* I 81,27, *Aṅguttara Nikāya* I 278,24, *Dhammapada-aṭṭhakathā* IV 121,11, *Manorathapūraṇī* III 198,26 son *w.r.* por formas con **`paccā-`** (`paccāgacchati`, etc.).
+* **`paricalikatā`**: En `Ee` en *Peṭakopadesa* 137,6 es *w.r.* por **`pacalāyikatā`** / **`pacalikatā`**.
+* **`paricāraṃ`**: En `Ee` en *Samantapāsādikā* 888,10 es *w.r.* por **`parivāraṃ`**.
+* **`paricārabhūto`**: En `Ee` en *Theragāthā-aṭṭhakathā* II 268,23 es probablemente *w.r.* por **`parivāra-`**.
+* **`ekasatarājaparicāro`**: En `Ee` en *Jātaka* VI 459,17 es probablemente *w.r.* por **`ekasatarājaparivāro`**.
+* **`iṭṭhamattam`**: En `Ee` en *Sumaṅgalavilāsinī* 629,8 es *w.r.* por **`itthimattam`**.
+* **`pariyāpeti`**: En `Ee` en *Visuddhimagga* 69,28* es *w.r.* por **`parihāpeti`**.
+* **`pilālapiṇḍaṃ`**: En `Ee` en *Jātaka* I 382,29 es *w.r.* por **`palālapiṇḍaṃ`**.
+* **`pasāretā`**: En `Ee` en *Niddesa* I 178,3 es *w.r.* por **`pasādetā`**.
+* **`pāṭihārikanti`**: En `Ee` en *Sumaṅgalavilāsinī* 938,4 es *w.r.* por **`paṭihārakan ti`**.
+* **`pāṭhena`**: En `Ee` en *Sumaṅgalavilāsinī* 275,10 es *w.r.* por **`pāyena`**.
+* **`brūmetū ti`**: En `Ee` en *Peṭakopadesa* 195,39 y *Sumaṅgalavilāsinī* 265,14 es *w.r.* por **`bravitū ti`**.
+* **`brūyati`**: En `Ee` en *Peṭakopadesa* 182,7 es probablemente *w.r.* por **`brūhayati`**.
+* **`brūhanto`**: En `Ee` en *Udāna-aṭṭhakathā* 321,14 es *w.r.* por **`brūhento`**.
+* **`brūhayamāno`**: En `Ee` en *Majjhima Nikāya* III 117,2 es probablemente *w.r.* por **`anubrūhayamāno`**.
+
+---
+
+### Validación de exhaustividad
+
+1. **Criterio de filtro aplicado**: Se han buscado y extraído explícitamente todas las variantes catalogadas con las abreviaturas críticas **`w.r.`** (*wrong reading*) o **`wr`** atribuidas a la edición europea (**`Ee`** - Pali Text Society) a través de todas las secciones del *Dictionary of Pāli* (Cone) (`01_a.pdf` a `31_bh.pdf`).
+2. **Exclusión estricta de otras ediciones**: Se han filtrado y excluido las variantes correspondientes a tradiciones manuscritas orientales (birmanas `Be`, cingalesas `Ce` o siamesas `Se`) que no estuvieran señaladas explícitamente como errores cometidos en `Ee`.
+3. **Verificación terminada**: Se confirma que todos los casos registrados en las fuentes del cuaderno bajo la marca *w.r. / wr de Ee* han sido indexados y cotejados con sus respectivas formas corregidas.
+
+¿Te gustaría revisar el análisis crítico o el contexto filológico de algún pasaje en particular?

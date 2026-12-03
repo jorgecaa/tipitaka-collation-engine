@@ -1,0 +1,64 @@
+{
+ "imagen|243|puñña- kiriyavatthuṃ adhimattaṃ kataṃ hoti, bhāvanāmayaṃ puññakiriyavatthuṃ nābhisambhoti. So kāyassa bhedā parammaraṇā ⟦…⟧ Devānaṃ sahavya- taṃ upapajjati. Tatra bhikkhave Vasavattī devaputto dānamayaṃ puññakiriyavatthuṃ atirekaṃ karitvā sīlam|paranimmitanvasavattīnaṃ": {
+  "respuesta": {
+   "impreso": "Paranimmitavasavattīnaṃ",
+   "linea": "parammaraṇā Paranimmitavasavattīnaṃ devānaṃ sahavya-"
+  },
+  "crudo": "{\"impreso\": \"Paranimmitavasavattīnaṃ\", \"linea\": \"parammaraṇā Paranimmitavasavattīnaṃ devānaṃ sahavya-\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\npuñña- kiriyavatthuṃ adhimattaṃ kataṃ hoti, bhāvanāmayaṃ puññakiriyavatthuṃ nābhisambhoti. So kāyassa bhedā parammaraṇā ⟦…⟧ Devānaṃ sahavya- taṃ upapajjati. Tatra bhikkhave Vasavattī devaputto dānamayaṃ puññakiriyavatthuṃ atirekaṃ karitvā sīlam",
+  "recorte": {
+   "caja": [
+    0,
+    1110,
+    1518,
+    1435
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 665,
+   "salida": 43
+  },
+  "fecha": "2026-11-01T16:35:48"
+ },
+ "imagen|304|adi vā me tāhi devatāhi saddhiṃ sannivutthapubbaṃ yadi vā na sannivutthapub- ban’ ti. 6. Yāva kīvañ ca me bhikkhave evaṃ ⟦…⟧ adhidevañāṇadassanaṃ na suvisuddhaṃ ahosi, neva tāvāhaṃ bhikkhave sadevake loke samārake sabrah- make sassamaṇabrāhmaṇiy|aṭṭhaparivaṭṭhaṃ": {
+  "respuesta": {
+   "impreso": "aṭṭhapari- vattaṃ",
+   "linea": "6. Yāva¹⁰ kīvañ¹⁰ ca¹¹ me¹¹ bhikkhave evaṃ aṭṭhapari-"
+  },
+  "crudo": "{\"impreso\": \"aṭṭhapari- vattaṃ\", \"linea\": \"6. Yāva¹⁰ kīvañ¹⁰ ca¹¹ me¹¹ bhikkhave evaṃ aṭṭhapari-\"}",
+  "modelo": "deepseek-flash",
+  "instruccion": "Recibes el recorte de una página impresa de la Pali Text Society y un pasaje de esa página tomado de una copia digital, con un hueco marcado ⟦…⟧. Transcribe exactamente lo que el libro imprime en el lugar del hueco, letra por letra, con los diacríticos tal como se ven en la imagen (punto bajo, macrón, tilde; la PTS antigua escribe a veces la vocal larga con circunflejo: â, î, û). No completes con lo que esperarías ni corrijas lo que veas: si una letra no se distingue, escribe ? en su lugar. Si no encuentras el pasaje en la imagen, devuelve cadenas vacías. Responde solo JSON: {\"impreso\": \"lo que imprime el libro en el hueco\", \"linea\": \"la línea impresa entera\"}.",
+  "pregunta": "PASAJE (copia digital, con el hueco):\nadi vā me tāhi devatāhi saddhiṃ sannivutthapubbaṃ yadi vā na sannivutthapub- ban’ ti. 6. Yāva kīvañ ca me bhikkhave evaṃ ⟦…⟧ adhidevañāṇadassanaṃ na suvisuddhaṃ ahosi, neva tāvāhaṃ bhikkhave sadevake loke samārake sabrah- make sassamaṇabrāhmaṇiy",
+  "recorte": {
+   "caja": [
+    0,
+    1250,
+    1518,
+    1555
+   ],
+   "puntos": 300,
+   "localizado_por": "tesseract IAST"
+  },
+  "parametros": {
+   "temperature": 0,
+   "thinking": false,
+   "json": true,
+   "detail": "high"
+  },
+  "uso": {
+   "entrada": 666,
+   "salida": 54
+  },
+  "fecha": "2026-11-01T16:35:59"
+ }
+}

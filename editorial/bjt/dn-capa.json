@@ -1,0 +1,6 @@
+{
+ "que_es": "Correcciones de Jorge al Dīgha del BJT, contra el escaneo: las notas con Cᵉ sola que respondió «difiere» en /ce-sola (revisa_ce_sola.py), con lo que imprime el libro. `bjt.py` las aplica al leer, sin tocar el corpus. Añadidas el 2026-10-24 a petición de Jorge, SIN segunda pasada de verificación; cada una lleva `caso` (la nota del XML) y `nota_xml`.",
+ "hecho": "2026-10-24T18:28:34",
+ "correcciones": [],
+ "retiradas_2026_11_09": "8 correcciones retiradas: enviadas a tipitaka.lk y ya revisadas por ellos (commits 6e73693, 7522a65 y 358b6c1); copia en .trash/bjt-capas-antes-2026-11-09/. Jorge, 2026-11-09."
+}

@@ -1,0 +1,189 @@
+{
+ "qué es": "fiabilidad de una afirmación del aparato: válidas / fabricadas con las mismas señales (clase|forma|literal)",
+ "fecha": "2026-10-10",
+ "vara": "validez filológica (medir_fiabilidad._valida)",
+ "unidades": [
+  "DN 9",
+  "DN 11",
+  "DN 13",
+  "DN 21",
+  "MN 1",
+  "MN 10",
+  "MN 14",
+  "MN 27",
+  "MN 38",
+  "MN 118",
+  "SN 12.2",
+  "SN 22.59",
+  "SN 35.28",
+  "SN 56.11",
+  "SN 22.1",
+  "SN 46.55",
+  "AN 3.65",
+  "AN 4.27",
+  "AN 5.57",
+  "AN 8.30",
+  "AN 10.60",
+  "AN 7.64"
+ ],
+ "semillas": [
+  1,
+  2
+ ],
+ "afirmaciones": 12148,
+ "media": 0.9205630556470201,
+ "suavizado": 20,
+ "clases": [
+  "adición (inserts X)",
+  "in full",
+  "inserts pe",
+  "lectura",
+  "omisión"
+ ],
+ "celdas": {
+  "adición (inserts X)|lectura dos o más palabras más larga que el lema|el testigo trae la lectura": [
+   81,
+   80
+  ],
+  "adición (inserts X)|lectura dos o más palabras más larga que el lema|el testigo trae lo de la base": [
+   6,
+   2
+  ],
+  "adición (inserts X)|lectura dos o más palabras más larga que el lema|empate caliente": [
+   15,
+   14
+  ],
+  "adición (inserts X)|lectura dos o más palabras más larga que el lema|ni una ni otra": [
+   1,
+   0
+  ],
+  "adición (inserts X)|otro número de palabras (±1)|el testigo trae la lectura": [
+   37,
+   37
+  ],
+  "adición (inserts X)|otro número de palabras (±1)|empate caliente": [
+   1,
+   1
+  ],
+  "adición (inserts X)|otro número de palabras (±1)|ni una ni otra": [
+   4,
+   0
+  ],
+  "in full|lectura dos o más palabras más larga que el lema|el testigo trae la lectura": [
+   21,
+   15
+  ],
+  "in full|lectura dos o más palabras más larga que el lema|ni una ni otra": [
+   209,
+   209
+  ],
+  "inserts pe|silencio|apoyada": [
+   1137,
+   1123
+  ],
+  "inserts pe|silencio|contradicha": [
+   93,
+   84
+  ],
+  "inserts pe|silencio|indeterminada": [
+   141,
+   135
+  ],
+  "lectura|la lectura es un trozo del lema|el testigo trae lo de la base": [
+   183,
+   0
+  ],
+  "lectura|la lectura es un trozo del lema|ni una ni otra": [
+   11,
+   0
+  ],
+  "lectura|lectura dos o más palabras más corta que el lema|el testigo trae la lectura": [
+   105,
+   90
+  ],
+  "lectura|lectura dos o más palabras más corta que el lema|el testigo trae lo de la base": [
+   13,
+   3
+  ],
+  "lectura|lectura dos o más palabras más corta que el lema|empate caliente": [
+   6,
+   6
+  ],
+  "lectura|lectura dos o más palabras más corta que el lema|ni una ni otra": [
+   55,
+   2
+  ],
+  "lectura|lectura dos o más palabras más larga que el lema|el testigo trae lo de la base": [
+   1,
+   0
+  ],
+  "lectura|lectura dos o más palabras más larga que el lema|empate caliente": [
+   1,
+   0
+  ],
+  "lectura|otro número de palabras (±1)|el testigo trae la lectura": [
+   74,
+   51
+  ],
+  "lectura|otro número de palabras (±1)|el testigo trae lo de la base": [
+   143,
+   1
+  ],
+  "lectura|otro número de palabras (±1)|empate caliente": [
+   6,
+   2
+  ],
+  "lectura|otro número de palabras (±1)|ni una ni otra": [
+   28,
+   1
+  ],
+  "lectura|palabra por palabra|el testigo trae la lectura": [
+   269,
+   239
+  ],
+  "lectura|palabra por palabra|el testigo trae lo de la base": [
+   14,
+   2
+  ],
+  "lectura|palabra por palabra|empate caliente": [
+   29,
+   29
+  ],
+  "lectura|palabra por palabra|ni una ni otra": [
+   6,
+   1
+  ],
+  "lectura|una palabra por otra|el testigo trae la lectura": [
+   6432,
+   6362
+  ],
+  "lectura|una palabra por otra|el testigo trae lo de la base": [
+   263,
+   249
+  ],
+  "lectura|una palabra por otra|empate caliente": [
+   962,
+   962
+  ],
+  "lectura|una palabra por otra|ni una ni otra": [
+   237,
+   224
+  ],
+  "omisión|silencio|el testigo la salta": [
+   1183,
+   1119
+  ],
+  "omisión|silencio|el testigo la trae": [
+   115,
+   31
+  ],
+  "omisión|silencio|ni una ni otra": [
+   265,
+   108
+  ],
+  "omisión|silencio|sin contexto": [
+   1,
+   1
+  ]
+ }
+}

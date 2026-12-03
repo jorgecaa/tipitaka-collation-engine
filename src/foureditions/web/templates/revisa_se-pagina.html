@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>¿Dónde está en la edición tailandesa?</title>
+<style><!-- asset:revisa_se-pagina-0.css --></style></head><body>
+<header><h1>¿Dónde está este texto en la edición tailandesa?</h1>
+<span id="pos" class="gris"></span>
+<button id="ant">← Anterior</button><button id="sig">Siguiente →</button>
+<label><input type="checkbox" id="pend"> ver solo lo pendiente</label>
+<span style="flex:1"></span><a href="/">inicio</a> · <a href="/pts">revisión de la PTS</a></header>
+<div id="guia"><b>Cómo se hace:</b> a la izquierda está el texto de la VRI. A la derecha, el archivo tailandés.
+<b>Arrastra con el ratón</b> sobre las líneas de la derecha para <b style="background:var(--verde);padding:0 4px">pintar de verde</b> el texto que es el mismo que el de la izquierda.
+Para mover solo un borde, <b>mayúscula + clic</b> en la línea hasta donde quieras llegar. Cuando lo verde esté bien, pulsa el botón verde.</div>
+<div id="estado"></div>
+<div id="capa">
+ <div class="caja"><h2 id="tvri">Texto de la VRI</h2><div id="vri" class="pali"></div></div>
+ <div class="caja"><h2>Archivo tailandés <span class="leyenda" style="font-weight:400"> · <span style="background:var(--verde)">verde = tu selección</span><span style="border-left:5px solid var(--rojo)">lo que decía el índice</span><span style="background:var(--naranja);color:#fff">palabra que solo trae este párrafo</span></span></h2>
+ <div id="se" class="pali"></div></div>
+</div>
+<div id="acciones">
+ <button id="si" class="grande si">✔ Esto en verde es el mismo texto</button>
+ <button id="noesta" class="grande no">✘ No está aquí</button>
+ <button id="duda" class="grande duda">? No estoy seguro</button>
+ <button id="volver">↺ Volver a la propuesta</button>
+ <span>nota (opcional): <input id="nota"></span>
+</div>
+<div style="padding:0 18px 30px">
+ <div class="caja"><b>Comprobación de lo que está en verde</b> <span id="lineas" class="gris"></span><ul id="chequeo"></ul></div>
+ <p id="ayuda" class="gris">Teclado, si lo prefieres: <kbd>←</kbd> <kbd>→</kbd> anterior y siguiente · <kbd>a</kbd> guardar lo verde · <kbd>n</kbd> no está · <kbd>u</kbd> no estoy seguro.</p>
+</div>
+<script><!-- asset:revisa_se-pagina-1.js --></script></body></html>

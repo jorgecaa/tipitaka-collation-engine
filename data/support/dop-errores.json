@@ -1,0 +1,2245 @@
+{
+ "que_es": "Errores de Eᵉ sin corrección marcados por Jorge en /dop ({{x:dop}}): el cotejo aparta la lectura de Eᵉ igual a `forma` en esa página (`colacionada._dop_sitio`). Derivado de editorial/dop/decisiones.json por construye_capa_dop.",
+ "errores": [
+  {
+   "volumen": "DN I",
+   "pagina": 9,
+   "forma": "āyudhalakkhaṇaṃ",
+   "cita": "D I 9, 17",
+   "fecha": "2026-11-05",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 11,
+   "forma": "jivhānittaddanaṃ",
+   "cita": "D I 11, 19",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 51,
+   "forma": "pucchittho",
+   "cita": "D I 51, 22",
+   "fecha": "2026-11-05",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 54,
+   "forma": "paleti",
+   "cita": "D I 54, 20",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 81,
+   "forma": "āgañciṃ",
+   "cita": "D I 81, 29",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 81,
+   "forma": "āgañciṃ",
+   "cita": "D I 81, 31",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 95,
+   "forma": "brūmetūti",
+   "cita": "D I 95, 19",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 223,
+   "forma": "pahaṃ",
+   "cita": "D I 223, 12*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 237,
+   "forma": "Chandāvā",
+   "cita": "D I 237, 11",
+   "fecha": "2026-11-05",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 237,
+   "forma": "brāhmacariyā",
+   "cita": "D I 237, 12",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN I",
+   "pagina": 246,
+   "forma": "kāmaanubandhanabaddhā",
+   "cita": "D I 246, 3",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 164,
+   "forma": "parikiriṃsu",
+   "cita": "D II 164, 23",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 198,
+   "forma": "nikkhipitaṃ",
+   "cita": "D II 198, 25",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 242,
+   "forma": "kuruṭṭharū",
+   "cita": "D II 242, 17*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 244,
+   "forma": "jahāsi",
+   "cita": "D II 244, 2*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 264,
+   "forma": "pajjhāyit' assu",
+   "cita": "D II 264, 21",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 264,
+   "forma": "jalati su",
+   "cita": "D II 264, 22",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 267,
+   "forma": "ativaṇṇati",
+   "cita": "D II 267, 18",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 274,
+   "forma": "cūtā",
+   "cita": "D II 274, 21*",
+   "fecha": "2026-11-05",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 284,
+   "forma": "pucchittho",
+   "cita": "D II 284, 2",
+   "fecha": "2026-11-05",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 14,
+   "forma": "ovāditā",
+   "cita": "D III 14, 4",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 48,
+   "forma": "atipāpeti",
+   "cita": "D III 48, 20",
+   "fecha": "2026-11-17",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 274,
+   "forma": "uviṭṭhā",
+   "cita": "D II 274, 10",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 154,
+   "forma": "āvasiko",
+   "cita": "D III 154, 2*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 165,
+   "forma": "bodhiṃ asahāna-dhammatan",
+   "cita": "D III 165, 25*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 174,
+   "forma": "puthulā",
+   "cita": "D III 174, 16*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 179,
+   "forma": "panudetīti",
+   "cita": "D III 179, 10*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 189,
+   "forma": "parivedenti",
+   "cita": "D III 189, 25",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN III",
+   "pagina": 91,
+   "forma": "veluvalatthitāya",
+   "cita": "S III 91, 11",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN III",
+   "pagina": 155,
+   "forma": "kasako",
+   "cita": "S III 155, 19",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN III",
+   "pagina": 170,
+   "forma": "Parimuccitā",
+   "cita": "S III 170, 25*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 343,
+   "forma": "apanaddha-kalāpaṃ",
+   "cita": "D II 343, 13",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 100,
+   "forma": "carahi",
+   "cita": "D III 100, 16",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 144,
+   "forma": "anuvicarati",
+   "cita": "M I 144, 5",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN I",
+   "pagina": 511,
+   "forma": "paladdho",
+   "cita": "M I 511, 23",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN II",
+   "pagina": 7,
+   "forma": "ucchepake",
+   "cita": "M II 7, 31",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN II",
+   "pagina": 39,
+   "forma": "uddekaniko",
+   "cita": "M II 39, 24",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 91,
+   "forma": "paṭibhajitvā",
+   "cita": "M III 91, 5",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 208,
+   "forma": "ādiso va",
+   "cita": "M III 208, 32",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 214,
+   "forma": "uppajjaṃ",
+   "cita": "M III 214, 15",
+   "fecha": "2026-11-17",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 243,
+   "forma": "pavaṭṭikāya",
+   "cita": "M III 243, 21",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN I",
+   "pagina": 83,
+   "forma": "ajjatañ",
+   "cita": "S I 83, 29",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN I",
+   "pagina": 104,
+   "forma": "paccagū",
+   "cita": "S I 104, 32*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN I",
+   "pagina": 198,
+   "forma": "pariyodātaṃ",
+   "cita": "S I 198, 14*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN II",
+   "pagina": 230,
+   "forma": "diṭṭhagatena",
+   "cita": "S II 230, 3",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN II",
+   "pagina": 264,
+   "forma": "ukkhāsatam",
+   "cita": "S II 264, 20",
+   "fecha": "2026-11-05",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 20,
+   "forma": "andhabhūtam",
+   "cita": "S IV 20, 33",
+   "fecha": "2026-11-05",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 196,
+   "forma": "ujujātaṃ",
+   "cita": "S IV 196, 23",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 6,
+   "forma": "dhammasannāho",
+   "cita": "S V 6, 14*",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 47,
+   "forma": "papātena papateyyāti",
+   "cita": "S V 47, 29",
+   "fecha": "2026-11-05",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN III",
+   "pagina": 115,
+   "forma": "ekantakusalāyatikā",
+   "cita": "M III 115, 9",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 176,
+   "forma": "disā",
+   "cita": "D III 176, 12*",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 352,
+   "forma": "anāḷiko",
+   "cita": "A III 352, 1",
+   "fecha": "2026-11-17",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 51,
+   "forma": "pariyenāya",
+   "cita": "S V 51, 7",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 379,
+   "forma": "dvākkhāto",
+   "cita": "S V 379, 28",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN IV",
+   "pagina": 362,
+   "forma": "pajjati",
+   "cita": "A IV 362, 10",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 172,
+   "forma": "anuggahitacitto",
+   "cita": "A III 172, 10",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 47,
+   "forma": "sneham",
+   "cita": "A II 47, 21*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN II",
+   "pagina": 179,
+   "forma": "assupasanaṃ",
+   "cita": "S II 179, 29",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 361,
+   "forma": "papāteyyāsi",
+   "cita": "S V 361, 14",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN I",
+   "pagina": 131,
+   "forma": "idhāgatā tādisikā bhaveyyuṃ",
+   "cita": "S I 131, 30*",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN IV",
+   "pagina": 191,
+   "forma": "pati",
+   "cita": "A IV 191, 6",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 384,
+   "forma": "anāḷiko",
+   "cita": "A III 384, 11",
+   "fecha": "2026-11-17",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN II",
+   "pagina": 210,
+   "forma": "abhibhavanā brahmacārī brahmacārabhibhavanenāti",
+   "cita": "S II 210, 18",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN II",
+   "pagina": 244,
+   "forma": "yev' eko",
+   "cita": "M II 244, 3",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "MN II",
+   "pagina": 123,
+   "forma": "pabbājitā",
+   "cita": "M II 123, 13",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "SN I",
+   "pagina": 197,
+   "forma": "duruttamo",
+   "cita": "S I 197, 17*",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN V",
+   "pagina": 133,
+   "forma": "carapurāya",
+   "cita": "A V 133, 19",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 217,
+   "forma": "baliyajātāni",
+   "cita": "S V 217, 4",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN IV",
+   "pagina": 169,
+   "forma": "Dhamath",
+   "cita": "A IV 169, 1",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 44,
+   "forma": "bhavyaṃ",
+   "cita": "A II 44, 4*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 107,
+   "forma": "khattā",
+   "cita": "A II 107, 30",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 9,
+   "forma": "candano",
+   "cita": "A I 9, 27",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 76,
+   "forma": "apajahā",
+   "cita": "A III 76, 12",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN V",
+   "pagina": 248,
+   "forma": "appatikkho",
+   "cita": "A V 248, 21",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN IV",
+   "pagina": 144,
+   "forma": "ninahātattā",
+   "cita": "A IV 144, 25",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 448,
+   "forma": "bhāyamānā",
+   "cita": "S V 448, 2",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN IV",
+   "pagina": 355,
+   "forma": "dissatū",
+   "cita": "A IV 355, 22",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "SN IV",
+   "pagina": 303,
+   "forma": "anusarissatīti",
+   "cita": "S IV 303, 21",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "MN II",
+   "pagina": 135,
+   "forma": "pacchādesi",
+   "cita": "M II 135, 19",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "SN II",
+   "pagina": 125,
+   "forma": "ajjhattā",
+   "cita": "S II 125, 8",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 176,
+   "forma": "paṭidisā",
+   "cita": "D III 176, 12*",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 113,
+   "forma": "apaṇṇakataṃ paṭipadaṃ",
+   "cita": "A I 113, 14",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 124,
+   "forma": "khāyitabbaṃ",
+   "cita": "A II 124, 19",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 23,
+   "forma": "anuvicarati",
+   "cita": "A III 23, 3",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 231,
+   "forma": "ussadakajāto",
+   "cita": "A III 231, 16",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 54,
+   "forma": "pabhā",
+   "cita": "A II 54, 10*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN IV",
+   "pagina": 89,
+   "forma": "ajjhāvasan ti",
+   "cita": "A IV 89, 21",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN V",
+   "pagina": 137,
+   "forma": "Kathaṃkathā",
+   "cita": "A V 137, 30",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN II",
+   "pagina": 269,
+   "forma": "Abhivādito",
+   "cita": "D II 269, 20",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN I",
+   "pagina": 279,
+   "forma": "ajjha",
+   "cita": "A I 279, 26*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "SN V",
+   "pagina": 274,
+   "forma": "agamiṃsu",
+   "cita": "S V 274, 18",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 50,
+   "forma": "anuggahītaṃ",
+   "cita": "A III 50, 21*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "DN III",
+   "pagina": 147,
+   "forma": "sukhambhiyo",
+   "cita": "D III 147, 20*",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN III",
+   "pagina": 76,
+   "forma": "apajahā",
+   "cita": "A III 76, 12",
+   "fecha": "2026-11-07",
+   "origen": "a mano"
+  },
+  {
+   "volumen": "AN II",
+   "pagina": 201,
+   "forma": "bhaddā",
+   "cita": "A II 201, 31",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 50,
+   "forma": "tāḷetvā",
+   "cita": "Ja I 50, 22",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 81,
+   "forma": "phītindriyo",
+   "cita": "Ja I 81, 28",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 150,
+   "forma": "nāgare",
+   "cita": "Ja I 150, 4",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 190,
+   "forma": "ghasituṃ",
+   "cita": "Ja I 190, 11´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 213,
+   "forma": "pādavārena",
+   "cita": "Ja I 213, 26",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 218,
+   "forma": "antataritvā",
+   "cita": "Ja I 218, 28",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 235,
+   "forma": "nippañño",
+   "cita": "Ja I 235, 21",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 285,
+   "forma": "pacchā agamāsi",
+   "cita": "Ja I 285, 22",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 338,
+   "forma": "jātirājāno",
+   "cita": "Ja I 338, 17´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 340,
+   "forma": "titthāraṇapakkhe",
+   "cita": "Ja I 340, 26",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 347,
+   "forma": "thāva",
+   "cita": "Ja I 347, 13",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 348,
+   "forma": "pabbhārante",
+   "cita": "Ja I 348, 32",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 364,
+   "forma": "ālaḷiṅgaṃ",
+   "cita": "Ja I 364, 22",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 380,
+   "forma": "pan",
+   "cita": "Ja I 380, 1",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 384,
+   "forma": "olokadhāmā",
+   "cita": "Ja I 384, 2",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 446,
+   "forma": "avamaṅgalyaṃ",
+   "cita": "Ja I 446, 28",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 454,
+   "forma": "ghotehi",
+   "cita": "Ja I 454, 24´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 474,
+   "forma": "gaṇḍikā",
+   "cita": "Ja I 474, 30",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 502,
+   "forma": "ñātuṃ",
+   "cita": "Ja I 502, 3´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja I",
+   "pagina": 504,
+   "forma": "nāsīviso",
+   "cita": "Ja I 504, 14",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 9,
+   "forma": "nibbedhikāye",
+   "cita": "Ja II 9, 25",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 57,
+   "forma": "nivodakaṃ",
+   "cita": "Ja II 57, 20",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 71,
+   "forma": "ūhacca",
+   "cita": "Ja II 71, 16*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 99,
+   "forma": "ati-anusikkhissati",
+   "cita": "Ja II 99, 10´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 101,
+   "forma": "anatthakaraṇāya",
+   "cita": "Ja II 101, 16",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 112,
+   "forma": "jambugāmikā",
+   "cita": "Ja II 112, 4",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 119,
+   "forma": "kulladattiko",
+   "cita": "Ja II 119, 21",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 134,
+   "forma": "upakūjito",
+   "cita": "Ja II 134, 8´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 134,
+   "forma": "-bhojanaka",
+   "cita": "Ja II 134, 24",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 146,
+   "forma": "vicchikasatapadiuccāliṅgapāṇikamakkaṭakādīsu",
+   "cita": "Ja II 146, 6´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 153,
+   "forma": "puredvārena",
+   "cita": "Ja II 153, 25",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 162,
+   "forma": "phālibhaddakavane",
+   "cita": "Ja II 162, 21",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 163,
+   "forma": "acār’ utāyaṃ",
+   "cita": "Ja II 163, 22*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 211,
+   "forma": "pānīyaṃ",
+   "cita": "Ja II 211, 6",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 261,
+   "forma": "jātikiṃ",
+   "cita": "Ja II 261, 4´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 261,
+   "forma": "pajātikin",
+   "cita": "Ja II 261, 4´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 265,
+   "forma": "khāṇu khānukorakāle",
+   "cita": "Ja II 265, 19",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 306,
+   "forma": "pitighātacoro",
+   "cita": "Ja II 306, 21",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 358,
+   "forma": "paccametha",
+   "cita": "Ja II 358, 7*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja II",
+   "pagina": 404,
+   "forma": "dāpetī ti",
+   "cita": "Ja II 404, 8",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 46,
+   "forma": "kaṭhine",
+   "cita": "Ja III 46, 21",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 91,
+   "forma": "patari",
+   "cita": "Ja III 91, 22*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 96,
+   "forma": "dayāyitabbaṃ mettāyitabbaṃ",
+   "cita": "Ja III 96, 23´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 116,
+   "forma": "parikkhāraṃ vividhaṃ",
+   "cita": "Ja III 116, 5",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 132,
+   "forma": "paribhuttamattassa",
+   "cita": "Ja III 132, 8",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 141,
+   "forma": "navacando ayaṃ juṇhapakkharattito",
+   "cita": "Ja III 141, 12´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 141,
+   "forma": "navacando",
+   "cita": "Ja III 141, 12´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 221,
+   "forma": "thalaṃ",
+   "cita": "Ja III 221, 1",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 263,
+   "forma": "karīsavācaṃ",
+   "cita": "Ja III 263, 6*",
+   "fecha": "2026-11-17",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 282,
+   "forma": "arena",
+   "cita": "Ja III 282, 16´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 340,
+   "forma": "anutapissatiti",
+   "cita": "Ja III 340, 26*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 409,
+   "forma": "phalapāṭikaṅkhinā",
+   "cita": "Ja III 409, 5´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 412,
+   "forma": "dhammacakkavattisaṃkhaṃ",
+   "cita": "Ja III 412, 13´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 430,
+   "forma": "bahūdikā",
+   "cita": "Ja III 430, 19´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 438,
+   "forma": "pacchābhāgesu",
+   "cita": "Ja III 438, 3",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 464,
+   "forma": "jīvar eva",
+   "cita": "Ja III 464, 17*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 471,
+   "forma": "chāhaṃ bhuttānaṃ",
+   "cita": "Ja III 471, 12",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 471,
+   "forma": "dinnaṃ hi hoti nībhataṃ",
+   "cita": "Ja III 471, 23*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 484,
+   "forma": "ajakaraṃ",
+   "cita": "Ja III 484, 16*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 492,
+   "forma": "cari",
+   "cita": "Ja III 492, 3*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja III",
+   "pagina": 499,
+   "forma": "kimatthikā",
+   "cita": "Ja III 499, 14*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 32,
+   "forma": "aḍatthi",
+   "cita": "Ja IV 32, 21*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 48,
+   "forma": "niddhāmase",
+   "cita": "Ja IV 48, 16*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 56,
+   "forma": "ghaṃsanti",
+   "cita": "Ja IV 56, 26*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 62,
+   "forma": "dānavato",
+   "cita": "Ja IV 62, 16",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 94,
+   "forma": "akālen’ ativassati",
+   "cita": "Ja IV 94, 13*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 104,
+   "forma": "pādacāraṃ",
+   "cita": "Ja IV 104, 23",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 183,
+   "forma": "bhūsīti",
+   "cita": "Ja IV 183, 1",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 195,
+   "forma": "ācāraguṇena taṃ",
+   "cita": "Ja IV 195, 24´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 215,
+   "forma": "kaṇḍatthā",
+   "cita": "Ja IV 215, 13",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 220,
+   "forma": "pāyesuṃ",
+   "cita": "Ja IV 220, 21",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 223,
+   "forma": "gharāsavā ti",
+   "cita": "Ja IV 223, 22´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 233,
+   "forma": "ānaditvā",
+   "cita": "Ja IV 233, 26*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 233,
+   "forma": "ānaditvā",
+   "cita": "Ja IV 233, 26*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 234,
+   "forma": "anugīto",
+   "cita": "Ja IV 234, 3´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 251,
+   "forma": "avekkhipantī",
+   "cita": "Ja IV 251, 24*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 281,
+   "forma": "bhāsamānā",
+   "cita": "Ja IV 281, 28",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 287,
+   "forma": "giricaranadiyo",
+   "cita": "Ja IV 287, 1*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 327,
+   "forma": "upapacciyamāno",
+   "cita": "Ja IV 327, 9",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 364,
+   "forma": "tilañchakā",
+   "cita": "Ja IV 364, 2*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 364,
+   "forma": "tilañchakā",
+   "cita": "Ja IV 364, 2*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 371,
+   "forma": "ābhatva",
+   "cita": "Ja IV 371, 26*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 381,
+   "forma": "ātape",
+   "cita": "Ja IV 381, 10´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 381,
+   "forma": "ātape",
+   "cita": "Ja IV 381, 10´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 382,
+   "forma": "Katth' eva bhaṭṭhā",
+   "cita": "Ja IV 382, 13*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 408,
+   "forma": "upanāmaye",
+   "cita": "Ja IV 408, 7*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 436,
+   "forma": "phala-",
+   "cita": "Ja IV 436, 3*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 470,
+   "forma": "corena",
+   "cita": "Ja IV 470, 23*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 477,
+   "forma": "anusāsento",
+   "cita": "Ja IV 477, 17",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja IV",
+   "pagina": 497,
+   "forma": "dhaṃsento",
+   "cita": "Ja IV 497, 25´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 33,
+   "forma": "parigaṇhatthāyāti",
+   "cita": "Ja V 33, 13",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 43,
+   "forma": "bhimūla",
+   "cita": "Ja V 43, 7*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 46,
+   "forma": "taṃ",
+   "cita": "Ja V 46, 8",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 58,
+   "forma": "pañcadasasuvaṇṇā",
+   "cita": "Ja V 58, 27´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 74,
+   "forma": "parikkitā",
+   "cita": "Ja V 74, 15´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 82,
+   "forma": "ca avāgat’ amhā",
+   "cita": "Ja V 82, 23*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 94,
+   "forma": "udakalasaṃ",
+   "cita": "Ja V 94, 26",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 99,
+   "forma": "gaṇḍatindurukkhe",
+   "cita": "Ja V 99, 4",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 101,
+   "forma": "mā pamādī ti",
+   "cita": "Ja V 101, 4´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 102,
+   "forma": "pahottha",
+   "cita": "Ja V 102, 21*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 117,
+   "forma": "avisare",
+   "cita": "Ja V 117, 5*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 117,
+   "forma": "adhikodhitaṃ",
+   "cita": "Ja V 117, 5*",
+   "fecha": "2026-11-08",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 118,
+   "forma": "avināsake",
+   "cita": "Ja V 118, 2´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 158,
+   "forma": "paṭibujjhitvāna",
+   "cita": "Ja V 158, 15*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 175,
+   "forma": "anussajitvā",
+   "cita": "Ja V 175, 29´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 178,
+   "forma": "parīsaje",
+   "cita": "Ja V 178, 6*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 180,
+   "forma": "pavaṭṭetvā",
+   "cita": "Ja V 180, 28",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 184,
+   "forma": "paṭījānitvā",
+   "cita": "Ja V 184, 2",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 198,
+   "forma": "pannagandho",
+   "cita": "Ja V 198, 19*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 221,
+   "forma": "paccupadissāmi",
+   "cita": "Ja V 221, 7*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 225,
+   "forma": "paccupadissāmi",
+   "cita": "Ja V 225, 15´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 231,
+   "forma": "anantaradvāre",
+   "cita": "Ja V 231, 23",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 242,
+   "forma": "cānuphusīyati",
+   "cita": "Ja V 242, 18*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 244,
+   "forma": "āpaṇamukhathalapathavāṇijā",
+   "cita": "Ja V 244, 22´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 254,
+   "forma": "kāmādhivimuttitaṃ",
+   "cita": "Ja V 254, 27",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 254,
+   "forma": "bhadrakā",
+   "cita": "Ja V 254, 29*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 267,
+   "forma": "aññaññaṃ",
+   "cita": "Ja V 267, 13*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 268,
+   "forma": "phālehi",
+   "cita": "Ja V 268, 27*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 272,
+   "forma": "kappanibbattānaṃ",
+   "cita": "Ja V 272, 13´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 297,
+   "forma": "palobhanto",
+   "cita": "Ja V 297, 15",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 303,
+   "forma": "kaṭiputhulaka",
+   "cita": "Ja V 303, 13´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 304,
+   "forma": "issāsaphalaṃ",
+   "cita": "Ja V 304, 11",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 304,
+   "forma": "nikuñjati",
+   "cita": "Ja V 304, 20*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 312,
+   "forma": "ujjhāyatha",
+   "cita": "Ja V 312, 17",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 315,
+   "forma": "upaṭṭhāhituṃ",
+   "cita": "Ja V 315, 6",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 323,
+   "forma": "sammataṃ idha",
+   "cita": "Ja V 323, 27*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 371,
+   "forma": "bhavassito",
+   "cita": "Ja V 371, 27*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 373,
+   "forma": "otiṇṇaṃ parikhaṃ",
+   "cita": "Ja V 373, 25*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 377,
+   "forma": "abhihāreyyuṃ",
+   "cita": "Ja V 377, 7*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 380,
+   "forma": "āmala-",
+   "cita": "Ja V 380, 6",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 410,
+   "forma": "nivāraṇī",
+   "cita": "Ja V 410, 22*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 452,
+   "forma": "uparamanti",
+   "cita": "Ja V 452, 20*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 464,
+   "forma": "na",
+   "cita": "Ja V 464, 17´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 471,
+   "forma": "upagaḷitakhelo",
+   "cita": "Ja V 471, 27",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 486,
+   "forma": "kante",
+   "cita": "Ja V 486, 13*",
+   "fecha": "2026-11-17",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 489,
+   "forma": "yo cāhane",
+   "cita": "Ja V 489, 18*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 490,
+   "forma": "nakkhatthadhammasaṅkhāte",
+   "cita": "Ja V 490, 9´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja V",
+   "pagina": 498,
+   "forma": "piyavatthūh’ ālaggo attānaṃ",
+   "cita": "Ja V 498, 23´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 15,
+   "forma": "palabbhehi",
+   "cita": "Ja VI 15, 25*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 17,
+   "forma": "khāraṃ āpatacchikaṃ",
+   "cita": "Ja VI 17, 22´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 20,
+   "forma": "apaneti",
+   "cita": "Ja VI 20, 5´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 25,
+   "forma": "caturitthiyo",
+   "cita": "Ja VI 25, 27´",
+   "fecha": "2026-11-08",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 28,
+   "forma": "avatthavassa",
+   "cita": "Ja VI 28, 19´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 34,
+   "forma": "uṭṭhahi",
+   "cita": "Ja VI 34, 24",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 40,
+   "forma": "viya jambhamāno",
+   "cita": "Ja VI 40, 18",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 60,
+   "forma": "taddamānaṃ",
+   "cita": "Ja VI 60, 25*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 87,
+   "forma": "-ghātika",
+   "cita": "Ja VI 87, 22´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 88,
+   "forma": "pavaṭṭantā",
+   "cita": "Ja VI 88, 27*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 147,
+   "forma": "candanamarakatagatta",
+   "cita": "Ja VI 147, 16*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 192,
+   "forma": "kacci t' ānuḍasī",
+   "cita": "Ja VI 192, 2*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 223,
+   "forma": "iṭṭhikhaggadharā",
+   "cita": "Ja VI 223, 18*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 224,
+   "forma": "bādhena",
+   "cita": "Ja VI 224, 33´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 237,
+   "forma": "aparajjhanako",
+   "cita": "Ja VI 237, 20´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 249,
+   "forma": "pacchitaṃ",
+   "cita": "Ja VI 249, 29",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 260,
+   "forma": "akuppasaṃkhātaṃ",
+   "cita": "Ja VI 260, 23´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 281,
+   "forma": "pājehīti",
+   "cita": "Ja VI 281, 15",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 283,
+   "forma": "asantulyo",
+   "cita": "Ja VI 283, 27´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 306,
+   "forma": "pamuttaṃ",
+   "cita": "Ja VI 306, 28*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 310,
+   "forma": "pāpaṃ manasābhicetaye",
+   "cita": "Ja VI 310, 17*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 326,
+   "forma": "pasādi",
+   "cita": "Ja VI 326, 29",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 335,
+   "forma": "gocaraṇatthāya",
+   "cita": "Ja VI 335, 10´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 339,
+   "forma": "paribhaṇḍo",
+   "cita": "Ja VI 339, 39´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 345,
+   "forma": "ekūnavīsatipañho",
+   "cita": "Ja VI 345, 28",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 349,
+   "forma": "dvārapānantarena",
+   "cita": "Ja VI 349, 20",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 383,
+   "forma": "pabhaṃsanaṃ",
+   "cita": "Ja VI 383, 20",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 399,
+   "forma": "pamāyati",
+   "cita": "Ja VI 399, 9*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 405,
+   "forma": "tīṇimattāni",
+   "cita": "Ja VI 405, 15",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 413,
+   "forma": "akkhīni khaṇi",
+   "cita": "Ja VI 413, 23",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 454,
+   "forma": "kontimantīsuniṭṭhitan",
+   "cita": "Ja VI 454, 28´",
+   "fecha": "2026-11-08",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 461,
+   "forma": "paccāgami",
+   "cita": "Ja VI 461, 29*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 474,
+   "forma": "ācitā",
+   "cita": "Ja VI 474, 25*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 493,
+   "forma": "devatāya niggahīto",
+   "cita": "Ja VI 493, 25",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 502,
+   "forma": "kañci",
+   "cita": "Ja VI 502, 13*",
+   "fecha": "2026-11-08",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 515,
+   "forma": "assako",
+   "cita": "Ja VI 515, 14´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 529,
+   "forma": "aggidahanaṃ",
+   "cita": "Ja VI 529, 9´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 540,
+   "forma": "kāḷakabarā",
+   "cita": "Ja VI 540, 6´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 544,
+   "forma": "jino",
+   "cita": "Ja VI 544, 29*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 548,
+   "forma": "kharo",
+   "cita": "Ja VI 548, 30*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 551,
+   "forma": "poṭhena",
+   "cita": "Ja VI 551, 3´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 555,
+   "forma": "ālapanena",
+   "cita": "Ja VI 555, 27´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 560,
+   "forma": "paccuggantvān’ eva attho",
+   "cita": "Ja VI 560, 6´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 564,
+   "forma": "palaka in cpd",
+   "cita": "Ja VI 564, 30*",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 571,
+   "forma": "paṭibāhakā",
+   "cita": "Ja VI 571, 22´",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  },
+  {
+   "volumen": "Ja VI",
+   "pagina": 575,
+   "forma": "bāhunā chaḍḍento",
+   "cita": "Ja VI 575, 28",
+   "fecha": "2026-11-07",
+   "origen": "Jorge"
+  }
+ ]
+}

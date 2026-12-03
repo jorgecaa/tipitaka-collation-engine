@@ -1,0 +1,438 @@
+"""unknown — of every edition the unit collates, what a note does not say of it, and why.
+
+    python -m foureditions.apparatus.unknown            # counts only
+    python -m foureditions.apparatus.unknown --mark     # `collated --all` runs this at the end
+    python -m foureditions.apparatus.unknown --strip    # restores XML without the attribute
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import html
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+ATTRIBUTE = 'unknown'
+CAUSES = ('unreached', 'abbreviates', 'omits', 'variant', 'spelling', 'base', 'infull', 'heading',
+          'unavailable')
+ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
+LIKE = 'like-'
+CALLAN = {'fuera': 'unreached', 'abbr.': 'abbreviates', 'om.': 'omits', 'igual': 'base',
+          'otro': 'spelling'}
+SPELLING = ('grafía', 'unión o división', 'sandhi de elisión', 'diferencia de forma')
+_EDITION = {'PTS': 'Ee', 'cingalesa (BJT)': 'Ce', 'tailandesa': 'Se', 'Ke': 'Ke', 'Ms': 'Ms'}
+BACK = 1200
+_WORD = re.compile(r'[^\W\d_]+')
+_NOT_LETTER = re.compile(r'[\W\d_]+')
+_LABEL = re.compile(r'<[^>]+>')
+_ATTRIBUTE = re.compile(r' unknown="[^"]*"')
+_AFTER = (re.compile(r' concord="[^"]*"'), re.compile(r' agree2="[^"]*"'))
+_RDG = re.compile(r'<rdg ([^>]*)/>')
+_APP = re.compile(r'<app ([^>]*)>')
+
+
+def _safe_child(base_dir: str, name: str) -> Path:
+    base = Path(base_dir).resolve()
+    target = (base / name).resolve()
+    if not target.is_relative_to(base):
+        raise ValueError(f'path escapes directory {base}: {target}')
+    return target
+
+
+def _safe_parse_xml(raw: str) -> None:
+    try:
+        from defusedxml import ElementTree as SafeET
+        SafeET.fromstring(raw.encode('utf-16'))
+        return
+    except ImportError:
+        pass
+    from xml.parsers import expat
+
+    def _forbid(*_args):
+        raise ValueError('unexpected DTD/ENTITY declaration in XML')
+
+    parser = expat.ParserCreate()
+    parser.StartDoctypeDeclHandler = _forbid
+    parser.EntityDeclHandler = _forbid
+    parser.UnparsedEntityDeclHandler = _forbid
+    parser.Parse(raw.encode('utf-16'), True)
+
+
+# ─────────────────────────────────────────────── one note
+def cause_of(why: str, clase: str) -> str:
+    w = why or ''
+    if w.startswith('título o colofón'):
+        return 'heading'
+    if w.startswith(SPELLING):
+        return 'spelling'
+    if w.startswith('abreviación'):
+        return 'abbreviates'
+    if clase in ('silencio', 'omisión'):
+        return 'omits'
+    if clase == 'in full' or w.startswith('no hay método'):
+        return 'infull'
+    return 'variant'
+
+
+def letters(text: str) -> str:
+    return _NOT_LETTER.sub('', (text or '').lower())
+
+
+def _class_of(que: dict) -> str:
+    if que.get('completa'):
+        return 'in full'
+    if que.get('silencio'):
+        return 'abbr.' if que['silencio'] == 'abbr.' else 'silencio'
+    return 'lectura'
+
+
+def ordered(collated: list) -> list:
+    seen = list(dict.fromkeys(s.split('-')[0] for s in collated))
+    return sorted(seen, key=lambda s: ORDER.index(s) if s in ORDER else len(ORDER))
+
+
+def twin_of(reading: str, cited: dict) -> str:
+    ours = letters(reading)
+    if not ours:
+        return ''
+    return next((s for s in ORDER if s in cited and letters(cited[s]) == ours), '')
+
+
+def value_of(cited: dict, concord: set, entry: dict, rows: dict) -> tuple:
+    callan, lecturas = entry.get('callan') or {}, entry.get('lecturas') or {}
+    parts, unknown = [], []
+    for e in ordered(entry.get('cotejados') or []):
+        if e in cited or e in concord:
+            continue
+        if e in lecturas:
+            read = lecturas[e] or {}
+            why, clase = rows.get(e, ('', '', ''))[:2]
+            cause, like = cause_of(why, clase or read.get('clase', 'lectura')), twin_of(read.get('lectura', ''), cited)
+        elif rows.get(e) and rows[e][0]:
+            why, clase, reading = rows[e]
+            cause, like = cause_of(why, clase), twin_of(reading, cited)
+        elif e in (entry.get('apartan') or {}):
+            que = entry['apartan'][e].get('que') or {}
+            cause, like = cause_of(entry['apartan'][e].get('por') or '', _class_of(que)), \
+                twin_of(que.get('lectura', ''), cited)
+        elif e in callan:
+            cause, like = CALLAN.get(callan[e], 'variant'), ''
+        elif e in (entry.get('concuerda') or {}):
+            cause, like = 'base', ''
+        else:
+            unknown.append(e)
+            continue
+        parts.append(f'{e}:{cause}' + (f'-{LIKE}{like}' if like and cause in ('variant', 'spelling') else ''))
+    return ' '.join(parts), unknown
+
+
+def with_unavailable(value: str, cited: dict, concord: set, entry: dict) -> str:
+    collated = set(ordered(entry.get('cotejados') or []))
+    parts = value.split() + [f'{e}:unavailable' for e in ORDER
+                             if e not in collated and e not in cited and e not in concord]
+    return ' '.join(sorted(parts, key=lambda p: ORDER.index(p.split(':')[0])))
+
+
+def with_unknown(attributes: str, value: str) -> str:
+    attributes = _ATTRIBUTE.sub('', attributes)
+    if not value:
+        return attributes
+    new = f' {ATTRIBUTE}="{value}"'
+    for after in _AFTER:
+        m = after.search(attributes)
+        if m:
+            return attributes[:m.end()] + new + attributes[m.end():]
+    return attributes + new
+
+
+# ─────────────────────────────────────────────── the sources
+def before(raw: str, end: int) -> str:
+    from foureditions.apparatus import xml_notes
+    head = xml_notes._NOTE.sub(' ', raw[max(0, end - BACK):end])
+    k = head.rfind('<seg ')
+    return _word(_LABEL.sub(' ', head[:k] if k >= 0 else head))
+
+
+def _word(text: str) -> str:
+    ws = _WORD.findall(text or '')
+    return ws[-1].lower() if ws else ''
+
+
+def report_rows(path: str) -> dict:
+    csv.field_size_limit(10 ** 9)
+    out = collections.defaultdict(list)
+    with open(path, encoding='utf-8', newline='') as fh:
+        for row in csv.DictReader(fh, delimiter='\t'):
+            siglum = _EDITION.get(row['Edición'])
+            if siglum:
+                row['_before'] = _word(row['Palabras de la VRI justo antes'])
+                out[(row['Unidad'], siglum, row['Lema (palabras de la VRI)'])].append(row)
+    return out
+
+
+def why_of(rows: dict, unit: str, siglum: str, lemma: str, word: str) -> tuple:
+    cand = rows.get((unit, siglum, lemma)) or []
+    if len(cand) > 1 and word:
+        same = [r for r in cand if r['_before'] == word]
+        if same:
+            cand = same
+    if not cand:
+        return '', '', ''
+    whys = collections.Counter(r['Por qué'] for r in cand)
+    best = next(r for r in cand if r['Por qué'] == whys.most_common(1)[0][0])
+    from foureditions.verification import verify as ve
+    return best['Por qué'], best['Clase de afirmación'], ve._reading(best['Qué dice la nota'] or '')
+
+
+# ─────────────────────────────────────────────── the notes of a file
+def notes_of(raw: str) -> list:
+    from foureditions.apparatus import xml_notes
+    out, unit = [], ''
+    for m in xml_notes._NOTE.finditer(raw):
+        a = xml_notes._attributes(m.group(2))
+        if m.group(1):
+            if a.get('status') == 'collated':
+                unit = html.unescape(a.get('unit', ''))
+            continue
+        out.append((m, a, unit))
+    return out
+
+
+def site_of(whole: str) -> tuple:
+    from foureditions.apparatus import xml_notes
+    m = _APP.search(whole)
+    a = xml_notes._attributes(m.group(1)) if m else {}
+    return html.unescape(a.get('lemma') or ''), a.get('base-position')
+
+
+def cited_of(whole: str) -> dict:
+    from foureditions.apparatus import xml_notes
+    out = {}
+    for r in _RDG.finditer(whole):
+        a = xml_notes._attributes(r.group(1))
+        for s in (a.get('wit') or '').split():
+            out.setdefault(s.split('-')[0], html.unescape(a.get('reading') or ''))
+    return out
+
+
+def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
+              collated_of: dict = None) -> dict:
+    mine = notes_of(raw)
+    sites = [site_of(m.group(0)) for m, _, _ in mine]
+    at = collections.defaultdict(dict)
+    for (m, a, unit), (lemma, position) in zip(mine, sites):
+        if position is not None:
+            at[(unit, position, lemma)].update(cited_of(m.group(0)))
+    out = {}
+    for (m, a, unit), (lemma, position) in zip(mine, sites):
+        entry = notes.get(f"{unit}|{a.get('n')}") or {}
+        if not entry:
+            told['notas sin entrada en el archivo auxiliar'] += 1
+            continue
+        if not entry.get('cotejados') and collated_of:
+            entry = {**entry, 'cotejados': collated_of.get(unit) or []}
+        cited = at.get((unit, position, lemma)) or cited_of(m.group(0))
+        callan, lecturas = entry.get('callan') or {}, entry.get('lecturas') or {}
+        word = before(raw, m.start())
+        set_aside = {e: why_of(rows, unit, e, lemma, word) for e in ordered(entry.get('cotejados') or [])
+                     if e not in cited}
+        set_aside = {e: x for e, x in set_aside.items() if x[0] or e in lecturas}
+        concord = set((a.get('concord') or '').split())
+        value, nothing = value_of(cited, concord, entry, set_aside)
+        out[m.start()] = (with_unavailable(value, cited, concord, entry), nothing)
+        for e in out[m.start()][1]:
+            told[f'sin causa: {unit} · {e}'] += 1
+    return out
+
+
+# ─────────────────────────────────────────────── write, remove
+def rewrite(raw: str, change) -> str:
+    from foureditions.apparatus import xml_notes
+    out, last = [], 0
+    for m in xml_notes._NOTE.finditer(raw):
+        if m.group(1):
+            continue
+        out.append(raw[last:m.start()])
+        opening = f'<note type="collation"{m.group(2)}>'
+        whole = m.group(0)
+        assert whole.startswith(opening), whole[:80]
+        out.append(f'<note type="collation"{change(m.group(2), whole, m.start())}>' + whole[len(opening):])
+        last = m.end()
+    out.append(raw[last:])
+    return ''.join(out)
+
+
+def count_of(value: str, unknown: list, counts: collections.Counter, by_cause: collections.Counter) -> None:
+    counts['notas'] += 1
+    counts['ediciones de las que no se sabe nada'] += len(unknown)
+    for part in value.split():
+        cause, _, like = part.split(':')[1].partition('-' + LIKE)
+        by_cause[cause] += 1
+        counts['ediciones'] += 1
+        counts['ediciones gemelas'] += bool(like)
+
+
+def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bool = True,
+         collated_of: dict = None) -> dict:
+    from foureditions.apparatus import collated as cl, xml_notes
+    xml_dir = xml_dir or xml_notes.XML
+    with open(sidecar or cl.XML_NOTES, encoding='utf-8') as fh:
+        notes = json.load(fh)
+    report_path = report or str(_safe_child(xml_dir, 'REVISION-MANUAL.tsv'))
+    rows = report_rows(report_path)
+    counts, by_cause, told = collections.Counter(), collections.Counter(), collections.Counter()
+    for name in _files(xml_dir):
+        path = _safe_child(xml_dir, name)
+        with path.open(encoding='utf-16', newline='') as fh:
+            raw = fh.read()
+        values = values_of(raw, notes, rows, told, collated_of)
+
+        def put(attributes, whole, start):
+            if start not in values:
+                return _ATTRIBUTE.sub('', attributes)
+            value, unknown = values[start]
+            count_of(value, unknown, counts, by_cause)
+            return with_unknown(attributes, value)
+        new = rewrite(raw, put)
+        if _ATTRIBUTE.sub('', new) != _ATTRIBUTE.sub('', raw):
+            raise SystemExit(f'{name}: al marcar `{ATTRIBUTE}` cambiaría algo más que el '
+                             'atributo; no se escribe')
+        if new == raw:
+            continue
+        _safe_parse_xml(new)
+        counts['archivos'] += 1
+        if write:
+            with path.open('w', encoding='utf-16', newline='') as fh:
+                fh.write(new)
+    out = {'notas': counts['notas'], 'archivos': counts['archivos'],
+           'ediciones': counts['ediciones'], 'ediciones gemelas': counts['ediciones gemelas'],
+           'ediciones de las que no se sabe nada': counts['ediciones de las que no se sabe nada'],
+           'por causa': dict(by_cause.most_common())}
+    out.update({k: v for k, v in told.items()})
+    return out
+
+
+def _files(xml_dir: str) -> list:
+    from foureditions.apparatus import xml_notes
+    saved, xml_notes.XML = xml_notes.XML, xml_dir
+    try:
+        return xml_notes.archivos()
+    finally:
+        xml_notes.XML = saved
+
+
+def strip(xml_dir: str = None, write: bool = True) -> dict:
+    from foureditions.apparatus import xml_notes
+    base_dir = xml_dir or xml_notes.XML
+    counts = collections.Counter()
+    for name in _files(base_dir):
+        path = _safe_child(base_dir, name)
+        with path.open(encoding='utf-16', newline='') as fh:
+            raw = fh.read()
+        new = rewrite(raw, lambda attributes, whole, start: _ATTRIBUTE.sub('', attributes))
+        if new == raw:
+            continue
+        counts['archivos'] += 1
+        if write:
+            with path.open('w', encoding='utf-16', newline='') as fh:
+                fh.write(new)
+    return dict(counts)
+
+
+MEANS = {
+    'unreached': 'su texto no llega a ese sitio',
+    'abbreviates': 'abrevia ahí',
+    'omits': 'omite el lema, y la omisión se apartó',
+    'variant': 'lee otra cosa, y la lectura se apartó',
+    'spelling': 'solo grafía o división de palabras, que el aparato no escribe a propósito',
+    'base': 'el cotejo la lee como la base ahí, y la verificación no la confirmó',
+    'infull': 'escribe entero donde la base abrevia: aún no hay ruta que lo demuestre en su sitio',
+    'heading': 'la nota es sobre un título o colofón de la VRI: que los demás lo omitan no se anota',
+    'unavailable': 'la unidad no la coteja: la edición no tiene lugar para ella en la tabla, o su texto '
+                   'no entró al cotejo',
+}
+_OPEN, _CLOSE = '<!-- unknown -->', '<!-- /unknown-->'
+EXAMPLE = 'unknown="Ee:base Ke:abbreviates"'
+_SHOW = {'Be': 'Bᵉ', 'Ce': 'Cᵉ', 'Ee': 'Eᵉ', 'Se': 'Sᵉ', 'Ke': 'Kᵉ', 'Ms': 'Mᵉ'}
+NOTHING = 'sin causa: '
+
+
+def _mil(n) -> str:
+    return f'{int(n):,}'.replace(',', '.')
+
+
+def section(out: dict) -> str:
+    said, twins = _mil(out['ediciones']), _mil(out['ediciones gemelas'])
+    t = ['## Lo que cada nota no dice de cada edición, y por qué', '',
+         'Generado por `apparatus/unknown.py`. No se edita a mano: se regenera.', '',
+         'Cada nota cita a las ediciones que leen una variante y nombra en `concord` a',
+         'las que leen el lema como la base. De toda otra edición que la unidad coteja,',
+         'dice por qué no dice nada de ella, en `' + EXAMPLE + '`.', '',
+         '| Causa | Qué quiere decir | Afirmaciones (notas por edición) |', '|---|---|---|']
+    for cause, n in out['por causa'].items():
+        t.append(f'| `{cause}` | {MEANS.get(cause, "")} | {_mil(n)} |')
+    t += [f'| **Total** | | **{said}** |', '',
+          f'De {said}, en {twins} la lectura es la de otra edición que la nota cita (`-like-X`).', '']
+    nothing = out.get('ediciones de las que no se sabe nada')
+    if nothing:
+        where = sorted(((k[len(NOTHING):], n) for k, n in out.items() if k.startswith(NOTHING)),
+                       key=lambda x: -x[1])
+        t += [f'**De {_mil(nothing)} no se sabe nada** (debería de no haber ninguna): '
+              + '; '.join(f'`{unit}` {_SHOW.get(e, e)} {n}' for unit_e, n in where
+                          for unit, _, e in [unit_e.rpartition(' · ')]) + '.', '']
+    for k, v in out.items():
+        if k.startswith('notas sin entrada'):
+            t += [f'**{k}: {_mil(v)}.**', '']
+    return '\n'.join(t)
+
+
+def write_section(out: dict, path: str = None) -> str:
+    from foureditions.apparatus import xml_notes
+    xml_root = Path(xml_notes.XML).resolve()
+    target = Path(path).resolve() if path else _safe_child(xml_notes.XML, 'REVISION.md')
+    if not target.is_relative_to(xml_root):
+        raise ValueError(f'report path outside XML directory: {target}')
+    try:
+        with target.open(encoding='utf-8') as fh:
+            text = fh.read()
+    except OSError:
+        text = ''
+    new = _OPEN + '\n' + section(out) + _CLOSE
+    if _OPEN in text and _CLOSE in text.split(_OPEN, 1)[1]:
+        head, rest = text.split(_OPEN, 1)
+        text = head.rstrip('\n') + '\n\n' + new + rest.split(_CLOSE, 1)[1]
+    else:
+        text = text.rstrip('\n') + '\n\n' + new + '\n'
+    with target.open('w', encoding='utf-8') as fh:
+        fh.write(text)
+    return str(target)
+
+
+def run() -> dict:
+    from foureditions.verification import verify as ve
+    out = mark()
+    out['REVISION.md'] = write_section(out)
+    from foureditions.apparatus import xml_notes
+    base = _safe_child(xml_notes.XML, 'REVISION-base.md')
+    if base.exists():
+        out['REVISION-base.md'] = write_section(out, str(base))
+    ve._index.cache_clear()
+    ve._FILE_CLAIMS.clear()
+    return out
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if '--strip' in argv:
+        out = strip()
+    else:
+        out = run() if '--mark' in argv else mark(write=False)
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

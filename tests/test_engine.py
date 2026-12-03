@@ -1,0 +1,219 @@
+from __future__ import annotations
+
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+TEI = 'http://www.tei-c.org/ns/1.0'
+
+
+def test_lock_pins_the_six_editions():
+    lock = json.loads((ROOT / 'sources.lock.json').read_text(encoding='utf-8'))
+    editions = {source['edition'] for source in lock['sources']}
+    assert editions == {'vri', 'se', 'ke', 'pts', 'bjt', 'ms'}
+    for source in lock['sources']:
+        assert len(source['sha256']) == 64
+        assert source.get('dest') or source.get('derived_dest')
+
+
+def test_display_map_handles_peyyala_and_punctuation():
+    from tipitaka_collation_engine.tei import _display_map
+
+    display = ['evaṃ', 'me', 'sutaṃ.', 'sammādiṭṭhi…pe…', 'samādhi']
+    collated = ['evaṃ', 'me', 'sutaṃ', 'sammādiṭṭhi', 'samādhi']
+    assert _display_map(display, collated) == {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+
+
+def test_report_reset_removes_only_its_own_outputs(tmp_path, monkeypatch):
+    from tipitaka_collation_engine import paths, report
+
+    monkeypatch.setattr(paths, 'BUILD', tmp_path)
+    (tmp_path / 'sn1').mkdir()
+    (tmp_path / 'sn1' / 'units.tsv').write_text('x', encoding='utf-8')
+    (tmp_path / 'sn1-full').mkdir()
+    (tmp_path / 'sn1-full' / 's0301m.mul.xml').write_text('<TEI/>', encoding='utf-8')
+    (tmp_path / '01-sources').mkdir()
+    (tmp_path / '01-sources' / 'B-vri.txt').write_text('x', encoding='utf-8')
+    (tmp_path / 'sn56.11.xml').write_text('<TEI/>', encoding='utf-8')
+
+    for name in ('collated', 'sample-nikayas', 'my-notes'):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / 'keep.txt').write_text('x', encoding='utf-8')
+    (tmp_path / 'mine.txt').write_text('x', encoding='utf-8')
+
+    report.reset()
+
+    for name in ('collated', 'sample-nikayas', 'my-notes'):
+        assert (tmp_path / name / 'keep.txt').is_file()
+    assert (tmp_path / 'mine.txt').is_file()
+
+    assert (tmp_path / 'sn1' / 'units.tsv').is_file()
+    assert (tmp_path / 'sn1-full' / 's0301m.mul.xml').is_file()
+    assert not (tmp_path / '01-sources').exists()
+    assert not (tmp_path / 'sn56.11.xml').exists()
+
+
+def test_pts_layer_loads_without_local_pdfs(tmp_path, monkeypatch):
+    monkeypatch.setenv('FOUREDITIONS_HOME', str(ROOT))
+    monkeypatch.setenv('HOME', str(tmp_path))
+    from foureditions.sources import gretil, transcriptions
+
+    gretil.corrections.cache_clear()
+    gretil.reviewed.cache_clear()
+    transcriptions._MEMO.clear()
+    corr = gretil.corrections(None)
+    rev = gretil.reviewed()
+    assert sum(len(v) for v in corr.values()) > 3000
+    assert any(vol == 'Dhp' for vol, _ in corr)
+    assert len(rev) > 0
+    assert len(transcriptions.reviewed('Nett')) == 193
+    assert len(transcriptions.reviewed('Peṭ')) == 260
+
+
+def test_cython_accelerators_load_when_compiled(monkeypatch):
+    monkeypatch.setenv('FOUREDITIONS_HOME', str(ROOT))
+    from foureditions.cli import build_cython
+    from foureditions.alignment import collate, cython_aligner
+
+    compiled = build_cython.compiled()
+    if not compiled:
+        pytest.skip('run `make cython` to compile Cython accelerators')
+    assert len(compiled) == len(build_cython.MODULES) + len(build_cython.PURE)
+    assert cython_aligner.available()
+    assert type(collate.variantes).__name__ == 'cython_function_or_method'
+
+
+@pytest.mark.skipif(not (ROOT / 'build' / 'sn56.11.xml').is_file(),
+                    reason='run `python -m tipitaka_collation_engine build` first')
+def test_xml_has_six_witnesses_and_apparatus():
+    root = ET.parse(ROOT / 'build' / 'sn56.11.xml').getroot()
+    witnesses = root.findall(f'.//{{{TEI}}}listWit/{{{TEI}}}witness')
+    apps = root.findall(f'.//{{{TEI}}}app')
+    assert {w.get('{http://www.w3.org/XML/1998/namespace}id') for w in witnesses} == {
+        'Be', 'Se', 'Ke', 'Ee', 'Ce', 'Ms'}
+    assert len(apps) == 63
+    for app in apps:
+        assert app.get('n')
+        assert app.find(f'{{{TEI}}}lem') is not None
+        assert app.find(f'{{{TEI}}}rdg') is not None
+
+
+@pytest.mark.skipif(not (ROOT / 'build' / '04-variants.tsv').is_file(),
+                    reason='run `python -m tipitaka_collation_engine build` first')
+def test_variants_table_has_start_and_end():
+    lines = (ROOT / 'build' / '04-variants.tsv').read_text(encoding='utf-8').splitlines()
+    assert lines[0].split('\t')[:4] == ['n', 'start', 'end', 'lemma']
+    first = lines[1].split('\t')
+    assert first[1].isdigit() and first[2].isdigit()
+    assert int(first[1]) <= int(first[2])
+
+
+@pytest.mark.skipif(not (ROOT / 'build' / '05-engine' / '00-gate.tsv').is_file(),
+                    reason='run `python -m tipitaka_collation_engine build` first')
+def test_trace_has_gate_windows_and_tables():
+    gate = (ROOT / 'build' / '05-engine' / '00-gate.tsv').read_text(encoding='utf-8').splitlines()
+    assert gate[0].split('\t') == ['edition', 'words', 'overlap', 'threshold', 'admitted']
+    assert len(gate) == 7
+    windows = (ROOT / 'build' / '05-engine' / '02-windows.tsv').read_text(encoding='utf-8').splitlines()
+    assert windows[0].split('\t')[:2] == ['witness', 'base_words']
+    table = (ROOT / 'build' / '05-engine' / '06-alignment' / 'block-01.tsv').read_text(encoding='utf-8').splitlines()
+    assert table[0].split('\t') == ['column', 'Be', 'Se', 'Ke', 'Ee', 'Ce']
+
+
+def test_pipeline_document_exists():
+    text = (ROOT / 'PIPELINE.md').read_text(encoding='utf-8')
+    assert 'collate.variantes()' in text
+    assert 'src/foureditions/alignment/collate.py' in text
+
+
+@pytest.mark.skipif(
+    not (ROOT / 'build' / '05-engine' / '08-decisions.jsonl').is_file(),
+    reason='run `python -m tipitaka_collation_engine build` first')
+def test_trace_has_decision_log():
+    lines = (ROOT / 'build' / '05-engine' / '08-decisions.jsonl') \
+        .read_text(encoding='utf-8').splitlines()
+    records = [json.loads(line) for line in lines if line.strip()]
+    assert records
+    assert all('rule' in record and 'call' in record for record in records)
+
+
+@pytest.mark.skipif(not (ROOT / 'build' / 'sn1' / 'units.tsv').is_file(),
+                    reason='run `python -m tipitaka_collation_engine sn1` first')
+def test_sn1_volume_has_all_units():
+    import csv
+
+    rows = list(csv.DictReader((ROOT / 'build' / 'sn1' / 'units.tsv')
+                               .open(encoding='utf-8'), delimiter='\t'))
+    assert len(rows) == 271
+    assert not [r for r in rows if r['status'] == 'error']
+    table = (ROOT / 'build' / 'sn1' / '04-variants.tsv').read_text(encoding='utf-8')
+    assert len(table.splitlines()) - 1 == sum(int(r['variants']) for r in rows)
+    assert not (ROOT / 'build' / 'sn1' / 'sn1.xml').exists()
+
+
+@pytest.mark.skipif(not (ROOT / 'build' / 'sn56.11.xml').is_file(),
+                    reason='run `python -m tipitaka_collation_engine build` first')
+def test_unit_xml_base_matches_collation_base_word_for_word():
+    # fresh process: the unit table and the engine configuration are process-wide
+    import subprocess
+    import sys
+
+    code = """
+import json
+from tipitaka_collation_engine import collation, workspace
+workspace.configure_engine('sn56')
+from foureditions.alignment import collate
+units = json.load(open('data/units/sn56.json', encoding='utf-8'))
+texts = collate.texts(units, 0)
+_, cut = collation._unit_cutoff(collate, units[0], units[0:2], texts)
+print(json.dumps(texts['vri'].split()[:cut or None]))
+"""
+    run = subprocess.run([sys.executable, '-c', code], cwd=ROOT, capture_output=True,
+                         text=True, env={**__import__('os').environ,
+                                         'PYTHONPATH': str(ROOT / 'src')})
+    assert run.returncode == 0, run.stderr
+    expected = json.loads(run.stdout.splitlines()[-1])
+
+    root = ET.parse(ROOT / 'build' / 'sn56.11.xml').getroot()
+    paragraph = root.find(f'.//{{{TEI}}}p[@type="collation-base"]')
+    words = (paragraph.text or '').split()
+    for app in paragraph:
+        words += (app.find(f'{{{TEI}}}lem').text or '').split()
+        words += (app.tail or '').split()
+    assert words == expected
+
+
+def test_clean_removes_only_what_can_be_made_again(tmp_path, monkeypatch):
+    from tipitaka_collation_engine import cli, paths, report, workspace
+
+    data, build = tmp_path / 'data', tmp_path / 'build'
+    monkeypatch.setattr(paths, 'ROOT', tmp_path)
+    monkeypatch.setattr(paths, 'DATA', data)
+    monkeypatch.setattr(paths, 'BUILD', build)
+    monkeypatch.setattr(workspace, 'UNITS_FULL', data / 'units' / 'tipitaka.json')
+
+    def put(path, text='x'):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding='utf-8')
+        return path
+
+    gone = [put(build / 'sn56.11.xml'), put(build / 'sn1' / 'units.tsv'),
+            put(data / 'manifests' / 'provenance.json'),
+            put(data / 'derived' / 'foureditions.json'),
+            put(data / 'derived' / 'dop-errores.json')]
+    kept = [put(build / 'collated' / 'a.xml'), put(build / 'mine' / 'notes.txt'),
+            put(build / 'sn1-full' / 'a.xml'), put(data / 'raw' / 'a.txt'),
+            put(data / 'cache' / 'a.zip'), put(data / 'manifests' / 'ms-sn1.sha256'),
+            put(data / 'derived' / 'word-index.sqlite'),
+            put(data / 'derived' / 'peyyala-fts.sqlite', 'not the packed index'),
+            put(data / 'units' / 'tipitaka.json'), put(data / 'support' / 'dop-errores.json'),
+            put(data / 'support' / 'peyyala-fts.sqlite.xz')]
+    assert gone[0].name in report.OWN_OUTPUTS
+
+    cli._do_clean()
+
+    assert not [p for p in gone if p.exists()]
+    assert not [p for p in kept if not p.is_file()]

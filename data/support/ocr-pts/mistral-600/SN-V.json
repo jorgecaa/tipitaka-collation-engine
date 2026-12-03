@@ -1,0 +1,672 @@
+{
+ "92": {
+  "texto": "92\n\nBojjhaṅga-Saṃyuttam XLVI.\n\n# 33. (3) Kilesa 1.\n\n2. Pañcime bhikkhave jatarupassa upakkilesa Yehi upakkilesehi' upakkilittham jatarupam na ceva mudu² hoti na ca kammaniyam na ca pabhassaram pabhangu ca na ca samma upeti kammaya Katame panca\n3. Ayo bhikkhave jatarupassa upakkileso yena upakkilesena upakkilittham jatarupam na ceva mudu hoti na ca kammaniyam na ca pabhassaram pabhangu ca na ca samma upeti kammaya\n4. Loham bhikkhave jatarupassa upakkileso yena upakkilesena uppakkilittham jatarupam la-pe\n5. Tipu4 bhikkhave jatarupassa upakkileso la [pe]\n6. Sisam bhikkhave jatarupassa upakkileso la-pe\n7. Sajhum$^{5}$ bhikkhave jatarupassa, upakkileso yena upakkilesena uppakkilittham$^{6}$ jatarupam na ceva$^{7}$ mudu$^{8}$ hoti na ca kammaniyam na ca pabhassaram pabhangu ca na ca$^{9}$ samma upeti kammaya$^{11}$\n8. Ime kho bhikkhave panca jatarupassa upakkilesa yehi upakkilesehi uppakkilittham 10 jatarupam na ceva7 mudu8 hoti na ca kammaniyam na ca pabhassaram pabhangu ca11 na ca12 samma upeti kammaya Evam eva kho bhikkhave pancime cittassa upakkilesa yehi upakkilesehi upakkilittham cittam na ceva mudu13 hoti na ca kammaniyam na ca pabhassaram pabhangu ca na ca samma samadhiyati asavanam khayaya Katame panca\n9. Kāmacchando bhikkhave cittassa upakkileso yena upakkilesena upakkilittham 14 cittam na ceva mudu hoti na ca kammaniyam na ca pabhassaram pabhangu ca na ca samma sammadhiyati āsavanam khayāya\n\n10—13. || la¹⁵||\n\n¹ S¹ pakkilesehi. ² S¹⁻³ mudum. ³ missing in S¹.\n\n⁴ S¹ tipū. ⁵ S¹ sajjham B¹ sajjhu.\n\n⁶ S¹ upakkimi⁰ ⁷ S¹ ce. ⁸ S³ mudum.\n\n⁹ missing in S¹. ¹⁰ S¹ °littha.\n\n¹¹ S¹ pabhaṅguñca. ¹² missing in S¹⁻³.\n\n¹³ S¹⁻³ mudum. ¹⁴ missing in S¹.\n\n¹⁵ much developed in S¹⁻³.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:06:44",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 101,
+  "uso": 1
+ },
+ "93": {
+  "texto": "Samyutta-Nikāya.\n\n93\n\n14. Ime kho bhikkhave pañca cittassa¹ upakkilesā yehi upakkilesehi upakkiliṭṭham cittam na ceva mudu² hoti na ca kammaniyam na ca pabhassaram pabhaṅgu ca na ca sammā samādhiyati āsavānam khayāyā ti³\n\n### 34. (4) Kilesa 2.\n\n2. Sattime bhikkhave bojjhaṅgā anāvaraṇā anīvaraṇā cetaso anupakkilesā bhāvītā bahulīkatā vijjāvimuttiphala-sacchikiriyāya saṃvattanti katame satta\n\n3. Satibojjhango bhikkhave anāvaraṇo anīvaraṇo cetaso anupakkileso bhāvito bahulīkato vijjāvimuttiphalasacchi-kiriyāya⁴ saṃvattati⁵ la-pe Upekhāsambojjhaṅgo⁶ bhik-khave anāvaraṇo anīvaraṇo cetaso anuppakileso bhāvito bahulīkato vijjāvimuttiphalasacchikiriyāya saṃvattati⁵\n\n4. Ime kho bhikkhave satta bojjhaṅgā anāvaraṇā anī-varaṇā cetaso anupakkilesā bhāvītā bahulīkatā vijjāvimutti-phalasacchiriyāya saṃvattanti ti\n\n### 35. (5) Yoniso 1.\n\n2. Ayoniso bhikkhave manasikaroto anuppanno ceva kāmacchando uppajjati uppanno ca kāmacchando bhiyyo-bhāvāya vepullāya saṃvattati⁷\n\n3. Anuppanno ceva⁸ byāpādo uppajjati uppanno ca⁹ byāpādo bhiyyobhāvāya vepullāya saṃvattati\n\n4. Anuppannam ceva¹⁰ thīnamiddham uppajjati uppannam ca thīnamiddham bhiyyobhāvāya vepullāya saṃ-vattati\n\n5. Anuppannañceva¹¹ uddhaccakukkuccam uppajjati uppannañca uddhaccakukkuccam bhiyyobhāvāya vepullāya saṃvattati\n\n¹ S¹ citta. ² S¹⁻³ mudum.\n\n³ S¹⁻³ khayāya. ⁴ S³ omit ya.\n\n⁵ S¹⁻³ ᵒvattanti. ⁶ S²⁻³ insert kho.\n\n⁷ S¹ ᵒvattanti S³ ᵒvattantīti.\n\n⁸ S¹⁻³ ca. ⁹ S³ vā. ¹⁰ S¹⁻³ anupanno ca.\n\n¹¹ S¹⁻³ anuppannañca.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:06:51",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 102,
+  "uso": 1
+ },
+ "94": {
+  "texto": "94\n\nBojjhaṅga-Saṃyuttam XLVI.\n\n6. Ayoniso ca bhikkhave manasikaroto¹ anuppannā² ceva³ vicikicchā uppajjati|| uppannā ca vicikicchā bhiyyo-bhāvāya vepullāya saṃvattati||||\n\n# 36. (6) Yoniso 2.\n\n2. Yoniso ca kho⁴ bhikkhave manasikaroto anuppanno ceva⁵ satisambojjhango uppajjati|| uppanno ca satisambojjhango bhāvanā pāripūrim gacchati|| la-[pe]|| anuppanno ceva⁵ upekhāsambojjhango uppajjati|| uppanno ca upekhāsambojjhango bhāvanā pāripūrim gacchatīti⁶||||\n\n# 37. (7) Vuddhi (or Aparihāni?).\n\n2. Sattime bhikkhave bojjhangā bhāvita7 bahulikata vud-dhiya8 aparihanaya9 samvattantii Katame satta\n3. Satisambojjhango la-pe upekhāsambojjhango\n4. Ime kho bhikkhave satta bojjhangā bhavitā bahulikata vuddhiya$^{8}$ aparihanaya$^{10}$ samvattantitii\n\n# 38. (8) Āvaraṇa-Nīvaraṇa (or Nīvaraṇāvaraṇa).\n\n2. Pancime bhikkhave āvaraṇa nivaraṇa cetaso uppak-kilesa paññaya dubbalikaraṇa katame pañca\n3. Kāmacchando bhikkhave āvarano nivarano cetaso upakkileso paññaya dubbalikaraṇo Byapado bhikkhave āvarano nivarano cetaso$^{11}$ uppakkileso paññaya dubbalikaraṇo$^{12}$ Thinamiddham bhikkhave āvaranam nivaranam cetaso upakkilesam$^{13}$ paññaya dubbalikaranam$^{14}$ Uddhac\n\n¹ These words in S¹⁻³ only, S³ omits bhikkhave.\n\n² S³ anuppanno. ³ missing in S¹.\n\n⁴ S³ omits kho S¹ cakho. ⁵ S¹⁻³ ca.\n\n⁶ B¹ gacchati. This number is rehearsed in S¹⁻³ but mutilated, the second part of the first article missing. The whole text seems to be inseparable from the preceding suttas; but the uddāna divides them.\n\n⁷ S³ inserts pāripūritā. ⁸ B¹ buddhiyā always.\n\n⁹ S¹ aparihīnāya S³ has ṁhāᶜ corrected from hi.\n\n¹⁰ S³ ṁhīnāya. ¹¹ missing in S¹.\n\n¹² B¹ ṅkaraṇā. ¹³ S³ ṅkileso.\n\n¹⁴ S¹ ṅkaraṇo S³ ṅkaraṇam corrected from ṁṇo.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:07:01",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 103,
+  "uso": 1
+ },
+ "101": {
+  "texto": "Samyutta-Nikāya.\n\n101\n\n# 48. (8) *Adicco*.\n\n2. Adiccassa bhikkhave udayato etam pubbangamam etam pubbanimittam yadidam arunuggam' evam eva kho bhikkhave bhikkhuno sattannam bhojjhanganam uppadaya etam pubbangamam etam pubbanimittam yad idam kalyanamittata\n3. Kalyanamittassetam bhikkhave bhikkhuno patikan-kham² satta bojjhange bhavessati satta bojjhange bahulikarissati Kathanca bhikkhave bhikkhu kalyanamitto satta bojjhange bhaveti bahulikaroti\n4. Idha bhikkhave bhikkhu satisambojjhangam bhaveti vivekanissitam la-pe upekhassambojjhangam bhaveti viveka viraga nirodhanissitam vossaggaparinamim Evam kho bhikkhave bhikkhu kalyanamitto sattaboijhange bhaveti sattaboijhange bahulkaroti ti\n\n# 49. (9) *Aṅga*.\n\n2. Ajjhattikam bhikkhave aṅgan ti karitva nānnam ekaṅgam pi samanupassāmi sattannam bojhangānam uppādaya yathayidam bhikkhave yonisomanasikāro4\n3. Yonisomanasikarasampannassetam bhikkhave bhikkhuno patikankham² satta bojjhange bhavessati° bahulkarissati Katha ca bhikkhave bhikkhu yoniso manasi-karasampanno satta bojjhange bhaveti satta bojjhange bahulkaroti\n4. Idha bhikkhave bhikkhu satisambojjhangam bhaveti vivekanissitam la-pe upekhassambojjhangam bhaveti viveka viraga nirodhanissitam vossaggaparinamim\n5. Evam kho bhikkhave bhikkhu yoniso manasikarasampanno sattabojjhange bhaveti satta bojjhange bahulkaroti ti\n\n¹ S²⁻³ B² aruṇaggam. ² S²⁻³ okaṅkhā. ³ missing in S².\n\n⁴ rehearsed in S². ⁵ missing in S².",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:15:27",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 110,
+  "uso": 1
+ },
+ "102": {
+  "texto": "102\n\nBojjhaṅga-Saṃyuttam XLVI.\n\n# 50. (10) Aṅga 2.\n\n2. Bahiram bhikkhave aṅgan ti kāritvā nānnam ekangam pi samanupassāmi sattannam bojhangānam uppādaya yathayidam bhikkhave kalyanamittata\n3. Kalyanamittassetam bhikkhave bhikkhuno patikan-kham² satta bojjhange bhavessati° bahulkarissati Kathan ca bhikkhave bhikkhu kalyanamitto satta bojjhange bhaveti°bahulkaroti\n4. Idha bhikkhave bhikkhu satisambojjhangam bhaveti vivekanissitam la[-pe] upekhāsambojjhangam bhaveti viveka° virāga° nirodhanissitam vossaggaparināmi\n5. Evam kho bhikkhave bhikkhu kalyanamitto satta-bojjhange bhaveti bahulkaroti ti\n\nCakkavattivaggo pañcamo³\n\nTassa uddānam⁴\n\nVidhā Cakkavatti Māro⁵\n\nDuppañño Paññavena ca\n\nDaliddo⁶ Adaliddo⁶ ca⁷\n\nĀdicco Aṅgena⁸ te dasā ti\n\n# CHAPTER VI. BOJJAṄGASĀKACCAM CHAṬṬHAṂ\n\nSāvatthi nidānaṃ⁹\n\n# 51. (1) Āhāra.\n\n2. Pañcannaṃ ca bhikkhave nīvaraṇānam sattannañca bojjhaṅgānam āhārañca anāhārañca desissāmi taṃ suṇātha\n\n# 1. ĀHĀRO NĪVARAṆĀNAṂ.\n\n3. Ko ca bhikkhave āhāro anuppannassa vā kāmacchandassa uppādāya uppannassa vā kāmacchandassa bhiyyo-\n\n¹ S¹⁻³ °kaṅkhā. ² S¹ °mitato.\n\n³ Drawn back to the end by S¹⁻³. ⁴ S¹⁻³ tatrud°\n\n⁵ B¹⁻² add ca. ⁶ S¹⁻³ dali° ⁷ missing in S¹⁻³.\n\n⁸ S¹⁻³ ādiccaṅgena. ⁹ in B¹ only.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:15:34",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 111,
+  "uso": 1
+ },
+ "103": {
+  "texto": "Samyutta-Nikāya.\n\n103\n\nbhāvāya vepullāya॥ Atthi bhikkhave subhanimittam\ntattha ayonisomanasikārabahulīkāro¹ ayam āhāro anup-\npannassa vā kāmacchandassa uppādāya uppannassa vā\nkāmacchandassa bhiyyobhāvāya vepullāya॥\n\n4. Ko ca bhikkhave āhāro anuppannassa vā byapādassa uppādaya uppannassa vā byapādassa bhiyyobhāvaya ve-pullāya॥ Atthi bhikkhave paṭighanimittam tattha ayonisomanasikārabahulīkāro² ayam āhāro anuppannassa vā byapādassa uppādaya uppannassa vā byapādassa bhiyyo bhāvaya vepullāya॥\n5. Ko ca bhikkhave āhāro anuppannassa vā³ thīnamiddhassa upādāya uppannassa vā thīnamiddhassa bhiyyobhavāya vepullāya॥ Atthi bhikkhan arati tandivijambhitā⁴ bhattasammado cetaso ca linattam tattha ayonisomanasikārabahulīkāro ayam āhāro anuppannassa vā thīnamiddhassa uppādāya uppannassa vā thīnamiddhassa bhiyyobhavāya vepullāya॥\n6. Ko ca bhikkhave āhāro anuppannassa vā uddhaccakukkuccassa uppādaya uppannassa vā uddhaccakukkuccassa bhiyyobhāvaya vepullāya॥ Atthi bhikkhave cetaso avūpasamo tattha ayoniso manasikārabahulīkāro ayam āhāro anuppannassa vā uddhaccakukkuccassa uppādaya uppannassa vā uddhaccakukkuccassa bhiyyobhāvaya vepullāya॥\n7. Ko ca bhikkhave āhāro anuppannāya vā vicikicchāya uppādāya uppannāya vā vicikicchāya bhiyyobhavāya ve-pullāya॥ Atthi bhikkhave vicikicchāṭṭhaniya dhammā tattha ayoniso manasikārabahulīkāro ayam āhāro anuppannāya vā vicikicchāya uppādāya uppannāya vā vicikicchāya bhiyyobhavanāya vepullāya॥\n\n## II. ĀHĀRO BOJJHAṄGĀNAM.\n\n8. Ko ca⁵ bhikkhave āhāro anuppannassa vā satisam-bojjhaṅgassa uppādāya uppannassa vā satisambojjhaṅgassa bhāvanāya⁶ pāripūriyā॥ Atthi bhikkhave satisambojjhañ-\n\n¹ S¹⁻³ manasikāro omitting bahulīkāro. ² S¹ yoniso⁰\n\n³ missing in S¹⁻³. ⁴ S¹⁻³ tandī (S¹ nandī) vijambhikā.\n\n⁵ S¹ ci. ⁶ S¹⁻³ bhāvanā always.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:15:44",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 112,
+  "uso": 1
+ },
+ "190": {
+  "texto": "190\n\nSatipṭṭahāna-Saṃyuttam XLVII.\n\n3. Imesam kho bhikkhave tinannam asavanam pahanaya cattaro satipatthana bhavetabba katame cattaro\n4. Idha bhikkhave bhikkhu kaye kayanupassi viharati atapi sampajano satimā vineyya loke abhijhadomanassam Vedanāsu Citte Dhammesu dhammanupassi viharati atapi sampajano satimā vineyya loke abhijhadomanassam\n5. Imesam kho bhikkhave tinannam asavanam pahā-naya ime cattaro satipatthana bhavetabba ti\n\nAmatavaggo pañcamo¹\n\nTatrauddānam²\n\nAmatam Samudayo³ Maggo\n\nSato kusalarāsiyā⁴\n\nPāṭimokkhaṃ Duccaritaṃ\n\nMittā⁵ Vedanā Āsavena⁶ cāti⁷\n\n# CHAPTER VI. GAṆGAPEYYĀLA.\n\n51—62. (1—12).\n\n2. Seyyathapi bhikkhave Gaṅgā nadi$^{8}$ pācīnaninna$^{9}$°evam eva kho bhikkhave bhikkhu cattaro satipatthane bhavento$^{0}$ nibbanapubbhāro$^{1}$\n3. Kathanca bhikkhave bhikkhu o nibbanapabbbharo\n4. Idha bhikkhave bhikkhu kaye kayanupassi° abhij-hadomanassam vedanasu citte dhammesu° Evam eva kho bhikkhave bhikkhu° nibbanapabbbharo ti\n\n[Uddānaṃ]\n\nCha pācinato ninnā cha⁹ ninnā ca¹⁰ samuddato\n\nEte¹⁰ dve cha¹¹ dvādasa¹² honti vaggo tena pavuccati\n\nGaṅgapeyyāla satipaṭṭhānavasena vitthāretabbaṃ¹³\n\n¹ Drawn back to the end in S¹⁻³.\n\n² S³ tatru°; missing in B¹. ³ S¹⁻³ amakaṃ samudayaṃ.\n\n⁴ S¹⁻³ °rāsī ca (S¹ va). ⁵ S¹⁻³ metta B² mettaṃ.\n\n⁶ B¹ āsane S³ āsave. ⁷ B¹⁻² put this uddāna after the Gaṅgāpeyyali and other similar chapters.\n\n⁸ No more in S¹⁻³ which abridge exceedingly. ⁹ S³ ca.\n\n¹⁰ missing in S¹⁻³. ¹¹ S¹⁻³ capañca. ¹² S¹⁻³ dvādasa.\n\n¹³ This mention and the following uddānas and mentions in S¹⁻³ only.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:46:31",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 199,
+  "uso": 1
+ },
+ "197": {
+  "texto": "Samyutta-Nikāya.\n\n197\n\nbodhim̄ Iti pi so Bhagavā araham sammāsambuddho vijjā caraṇa sampanno sugato lokavidū anuttaro purisa-dhammasārathi satthā devamanussānaṃ buddho bhagavā tiī Idam vuccati bhikkhave saddhindriyam̄\n\n4. Katamañ¹ ca² bhikkhave viriyindriyam̄ Idha bhikkhave ariyasāvako āraddhaviriyo viharati akusalānām dhammānām pahānāya kusalānām dhammānām upasampadāya³ thāmava dalhaparakkamo anikkhittadhuro kusalasu dhammesu Idam vuccati viriyindriyam̄\n5. Katamañ¹ ca bhikkhave satindriyam̄ Idha bhikkhave ariyasāvako satimā hoti paramena satinepakkena samannāgato cirakatam cirabhāsitam pi saritā anussaritā Idam vuccati bhikkhave satindriyam̄\n6. Katamañ ca bhikkhave samādhindriyam̄ Idha bhikkave ariyasāvako vossaggārammanam⁴ karitvā labhati samādhim⁵ labhati cittassa ekaggatam̄ Idam vuccati bhikkhave samādhindriyam̄\n7. Katamañ ca bhikkhave paññindriyam̄ Idha bhikkhave ariyasāvako paññava hoti Udayatthagāminiya⁶ paññaya samannāgato ariyāya nibbedhikāya sammādukkhakhayagāminiya Idam vuccati bhikkhave paññindriyam̄\n8. Imani kho² bhikkhave pancindriyani tii\n\n# 10. (10) Vibhaṅga 2.\n\n2. Pancimani bhikkhave indriyani katamani panca saddhindriyam la -pe pañnindriyam\n3. Katamañ ca bhikkhave saddhindriyam\n\nIdha bhikkhave ariyasāvako saddho hoti saddahati tathāgatassa bodhim̄ Iti pi so Bhagavā pe satthā devamanussānaṃ buddho bhagavā tiī Idam vuccati bhikkhave samādhindriyam̄\n\n¹ S¹⁻³ katamā ca. ² missing in S¹.\n\n³ B¹⁻² uppādāya.\n\n⁴ S¹ vavassaggarammanam vā S³ vassaggārammanam vā.\n\n⁵ S¹⁻³ omit labhati samādhim̄. ⁶ S¹⁻³ ubhaya°",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T20:54:45",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 206,
+  "uso": 1
+ },
+ "198": {
+  "texto": "198\n\nIndriya-Samyuttam XLVIII.\n\n4. Katamañca bhikkhave viriyindriyam\n\nIdha bhikkhave ariyasāvako āraddhaviriyo viharati\nakusalānaṃ dhammānaṃ pahānāya kusalānaṃ dhammānaṃ\nupasampadāya thāmavā daḷhaparakkamo anikkhittadhuro\nkusalesu dhammesu¹ so anuppannānaṃ pāpakānaṃ akusa-\nlānaṃ dhammānaṃ anuppādāya chandaṃ janeti vāyamati\nviriyam ārabhati² cittam paggaṇhāti padahati uppannānaṃ\npāpakānaṃ akusalānaṃ pahānāya chandaṃ janeti vāya-\nmati viriyam ārabhati cittam paggaṇhāti padahati anup-\npannānaṃ kusalānaṃ dhammānaṃ uppādāya chandaṃ\njaneti vāyamati viriyam ārabhati cittam paggaṇhāti pada-\nhati uppannānaṃ kusalānaṃ dhammānaṃ ṭhitiyā³ asammo-\nsāya bhiyyobhāvāya⁴ vepullāya bhāvanāya pāripūriyā\nchandaṃ janeti vāyamati viriyam ārabhati cittam paggaṇ-\nhāti padahati Idam vuccati bhikkhave viriyindriyaṃ\n\n5. Katamañca bhikkhave satindriyaṃ\n\nIdha bhikkhave ariyasāvako satimā hoti paramena sa-\ntinepakkena samannāgato cirakatam pi cirabhāsitam pi\nsaritā anussaritā so kāye kāyānupassī viharati pe vedanāsu citte dhammesu dhammanupassī viharati ātāpī\nsampajāno satimā vineyya loke abhijjhādomanassam\nIdam vuccati bhikkhave satindriyaṃ\n\n6. Katamañca bhikkhave samādhindriyaṃ\n\nIdha bhikkhave ariyasāvako vossaggārammaṇaṃ⁵ karitvā\nlabhati samādhim labhati cittassa ekaggataṃ So vivicceva\nkāmehi vivicca akusalehi dhammehi savitakkaṃ savicāram\nvivekajam pītisukham pathamajjhānaṃ upasampajja viha-\nrati vitakkavicārānaṃ vūpasamā pe dutiyaṃ jhānaṃ⁶\ntatiyaṃ jhānaṃ⁶ upasampajja viharati Sukhassa ca\npahānā dukkhassa ca pahānā pubbeva somanassadoma-\nnassānaṃ atthagamā adukkham asukham upekhāsatipāri-\nsuddhiṃ catutthaṃ jhānaṃ upasampajja viharati Idam\nvuccati bhikkhave samādhindriyaṃ\n\n¹ S³ adhammesu. ² B¹⁻² ārabbhati always.\n\n³ B¹⁻² samāpattiyā.\n\n⁴ S¹ has bhiyyosāya [bhiyyobhāvāya]. ⁵ S¹⁻³ vavassagā°\n\n⁶ S¹⁻³ dutiya° tatiya° these articles are complete in B¹⁻².",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T20:54:53",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 207,
+  "uso": 1
+ },
+ "199": {
+  "texto": "Saṃyutta-Nikāya.\n\n199\n\n7. Katannaṃ ca bhikkhave paññindriyaṃ॥\n\nIdha bhikkhave ariyāsāvako paññavā hoti udayatthagā-\nminiyā¹ paññāya samannāgato ariyāya nibbedhikāya\nsammādukkhakkhayagāminiyā॥ so Idaṃ dukkhanti yathā-\nbhūtam pajānāti॥ Ayaṃ dukkhasamudayo ti yathābhūtam\npajānāti॥ pe॥ Ayaṃ dukkhanirodhagāminipatipadā ti yathā\nbhūtam pajānāti॥\n\n8. Idaṃ vuccati bhikkhave paññindriyaṃ॥ imāni kho\nbhikkhave pañcindriyānī ti॥\n\nSuddhikavaggo² pathamo³॥\n\nTassuddānaṃ⁴॥\n\nSuddhikañ ceva⁵ dve Sotā॥\n\nArahantā⁶ apare duve⁷॥\n\nSamaṇabrāhmaṇā⁸ Daṭṭhabbam⁹॥\n\nVibhaṅgā¹⁰ apare duve¹¹ ti॥\n\n# CHAPTER II. MUDATARAVAGGO DUTIYO.\n\n# 11. (1) Paṭilābho.\n\n2. Pañcimāni bhikkhave indriyānī॥ Katamāni pañca॥\nSaddhindriyam॥ la -pe॥ paññindriyaṃ॥\n\n3. Katamañca¹² bhikkhave saddhindriyaṃ॥\n\nIdha bhikkhave ariyasāvako saddho hoti॥ saddahati\nTathāgatassa bodhim॥ Iti pi so Bhagavā arahaṃ sammā-\nsambuddho॥ pe॥ satthā devamanussānaṃ buddho bhagavā\nti॥ Idaṃ vuccati bhikkhave saddhindriyaṃ॥\n\n4. Katamañca bhikkhave viriyindriyaṃ॥\n\nYaṃ kho bhikkhave cattāro sammappadhāne ārabbha\nviriyam paṭilabhati॥ Idaṃ vuccati bhikkhave viriyindriyaṃ॥\n\n¹ S¹⁻³ ubhayatthagāminiyā; in S¹ bha⁰ (or rather ha) is\nerased. ² S¹⁻³ suddhaka.\n\n³ this mention drawn back to the end in S¹⁻³.\n\n⁴ S¹⁻³ tatrud⁰ ⁵ S¹⁻³ suddhakañca. ⁶ S¹⁻³ arahante.\n\n⁷ S dve. ⁸ S¹⁻³ pañcindriyaṃ dve samaṇā ca.\n\n⁹ S¹⁻³ daṭṭhabba. ¹⁰ S¹⁻³ vidumhohi B¹ vibhaṅge.\n\n¹¹ S¹⁻³ hidve. ¹² S¹ katamāni.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T20:55:01",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 208,
+  "uso": 1
+ },
+ "200": {
+  "texto": "200\n\nIndriya-Samyuttam XLVIII.\n\n5. Katamañca bhikkhave satindriyam || Yam kho bhikkhave cattaro satipaṭṭhāne arabbha satim paṭilabhati || Idam vuccati bhikkhave satindriyam ||\n\n6. Katamañca bhikkhave samādhindriyam ||\n\nIdha bhikkhave ariyasāvako vossaggārammanam¹ karitvā labhati samādhim labhati cittassa ekaggatam || Idam vuccati bhikkhave samādhindriyam ||\n\n7. Katamañca bhikkhave paññindriyam ||\n\nIdha bhikkhave ariyasāvako paññavā hoti udayatthagāminiyā paññaya samannāgato ariyāya nibbedhikāya sammādukkhakkhayagāminiyā || Idam vuccati bhikkhave paññindriyam ||\n\n8. Imāni kho bhikkhave pañcindriyānī ti ||\n\n# 12. (2) Saṅkhitta 1.\n\n2. Pañcimāni bhikkhave indriyāni|| katamāni pañca || Saddhindriyam|| la -pe|| paññindriyam || Imāni kho bhikkhave pañcindriyāni ||\n\n3. Imesam kho bhikkhave pañcindriyānam² samattā paripūrattā araham hoti|| tato mudutarehi anāgāmī hoti|| tato mudutarehi sakadāgāmī hoti|| tato mudutarehi sotāpanno hoti|| tato mudutarehi dhammānusārī hoti|| tato mudutarehi saddhānusārī hoti ||\n\n# 13. (3) Saṅkhitta 2.\n\n2. Pañcimāni bhikkhave indriyāmi|| katamāni pañca || Saddhindriyam|| la -pe|| paññindriyam || Imāni kho bhikkhave pañcindriyāni ||\n\n3. Imesam kho bhikkhave pañcannam indriyānam samattā paripūrattā araham hoti|| °saddhānusārī hoti ||\n\n4. Iti kho bhikkhave indriyavemattatā phalavemattatā hoti³|| balavemattatā⁴ puggalavemattatā hoti ||\n\n¹ S¹⁻³ vavassaggā° ² S¹⁻³ pañcannam indr°\n\n³ S¹⁻³ ti, the rest in B¹⁻² only.\n\n⁴ B¹ phala°",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:46:36",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 209,
+  "uso": 1
+ },
+ "201": {
+  "texto": "Samyutta-Nikāya.\n\n201\n\n# 14. (4) Saṅkhitta 3.\n\n2. Pañcimani bhikkhave indriyanī katamāni pañca Saddhindriyam la-pe paññindriyam Imāni kho bhikkhave pañcindriyanī\n3. Imesam kho bhikkhave pancannam indriyanam samatta paripuratta araham hoti° saddhanusari hoti\n4. Iti kho bhikkhave paripuram² paripurakārī ārādhetii padesam padesakārī ārādhetii avanjhānitvevāham³ bhikkhave pañcindriyāni vadāmiti\n\n# 15. (5) Vitthāro 1.\n\n2. Pañcimani bhikkhave indriyanī katamāni pañca Saddhindriyam la-pe paññindriyam Imāni kho bhikkhave pañcindriyanī\n3. Imesam kho bhikkhave pancannam indriyanam samatta paripuratta araham hoti tato mudutarehi antaraparinibbayi hoti tato mudutarehi upahacca parinibbayi hoti tato mudutarehi asankharaparinibbayi hoti tato mudutarehi sasankharaparinibbayi hoti tato mudutarehi uddhamsoto hoti akanitthagami tato mudutarehi sakadagami hoti tato mudutarehi sotapanno hoti tato mudutarehi dammanusari hoti tato mudutarehi saddhanusari hotiti\n\n# 16. (6) Vitthāro 2.\n\n2. Pañcimani bhikkhave indriyanī Katamāni pañca Saddhindriyam la-pe paññindriyam Imāni kho bhikkhave pañcindriyanī\n3. Imesam kho bhikkhave pancannam indriyanam samatta paripuratta araham hoti tato mudutarehi antaraparinibbayo saddhanusari hoti\n4. Iti kho bhikkhave indriyavemattata phalavemattata hoti phalavemattata6 puggalavemattata hoti7\n\n¹ The number 3 is the same in the three saṅkhitta.\n\n² missing in S¹. ³ S¹⁻³ avañ (S¹ avaj-) jhānittevāham.\n\n⁴ S¹⁻³ pañca indr° ⁵ S¹ parattā. ⁶ missing in S³.\n\n⁷ S¹⁻³ ti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:46:45",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 210,
+  "uso": 1
+ },
+ "202": {
+  "texto": "202\n\nIndriya-Saṃyuttam XLVIII.\n\n# 17. (7) Vitthāro 3.\n\n2. Pancimani bhikkhave indriyani katamani panca Saddhindriyam la-pe panindriyam Imani kho bhikkhave pancindriyani\n3. Imesam kho bhikkhave pancannam indriyanam samatta paripuratta araham hoti tato mudatarehi antaraparinibbayo saddhanusari hoti\n4. Iti kho bhikkhave paripuram paripurakari aradheti padesam padesakari aradheti avanjhanitvevaham bhikkhave pancindriyani vadamiti\n\n# 18. (8) Paṭipanno.\n\n2. Pancimani bhikkhave indriyani katamani panca Saddhindriyam la-pe panindriyam Imani kho bhikkhave pancindriyani\n3. Imesam kho bhikkhave pancannam indriyanam samatta paripuratta araham hoti tato mudutarehi arahatta phalasacchikiriyaya paipanno hoti tato mudutarehi anagami hoti tato mudutarehi anagamiphalasacchikiriyaya paipanno hoti tato mudutarehi sakadagami hoti tato mudutarehi sakadagamiphalasacchikiriyaya paipanno hoti tato mudutarehi sotapanno hoti tato mudutarehi sotapattiphala sacchikiriyaya paipanno hoti\n4. Yassa kho bhikkhave imani pancindriyani sabbena sabbam sabbatha sabbam natthi tam aham5 Bahiro puthujjanapakkhe thito ti vadami ti\n\n# 19. (9) Upasanno.\n\n2. Atha kho annataro bhikkhu yena Bhagava tenu-pasankami pe Ekam antam nisinno kho so bhikkhu Bhagavantam etad avoca\n3. Indriyasampanno indriyasampanno ti bhante vuccati kittavata nu kho bhante indriyasampanno hotiti\n\n¹ This paragraph 3 is the same in the three vitthāro.\n\n² S¹ āvajjhenitve° ³ B °ānīti. ⁴ S¹⁻³ arahattasacchi°\n\n⁵ S¹⁻³ katthatamhā instead of natthi°\n\n⁶ missing in S¹⁻³. ⁷ S³ vuccatī ti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:46:50",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 211,
+  "uso": 1
+ },
+ "208": {
+  "texto": "208\n\nIndriya-Sumyuttam XLVIII.\n\n### 33. (3) Arahā.\n\n2. Pañcimāni bhikkhave indriyāni katamāni pañca Sukhindriyam dukkhindriyam somanassindriyam doma-nassindriyam upekhindriyam\n3. Yato kho bhikkhave bhikkhu imesam pancannam indriyanam samudaya nca atthagama nca assadnca adina vanca nissarana nca yathabhutam viditva anupada$^{1}$ vimutto$^{2}$ hoti$^{3}$ ayam vuccati bhikkhave bhikkhu araham khinasavo vusitava katakaraniyo ohitabharo anuppattasadattho$^{3}$ pa-rikhinabhavasamyojano sammadanna$^{4}$ vimutto ti$^{5}$\n\n### 34. (4) Samaṇabrāhmaṇa 1.\n\n2. Pañcimāni bhikkhave indriyāni katamāni pañca Sukhindriyam pe upekhindriyam\n3. Ye hi keci bhikkhave sama va brahma va imesam pancannam indriyanam samudayanca atthagama nca assadnca° yathabhutam nappajananti na ca panete° viharanti\n4. Ye hi keci° pajjananti te kho° sayam abhinna sacchikatva upasampajja viharantiti\n\n### 35. (5) Samaṇabrāhmaṇa 2.\n\n2. 6 Pancimani bhikkhave indriyani o upekhindriyam\n3. Ye hi keci bhikkhave sama va brahma va sukhindriyam nappajananti sukhindriyasamudayam nappajananti sukhindriyanirodham nappajananti sukhindriyanirodhagaminipatipadam nappajananti [pe] upekhindriyam nappajananti upekhindriyasamudayam nappajananti\n\n¹ B¹ anuppādā. ² B¹⁻² vinimutto.\n\n³ B¹ anuppattam sadatto.\n\n⁴ S¹ sammappaṇñā S¹⁻³ sammappadaṇñā.\n\n⁵ S¹⁻³ have only °nappajānanti -pe- pajānanti sayam abhiṇṇāya° ⁶ Complete in B¹⁻², missing in S¹⁻³.\n\n⁷ here we meet with a gap in B¹, the sheets nū and ne wanting.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:46:55",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 217,
+  "uso": 1
+ },
+ "219": {
+  "texto": "Samyutta-Nikāya.\n\n219\n\n12. Evam eva kho bhikkhave Uṇṇābhassa brāhmaṇassa Tathāgate saddhā nivitthā mūlajātā patiṭṭhitā daḷhā asam-hāriyā sāmaṇena vā brāhmaṇena vā devena vā Mārena vā¹ Brahmunā vā kenaci vā lokasmim̐ || Imamhi ce bhikkhave samaye Uṇṇābho brāhmaṇo kālam kareyya natthi taṁ samyojanam yena samyojanena samyutto Uṇṇābho brāhmaṇo puna imaṁ lokam āgaccheyyāti ||\n\n### 43. (3) Sāketo.\n\n1. Evam me sutam² Ekam samayam Bhagavā Sākete viharati Ānjanavane³ Migadāye ||\n2. Tatra kho Bhagavā bhikkhū āmantesi || Atthi nu kho bhikkhave pariyāyo yam pariyāyam āgamma yāni pañcindriyāni tāni pañcabalāni honti || yāni pañcabalāni tāni pañcindriyāni honti ti⁴ ||\n\nBhagavaṁmūlakā no bhante dhammā pe ||\n\n3. Atthi bhikkhave pariyāyo yam pariyāyam āgamma yāni pañcindriyāni tāni pañcabalāni honti yāni pañcabalāni tāni pañcindriyāni honti || Katamo ca bhikkhave pariyāyo yam pariyāyam āgamma yāni pañcindriyāni tāni pañcabalāni honti yāni pañcabalāni tāni pañcindriyāni honti ||\n4. Yam bhikkhave saddhindriyam tam saddhabalam yam saddhabalam tam saddhindriyam || Yam viriyindriyam tam viriyabalam yam viriyabalam tam viriyindriyam pe || Yam paññindriyam tam paññabalam yam paññabalam tam paññindriyam ||\n5. Seyyathāpi bhikkhave nadi pācīnaninnā pācīnapoṇā pācīnapabbharā tassa⁵ majjhe dipo Atthi bhikkhave pariyāyo yam pariyāyam āgamma tassa nadiyā eko soto tveva saṅkhyam⁶ gacchati || Atthi pana bhikkhave pariyāyo yam pariyāyam āgamma tassa nadiyā dve sotāni tveva saṅkhyam⁶ gacchanti⁷ ||\n\n¹ S¹ inserts here kvā. ² this phrase in B¹⁻² only.\n\n³ S¹ añjane. ⁴ S³ honti. ⁵ S¹⁻³ insert assa.\n\n⁶ S¹⁻³ tevasaṅkham.\n\n⁷ B¹ gacchati, S³ gacchanti corrected from gacchati.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T14:26:47",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 228,
+  "uso": 1
+ },
+ "220": {
+  "texto": "220\n\nIndriya-Saṃyuttam XLVIII.\n\n6. Katamo ca bhikkhave pariyāyo yam pariyāyam āgamma¹ tassā nadiyā eko soto tveva saṅkhyam² gacchati³ Yam ca³ bhikkhave tassa dipassa puratthimante⁴ udakam yam ca pacchimante⁵ udakam⁶ Ayam⁶ kho bhikkhave pei gacchati⁷\n7. Katamo ca bhikkhave pariyāyo yam pariyāyam āgamma tassā nadiyā dve sotāni tveva saṅkhyam gacchanti⁷ yam ca⁸ bhikkhave tassa dipassa uttarante udakam yañca dakkhinante udakam⁹ Ayam kho³ bhikkhave pariyāyo yam pariyāyam āgamma tassā¹⁰ nadiyā dve sotāni tveva saṅkhyam¹⁰ gacchanti¹²\n8. Evam eva kho bhikkhave¹³ yam¹⁴ saddhindriyam tam saddhabalam yam saddhabalam¹⁵ tam saddhindriyam pe yam paññindriyam tam paññabalam yam paññabalam tam paññindriyam\n9. Pancannam bhikkhave indriyanam bhavitatta bahulkatatta bhikkhu asavanam khaya anasavam cetovimuttim pannavimuttim ditheva dhamme sayam abhiñna¹⁶ sacchikatva upasampajja viharati ti\n\n# 44. (4) Pubbakoṭṭhako.\n\n1. Evam me sutam$^{17}$ Ekam samayam Bhagava Savatthi-yam viharati Pubbakoṭṭhake\n2. Tatra kho Bhagava ayasmantam Sariputtam amantesi\n3. Saddahasi$^{18}$ tvam Sariputta Saddhindriyam bhavitam bahulikatam amatogadham hoti amataparayanam$^{19}$ amatapariyosanam la pañnindriyam bhavitam bahulikatam amatogadham hoti amataparayanam amatapariyosananti\n\n¹ S¹⁻³ omit yam pari°\n\n² S¹⁻³ have a streak instead of tveva° ³ missing in S¹⁻³.\n\n⁴ B¹⁻² pu (B² pū-) rimante. ⁵ S¹⁻³ pacchimanca.\n\n⁶ S¹⁻³ yam. ⁷ S¹⁻³ have only katamo ca -pe- gacchati.\n\n⁸ S¹⁻³ tāva instead of yam ca. ⁹ S¹⁻³ insert -pe.\n\n¹⁰ S¹⁻³ tassa. ¹¹ S¹⁻³ te (S¹ ta) va saṅkham.\n\n¹² S¹⁻³ gacchati. ¹³ S¹⁻³ omit evam eva°\n\n¹⁴ S¹⁻³ insert bhikkhave. ¹⁵ S¹⁻³ omit yam saddha°\n\n¹⁶ S¹⁻³ abhiññāya. ¹⁷ this phrase missing in S³.\n\n¹⁸ B¹⁻² saddhāsi. ¹⁹ S³ °parāyanā.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T14:26:52",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 229,
+  "uso": 1
+ },
+ "221": {
+  "texto": "Samyutta-Niikāya.\n\n221\n\n4. Na khvāham ettha bhante Bhagavato saddhāya gacchāmi saddhindriyam|| la|| paññindriyam bhāvitam bahulīkatam amatogadham hoti|| amataparāyanam¹ amatapariyosānam|||| Yesam hi tam bhante aññātam assa adiṭṭham aviditam asacchikatam aphusitam² paññāya te tattha paresam saddhāya³ gaccheyyum|| Saddhindriyam|| la|| paññindriyam bhavitam bahulīkatam amatogadham hoti amataparāyanam amatapariyosānam⁴|||| Yesañca kho etam bhante⁵ ñātam diṭṭham⁷ viditam sacchikatam phusitam⁷ paññāya nikkañkhā⁸ te tattha nibbicikiccā Saddhindriyam|| pa-pe|| paññindriyam bhāvitam bahulīkatam amatogadham hoti amataparāyanam amatapariyosānam|||| Mayhañca⁹ kho etam bhante ñātam diṭṭham viditam sacchikatam phusitam paññāya nikkañkhāham¹⁰ tattha paresam¹¹ nibbicikiccho¹²|| Saddhindriyam|| la|| paññindriyam bhāvitam bahulīkatam amatogadham hoti amataparāyanam amatapariyosānan ti||||\n\n5. Sādhu sādhu Sāriputta|| Yesam hi tam¹³ Sāriputta aññātam assa¹⁴ adiṭṭham aviditam¹⁵ asacchikatam aphusitam¹⁶ paññāya te tattha paresam saddhāya¹⁷ gaccheyyum|| Saddhindriyam bhāvitam bahulīkatam amatogadham hoti amataparāyanam amatapariyosānam|| la-pe|| paññindriyam bhāvitam bahulīkatam amatogadham hoti amataparāyanam amatapariyosānam|| Yesam ca kho etam Sāriputta ñātam diṭṭham viditam sacchikatam phusitam paññāya nikkañkhā te tattha nibbicikicchā Saddhindriyam bhāvitam bahulī-\n\n¹ S¹⁻³ °yananti omitting amatapariyosānanti.\n\n² B¹ apassitam. ³ B¹ sandhāya.\n\n⁴ This development from Yesam hi . . is missing in S¹⁻³.\n\n⁵ S¹⁻³ bhikkhave etam instead of etam bhante.\n\n⁶ S¹ diṭṭhim. ⁷ S¹⁻³ B¹ passitam.\n\n⁸ S¹⁻³ add ya. ⁹ S¹⁻³ mayhampi.\n\n¹⁰ S¹⁻³ nikkhaṅkhvāham B¹ nikkhaṅkhā bhaṁte or haṁte corrected from taṁte.\n\n¹¹ missing in S¹⁻³. ¹² S¹ B¹ °kicchā. ¹³ S¹⁻³ yesamhetam.\n\n¹⁴ S¹⁻³ tam assa (S³ apassa-) tam instead of aññātam assa.\n\n¹⁵ S¹ avitam. ¹⁶ S¹ aphassitam B¹ apa°\n\n¹⁷ S¹⁻³ paresaddhāya.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T14:26:56",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 230,
+  "uso": 1
+ },
+ "227": {
+  "texto": "Samyutta-Nikāya.\n\n227\n\netarahi kāyena ea phusitvā¹ viharāmi paññāya² ca ativijjha³\npassāmī ti||\n\n14. Yā hissa Sāriputta saddhā tad assa saddhindriyanti||\n\nJarāvaggo pañcamo|| 4\n\nTassa uddānaṃ⁵||\n\nJarā Uṇṇābho⁶ brāhmano⁷||\n\nSāketo⁸ Pubbakoṭṭhako⁹||\n\nPubbārāme ca¹⁰ cattāri||\n\nPiṇḍolo Saddhena te dasāti¹¹||\n\n# CHAPTER VI. VAGGO CHAṬṬHO.\n\n# 51. (1) Sālam.\n\n1. Evam me sutam 12 Ekam samayam Bhagava Kosalesu viharati sālayam 13 brahmanagame\n2. Tatra kho Bhagava bhikkhu amantesi pe [pa]\n3. Seyyathapi bhikkhave ye keci tiracchanagata 14 pana siho migaraja tesam 15 aggam akkhayati yad idam thamena javena surena 16 evam eva kho bhikkhave 17 ye keci bodha-pakkhiya 18 dhamma pannindriyam tesam aggam akkhayati yad idam bodhaya Katame ca bhikkhave bodhipakkhiya dhamma\n4. Saddhiyindriyam bhikkhave bodhapakkhiyo dhammo tam bodhaya samvattati Viriyindriyam bodhapakkhiyo dhammo tam bodhaya samvattati Satindriyam bodhapakkhiyo 19 dhammo tam bodhaya samvattati Samadhindriyam bodhapakkhiyo 19 dhammo tam bodhaya samvattati Pañnindriyam bodhapakkhiyo 19 dhammo tam bodhaya samvattati\n\n¹ S¹ saddha. ² S¹⁻³ phassitvā. ³ B¹ paṭivijjha.\n\n⁴ driven back to the end in S¹⁻³. ⁵ S¹⁻³ tatrud°\n\n⁶ S¹⁻³ Uṇṇabha. ⁷ missing in S¹⁻³. ⁸ S¹⁻³ °ta.\n\n⁹ S¹⁻³ -ka. ¹⁰ S¹⁻³ na.\n\n¹¹ S¹⁻³ Piṇḍola āpā (S³ -pa) ṇena ca (S³ vā) ti.\n\n¹² This in B¹⁻² only. ¹³ B¹ kosalāyaṃ B² kosā°\n\n¹⁴ B¹ tiracchānaṃ° ¹⁵ S¹⁻³ intervert tesaṃ migarājā.\n\n¹⁶ S¹⁻³ suriyena. ¹⁷ S¹ hi.\n\n¹⁸ B¹⁻² bodhi° always S¹⁻³ °pakkhikā. ¹⁹ S¹⁻³ °pakkhiko.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T20:47:01",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 236,
+  "uso": 1
+ },
+ "228": {
+  "texto": "228\n\nIndriya-Samyuttam XLVIII.\n\n5. Seyyathāpi bhikkhave ye keci tiracchānagatā pāṇā sīho migarājā tesam¹ aggam akkhāyati yad idam thāmena javena² sūrena³|| evam eva kho bhikkhave ye keci bodha-pakkhiyā⁴ dhamma paññindriyam tesam aggam akkhāyati yad idam bodhāyati||||\n\n# 52. (2) Mallikam.\n\n1. Evam me sutam$^{5}$ Ekam samayam Bhagava Mallikesu$^{6}$ viharati Uruvelakappam nama Mallikanam$^{7}$ nigamo\n2. Tatra kho Bhagava bhikkhu amantesi\n3. Yāva kīvaṇca bhikkhave ariyasāvakassa ariyaṇanam$^{8}$ na uppannam$^{9}$ hoti$^{10}$ neva tāva catunnam indriyanam sanṭhiti hoti$^{10}$ neva tāva catunnam indriyanam avatthiti hoti$^{11}$ Yato ca kho$^{12}$ bhikkhave ariyasāvakassa ariyaṇanam$^{8}$ uppannam hoti$^{11}$ atha catunnam indriyanam sanṭhiti hoti$^{11}$ atha catunnam indriyanam avatthiti hoti$^{11}$\n4. Seyyathapi bhikkhave yāva kīvaṇca kūṭāgarassa kūṭam na ussitam hoti neva tāva$^{12}$ gopānastnam sanṭhiti hoti neva tāva gopānastnam avatthiti hoti$^{13}$ Yato ca kho bhikkhave kūṭāgarassa kūṭam ussitam hoti$^{14}$ atha kho gopānastnam sanṭhiti hoti$^{13}$ atha kho gopānastnam avatthiti hoti$^{13}$ Evam eva kho bhikkhave yāva kīvaṇca ariyasavakassa ariyaṇanam na$^{11}$ uppannam hoti$^{11}$ neva tāva catunnam indriyanam sanṭhiti hoti$^{13}$ neva tāva catunnam indriyanam avatthiti hoti$^{13}$ Yato ca kho$^{11}$ bhikkhave ariyasavakassa ariyaṇanam uppannam hoti$^{11}$ atha catunnam indriyanam pa$^{11}$ avatthiti$^{14}$ hoti$^{11}$ Katamesam catunnam\n\n¹ S¹⁻³ opakkhiko. ² missing in S³.\n\n³ S¹ sūriyena S³ purisena corrected from suriyena.\n\n⁴ B¹⁻² bodhi° always S¹⁻³ opakkhikā.\n\n⁵ this phrase in B¹⁻² only. ⁶ S¹ malakesu S³ °tesu.\n\n⁷ S¹⁻³ mallatānam. ⁸ S¹⁻³ ariyam°\n\n⁹ S¹⁻³ nuppannam instead of na up°\n\n¹⁰ this phrase is missing in S¹⁻³. ¹¹ missing in S¹⁻³.\n\n¹² S¹⁻³ tāvaṇca corrected from tāvaṇcā in S¹.\n\n¹³ this phrase is missing in S³.\n\n¹⁴ B¹ āṭṭhī ti S¹⁻³ sanṭhīti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T20:47:09",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 237,
+  "uso": 1
+ },
+ "229": {
+  "texto": "Saṃyutta-Nikāya.\n\n229\n\nSaddhindriyassa viriyindriyassa satindriyassa samādhindri-yassa॥\n\n5. Paññāvato bhikkhave ariyasāvakassa tadanvayā saddhā saṇṭhātiṁ tadanvayam viriyam saṇṭhātiṁ tadanvayā sati saṇṭhātiṁ tadanvayo¹ samādhi saṇṭhātītiṁ\n\n### 53. (3) Sekho.\n\n1. Evam me sutaṃ² Ekam samayam Bhagavā Kosam-biyam viharati Ghositārāme॥\n\n2. Tatra kho Bhagavā bhikkhū āmantesi॥ Atthi nu kho³ bhikkhave pariyāyo yam pariyāyam āgamma sekho bhikkhu sekhabhūmiyam⁴ ṭhito Sekhosmī ti pajāneyya॥ asekho bhikkhu asekhabhūmiyam ṭhito Asekhosmīti pajā-neyyāti॥\n\nBhagavaṃmūlakā no bhante dhammā॥ la⁵॥\n\n3. Atthi bhikkhave pariyāyo yam pariyāyam āgamma sekho bhikkhu sekhabhūmiyam ṭhito⁶ Sekhosmīti pajāneyya॥ asekho bhikkhu asekhabhūmiyam ṭhito⁷ Asekhosmīti pa-jāneyya॥\n\n4. Katamo ca bhikkhave pariyāyo yam pariyāyam āgamma sekho bhikkhu sekhabhūmiyam ṭhito⁸ Sekho smīti pajānāti॥ Idha bhikkhave sekho bhikkhu Idam dukkhan ti yathābhūtam pajānāti॥ Ayam dukkhasamuda-yo ti ya° pa°॥ Ayam dukkhanirodho ti ya° pa°॥ Ayam dukkhanirodhagāminī patipadā ti ya° pa°॥॥ Ayam pi⁹ kho bhikkhave pariyāyo yam pariyāyam āgamma sekho bhikkhu sekhabhumiyam ṭhito⁸ Sekhosmīti pajānāti॥\n\n5. Puna ca param bhikkhave sekho bhikkhu iti paṭisaṃ-cikkhati¹⁰॥ Atthi nu kho ito bahiddhā añño samaṇo vā brāhmaṇo vā yo evam bhūtam taccham tathā¹¹ dhammaṃ\n\n¹ S¹⁻³ °anvayā. ² this phrase in B¹⁻² only.\n\n³ S¹⁻³ insert me. ⁴ B¹ °bhummiyaṃ always B² °bhū°\n\n⁵ S¹⁻³ have only -pe-\n\n⁶ S¹⁻³ bhūmisanthati S³ bhumiyamsaṇṭhito. ⁷ S¹ ṭhiti.\n\n⁸ S¹ °bhūmisanthito instead of °bhūmiyaṃṭhito.\n\n⁹ in S¹⁻³ only. ¹⁰ S¹ paṭicikkhati.\n\n¹¹ B¹ tatham B² tatha.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T20:47:17",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 238,
+  "uso": 1
+ },
+ "230": {
+  "texto": "230\n\nIndriya-Samyuttam XLVIII.\n\ndeseti yathā Bhagavā ti so evam pajānāti Natthi kho¹\nito bahiddhā añño samaṇo vā brāhmaṇo vā yo evam\nbhūtam taccham tathā² dhammam deseti yathā³ Bhagavā\nti || Ayam pi kho bhikkhave pariyāyo yam pariyāyam\nāgamma sekho bhikkhu sekhabhūmiyaṃ thito Sekhosmī ti\npajānāti ||\n\n6. Puna ca param bhikkhave sekho bhikkhu pañcindri-\nyāni pajānāti saddhindriyam viriy° sati°¹ samādhi°\npaññindriyam yam⁴ gatikāni yam paramāni yam phalāni⁵\nyam pariyosanāni na heva⁶ kho kāyena phusitvā⁷ viharati\npaññāya ca ativijjha⁸ passati || Ayam pi⁴ kho bhikkhave\npariyāyo yam pariyāyam āgamma sekho bhikkhu sekha-\nbhūmiyaṃ thito Sekhosmī ti pajānāti ||\n\n7. Katamo ca bhikkhave pariyāyo yam pariyāyam\nāgamma asekho bhikkhu asekhabhūmiyaṃ thito Asekho-\nsmīti pajānāti || Idha bhikkhave asekho bhikkhu pañcindri-\nyāni pajānāti saddhindriyaṃ pe paññindriyaṃ yamgati-\nkāni yamparamāni yamphalāni yampariyosanāni || Kāyena\nca phusitvā⁹ viharati paññāya ca ativijjha⁸ passati ||\nAyam pi kho bhikkhave pariyāyo yam pariyāyam āgamma\nasekho bhikkhu asekhabhūmiyaṃ thito Asekho smīti\npajānāti ||\n\n8. Puna ca param bhikkhave asekho bhikkhu cha in-\ndriyāni pajānāti cakkhundriyaṃ sotindriyaṃ ghānindriyaṃ\njivhindriyam kāyindriyam manindriyaṃ imāni kho⁴ cha\nindriyāni sabbena sabbam sabbathā sabbam aparisesā\nnirujjhissanti¹⁰ aññāni ca⁴ cha indriyāni na kuhiñci kis-\nmiñci uppajjissanti ti pajānāti || Ayam pi kho bhikkhave\npariyāyo yam pariyāyam āgamma asekho bhikkhu asekha-\nbhūmiyaṃ thito Asekhosmī ti pajānāti ti ||\n\n¹ missing in S³.\n\n² B¹⁻² tatham. ³ S¹ tathā.\n\n⁴ missing in S¹⁻³.\n\n⁵ S¹⁻³ balāni.\n\n⁶ B¹ eva. ⁷ S¹ phassitvā S³ passitvā.\n\n⁸ S¹ °jjhā B¹ paṭi° ⁹ S¹⁻³ passitvā.\n\n¹⁰ S¹⁻³ nirujjhanti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:00",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 239,
+  "uso": 1
+ },
+ "233": {
+  "texto": "Samyutta-Nikāya.\n\n233\n\n4. Atha kho Brahmā sahampati ekamsam uttarāsangam karitvā yena Bhagavā tenāñjalim paṇāmetvā Bhagavantam etad avoca|| || Evam etam Bhagavā evam etam Sugata pañcindriyāni bhāvitāni bahulīkatāni amatogadhāni honti amataparāyanāni amatapariyosānāni|| || Katamāni pañca|| saddhindriyam bhāvitam bahulīkatam amatogadham hoti amataparāyanam amatapariyosānam|| la-pe|| paññindriyam bhāvitam° °amatapariyosānam|| || Imāni pañcindriyāni bhāvitāni bahulīkatāni amatogadhāni honti amataparāyanāni amatapariyosānāni¹|| ||\n\n5. Bhūtapubbāham bhante Kassape sammasambuddhe brahmacariyam acarim²|| || Tatra pi mam evam jānanti Sahako bhikkhu sahako bhikkhūti|| so khvāham³ bhante imesam yeva⁴ pañcannam indriyānam bhavitattā bahulīkatattā kāmesu kāmacchandam virājetvā kāyassa bhedā param maraṇā sugatim brahmalokam upapanno|| tatra pi mam evam jānanti⁵ Brahmā sahampati⁶ Brahmāsahampati ti|| ||\n\n6. Evam etam Bhagavā evam etam Sugata⁴ aham etam jānāmi aham etam passāmi⁷ yathā imāni pañcindriyāni bhāvitāni bahulīkatāni amatogadhāni honti amataparāyanāni amatapariyosanāni ti|| ||\n\n### 58. (8) Sūkarakhatā.\n\n1. Evam me sutam⁸ Ekam samayam Bhagavā Rajagahe viharati Gijjhakūte pabbate Sūkarakhatāyam⁹||\n2. Tatra kho Bhagavā āyasmantam Sāriputtam āmantesi kim¹⁰ nu kho Sāriputta atthavasam sampassamāno¹¹ khīnasavo bhikkhu Tathāgate vā Tathāgatasāsane vā paramanipaccākāram¹² pavattamāno¹³ pavatteti¹⁴||\n\n¹ S¹⁻³ °pariyosanānīti. ² S¹⁻³ insert -pe-\n\n³ S¹⁻³ khoham. ⁴ missing in S¹⁻³. ⁵ S¹ pajānanti.\n\n⁶ B¹ omits brahmā° ⁷ S¹⁻³ omit aham etam passāmi.\n\n⁸ this phrase in S¹⁻³ only.\n\n⁹ B² °khātāyam S³ °katāyam. ¹⁰ S¹⁻³ kathan.\n\n¹¹ S¹ B² sampha° ¹² B¹⁻² °nipacca° always.\n\n¹³ S¹⁻³ pavattamāne (corrected from °māno in S¹).\n\n¹⁴ B¹⁻² pavattatī ti B¹ pavattī ti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:05",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 242,
+  "uso": 1
+ },
+ "245": {
+  "texto": "Samyutta-Nikāya.\n\n245\n\n9. Idha bhikkhave bhikkhu anuppannānam pāpakānam akusalānam dhammānam anuppādāya chandam janeti vāyamati viriyam ārabhati cittam pagganhāti padahati Uppannānam pāpakānam akusalānam dhammānam pahā-nāya chandam janeti° padahati Anuppannānam kusalānam dhammānam uppādāya chandam janeti° padahati Uppannānam kusalānam dhammānam thitiya asammosāya bhiyyobhāvāya vepullāya bhāvanāya paripūriyā chandam janeti vāyamati viriyam ārabhati cittam pagganhāti padahati\n10. Evam kho bhikkhave bhikkhu cattaro sammappadhane bhavento bahulikaronto nibbaninno hoti nibbanapo nibbanapabbharo ti\n\n# [Uddānaṃ]\n\nCha pācinato ninnā Cha¹ ninnā ca² samuddato\nete² dve cha dvādasa³ honti vaggo tena pavuccatīti⁴\nSammappadhānasaṃyuttassa⁵ Gaṅgāpeyyālī sammappa-\ndhānavasena vitthāretabbā vaggo⁶\n\n# CHAPTER II. APPAMĀDAVAGGO.\n\n# 13—22. (1—10).\n\nTathāgatam⁷ Padaṃ Kūṭam Mūḷam Sārena⁸ Vassikam\nRājā⁹ Candimasuriyā¹⁰ Vaṭṭhena dasamaṃ padaṃ¹¹\n\nAppamādavaggo sammappadhānavasena vitthāretabbo\nvaggo¹²\n\n¹ S¹ chāpācīna. ² missing in S¹⁻³.\n\n³ S³cagaṅgādasa S¹maggaṅgādasā instead of cha dvādasa.\n\n⁴ S¹⁻³ pavuccati. ⁵ S¹⁻³ sammappadhāne (S³ adds na).\n\n⁶ S¹⁻³ vitthāretabbavaggo. ⁷ S¹⁻³ °gata.\n\n⁸ S¹ sārañca. ⁹ S³ rāja.\n\n¹⁰ S¹ °suriyo and adds ete, S³ suriye and adds ca. —\nHere the sheet ti in B² is wanting.\n\n¹¹ S¹⁻³ add vaggo.\n\n¹² missing in S³. All the MSS. give merely the uddāna\nof this chapter.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:09",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 254,
+  "uso": 1
+ },
+ "250": {
+  "texto": "250\n\nBala-Saṃyuttam L.\n\n2—12. (2—12).\n\nTatra uddānaṃ² ||\n\nCha pācīnato ninnā|| cha² ninnā samuddato||\ndve ca³ Gaṅgā dasā honti|| vaggo tena pavuccati|||\nBala-Gaṅgāpeyyalassa⁴ balavasena vitthāretabbā|||\n\n# CHAPTER II. APPAMĀDA-VAGGO (viveka°).\n\n13—22. (1—10).\n\nTathāgata-Padaṃ Kūṭaṃ|| Mūlaṃ Sārañca Vassikaṃ||\nRājā Candimasuriyo ca|| vatthena dasamam padaṃ|||\nAppamādavaggo balasaṃyuttavasena vitthāretabbo vaggo|||\n\n# CHAPTER III. BALA-VAGGO (viveka°).\n\n23—34. (1—12).\n\nBalaṃ Bījañca Nāgo ca|| Rukkham Kumbhena Suriyam||\nAkāsena dve Meghā Navā Agantukā Nadī|||\nBalasaṃyuttavasena⁵ vitthāretabbo vaggo|||\n\n# CHAPTER IV. ESANĀ-VAGGO (viveka°).\n\n35—46. (1—12).\n\nEsanā⁶ Vidhā Āsavo|| Bhavo Dukkhatā ca⁷ Tisso||\nKhila Mala⁸ Nīgho ca Vedanā Taṇhayena cā ti|||\nEsanavaggo balasaṃyuttavasena vitthāretabbo vaggo|||\n\n¹ this uddāna and the following ones are to be found in\nthe Singhalese MSS. only.\n\n² S¹ chā. ³ so S¹⁻³.\n\n⁴ S¹⁻³ put a stroke between bala and Gangā.\n\n⁵ S¹ balaṃ° ⁶ S³ esana. ⁷ S¹ va.\n\n⁸ S¹ bilamañca instead of khila°",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:13",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 259,
+  "uso": 1
+ },
+ "251": {
+  "texto": "Samyutta-Nikāya.\n\n251\n\n### CHAPTER V. OGHA-VAGGO (viveka°).\n\n47—55. (1—9).\n\n56. (10) *Uddhambhāgiyāni*¹.\n\n2. Pañcimāni bhikkhave uddhambhāgiyāni samyojanāni katamāni pañca ॥ Rūparāgo arūparāgo māno uddhaccam avijjā ॥ imāni kho bhikkhave pañcuddhambhāgiyāni samyojanāni ॥ Imesam° abhiññāya pariññāya parikkhayāya pahānāya pañcabalāni bhāvetabbāni ॥ katamāni pañca ॥\n\n3. Idha² bhikkhave bhikkhu saddhābalam bhāveti viveka° virāga° nirodhanissitam vossaggapariṇāmiṃ ॥ viriyabalam satibalam samādhibalam paññābalam bhāveti vivekanissitam° °vossaggapariṇāmiṃ ॥ Imesam kho bhikkhave pañcannam uddhambhāgiyānam samyojanānam abhiññāya pariññāya parikkhayāya pahānāya imāni pañcabalāni bhāvetabbāni ti³ ॥\n\n[Uddānaṃ]\n\nOgho Yogo Upādānam Hatthā Anusayena ca ॥\n\nKāmaguṇā Nīvaraṇā Khandhā Oruddhambhāgiyāni⁴ ॥\n\nOghavaggo balasamyuttavasena vitthāretabbo vaggo ॥\n\n### CHAPTER VI. GANGĀPEYYĀLO (Rāga°).\n\n57. (1).\n\n2. Pañcimāni bhikkhave balāni ॥ katamāni pañca⁵ ॥\n3. Seyyathāpi bhikkhave Gaṅgā nadī pācīnaninnā°⁶\n\n¹ this sutta comes in S¹⁻³ after the second udāna of the vaggo (chapter X).\n\n² instead of viveka° S¹⁻³ have rāga° dosa° mohavinaya-pariyosānaṃ and add amatogadham amataparāyanam amatapariyosānaṃ nibbānaninnaṃ° ponaṃ °pabbhāraṃ.\n\n³ B¹⁻² add evam esanāpāli vittharetabbā vivekanissite, S¹⁻³ yathā pi maggasamyuttam tathāpi indriyasamyuttam vitthāretabbaṃ sattarasavaggo.\n\n⁴ this udāna and the following mention are to be found in S¹⁻³ only.\n\n⁵ this number in S¹⁻³ only.\n\n⁶ S¹⁻³ -pe-; the remnant is missing.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:17",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 260,
+  "uso": 1
+ },
+ "264": {
+  "texto": "264\n\nIddhipāda-Saṃyuttam LI.\n\n4. Viriyasamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti॥ Iti me viriyam na ca atilīnam bhavissati॥ na ca atipaggahītam bhavissati॥ na ca ajjhattaṃ saṅkhittam bhavissati॥ na ca bahiddhā vikkhittam bhavissati॥ pacchāpuresaññī ca viharati yathā pure tathā pacchā yathā pacchā tathā pure॥ yathā adho tathā uddhaṃ yathā uddhaṃ tathā adho॥ yathā divā tathā rattiṃ yathā rattiṃ tathā divā॥ Iti vivaṭena cetasā apariyonaddhena¹ sappabhāsam cittam bhāveti॥\n\n5. Cittasamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti॥ Iti me cittam na ca atilīnam bhavissati na ca atipaggahītam bhavissati॥ na ca ajjhattaṃ saṃkhittam bhavissati॥ na ca bahiddhā vikkhittam bhavissati॥ pacchāpuresaññī ca² viharati yathā pure tathā pacchā yathā pacchā tathāpure॥ yathā adho tathā uddhaṃ yathā uddhaṃ tathā adho॥ yathā divā tathā rattiṃ yathā rattiṃ tathā divā॥ Iti vivaṭena cetasā apariyonaddhena¹ sappabhāsam cittam bhāveti॥\n\n6. Vīmaṃsāsamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti॥ Iti me vīmaṃsā na ca atilīnā bhavissati॥ na ca atipaggahītā bhavissati॥ na ca ajjhattaṃ saṅkhittā bhavissati॥ na ca bahiddhā vikkhittā bhavissati॥ pacchāpuresaññī ca viharati yathā pure tathā pacchā yathā pacchā tathā pure॥ yathā adho tathā uddhaṃ yathā uddhaṃ tathā adho॥ yathā divā tathā rattiṃ yathā rattiṃ tathā divā॥ Iti vivaṭena cetasā apariyonaddhena sappabhāsam cittam bhāveti॥\n\n7. Evam bhāvitesu kho bhikkhu catusu iddhipādesu evam³ bahulīkatesu anekavihitam iddhividham paccanubhoti॥ eko pi hutvā bahudhā hoti bahudhā pi hutvā eko hoti॥ āvibhāvam tirobhāvam tirokuḍḍam⁴ tiropākāraṃ tiropabbatam asajjamāno gacchati seyyathāpi ākāse॥ pathaviyam⁵ pi ummujja nimujjaṃ karoti seyyathāpi udake⁶॥ udake abhijjamāno⁷ gacchati seyyathāpi pathaviyam⁵॥ ākāse pi\n\n¹ B¹ onandhena. ² S¹⁻³ ovisaññī omitting ca.\n\n³ missing in S¹⁻³. ⁴ B¹ tirokuṭam.\n\n⁵ B² puthu° S¹⁻³ pathaviyā. ⁶ missing in S¹.\n\n⁷ B² omānā S¹⁻³ omāne.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:22",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 273,
+  "uso": 1
+ },
+ "266": {
+  "texto": "266\n\nIddhipāda-Saṃyuttam LI.\n\npi jātiyo jātisatam pi jātisahassam pi jātisatasahassam pi aneke pi saṃvaṭṭakappe aneke pi vivaṭṭakappe aneke pi saṃvaṭṭavivaṭṭakappe amutrāsiṃ evam nāmo|| evamgotto|| evamvaṇṇo evamāhāro evamsukhadukkhapaṭisaṃvedī evam āyupariyanto|| so tato cuto amutra uppādiṃ¹|| tatravāsiṃ² evamnāmo evamgotto evamvaṇṇo evamāhāro evamsukhadukkhapaṭisaṃvedī evam āyupariyanto|| so tato cuto idhu-papanno ti|| iti sākāraṃ sauddesam anekavihitaṃ pubbe-nivāsam anussarati||||\n\n11. Evam bhāvitesu kho bhikkhu³ catusu iddhipādesu evam bahulīkatesu dibbena cakkhunā visuddhena atikkantamānussakena⁴ satte passati|| cavamāne upapajjamāne hīne paṇīte suvaṇṇe dubbaṇṇe sugate duggate yathākammupage satte pajānāti|| Ime vata bhonto sattā kāya-duccaritena samannāgatā vacīducaritena samannāgatā manoduccaritena samannāgatā ariyānam upavādakā micchādiṭṭhikā⁵ micchādiṭṭhikammasamādānā|| te kāyassa bhedā param maraṇā⁶ apāyam duggatim vinipātaṃ nirayam upapannā⁷|||| Ime kho pana bhonto sattā kāyasucaritena⁸ sammannāgatā vacīsucaritena⁹ samannāgatā manosucaritena⁹ samannāgatā ariyānam anupavādakā sammādiṭṭhikā sammādiṭṭhikammasamādānā|| te kāyassa bhedā parammaraṇā sugatiṃ saggam lokam upapannā¹⁰ ti|||| Iti dibbena cakkhunā visuddhena atikkantamānussakena satte¹¹ passati|| cavamāne upapajjamāne¹² hīne paṇīte suvaṇṇe dubbaṇṇe|| sugate duggate yathākammupage satte pajānāti||||\n\n12. Evam bhāvitesu kho bhikkhu¹³ catusu iddhipādesu evam bahulīkatesu āsavānaṃ khayā anāsavaṃ cetovimuttim paññāvimuttim diṭṭhevadhamme sayam abhiññā¹⁴ sacchikatvā upasampajja viharatī ti||||\n\n¹ B¹⁻² udapādi. ² S¹ pāsi S³ pāsim B² tatrāpāsim.\n\n³ S¹⁻³ bhikkhave. ⁴ S¹⁻³ °mānusa° always.\n\n⁵ missing in S¹. ⁶ S¹ paraṇā instead of param°\n\n⁷ S¹ uppannā S³ uppajjanti.\n\n⁸ S³ °duccaritena S¹ °vuccaritena. ⁹ S¹⁻³ °duccaritena.\n\n¹⁰ S¹⁻³ uppannā. ¹¹ S¹ inserts na. ¹² S¹⁻³ uppaj°\n\n¹³ S¹⁻³ bhikkhave. ¹⁴ S¹⁻³ add ya.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:27",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 275,
+  "uso": 1
+ },
+ "268": {
+  "texto": "268\n\nIddhipāda-Saṃyuttam LI.\n\n12. Evam bhāvitesu kho bhikkhave bhikkhu catusu iddhipādesu evam bahulikatesu āsavānaṃ khayā anāsavam cetovimuttim paññāvimuttim diṭṭheva dhamme sayam abhiññā¹ sacchikatvā upasampajja viharatī ti॥\n\n### 13. (3) Chando.\n\n2. Chandaṃ ce² bhikkhave bhikkhu nissāya³ labhati samādhiṃ labhati cittassa ekaggataṃ⁴॥ ayam vuccati chandasamādhi॥॥ So anuppannānaṃ pāpakānaṃ akusalānaṃ dhammānaṃ anuppādāya chandaṃ janeti vāyamati viriyam ārabhati cittam paggaṇhāti padahati॥॥ Uppannānaṃ pāpakānaṃ akusalānaṃ dhammānaṃ pahānāya chandaṃ janeti vāyamati viriyam ārabhati cittam paggaṇhāti padahati॥ Anuppannānaṃ kusalānaṃ dhammānaṃ uppādāya chandaṃ janeti vāyamati viriyam ārabhati cittam paggaṇhāti padahati॥॥ Uppannānaṃ kusalānaṃ dhammānaṃ ṭhitiyā asammosāya bhiyyobhāvāya vepullāya bhāvanāya pāripūriyā chandaṃ janeti vāyamati viriyam ārabhati cittam paggaṇhāti padahati॥॥ Ime vuccanti padhānasaṅkhārā⁵॥॥\n\nIti ayaṃ ca chando ayaṃ ca chandasamādhi ime ca padhānasaṅkhārā॥ ayaṃ vuccati bhikkhave chandasamādhi-padhānasaṅkhārasamannāgato iddhipādo॥॥\n\n3. Viriyaṃ ce⁶ bhikkhave bhikkhu nissāya⁷ labhati samādhiṃ labhati⁸ cittassa ekaggataṃ⁴॥ ayaṃ vuccati viriyasamādhi॥॥ So anuppannānaṃ la⁹॥ Uppannānaṃ kusalānaṃ dhammānaṃ ṭhitiyā asammosāya bhiyyobhāvāya vepullāya bhāvanāya pāripūriyā chandaṃ janeti vāyamati viriyam ārabhati cittam paggaṇhāti padahati॥॥ Ime vuccanti padhānasaṅkharā¹⁰॥॥\n\nIti idaṃ ca viriyam ayañca viriyasamādhi ime ca padhānasaṅkhārā॥ ayaṃ vuccati bhikkhave viriyasamādhipadhānasaṅkhārasamannāgato iddhipādo॥॥\n\n¹ S¹⁻³ add ya. ² S³ ca. ³ S¹⁻³ nissā (S³ ssa) yaṃ.\n\n⁴ S¹⁻³ cittasseka° ⁵ B¹⁻² add ti. ⁶ S¹⁻³ ca.\n\n⁷ S¹⁻³ nissayam. ⁸ S³ omits samādhiṃ°\n\n⁹ S¹⁻³ pāpa° akusa° dham° anuppadāya -pe-\n\n¹⁰ B¹ adds ti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:32",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 277,
+  "uso": 1
+ },
+ "279": {
+  "texto": "Samyutta-Nikāya.\n\n279\n\n### III.\n\n12. Katamañca bhikkhave atilnaviriyam² Yam bhikkhave viriyam kosajjasahagatam kosajjasampayuttam idam vuccati bhikkhave atilnaviriyam²\n13. Katamañca bhikkhave atipaggahitaviriyam² Yam bhikkhave viriyam uddhaccasahagatam uddhaccasampayuttam idam vuccati bhikkhave atipaggahitam viriyam\n14. Katamañca bhikkhave ajjhattaṃ saṅkhittam³ viriyam³ Yam bhikkhave viriyam thīnamiddhasahagatam thīnamiddhasampayuttam idam vuccati bhikkhave ajjhattaṃ saṅkhittam³ viriyam³\n15. Katamañca bhikkhave bahiddhā vikkhittam viriyam Yam bhikkhave viriyam bahiddhā pañcakāmagune arabbha anuvikkhittam⁴ anuvisatam Idam vuccati bhikkhave bahiddhā vikkhittam viriyam\n16-19. Peyyālo Kathañca bhikkhave bhikkhu vivatena cetasa apariyonaddhena sappabhāsam bhaveti Idha bhikkhave bhikkhuno alokasanā sugahita hoti divasānā svadhitthita Evam kho bhikkhave bhikkhu vivaten cetasa apariyonaddhena sappabhāsam cittam bhaveti\n\n### IV.\n\n20. Katamañca bhikkhave atilnam cittam yam pi bhikkhave cittam kosajjasahagatam kosajjasampayuttam idam vuccati bhikkhave atilnam cittam\n21. Katamañca bhikkhave atipaggahitam cittam Yam bhikkhave cittam uddhaccasahagatam7 uddhaccasampayuttam idam vuccati bhikkhave atipaggahitam cittam\n22. Katamañca bhikkhave ajjhattaṃ saṅkhittam cittam Yam bhikkhave cittam thīnamiddhasahagatam$^{8}$ thīnamiddhasampayuttam idam vuccati bhikkhave ajjhattaṃ saṅkhittam cittam\n\n¹ S¹⁻³ atilīnam vi° ² S¹⁻³ atipaggahitam vi°\n\n³ S¹⁻³ ajjhattaṃ° ⁴ S¹⁻³ anukkhittam.\n\n⁵ B² °saññāya adhiṭṭhitā.\n\n⁶ So B¹⁻²; S¹⁻³ have only -pe- omitting all the paragraph.\n\n⁷ missing in S³.\n\n⁸ missing in S³; B¹ and S¹ have thīnamiddham°",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:36",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 288,
+  "uso": 1
+ },
+ "297": {
+  "texto": "Samyutta-Nikāya.\n\n297\n\nnāma balavā purisoṛ peṛṛ Evam eva¹ āyasmato Anuruddhassa pamukhe² pātur ahosiṛṛ\n\n4. Atha kho āyasma Mahā-Moggalāno āyasmantam Anuruddham etad avoca Kittāvata nu kho āvuso Anuruddha bhikkhuno cattāro satipathānā āraddhā honti³\n5. Idhavuso bhikkhu ajjhatta kaye kayanupassi viharati atapi sampajano satim vineyya loke abhijhadomanassam Bahiddha kaye kayanupassi viharati atapi la-pe Aijhattabahiddha kaye kayanupassi viharati atapi abhijhadomanassam\n6. Ajjhattaṃ vedanāsu vedanānupassi viharati ātapi° abhijhādomanassam Bahiddha vedanāsu vedanānupassi viharati ātapi° abhijhādomanassam Ajjhattaṃ bahiddha° vedanāsu7 vedanānupassi viharati ātapi sampajano satimā vineyya loke abhijhādomanassam\n7. Ajjhattaṃ⁵ citte bahiddha citte ajjhatabahiddha citte cittānupassi viharati ātapi sampajano satimā vineyya loke abhijhādomanassam\n8. Ajjhattaṃ dhammesu⁹ bahiddha dhammesu⁹ ajjhatabahiddhadhammesu dhammanupassi viharati ātapi sampajano satimā vineyya loke abhijhādomanassam\n9. Ettavata kho avuso bhikkhuno cattaro satipathana araddha honti ti\n\n# 3. (3) Sutanu.\n\n1. Ekam samayam āyasma Anuruddho Sāvatthiyam viharati Sutanutire\n2. Atha kho sambahula bhikkhu yenayasma Anuruddho tenupasankamimsu upasankamitva ayasmata Anuruddhena saddhim sammodimsu Sammodaniyam katham saraniyam vitisaretva ekam antam nisidimsu\n\n¹ S¹⁻³ evam. ² B¹ samukhe.\n\n³ hotiṛtiṛ in B² whose the text reappears here with sheet th 1.\n\n⁴ much more abridged in S¹⁻³ than in B¹⁻².\n\n⁵ S¹⁻³ ajjhatta. ⁶ S¹⁻³ bahiddhāsu.\n\n⁷ S¹ add — ajjhatta bahiddhā vedanāsu and nothing more.\n\n⁸ S¹⁻² omit the surplus.\n\n⁹ S¹⁻³ add dhammanupassī viharati ātāpī -pe-",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:03:36",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 306,
+  "uso": 1
+ },
+ "298": {
+  "texto": "298\n\nAnuruddha-Saṃyuttam LII.\n\n3. Ekam antam nisinnā kho te bhikkhū āyasmantam Anuruddham etad avocum|| Katamesam āyasma Anuruddho dhammānam bhāvitattā bahulikatattā maḥabhiñā-tam¹ patto ti||\n4. Catunnam khvāham² āvuso satipaṭṭhānānam bhāvitattā bahulikatattā maḥabhiñāṭam¹ patto katamesam catunnam || Idhāham āvuso kāye kāyanupassi viharāmi ātapi sampajāno satimā vineyya loke abhijjhādomanassam vedanāsu citte dhammesu dhammanupassi viharāmi ātapi sampajāno satimā vineyya loke abhijjhādomanassam || Imesam khvāham³ āvuso catunnam satipaṭṭhānānam bhāvitattā bahulikatattā maḥabhiñāṭam² patto ||\n5. Imesam ca panāham āvuso catunnam satipaṭṭhānānam bhāvitattā bahulikatattā hīnam dhammaṃ hinato abbhañāsimi majjhimam dhammaṃ majjhimato abbhañāsimi paṇṭam dhammaṃ paṇṭato abbhañāsin ti||\n\n# 4. (4) Kaṇṭakī 1.\n\n1. Ekam samayam āyasma Anuruddho āyasma ca Sāri-putto āyasma ca Mahā-Moggalāno Sākete viharanti 4 Kantakīvane5||\n2. Atha kho āyasma ca Sāriputto āyasma ca Mahā-Moggalāno sāyanhasamayam patisallāna vutthita yenāyasma Anuruddho tenupasaṅkamimsu upasaṅkamitva āyasmata Anuruddhena saddhim sammodimsu sammodaniyam katham sāraniyam vītisāretva ekam antam nisidimsu||\n3. Ekam antam nisinno kho āyasma Sāriputto āyasmantam Anuruddham etad avoca|| Sekhenāvuso Anuruddha bhikkhunā katame$^{6}$ dhamma upasampajja vihātabba$^{7}$ ti|| Sekhenāvuso Sariputta bhikkhunā cattāro satipaṭṭhānā upasampajja vihātabba$^{7}$ katame cattaro||\n4. Idhavuso bhikkhu kāye kāyanupassi viharati ātapi sampaijano satimā vineyya loke abhijhādomanassam\n\n¹ B¹⁻² obhiññātaṃ. ² S¹⁻³ kho ahaṃ.\n\n³ S¹⁻³ kho. ⁴ S¹⁻³ viharantī ti.\n\n⁵ B¹⁻² kaṇḍakī⁰ ⁶ S³ corrected from katamo.\n\n⁷ S¹⁻³ vihātabbo omitting ti. ⁸ B¹⁻² omit ātāpi⁰",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:03:44",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 307,
+  "uso": 1
+ },
+ "299": {
+  "texto": "Samyutta-Nikāya.\n\n299\n\nvedanāsu|| citte|| dhammesu dhammānupassī viharati|| ātāpī|| sampajāno¹ satimā vineyya loke abhijjhādomanassam|| Sekhenāvuso Sāriputta ime cattāro satipaṭṭhānā upasampajja vihātabbā² ti||\n\n# 5. (5) Kaṇṭakī 2.\n\n1-2. Sakete nidānam Ekam antam ni° kho a° Sariputto anuruddham etad avoca3\n3. Asekhenāvuso Anuruddha bhikkhunā katame dhamma upasampajja vihātabba ti\n\nAsekhenāvuso Sāriputta bhikkhunā cattāro satipaṭṭhānā upasampajja vihātabbā|| katame cattāro⁴||\n\n4. Idhāvuso bhikkhu kāye⁵ kāyānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassam|| vedanāsu|| citte|| dhammesu dhammānupassī viharati ātāpī⁰⁰ domanassam||| Asekhenāvuso Sāriputta bhikkhunā ime cattāro satipaṭṭhānā upasampajja vihātabbā ti⁶||\n\n# 6. (6) Kaṇṭakī 3.\n\n1-2. 7Saketanidānam Ekam antam° °etad avoca\n3. Katamesam āyasma Anuruddho dhammānam bhāvitattā bahulikatattā mahabhīnātam$^{8}$ patto ti\nCatunnam khvāham āvuso satipaṭṭhānānam bhāvitattā bahulikatattā mahabhīnātam$^{8}$ patto katamesam catunnam\n4. Idhāham āvuso kāye kāyānupassī viharāmi⁹ ātapi sampajāno satimā vineyya loke abhijhādomanassam vedanāsū citte dhammesu dhammānupassī viharāmi⁹ ātapi⁰⁰ abhijhādomanassam Imesam khvāham āvuso catunnam satipaṭṭhānānam bhāvitattā bahulikatattā mahabhīnātam$^{8}$ patto\n5. Imesanca panaham avuso catunnam satipahthanam bhavitatta bahulikatatta sahassam lokam abhijanami ti\n\n¹ S¹ samasampajāno. ² S¹⁻³ vihātabbo.\n\n³ So B¹⁻²; S¹⁻³ have only ti (S³ ni-) kaṇṭakīvane (S³ ne) tiṇṇam suttānam||\n\n⁴ S¹⁻³ omit katame⁰ ⁵ repeated in S¹. ⁶ S¹⁻³ omit ti.\n\n⁷ in B¹⁻² only. ⁸ S¹⁻³ mahabhīnāṭam. ⁹ B² viharati.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:03:52",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 308,
+  "uso": 1
+ },
+ "308": {
+  "texto": "308\n\nJhāna-Saṃyuttam LIII.\n\ncattāro jhāne bhāvento cattāro jhāne bahulīkaronto nibbā-\nnaninno hoti nibbānapoṇo nibbānapabbhāro ॥ Kathañca\nbhikkhave bhikkhu cattāro jhāne bhāvento° °nibbāna-\npabbhāro ॥\n\n9. Idha bhikkhave bhikkhu vivicceva kāmehi vivicca\nakusalehi dhammehi savitakkasavicāram vivekajam pīti-\nsukham pathamaṃ jhānam upasampajja viharati॥ vitakka-\nvicārānaṃ vūpasamā॥ la॥ dutiyaṃ jhānaṃ॥ tatiyaṃ jhānaṃ॥\ncatutthaṃ jhānam upasampajja viharati॥ Evam kho bhik-\nkhave bhikkhu cattāro jhāne bhāvento cattāro jhāne bahulīka-\nronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro ti॥\n\nJhānasaññuttassa pathamasuddhiyam suttantaṃ¹॥\nYad api satipaṭṭhānaṃ tad api vitthāretabbaṃ²॥\n\n2—12. (2—12).\n\nGaṅga-peyyālo³॥\n\nCha pācīnato ninnā chā ninnā samuddato॥\ndve ca Gaṅgā dasā⁴ honti vaggo tena pavuccati॥\nJhānasaṃyuttassa Gaṅgāpeyyāli pathamo॥\n\n# CHAPTER II. APPAMĀDA-VAGGO.\n\n13—22. (1—10).\n\nTathāgataṃ Padam Kūṭam Mūlaṃ Sārena Vassikaṃ॥\nRājā Candima-suriyo ca Vatthena dasamam padaṃ॥\nAppamādavaggo dutiyo॥\n\n# CHAPTER III. BALAKARAṆIYA-VAGGO.\n\n23—34. (1—12).\n\nSeyyathāpi bhikkhave ye keci balakaraṇīyā kamantā\nkayiranti॥ Vitthāretabbaṃ॥\n\n¹ this mention put (in S¹⁻³ only) at the end of the last\ntext seems to be here at the right place as well as the\nfollowing one which goes before it in S¹⁻³.\n\n² B¹⁻² have evam yāva esanā pāli vitthāretabbā.\n\n³ this mention is in B¹⁻², but the following uddāna and\nall the others are to be found in S¹⁻³ only. ⁴ So S¹⁻³.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:41",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 317,
+  "uso": 1
+ },
+ "314": {
+  "texto": "314\n\nĀnāpāna-Saṃyuttam LIV.\n\n12. Evam bhāvitāya kho bhikkhave ānāpānasatiyā evam bahulīkatāya dvinnam phalānam aññataram phalam pāṭi-kaṅkhaṃ diṭṭheva dhamme¹ aññā sati vā upādisese² anāgā-mitā ti॥\n\n### 5. (5) Phalā 2.\n\n3. Ānāpānasati bhikkhave bhā° bahu° mahapphalā hoti mahānisaṃsā|| katham bhāvita ca bhikkhave katham bahu° mahapphalā hoti mahanisamsā||\n4—10. Idha bhikkhave bhikkhu araññagato vā rukkha-mūlagato vā suññāgaragato vā nisidati° vitthāro yāva° °sikkhati³ patinissagganupassi Passasissamiti sikkhati||\n11. Evam bhāvita kho bhikkhave ānāpānasati evamba-hulīkatā mahapphalā hoti mahānisaṃsā||\n12. Evam bhāvitāya kho bhikkhave ānāpānasatiyā evam bahulīkatāya satta phalā sattānisaṃsā paṭikaṅkhā katame satta phalā sattānisaṃsā||\n13. Diṭṭheva dhamme patihacca⁴ añnam ārādheti|| No ce diṭṭheva dhamme paṭihacca⁴ añnam ārādheti|| atha maraṇakāle añnam ārādheti|| No ce maraṇakāle añnam ārādheti|| atha pañcannam orambhāgiyanam samyojanānam parikkhaya antarāparinibbāyī hoti|| upahaccaparinibbāyī hoti|| asaṅkhāraparinibbāyī hoti|| sasaṅkhāraparinibbāyī hoti|| uddhaṃsoto hoti akaniṭṭhāgāmi||\n14. Evam bhāvitāya kho bhikkhave ānāpānasatiyā evam bahulīkatāya ime satta phalā sattānisaṃsā paṭikaṅkhā ti||\n\n### 6. (6) Ariṭṭho.\n\n1—2. Sāvatthi⁵|| Tatra kho Bhagavā la etad avoca⁶|| Bhavetha no tumhe bhikkhave ānāpānasatin ti||\n3. Evam vutte āyasma Ariṭṭho Bhagavantam etad avoca|| Aham kho bhante bhāvemi ānāpānasatin ti||\n\n¹ B¹ dhammo. ² B¹ udādi°\n\n³ instead of nisidati° sikkhati S¹⁻³ have -pe-\n\n⁴ B¹⁻² paṭihacca. ⁵ B² sāvatthiyam.\n\n⁶ S¹⁻³ have only sāvatthi — voca —",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:47",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 323,
+  "uso": 1
+ },
+ "315": {
+  "texto": "Samyutta-Nikāya.\n\n315\n\nYathā katham pana tvam¹ Ariṭṭha bhāvesi ānāpāna-satinti॥\n\n4. Atitesu me bhante kamesu kamacchando pahino anagatesu me kamesu kamacchando vigato ajjattam bahiddha ca me dhammesu paṭighasaṇa suppaṭivinita so sato assasissami sato passasissami Evam khvāham bhante bhavemi ānapanasatin ti\n5. Atthesa Ariitha anapanasati nesa natthi ti vadami api ca Ariitha yatha anapanasati vittharena paripunna hoti tam sunahi sadhukam manasi karohi bhassimi\n\nEvam bhante ti kho ayasmā⁰ paccassosi॥\n\n6. Bhagava etad avoca7 Kathanca Ariitha anapanasati vittharena paripunna hoti\n7-13. Idha Ariṭṭha bhikkhu arannagato vā rukkhamū-lagato vā sunnāgaragato vā nisidati pallankam° Dighamassassamiti pajānāti la yāva$^{8}$ patinissagganupassi Assassamī ti sikkhati patinissagganupassi Passasissamiti sikkhati\n14. Evam kho Ariitha anapanasati vittharena paripunna hoti ti\n\n# 7. (7) Kappino.\n\n1-2. Savatthi9 voca 10\n3. Tena kho pana samayena ayasma Mahakappino avidure nisinno hoti pallankam abhujitva urum kayam panidhaya parimukham satim upatthapetva\n4. Addasa kho Bhagava ayasmantam Mahakappinam avidure nisinnam pallankam abhujitva ujum kayam panidhaya parimukham satim upatthapetva disvana bhikkhu amantesi Passatha no tumhe bhikkhave etassa bhikkhuno kayassa injitattam va phanditattam va ti\n5. Yada pi mayam bhante tam ayasmantam passama sanghamajjhe va nisinnam ekam va raho nisinnam tad\n\n¹ S¹ katha tvam S³ kathañca, instead of yathā⁰\n\n² S¹⁻³ ajjhatta. ³ S³ dhamme. ⁴ missing in S³.\n\n⁵ B¹⁻² add va. ⁶ S¹⁻³ assasāmi passasāmi.\n\n⁷ S¹⁻³ omit tamsunāhi⁰ etad avoca.\n\n⁸ S¹⁻³ have only -pe- instead of nisidati⁰ yāva.\n\n⁹ B² add yam. ¹⁰ in S¹⁻³ only.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:53",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 324,
+  "uso": 1
+ },
+ "316": {
+  "texto": "316\n\nĀnāpāna-Saṃyuttam LIV.\n\npi mayam tassa āyasmato na passāma kāyassa iñjitattam\nvā phanditattam vā ti॥\n\n6. Yassa bhikkhave samādhissa bhavitattā bahulīkatattā\nneva kāyassa iñjitattam va hoti phanditattam vā॥ na cit-\ntassa iñjitattam vā hoti phanditattam vā॥ tassa¹ so bhik-\nkhave bhikkhu samādhissa nikāmalābhī akicchalābhī aka-\nsiralābhī॥\n\n7. Katamassa ca bhikkhave samādhissa bhavitattā\nbahulīkatattā neva kāyassa iñjitattam vā hoti phanditattam\nvā॥ na cittassa iñjitattam vā hoti phanditattam vā॥ Ānā-\npānasatisamādhissa bhikkhave bhāvitattā bahulīkatattā\nneva kāyassa iñjitattam vā hoti² phanditattam vā na\ncittassa iñjitattam vā hoti phanditattam vā॥\n\n8. Katham bhāvite ca bhikkhave ānāpānasatisamādimhi\nkatham bahulīkate neva kāyassa iñjitattam vā hoti phan-\nditattam vā॥ na³ cittassa iñjitattam vā hoti phanditattam\nvā⁴॥\n\n9—15. Idha bhikkhave bhikkhu araññagato vā rukkha-\nmūlagato vā suññāgāragato vā nisīdati° vitthāretabbā yāva°\n°sikkhati⁵ paṭisissaggānupassī Passasissāmīti sikkhati॥\n\n16. Evam bhāvite ca kho bhikkhave ānāpānasatisamā-\ndimhi evam bahulīkate neva kāyassa iñjitattam vā hoti\nphanditattam va॥ na cittassa iñjitattam vā hoti phandi-\ntattam vā ti⁶॥\n\n# 8. (8) Dīpo.\n\n1—2.⁷ Sāvatthi — voca॥\n\n3. Ānāpānasatisamādhi⁸ bhikkhave bhavito⁹ bahulīkato⁹\nmahapphalo⁹ hoti māhānisaṃso⁹॥ Katham bhāvito ca\nbhikkhave ānāpānasatisamādhi katham bahulīkato maha-\npphalo¹⁰ hoti mahānisaṃso॥\n\n¹ Tassa° — till ānāpānasati° in the following number is\nmissing in S¹⁻³.\n\n² missing in S³. ³ S¹ omits na.\n\n⁴ S³ repeats hoti phanditattam vā. ⁵ S¹⁻³ nisīdati -pe-\n\n° S¹⁻³ omit ti. ⁷ in S¹⁻³ only. ⁸ B¹ ānāpānam sati°\n\n° S¹⁻³ -tā -lā -sā. ¹⁰ S¹ °phalā.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:47:59",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 325,
+  "uso": 1
+ },
+ "324": {
+  "texto": "324\n\nĀnāpāna-Saṃyuttam LIV.\n\nvedī Assasissāmī ti sikkhati| cittasaṅkhārapaṭisaṃvedī Passa-\nsissāmī ti sikkhati| passam bhayaṃ cittasaṅkhāraṃ Assa-\nsissāmī ti sikkhati| passam bhayaṃ cittasaṅkhāraṃ¹ Passa-\nsissāmī ti sikkhati| Vedānāsu vedanānupassī Ānanda\nbhikkhu tasmiṃ samaye viharati ātāpi sampajāno satimā\nvineyya loke abhijjhādomanassam| taṃ kissa hetu||\n\n18. Vedanāññatarāham Ānanda etam vadāmi yad idaṃ\nassāsapassāsam² sādhukam manasikāraṃ| tasmā ti hānanda\nvedanāsu vedanānupassī bhikkhu tasmiṃ samaye viharati\nātāpī sampajāno satimā vineyya loke abhijjhādomanassam||\n\n19. Yasmiṃ³ samaye Ānanda bhikkhu cittapaṭisaṃvedī\nAssasissāmī ti sikkhati| cittapaṭisaṃvedī Passasissāmī ti\nsikkhati| abhippamodayaṃ cittam| la⁴| samādaham cittam⁴|\nvimocayaṃ cittam Assasissāmī ti sikkhati| vimocayaṃ\ncittam Passasissāmī ti sikkhati|| Citte cittānupassī Ānan-\nda bhikkhu tasmiṃ samaye viharati ātāpī sampajāno\nsatimā vineyya loke abhijjhādomanassam| taṃ kissa hetu||\n\n20. Nāham Ānanda muṭṭhassatissa asampajānassa ānā-\npānasatisamādhibhāvanaṃ vadāmi| tasmā ti hānanda\ncitte cittānupassī bhikkhu tasmiṃ samaye viharati ātāpī\nsampajāno satimā vineyya loke abhijjhādomanassam||\n\n21. Yasmiṃ³ samaye Ānanda bhikkhu aniccānupassī⁵\nAssasissāmī ti sikkhati| la|| virāgānupassī⁴| nirodhānupassī⁴|\npaṭinissaggānupassī Assasissāmiti sikkhati| paṭinissaggānu-\npassī Passasissāmī ti sikkhati⁶| dhammesu⁷ dhammānu-\npassī Ānanda bhikkhu tasmiṃ samaye viharati ātāpī\nsampajāno satimā vineyya loke abhijjhādomanassam| so\nyaṃ taṃ hoti abhijjhādomanassānaṃ pahānaṃ taṃ pañ-\nnāya divā sādhukam ajjhupekkhitā hoti| tasmā ti hānanda\ndhammesu dhammānupassī bhikkhu tasmiṃ samaye viha-\nrati ātāpī sampajāno satimā vineyya loke abhijjhādoma-\nnassam||\n\n¹ S³ cittamsañ° S² kāyasañ° ² S¹⁻³ °passāsanaṃ.\n\n³ S¹⁻³ tasmiṃ. ⁴ complete in S¹⁻³.\n\n⁵ B² omits bhikkhu. — We have here another gap in\nB² by the want of the sheets taṃ-taḥ.\n\n⁶ missing in S¹. ⁷ S¹ dhamme.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:04",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 333,
+  "uso": 1
+ },
+ "329": {
+  "texto": "Samyutta-Nikāya.\n\n329\n\n3. Atthi nu kho bhante eko dhammo¹ bhāvito bahulīkato cattāro dhamme paripūretii cattāro dhammā bhāvītā bahulīkatā satta dhamme paripūrentii satta dhammā bhāvītā bahulīkatā dve dhamme paripūrenti tii\n\nAtthi² kho Ānanda eko dhammo bhāvito bahulīkato cattāro dhamme paripūretii cattāro dhammā bhāvītā bahulīkatā satta dhamme paripūrentii satta dhammā bhāvītā bahulīkatā dve dhamme paripūrenti tii\n\n4. Katamo pana³ bhante ekodhammo bhāvito bahulīkato cattāro dhamme paripūretii cattāro dhammā bhāvītā bahulīkatā satta dhamme paripūrentii satta dhammā bhāvītā bahulīkatā dve dhamme paripūrenti tii\n\nĀnāpānasatisamādhi kho Ānanda eko dhammo bhāvito bahulīkato cattāro satipaṭṭhāne paripūretii cattāro satipaṭṭhānā bhāvītā bahulīkatā satta bojjhaṅge paripūrentii satta bojjhaṅgā bhāvītā bahulīkatā vijjāvimuttim paripūrentii\n\n# I.\n\n5. Katham bhāvito ānāpānasatisamādhi katham bahulīkato cattāro satipaṭṭhāne paripūretii\n\n6—12. Idhānanda bhikkhu araññagato vā rukkhamulagato vā suññāgāragato vā pe vitthāro⁴ patinisaggānupassi Passasissāmī ti sikkhati⁵\n\n13. Yasmim⁶ samaye Ānanda bhikkhu dīgham vā assasanto Dīgham assasāmī ti pajānāti dīgham vā passasanto Dīgham passasāmī ti⁷ pajānāti pe⁸ -la- passam bhayam kāyasaṅkhāram assāsissāmī ti sikkhati passam bhayam kāyasaṅkhāram passasissāmī ti sikkhati kāye kāyānupassi Ānanda bhikkhu tasmim samaye viharati ātāpi sampajāno satimā vineyyaloke abhijjhādomanassamī Tam kissa hetu\n\n14. Kāyaññatarāham Ānanda etam vadāmī yad idam\n\n¹ B¹⁻² ekadhammo always. ² S¹⁻³ insert nu.\n\n³ missing in B¹. ⁴ this word in B¹ less abbreviating.\n\n⁵ S. sutta 8, 4—10. ⁶ B¹ tasmin.\n\n⁷ S¹⁻³ assasissāmī ti . . . passasissāmī ti.\n\n⁸ B¹ has here rassam vā la S¹⁻³ -pe- sabbakāyapati-samvedi — by abbreviation.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:09",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 338,
+  "uso": 1
+ },
+ "330": {
+  "texto": "330\n\nĀnāpāna-Saṃyuttam LIV.\n\nassāsapassāsamī tasmā ti ha Ānanda¹ kāye kāyānupassī bhikkhu tasmim samaye viharati ātāpī sampajāno satimā vineyyaloke abhijjhadomanassamī॥\n\n15. Yasmin samaye Ananda bhikkhu pitipatisamvedi Assasissami t sikkhati² sukhapatisamvedi cittasaankharapatisamvedi passam bhayam cittasaankharam Assasissami t sikkhati passam bhayam cittasaankharam Passasissami t sikkhati Vedanasu vedananupassi Ananda bhikkhu tasmin samaye viharati atapi sampajano satimā vineyyaloke abhijjhādomanassam tam kissa hetu\n16. Vedanānāntaraham Ānanda etam³ vadāmi yad idam assasapassasānam⁴ sādhukam manasikāramī tasmā ti ha Ānanda¹ vedanāsu vedanānupassi bhikkhu tasmim samaye viharati ātapi sampajano satimā vineyya loke abhijhādomanassam\n17. Yasmin samaye Ananda bhikkhu cittapatisamvedi Assasissami t sikkhati pe abhippamodayam citta samodaham citta Assasissami t sikkhati vimocayam citta Assasissami t sikkhati vimocayam citta Passasissami t sikkhati citte cittaupassi Ananda bhikkhu tasmin samaye viharati atapi sampajano satim vineyya loke abhijhadomanassam tam kissa hetu\n18. Nāham Ānanda mutṭhassatissa asampajānassa ānāpānasatisamādhibhāvanam vadāmi tasmā ti hānanda citte cittañupassi bhikkhu⁶ tasmim samaye viharati ātapi sampajāno satimā vineyya loke abhijhādemanassam\n19. Yasmin samaye Ananda bhikkhu aniccanupassi la-pe viraganupassi nirodhanupassi patinissagganupassi assasissami t sikkhati patinissagganupassi passasissami t sikkhati dhammesu dhammanupassi Ananda bhikkhu tasmin samaye viharati atapi sampajano satim vineyya loke abhijhaddomanassam So yan tam hoti abhijhaddomanassanam pahanam tam paññaya disva sadhukam\n\n¹ S¹⁻³ otihānanda. ² S¹⁻³ omit these two words.\n\n³ S¹⁻³ evam. ⁴ B¹ passāsam. ⁵ this phrase in B¹ only.\n\n⁶ S¹ bhi° ⁷ S¹⁻³ adds assasissāmīti sik°\n\n⁸ S¹⁻³ repeat disvā S¹ has disva the first time.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:14",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 339,
+  "uso": 1
+ },
+ "332": {
+  "texto": "332\n\nĀnāpāna-Saṃyuttam LIV.\n\nāraddhaṃ hoti viriyam asallīnaṃ viriyasambojjhango tasmiṃ samaye bhikkhuno āraddho hoti viriyasambojjhaṅgaṃ tasmiṃ samaye bhikkhu bhāveti viriyasambojjhaṅgo tasmiṃ samaye bhikkhuno bhāvanā pāripūriṃ gacchati āraddhaviriyassa uppajjati pīti nirāmisā\n\n25. Yasmiṃ samaye Ānanda bhikkhuno āraddhaviriyassa uppajati pīti nirāmisā pītisambojjhango tasmiṃ samaye Ānanda bhikkhuno āraddho hoti pītisambojjhaṅgaṃ tasmiṃ samaye bhikkhu bhaveti pītisambojjhango tasmiṃ samaye bhikkhuno bhavanā paripūriṃ gacchati pītima-nassa kāyo pi passambhati cittaṃ pi passambhati\n26. Yasmiṃ samaye Ānanda bhikkhuno pītimanassa kāyo pi passambhati cittaṃ pi passambhati passaddhisambojjhango tasmiṃ samaye bhikkhuno² āraddho hoti passaddhisambojjhaṅgaṃ tasmiṃ samaye bhikkhu bhaveti passaddhisambojjhaṅgo tasmiṃ samaye bhikkhuno bhavanā paripūriṃ gacchati passaddhakāyassa sukhino cittaṃ samādhiyati\n27. Yasmiṃ³ samaye Ānanda bhikkhuno passaddha-kāyassa sukhino cittaṃ samādhiyati samādisambojjhango tasmiṃ samaye bhikkhune āraddho hoti samādhisambojjhaṅgaṃ tasmiṃ samaye bhikkhu bhaveti samādhisambojjhaṅgo tasmiṃ samaye bhikkhuno bhavanā paripūriṃ gacchati So tathā samāhitam cittaṃ sādhukam ajjhupekkhitā hoti\n28. Yasmiṃ samaye Ānanda bhikkhu⁵ tathā samāhitam cittaṃ sādhukam ajjhupekkhitā hoti upekhāsambojjhaŋgo tasmiṃ samaye bhikkhuno āraddho hoti upekhāsambojjhaŋgam tasmiṃ samaye bhikkhu⁶ bhaveti⁷ upekhāsambojjhaŋgo tasmiṃ samaye bhikkhuno bhavanā paripūrim gacchati\n29. Yasmiṃ samaye Ānanda bhikkhu vedanāsu citte dhammesu dhammanupassi viharati upaṭṭhitasati⁸ tasmiṃ samaye Ānanda bhikkhuno⁹ sati hoti asammuṭṭha\n\n¹ missing in S¹⁻³. ² put before tasmiṃ in S¹⁻³.\n\n³ B¹ tasmiṃ. ⁴ S¹⁻³ tasmiṃ. ⁵ S¹⁻³ bhikkhuno.\n\n⁶ B¹ inserts ānanda. ⁷ S¹ bhāve. ⁸ S¹⁻³ upaṭṭhitā⁹\n\n⁹ S¹ omits ānanda bhikkhuno S³ the whole phrase.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:19",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 341,
+  "uso": 1
+ },
+ "335": {
+  "texto": "Samyutta-Nikāya.\n\n335\n\ndhamme paripūrentii satta dhammā bhā° bahu° dve dhamme paripūrenti tii\n\n4. Katamo pana bhante eko¹ dhammo bhā° bahu° cattāro dhamme paripūretii cattāro dhammā bhā° bahu° satta dhamme paripūrentii satta dhammā bhā° bahu° dve dhamme paripūrentii\n\nĀnāpānasatisamādhi² kho bhikkhave eko¹ dhammo bhā° bahu° cattāro satipaṭṭhāne paripūretii cattāro satipaṭṭhānā bhā° bahu° sattabojjhange paripūrentii sattabojjhanga bhā° bahu° vijjāvimuttim paripūrenti³\n\n# I—III.\n\n5. Katham bhāvito ca bhikkhave ānāpānāsatisamādhi⁴ katham bahulikato cattāro satipaṭṭhāne paripūretii\n\n6—34. Idha bhikkhave bhikkhu araññagato vā⁵ la\n\n35. Evam bhāvītā kho bhikkhave satta bojjhaṅgā evam bahulikatā vijjāvimuttim paripūrenti tii\n\n# 16. (6) Bhikkhū 2.\n\n2. ⁶Atha kho sambahulā bhikkhū°\n\nBhagavā etad avoca\n\n3. Atthi nu kho bhikkhave eko dhammo\n\nBhagavammūlakā no bhante dhammā°\n\nAtthi bhikkhave eko dhammo°\n\n4. Katamo ca bhikkhave eko dhammo° °vijjāvimuttim paripūrenti tii\n\n¹ B¹ eka. ² S¹ ānāpānasamādhi.\n\n³ B¹ S¹ paripūrenti ti.\n\n⁴ S¹⁻³ ānāpānasati.\n\n⁵ These words are indeed in S¹⁻³, but they become the numbers 6—12 of the next text, the end of this (No. 34) and the beginning of the following one being suppressed, I think, by mistake, since the sutta appearing here as single is noticed as double in the uddāna.\n\n⁶ as the beginning of this text is omitted by S¹⁻³, although, I think, by blunder, and is the same as the preceding one with slight changes, I give only the beginning of the numbers 2—4.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:24",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 344,
+  "uso": 1
+ },
+ "357": {
+  "texto": "Saṃyutta-Nikāya.\n\n357\n\nsaṃyojanānam parikkhayā opapātikā tattha parinibbāyinī¹\nanāvattidhammā tasmā lokā||| Sudatto Ānanda upāsako\nkālakato tiṇṇaṃ saṃyojanānam parikkhayā rāgadosamo-\nhānaṃ tanuttā sakadāgāmī sakid² eva imaṃ lokam āgantvā\ndukkhassantaṃ karissati||| Sujātā Ānanda upāsikā kāla-\nkatā tiṇṇaṃ saññojanānaṃ parikkhayā sotāpannā avini-\npātadhammā niyatā sambodhiparāyanā|||\n\n4. Anacchariyaṃ kho panetam Ānanda yaṃ manussa-\nbhūto³ kālaṃ kareyya|| tasmim tasmiṃ ce⁴ maṃ kālakate\nupasaṅkamitvā etam attham paṭipucchissatha|| vihesā pesā⁵\nĀnanda assa Tathāgatassa|| tasmā ti hānanda dhammā-\ndāsaṃ⁶ nāma dhammapariyāyaṃ desissāmi|| yena samannā-\ngato ariyasāvako ākaṅkhamāno attanā vā attānaṃ vyā-\nkareyya Khīṇanirayo mhi khīṇatiracchānayoniko⁷ khīna-\npittivisayo¹⁰ khīṇāpāyaduggativinipāto|| sotāpanno hamasmi\navinipātadhammo niyato sambodhiparāyano|||\n\n5. Katamo ca so Ānanda dhammādāso dhammapariyāyo||\nyena samannāgato ariyasāvako ākaṅkhamāno attanā va\nattānaṃ vyākareyya|| Khīṇanirayo mhi sotāpanno hamasmi\navinipātadhammo niyato sambodhiparāyano|||\n\n6. Idha Ānanda⁸ ariyasāvako Buddhe aveccappasādena\nsamannāgato hoti||| Iti pi so Bhagavā|| pa-pe|| satthā\ndevamanussānaṃ buddho bhagavā ti|| dhamme|| saṅghe||\nariyakantehi sīlehi samannāgato hoti akhaṇḍehi|| la-pe||\nsamādhisamvattanikehi|||\n\n7. Ayaṃ kho so Ānanda dhammādāso dhammapariyāyo||\nyena samannāgato ariyasāvako ākaṅkhamāno attanā va\nattānaṃ vyākareyya khīṇanirayo mhi khīṇatiracchānayoniko⁹\nkhīṇapittivisayo¹⁰ khīṇāpāyaduggativinipāto|| sotāpanno\nham asmi avinipātadhammo niyato sambodhiparāyano ti|||\n\n8. Tīṇi pi suttāni¹¹ ekanidānāni|||\n\n¹ S³ parinibbayi. ² B¹⁻² sakimd.\n\n³ S³ mayassabhūto. ⁴ S³ ca and omits maṃ.\n\n⁵ S³ cesā. ⁶ B¹ dhammāudāsaṃ.\n\n⁷ S³ ōtiracchānayoniyo.\n\n⁸ S³ idhānanda. ⁹ S³ ōyoniyo. ¹⁰ S³ ōpetti⁰\n\n¹¹ B¹ suttantāni.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:30",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 366,
+  "uso": 1
+ },
+ "358": {
+  "texto": "358\n\nSotāpatti-Saṃyuttam LV.\n\n### 9. (9) Giñjakāvasatha 2.\n\n2. Ekam antam nisinno kho āyasmā Ānando Bhagavantam etad avocaĀ Asoko nāma bhante bhikkhu kālakato tassa kā gati ko abhisamparāyoĀ Asokā nāma¹ bhante bhikkhunī kālakatāī laĀ Asoko nāma bhante upāsako kālakatoī laĀ Asokā nāma bhante upāsikā kālakatā tassā kā gati ko abhisamparāyo ti²॥\n\n3—6. Asoko Ānanda bhikkhu kālakato āsavānaṃ khayā anāsavaṃ cetovimuttim paññāvimuttiṃ diṭṭheva dhamme sayam abhiññā sacchikatvā upasampajja vihāsi॥ Purima-veyyakaraṇena ekanidānaṃ³॥\n\n7. Ayaṃ¹ kho so Ānanda dhammādāso dhammapariyāyo yena samannāgato ariyasāvako ākaṅkamāno attanā va attānam vyākareyya Khīṇanirayomhiṃ khīṇatiracchāyoniko khīṇapettivisayo khīṇāpāyaduggativinipātoṃ sotāpanno ham asmi avinipātadhammo niyato sambodhiparāyano ti॥\n\n### 10. (10) Giñjakāvasatha 3.\n\n2. Ekam antam nisinno kho āyasmā Ānando Bhagavantam etad avocaĀĀ Kakkaṭo⁴ nāma⁵ bhante Ñātike upāsako kālakato tassa kā gati kho abhisamparāyoĀ Kāḷingo⁷ nāma bhante Ñātike upāsako⁷ Nikato⁸ nāma bhante Ñātike upāsakoĀ Kaṭissaho⁹ nāma bhanteĪ Tuṭṭho nāma bhanteĪ Santuṭṭho nāma bhanteĪ Bhaddo nāma bhante¹⁰ Subhaddo nāma bhante Ñātike upāsake kālakato tassa kā gati ko abhisamparāyo ti॥\n\n3. Kakkaṭo¹¹ Ānanda upāsako kālakato pañcannam orambhāgiyānaṃ saṃyojanānaṃ parikkhayā¹² opapātiko tattha parinibbāyī anāvattidhammo tasmā lokāĪ Kaḷingo¹³\n\n¹ missing in S³. ² S³ omits ti.\n\n³ S³ has — purimasuttantaṃ — peyyālo.\n\n⁴ S³ kakkuṭo. ⁵ the gap in S¹ is over now.\n\n⁶ B¹⁻² kaḷibho. ⁷ S¹⁻³ add kālakato -pe-\n\n⁸ S³ nikkho S¹ nikkhā. ⁹ S¹ kaṭissaṅgo S³ kaṭissabho.\n\n¹⁰ B¹⁻² add always ñātike upāsako after bhante.\n\n¹¹ S¹⁻³ kakkuṭo. ¹² S¹⁻³ add ya.\n\n¹³ S³ kālingo B¹⁻² kaḷibho.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:35",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 367,
+  "uso": 1
+ },
+ "366": {
+  "texto": "366\n\nSotāpatti-Saṃyuttam LV.\n\nkantehi sīlehi samannāgatassa ariyasāvakassa siyā aññathattam|| tatridam aññathattam|||| So vata ariyakantehi sīlehi samannāgato ariyasāvako nirayam vā tiracchāna-yonim vā pittivisayam vā uppajjissatī ti netam ṭhānam vijjati||||\n\n8. Ye¹ bhikkhave anukampeyyātha|| ye ca sotabbam maññeyyum mittā vā amaccā vā ñatī² vā sālohitā vā|| te vo³ bhikkhave imesu catusu sotāpattiyaṅgesu samādapetabbā nivesetabbā patiṭṭhāpetabbā ti⁴||||\n\n# 18. (8) Devacārika 1.\n\n1. Savatthinidānam5\n2. Atha kho āyasma Mahā-Moggalāno seyyathapi nāma balava puriso sammiñjitam vā bāham pasāreyya pasāritam vā bāham sammiñjeyya$^{6}$ evam eva Jetavane antarahito devesu Tāvatiṃsesu pātur ahosi$^{1}$\n3. Atha kho sambahula Tavatimsakayika7 devatayo yenayasma Mahā-Moggalāno tenupasaikamimsu upasaikamitva āyasmantam Mahā-Moggalānam abhivadetyā ekam antam atthamsu Ekam antam thita kho tā devatayo āyasma Mahā-Moggalāno etad avoca8\n4. Sādhu kho āvuso Buddhe aveccappasādena samannā-gamanam hoti Iti pi so Bhagava la sattha devama-nussānam buddho bhagava ti Buddhe aveccappasādena samannāgamanahetu kho āvuso evam idhekacce sattā kāyassa bhedā param maraṇa sugatim saggam lokam upapajjati ti9\n5.6.Sadhu kho avuso dhamme Sainghe10\n7. Sādhu kho āvuso ariyakantehi sīlehi samannāgama-nam hoti ākhaṇdehi la-pe samādhisamvattānikehi\n\n¹ B¹⁻² add te. ² B¹⁻³ S³ ñāti. ³ in S¹⁻³ only.\n\n⁴ S¹⁻³ tīti.\n\n⁵ S¹⁻³ Ek° sa° ā° Mahā-Mog° sā° vi° Jet° Anā° ārāme.\n\n⁶ B¹ samiñj° B² samañch° ⁷ S¹⁻³ tāvatimśā°\n\n⁸ S¹⁻³ have tā (S¹ sā) devatā āyasmantam M-Moggalānam etad avocum||||\n\n⁹ S¹⁻³ uppaj° always. ¹⁰ 5 and 6 are complete in S¹⁻³.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:40",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 375,
+  "uso": 1
+ },
+ "370": {
+  "texto": "370\n\nSotāpatti-Samyuttam LV.\n\npittikasambhavo¹ odanakummasupacayo aniccucchādana-\nparimaddana-bhedana-viddhamsanadhammo² tam idheva\nkākā vā khādanti gijjhā vā khādanti kulalā vā khādanti\nsunakhā³ vā khādanti sigālā va khādanti vividhā vā\npānakajātā khādanti॥ Yañca khvassa cittam dīgharattam\nsaddhāparibhāvitam sīla - suta - cāga - paribhāvitam⁴ tam\nuddhagāmi⁵ hoti visesagāmi⁶॥\n\n5. Seyyathāpi Mahānāma⁷ puriso sappikumbham vā\ntelakumbham vā gambhīram udakarahadam ogāhetvā⁸\nbhindeyya|| tatra yā assa⁹ sakkharā vā kaṭhalā vā sā adho-\ngāmi assa|| yañca khvassa tatra sappi vā telam vā tam\nuddhamgāmi assa visesāgami|| Evam eva kho Mahānāma\nyassa kassaci dīgharattam saddhāparibhāvitam cittam sīla-\nsuta-cāga-paññāparibhāvitam cittam|| tassa hoti khvāyam\nkāyo rūpi cātumahābhūtiko mātāpittikasambhavo¹ odana-\nkummasupacayo aniccucchādana - parimaddana - bhedana-\nviddhamsanadhammo¹⁰|| tam idheva kākā vā¹¹ khādanti||\ngijjhā vā khā°|| kulalā vā khā°|| sunakhā¹² vā khā°|| sigālā\nvā khā°|| vividhā vā pānakajātā khādanti|| Yañca\nkhvassa¹³ tam¹⁴ cittam dīgharattam saddhāparibhāvitam\nsīla-suttacāgapaññā paribhāvitam¹⁵|| tam¹¹ uddhamgāmi¹⁶\nhoti visesagāmi||\n\n6. Tuyham kho pana Mahānāma dīgharattam¹⁵ saddha-\nparibhāvitam cittam sīla - suta - cāga - paññāparibhāvitam\n\n¹ S¹⁻³ °petti°\n\n² B¹ aniccacchā° S¹ aniccupacchā° B² °vidhamsana° B¹\n°vimamsana°\n\n³ S¹ supaṇṇā S³ suvaṇṇā.\n\n⁴ S¹⁻³ add paribhāvitam after each word.\n\n⁵ B¹⁻² uddham° ⁶ B¹ °gami.\n\n⁷ S¹ balavā S³ nāma balavā instead of Mahānāma.\n\n⁸ S¹ ogātetvā B¹⁻² ogāhetvā.\n\n⁹ S¹⁻³ yāssa instead of yā assa.\n\n¹⁰ B² aniccacchā° S¹ aniccupacchā° S¹ °viddhasana°\nB¹ vimamsana.\n\n¹¹ missing in S³. ¹² S¹ supaṇṇā S³ supānā.\n\n¹³ S¹⁻³ khvāssa. ¹⁴ missing in B¹.\n\n¹⁵ S¹⁻³ sīlaparibhāvitam -pe- tam paribhāvitam.\n\n¹⁶ S¹⁻³ uddha° B² °gāmi always.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:45",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 379,
+  "uso": 1
+ },
+ "371": {
+  "texto": "Samyutta-Nikāya.\n\n371\n\ncittam mā bhāyi¹ Mahānāma mā bhāyi Mahānāma apā-\npakam te maraṇam bhavissati apāpikā kālakiriyā² ti||\n\n## 22. (2) Mahānāma 2.\n\n1. Evam me sutam°3\n2. Atha kho Mahanamo\n3. Idam4 bhante Kapilavatthu5\n4. Mā bhāyi Mahānāma ma bhāyi Mahānāma apāpa-kam te$^{6}$ maraṇam bhavissati apāpikā kalakiriyā$^{1}$ Catuhi kho Mahānāma dhammehi samannagato ariyasāvako nibbananinno hoti nibbanapono nibbanapabbharo katamehi catuhi\n5. Idha Mahānāma ariyasāvako Buddhe aveccappasādena samannagato hoti Iti pi so Bhagava la-pe sattha devamanussanam buddho bhagava ti Dhamme Sanghe Ariyakantehi silehi samannagato hoti akhaṇdehi la-pe samadhisamvattanikchi\n6. Seyyathapi Mahānāma rukkho pacinaninno7 pacinapono pacinapabbharo so mule chinne8 katamena papateyyā ti9\n\nYena bhante ninno yena poṇo yena pabbhāro ti||\n\nEvam eva kho Mahānāma imehi catuhi dhammehi sa-\nmannāgato ariyasāvako nibbānaninno nibbānapoṇo nibbā-\napabbhāro ti||\n\n## 23. (3) Godhā (or Mahānāma 3).\n\n1. Kapilavatthunidānam 10\n2. Atha kho Mahanamo sakko yena Godha sakko tenu-pasankami upasankamitva Godham sakkam etad avoca\n\n1 S3 bhayi. 2 S3 okiriyaya B-2 kalam o always.\n3 this phrase in \\(\\mathbf{B}^{1 - 2}\\) only. The numbers 1, 2, 3 do not differ from those of the preceding sutta.\n4 S-3 idha. 5 B2 kappila always S-3 vatthum.\nput after maranam in S-3.\n7 S rupocinaninno instead of rukkho pacl\n8 S-3 chinno. 9 S3 pateyya ti.\n10 B² kappiya° — S²-³ Ek° sa° Bha° sak° vi° ka° ni°\nS godha.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:48:50",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 380,
+  "uso": 1
+ },
+ "378": {
+  "texto": "378\n\nSotāpatti-Saṃyuttam LV.\n\n# 25. (5) Sarakāni or Saraṇāni 2.\n\n1. Kapilavatthunidānam\n2. Tena kho pana samayena Sarakani\n3. Tatra sudam sambahula sakka° Etthadaniko na sotapanno bhavissati 'sambodhisamparayano ti\n\nSarakāni sakko sikkhāya aparipūrakārī ahosī ti\n\n4. Atha kho Mahānāmo 'etad avoca\n5. Idha bhante Sarakani sakko° etthadāniko na sotapanno bhavissati° sambodhiparāyano ti Sarakāni sakko sikkhāya aparipūrakārī ahosī ti\n\nYo so Mahānama° ᵒkatham vinipātam gaccheyya\n\n6. Yan hi tam Mahānama sammāvadamano° so katham vinipātam gaccheyya\n7. Idha Mahānāma ekacco puggalo Buddhe ekantagato hoti abhippasanno Iti pi so Bhagava° parimutto apāyaduggativinipāṭa\n8. Idha pana$^{5}$ Mahānāma ekacco puggalo Buddhe ekantagato hoti abhippasanno Iti pi so Bhagava la-pe sattha devamanussānam buddho bhagava ti Dhamme Sanghe Hasapanno javanapanno vimuttiya ca samannagato so pancannam orambhagiyanam parikkhaya antarāparinibbayi hoti upahaccaparinibbayi hoti sasankharapavirinibbayi hoti asankharaparinibbayi hoti uddhamsoto hoti akanitthagami Ayam pi kho Mahānāma puggalo parimutto niraya pe parimutto apayaduggativinipata\n9. Idha pana Mahānāma ekacco puggalo Buddhe ekantagato hoti abhippasanno Iti pi so Bhagava Dhamme Sanghe na hasapanno na javanapanno na ca vimuttiya samannagato so tinnam samyojananam parikkhaya ragadosamohanam tanutta sakadagami hoti sakid eva imam lokam āgantva dukkhassantam karoti ayam pi kho Mahā\n\n¹ S¹⁻³ Ekaṃ sa° Bha° Sak° vi° Kapi° ni° — As this sutta is parallel to the preceding one, I give only the differing parts.\n\n² So all the MSS. ³ S¹⁻³ ekanti° always.\n\n⁴ S¹ abhisampanno. ⁵ missing in S¹⁻³.\n\n⁶ B¹⁻² asankhāra° ⁷ sasankhāra° ⁸ S³ hoti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:00",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 387,
+  "uso": 1
+ },
+ "379": {
+  "texto": "Samyutta-Nikāya.\n\n379\n\nnāma puggalo parimutto nirayāṭ peṭ parimutto apāya-\nduggativinipātāḥ\n\n10. Idha pana Mahānama ekacco puggalo Buddhe\nekantagato¹ hoti abhippasannoḥ Iti pi so Bhagavā tiṭ peṭ\nDhammeṭ Sangheṭ na hāsapañño na javanapañño na ca\nvimuttiyā samannāgato² so tiṇṇam samyojanānam parik-\nkhayā sotapanno hoti avinipātadhammo niyato sambodhi-\nparāyanoṭ ayam pi kho Mahānāma puggalo parimutto\nnirayāṭ peṭ parimutto apāyaduggativinipātāḥ\n\n11. Idha pana Mahānāma ekacco puggalo Buddhe na\nheva kho Buddhe ekantagato hoti abhippasannoṭ na\nDhammeṭ na Sangheṭ na hāsa° api cassa ime dhammā honti\nsaddhindriyamṭ laṭ peṭ paññindriyamṭ °nijjhānaṭ kha-\nmantiṭ ayam pi kho Mahānāma puggalo agantā³ nirayam°\n°apāyaduggativinipātam⁴\n\n12. Idha pana Mahānāma ekacco puggalo na heva kho\nBuddhe⁵ ekantagato hoti abhippasanno⁶ na Dhammeṭ\nna Sanghe° °na ca vimuttiyā samannāgatoṭ api cassa\nime dhammā hontiṭ saddhindriyamṭ laṭ peṭ paññindriyamṭ\nTathāgate cassa saddhāmattam hoti pemamattamṭ ayam\npi kho Mahānāma ayantā° °apāyaduggatinininipātam⁷\n\n13. Seyyathāpi Mahānāma dukkhettam dubbhūmi⁸ avi-\nhatakhānukam bijāni cassu⁹ khaṇḍāni pūtini vātātapaha-\ntām asārāni¹⁰ asukhasayitāni¹¹ devo ca¹² na⁵ sammā-\ndhāram anupaveccheyya¹³ Api nu tāni bijāni vuddhiṁ\nviruḷhiṁ vepullam āpajjeyyun tī\n\nNo hetam bhante\n\nEvam eva kho Mahānama idha dhammo dvākkhāto hoti\nduppavedito anīyāniko anupasamasamvattanike¹⁴ asammā-\nsambuddhappaveditoṭ idam aham¹⁵ dukkhettasmiṁ vadāmi\n\n¹ S¹⁻³ ekantigatiko. ² S¹⁻³ add hoti.\n\n³ agantā everywhere. ⁴ B¹ apāyam.\n\n⁵ missing in S¹⁻³ ⁶ B¹ °pasanto.\n\n⁷ S¹ B¹ apāyam B² omits agantā apāyam.\n\n⁸ B¹ °dubbhūmiṁ S¹⁻³ dubbhūmam. ⁹ S¹⁻³ cassa.\n\n¹⁰ S¹⁻³ asāradāni. ¹¹ B¹ asukhāpassitāni.\n\n¹² missing in B¹. ¹³ B¹ °vaccheyya. ¹⁴ S³ anupasamam°\n\n¹⁵ S³ idhamahā.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:04",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 388,
+  "uso": 1
+ },
+ "381": {
+  "texto": "Samyutta-Nikāya.\n\n381\n\nEvam bhante ti kho so puriso Anāthapiṇḍikassa gaha-patissa patissutvā yenāyasmā Sāriputto tenupasaṅkami upasaṅkamitvā āyasmantam Sāriputtam abhivādetvā ekam antam nisīdi ||\n\n4. Ekam antam nisinno kho so puriso āyasmantam Sāriputtam etad avoca || Anāthapiṇḍiko bhante gahapati ābā° duk° bāla° so āyasmato Sāriputtassa pāde si° van° evāñca vadeti¹ || Sādhu kira bhante āy° Sāriputto yena Anā° gahapatissa nivesanam tenupasaṅkamatu anukampam upādāyā ti ||\n\nAdhivāsesi kho āy° Sāriputto tuṃhībhāvena ||\n\n5. Atha kho āy° Sāriputto pubbaṇhasamayam nivāsetvā pattacīvaram ādāya āyasmatā Ānandena pacchā samaṇena yena Anāthapiṇḍikassa gahapatissa nivesananam tenupasaṅkami upasaṅkamitvā paññatte āsane nisīdi || Nisajja kho āyasmā Sāriputto Anāthapiṇḍikam gahapatim etad avoca || Kacci te gahapati khamanīyam kacci yāpanīyam kacci² dukkhā vedanā patikkamanti no abhikkamati paṭikkamo sānam paññāyati no abhikkamo³ ti ||\n\nNa me bhante khamanīyam na yāpanīyam bāḷhā me dukkhā vedanā abhikkamanti no paṭikkamanti abhikkamo⁴ sānam paññāyati no paṭikkamo ti ||\n\n6. Yathārūpena kho gahapati Buddhe appasādena samannāgato assutavā puthujjano kāyassa bhedā parammaraṇā apāyam⁵ duggatim vinipātam nirayam upapajjati⁶ tathārūpo⁷ te Buddhe appasādo natthi atthi ca⁸ kho te⁹ gahapati Buddhe aveccappasādo || Iti pi so Bhagavā lape satthā devamanussānam buddho bhagavā ti || Tañ ca pana te Buddhe aveccappasādam attani samanupassato ṭhānaso vedanā paṭipassambheyyum¹⁰ ||\n\n7. Yathārūpena kho gahapati dhamme appasādena samannāgato assutavā puthujjano kāyassa bhedā param\n\n¹ B¹⁻² vadati. ² B¹ kicci.\n\n³ S¹ abhikkhamo. ⁴ S¹⁻³ abhikkhamo.\n\n⁵ B¹ apāya. ⁶ S¹⁻³ uppajjati always.\n\n⁷ S³ yathā° ⁸ missing in S¹.\n\n⁹ missing in S¹⁻³. ¹⁰ B¹⁻² paṭipassambheyyam.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:12",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 390,
+  "uso": 1
+ },
+ "389": {
+  "texto": "Samyutta-Nikāya.\n\n389\n\nAyam assa ariyo ñāyo paññāya sudiṭṭho hoti supaṭi-\nviddho॥\n\n7. Yato kho gahapati ariyasāvakassa imāni pañcabhayāni\nverāni vūpasantāni honti॥ imehi catuhi sotāpattiyaṅgehi\nsamannāgato hoti॥ ayam cassa ariyo ñāyo paññāya sudiṭṭho\nhoti supaṭividdho॥ so ākaṅkhamāno attanā va attānam\nvyākareyya Khīṇanirayo mhi khīṇatiracchānayoniyo khīṇa-\npittivisayo¹ khīnāpāyaduggativinipāto sotāpanno ham asmi²\navinipātadhammo niyato sambodhiparāyano ti॥\n\n# 29. (9) Bhayam or Bhikkhu.\n\n1. ³Sāvatthinidānam॥\n\n2. ⁴Atha kho sambahulā bhikkhū yena Bhagavā tenupa°\nupasaṅkamitvā॥ pe॥ ekam antam nisidimsu॥ Ekam antam\nnisinnā⁵ kho te bhikkhū Bhagavā etad avoca॥\n\n3—6. ॥pe॥ la॥\n\n7. Yato kho bhikkhave ariyasāvakassa imāni pañca-\nbhayāni verāni vūpasantāni honti॥ imehi catuhi sotāpatti-\nyaṅgehi samannāgato hoti॥ ayam cassa ariyo ñāyo paññāya\nsudiṭṭho hoti supaṭividdho॥ So ākaṅkhamāno attanā va\nattānam vyākareyya Khīṇanirayo mhi khīṇatiracchānayoniyo\nkhīṇapittivisayo¹ khīnāpāyaduggativinipāto sotāpanno ham\nasmi avinipātadhammo niyato sambodhiparāyano ti॥\n\n# 30. (10) Licchavi or Nandaka.\n\n1. Ekam samayam Bhagava Vesaliyam viharati Mahavane Kutagarasalayam\n2. Atha kho Nandako licchavimahamatto yena Bhagava tenupasankami upasankamitva Bhagavantam abhivadety ekam antam nisidi Ekam antam nisinnam kho Nanda- kam$^{6}$ licchavimahamattam Bhagava etad avoca Catuhi kho Nandaka dhammehi$^{7}$ samannagato ariyasavako sota\n\n¹ S¹⁻³ °petti. ² B¹ asmiṃ.\n\n³ in B¹ only. ⁴ in S¹⁻³ only.\n\n⁵ So S¹⁻³ corrected from nisinno in S³.\n\n⁶ S¹ nandaka. ⁷ S¹ dhamme.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:16",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 398,
+  "uso": 1
+ },
+ "401": {
+  "texto": "Samyutta-Nikāya.\n\n401\n\n### 42. (2) Abhisanda (or Sayhaka) 2¹.\n\n2. Cattāro me bhikkhave puññābhisandā kusalābhisandā sukhassāhārā|| katame cattāro²|||\n3. Idha bhikkhave ariyasāvako Buddhe aveccappasādena samannāgato hoti° || Dhamme|| Saṅghe|||| Vigatamalamaccherena cetasā agāram ajjhāvasati|| muttacāgo payatapāṇī vossaggarato yācayogo dānasamvibhāgarato|| ayam catuttho puññābhisando sukhassāhāro|||| Ime kho bhi° cattāro puññā° kusalābhisandā sukhassāhārā||||\n4. Imehi kho bhikkhave catuhi° °teva saṅkham gacchati||\n5. Seyyathāpi bhikkhave yatthimā³ maḥānadiyo sam-sandanti⁴ samenti| seyyathīdam Gaṅgā Yamunā Aciravatī⁵ Sarabhū Mahī| tattha na sukaram udakassa pamāṇam gaṇetum° °teva saṅkham gacchati ti||\n6. Idam avoca Bhagavā|||| Etad avoca satthā⁶||||\n\nMahodadhim aparimitam mahāsaram||\nbahubheravam ratnagaṇānam alayam⁷||\nNajjo yathā naragaṇasaṅghasevitā||\nputhusavanti⁸ hi° upayanti sāgaram||| 1\nEvam naram annapānavatthadadam||\nseyyānisajjattharaṇassa¹⁰ dāyakam||\npuññassa dhārā upayanti paṇḍitam||\nnajjo yathā vārivahā¹¹ va sāgaran ti||| 2\n\n### 43. (3) Abhisanda (or Sayhaka) 3.\n\n2. Cattāro me bhi° puññābhisandā° katame cattāro||\n3. Idha bhikkhave ariyasāvako Buddhe° °Dhamme|| pe [pa]|| Sanghe|||| Paññavā hoti udayatthagāminiyā paññāya\n\n¹ In this and the next sutta I give only at large the parts by which they differ from Abhisanda 1.\n\n² S¹⁻³ omit katame° ³ S¹⁻³ yatthavā. ⁴ S¹⁻³ sandanti.\n\n⁵ B¹ acira° ⁶ these three words in S¹⁻³ only.\n\n⁷ these two first padas are not to be found in S¹⁻³.\n\n⁸ S¹⁻³ savanti.\n\n⁹ hi required by metre is in S¹⁻³ and in this sutta only.\n\n¹⁰ as in the preceding sutta. ¹¹ S¹⁻³ voham.\n\nSamyuttam V.\n\n26",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:25",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 410,
+  "uso": 1
+ },
+ "402": {
+  "texto": "402\n\nSotāpatti-Saṃyuttam LV.\n\nsamannāgato¹ ariyāya nibbedhikāya sammādukkhakkhaya gāminiyāᵃ ayam catuttho puññābhisando kusalābhisando sukhassāhāroᵃ Ṭme² kho bhikkhave cattāroᵒ ᵒsukhassāhārāᵃ\n\n4. Imehi kho bhikkhaveᵒ ᵒna sukaram gaṇetumᵒ ᵒmahāpuññakkhandho teva saṅkham gacchati tiᵃ\n\n5. Idam avoca Bhagavā³ᵃ\n\nYo puññakāmo kusale patiṭṭhitoᵃ\nbhāveti maggam amatassa pattiyāᵃ\nso dhammasārādhigamo khaye⁴ ratoᵃ\nna vedhati maccurāja gamissatī ti⁵ᵃ\n\n### 44. (4) Mahaddhana (or Aḍḍha) 1.\n\n2. Catuhi bhikkhave dhammehi samannagato ariyasavako addho mahaddhano mahabhogo mahayaso ti vuccati katamehi katuhi\n3. Idha bhikkhave ariyasavako Buddhe aveccappasadena samannagato hoti Iti pi so Bhagava la-pe sattha devamanussanam buddho bhagava ti Dhamme Sanghe Ariyakantehi silehi samannagato hoti akhandehi la [pe] samadhisamvattanikehi\n4. Imehi kho bhikkhave catuhi dhammehi samannagato ariyasavako addho mahaddhano mahabhogo mahayaso ti vuccati ti\n\n### 45. (5) Mahaddhana (or Aḍḍha) 2.\n\n2. Catuhi bhikkhave dhammehi° mahabhogo mahayaso ti vuccati katamehi catuhi\n3. Idha bhikkhave° samadhisamvattanikehi\n4. Imehi kho bhikkhave° mahabhogo mahayaso ti vuccati ti\n\n¹ S¹⁻³ add hoti. ² B¹ adds hi.\n\n³ S¹⁻³ add -pe- etad avoca satthā. ⁴ S¹⁻³ kkhaye.\n\n⁵ B¹ maccujarākasmimpinti. ⁶ missing in S¹⁻³.\n\n⁷ So all the MSS. — The two mahaddhana are identical and ought to differ only by the qualification mahāyaso",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:30",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 411,
+  "uso": 1
+ },
+ "403": {
+  "texto": "Saṃyutta-Nikāya.\n\n403\n\n# 46. (6) Bhikkhū (or Suddaka).\n\n2. Catuhi bhikkhave dhammehi samannagato ariyasavako sotapanno hoti avinipatadhammo niyato sambodhiparayano katamehi catuhi\n3. Idha bhikkhave ariyasavako Buddhe aveccappasadena samannagato hoti \\(^{2}\\) Dhamme Sainghe Ariyakantehi silehi samannagato hoti akhandehi la-pe samadhisam-vattanikehi\n4. Imehi kho bhikkhave catuhi dhammehi samannagato ariyasavako sotapanno hoti avinipatadhammo niyato sambodhiparayano ti\n\n# 47. (7) Nandiya.\n\n1. Kapilavatthu nidānam 3\n2. Ekam antam nisinnam kho Nandiyam sakkam Bhagava etad avoca Catuhi kho Nandiya dhammehi samannagato ariyasavako sotapanno hoti o katamehi catuhi\n3. Idha Nandiya ariyasavako Buddhe°samvattanikehi\n4. Imehi kho Nandiya catuhi dhammehi o niyato sambodhiparayano ti\n\n# 48. (8) Bhaddiya.\n\n1. Kapilavatthu nidānam Upasaṅkamanam kātabbam\n2. Ekam antam nisinnam kho Bhaddiyam sakkam\n3. Idha Bhaddiya ariyasavako\n4. Imehi kho Bhaddiya catuhi° sambodhiparayano ti\n\nwhich occur four times in B¹⁻², once in S¹⁻³ and ought to belong to either text, but to which?\n\n1 B1 adds ti.\n2 B1 adds iti piobhagava ti.\n3 S-3 have Ek° sa° bha° sakkesu vi° kapila° — atha kho Nandiyo sakko yena bha° tenupa° upasañkamitvā — pe — The sutta differs only from the preceding one by the name Nandiya put instead of bhikkhave.\n4 So \\(\\mathbf{B}^{1 - 2}\\); \\(\\mathbf{S}^{1 - 3}\\) as in the preceding text with the change of name.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:09:44",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 412,
+  "uso": 1
+ },
+ "404": {
+  "texto": "404\n\nSotāpatti-Saṃyuttam LV.\n\n# 49. (9) Mahānāma.\n\n1. Kapilavatthu nidānam upasankamanam kātabbam\n2. Ekam antam nisinnam kho Mahānāmam°\n3. Idha Mahānāma ariyasāvako°\n4. Imehi kho Mahānāma catuhi dhammehi° sambodhiparāyano ti²\n\n# 50. (10) Anga.\n\n2. Cattārimāni bhikkhave sotāpattiyaṅgāni katamāni cattari\n3. Sappurisasamsevo saddhammasavanam yonisomanasi-karo dhammanudhammapatipatti\n4. Imani kho bhikkhave cattari sotapattiyangani\n\nSagāthakapuññābhisandavaggo pañcamo³\n\nTassa⁴ uddānaṃ\n\nAbhisandena⁵ tayo vuttā\n\nDuve Mahaddhanena ca⁶\n\nBhikkhu⁷ Nandiya⁸ Bhaddhiyam⁹\n\nMahānām-Aṅgena te dasā ti¹⁰\n\n# CHAPTER VI. SAPPANÑAVAGGO CHATTHO.\n\n# 51. (1) Sagāthakam.\n\n2. Catuhi bhikkhave dhammehi samannāgato ariyasāvako sotāpanno hoti avinipātadhammo niyato sambodhiparāyano katamehi catuhi\n\n¹ So B¹⁻²; S¹⁻³ as in the preceding text with the change of name.\n\n² 46, 47, 48, 49 differ only by the interlocutors.\n\n³ S¹⁻³ catuttho. ⁴ missing in S¹⁻³.\n\n⁵ S¹⁻³ sayhakena.\n\n⁶ S¹⁻³ aḍḍha (S¹ aḍḍa) apare dve instead of duve°\n\n⁷ S¹⁻³ suddakam. ⁸ S¹⁻³ nandikam.\n\n⁹ S¹ bhaddikam S³ bhaddim.\n\n¹⁰ S¹⁻³ mahānāmena aṅgikāni.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:09:51",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 413,
+  "uso": 1
+ },
+ "405": {
+  "texto": "Samyutta-Nikāya.\n\n405\n\n3. Idha bhikkhave ariyasāvako Buddhe aveccappasādena samannāgato hoti॥ Iti pi so Bhagavā॥ la-pe॥ satthā devamanussānam buddho bhagavā ti॥ Dhamme॥ Saṅghe॥ Ariyakantehi sīlehi samannāgato hoti akhaṇḍehi॥ la-pe॥ samādhisaṃvattanikehi॥ Imehi kho bhikkhave catuhi dhammehi samannāgato ariyasāvako sotāpanno hoti avinipātadhammo niyato sambodhiparāyano ti॥\n\n4. Idam avoca Bhagavā¹॥\n\nYassa saddhā Tathāgate॥ acaḷā² suppatiṭṭhitā³॥\nsīlaṃ ca yassa kalyāṇaṃ॥ ariyakantam pasaṃsitaṃ॥ 1\n\nSaṅghe pasādo yassatthi॥ ujubhūtaṃ ca dassanaṃ॥\nAdaliddo ti taṃ āhu॥ amoghaṃ tassa jīvitaṃ॥ 2\n\nTasmā saddhañca sīlañca॥ pasādaṃ dhammadassanaṃ॥\nanuyuñjetha medhāvī⁴॥ saram buddhānasāsanān ti॥ 3\n\n# 52. (2) Vassavuttham.\n\n1. \\( {}^{5} \\) Ekam samayam Bhagava Sāvatthiyam viharati Jeta-vane Anathapindikassa ārāme\n2. Tena kho pana samayena a nnataro bhikkhu Savatthi-yam vassam vuttho Kapilavatthum anuppatto hoti kenacid eva karanyena\n3. Assosum kho Kapilavatthava6 Saky7a annataro8 bhikkhu Savatthiyam vassam vuttho Kapilavatthum anup- patto ti\n4. Atha kho Kapilavatthava Sakyā yena so bhikkhu tenupasaṅkamiṃsu upasaṅkamitvā tam bhikkhum abhivādetvā ekam antam nisidimsu. Ekam antam nisinnā kho Kapilavatthava9 sakya7 tam bhikkhum etad avocum\n5. Kacci bhante Bhagava arogo$^{10}$ ceva$^{11}$ balava ca tii Arogo cavuso Bhagava$^{12}$ balava ca tii\n\n¹ S¹⁻³ add -pe- etad avoca satthā.\n\n² S³ acalaṃ. ³ S¹ oṭhite. ⁴ S³ medhāvi S¹ modhāvī.\n\n⁵ in B¹ only. ⁶ B¹ Kapila° always. ⁷ S¹⁻³ sakkā.\n\n⁸ B¹ oṭara. ⁹ S¹ ovatthuvā. ¹⁰ S³ āro° ¹¹ S¹⁻³ ca.\n\n¹² S³ Bhagavā āvuso arogo instead of arogo°; S¹ omits the phrase.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-14T21:10:02",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 414,
+  "uso": 1
+ },
+ "410": {
+  "texto": "410\n\nSotāpatti-Saṃyuttam LV.\n\nāvuso devehi Tāvatimsā devā abhikkantatarā ca paṇitatarā ca| sādhāyasmā¹ cātummahārājikehi cātummahārājikehi devehi cittam vuṭṭhāpetvā Tāvatimsesu devesu cittam adhimocehī ti||\n\n11-16. So ce evam vadeyya Catummahārājikehi me devehi cittaṃ vuṭṭhitam Tāvatimsesu devesu cittaṃ adhi-mocitan ti so evam assa vacaniyo Tāvatimsehi kho avuso devehi pi Yama devā Tusita devā Nimmānaratideva Paranimmitavasavattino devā\n17. Parinimmitavasavattihi kho avuso devehi Brahma-loko abhikkantataro ca panitataro ca sadhayasma9 Parinimittavasavattihi devehi cittaṃ vuṭṭhāpetva Brahma-loke cittaṃ adhimocehī ti\n18. So ce \\(^{10}\\) evam vadeyya Paranimmitavasavattihi me \\(^{11}\\) devehi cittaṃ vuṭṭhitam \\(^{12}\\) Brahmaloke cittaṃ adhimocitan ti so evam assa vacaniyo Brahmaloko pi kho avuso anicco adhuvo sakkāya pariyāpanno sadhāyasma \\(^{13}\\) Brahmaloka \\(^{14}\\) cittaṃ vuṭṭhāpetva sakkāya \\(^{15}\\) nirodhe cittaṃ upasaṃharāhi ti \\(^{16}\\)\n19. So ce evam vadeyya Brahmaloka me cittaṃ vuṭṭhitam sakkāya nirodhe cittaṃ upasaṃharamīti 18 evam vuttassa 19 kho Mahānāma upāsakassa āsava 20 vimuttacittena bhikkhunā na kiñci nānākaraṇaṃ vadāmi yad idam vimuttiyā vimuttinti 21\n\n# 55. (5) Caturo phalā 1.\n\n2. Cattāro me bhikkhave dhammā bhāvitā bahulīkatā sotāpattiphalasacchikiriyāya saṃvattanti|| katame cattāro||\n\n¹ S¹⁻³ sā (S³ sa) cāyasmā. ² S¹⁻³ omit me devehi.\n\n³ S¹ adhimocittanti the second t being erased in S³.\n\n⁴ S¹ tāvatimse. ⁵ missing in S¹⁻³. ⁶ S¹⁻³ orati°\n\n⁷ S¹⁻³ °vasavattī. ⁸ S¹⁻³ are complete about each devaclass.\n\n⁹ S¹⁻³ sācāyasmā. ¹⁰ missing in S³. ¹¹ S¹ kho S³ nothing.\n\n¹² S¹ inserts here brahmaloke cittaṃ vuṭṭhitam.\n\n¹³ S¹ sācā° S³ sacā. ¹⁴ S¹⁻³ °loke. ¹⁵ S¹ sakkāsa.\n\n¹⁶ S¹⁻³ upasaṃharati. ¹⁷ S¹ has only cit°\n\n¹⁸ S¹⁻³ upasaṃhatanti. ¹⁹ B¹ °vimuttacittassa.\n\n²⁰ S¹⁻³ vassasata. ²¹ S¹⁻³ vimuttiyaṃ vimuttan ti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:34",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 419,
+  "uso": 1
+ },
+ "413": {
+  "texto": "Sotāpatti-Samyuttam LV.\n\n413\n\n72. (11) Javana.\n\n4. Javanapaññattāya samvattanti ti²॥\n\n73. (12) Tikkha.\n\n4. Tikkhapaññattāya samvattanti ti²॥\n\n74. (13) Nibbedhika.\n\n2. Nibbedhikaya samvattanti katame cattaro\n3. Sappurisamsevo saddhammasavanam yonisomanasi-karo dhammanudhammapatipatti\n4. Ime kho bhikkhave cattaro dhamma bhavita bahulikata nibbedhikapannattaya samvattanti ti\n\nMahā-Puthu-Vipula-Gambhiram-Asamata-Bhūri-Bāhula-Sīgha-Lahu-Hāsu-Javana-Tikkha-Vibbedhikāya cā ti⁵॥\n\nSotāpattisamyuttassa Mahāpaññāvaggo sattamo⁶॥\nSotāpatisamyuttam ekādasamam⁷॥\n\n¹ S³ °samvattanti. ² S¹ °samvattanti.\n\n³ missing in S¹.\n\n⁴ here S¹⁻³ have -pe- and rehearse all the afore said terms: puthu-paññattāya samvattanti javana° gambhīra asamatta° bhūri° paññā° bāhula° dīgha° (in S¹ instead of sīgha) lahu° hāsu° javana° nibbeddhikapaññattāya samvattanti.\n\n5 this uddana is to be found in \\(\\mathbf{S}^{1 - 3}\\) only.\n6 this mention in \\(\\mathbf{S}^{1 - 3}\\) only.\n7 So \\(\\mathbf{B}^1\\); \\(\\mathbf{S}^{1-3}\\) have samattam instead of ekadasamam.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:38",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 422,
+  "uso": 1
+ },
+ "417": {
+  "texto": "Samyutta-Nikāya.\n\n417\n\nariyasaccāni yathābhūtam abhisambujjhanti॥ Tasmā ti\nha bhikkhave Idam dukkhan ti yogo karāṇīyo॥ la-pe॥\nAyam dukkhanirodhayāminī patipadā ti yogo karāṇīyo॥\n\n# 6. (6) Samaṇabrāhmaṇā 2.\n\n2. Ye$^{1}$ hi keci bhikkhave atitam addhanam samaṇa va brahmaṇa va yathabhūtam abhisambuddham pakasessum sabbe te cattāri ariyasaccāni yathabhūtam abhisambuddham pakasessum\n3. Ye pi² hi keci bhikkhave anagatam addhanam samaṇa va brahmaṇa va yathabhūtam abhisambuddham pakasessanti sabbe te cattāri³ ariyasaccāni⁴ yathabhūtam abhisambuddham pakasessanti\n4. Ye hi keci bhi° etarahi samaṇa va brahmaṇa va yathabhūtam abhisambuddham pakasenti sabbe te cattāri ariyasaccāni yathabhūtam abhisambuddham pakasenti Katamāni cattāri Dukkham ariyasaccam la Dukkha-nirodhagāmini patipadā ariyasaccam\n5. Ye pi² hi keci bhikkhave atitam addhanam samaṇa va brahmaṇa va yathabhūtam abhisambuddham pakasessum⁵ pakasessanti pakasenti sabbe te imani cattāri ariyasaccāni yathabhūtam abhisambuddham pakasenti Tasmā ti ha bhikkhave Idam dukkhan ti yogo karanyo la-[pe] Ayam dukkhanirodhagāmini patipadā ti yogo karanyo ti\n\n# 7. (7) Vitakkā.\n\n2. Ma$^{6}$ bhikkhave papake akusale vitakke$^{7}$ vitakkeyyātha$^{8}$ seyyathidam kamavitakkam vyapadavitakkam vihim-savitakkam Tam kissa hetu\n3. Nete bhikkhave vitakka atthasamhita nadibrahma\n\n¹ B¹ adds pi. ² missing in S¹⁻³. ³ missing in S¹⁻³.\n\n⁴ here S¹⁻³ have -pe- omitting the sequel and number 4.\n\n⁵ S¹⁻³ insert -pe- ⁶ missing in S¹.\n\n⁷ missing in S¹⁻³. ⁸ S¹⁻³ vitakkeṭha.\n\n⁹ S¹ te he bhi° vi° anatthasamhita.\n\nSamyuttam V.\n\n27",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:42",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 426,
+  "uso": 1
+ },
+ "425": {
+  "texto": "Samyutta-Nikāya.\n\n425\n\nla-peṭ sacchikatan ti bhikkhave tathāgatānam pubbe\nananussutesu dhammesu cakkhum udapādiṭ peṭ āloko\nudapādiṭṭ\n\n5. Idam¹ dukkhanirodhagāminī paṭipadā ariyasaccan ti\nbhikkhave tathāgatānam pubbe ananussutesu dhammesu\ncakkhum udapādi ñāṇam udapādi paññā udapādi vijjā\nudapādi āloko udapādiṭṭ Tam kho panidam dukkhaniro-\ndhagāminī paṭipadā ariyasaccam bhāvetabban ti bhikkhave\ntathāgatānam pubbeṭ la-peṭ bhāvitan ti bhikkhave tathā-\ngatānam pubbe ananussutesu dhammesu cakkhum uda-\npādi ñāṇam udapādi paññā udapādi vijjā udapādi āloko\nudapādi tiṭṭ\n\n### 13. (3) Khandha.\n\n2. Cattārimāni bhikkhave ariyasaccāni katamāni² cat-tāri Dukkham ariyasaccam dukkhasamudayam ariya dukkhanirodham ariya dukkhanirodhagāmini paṭipadā ariyasaccam\n3. Katamañca bhikkhave dukkham ariyasaccam Pan-cupādānakkhandhā tissa vacanīyam seyyathidam Rupūpadānakkhandho la viññanūpadānakkhando Idam vuccati bhikkhave dukkham ariyasaccam\n4. Katamañca bhikkhave dukkhasamudayam ariyasaccam Yāyam tanhā ponobhavika nandirāgasahagata tatra tata-tabhinandini seyyathidam kamatanha bhavatanha vibhavatanha Idam vuccati bhikkhave dukkhasamudayam ariyasaccam\n5. Katamañca bhikkhave dukkhanirodham ariyasaccam Yo tassā yeva tanhāya asesavirāganirodho cāgo patinissaggo mutti analayo Idam vuccati bhikkhave dukkhanirodham ariyasaccam\n6. Katamañca bhikkhave dukkhanirodhagāminī paṭipadā ariyasaccam Ayam eva ariyo atthangiko maggo seyyathidam sammaditthi la-pe sammasamādhi Idam vuccati bhikkhave dukkhanirodhagāminī paṭipadā ariyasaccam\n\n¹ B¹ ayam. ² B² katamāri.\n\n³ S¹⁻³ add katame pañca. ⁴ B² pona (B¹ ponva-) bbha°\n\n⁵ B¹ S¹ nandi° ⁶ B² °nandini B¹ -dini.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:45",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 434,
+  "uso": 1
+ },
+ "434": {
+  "texto": "434\n\nSacca-Saṃyuttam LVI.\n\n3. Ye pi$^{1}$ hi keci bhikkhave anagatam addhanam arahanto sammasambuddha yathabhutam abhisambujjhissanti sabbe te cattari ariyasaccani yathabhutam abhisambujjhissanti\n4. Ye pi hi keci bhikkhave etarahi arahanto sammasambuddha yathabhutam abhisambujjhanti sabbe te cattari ariyasaccani yathabhutam abhisambujjhanti Katamani cattari\n5. Dukkham ariyasaccam dukkhasamudayam ariyasaccam dukkhanirodham asiyasaccam dukkhanirodhagamini patipada ariyasaccam\n6. Ye pi$^{1}$ hi keci bhikkhave atitam addhanam arahanto sammasambuddha yathabhutam abhisambujjhimsu$^{2}$ abhisambujjhissanti abhisambujjhanti sabbe te imani cattari ariyasaccani yathabhutam abhisambujjhanti\n7. Tasma ti ha bhikkhave Idam dukkhan ti yogo karanyor la-pe Ayam dukkhanirodhagamini paipada ti yogo karanyo ti\n\n# 25. (5) Āsavakkhayo.\n\n2. Janato ham$^{3}$ bhikkhave passato asavanam khayam vadami no ajanato apassato Kiñca$^{4}$ bhihkhave janato$^{5}$ passato asavanam khayo hoti$^{6}$\n3. Idam dukkhan ti bhikkhave janato passato asavanam khayo hoti Ayam dukkhasamudayo ti pe Ayam dukkhanirodhagamini patipada ti janato passato asavanam khayo hoti\n4. Evam kho bhikkhave$^{8}$ janato evam passato asavanam khayo hoti Tasma ti ha bhikkhave Idam dukkhan ti yogokaranyo$^{9}$ la [pe] ayam dukkhanirodhagamini paipada ti yogokaranyo ti.\n\n# 26. (6) Mittā.\n\n2. Ye hi keci$^{10}$ bhikkhave anukampeyyātha ye ca sota-bbaṃ$^{11}$ maññeyyuṃ mittā vā amaccā vā ñāti vā sālohitā\n\n$^{1}$ missing in S$^{1-3}$. $^{2}$ S$^{1-3}$ insert -pe-\n\n$^{3}$ S$^{1-3}$ ahaṃ. B$^{2}$ has jānatvāhaṃ. $^{4}$ B$^{1-2}$ S$^{1}$ kiñci.\n\n$^{5}$ B$^{2}$ inserts kiṃ.\n\n$^{6}$ S$^{1-3}$ ti instead of hoti. $^{7}$ S$^{1}$ ti. $^{8}$ missing in S$^{1-3}$.\n\n$^{9}$ S$^{1-3}$ add ti. $^{10}$ S$^{3}$ omits hi keci. $^{11}$ S$^{1}$ sotaso.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:49",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 443,
+  "uso": 1
+ },
+ "438": {
+  "texto": "438\n\nSacca-Saṃyuttam LVI.\n\nAppamattakāni bhante Bhagavatā parittāni siṃsapā-\npaṇṇāni pāṇinā gahitāni|| atha kho etāneva bahutarāni yad\nidam upari siṃsapāvāne ti²||\n\n3. Evam eva kho bhikkhave etad eva bahutaram yam vo mayā abhiññaya anakkhatam appamattakam akkhatam²||\n4. Kasmā³ cetam bhikkhave mayā anakkhatam|| Na hetam bhikkhave atthasamhitam nādibrahmacariyakam na nibbidāya na virāgāya na nirodhāya na upasamāya na abhiññaya na sambodhāya na nibbānāya samvattati| tasmā tam mayā anakkhatam||\n5. Kīñca bhikkhave mayā akkhatam⁵|| Idam dukkhan ti bhikkhave mayā akkhatam|| Ayam dukkhasamudayo ti mayā akkhatam|| Ayam dukkhanirodho⁶ ti mayā akkhatam|| Ayam duknirodhagāminī paṭipadā ti mayā akkhatam||\n6. Kasmā cetam bhikkhave mayā akkhatam|| Etam hi bhikkhave atthasamhitam|| etam ādibrahmacariyakam|| etam nibbidāya virāgāya nirodhāya upasamāya abhiññaya sambodhāya nibbānāya samvattati| tasmā tam akkhatam||\n7. Tasmā ti ha bhikkhave Idam dukkhan ti yogo karaṇīyo|| la-pe|| Ayam dukkhanirodhagāminī paṭipadā ti yogo karaṇīyo ti||\n\n# 32. (2) Khadiro.\n\n2. Yo bhikkhave evam vadeyya Aham dukkham ariyasaccam yathabhūtam anabhisamecca dukkhasamudayam ariyasaccam yathabhūtam anabhisamecca dukkhanirodham ariyasaccam yathabhūtam anabhisamecca dukkhanirodhagāminipatipadam ariyasaccam yathabhūtam anabhisamecca sammādukkhassantam karissāmiti netam thanam vijjati||\n3. Seyyathapi bhikkhave yo evam vadeyya Aham khadi- rapatttanam7 va palasapattanam8 va amalakapattanam9 va\n\n¹ S¹⁻³ siṃsapāyeti. ² B¹⁻² omit appa° ³ S¹⁻³ tasmā.\n\n⁴ S¹⁻³ nābhiññāya instead of na abhi°\n\n⁵ S¹ anakkhātam. ⁶ S¹ °nirodha.\n\n⁷ S¹ ayadaripattam S³ ayadapipattānam instead of aham°\n\n⁸ B¹⁻² sala (B² |ā) lapattānam.\n\n⁹ B¹⁻² āmalaki° (B² kī°)",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:54",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 447,
+  "uso": 1
+ },
+ "441": {
+  "texto": "Samyutta-Nikāya.\n\n441\n\nsaccāni abhisamessasī ti¹॥ Atthavasikena bhikkhave² kulaputtena alam upagantum̄ tam kissa hetu॥\n\n3. Anamataggo³ yam bhikkhave samsaro pubbakoṭi na paññayati sattipahāranam asipahāranam parasupahāranam⁴ Evam ce⁵ tam bhikkhave assa na kho panāham⁶ bhikkhave saha⁷ dukkhena saha domanassena catunnam ariyasaccānam abhisamayam vadāni¹¹ Api cāham bhikkhave saha sukhena saha⁸ somanassena⁹ catunnam ariyasaccānam vadāmi¹¹ Katamesam catunnam¹¹\n4. Dukkhassa ariyasaccassa pe dukkhanirodhagamini-ya 10 paipadaya ariyasaccassa\n5. Tasma ti ha bhikkhave Idam dukkhan ti yogo karanyo pa-pe Ayam dukkhanirodhagamini paipada ti yogo karanyo ti\n\n# 36. (6) Pāṇā.\n\n2. Seyyathāpi bhikkhave puriso yam imasmim Jambudīpe tiṇakhaṭṭhasākhāpalāsam tam chetvā¹¹ ekajjham samha-reyya ekajjham samharitvā sūlam kareyya sūlam karitvā¹² ye mahāsamudde¹³ mahantakā¹⁴ pāṇā te mahantakesu sūle-su āvuneyya¹⁵ ye mahāsamudde majjhimakā pāṇā te¹⁶ maj-jhimakesu sūlesu āvuneyya¹⁷ Ye¹⁶ mahāsamudde sukhu-makā pāṇā te sukhumakesu sūlesu āvuneyya¹⁸ Apariyādiṇṇā ca bhikkhave mahāsammudde oḷārikā pāṇā assu atha te¹⁷ imasmim Jambudīpe tiṇakhaṭṭhasākhāpalāsam¹⁸ parikkhayam pariyādānam gaccheyya ato¹⁹ bahutarā kho bhikkhave mahāsamudde sukhumakā pāṇā ye na sukarā sūlesu²⁰ āvu-nitum²¹ tam kissa hetu\n\n¹ S¹⁻³ °samessatī ti. ² missing in S¹⁻³.\n\n³ B¹ anamataggā. ⁴ missing in S¹⁻³. ⁵ S¹⁻³ ca.\n\n⁶ S¹⁻³ pahārānam. ⁷ S³ sadāha.\n\n⁸ B¹⁻² sahāva . . . sahā va. ⁹ S¹ °senam.\n\n¹⁰ S¹⁻³ °gāminī. ¹¹ B¹⁻² tacchetvā instead of tam°\n\n¹² S¹⁻³ katvā. ¹³ S¹⁻³ omit mahā.\n\n¹⁴ S¹ mahattā° always. ¹⁵ S¹⁻³ āvi° always.\n\n¹⁶ missing in S¹⁻³. ¹⁷ missing in B¹⁻².\n\n¹⁸ S¹⁻³ °palāsa omitting parikkhayam. ¹⁹ S¹ tato.\n\n²⁰ S¹ sūli S³ sūle. ²¹ S¹⁻³ āvunitam.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:49:59",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 450,
+  "uso": 1
+ },
+ "445": {
+  "texto": "Samyuttam-Nikāya.\n\n445\n\n8. Dukkhassa ariyasaccassa la-pe dukkhanirodhagami-niya paipadaya ariyasaccassa\n9. Tasma ti ha bhikkhave Idam dukkhan ti yogo kara-nyo la-pe Ayam dukkhanirodhagamini paipada ti yogo kara-nyo ti\n\n# 40. (10) Vādino.\n\n2. Yo hi² koci bhikkhave bhikkhu Idam dukkhanti ya-thabhūtam pajānāti la-pe Ayam dukkhanirodhagāminī paṭipadā ti yathabhūtam pajānati puratthimaya ce pi disāya āgaccheyya samaṇo vā brahmaṇo vā vadatthiko vā-dagavesi Vādam assā āropessāmi ti tam vata³ saha dham-mena samkampessati vā sampakampressati vā sampacalessati vā ti netam ṭhānam vijjati pacchimaya ce pi disāya uttarāya ce pi disāya dakkhināya ce pi disāya āgaccheyya samaṇo vā brahmaṇo vā vadatthiko vādagavesi Vādam assā āropessāmi ti tam vata saha dhammena samkampessati vā sampakampressati vā sampacalessati vā ti netam ṭhā-nam vijjati\n3. Seyyathapi bhikkhave silayupo solasakukkuko tassassu aathakukku hettha nemangama aathakukku upari nemassa puratthimaya ce pi disaya agaccheyya bhusa vatavuthi neva nam7 samkampeyya na sampakampeyya na9 sampacaleyya pacchimaya ce pi disaya pe [-pa] uttaraya ce pi disaya dakkhinaya ce pi disaya agaccheyya bhusa vatavuthi neva samkampeyya na9 sampakampeyya na sampacaleyya Tam kissa hetu Gambhiratta bhikkhave nemassa sunikhatatta silayupassa\n4. Evam eva kho bhikkhavei yo hi koci \\(^{10}\\) bhikkhu Idam dukkhan ti yathabhutam pajanati la-pe Ayam dukkhanirodhagamini paipadā ti yathabhutam pajanati la-pe Ayam dukkhanirodhagamini paipadā ti yathabhutam pajā\n\n¹ S³ °gāminīpatipādā S¹ °gaminīpadā. ² in B¹⁻² only.\n\n³ S¹⁻³ va always. ⁴ S¹⁻³ tassā assā.\n\n⁵ S³ °kukkuko S¹ °kukkhuko. ⁶ S³ nengamā.\n\n⁷ missing in B¹⁻². ⁸ S¹ sampakampeyya.\n\n⁹ missing in S¹. ¹⁰ S¹⁻³ insert bhikkhave.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:50:02",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 454,
+  "uso": 1
+ },
+ "446": {
+  "texto": "446\n\nSacca-Saṃyuttam LVI.\n\nnāti puratthimāya ce pi disāya āgaccheyya samaṇo vā brāhmaṇo vā vādatthiko vādagavesi Vādam assa āropessāmi ti taṃ vata saha dhammena saṃkampessati vā sampakampessati¹ vā² sampacālessati³ vā ti netaṃ⁴ ṭhānaṃ vijjati⁴ Pacchimāya ce pi disāya pe ṭuttarāya ce pi disāya dakkhiṇāya ce pi disāya āgaccheyya samaṇo vā brahmaṇo vā vādatthiko vādagavesi Vādam assa āropessāmi ti taṃ vata saha dhammena saṃkampessati vā sampakampessati vā⁵ sampacālessati vā ti netaṃ ṭhānaṃ vijjati⁴ Taṃ kissa hetu⁴ Sudiṭṭhattā bhikkhave catunnam ariyasaccānaṃ katamesaṃ catunnaṃ⁴\n\n5. Dukkhassa ariyasaccassa la-pe dukkhanirodhagami-niyā paṭipādaya ariyasaccassa\n6. Tasma ti ha bhikkhave Idam dukkhan ti yogo kara-niyo la-pe Ayam dukkhanirodhagamini paipada ti yogo kara-niyo ti\n\nSiṃsāpāvanavaggo⁶ catuttho\n\nTassa⁷ uddānaṃ\n\nSisapā Khadiro Daṇḍo\n\nCelā⁸ Sattisatena⁹ ca\n\nPāṇā Suriyupamā dvedhā¹⁰\n\nIndakhīlo ca Vādinoti¹¹\n\n# CHAPTER V. PAPĀTAVAGGO PAŃCAMO.\n\n# 41. (1) Cintā.\n\n1. Ekam samayam Bhagava Rajagahe viharati Veluvane Kalandakanivape\n2. Tatra kho Bhagava bhikkhu amantesi 1 Bhutapubbam bhikkhave annataro puriso Rajagaha nikkhamitva Loka\n\n¹ S¹ sakampessati. ² S¹ add ti.\n\n³ S¹ saṃkapessati missing in S¹.\n\n⁴ S¹⁻³ have -pe- and abridge more than B¹⁻².\n\n⁵ S¹⁻³ -pe- instead of sampa°\n\n⁶ S¹ B¹⁻² sisapā° S¹⁻³ °paṇṇa° instead of vana.\n\n⁷ missing in B¹⁻². ⁸ S¹⁻³ telam. ⁹ S¹ sattim.\n\n¹⁰ S¹⁻³ dve. ¹¹ S¹⁻³ cadenacāti.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:50:07",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 455,
+  "uso": 1
+ },
+ "470": {
+  "texto": "470\n\nSacca-Saṃyuttam LVI.\n\n# 78. (8) Bījam.\n\n4. Evam eva kho bhikkhave appakā te sattā ye bīja-gāmabhūtagāmasamārambhā paṭiviratā|| atha kho¹ ete² va bahutarā sattā ye bījagāmabhūtagāmasamārambhā appativiratā|| la||\n\n# 79. (9) Vikāle.\n\n4. Evam eva kho bhikkhave appakā te sattā ye vikāla-bhojanā paṭiviratā|| atha kho ete bahutarā sattā³ ye vi-kālabhojanā appaṭiviratā|| la||\n\n# 80. (10) Gandhavilepanam.\n\n4. Evam eva kho bhikkhave appakā te sattā ye mālā-gandhavilepanadhāraṇamaṇḍanavibhūsanaṭṭhānā paṭiviratā|| atha kho ete va bahutarā sattā ye mālāgandhavilepana-dhāraṇamaṇḍanavibhūsanaṭṭhānā appaṭiviratā||\n\nVaggo⁴|| uddānaṃ||\n\nPāṇam Adinnaṃ Kāmesu||\nMusāvādaṃ ca⁵ Pesuññaṃ⁶||\nPharusaṃ⁷ Samphappalāpaṃ⁸ Bījam⁸||\nVikāle Gandhavilepanan ti⁹||\n\n# CHAPTER IX¹⁰. ĀMAKADHAÑÑA-PEYYĀLAM.\n\n# 81. (1) Naccam.\n\n4. Evam eva kho bhikkhave appakā te sattā ye nacca-gita-vādita-visūkaddassanā paṭiviratā|| atha kho ete va¹¹\n\n¹ written but erased in S³. ² S¹ te.\n\n³ S¹⁻³ omit atha kho° °sattā. ⁴ S¹⁻³ add dutiyo.\n\n⁵ S¹⁻³ omit ca. ⁶ S³ pesuñña. ⁷ S³ pa° S¹ °rū°\n\n⁸ S¹⁻³ add ca.\n\n⁹ S¹ vikālocavilepanāti S³ vikālepanāti.\n\n¹⁰ chapter III according to S¹⁻³.\n\n¹¹ B² ataceva.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:50:11",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 479,
+  "uso": 1
+ },
+ "471": {
+  "texto": "Samyutta-Nikāya.\n\n471\n\nbahutarā sattā ye nacca-gīta-vādita-visūkādassanā appaṭi-viratā॥ Tam kissa hetu॥ la ¹॥\n\n# 82. (2) Sayanam.\n\n4. Evam eva kho bhikkhave appakā te² sattā ye uccāsayanā³ mahāsayanā paṭiviratā॥ atha kho ete va bahutarā sattā ye uccāsayanā mahāsayanā appaṭiviratā॥ la॥\n\n# 83. (3) Rajatam⁴.\n\n4. Evam eva kho bhikkhave appakā te sattā ye jātarū-parajatapaṭiggahanā paṭiviratā॥ atha kho ete va⁵ bahutarā sattā ye jātarūparajatapaṭiggahanā appaṭiviratā॥ la॥\n\n# 84. (4) Dhaññam.\n\n4. Evam eva kho bhikkhave appakā te sattā ye āmakadhaññapaṭiggahanā paṭiviratā॥ atha kho ete va bahutarā sattā ye āmakadhaññapaṭiggahanā appaṭiviratā॥ la॥\n\n# 85. (5) Maṃsam.\n\n4. Evam eva kho bhikkhave appakā te sattā ye āmakamamsapaṭiggahanā paṭiviratā॥ atha kho ete va⁶ bahutarā sattā ye āmakamamsapaṭiggahanā appaṭiviratā॥ la॥\n\n# 86. (6) Kumāriyam.\n\n4. Evam eva kho bhikkhave appakā te sattā ye itthikumārapaṭiggahanā⁷ paṭiviratā॥ atha kho ete va bahutarā sattā ye itthikumārapaṭiggahanā⁸ appaṭiviratā॥ la॥\n\n¹ This mention and the sign of abbreviation are as before missing in S¹⁻³ which separate the texts only by a line.\n\n² S¹ has nothing more of this text.\n\n³ S³ °sayana. ⁴ missing in S¹.\n\n⁵ missing in B¹.\n\n⁶ B¹ has only ete here and further on.\n\n⁷ B¹⁻² °kumārikāpaṭi° S³ kumāra with kā erased.\n\n⁸ B¹⁻² °kumārikā.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:50:15",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 480,
+  "uso": 1
+ },
+ "473": {
+  "texto": "Samyutta-Nikāya.\n\n473\n\n## CHAPTER X. BAHUTARĀ SATTĀ.\n\n### 91. (1) Khetta.\n\n4. Evam eva kho bhikkhave appakā te sattā ye khetta-vatthupaṭiggahanā paṭiviratā|| atha kho ete va bahutarā sattā ye khettavatthupaṭiggahanā appaṭiviratā|| la||\n\n### 92. (2) Kayavikkaya.\n\n4. Evam eva kho bhikkhave appakā te sattā ye kaya-vikkayā paṭiviratā|| atha kho ete va bahutarā sattā ye kayavikkayā¹ appaṭivaratā|| la||\n\n### 93. (3) Dūteyyam.\n\n4. Evam eva kho bhikkhave appakā te sattā ye dūteyya-pahinagamanānuyogā paṭiviratā|| atha kho ete va bahutarā sattā ye dūteyyapahinagamanānuyogā appaṭiviratā|| la||\n\n### 94. (4) Tulākūṭam.\n\n4. Evam eva kho bhikkhave appakā te sattā ye tulā-kūṭa-kamsakūṭa-mānakūṭā² pativiratā|| atha kho ete va bahutarā sattā ye tulākūṭa-kamsakūṭa-mānakūṭā appaṭi-viratā|| la||\n\n### 95. (5) Ukkoṭana.\n\n4. Evam eva kho bhikkhave appakā te sattā ye ukkoṭa-navañcananikatisāviyogā² paṭiviratā|| atha kho ete va ba-hutarā sattā ye ukkoṭanavañcananikatisāviyogā² appati-visatā|| la||\n\n### 96—101. (6—11) Vadha-ālopa-sāhasakāram.\n\n4. Evam eva kho bhikkhave appakā te sattā ye che-dana-vadha-bandhana-viparāmosa-ālopa-sāhasākārā³ pati-\n\n¹ S¹⁻³ kāya°\n\n² B¹ °kuṭ° always S³ omits mānakūṭā here.\n\n³ B¹⁻² °vadhana° always S¹ °sāhasākāra.",
+  "modelo": "mistral-ocr-latest",
+  "pedido": "mistral-ocr-latest",
+  "imagen": "pdftoppm 600 dpi",
+  "fecha": "2026-11-16T10:50:18",
+  "archivo": "Samyutta Nikaya/PTS-Samyutta-Nikaya-Vol-5-Feer-1898.pdf",
+  "pagina_pdf": 482,
+  "uso": 1
+ }
+}

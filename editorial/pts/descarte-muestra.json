@@ -1,0 +1,2477 @@
+{
+ "que_es": "Muestra de pares de una palabra que la regla de descarte por forma descartaría (retroflexa↔dental, nasal ante consonante o al final, solo en el interior; las consonantes dobladas no se descartan). Jorge dice si de verdad no cambian el sentido: es la precisión de la regla. Hecho por `errata/descarte_muestra.py`.",
+ "regla_descarta": 1311,
+ "lecturas": 36723,
+ "pares_distintos": 190,
+ "fonetica_dpd": 128,
+ "niggahita_m": 19,
+ "descartados_por_diccionario": 158,
+ "conservados_por_diccionario": 12,
+ "conservados_por_varias_ediciones": 44,
+ "casos": [
+  {
+   "unidad": "DN 30",
+   "archivo": "s0103m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "gihipatirūpakā",
+   "lectura": "gihipaṭirūpakā",
+   "antes": "Bahuvividhā gihīnaṃ arahāni Paṭilabhati daharo susu kumāro Idha ca mahīpatissa kāmabhogī Gihipatirūpakā",
+   "despues": "bahū bhavanti Yadi ca jahati sabbakāmabhogaṃ",
+   "volumen": "DN III",
+   "pagina": 164,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 0,
+   "id": "gihipatirūpakā>gihipaṭirūpakā",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«gihipatirūpakā» en la VRI: 1 · «gihipaṭirūpakā» en el BJT: 1"
+  },
+  {
+   "unidad": "AN 6.54",
+   "archivo": "s0403m2.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "aranemi",
+   "lectura": "araṇemi",
+   "antes": "saggaṃ lokaṃ upapajjiṃsu Bhūtapubbaṃ brāhmaṇa dhammika mūgapakkho nāma satthā ahosi pe aranemi",
+   "despues": "nāma satthā ahosi kuddālako nāma satthā",
+   "volumen": "AN III",
+   "pagina": 371,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 1,
+   "id": "aranemi>araṇemi",
+   "dpd": "el DPD solo conoce «aranemi»",
+   "diccionarios": {
+    "CPD": "las dos",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "la de la VRI"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«aranemi» en la VRI: 3 · «araṇemi» en el BJT: 1"
+  },
+  {
+   "unidad": "MN 13",
+   "archivo": "s0201m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "gopānasivaṅkaṃ",
+   "lectura": "gopāṇasivaṅkaṃ",
+   "antes": "passeyya aparena samayena āsītikaṃ vā nāvutikaṃ vā vassasatikaṃ vā jātiyā jiṇṇaṃ gopānasivaṅkaṃ",
+   "despues": "bhoggaṃ daṇḍaparāyanaṃ pavedhamānaṃ gacchantiṃ āturaṃ gatayobbanaṃ",
+   "volumen": "MN I",
+   "pagina": 88,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 2,
+   "id": "gopānasivaṅkaṃ>gopāṇasivaṅkaṃ",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«gopānasivaṅkaṃ» en la VRI: 7 · «gopāṇasivaṅkaṃ» en el tailandés: 2"
+  },
+  {
+   "unidad": "SN 42.13",
+   "archivo": "s0304m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "lambacūḷake",
+   "lectura": "lambacūlake",
+   "antes": "maññasi gāmaṇi jānāsi tvaṃ koliyānaṃ lambacūḷake bhaṭe ti Jānāmahaṃ bhante koliyānaṃ lambacūḷake",
+   "despues": "bhaṭe ti Taṃ kiṃ maññasi gāmaṇi",
+   "volumen": "SN IV",
+   "pagina": 341,
+   "clase": "retroflexa↔dental",
+   "apariciones": 2,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 3,
+   "id": "lambacūḷake>lambacūlake",
+   "dpd": "el DPD solo conoce «lambacūḷake»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«lambacūḷake» en la VRI: 6 · «lambacūlake» en la PTS (4 nikāyas): 2"
+  },
+  {
+   "unidad": "MN 107",
+   "archivo": "s0203m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "anunnaḷā",
+   "lectura": "anunnalā",
+   "antes": "pana te kulaputtā saddhā agārasmā anagāriyaṃ pabbajitā asaṭhā amāyāvino aketabino anuddhatā anunnaḷā",
+   "despues": "acapalā amukharā avikiṇṇavācā indriyesu guttadvārā bhojane",
+   "volumen": "MN III",
+   "pagina": 6,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 4,
+   "id": "anunnaḷā>anunnalā",
+   "dpd": "el DPD solo conoce «anunnaḷā»",
+   "diccionarios": {
+    "CPD": "la de la VRI",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "ninguna",
+    "Combined": "las dos"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«anunnaḷā» en la VRI: 6 · «anunnalā» en la PTS (4 nikāyas): 3"
+  },
+  {
+   "unidad": "SN 19.14",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "maṅguliṃ",
+   "lectura": "maṅguḷiṃ",
+   "antes": "pe Tatiyaṃ Maṅgulitthisuttaṃ Idhāhaṃ āvuso gijjhakūṭā pabbatā orohanto addasaṃ itthiṃ duggandhaṃ maṅguliṃ",
+   "despues": "vehāsaṃ gacchantiṃ Tamenaṃ gijjhāpi kākāpi kulalāpi",
+   "volumen": "SN II",
+   "pagina": 260,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 5,
+   "id": "maṅguliṃ>maṅguḷiṃ",
+   "dpd": "el DPD solo conoce «maṅguliṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«maṅguliṃ» en la VRI: 2 · «maṅguḷiṃ» en el tailandés: 1"
+  },
+  {
+   "unidad": "DN 26",
+   "archivo": "s0103m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "rukkhagahanaṃ",
+   "lectura": "rukkhagahaṇam",
+   "antes": "kañci mā ca amhe koci yaṃnūna mayaṃ tiṇagahanaṃ vā vanagahanaṃ vā rukkhagahanaṃ",
+   "despues": "vā nadīviduggaṃ vā pabbatavisamaṃ vā pavisitvā",
+   "volumen": "DN III",
+   "pagina": 73,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 6,
+   "id": "rukkhagahanaṃ>rukkhagahaṇam",
+   "dpd": "el DPD solo conoce «rukkhagahanaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«rukkhagahanaṃ» en la VRI: 5 · «rukkhagahaṇam» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 82",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "susukāḷakeso",
+   "lectura": "susukālakeso",
+   "antes": "vuccati bho raṭṭhapāla jarāpārijuññaṃ Bhavaṃ kho pana raṭṭhapālo etarahi daharo yuvā susukāḷakeso",
+   "despues": "bhadrena yobbanena samannāgato paṭhamena vayasā Taṃ",
+   "volumen": "MN II",
+   "pagina": 66,
+   "clase": "retroflexa↔dental",
+   "apariciones": 2,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 7,
+   "id": "susukāḷakeso>susukālakeso",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«susukāḷakeso» en la VRI: 12 · «susukālakeso» en el BJT: 4"
+  },
+  {
+   "unidad": "MN 91",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "sabbākāraparipūrāni",
+   "lectura": "sabbākāraparipūrāṇi",
+   "antes": "kho pana tassa bhoto gotamassa pādatalesu cakkāni jātāni sahassārāni sanemikāni sanābhikāni sabbākāraparipūrāni",
+   "despues": "Āyatapaṇhi kho pana so bhavaṃ gotamo",
+   "volumen": "MN II",
+   "pagina": 136,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 8,
+   "id": "sabbākāraparipūrāni>sabbākāraparipūrāṇi",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«sabbākāraparipūrāni» en la VRI: 7 · «sabbākāraparipūrāṇi» en el BJT: 3"
+  },
+  {
+   "unidad": "SN 41.4",
+   "archivo": "s0304m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "tālacchiggaḷena",
+   "lectura": "tālacchiggalena",
+   "antes": "kho āyasmā mahako vihāraṃ pavisitvā sūcighaṭikaṃ datvā tathārūpaṃ iddhābhisaṅkhāraṃ abhisaṅkhari yathā tālacchiggaḷena",
+   "despues": "ca aggaḷantarikāya ca acci nikkhamitvā tiṇāni",
+   "volumen": "SN IV",
+   "pagina": 290,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 9,
+   "id": "tālacchiggaḷena>tālacchiggalena",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos",
+    "PTS": "ninguna",
+    "Combined": "la de la VRI"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«tālacchiggaḷena» en la VRI: 3 · «tālacchiggalena» en el BJT: 6"
+  },
+  {
+   "unidad": "SN 55.25",
+   "archivo": "s0305m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "devamanussānaṃ",
+   "lectura": "devamanussāṇam",
+   "antes": "ekacco puggalo buddhe ekantagato hoti abhippasanno itipi so bhagavā pe satthā devamanussānaṃ",
+   "despues": "buddho bhagavāti Dhamme pe saṅghe pe",
+   "volumen": "SN V",
+   "pagina": 378,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 10,
+   "id": "devamanussānaṃ>devamanussāṇam",
+   "dpd": "el DPD solo conoce «devamanussānaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«devamanussānaṃ» en la VRI: 495 · «devamanussāṇam» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 7.69",
+   "archivo": "s0403m3.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "koviḷāro",
+   "lectura": "kovilāro",
+   "antes": "nacirasseva dāni sabbaphāliphullo bhavissatī ti Yasmiṃ bhikkhave samaye devānaṃ tāvatiṃsānaṃ pāricchattako koviḷāro",
+   "despues": "sabbaphāliphullo hoti attamanā bhikkhave devā tāvatiṃsā",
+   "volumen": "AN IV",
+   "pagina": 118,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 11,
+   "id": "koviḷāro>kovilāro",
+   "dpd": "el DPD solo conoce «koviḷāro»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "la de la VRI",
+    "PTS": "la de la VRI",
+    "Combined": "las dos"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«koviḷāro» en la VRI: 62 · «kovilāro» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 12",
+   "archivo": "s0201m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "nimantanaṃ",
+   "lectura": "nimantaṇaṃ",
+   "antes": "homi muttācāro hatthāpalekhano na ehibhaddantiko na tiṭṭhabhaddantiko nābhihaṭaṃ na uddissakataṃ na nimantanaṃ",
+   "despues": "sādiyāmi So na kumbhimukhā paṭiggaṇhāmi na",
+   "volumen": "MN I",
+   "pagina": 77,
+   "clase": "retroflexa↔dental",
+   "apariciones": 5,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 12,
+   "id": "nimantanaṃ>nimantaṇaṃ",
+   "dpd": "el DPD solo conoce «nimantanaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "la de la VRI"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«nimantanaṃ» en la VRI: 88 · «nimantaṇaṃ» en la PTS (4 nikāyas): 5"
+  },
+  {
+   "unidad": "SN 10.5",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "kukkuḷaṃ",
+   "lectura": "kukkulaṃ",
+   "antes": "vāpi putta rodanti puna jīvaṃ mato hi so Kukkuḷā ubbhato tāta kukkuḷaṃ",
+   "despues": "patitumicchasi Narakā ubbhato tāta narakaṃ patitumicchasi",
+   "volumen": "SN I",
+   "pagina": 209,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 13,
+   "id": "kukkuḷaṃ>kukkulaṃ",
+   "dpd": "variante de manuscrito que registra el DPD",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«kukkuḷaṃ» en la VRI: 13 · «kukkulaṃ» en el tailandés: 2"
+  },
+  {
+   "unidad": "AN 4.211",
+   "archivo": "s0402m3.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "parisasobhano",
+   "lectura": "parisasobhaṇo",
+   "antes": "kalyāṇadhammo parisasobhano bhikkhunī bhikkhave sīlavatī kalyāṇadhammā parisasobhanā upāsako bhikkhave sīlavā kalyāṇadhammo parisasobhano",
+   "despues": "upāsikā bhikkhave sīlavatī kalyāṇadhammā parisasobhanā Ime",
+   "volumen": "AN II",
+   "pagina": 226,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 14,
+   "id": "parisasobhano>parisasobhaṇo",
+   "dpd": "el DPD solo conoce «parisasobhano»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«parisasobhano» en la VRI: 4 · «parisasobhaṇo» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 22.80",
+   "archivo": "s0303m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "piṇḍapātapaṭikkanto",
+   "lectura": "piṇḍapātapatikkanto",
+   "antes": "paṇāmetvā pubbaṇhasamayaṃ nivāsetvā pattacīvaramādāya kapilavatthuṃ piṇḍāya pāvisi Kapilavatthusmiṃ piṇḍāya caritvā pacchābhattaṃ piṇḍapātapaṭikkanto",
+   "despues": "yena mahāvanaṃ tenupasaṅkami divāvihārāya Mahāvanaṃ ajjhogāhetvā",
+   "volumen": "SN III",
+   "pagina": 91,
+   "clase": "retroflexa↔dental",
+   "apariciones": 2,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 15,
+   "id": "piṇḍapātapaṭikkanto>piṇḍapātapatikkanto",
+   "dpd": "el DPD solo conoce «piṇḍapātapaṭikkanto»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«piṇḍapātapaṭikkanto» en la VRI: 123 · «piṇḍapātapatikkanto» en la PTS (4 nikāyas): 4"
+  },
+  {
+   "unidad": "AN 3.58",
+   "archivo": "s0402m2.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "pahīnajātimaraṇo",
+   "lectura": "pahīṇajātimaraṇo",
+   "antes": "caṇḍālapukkuse Yāsu kāsuci etāsu danto jāyati subbato Dhammaṭṭho sīlasampanno saccavādī hirīmano Pahīnajātimaraṇo",
+   "despues": "brahmacariyassa kevalī Pannabhāro visaṃyutto katakicco anāsavo",
+   "volumen": "AN I",
+   "pagina": 162,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 16,
+   "id": "pahīnajātimaraṇo>pahīṇajātimaraṇo",
+   "dpd": "el DPD solo conoce «pahīnajātimaraṇo»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«pahīnajātimaraṇo» en la VRI: 10 · «pahīṇajātimaraṇo» en el BJT: 1"
+  },
+  {
+   "unidad": "SN 36.7",
+   "archivo": "s0304m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "saṅghāṭipattacīvaradhāraṇe",
+   "lectura": "saṅghātipattacīvaradhāraṇe",
+   "antes": "paṭikkante sampajānakārī hoti ālokite vilokite sampajānakārī hoti samiñjite pasārite sampajānakārī hoti saṅghāṭipattacīvaradhāraṇe",
+   "despues": "sampajānakārī hoti asite pīte khāyite sāyite",
+   "volumen": "SN IV",
+   "pagina": 211,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 17,
+   "id": "saṅghāṭipattacīvaradhāraṇe>saṅghātipattacīvaradhāraṇe",
+   "dpd": "el DPD solo conoce «saṅghāṭipattacīvaradhāraṇe»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«saṅghāṭipattacīvaradhāraṇe» en la VRI: 30 · «saṅghātipattacīvaradhāraṇe» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "DN 24",
+   "archivo": "s0103m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "pariṇatoti",
+   "lectura": "parinatoti",
+   "antes": "ca Taṃ kissa hetu Ahañhi pubbe nāhosiṃ somhi etarahi ahutvā santatāya pariṇatoti",
+   "despues": "Evaṃvihitakaṃ no tumhe āyasmanto adhiccasamuppannaṃ ācariyakaṃ",
+   "volumen": "DN III",
+   "pagina": 34,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 18,
+   "id": "pariṇatoti>parinatoti",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "las dos"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«pariṇatoti» en la VRI: 4 · «parinatoti» en el tailandés: 1"
+  },
+  {
+   "unidad": "MN 72",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "mahāsālarukkho",
+   "lectura": "mahāsāḷarukkho",
+   "antes": "paribbājako bhagavantaṃ etadavoca seyyathāpi bho gotama gāmassa vā nigamassa vā avidūre mahāsālarukkho",
+   "despues": "Tassa aniccatā sākhāpalāsā palujjeyyuṃ tacapapaṭikā palujjeyyuṃ",
+   "volumen": "MN I",
+   "pagina": 488,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 19,
+   "id": "mahāsālarukkho>mahāsāḷarukkho",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«mahāsālarukkho» en la VRI: 1 · «mahāsāḷarukkho» en el BJT: 1"
+  },
+  {
+   "unidad": "SN 14.31",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "chandarāgappahānaṃ",
+   "lectura": "chandarāgappahāṇaṃ",
+   "antes": "yaṃ pathavīdhātu aniccā dukkhā vipariṇāmadhammā ayaṃ pathavīdhātuyā ādīnavo yo pathavīdhātuyā chandarāgavinayo chandarāgappahānaṃ",
+   "despues": "idaṃ pathavīdhātuyā nissaraṇaṃ Yaṃ āpodhātuṃ paṭicca",
+   "volumen": "SN II",
+   "pagina": 170,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 20,
+   "id": "chandarāgappahānaṃ>chandarāgappahāṇaṃ",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«chandarāgappahānaṃ» en la VRI: 56 · «chandarāgappahāṇaṃ» en el BJT: 2"
+  },
+  {
+   "unidad": "SN 6.15",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "parinibbānasamaye",
+   "lectura": "parinibbāṇasamaye",
+   "antes": "Parinibbānasuttaṃ Ekaṃ samayaṃ bhagavā kusinārāyaṃ viharati upavattane mallānaṃ sālavane antarena yamakasālānaṃ parinibbānasamaye",
+   "despues": "Atha kho bhagavā bhikkhū āmantesi handa",
+   "volumen": "SN I",
+   "pagina": 157,
+   "clase": "retroflexa↔dental",
+   "apariciones": 2,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 21,
+   "id": "parinibbānasamaye>parinibbāṇasamaye",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«parinibbānasamaye» en la VRI: 20 · «parinibbāṇasamaye» en el BJT: 2"
+  },
+  {
+   "unidad": "DN 31",
+   "archivo": "s0103m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "mittapatirūpakā",
+   "lectura": "mittapaṭirūpakā",
+   "antes": "Karaṃ purisakiccāni so sukhaṃ na vihāyatī ti Mittapatirūpakā Cattārome gahapatiputta amittā mittapatirūpakā",
+   "despues": "veditabbā Aññadatthuharo amitto mittapatirūpako veditabbo vacīparamo",
+   "volumen": "DN III",
+   "pagina": 185,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 22,
+   "id": "mittapatirūpakā>mittapaṭirūpakā",
+   "dpd": "variante de manuscrito que registra el DPD",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«mittapatirūpakā» en la VRI: 4 · «mittapaṭirūpakā» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 5.126",
+   "archivo": "s0403m1.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "pariṇatabhojī",
+   "lectura": "parinatabhojī",
+   "antes": "Pañcime bhikkhave dhammā āyussā Katame pañca Sappāyakārī hoti sappāye mattaṃ jānāti pariṇatabhojī",
+   "despues": "ca hoti sīlavā ca kalyāṇamitto ca",
+   "volumen": "AN III",
+   "pagina": 145,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 23,
+   "id": "pariṇatabhojī>parinatabhojī",
+   "dpd": "el DPD solo conoce «pariṇatabhojī»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«pariṇatabhojī» en la VRI: 2 · «parinatabhojī» en el BJT: 2"
+  },
+  {
+   "unidad": "SN 46.2",
+   "archivo": "s0305m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "kaṇhasukkasappaṭibhāgā",
+   "lectura": "kaṇhasukkasappatibhāgā",
+   "antes": "dhammavicayasambojjhaṅgassa bhāvanāya pāripūriyā Atthi bhikkhave kusalākusalā dhammā sāvajjānavajjā dhammā hīnapaṇītā dhammā kaṇhasukkasappaṭibhāgā",
+   "despues": "dhammā Tattha yonisomanasikārabahulīkāro ayamāhāro anuppannassa vā",
+   "volumen": "SN V",
+   "pagina": 66,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 24,
+   "id": "kaṇhasukkasappaṭibhāgā>kaṇhasukkasappatibhāgā",
+   "dpd": "el DPD solo conoce «kaṇhasukkasappaṭibhāgā»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«kaṇhasukkasappaṭibhāgā» en la VRI: 35 · «kaṇhasukkasappatibhāgā» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 4.200",
+   "archivo": "s0402m3.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "viññāṇavantaṃ",
+   "lectura": "viññānavantaṃ",
+   "antes": "vā saṅkhāre na saṅkhāresu vā attānaṃ na viññāṇaṃ attato samanupassati na viññāṇavantaṃ",
+   "despues": "vā attānaṃ na attani vā viññāṇaṃ",
+   "volumen": "AN II",
+   "pagina": 215,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 25,
+   "id": "viññāṇavantaṃ>viññānavantaṃ",
+   "dpd": "el DPD solo conoce «viññāṇavantaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«viññāṇavantaṃ» en la VRI: 57 · «viññānavantaṃ» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 15.2",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "mattikāguḷikaṃ",
+   "lectura": "mattikāgulikaṃ",
+   "antes": "sattānaṃ taṇhāsaṃyojanānaṃ sandhāvataṃ saṃsarataṃ Seyyathāpi bhikkhave puriso imaṃ mahāpathaviṃ kolaṭṭhimattaṃ kolaṭṭhimattaṃ mattikāguḷikaṃ",
+   "despues": "karitvā nikkhipeyya ayaṃ me pitā tassa",
+   "volumen": "SN II",
+   "pagina": 179,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 26,
+   "id": "mattikāguḷikaṃ>mattikāgulikaṃ",
+   "dpd": "el DPD solo conoce «mattikāguḷikaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«mattikāguḷikaṃ» en la VRI: 1 · «mattikāgulikaṃ» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 5.126",
+   "archivo": "s0403m1.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "apariṇatabhojī",
+   "lectura": "aparinatabhojī",
+   "antes": "bhikkhave dhammā anāyussā Katame pañca Asappāyakārī hoti sappāye mattaṃ na jānāti apariṇatabhojī",
+   "despues": "ca hoti dussīlo ca pāpamitto ca",
+   "volumen": "AN III",
+   "pagina": 145,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 27,
+   "id": "apariṇatabhojī>aparinatabhojī",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«apariṇatabhojī» en la VRI: 2 · «aparinatabhojī» en el BJT: 2"
+  },
+  {
+   "unidad": "MN 38",
+   "archivo": "s0201m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "khaṇasi",
+   "lectura": "khanasi",
+   "antes": "Atha ca pana tvaṃ moghapurisa attanā duggahitena amhe ceva abbhācikkhasi attānañca khaṇasi",
+   "despues": "bahuñca apuññaṃ pasavasi Tañhi te moghapurisa",
+   "volumen": "MN I",
+   "pagina": 258,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 28,
+   "id": "khaṇasi>khanasi",
+   "dpd": "variante de manuscrito que registra el DPD",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "las dos, y una cita la otra",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«khaṇasi» en la VRI: 16 · «khanasi» en el tailandés: 9"
+  },
+  {
+   "unidad": "MN 49",
+   "archivo": "s0201m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "brahmanimantanikaṃteva",
+   "lectura": "brahmanimantaṇikanteva",
+   "antes": "Iti hidaṃ mārassa ca anālapanatāya brahmuno ca abhinimantanatāya tasmā imassa veyyākaraṇassa brahmanimantanikaṃteva",
+   "despues": "adhivacana nti Brahmanimantanikasuttaṃ niṭṭhitaṃ navamaṃ Māratajjanīyasuttaṃ",
+   "volumen": "MN I",
+   "pagina": 331,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 29,
+   "id": "brahmanimantanikaṃteva>brahmanimantaṇikanteva",
+   "dpd": "el DPD solo conoce «brahmanimantanikaṃteva»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«brahmanimantanikaṃteva» en la VRI: 1 · «brahmanimantaṇikanteva» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 8.45",
+   "archivo": "s0404m1.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "āyuppamāṇaṃ",
+   "lectura": "āyuppamānaṃ",
+   "antes": "Tena māsena dvādasamāsiyo saṃvaccharo Tena saṃvaccharena dibbāni pañca vassasatāni cātumahārājikānaṃ devānaṃ āyuppamāṇaṃ",
+   "despues": "Ṭhānaṃ kho panetaṃ bojjhe vijjati yaṃ",
+   "volumen": "AN IV",
+   "pagina": 261,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 30,
+   "id": "āyuppamāṇaṃ>āyuppamānaṃ",
+   "dpd": "el DPD solo conoce «āyuppamāṇaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«āyuppamāṇaṃ» en la VRI: 200 · «āyuppamānaṃ» en la PTS (4 nikāyas): 2"
+  },
+  {
+   "unidad": "SN 20.8",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "mudutalunahatthapādā",
+   "lectura": "mudutaḷuṇahatthapādā",
+   "antes": "na labhati otāraṃ na labhati ārammaṇaṃ Bhavissanti bhikkhave anāgatamaddhānaṃ licchavī sukhumālā mudutalunahatthapādā",
+   "despues": "te mudukāsu seyyāsu tūlabimbohanāsu yāvasūriyuggamanā seyyaṃ",
+   "volumen": "SN II",
+   "pagina": 268,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 31,
+   "id": "mudutalunahatthapādā>mudutaḷuṇahatthapādā",
+   "dpd": "el DPD solo conoce «mudutalunahatthapādā»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«mudutalunahatthapādā» en la VRI: 2 · «mudutaḷuṇahatthapādā» en el BJT: 1"
+  },
+  {
+   "unidad": "SN 3.25",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "rājakaraṇīyāni",
+   "lectura": "rājakaraṇīyāṇi",
+   "antes": "bhante raññaṃ khattiyānaṃ muddhāvasittānaṃ issariyamadamattānaṃ kāmagedhapariyuṭṭhitānaṃ janapadatthāvariyappattānaṃ mahantaṃ pathavimaṇḍalaṃ abhivijiya ajjhāvasantānaṃ rājakaraṇīyāni",
+   "despues": "bhavanti tesu khvāhaṃ etarahi ussukkamāpanno ti",
+   "volumen": "SN I",
+   "pagina": 100,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 32,
+   "id": "rājakaraṇīyāni>rājakaraṇīyāṇi",
+   "dpd": "el DPD solo conoce «rājakaraṇīyāni»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«rājakaraṇīyāni» en la VRI: 1 · «rājakaraṇīyāṇi» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 3.116",
+   "archivo": "s0402m2.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "anunnaḷo",
+   "lectura": "anunnalo",
+   "antes": "Katamo ca bhikkhave puggalo duppameyyo Idha bhikkhave ekacco puggalo anuddhato hoti anunnaḷo",
+   "despues": "acapalo amukharo avikiṇṇavāco upaṭṭhitassati sampajāno samāhito",
+   "volumen": "AN I",
+   "pagina": 266,
+   "clase": "retroflexa↔dental",
+   "apariciones": 2,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 33,
+   "id": "anunnaḷo>anunnalo",
+   "dpd": "OTRO LEMA en el DPD: puede cambiar el sentido",
+   "diccionarios": {
+    "CPD": "la de la VRI",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "ninguna",
+    "Combined": "las dos"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«anunnaḷo» en la VRI: 6 · «anunnalo» en el BJT: 3"
+  },
+  {
+   "unidad": "AN 5.58",
+   "archivo": "s0403m1.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "paheṇakāni",
+   "lectura": "pahenakāni",
+   "antes": "vajjī ti Ime bhante licchavikumārakā caṇḍā pharusā apānubhā Yānipi tāni kulesu paheṇakāni",
+   "despues": "pahīyanti ucchūti vā badarāti vā pūvāti",
+   "volumen": "AN III",
+   "pagina": 76,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 34,
+   "id": "paheṇakāni>pahenakāni",
+   "dpd": "variante de manuscrito que registra el DPD",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "las dos"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«paheṇakāni» en la VRI: 1 · «pahenakāni» en el BJT: 1"
+  },
+  {
+   "unidad": "MN 54",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "pisuṇā",
+   "lectura": "pisunā",
+   "antes": "pahātabbo ti iti yantaṃ vuttaṃ idametaṃ paṭicca vuttaṃ Apisuṇaṃ vācaṃ nissāya pisuṇā",
+   "despues": "vācā pahātabbā ti iti kho panetaṃ",
+   "volumen": "MN I",
+   "pagina": 362,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 35,
+   "id": "pisuṇā>pisunā",
+   "dpd": "el DPD solo conoce «pisuṇā»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«pisuṇā» en la VRI: 78 · «pisunā» en el BJT: 23"
+  },
+  {
+   "unidad": "SN 2.7",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "nibbānapattiyā",
+   "lectura": "nibbāṇapattiyā",
+   "antes": "jhānamabujjhi buddho paṭilīnanisabho munī ti Sambādhe vāpi vindanti pañcālacaṇḍāti bhagavā Dhammaṃ nibbānapattiyā",
+   "despues": "Ye satiṃ paccalatthaṃsu Sammā te susamāhitā",
+   "volumen": "SN I",
+   "pagina": 48,
+   "clase": "retroflexa↔dental",
+   "apariciones": 3,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 36,
+   "id": "nibbānapattiyā>nibbāṇapattiyā",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«nibbānapattiyā» en la VRI: 27 · «nibbāṇapattiyā» en el BJT: 4"
+  },
+  {
+   "unidad": "SN 46.55",
+   "archivo": "s0305m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "vāterito",
+   "lectura": "vāteriṭo",
+   "antes": "ubhayatthampi dīgharattaṃ asajjhāyakatāpi mantā paṭibhanti pageva sajjhāyakatā Seyyathāpi brāhmaṇa udapatto na vāterito",
+   "despues": "na calito na bhanto na ūmijāto",
+   "volumen": "SN V",
+   "pagina": 125,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 37,
+   "id": "vāterito>vāteriṭo",
+   "dpd": "el DPD solo conoce «vāterito»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«vāterito» en la VRI: 5 · «vāteriṭo» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 4.78",
+   "archivo": "s0402m3.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "dakkhiṇā",
+   "lectura": "dakkhinā",
+   "antes": "dāyako hoti dussīlo pāpadhammo paṭiggāhakāpi honti dussīlā pāpadhammā Evaṃ kho bhikkhave dakkhiṇā",
+   "despues": "neva dāyakato visujjhati no paṭiggāhakato Kathañca",
+   "volumen": "AN II",
+   "pagina": 81,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 38,
+   "id": "dakkhiṇā>dakkhinā",
+   "dpd": "el DPD solo conoce «dakkhiṇā»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "la de la VRI",
+    "PTS": "la de la VRI",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«dakkhiṇā» en la VRI: 297 · «dakkhinā» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 81",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "muggapaṭibhastāni",
+   "lectura": "muggapatibhastāni",
+   "antes": "taṃ kājena āharitvā bhājanaṃ karitvā evamāha ettha yo icchati taṇḍulapaṭibhastāni vā muggapaṭibhastāni",
+   "despues": "vā kaḷāyapaṭibhastāni vā nikkhipitvā yaṃ icchati",
+   "volumen": "MN II",
+   "pagina": 51,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 39,
+   "id": "muggapaṭibhastāni>muggapatibhastāni",
+   "dpd": "el DPD solo conoce «muggapaṭibhastāni»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«muggapaṭibhastāni» en la VRI: 1 · «muggapatibhastāni» en el tailandés: 1"
+  },
+  {
+   "unidad": "SN 14.16",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "kheḷena",
+   "lectura": "khelena",
+   "antes": "Seyyathāpi bhikkhave gūtho gūthena saṃsandati sameti muttaṃ muttena saṃsandati sameti kheḷo kheḷena",
+   "despues": "saṃsandati sameti pubbo pubbena saṃsandati sameti",
+   "volumen": "SN II",
+   "pagina": 157,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 40,
+   "id": "kheḷena>khelena",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "la de la VRI",
+    "PTS": "la de la VRI, y una cita la otra",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«kheḷena» en la VRI: 25 · «khelena» en el BJT: 1"
+  },
+  {
+   "unidad": "SN 45.8",
+   "archivo": "s0305m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "vitakkavicārānaṃ",
+   "lectura": "vitakkavicārāṇaṃ",
+   "antes": "vivicca akusalehi dhammehi savitakkaṃ savicāraṃ vivekajaṃ pītisukhaṃ paṭhamaṃ jhānaṃ upasampajja viharati Vitakkavicārānaṃ",
+   "despues": "vūpasamā ajjhattaṃ sampasādanaṃ cetaso ekodibhāvaṃ avitakkaṃ",
+   "volumen": "SN V",
+   "pagina": 10,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 41,
+   "id": "vitakkavicārānaṃ>vitakkavicārāṇaṃ",
+   "dpd": "el DPD solo conoce «vitakkavicārānaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«vitakkavicārānaṃ» en la VRI: 313 · «vitakkavicārāṇaṃ» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 12.70",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "dhammaṭṭhitiñāṇaṃ",
+   "lectura": "dhammaṭṭhitiñānaṃ",
+   "antes": "nti Ājāneyyāsi vā tvaṃ susima na vā tvaṃ ājāneyyāsi atha kho dhammaṭṭhitiñāṇaṃ",
+   "despues": "pubbe pacchā nibbāne ñāṇaṃ Taṃ kiṃ",
+   "volumen": "SN II",
+   "pagina": 124,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 42,
+   "id": "dhammaṭṭhitiñāṇaṃ>dhammaṭṭhitiñānaṃ",
+   "dpd": "el DPD solo conoce «dhammaṭṭhitiñāṇaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«dhammaṭṭhitiñāṇaṃ» en la VRI: 63 · «dhammaṭṭhitiñānaṃ» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 12.55",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "usīranāḷimattānipi",
+   "lectura": "usīraṇāḷimattānipi",
+   "antes": "taṃ rukkhaṃ mūle chindeyya mūlaṃ chinditvā palikhaṇeyya palikhaṇitvā mūlāni uddhareyya antamaso usīranāḷimattānipi",
+   "despues": "So taṃ rukkhaṃ khaṇḍākhaṇḍikaṃ chindeyya khaṇḍākhaṇḍikaṃ",
+   "volumen": "SN II",
+   "pagina": 88,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 43,
+   "id": "usīranāḷimattānipi>usīraṇāḷimattānipi",
+   "dpd": "el DPD solo conoce «usīranāḷimattānipi»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«usīranāḷimattānipi» en la VRI: 5 · «usīraṇāḷimattānipi» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 8.9",
+   "archivo": "s0404m1.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "kakkhaḷaṃ",
+   "lectura": "kakkhalaṃ",
+   "antes": "kuṭhāripāsena ākoṭeyya tattha yāni tāni rukkhāni daḷhāni sāravantāni tāni kuṭhāripāsena ākoṭitāni kakkhaḷaṃ",
+   "despues": "paṭinadanti yāni pana tāni rukkhāni antopūtīni",
+   "volumen": "AN IV",
+   "pagina": 171,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 44,
+   "id": "kakkhaḷaṃ>kakkhalaṃ",
+   "dpd": "variante de manuscrito que registra el DPD",
+   "diccionarios": {
+    "CPD": "la de la VRI",
+    "DOP": "la de la VRI",
+    "PTS": "la de la VRI",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«kakkhaḷaṃ» en la VRI: 62 · «kakkhalaṃ» en el BJT: 7"
+  },
+  {
+   "unidad": "SN 22.3",
+   "archivo": "s0303m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "māgaṇḍiyapañhe",
+   "lectura": "māgandiyapañhe",
+   "antes": "janena kattā hoti Iti kho gahapati yaṃ taṃ vuttaṃ bhagavatā aṭṭhakavaggiye māgaṇḍiyapañhe",
+   "despues": "Okaṃ pahāya aniketasārī Gāme akubbaṃ munisanthavāni",
+   "volumen": "SN III",
+   "pagina": 12,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 45,
+   "id": "māgaṇḍiyapañhe>māgandiyapañhe",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«māgaṇḍiyapañhe» en la VRI: 4 · «māgandiyapañhe» en el BJT: 2"
+  },
+  {
+   "unidad": "AN 8.19",
+   "archivo": "s0404m1.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "naḷerupucimandamūle",
+   "lectura": "naḷerupucimaṇḍamūle",
+   "antes": "phassena baddhā ti Aṭṭhamaṃ Pahārādasuttaṃ Ekaṃ samayaṃ bhagavā verañjāyaṃ vi harati naḷerupucimandamūle",
+   "despues": "Atha kho pahārādo asurindo yena bhagavā",
+   "volumen": "AN IV",
+   "pagina": 197,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 46,
+   "id": "naḷerupucimandamūle>naḷerupucimaṇḍamūle",
+   "dpd": "el DPD solo conoce «naḷerupucimandamūle»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«naḷerupucimandamūle» en la VRI: 6 · «naḷerupucimaṇḍamūle» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "AN 4.198",
+   "archivo": "s0402m3.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "ghānena",
+   "lectura": "ghāṇena",
+   "antes": "tassa saṃvarāya paṭipajjati rakkhati cakkhundriyaṃ cakkhundriye saṃvaraṃ āpajjati Sotena saddaṃ sutvā ghānena",
+   "despues": "gandhaṃ ghāyitvā jivhāya rasaṃ sāyitvā kāyena",
+   "volumen": "AN II",
+   "pagina": 210,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 47,
+   "id": "ghānena>ghāṇena",
+   "dpd": "el DPD solo conoce «ghānena»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "las dos"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«ghānena» en la VRI: 133 · «ghāṇena» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 36",
+   "archivo": "s0201m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "uṇṇatāvanato",
+   "lectura": "uṇṇatāvaṇato",
+   "antes": "evamevassu me ānisadaṃ hoti tāyevappāhāratāya Seyyathāpi nāma vaṭṭanāvaḷī evamevassu me piṭṭhikaṇṭako uṇṇatāvanato",
+   "despues": "hoti tāyevappāhāratāya Seyyathāpi nāma jarasālāya gopāṇasiyo",
+   "volumen": "MN I",
+   "pagina": 245,
+   "clase": "retroflexa↔dental",
+   "apariciones": 3,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 48,
+   "id": "uṇṇatāvanato>uṇṇatāvaṇato",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«uṇṇatāvanato» en la VRI: 3 · «uṇṇatāvaṇato» en el tailandés: 3"
+  },
+  {
+   "unidad": "SN 14.32",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "nissaraṇapariyesanaṃ",
+   "lectura": "nissaraṇapariyesaṇaṃ",
+   "antes": "ādīnavo tadajjhagamaṃ yāvatā pathavīdhātuyā ādīnavo paññāya me so sudiṭṭho Pathavīdhātuyāhaṃ bhikkhave nissaraṇapariyesanaṃ",
+   "despues": "acariṃ yaṃ pathavīdhātuyā nissaraṇaṃ tadajjhagamaṃ yāvatā",
+   "volumen": "SN II",
+   "pagina": 171,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 49,
+   "id": "nissaraṇapariyesanaṃ>nissaraṇapariyesaṇaṃ",
+   "dpd": "el DPD solo conoce «nissaraṇapariyesanaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«nissaraṇapariyesanaṃ» en la VRI: 10 · «nissaraṇapariyesaṇaṃ» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 139",
+   "archivo": "s0203m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "khīṇavādo",
+   "lectura": "khīnavādo",
+   "antes": "saupāyāso sapariḷāho micchāpaṭipadā Tasmā eso dhammo saraṇo Tatra bhikkhave yvāyaṃ sammukhā khīṇavādo",
+   "despues": "bhūto taccho anatthasaṃhito sadukkho eso dhammo",
+   "volumen": "MN III",
+   "pagina": 236,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 50,
+   "id": "khīṇavādo>khīnavādo",
+   "dpd": "el DPD solo conoce «khīṇavādo»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«khīṇavādo» en la VRI: 4 · «khīnavādo» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 1.3",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "maraṇe",
+   "lectura": "marane",
+   "antes": "imaṃ gāthaṃ abhāsi Upanīyati jīvitamappamāyu Jarūpanītassa na santi tāṇā Etaṃ bhayaṃ maraṇe",
+   "despues": "pekkhamāno Puññāni kayirātha sukhāvahānī ti Upanīyati",
+   "volumen": "SN I",
+   "pagina": 2,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 51,
+   "id": "maraṇe>marane",
+   "dpd": "el DPD solo conoce «maraṇe»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "la de la VRI",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«maraṇe» en la VRI: 112 · «marane» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 61",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "paccavekkhaṇattho",
+   "lectura": "paccavekkhanattho",
+   "antes": "evañhi te rāhula sikkhitabbaṃ Taṃ kiṃ maññasi rāhula kimatthiyo ādāso ti Paccavekkhaṇattho",
+   "despues": "bhante ti Evameva kho rāhula paccavekkhitvā",
+   "volumen": "MN I",
+   "pagina": 415,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 52,
+   "id": "paccavekkhaṇattho>paccavekkhanattho",
+   "dpd": "el DPD solo conoce «paccavekkhaṇattho»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«paccavekkhaṇattho» en la VRI: 1 · «paccavekkhanattho» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "DN 5",
+   "archivo": "s0101m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "thūṇūpanītāni",
+   "lectura": "thūnūpanītāni",
+   "antes": "ca vacchatarasatāni satta ca vacchatarīsatāni satta ca ajasatāni satta ca urabbhasatāni thūṇūpanītāni",
+   "despues": "honti yaññatthāya Assosuṃ kho khāṇumatakā brāhmaṇagahapatikā",
+   "volumen": "DN I",
+   "pagina": 127,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 53,
+   "id": "thūṇūpanītāni>thūnūpanītāni",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«thūṇūpanītāni» en la VRI: 9 · «thūnūpanītāni» en el tailandés: 1"
+  },
+  {
+   "unidad": "MN 54",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "goghātakasūnaṃ",
+   "lectura": "goghātakasūṇaṃ",
+   "antes": "potaliyo gahapati bhagavato paccassosi Bhagavā etadavoca Kāmādīnavakathā Seyyathāpi gahapati kukkuro jighacchādubbalyapareto goghātakasūnaṃ",
+   "despues": "paccupaṭṭhito assa Tamenaṃ dakkho goghātako vā",
+   "volumen": "MN I",
+   "pagina": 364,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 54,
+   "id": "goghātakasūnaṃ>goghātakasūṇaṃ",
+   "dpd": "el DPD solo conoce «goghātakasūnaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«goghātakasūnaṃ» en la VRI: 2 · «goghātakasūṇaṃ» en el BJT: 1"
+  },
+  {
+   "unidad": "AN 4.103",
+   "archivo": "s0402m3.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "saṅghāṭipattacīvaradhāraṇaṃ",
+   "lectura": "saṅghātipattacīvaradhāraṇaṃ",
+   "antes": "bhikkhave ekaccassa puggalassa pāsādikaṃ hoti abhikkantaṃ paṭikkantaṃ ālokitaṃ vilokitaṃ samiñjitaṃ pasāritaṃ saṅghāṭipattacīvaradhāraṇaṃ",
+   "despues": "So idaṃ dukkha nti yathābhūtaṃ nappajānāti",
+   "volumen": "AN II",
+   "pagina": 104,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 55,
+   "id": "saṅghāṭipattacīvaradhāraṇaṃ>saṅghātipattacīvaradhāraṇaṃ",
+   "dpd": "el DPD solo conoce «saṅghāṭipattacīvaradhāraṇaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«saṅghāṭipattacīvaradhāraṇaṃ» en la VRI: 28 · «saṅghātipattacīvaradhāraṇaṃ» en la PTS (4 nikāyas): 6"
+  },
+  {
+   "unidad": "SN 35.13",
+   "archivo": "s0304m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "sassamaṇabrāhmaṇiyā",
+   "lectura": "sassamaṇabrāhmaniyā",
+   "antes": "ādīnavato nissaraṇañca nissaraṇato yathābhūtaṃ abbhaññāsiṃ athāhaṃ bhikkhave sadevake loke samārake sabrahmake sassamaṇabrāhmaṇiyā",
+   "despues": "pajāya sadevamanussāya anuttaraṃ sammāsambodhiṃ abhisambuddho ti",
+   "volumen": "SN IV",
+   "pagina": 7,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 56,
+   "id": "sassamaṇabrāhmaṇiyā>sassamaṇabrāhmaniyā",
+   "dpd": "el DPD solo conoce «sassamaṇabrāhmaṇiyā»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«sassamaṇabrāhmaṇiyā» en la VRI: 124 · «sassamaṇabrāhmaniyā» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 42.13",
+   "archivo": "s0304m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "bhaṇato",
+   "lectura": "bhanato",
+   "antes": "sandhiṃ chindato nillopaṃ harato ekāgārikaṃ karoto paripanthe tiṭṭhato paradāraṃ gacchato musā bhaṇato",
+   "despues": "karoto karīyati pāpaṃ Khurapariyantena cepi cakkena",
+   "volumen": "SN IV",
+   "pagina": 358,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 57,
+   "id": "bhaṇato>bhanato",
+   "dpd": "el DPD solo conoce «bhaṇato»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«bhaṇato» en la VRI: 50 · «bhanato» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 4.6",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "kaṃsapāti",
+   "lectura": "kaṃsapāṭi",
+   "antes": "Seyyathāpi nāma mahantaṃ soṇḍikākiḷañjaṃ evamassa phaṇo hoti Seyyathāpi nāma mahatī kosalikā kaṃsapāti",
+   "despues": "evamassa akkhīni bhavanti Seyyathāpi nāma deve",
+   "volumen": "SN I",
+   "pagina": 106,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 58,
+   "id": "kaṃsapāti>kaṃsapāṭi",
+   "dpd": "el DPD solo conoce «kaṃsapāti»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«kaṃsapāti» en la VRI: 12 · «kaṃsapāṭi» en el tailandés: 1"
+  },
+  {
+   "unidad": "AN 9.20",
+   "archivo": "s0404m2.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "suvaṇṇapātisahassāni",
+   "lectura": "suvaṇṇapāṭisahassāni",
+   "antes": "gahapati velāmo nāma brāhmaṇo ahosi So evarūpaṃ dānaṃ adāsi mahādānaṃ Caturāsīti suvaṇṇapātisahassāni",
+   "despues": "adāsi rūpiyapūrāni caturāsīti rūpiyapātisahassāni adāsi suvaṇṇapūrāni",
+   "volumen": "AN IV",
+   "pagina": 393,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 59,
+   "id": "suvaṇṇapātisahassāni>suvaṇṇapāṭisahassāni",
+   "dpd": "el DPD solo conoce «suvaṇṇapātisahassāni»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«suvaṇṇapātisahassāni» en la VRI: 2 · «suvaṇṇapāṭisahassāni» en el tailandés: 1"
+  },
+  {
+   "unidad": "DN 14",
+   "archivo": "s0102m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "mudutalunahatthapādo",
+   "lectura": "mudutaḷuṇahatthapādo",
+   "antes": "deva kumāro āyatapaṇhī pe Ayañhi deva kumāro dīghaṅgulī Ayañhi deva kumāro mudutalunahatthapādo",
+   "despues": "Ayañhi deva kumāro jālahatthapādo Ayañhi deva",
+   "volumen": "DN II",
+   "pagina": 17,
+   "clase": "retroflexa↔dental",
+   "apariciones": 3,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 60,
+   "id": "mudutalunahatthapādo>mudutaḷuṇahatthapādo",
+   "dpd": "el DPD solo conoce «mudutalunahatthapādo»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«mudutalunahatthapādo» en la VRI: 6 · «mudutaḷuṇahatthapādo» en el BJT: 3"
+  },
+  {
+   "unidad": "SN 3.3",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "parikkhīṇabhavasaṃyojanā",
+   "lectura": "parikkhīnabhavasaṃyojanā",
+   "antes": "jarāmaraṇā Yepi te mahārāja bhikkhū arahanto khīṇāsavā vusitavanto katakaraṇīyā ohitabhārā anuppattasadatthā parikkhīṇabhavasaṃyojanā",
+   "despues": "sammadaññāvimuttā tesaṃ pāyaṃ kāyo bhedanadhammo nikkhepanadhammo",
+   "volumen": "SN I",
+   "pagina": 71,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 61,
+   "id": "parikkhīṇabhavasaṃyojanā>parikkhīnabhavasaṃyojanā",
+   "dpd": "el DPD solo conoce «parikkhīṇabhavasaṃyojanā»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«parikkhīṇabhavasaṃyojanā» en la VRI: 17 · «parikkhīnabhavasaṃyojanā» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 80",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "vekhanasasuttaṃ",
+   "lectura": "vekhaṇasasuttaṃ",
+   "antes": "pe upāsakaṃ maṃ bhavaṃ gotamo dhāretu ajjatagge pāṇupetaṃ saraṇaṃ gata nti Vekhanasasuttaṃ",
+   "despues": "niṭṭhitaṃ dasamaṃ Paribbājakavaggo niṭṭhito tatiyo Tassuddānaṃ",
+   "volumen": "MN II",
+   "pagina": 44,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 62,
+   "id": "vekhanasasuttaṃ>vekhaṇasasuttaṃ",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«vekhanasasuttaṃ» en la VRI: 3 · «vekhaṇasasuttaṃ» en el tailandés: 3"
+  },
+  {
+   "unidad": "MN 27",
+   "archivo": "s0201m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "pisuṇaṃ",
+   "lectura": "pisunaṃ",
+   "antes": "Musāvādaṃ pahāya musāvādā paṭivirato hoti saccavādī saccasandho theto paccayiko avisaṃvādako lokassa Pisuṇaṃ",
+   "despues": "vācaṃ pahāya pisuṇāya vācāya paṭivirato hoti",
+   "volumen": "MN I",
+   "pagina": 179,
+   "clase": "retroflexa↔dental",
+   "apariciones": 5,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 63,
+   "id": "pisuṇaṃ>pisunaṃ",
+   "dpd": "el DPD solo conoce «pisuṇaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«pisuṇaṃ» en la VRI: 59 · «pisunaṃ» en el BJT: 17"
+  },
+  {
+   "unidad": "SN 35.63",
+   "archivo": "s0304m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "paṭisallānasāruppāni",
+   "lectura": "paṭisallāṇasāruppāni",
+   "antes": "migajāla bhikkhu kiñcāpi araññavanapatthāni pantāni senāsanāni paṭisevati appasaddāni appanigghosāni vijanavātāni manussarāhasseyyakāni paṭisallānasāruppāni",
+   "despues": "atha kho sadutiyavihārīti vuccati Taṃ kissa",
+   "volumen": "SN IV",
+   "pagina": 36,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 64,
+   "id": "paṭisallānasāruppāni>paṭisallāṇasāruppāni",
+   "dpd": "variante de manuscrito que registra el DPD",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«paṭisallānasāruppāni» en la VRI: 17 · «paṭisallāṇasāruppāni» en la PTS (4 nikāyas): 3"
+  },
+  {
+   "unidad": "MN 34",
+   "archivo": "s0201m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "gopariṇāyakā",
+   "lectura": "goparināyakā",
+   "antes": "patāresi uttaraṃ tīraṃ suvidehānaṃ So paṭhamaṃ patāresi ye te usabhā gopitaro gopariṇāyakā",
+   "despues": "Te tiriyaṃ gaṅgāya sotaṃ chetvā sotthinā",
+   "volumen": "MN I",
+   "pagina": 225,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 65,
+   "id": "gopariṇāyakā>goparināyakā",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«gopariṇāyakā» en la VRI: 9 · «goparināyakā» en el tailandés: 8"
+  },
+  {
+   "unidad": "DN 34",
+   "archivo": "s0103m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "pariyosānakalyāṇā",
+   "lectura": "pariyosānakalyānā",
+   "antes": "āvuso bhikkhu bahussuto hoti sutadharo sutasannicayo Ye te dhammā ādikalyāṇā majjhekalyāṇā pariyosānakalyāṇā",
+   "despues": "sātthā sabyañjanā kevalaparipuṇṇaṃ parisuddhaṃ brahmacariyaṃ abhivadanti",
+   "volumen": "DN III",
+   "pagina": 285,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 66,
+   "id": "pariyosānakalyāṇā>pariyosānakalyānā",
+   "dpd": "el DPD solo conoce «pariyosānakalyāṇā»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«pariyosānakalyāṇā» en la VRI: 45 · «pariyosānakalyānā» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 56",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "āhuneyyassa",
+   "lectura": "āhuṇeyyassa",
+   "antes": "appaṭipuggalassa asamassa Visāradassa nipuṇassa bhagavato tassa sāvakohamasmi Taṇhacchidassa buddhassa vītadhūmassa anupalittassa Āhuneyyassa",
+   "despues": "yakkhassa uttamapuggalassa atulassa Mahato yasaggapattassa bhagavato",
+   "volumen": "MN I",
+   "pagina": 386,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 67,
+   "id": "āhuneyyassa>āhuṇeyyassa",
+   "dpd": "OTRO LEMA en el DPD: puede cambiar el sentido",
+   "diccionarios": {
+    "CPD": "las dos, y una cita la otra",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "la de la VRI"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«āhuneyyassa» en la VRI: 2 · «āhuṇeyyassa» en el BJT: 1"
+  },
+  {
+   "unidad": "DN 5",
+   "archivo": "s0101m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "khāṇumatake",
+   "lectura": "khānumatake",
+   "antes": "samayena kūṭadanto brāhmaṇo uparipāsāde divāseyyaṃ upagato hoti Addasā kho kūṭadanto brāhmaṇo khāṇumatake",
+   "despues": "brāhmaṇagahapatike khāṇumatā nikkhamitvā saṅghasaṅghī gaṇībhūte yena",
+   "volumen": "DN I",
+   "pagina": 128,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 68,
+   "id": "khāṇumatake>khānumatake",
+   "dpd": "el DPD solo conoce «khāṇumatake»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«khāṇumatake» en la VRI: 3 · «khānumatake» en la PTS (4 nikāyas): 3"
+  },
+  {
+   "unidad": "AN 3.128",
+   "archivo": "s0402m2.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "saddhammasavanassa",
+   "lectura": "saddhammasavaṇassa",
+   "antes": "atitto appaṭivāno kālaṅkato ti Nāhaṃ bhagavato dassanassa tittimajjhagā kudācanaṃ Saṅghassa upaṭṭhānassa saddhammasavanassa",
+   "despues": "ca Adhisīlaṃ sikkhamāno saddhammasavane rato Tiṇṇaṃ",
+   "volumen": "AN I",
+   "pagina": 279,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 69,
+   "id": "saddhammasavanassa>saddhammasavaṇassa",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«saddhammasavanassa» en la VRI: 1 · «saddhammasavaṇassa» en el BJT: 1"
+  },
+  {
+   "unidad": "DN 2",
+   "archivo": "s0101m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "uppātaṃ",
+   "lectura": "uppāṭaṃ",
+   "antes": "bhojanāni bhuñjitvā te evarūpāya tiracchānavijjāya micchājīvena jīvitaṃ kappenti Seyyathidaṃ aṅgaṃ nimittaṃ uppātaṃ",
+   "despues": "supinaṃ lakkhaṇaṃ mūsikacchinnaṃ aggihomaṃ dabbihomaṃ thusahomaṃ",
+   "volumen": "DN I",
+   "pagina": 67,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 70,
+   "id": "uppātaṃ>uppāṭaṃ",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "la de la VRI",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "ninguna",
+    "Combined": "la de la VRI"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«uppātaṃ» en la VRI: 6 · «uppāṭaṃ» en el tailandés: 1"
+  },
+  {
+   "unidad": "MN 89",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "nipuṇe",
+   "lectura": "nipune",
+   "antes": "ti Puna caparāhaṃ bhante passāmi idhekacce brāhmaṇapaṇḍite pe gahapatipaṇḍite pe samaṇapaṇḍite nipuṇe",
+   "despues": "kataparappavāde vālavedhirūpe Te bhindantā maññe caranti",
+   "volumen": "MN II",
+   "pagina": 123,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 71,
+   "id": "nipuṇe>nipune",
+   "dpd": "el DPD solo conoce «nipuṇe»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "la de la VRI, y una cita la otra",
+    "PTS": "la de la VRI",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«nipuṇe» en la VRI: 36 · «nipune» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "MN 12",
+   "archivo": "s0201m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "phusitaggaḷaṃ",
+   "lectura": "phusitaggalaṃ",
+   "antes": "upapannaṃ ekantasukhā vedanā vedayamānaṃ Seyyathāpi sāriputta pāsādo tatrāssa kūṭāgāraṃ ullittāvalittaṃ nivātaṃ phusitaggaḷaṃ",
+   "despues": "pihitavātapānaṃ Tatrāssa pallaṅko gonakatthato paṭikatthato paṭalikatthato",
+   "volumen": "MN I",
+   "pagina": 76,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 72,
+   "id": "phusitaggaḷaṃ>phusitaggalaṃ",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«phusitaggaḷaṃ» en la VRI: 5 · «phusitaggalaṃ» en el tailandés: 2"
+  },
+  {
+   "unidad": "MN 92",
+   "archivo": "s0202m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "khaṇanti",
+   "lectura": "khananti",
+   "antes": "ti kho keṇiyassa jaṭilassa mittāmaccā ñātisālohitā keṇiyassa jaṭilassa paṭissutvā appekacce uddhanāni khaṇanti",
+   "despues": "appekacce kaṭṭhāni phālenti appekacce bhājanāni dhovanti",
+   "volumen": "MN II",
+   "pagina": 146,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 73,
+   "id": "khaṇanti>khananti",
+   "dpd": "OTRO LEMA en el DPD: puede cambiar el sentido",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "las dos, y una cita la otra",
+    "Combined": "las dos, y una cita la otra"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«khaṇanti» en la VRI: 41 · «khananti» en el tailandés: 12"
+  },
+  {
+   "unidad": "SN 20.8",
+   "archivo": "s0302m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "mudutalunahatthapādā",
+   "lectura": "mudutaluṇahatthapādā",
+   "antes": "na labhati otāraṃ na labhati ārammaṇaṃ Bhavissanti bhikkhave anāgatamaddhānaṃ licchavī sukhumālā mudutalunahatthapādā",
+   "despues": "te mudukāsu seyyāsu tūlabimbohanāsu yāvasūriyuggamanā seyyaṃ",
+   "volumen": "SN II",
+   "pagina": 268,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 74,
+   "id": "mudutalunahatthapādā>mudutaluṇahatthapādā",
+   "dpd": "variante de manuscrito que registra el DPD",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«mudutalunahatthapādā» en la VRI: 2 · «mudutaluṇahatthapādā» en la PTS (4 nikāyas): 2"
+  },
+  {
+   "unidad": "AN 2.33-42",
+   "archivo": "s0402m1.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "suppatikāraṃ",
+   "lectura": "suppaṭikāraṃ",
+   "antes": "Kevalā esā bhikkhave sappurisabhūmi yadidaṃ kataññutā kataveditā ti Dvinnāhaṃ bhikkhave na suppatikāraṃ",
+   "despues": "vadāmi Katamesaṃ dvinnaṃ Mātu ca pitu",
+   "volumen": "AN I",
+   "pagina": 61,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 75,
+   "id": "suppatikāraṃ>suppaṭikāraṃ",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "las dos, y una cita la otra",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«suppatikāraṃ» en la VRI: 8 · «suppaṭikāraṃ» en el tailandés: 6"
+  },
+  {
+   "unidad": "DN 33",
+   "archivo": "s0103m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "cetopaṇidhi",
+   "lectura": "cetopanidhi",
+   "antes": "Tañca kho sīlavato vadāmi no dussīlassa vītarāgassa no sarāgassa Ijjhatāvuso sīlavato cetopaṇidhi",
+   "despues": "vītarāgattā Aṭṭha parisā khattiyaparisā brāhmaṇaparisā gahapatiparisā",
+   "volumen": "DN III",
+   "pagina": 260,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 76,
+   "id": "cetopaṇidhi>cetopanidhi",
+   "dpd": "el DPD solo conoce «cetopaṇidhi»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«cetopaṇidhi» en la VRI: 34 · «cetopanidhi» en la PTS (4 nikāyas): 3"
+  },
+  {
+   "unidad": "DN 25",
+   "archivo": "s0103m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "asaṭho",
+   "lectura": "asatho",
+   "antes": "sacchikatvā upasampajja viharissati sattavassāni Tiṭṭhantu nigrodha satta vassāni Etu viññū puriso asaṭho",
+   "despues": "amāyāvī ujujātiko ahamanusāsāmi ahaṃ dhammaṃ desemi",
+   "volumen": "DN III",
+   "pagina": 55,
+   "clase": "retroflexa↔dental",
+   "apariciones": 3,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 77,
+   "id": "asaṭho>asatho",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "la de la VRI",
+    "DOP": "ninguna",
+    "PTS": "la de la VRI",
+    "Combined": "las dos"
+   },
+   "dic_veredicto": "las dos",
+   "corpus": "«asaṭho» en la VRI: 53 · «asatho» en la PTS (4 nikāyas): 3"
+  },
+  {
+   "unidad": "DN 34",
+   "archivo": "s0103m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Cᵉ",
+   "lema": "savanānuttariyaṃ",
+   "lectura": "savaṇānuttariyaṃ",
+   "antes": "cha dhammā uppādetabbā Jha katame cha dhammā abhiññeyyā Cha anuttariyāni dassanānuttariyaṃ savanānuttariyaṃ",
+   "despues": "lābhānuttariyaṃ sikkhānuttariyaṃ pāricariyānuttariyaṃ anussatānuttariyaṃ Ime cha",
+   "volumen": "DN III",
+   "pagina": 281,
+   "clase": "retroflexa↔dental",
+   "apariciones": 2,
+   "ediciones": [
+    "Cᵉ"
+   ],
+   "k": 78,
+   "id": "savanānuttariyaṃ>savaṇānuttariyaṃ",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«savanānuttariyaṃ» en la VRI: 26 · «savaṇānuttariyaṃ» en el BJT: 8"
+  },
+  {
+   "unidad": "SN 1.38",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Sᵉ",
+   "lema": "cāpanataṃ",
+   "lectura": "cāpaṇataṃ",
+   "antes": "imaṃ udānaṃ udānesi passa samādhiṃ subhāvitaṃ cittañca suvimuttaṃ na cābhinataṃ na cāpanataṃ",
+   "despues": "na ca sasaṅkhāraniggayhavāritagataṃ Yo evarūpaṃ purisanāgaṃ",
+   "volumen": "SN I",
+   "pagina": 28,
+   "clase": "retroflexa↔dental",
+   "apariciones": 1,
+   "ediciones": [
+    "Sᵉ"
+   ],
+   "k": 79,
+   "id": "cāpanataṃ>cāpaṇataṃ",
+   "dpd": "el DPD conoce las dos, pero a una le falta análisis",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«cāpanataṃ» en la VRI: 1 · «cāpaṇataṃ» en el tailandés: 1"
+  },
+  {
+   "unidad": "DN 23",
+   "archivo": "s0102m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "sukatadukkaṭānaṃ",
+   "lectura": "sukaṭadukkaṭānam",
+   "antes": "me ettha hoti itipi natthi paro loko natthi sattā opapātikā natthi sukatadukkaṭānaṃ",
+   "despues": "kammānaṃ phalaṃ vipāko ti Atthi pana",
+   "volumen": "DN II",
+   "pagina": 334,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 80,
+   "id": "sukatadukkaṭānaṃ>sukaṭadukkaṭānam",
+   "dpd": "el DPD solo conoce «sukatadukkaṭānaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«sukatadukkaṭānaṃ» en la VRI: 117 · «sukaṭadukkaṭānam» en la PTS (4 nikāyas): 3"
+  },
+  {
+   "unidad": "SN 55.26",
+   "archivo": "s0305m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "sammāñāṇaṃ",
+   "lectura": "sammāñānam",
+   "antes": "micchāñāṇaṃ natthi Atthi ca kho te gahapati sammāñāṇaṃ Tañca pana te sammāñāṇaṃ",
+   "despues": "attani samanupassato ṭhānaso vedanā paṭippassambheyya Yathārūpāya",
+   "volumen": "SN V",
+   "pagina": 384,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 81,
+   "id": "sammāñāṇaṃ>sammāñānam",
+   "dpd": "el DPD solo conoce «sammāñāṇaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«sammāñāṇaṃ» en la VRI: 40 · «sammāñānam» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 48.44",
+   "archivo": "s0305m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "amataparāyaṇaṃ",
+   "lectura": "amataparāyanam",
+   "antes": "bahulīkataṃ amatogadhaṃ hoti amataparāyaṇaṃ amatapariyosānaṃ pe paññindriyaṃ bhāvitaṃ bahulīkataṃ amatogadhaṃ hoti amataparāyaṇaṃ",
+   "despues": "amatapariyosāna nti Na khvāhaṃ ettha bhante",
+   "volumen": "SN V",
+   "pagina": 220,
+   "clase": "varias a la vez",
+   "apariciones": 9,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 82,
+   "id": "amataparāyaṇaṃ>amataparāyanam",
+   "dpd": "el DPD solo conoce «amataparāyaṇaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«amataparāyaṇaṃ» en la VRI: 14 · «amataparāyanam» en la PTS (4 nikāyas): 15"
+  },
+  {
+   "unidad": "SN 42.7",
+   "archivo": "s0304m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "pariyosānakalyāṇaṃ",
+   "lectura": "pariyosāṇakalyāṇam",
+   "antes": "acchiddo ahārī aparihārī evameva mayhaṃ bhikkhubhikkhuniyo Tesāhaṃ dhammaṃ desemi ādikalyāṇaṃ majjhekalyāṇaṃ pariyosānakalyāṇaṃ",
+   "despues": "sātthaṃ sabyañjanaṃ kevalaparipuṇṇaṃ parisuddhaṃ brahmacariyaṃ pakāsemi",
+   "volumen": "SN IV",
+   "pagina": 316,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 83,
+   "id": "pariyosānakalyāṇaṃ>pariyosāṇakalyāṇam",
+   "dpd": "el DPD solo conoce «pariyosānakalyāṇaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«pariyosānakalyāṇaṃ» en la VRI: 110 · «pariyosāṇakalyāṇam» en la PTS (4 nikāyas): 2"
+  },
+  {
+   "unidad": "SN 3.20",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "nāssuḷārānaṃ",
+   "lectura": "nāssuḷārāṇam",
+   "antes": "bhattabhogāya cittaṃ namati nāssuḷārāya vatthabhogāya cittaṃ namati nāssuḷārāya yānabhogāya cittaṃ namati nāssuḷārānaṃ",
+   "despues": "pañcannaṃ kāmaguṇānaṃ bhogāya cittaṃ namati Yaṃ",
+   "volumen": "SN I",
+   "pagina": 92,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 84,
+   "id": "nāssuḷārānaṃ>nāssuḷārāṇam",
+   "dpd": "el DPD solo conoce «nāssuḷārānaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«nāssuḷārānaṃ» en la VRI: 3 · «nāssuḷārāṇam» en la PTS (4 nikāyas): 0"
+  },
+  {
+   "unidad": "SN 4.19",
+   "archivo": "s0301m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "ghānasamphassaviññāṇāyatanaṃ",
+   "lectura": "ghāṇasamphassaviññāṇāyatanam",
+   "antes": "tava ghānasamphassaviññāṇāyatanaṃ Yattha ca kho pāpima natthi ghānaṃ natthi gandhā natthi ghānasamphassaviññāṇāyatanaṃ",
+   "despues": "agati tava tattha pāpima Taveva pāpima",
+   "volumen": "SN I",
+   "pagina": 116,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 85,
+   "id": "ghānasamphassaviññāṇāyatanaṃ>ghāṇasamphassaviññāṇāyatanam",
+   "dpd": "el DPD solo conoce «ghānasamphassaviññāṇāyatanaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«ghānasamphassaviññāṇāyatanaṃ» en la VRI: 2 · «ghāṇasamphassaviññāṇāyatanam» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 22.1",
+   "archivo": "s0303m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "viññāṇavantaṃ",
+   "lectura": "viññānavantam",
+   "antes": "aññathā honti Tassa saṅkhāravipariṇāmaññathābhāvā nuppajjanti sokaparidevadukkhadomanassupāyāsā Na viññāṇaṃ attato samanupassati na viññāṇavantaṃ",
+   "despues": "vā attānaṃ na attani vā viññāṇaṃ",
+   "volumen": "SN III",
+   "pagina": 5,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 86,
+   "id": "viññāṇavantaṃ>viññānavantam",
+   "dpd": "el DPD solo conoce «viññāṇavantaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«viññāṇavantaṃ» en la VRI: 57 · «viññānavantam» en la PTS (4 nikāyas): 1"
+  },
+  {
+   "unidad": "SN 24.8",
+   "archivo": "s0303m.mul.xml",
+   "nota_n": 0,
+   "edicion": "Eᵉ",
+   "lema": "vipariṇāmadhammaṃ",
+   "lectura": "viparināmadhammam",
+   "antes": "niccaṃ vā aniccaṃ vā ti Aniccaṃ bhante pe yaṃ panāniccaṃ dukkhaṃ vipariṇāmadhammaṃ",
+   "despues": "api nu taṃ anupādāya evaṃ diṭṭhi",
+   "volumen": "SN III",
+   "pagina": 212,
+   "clase": "varias a la vez",
+   "apariciones": 1,
+   "ediciones": [
+    "Eᵉ"
+   ],
+   "k": 87,
+   "id": "vipariṇāmadhammaṃ>viparināmadhammam",
+   "dpd": "el DPD solo conoce «vipariṇāmadhammaṃ»",
+   "diccionarios": {
+    "CPD": "ninguna",
+    "DOP": "ninguna",
+    "PTS": "ninguna",
+    "Combined": "ninguna"
+   },
+   "dic_veredicto": "ninguna",
+   "corpus": "«vipariṇāmadhammaṃ» en la VRI: 187 · «viparināmadhammam» en la PTS (4 nikāyas): 1"
+  }
+ ]
+}

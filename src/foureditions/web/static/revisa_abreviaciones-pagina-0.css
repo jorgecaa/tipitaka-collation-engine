@@ -1,0 +1,28 @@
+
+:root{--azul:#2f4f8f;--verde:#2e7d32;--rojo:#a33;--gris:#666;--amarillo:#ffe680}
+body{font-family:'Gentium Plus','Gentium',serif;margin:0;padding:12px 16px;background:#fbfaf7;color:#222}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #ddd;padding-bottom:8px;margin-bottom:10px}
+h1{font-size:1.15em;margin:0} .barra{flex:1;min-width:160px;height:9px;background:#e6e6e6;border-radius:5px;overflow:hidden}
+.barra div{height:100%;background:var(--verde)} .cuenta{color:var(--gris);font-size:.9em}
+.cols{display:grid;grid-template-columns:380px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+#lista{max-height:78vh;overflow:auto;border:1px solid #ddd;border-radius:8px;background:#fff}
+.caso{padding:7px 9px;border-bottom:1px solid #eee;cursor:pointer;font-size:.94em}
+.caso:hover{background:#f4f2ea}.caso.act{background:#eef3fb}
+.caso b{color:var(--azul)} .palo{color:#999}
+.est{font-size:.78em;padding:1px 5px;border-radius:4px;margin-left:4px;background:#dff0d8}
+.panel{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px 16px}
+.tit{font-size:1.25em;margin:0 0 2px} .donde{color:#555;margin:0 0 10px}
+.ctx{margin:10px 0;padding:9px 11px;background:#f6f4ec;border-left:3px solid var(--amarillo);line-height:1.5}
+.ctx mark{background:var(--amarillo);padding:0 2px}
+.lec{border:1px solid #ddd;border-radius:7px;padding:9px 11px;margin:10px 0;background:#fcfbf7}
+.lec h3{margin:0 0 4px;font-size:1em;color:var(--azul)} .lec h3 span{color:#777;font-weight:normal}
+.lec p{margin:3px 0;line-height:1.45} .lec code{font-family:inherit;background:#eef3fb;padding:0 3px;border-radius:3px}
+.miembros{color:#555;font-size:.92em}
+button{padding:5px 10px;margin:3px 4px 0 0;border:1px solid #bbb;background:#fff;border-radius:6px;cursor:pointer;font:inherit}
+button:hover{background:#f0efe9} button.nueva{background:#dff0d8} button.antigua{background:#f7dada} button.entera{background:#e8eefc} button.dudoso{background:#fff3c4}
+input.otra{padding:4px 6px;border:1px solid #bbb;border-radius:5px;font:inherit;width:12em}
+#msg{color:var(--gris);font-size:.9em;margin-left:8px} footer{margin-top:14px;color:var(--gris);font-size:.9em}
+footer a{color:var(--azul);margin-right:10px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:.92em}
+.filtros input,.filtros select{padding:3px 5px;border:1px solid #bbb;border-radius:5px;font:inherit}

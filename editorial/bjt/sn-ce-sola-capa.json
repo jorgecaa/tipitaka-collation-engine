@@ -1,0 +1,6 @@
+{
+ "que_es": "Correcciones de Jorge al Saṃyutta del BJT, contra el escaneo: las notas con Cᵉ sola que respondió «difiere» en /ce-sola-sn, con lo que imprime el libro. `bjt.py` las aplica al leer, sin tocar bjt-fuente/ ni bjt-roman/. Van en la tanda de correcciones para tipitaka.lk.",
+ "hecho": "2026-11-02",
+ "correcciones": [],
+ "retiradas_2026_11_09": "10 correcciones retiradas: enviadas a tipitaka.lk y ya revisadas por ellos (commits 6e73693, 7522a65 y 358b6c1); copia en .trash/bjt-capas-antes-2026-11-09/. Jorge, 2026-11-09."
+}
