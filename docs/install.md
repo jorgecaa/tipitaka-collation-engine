@@ -27,6 +27,14 @@ python3 -m venv .venv
 python -m pip install -e .
 ```
 
+To compile the optional accelerators, which make the full collation faster, install
+their packages first:
+
+```bash
+python -m pip install -e '.[accelerators]'
+make cython PYTHON=python
+```
+
 The editable install exposes the package and the console script:
 
 ```bash

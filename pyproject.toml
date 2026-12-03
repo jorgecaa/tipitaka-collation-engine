@@ -20,7 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
-accelerators = ["Cython>=3"]
+accelerators = ["Cython>=3", "setuptools>=77"]
 
 [project.scripts]
 tipitaka-collation-engine = "tipitaka_collation_engine.cli:main"
