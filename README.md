@@ -165,11 +165,45 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - The complete test suite was run after the update: 437 passed, 5 were skipped, 1
   failed as expected.
 
+## How much it finds
+
+The notes are estimated to record **about 76% (71–81%)** of what a perfect
+collation under the same rules would record. Use this figure for Eᵉ, Cᵉ, Sᵉ and Kᵉ,
+not for Mᵉ (see below). About 99% of the notes tested were correct.
+
+This was measured on 28 November 2026 in two main ways:
+
+| Test | Share found | 95% interval |
+|---|---|---|
+| Texts with changes added on purpose (20 text units) | 73.9% | 68.6–76.8% |
+| A sample of the real texts (60 text units), without Mᵉ | 82.6% | 78.0–86.3% |
+
+- The 76% and its ±5 points are a rounded summary, not a calculated interval.
+- The 99% comes from the first test.
+- In the second test a program sorted the missing places by fixed rules. Some were
+  sorted wrongly; after reading 45 of them, the estimate (79.6% with
+  Mᵉ) fell to about 77%.
+- A third check, against the Cᵉ and Bᵉ differences published by tipitaka.lk (nikāyas
+  only), gave 66.9%. It is a lower limit, because its list also holds differences that
+  do not belong in the notes.
+- No percentage is given for Mᵉ. Its text starts from the VRI text (Bᵉ) and differs
+  little from it: about 600–700 readings in the 841,441 words of the four nikāyas,
+  nearly all of them spelling. With so few differences, a percentage says little.
+- The first test never included Mᵉ. The second one did, and gave 79.6% (74.7–84.0%);
+  the 76% was worked out from that figure. The 82.6% was calculated on 3 December 2026
+  from the same stored data, and the 76% was left as it was.
+- The measurements have not been repeated since the Cᵉ update of 3 December 2026.
+  Their programs are in `src/foureditions/research/precision/` (`measure_*.py`); their
+  result files are not included.
+
 ## What was not checked
 
 - Each reading, one by one. Some known errors in SN I are listed in
   [`docs/limitations.md`](docs/limitations.md).
 - The fresh clone with the new Cᵉ text.
+- All 61 files with the last fix to the Mᵉ reader, which no longer counts bold marks as
+  words. It was tried on two texts and changed two Mᵉ notes; the other files were made
+  before it.
 - Windows, macOS and other versions of Python.
 
 ## Limits
