@@ -233,6 +233,9 @@ The second test, by edition:
 - The approved corrections to the Eᵉ text are applied. They are in
   [`editorial/`](editorial/).
 - The page scans are not included.
+- The XML files made here may differ slightly from the notes shown on the
+  [Collated Tipiṭaka](https://collated-tipitaka.net) site, because the two may have been
+  built at different times.
 - The web reader, viewer and full review tools are not included. Some of their
   files remain in `src/foureditions/`.
 - Many comments in the engine and some field names are in Spanish.
