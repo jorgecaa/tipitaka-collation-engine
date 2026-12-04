@@ -52,7 +52,12 @@ You need:
 - Linux and **Python 3.14** (no other version was tested);
 - a C compiler and the Python development files (`python3-devel` on Fedora,
   `python3-dev` on Debian);
-- about 3 GB of free disk space, or about 6 GB for all 61 files.
+- about 3 GB of free disk space, or about 6 GB for all 61 files;
+- memory: 16 GB in the computer is recommended for all 61 files. The measured maximum
+  was 11 GB, with 3 processes. One volume used up to 1.5 GB (two volumes measured, one
+  process). Less memory was not tested for all 61 files;
+- no minimum processor was measured. One core was enough for one volume; all 61 files
+  took 1 hour and 7 minutes with 3 processes on 4 cores.
 
 ```bash
 git clone https://github.com/jorgecaa/tipitaka-collation-engine.git

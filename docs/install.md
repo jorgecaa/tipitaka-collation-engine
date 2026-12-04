@@ -12,8 +12,12 @@
 - PyPI dependencies: `rapidfuzz`, `networkx`, `prettytable`,
   `python-Levenshtein`.
 - Network access if `fetch` must replace a file that differs from its lock.
-- About 1.8 GB of disk is advised: the repository is about 1.5 GB, plus Python packages,
-  caches and results. `regenerate` needs 2.6 GB more (dictionary and index).
+- About 3 GB of free disk: a new copy of the repository takes about 1.8 GB, plus Python
+  packages, caches and results. `regenerate --all` needs about 6 GB in all, with the
+  dictionary.
+- Memory for `regenerate --all`: 16 GB in the computer is recommended. The maximum measured
+  on 4 December 2026 was 11 GB, with 3 processes. One volume used up to 1.5 GB (SN I and
+  `abh03m8` measured, one process): it finished with a limit of 1.6 GB, and not with 1 GB.
 
 No web application, browser, database server or external service is needed.
 
