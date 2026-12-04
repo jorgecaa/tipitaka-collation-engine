@@ -174,31 +174,41 @@ The notes are estimated to record **about 76% (71–81%)** of what a perfect
 collation under the same rules would record. Use this figure for Eᵉ, Cᵉ, Sᵉ and Kᵉ,
 not for Mᵉ (see below). About 99% of the notes tested were correct.
 
-This was measured on 28 November 2026 in two main ways:
+It was measured in two main ways:
 
-| Test | Share found | 95% interval |
+| Test | Date | Share found | 95% interval |
+|---|---|---|---|
+| Texts with changes added on purpose (20 text units) | 28 November 2026 | 73.9% | 68.6–76.8% |
+| A sample of the real texts (60 text units), without Mᵉ | 3 December 2026, with the updated Cᵉ | 83.1% | 78.5–87.0% |
+
+The second test, by edition:
+
+| Edition | Share found | 95% interval |
 |---|---|---|
-| Texts with changes added on purpose (20 text units) | 73.9% | 68.6–76.8% |
-| A sample of the real texts (60 text units), without Mᵉ | 82.6% | 78.0–86.3% |
+| Kᵉ | 85.6% | 79.4–90.5% |
+| Cᵉ | 85.1% | 79.3–90.1% |
+| Sᵉ | 83.3% | 78.9–87.3% |
+| Eᵉ | 78.8% | 71.1–85.3% |
 
 - The 76% and its ±5 points are a rounded summary, not a calculated interval.
 - The 99% comes from the first test.
-- In the second test a program sorted the missing places by fixed rules. Some were
-  sorted wrongly; after reading 45 of them, the estimate (79.6% with
-  Mᵉ) fell to about 77%.
+- In the second test a program sorts the missing places by fixed rules, and sorts some
+  wrongly. On 28 November, reading 45 of them by hand lowered the estimate then (79.6%,
+  with Mᵉ) to about 77%. The new result was not corrected in that way.
 - A third check, against the Cᵉ and Bᵉ differences published by tipitaka.lk (nikāyas
-  only), gave 66.9%. It is a lower limit, because its list also holds differences that
+  only), gave 66.9% on 28 November. It is a lower limit, because its list also holds differences that
   do not belong in the notes.
 - No percentage is given for Mᵉ. Its text starts from the VRI text (Bᵉ) and differs
   little from it: about 600–700 readings in the 841,441 words of the four nikāyas,
   nearly all of them spelling. **So Mᵉ adds almost nothing to the notes:** it has a
   reading in 2,823 of the 186,792 (1.5%), and is the only one that differs in 840 (0.4%).
   With so few differences, a percentage says little.
-- The first test never included Mᵉ. The second one did, and gave 79.6% (74.7–84.0%);
-  the 76% was worked out from that figure. The 82.6% was calculated on 3 December 2026
-  from the same stored data, and the 76% was left as it was.
-- The measurements have not been repeated since the Cᵉ update of 3 December 2026.
-  Their programs are in `src/foureditions/research/precision/` (`measure_*.py`); their
+- The first test never included Mᵉ. The second one did on 28 November, and gave 79.6%
+  (74.7–84.0%), or 82.6% without Mᵉ. The 76% comes from the 28 November results and was
+  left as it was.
+- Only the second test was repeated after the Cᵉ update. All four editions rose a little,
+  so the rise is not due to Cᵉ alone; the cause was not measured.
+- The programs are in `src/foureditions/research/precision/` (`measure_*.py`). Their
   result files are not included.
 
 ## What was not checked
