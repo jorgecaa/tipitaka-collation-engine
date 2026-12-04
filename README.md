@@ -164,6 +164,11 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 
 - All 61 files were made on 3 December 2026 with no engine errors. All are
   well-formed XML.
+- They were made again on 4 December 2026, without errors, after a fix to the Mᵉ reader:
+  it no longer counts bold marks as words. 50 files came out the same, byte for byte. The
+  other 11 changed a little: 186,817 notes in all, 25 more. The changed readings were not
+  checked one by one. The 186,792 notes named in this page, and those on the reader's
+  site, were made before the fix.
 - No word of the Bᵉ text changed when Cᵉ was updated.
 - SN I was made twice and came out the same, byte for byte.
 - A fresh clone made all 61 files without the network. This was done with the
@@ -221,9 +226,6 @@ The second test, by edition:
 - Each reading, one by one. Some known errors in SN I are listed in
   [`docs/limitations.md`](docs/limitations.md).
 - The fresh clone with the new Cᵉ text.
-- All 61 files with the last fix to the Mᵉ reader, which no longer counts bold marks as
-  words. It was tried on two texts and changed two Mᵉ notes; the other files were made
-  before it.
 - Windows, macOS and other versions of Python.
 
 ## Limits
