@@ -37,6 +37,9 @@ Bᵉ is the base: every note hangs on a word of Bᵉ. An edition may lack a text
 the program may not find the place. Those cases are marked as unknown or left
 out. Silence is not counted as agreement.
 
+Mᵉ starts from the VRI text, so it seldom differs from Bᵉ and adds very few notes. When
+Mᵉ agrees with Bᵉ, that is not independent support for Bᵉ.
+
 The source files used by `all` and `sn1` are listed with their SHA-256 in
 [`sources.lock.json`](sources.lock.json) and
 [`sources-sn1.lock.json`](sources-sn1.lock.json). These commands stop if a file
@@ -188,7 +191,9 @@ This was measured on 28 November 2026 in two main ways:
   do not belong in the notes.
 - No percentage is given for Mᵉ. Its text starts from the VRI text (Bᵉ) and differs
   little from it: about 600–700 readings in the 841,441 words of the four nikāyas,
-  nearly all of them spelling. With so few differences, a percentage says little.
+  nearly all of them spelling. **So Mᵉ adds almost nothing to the notes:** it has a
+  reading in 2,823 of the 186,792 (1.5%), and is the only one that differs in 840 (0.4%).
+  With so few differences, a percentage says little.
 - The first test never included Mᵉ. The second one did, and gave 79.6% (74.7–84.0%);
   the 76% was worked out from that figure. The 82.6% was calculated on 3 December 2026
   from the same stored data, and the 76% was left as it was.
