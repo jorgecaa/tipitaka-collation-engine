@@ -4673,11 +4673,17 @@ def _file(args):
         return {'archivo': name, 'error': f'{type(e).__name__}: {e}'}
 
 
-def _longest_first(ids: list) -> list:
+def _longest_first(ids: list, tam: dict | None = None) -> list:
     """Longest VRI units first (2026-11-01): canonical ordering left the
     longest Vinaya unit (VIII.56, ~40,000 words) last, collating alone while
     other cores idled. Size is the VRI span (`collate._vri_span`); ordering
-    does not change output."""
+    does not change output. `tam`: the sizes, if already measured (`_unit_sizes`)."""
+    tam = _unit_sizes(ids) if tam is None else tam
+    return sorted(ids, key=lambda uid: -tam[uid])
+
+
+def _unit_sizes(ids: list) -> dict:
+    """`{unit: words}` of the VRI span; 0 when it cannot be measured."""
     from foureditions.alignment import collate as co
     # sizes measured in an earlier round of this execution are not measured again (13 s a round)
     folder = os.environ.get(ROUNDS_FOLDER)
@@ -4696,7 +4702,23 @@ def _longest_first(ids: list) -> list:
             with open(stored + '.tmp', 'w', encoding='utf-8') as fh:
                 json.dump(tam, fh, ensure_ascii=False)
             os.replace(stored + '.tmp', stored)
-    return sorted(ids, key=lambda uid: -tam[uid])
+    return tam
+
+
+#: Remaining time of a round, for the progress message only. Units go longest first, so time
+#: is shared out by words, not by units; every unit also costs about `ETA_UNIT_WORDS` words
+#: more (fitted on the first round of the run of 2026-12-04). Below `ETA_FROM` of the work
+#: nothing is said: the estimate would be wild.
+ETA_UNIT_WORDS = 150
+ETA_FROM = 0.05
+
+
+def _remaining_seconds(elapsed: float, done: int, total: int):
+    """Seconds left when `done` of `total` words (with their allowance) are collated; `None`
+    while too little is done to tell."""
+    if total <= 0 or done < ETA_FROM * total:
+        return None
+    return elapsed / done * (total - done)
 
 
 #: **Memory limit of a collation worker, in MB** (Jorge, 2026-11-24: «la regeneración debe
@@ -4763,7 +4785,9 @@ def run_all(names: list) -> list:
         for u in units_of(f):
             if 'quarantine' not in (u.get('flags') or []) and f not in files_of[u['id']]:
                 files_of[u['id']].append(f)
-    ids = _longest_first(list(files_of))
+    sizes = _unit_sizes(list(files_of))
+    ids = _longest_first(list(files_of), sizes)
+    work = sum(sizes[uid] + ETA_UNIT_WORDS for uid in ids)
     print(f'unidades ordenadas por tamaño · {time.time() - t0:.0f} s',
           file=sys.stderr, flush=True)
     _progress(f'{len(ids)} unidades de {len(names)} archivos; cotejando…')
@@ -4776,7 +4800,8 @@ def run_all(names: list) -> list:
     n_workers = max(1, int(os.environ.get('COLACIONADA_PROCESOS') or (os.cpu_count() or 2)))
     workers, idle = {}, []      # connection → process; connections waiting for work
     task_of = {}                # connection → the task it is running
-    k = retired = 0
+    k = retired = done = 0
+    started = time.time()
 
     def start():
         here, there = ctx.Pipe()
@@ -4825,6 +4850,7 @@ def run_all(names: list) -> list:
                 if kind == 'unidad':
                     uid, ap, err = out
                     k += 1
+                    done += sizes[uid] + ETA_UNIT_WORDS
                     if ap:
                         facts[uid] = ap
                         if (ap.get('revision') or {}).get('filas') is not None:
@@ -4839,10 +4865,10 @@ def run_all(names: list) -> list:
                         if not pending_in[f]:
                             file_jobs.append(f)
                     if PROGRESS and (k % 20 == 0 or time.time() - last >= 10):
-                        elapsed = time.time() - t0
-                        falta = elapsed / k * (len(ids) - k)
-                        _progress(f'{k}/{len(ids)} unidades · {uid} · '
-                                  f'{elapsed:.0f} s · faltan ~{falta / 60:.1f} min')
+                        left = _remaining_seconds(time.time() - started, done, work)
+                        _progress(f'{k}/{len(ids)} unidades · {uid} · {time.time() - t0:.0f} s'
+                                  + ('' if left is None else
+                                     f' · faltan ~{left / 60:.1f} min en esta vuelta'))
                         last = time.time()
                     if k % 200 == 0:
                         print(f'{k}/{len(ids)} unidades · {time.time() - t0:.0f} s',

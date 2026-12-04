@@ -928,3 +928,12 @@ def test_the_verdict_tables_count_only_verdicts(tmp_path):
     assert '| grafía (vya/bya) | 10 | 0 |' in text
     assert '| = esperadas | 2 |' in text and '| **en el XML** | **2** |' in text
     assert '| diferencia sin separar | 0 |' in text
+
+
+def test_remaining_time_counts_words_not_units():
+    """The long units go first: the time left is shared out by words, and nothing is said at
+    the very start."""
+    assert col._remaining_seconds(100, 4, 100) is None
+    assert col._remaining_seconds(100, 50, 100) == 100
+    assert col._remaining_seconds(100, 100, 100) == 0
+    assert col._remaining_seconds(1, 0, 0) is None
