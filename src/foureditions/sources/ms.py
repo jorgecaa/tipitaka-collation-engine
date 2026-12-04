@@ -71,6 +71,8 @@ def file_of(sc: str) -> str:
     return sc if sc in archivos() else _container(sc)
 
 
+#: The bold marks of the digital text: layout, not words. Without this, `b` reached the collation.
+MARKUP = re.compile(r'</?b>')
 _PE_SPLIT = re.compile(r'^\s*pe\b\s*…?')
 _EXCLUDED = ('<header', '<li', '<h1', '<h2', '<h3', '<h4', '<h5', '<h6', 'uddana')
 
@@ -119,7 +121,7 @@ def _segments(sc: str, raw: bool, con_rotulos: bool = False) -> tuple:
         if raw:
             out.append((k, v))
             continue
-        t = pn.normalize(v, EDITION, fold_case=False)
+        t = pn.normalize(MARKUP.sub('', v), EDITION, fold_case=False)
         _corr.declare(t, EDITION)
         if t:
             out.append((k, t))

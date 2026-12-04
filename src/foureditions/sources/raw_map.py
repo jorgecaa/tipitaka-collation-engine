@@ -105,6 +105,7 @@ def sheet(sig: str, ref: str):
             norm = dict(ms.segments(sc, con_rotulos=True)).get(ref)
             if raw is None or norm is None:
                 return None
+            raw = ms.MARKUP.sub('', raw)
             words = pn.normalize(norm, 'ms').split()
             return words, raw.split(), _align(raw, words, 'ms')
     except (ValueError, KeyError, FileNotFoundError):
