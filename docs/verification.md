@@ -76,9 +76,9 @@ python -m pytest -q
 make test
 ```
 
-Last result (3 December 2026, after the Cᵉ update; Python 3.14, working copy, with the
+Last result (4 December 2026; Python 3.14, working copy, with the
 builds present, the Cython accelerators compiled and the dictionary available):
-**437 passed, 5 skipped, 1 expected failure**, in 5 minutes 19 seconds. This is the whole
+**438 passed, 5 skipped, 1 expected failure**, in 5 minutes 21 seconds. This is the whole
 suite, with the slow test (about 4 minutes). Other Python versions were not tested.
 
 A fresh clone was also tried. Before the Cᵉ update it made all 61 XML files. After it,

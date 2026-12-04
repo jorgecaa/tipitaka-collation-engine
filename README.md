@@ -175,7 +175,7 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   older Cᵉ text, and the clone matched the original run byte for byte.
 - A reader, [Collated Tipiṭaka](https://collated-tipitaka.net), imported all the
   notes with none lost.
-- The complete test suite was run after the update: 437 passed, 5 were skipped, 1
+- The complete test suite was run on 4 December 2026: 438 passed, 5 were skipped, 1
   failed as expected.
 
 ## How much it finds
