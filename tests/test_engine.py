@@ -273,3 +273,23 @@ def test_snan_unit_without_pts_citation_starts_at_vri_mark():
         assert not (u.get('pts') or {}).get('ref')
         x = pts.parse_ref(ref)
         assert collate._pts_page(u) == (x.book_no, x.page_no)
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_patthana_pts_page_from_thai_marks():
+    """Paṭṭhāna units start at the Thai's PTS mark; Tikapaṭṭhāna commentary pages are listed."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('PTS source not available')
+    data = json.loads((ROOT / 'data' / 'derived' / 'foureditions.json').read_text())
+    units = data if isinstance(data, list) else (
+        data.get('units') or data.get('unidades') or list(data.values())[0])
+    by_id = {u['id']: u for u in units}
+    assert collate._pts_page(by_id['Paṭṭh I.3']) == (51, 7)
+    assert collate._pts_page(by_id['Paṭṭh III.1']) == (50, 1)
+    assert collate._pts_page(by_id['Paṭṭh II.1']) is None
+    skipped = collate._tikap_not_text()
+    assert len(skipped) == 148 and {8, 68, 230, 315, 316} <= skipped
+    assert collate._tikap_page(70).abbr == 'Tikap II'

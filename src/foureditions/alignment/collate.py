@@ -732,6 +732,23 @@ PTS_ABH_BY_VRI = True
 #: citation equals the mark in 2,438 and is one page later in 427. Start at the mark, as in
 #: the Vinaya; rows with a citation are unchanged.
 PTS_SNAN_UNCITED_BY_VRI = True
+#: **Paṭṭhāna by the Thai's PTS marks** (2026-12-06). VRI carries no P marks and the table no
+#: citations, but the Thai prints the PTS page inside its text: `(pts. pat (tkp), N)` in its
+#: volume 1 (Tikapaṭṭhāna, 155 marks, pp. 2–332) and `(pts. pat (dkp), N)` in volume 3
+#: (Dukapaṭṭhāna, 262 marks, pp. 2–351). Measured: the eight Thai words after a mark are
+#: (≥ 75 %) among the first 80 of the marked PTS page in 192 of 262 marks (Dukap) and 68 of
+#: 155 (Tikap); the low ones seen are PTS abbreviation (`na h na u`) and word division, not a
+#: misplaced mark. The unit starts on the last mark before its first Thai line (page 1 if
+#: none). Thai volumes 2, 4, 5 and 6 have no marks: PTS did not print them.
+PTS_PATTH_BY_SE = True
+_PATTH_SE = {'40-Patthana-1.txt': 'tkp', '42-Patthana-3.txt': 'dkp'}
+#: The PTS Tikapaṭṭhāna is three volumes paged continuously (1921: 1–7; 1922: 69–229;
+#: 1923: 317–344 in the database). The pages between are Buddhaghosa's commentary, which the
+#: database does not carry, and p. 316 is not printed: `editorial/pts/tikap-paginas-sin-texto.csv`
+#: (148 pages, from each volume's contents and the scans' OCR). A window crosses volumes.
+_TIKAP_BOOKS = (51, 52, 53)
+_DUKAP_BOOK = 50
+_TIKAP_NOT_TEXT = project_path('editorial', 'pts', 'tikap-paginas-sin-texto.csv')
 _SNAN_SIGLUM = {'SN': 'S', 'AN': 'A'}
 ABHIDHAMMA =('Dhs', 'Vibh', 'Dhātuk', 'Kv', 'Yam', 'Paṭṭh')
 #: Books whose PTS never enters the collation (Jorge, 2026-11-16: «el Yamaka PTS»
@@ -742,8 +759,51 @@ _ABH_BOOK_PTS = {'abh01m': 'Dhs', 'abh02m': 'Vibh', 'abh03m1': 'Dhātuk', 'abh03
                   'abh03m3': 'Kv'}
 
 
+@functools.lru_cache(maxsize=1)
+def _tikap_not_text() -> frozenset:
+    """Tikapaṭṭhāna pages that carry no canonical text (commentary, unprinted)."""
+    import csv
+    try:
+        with open(_TIKAP_NOT_TEXT, encoding='utf-8') as fh:
+            return frozenset(int(r['pagina_pts']) for r in csv.DictReader(fh)
+                             if r.get('contenido') in ('comentario', 'no impresa'))
+    except FileNotFoundError:
+        return frozenset()
+
+
+def _tikap_page(n: int):
+    """Page `n` of the continuously paged Tikapaṭṭhāna, from whichever volume holds it."""
+    for no in _TIKAP_BOOKS:
+        p = _pts.page(no, n)
+        if p:
+            return p
+    return None
+
+
+_PATTH_MARK = re.compile(r'\(pts\. pat \((tkp|dkp)\), (\d+)\)')
+
+
+def _patth_page(u):
+    """(book, page) of a Paṭṭhāna unit from the Thai's PTS marks; book is the first volume
+    of its work (Tikapaṭṭhāna 51, Dukapaṭṭhāna 50)."""
+    from foureditions.sources import se as _se
+    s = u.get('se') or {}
+    work = _PATTH_SE.get(s.get('file'))
+    first = (s.get('lines') or '').partition('-')[0]
+    if not work or not first.isdigit():
+        return None
+    page = 1
+    for line in _se._raw(s['file'])[:int(first) - 1]:
+        for m in _PATTH_MARK.finditer(line):
+            if m.group(1) == work:
+                page = int(m.group(2))
+    return (_TIKAP_BOOKS[0] if work == 'tkp' else _DUKAP_BOOK, page)
+
+
 def _pts_page(u):
     r = u.get('pts', {}).get('ref')
+    if u.get('book') == 'Paṭṭh':
+        return _patth_page(u) if PTS_PATTH_BY_SE else None
     if u.get('book') == 'Vin' and PTS_VIN_BY_VRI and (u.get('cst') or {}).get('paragraph'):
         from foureditions.sources import vri as _vri
         pair = _vri.paragraph(u['cst']['file'], u['cst']['paragraph'], page=_hint(u['cst']))
@@ -1073,8 +1133,14 @@ def texts(units: list, i: int, report: dict = None,
     if pg and end is not None:
         # The window cap may exceed the book's end: nonexistent pages are not gaps
         # (Peṭakopadesa's last unit reached p. 264 in a 260-page book).
-        end = min(end, _pts.book(pg[0]).last_page)
-        ps = [(n, _pts.page(pg[0], n)) for n in range(pg[1], end + 1)]
+        if pg[0] == _TIKAP_BOOKS[0]:
+            # the Tikapaṭṭhāna window crosses its volumes; commentary pages are not gaps
+            end = min(end, _pts.book(_TIKAP_BOOKS[-1]).last_page)
+            ps = [(n, _tikap_page(n)) for n in range(pg[1], end + 1)
+                  if n not in _tikap_not_text()]
+        else:
+            end = min(end, _pts.book(pg[0]).last_page)
+            ps = [(n, _pts.page(pg[0], n)) for n in range(pg[1], end + 1)]
         if _pts.book(pg[0]).abbr in _gretil_transcribed() and any(not p for _, p in ps):
             # **Reviewed transcriptions require a complete window**: an unreviewed page
             # is a gap that would read as "Eᵉ omits". Without every page, exclude PTS
@@ -1082,11 +1148,11 @@ def texts(units: list, i: int, report: dict = None,
             report['pts: ventana con páginas sin revisar, sin testigo'] = sum(1 for _, p in ps if not p)
             raw.pop('pts', None)
             ps = []
-        pieces['pts'] = [(f'{_pts.book(pg[0]).abbr} {n}', p.text)
+        pieces['pts'] = [(f'{p.abbr} {n}', p.text)
                          for n, p in ps if p and p.text]
         # same pages without database-braced material: their difference
         # identifies words absent from the printed book
-        pieces[WITHOUT_BRACES] = [(f'{_pts.book(pg[0]).abbr} {n}', p.without_braces)
+        pieces[WITHOUT_BRACES] = [(f'{p.abbr} {n}', p.without_braces)
                               for n, p in ps if p and p.text]
         t = ' '.join(p.text for _, p in ps if p)
         if t:
