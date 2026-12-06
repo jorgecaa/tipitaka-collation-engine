@@ -254,3 +254,22 @@ def test_reader_tools_can_use_this_project(tmp_path):
     for name in ('data/raw/Canonical', 'data/raw/khmer/canon', 'data/raw/khmer/ke-volumes.json',
                  'data/manifests/escaneos.json', 'data/units/tipitaka.json'):
         assert (root / name).exists(), name
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_snan_unit_without_pts_citation_starts_at_vri_mark():
+    """SN/AN rows without `pts_ref` take the PTS start page from the VRI P mark."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('PTS source not available')
+    data = json.loads((ROOT / 'data' / 'derived' / 'foureditions.json').read_text())
+    units = data if isinstance(data, list) else (
+        data.get('units') or data.get('unidades') or list(data.values())[0])
+    by_id = {u['id']: u for u in units}
+    for uid, ref in (('SN 22.148', 'S iii 179'), ('AN 10.199', 'A v 281')):
+        u = by_id[uid]
+        assert not (u.get('pts') or {}).get('ref')
+        x = pts.parse_ref(ref)
+        assert collate._pts_page(u) == (x.book_no, x.page_no)

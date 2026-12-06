@@ -725,7 +725,15 @@ _VIN_ROMAN_NUMERAL = {'1': 'Vin I', '2': 'Vin II', '3': 'Vin III', '4': 'Vin IV'
 #: nowhere in −3…+3 in 4, whose opening lists differ in PTS). Paṭṭhāna has
 #: neither marks nor table citations: no PTS witness.
 PTS_ABH_BY_VRI = True
-ABHIDHAMMA = ('Dhs', 'Vibh', 'Dhātuk', 'Kv', 'Yam', 'Paṭṭh')
+#: Saṃyutta and Aṅguttara rows WITHOUT a table citation (2026-12-06): 218 rows, 41 of them
+#: outside quarantine. Without `pts_ref` they had no PTS witness. VRI P marks carry the
+#: volume (`3.0179` = S III 179). In the 41, the row paragraph's mark and the table's
+#: `page_pts` give the same page in all 41; across 3,096 SN/AN rows WITH a citation, the
+#: citation equals the mark in 2,438 and is one page later in 427. Start at the mark, as in
+#: the Vinaya; rows with a citation are unchanged.
+PTS_SNAN_UNCITED_BY_VRI = True
+_SNAN_SIGLUM = {'SN': 'S', 'AN': 'A'}
+ABHIDHAMMA =('Dhs', 'Vibh', 'Dhātuk', 'Kv', 'Yam', 'Paṭṭh')
 #: Books whose PTS never enters the collation (Jorge, 2026-11-16: «el Yamaka PTS»
 #: is banned for its excess of abbreviations): no PTS witness, the other editions
 #: are collated as always.
@@ -758,6 +766,15 @@ def _pts_page(u):
             x = _pts.parse_ref(r.split(' – ')[0])
             return (x.book_no, max(1, x.page_no - 1)) if x.resolvable else None
         return None
+    if not r and u.get('book') in _SNAN_SIGLUM and PTS_SNAN_UNCITED_BY_VRI \
+            and (u.get('cst') or {}).get('paragraph'):
+        from foureditions.sources import vri as _vri
+        pair = _vri.paragraph(u['cst']['file'], u['cst']['paragraph'], page=_hint(u['cst']))
+        v, _, n = ((pair.pages or {}).get('P') or '').partition('.') if pair else ('', '', '')
+        roman = {'1': 'I', '2': 'II', '3': 'III', '4': 'IV', '5': 'V'}.get(v.lstrip('0'))
+        x = _pts.parse_ref(f'{_SNAN_SIGLUM[u["book"]]} {roman} {int(n)}') \
+            if roman and n.isdigit() else None
+        return (x.book_no, x.page_no) if x and x.resolvable else None
     if not r:
         return None
     if u.get('book') in ('Nidd I', 'Nidd II'):
