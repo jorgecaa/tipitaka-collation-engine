@@ -1389,8 +1389,8 @@ def texts(units: list, i: int, report: dict = None,
                 _JA_REFERRED.clear()
             _JA_REFERRED[out[BASE]] = target
             report['pts: apadāna que la PTS no repite (remite)'] = target
-    if PTS_SHORT_GRAMS and pts_window and out.get('pts') and not ja_pts \
-            and len(out.get(BASE, '').split()) < PTS_SHORT_WORDS \
+    if PTS_SHORT_GRAMS and pts_window and out.get('pts') and not ja_pts and out.get(BASE) \
+            and len(out[BASE].split()) < PTS_SHORT_WORDS \
             and pn.vocabulary_overlap(out[BASE], out['pts']) < WITNESS_THRESHOLD:
         x = _short_admission(out[BASE], out['pts'], *pts_window)
         if x and x[0] >= PTS_SHORT_SHARE and x[0] >= PTS_SHORT_RATIO * x[1]:
