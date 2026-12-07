@@ -2096,6 +2096,45 @@ _SUBSTITUTE = (re.compile(r'for\s+(\w+)\s+substitute\s+(\w+)', re.I),
 REPEAT_MAX_PAGES = 15
 
 
+#: Several at once, paired in order: «for adhammacariyā-visamacariyā hoti, for
+#: dhammacariyā-samacariyā hoti, and for Sāleyyakā substitute adhammacārī visamacārī hoti,
+#: dhammacārī samacārī hoti, and Verañjakā, respectively» (MN I 291).
+_SUBSTITUTE_MANY = re.compile(r'\b(for\s.+?)\s+substitute\s+(.+?)\s*,?\s*respectively', re.I | re.S)
+
+
+def _substitutions(tail: str) -> list:
+    """(word in the passage, word to put) pairs a repeat instruction asks for, in order."""
+    m = _SUBSTITUTE_MANY.search(tail)
+    if m:
+        olds = [x.strip(' ,') for x in re.split(r'\bfor\s+', m.group(1)) if x.strip(' ,')]
+        olds = [re.sub(r',?\s*\band$', '', x).strip(' ,') for x in olds]
+        news = [x.strip() for x in re.split(r',\s*(?:and\s+)?|\s+and\s+', m.group(2)) if x.strip()]
+        if len(olds) == len(news) > 1:
+            return list(zip(olds, news))
+        return []                       # unpaired: substitute nothing rather than guess
+    for i, rx in enumerate(_SUBSTITUTE):
+        x = rx.search(tail)
+        if x:
+            return [(x.group(1), x.group(2)) if i == 0 else (x.group(2), x.group(1))]
+    return []
+
+
+def _loose(old: str) -> str:
+    """Pattern for a word or phrase of the instruction as the page prints it: a letter may
+    stand for a doubled one («for Aggivesana substitute», MN II 93; the text reads
+    «Aggivessana»), a word may be broken at a line end with a hyphen («adhammacariyā-vi-
+    samacariyā», MN I 286), and a space or hyphen between words may be either."""
+    out = []
+    for c in old:
+        if c.isalpha():
+            out.append(re.escape(c) + r'+(?:-\s+)?')
+        elif c in ' -\n\t':
+            out.append(r'[\s-]+')
+        else:
+            out.append(re.escape(c))
+    return re.sub(r'(?:\[\\s-\]\+)+', r'[\\s-]+', ''.join(out))
+
+
 def _explicit_repeats(book_no: int, pages: list) -> list:
     """Raw text of each passage the window's pages tell the reader to repeat."""
     raw = '\n'.join(p.text for p in (_pts.page(book_no, n, raw=True) for n in pages)
@@ -2121,15 +2160,8 @@ def _explicit_repeats(book_no: int, pages: list) -> list:
         seen.add((src.book_no, a, b))
         text = ' '.join(p.text for p in (_pts.page(src.book_no, k) for k in range(a, b + 1))
                         if p and p.text)
-        for i, rx in enumerate(_SUBSTITUTE):
-            x = rx.search(tail)
-            if x:
-                old, new = (x.group(1), x.group(2)) if i == 0 else (x.group(2), x.group(1))
-                # a letter of the instruction may stand for a doubled one in the text:
-                # «for Aggivesana substitute» (MN II 93), the text reads «Aggivessana»
-                loose = ''.join(re.escape(c) + '+' if c.isalpha() else re.escape(c) for c in old)
-                text = re.sub(rf'\b{loose}\b', new, text, flags=re.I)
-                break
+        for old, new in _substitutions(tail):
+            text = re.sub(rf'\b{_loose(old)}\b', new, text, flags=re.I)
         out.append(text)
     return out
 

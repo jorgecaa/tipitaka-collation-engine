@@ -311,6 +311,17 @@ def test_pts_gate_reads_abbreviations_opened():
     assert 'Aggivessana' not in repeats[1] and 'tisso upamā' in repeats[1]
     # within one page: «p. 182 l. 19 to l. 33» (MN II 226–227)
     assert len(collate._explicit_repeats(pts.book('MN II').book_no, [226, 227])) == 4
+    # several substitutions paired in order, «…, respectively» (MN I 291)
+    assert collate._substitutions('; for adhammacariyā-visamacariyā hoti, for\n'
+                                  'dhammacariyā-samacariyā hoti, and for Sāleyyakā substitute\n'
+                                  'adhammacārī visamacārī hoti, dhammacārī samacārī hoti,\n'
+                                  'and Verañjakā, respectively') == [
+        ('adhammacariyā-visamacariyā hoti', 'adhammacārī visamacārī hoti'),
+        ('dhammacariyā-samacariyā hoti', 'dhammacārī samacārī hoti'),
+        ('Sāleyyakā', 'Verañjakā')]
+    verañjaka = collate._explicit_repeats(pts.book('MN I').book_no, [291])[0]
+    assert 'visamacariyā hoti' not in verañjaka.replace('-\n', '').replace('- ', '')
+    assert verañjaka.count('Verañjakā') >= 3
     units = collate._units()
     for uid in ('MN 85', 'DN 10'):
         i = collate.locate(units, uid)
