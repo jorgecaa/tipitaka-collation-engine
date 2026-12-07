@@ -1258,7 +1258,7 @@ def texts(units: list, i: int, report: dict = None,
     if PRINTED_TRUNCATION and out.get('pts') and raw.get('pts'):
         _record_truncations(out['pts'], _printed_truncations(raw['pts'], pts_book))
     if PTS_EXPLICIT_REPEAT and pts_window and out.get('pts') and not ja_pts:
-        borrowed = _explicit_repeats(*pts_window)
+        borrowed = _explicit_repeats(*pts_window, base=out.get(BASE))
         if borrowed:
             _record_borrowed(out['pts'], [pn.normalize(b, 'pts', libro=pts_book) for b in borrowed])
             report['pts: pasajes remitidos por la PTS'] = len(borrowed)
@@ -2090,7 +2090,46 @@ _REPEAT = re.compile(
     r'repeat(?:ed)?\s+from\s+(?:vol\.?\s*([ivx]+)\s*,?\s*)?p\.?\s*(\d+)[^;)]*?\bto\s*'
     r'(?:(?:\S+\s+)?p\.?\s*(\d+)|[l1]\.\s*\d+)([^)]*)', re.I | re.S)
 _SUBSTITUTE = (re.compile(r'for\s+(\w+)\s+substitute\s+(\w+)', re.I),
-               re.compile(r'with\s+(\w+)\s+substituted\s+for\s+(\w+)', re.I))
+               re.compile(r'with\s+(\w+)\s+substituted\s+for\s+(\w+)', re.I),
+               # «substituting Bhāradvāja for Aggi- vessana» (MN II 212): a word broken at a line end
+               re.compile(r'substituting\s+(\w+)\s+for\s+(\w+(?:-\s+\w+)?)', re.I))
+#: **The other form of the MN, «&c. as …»** (2026-12-07): the passage named by page, as
+#: «repeat from» does. «(&c as 1. 343 line 2 down to 349 line 3)» (MN II 162, «1.» the
+#: volume), «(&c. as p. 55)», «(&c. as from line 28 of Vol. I page 163 to page 167 line 8,
+#: substituting Bhāradvāja for bhikkhave)» (MN II 212), «(&c. as above page 47, last line, to
+#: page 53 line 15)» (MN III 55), «(&c. as Vol. II. p. 193, line 1 to line 23)» (MN III 259).
+#: «&c. as above» with no page (13 in the MN) names no passage, and is left.
+_ETC_AS = re.compile(r'&c[.,]?\s+as\s+([^)]*)\)', re.I | re.S)       # «&c, as» too (MN II 164)
+_ETC_SPAN = re.compile(r'\bpp\.\s*\{?(\d+)\s*(?:-|–|--)+\s*(\d+)', re.I)   # «pp. 54 -- 5»: 54 to 55
+_ETC_VOLUME = re.compile(r'\bvol\.?\s*([ivx]+)\b', re.I)
+_ETC_PAGE = re.compile(r'(?:\bpages?\b|\bpp?\.)\s*\{?(\d+)', re.I)
+_ETC_BARE = re.compile(r'^\s*(\d)\.\s+(\d+)\b.*?\bto\s+(\d+)\b', re.S)    # «1. 343 … down to 349»
+_ROMAN = {'1': 'i', '2': 'ii', '3': 'iii', '4': 'iv', '5': 'v', '6': 'vi'}
+
+
+def _instructions(raw: str):
+    """(volume or None, first page, last page, rest of the instruction) of every passage the
+    text sends the reader to by page: «repeat from …» and the MN's «&c. as …»."""
+    for m in _REPEAT.finditer(raw):
+        yield m.group(1), int(m.group(2)), int(m.group(3)) if m.group(3) else int(m.group(2)), \
+            m.group(4), m.start()
+    for m in _ETC_AS.finditer(raw):
+        body = m.group(1)
+        bare = _ETC_BARE.match(body)
+        if bare:
+            yield _ROMAN.get(bare.group(1)), int(bare.group(2)), int(bare.group(3)), body, m.start()
+            continue
+        span = _ETC_SPAN.search(body)
+        if span:
+            a, end = span.group(1), span.group(2)
+            pages = [int(a), int(a[:len(a) - len(end)] + end)]
+        else:
+            pages = [int(x) for x in _ETC_PAGE.findall(body)]
+        if not pages:
+            continue                    # «&c. as above»: no passage named
+        v = _ETC_VOLUME.search(body)
+        yield (v.group(1) if v else None), pages[0], pages[1] if len(pages) > 1 else pages[0], body, \
+            m.start()
 #: Longest stretch taken (pages): a number still impossible after removing a glued footnote
 #: call is not followed.
 REPEAT_MAX_PAGES = 15
@@ -2115,7 +2154,8 @@ def _substitutions(tail: str) -> list:
     for i, rx in enumerate(_SUBSTITUTE):
         x = rx.search(tail)
         if x:
-            return [(x.group(1), x.group(2)) if i == 0 else (x.group(2), x.group(1))]
+            old, new = (x.group(1), x.group(2)) if i == 0 else (x.group(2), x.group(1))
+            return [(re.sub(r'-\s+', '', old), new)]
     return []
 
 
@@ -2135,16 +2175,45 @@ def _loose(old: str) -> str:
     return re.sub(r'(?:\[\\s-\]\+)+', r'[\\s-]+', ''.join(out))
 
 
-def _explicit_repeats(book_no: int, pages: list) -> list:
-    """Raw text of each passage the window's pages tell the reader to repeat."""
+#: **An instruction belongs to the unit whose text precedes it** (2026-12-07). The window ends
+#: on the page where the next unit begins, and that page may carry the next unit's
+#: instruction: MN 94's window reaches MN II 164, where MN 95 sends the reader to pp. 54–55
+#: after «Opasādaṃ ajjhāvasati … Samaṇo khalu . . . bho Gotamo». The words before an
+#: instruction (`CONTEXT_WORDS`) must be the unit's: at least `CONTEXT_SHARE` of their runs
+#: of `CONTEXT_GRAM` letters, spaces left out, in the base. Letters and not words: PTS and VRI
+#: divide words differently («daharo va samāno susu kāḷakeso», «daharova samāno
+#: susukāḷakeso»). Measured on the 16 instructions of 8 MN units: the next unit's, 0.10;
+#: the unit's own, 0.59 to 1.00.
+CONTEXT_WORDS = 15
+CONTEXT_GRAM = 6
+CONTEXT_SHARE = 0.4
+_NOT_PALI_LETTER = re.compile(r'[^a-zāīūṃṅñṭḍṇḷ]')
+
+
+def _grams(text: str) -> set:
+    x = _NOT_PALI_LETTER.sub('', pn.normalize(text, 'pts').lower())
+    return {x[i:i + CONTEXT_GRAM] for i in range(len(x) - CONTEXT_GRAM + 1)}
+
+
+def _ours(raw: str, start: int, base: str) -> bool:
+    words = re.sub(r'-\s*\n\s*', '', raw[max(0, start - 600):start]).split()
+    context = _grams(' '.join(words[-CONTEXT_WORDS:]))
+    if not context:
+        return True                     # nothing before it on the window's pages
+    return len(context & _grams(base)) / len(context) >= CONTEXT_SHARE
+
+
+def _explicit_repeats(book_no: int, pages: list, base: str = None) -> list:
+    """Raw text of each passage the window's pages tell the reader to repeat; with `base`,
+    only the instructions whose preceding words are the unit's (`_ours`)."""
     raw = '\n'.join(p.text for p in (_pts.page(book_no, n, raw=True) for n in pages)
                      if p and p.text)
     here = _pts.book(book_no)
     series = here.abbr.split()[0]
     out, seen = [], set()
-    for m in _REPEAT.finditer(raw):
-        vol, a, tail = m.group(1), int(m.group(2)), m.group(4)
-        b = int(m.group(3)) if m.group(3) else a
+    for vol, a, b, tail, start in _instructions(raw):
+        if base is not None and not _ours(raw, start, base):
+            continue
         # A footnote call glued to a page number: «p.2406 1.30 to p.249» is p. 240 with
         # note 6 (MN II 93; MN I 240 l. 30 begins «Api-ssu maṃ Aggivessana tisso upamā»).
         # Drop the last digit only when the pair is impossible as printed and possible so.

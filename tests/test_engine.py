@@ -319,6 +319,17 @@ def test_pts_gate_reads_abbreviations_opened():
         ('adhammacariyā-visamacariyā hoti', 'adhammacārī visamacārī hoti'),
         ('dhammacariyā-samacariyā hoti', 'dhammacārī samacārī hoti'),
         ('Sāleyyakā', 'Verañjakā')]
+    # the MN's other form, «&c. as …», with its page forms (MN II 162, 164, 212; MN III 259)
+    def found(book, page):
+        raw = pts.page(pts.book(book).book_no, page, raw=True).text
+        return [(v and v.upper(), a, b) for v, a, b, _, _ in collate._instructions(raw)]
+    assert ('I', 343, 349) in found('MN II', 162)
+    assert (None, 54, 55) in found('MN II', 164) and (None, 55, 55) in found('MN II', 164)
+    assert found('MN II', 212) == [('I', 163, 167), ('I', 240, 247), ('I', 248, 249)]
+    assert ('II', 193, 193) in found('MN III', 259)
+    assert found('MN II', 79) == []                       # «&c. as above»: no page named
+    bhāradvāja = collate._explicit_repeats(pts.book('MN II').book_no, [212])
+    assert all('Aggivess' not in r and 'Bhāradvāja' in r for r in bhāradvāja)
     verañjaka = collate._explicit_repeats(pts.book('MN I').book_no, [291])[0]
     assert 'visamacariyā hoti' not in verañjaka.replace('-\n', '').replace('- ', '')
     assert verañjaka.count('Verañjakā') >= 3
@@ -330,6 +341,12 @@ def test_pts_gate_reads_abbreviations_opened():
         assert pn.vocabulary_overlap(txt[collate.BASE], txt['pts']) < collate.WITNESS_THRESHOLD
         assert collate._expanded_overlap(txt[collate.BASE], txt['pts'], sheets) \
             >= collate.WITNESS_THRESHOLD
+    # the window ends on the page where the next unit begins: MN 94's reaches MN II 164,
+    # whose instructions are MN 95's (the words before them are not MN 94's)
+    i = collate.locate(units, 'MN 94')
+    report, sheets = {}, {}
+    txt = collate.texts(units, i, report, sheets)
+    assert report.get('pts: pasajes remitidos por la PTS') == 1
 
 
 def test_referred_span_is_the_densest_stretch():
