@@ -1,0 +1,121 @@
+archivo	libro	unidad	estado_xml	notas_ee_unavailable	referencia_pts	pagina_inicio_codigo_actual	palabras_ee	vocabulario_compartido	causa	marcas	mejor_desplazamiento	grupo
+s0516m	Nidd II	Nidd II 23	collated	1346	Nidd II 23	37:57	2420	0.116	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; ke:pagina-inferida; ke:tramos-unidos; cnd:revisada	+1 páginas → 0.068	
+s0516m	Nidd II	Nidd II 22	collated	466	Nidd II 22				Niddesa: la capa de páginas no da página	ke:parcial; cnd:revisada		
+s0516m	Nidd II	Nidd II 8	collated	376	Nidd II 8				Niddesa: la capa de páginas no da página	name-differs; ke:ausente; cnd:revisada		
+s0202m	MN	MN 85	collated	354	M ii 91	10:91	1330	0.252	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; ke:pagina-inferida; ke:tramos-unidos	+1 páginas → 0.186	
+s0516m	Nidd II	Nidd II 7	collated	244	Nidd II 7				Niddesa: la capa de páginas no da página	name-differs; ke:ausente; cnd:revisada		
+s0202m	MN	MN 100	collated	243	M ii 209,20	10:209	956	0.290	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; ke:pagina-inferida; ke:tramos-unidos	+1 páginas → 0.172	
+s0516m	Nidd II	Nidd II 5	collated	222	Nidd II 5				Niddesa: la capa de páginas no da página	name-differs; ke:ausente; cnd:revisada		
+s0516m	Nidd II	Nidd II 19	collated	201	Nidd II 19				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0101m	DN	DN 10	collated	198	D i 204,3	6:204	1198	0.235	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; ke:pagina-inferida	+0 páginas → 0.125	
+s0516m	Nidd II	Nidd II 9	collated	194	Nidd II 9				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0516m	Nidd II	Nidd II 10	collated	168	Nidd II 10				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; ke:tramos-unidos; cnd:revisada		
+s0516m	Nidd II	Nidd II 11	collated	165	Nidd II 11				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0516m	Nidd II	Nidd II 18	collated	134	Nidd II 18				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0516m	Nidd II	Nidd II 17	collated	125	Nidd II 17				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; cnd:revisada		
+s0516m	Nidd II	Nidd II 14	collated	123	Nidd II 14				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0516m	Nidd II	Nidd II 15	collated	118	Nidd II 15				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0516m	Nidd II	Nidd II 21	collated	115	Nidd II 21				Niddesa: la capa de páginas no da página	ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0516m	Nidd II	Nidd II 20	collated	108	Nidd II 20				Niddesa: la capa de páginas no da página	ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0516m	Nidd II	Nidd II 6	collated	96	Nidd II 6				Niddesa: la capa de páginas no da página	name-differs; ke:ausente; cnd:revisada		
+s0202m	MN	MN 92	collated	89	M ii 146,23	10:146	306	0.102	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; ke:pagina-inferida; ke:tramos-unidos	-5 páginas → 0.066	
+s0202m	MN	MN 98	collated	84	M ii 196,10	10:196	108	0.038	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; ke:pagina-inferida	+1 páginas → 0.026	
+s0516m	Nidd II	Nidd II 16	collated	79	Nidd II 16				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0507m	Pv	Pv 37	collated	65	Pv 37	28:79	195	0.035	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; enlace:revisado; bjt:sin-etiqueta; se:remite; pts:remite; ke:no-confirma	+3 páginas → 0.035	
+s0516m	Nidd II	Nidd II 12	collated	65	Nidd II 12				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0513m	Ja	Ja 508	collated	51	Ja iv 473	33:473			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; ke:tramos-unidos; bjt:índice; ke:no-confirma		
+s0513m	Ja	Ja 500	collated	46	Ja iv 412,23	33:412			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; bjt:índice; ke:no-confirma		
+s0513m	Ja	Ja 517	collated	46	Ja v 75,9	34:75			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; bjt:índice		
+s0516m	Nidd II	Nidd II 13	collated	46	Nidd II 13				Niddesa: la capa de páginas no da página	name-differs; ke:parcial; ke:pagina-inferida; cnd:revisada		
+s0404m3	AN	AN 10.115-116	quarantine	33	A v 224,34	21:224	1217	0.749	con el código actual Eᵉ pasa el filtro	pts-numbering-divergent; ke:ausente; bjt:índice; quarantine		en cuarentena
+s0304m	SN	SN 35.103	collated	30	S iv 103,16	15:103	481	0.057	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; enlace:corregido	+1 páginas → 0.045	
+s0513m	Ja	Ja 441	collated	29	Ja iv 14,6	33:14			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; bjt:índice; ke:no-confirma		
+s0304m	SN	SN 35.127	collated	28	S iv 131,13	15:131	175	0.016	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; ke:tramos-unidos; enlace:corregido	+5 páginas → 0.091	
+s0402m2	AN	AN 3.37-38	quarantine	24	A i 142,14	17:142	343	0.536	con el código actual Eᵉ pasa el filtro	pts-numbering-divergent; ke:ausente; bjt:índice; quarantine		en cuarentena
+s0404m1	AN	AN 8.21-22	quarantine	23	A iv 208,22	20:208	830	0.825	con el código actual Eᵉ pasa el filtro	pts-numbering-divergent; ke:ausente; bjt:índice; quarantine		en cuarentena
+s0513m	Ja	Ja 471	collated	23	Ja iv 186,23	33:186			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; ke:tramos-unidos; bjt:índice; ke:no-confirma		
+s0305m	SN	SN 45.149	collated	22		16:45	294	0.500	con el código actual Eᵉ pasa el filtro	ke:parcial; ke:pagina-inferida; enlace:corregido		sin referencia: corregido en la rama
+s0507m	Pv	Pv 17	collated	21	Pv 17	28:25	158	0.055	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; enlace:revisado; bjt:sin-etiqueta; se:remite; pts:remite; ke:no-confirma	+1 páginas → 0.095	
+s0513m	Ja	Ja 452	collated	21	Ja iv 72,14	33:72			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; ke:tramos-unidos; bjt:índice; ke:no-confirma		
+s0507m	Pv	Pv 39	collated	20	Pv 39	28:85	131	0.033	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; enlace:revisado; bjt:sin-etiqueta; se:remite; pts:remite; ke:no-confirma	+3 páginas → 0.043	
+s0513m	Ja	Ja 470	collated	20	Ja iv 186,20	33:186			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; bjt:índice; ke:no-confirma		
+s0304m	SN	SN 35.121	collated	18	S iv 128,25	15:128	342	0.060	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	+2 páginas → 0.078	
+s0510m2	Tha-ap	Tha-ap 558	collated	18	-				referencia «-» en la tabla (sin página)	se:suspect; pts:not-collated; ke:ausente; se:ausente; pts:ausente; thap:revisada		
+s0513m	Ja	Ja 464	collated	18	Ja iv 144,4	33:144			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; ke:pagina-inferida; ke:tramos-unidos; bjt:índice; ke:no-confirma		
+s0303m	SN	SN 22.123	collated	17	S iii 169,4	14:169	158	0.154	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; enlace:corregido	-1 páginas → 0.397	
+s0304m	SN	SN 35.113	collated	17	S iv 115,1	15:115	280	0.149	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	+0 páginas → 0.085	
+s0304m	SN	SN 35.107	collated	15	S iv 109,2	15:109	161	0.036	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	-2 páginas → 0.125	
+s0305m	SN	SN 45.139	collated	15		16:41	317	0.733	con el código actual Eᵉ pasa el filtro	ke:parcial; ke:pagina-inferida; enlace:corregido		sin referencia: corregido en la rama
+s0304m	SN	SN 35.120	collated	13	S iv 127,4	15:127	265	0.025	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	-1 páginas → 0.068	
+s0510m2	Tha-ap	Tha-ap 553	collated	13	-				referencia «-» en la tabla (sin página)	se:suspect; pts:not-collated; ke:ausente; se:ausente; pts:ausente; thap:revisada		
+s0305m	SN	SN 45.181	collated	12		16:61	307	0.500	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:revisado; enlace:corregido		sin referencia: corregido en la rama
+s0510m1	Tha-ap	Tha-ap 336	collated	12	-				referencia «-» en la tabla (sin página)	pts:not-collated; ke:parcial; pts:ausente; thap:revisada; ke:no-confirma		
+s0510m2	Tha-ap	Tha-ap 560	collated	12	-				referencia «-» en la tabla (sin página)	se:suspect; pts:not-collated; ke:ausente; se:ausente; pts:ausente; thap:revisada		
+s0305m	SN	SN 45.150	collated	11		16:46	306	0.605	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.160	collated	11		16:53	295	0.640	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0513m	Ja	Ja 341	collated	11	Ja iii 132,18	32:132			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; ke:pagina-inferida; bjt:índice; ke:no-confirma		
+s0304m	SN	SN 35.115	collated	10	S iv 116,29	15:116	689	0.082	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	-2 páginas → 0.061	
+s0513m	Ja	Ja 350	collated	9	Ja iii 152,12	32:152			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; ke:tramos-unidos; bjt:índice; ke:no-confirma		
+s0305m	SN	SN 45.146-148	collated	8		16:44	270	0.595	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0513m	Ja	Ja 170	collated	8	Ja ii 63	31:63			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; bjt:índice; ke:no-confirma		
+s0304m	SN	SN 35.114	collated	7	S iv 116,12	15:116	150	0.049	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; ke:pagina-inferida; enlace:corregido	-4 páginas → 0.049	
+s0305m	SN	SN 45.122-126	collated	7		16:41	93	0.200	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; enlace:corregido	-1 páginas → 0.350	
+s0305m	SN	SN 45.128-132	collated	7		16:41	93	0.211	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; enlace:corregido	-3 páginas → 0.342	
+s0305m	SN	SN 45.159	collated	7		16:51	525	0.627	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0402m2	AN	AN 3.112	collated	7	A i 264,2	17:264	359	0.135	no pasa el filtro de vocabulario compartido (<0,30)	bjt:índice	-1 páginas → 0.673	
+s0510m1	Tha-ap	Tha-ap 335	collated	7	-				referencia «-» en la tabla (sin página)	pts:not-collated; ke:parcial; pts:ausente; thap:revisada; ke:no-confirma		
+s0513m	Ja	Ja 364	collated	7	Ja iii 197	32:197			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; bjt:índice; ke:no-confirma		
+s0304m	SN	SN 35.86	collated	6	S iv 83,1	15:83	256	0.026	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	+3 páginas → 0.295	
+s0305m	SN	SN 45.154	collated	6		16:48	388	0.733	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 49.23-34	collated	6		16:245	240	0.719	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:revisado		sin referencia: corregido en la rama
+s0402m2	AN	AN 3.78	collated	6	A i 225,24	17:225	195	0.174	no pasa el filtro de vocabulario compartido (<0,30)	bjt:índice; enlace:corregido	-1 páginas → 0.587	
+s0304m	SN	SN 35.104	collated	5	S iv 105,11	15:105	530	0.128	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:pagina-inferida; enlace:corregido	+2 páginas → 0.308	
+s0304m	SN	SN 35.108	collated	5	S iv 109,20	15:109	325	0.066	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	-2 páginas → 0.393	
+s0305m	SN	SN 45.116	collated	5		16:40	92	0.391	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.134-138	collated	5		16:41	93	0.327	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 47.95-104	collated	5		16:191	237	0.776	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:revisado		sin referencia: corregido en la rama
+s0403m1	AN	AN 5.14-15	quarantine	5	A iii 10,13	19:10	322	0.858	con el código actual Eᵉ pasa el filtro	pts-numbering-divergent; ke:ausente; bjt:índice; quarantine		en cuarentena
+s0403m1	AN	AN 5.205-206	quarantine	5	A iii 248,15	19:248	306	0.895	con el código actual Eᵉ pasa el filtro	pts-numbering-divergent; ke:ausente; bjt:índice; quarantine		en cuarentena
+s0510m1	Tha-ap	Tha-ap 334	collated	5	-				referencia «-» en la tabla (sin página)	pts:not-collated; ke:parcial; pts:ausente; thap:revisada; ke:no-confirma		
+s0303m	SN	SN 24.96	collated	4		14:223	549	0.737	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0304m	SN	SN 35.124	collated	4	S iv 130,12	15:130	191	0.029	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; ke:pagina-inferida; enlace:corregido	-3 páginas → 0.103	
+s0305m	SN	SN 45.155	collated	4		16:49	380	0.531	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 52.24	collated	4	S v 305,21	16:305	242	0.265	no pasa el filtro de vocabulario compartido (<0,30)		+1 páginas → 0.147	
+s0506m	Vv	Vv 55	collated	4	Vv 55	27:86	84	0.193	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; bjt:índice; bjt:sin-etiqueta	-1 páginas → 0.386	
+s0303m	SN	SN 24.71	collated	3		14:222	422	0.688	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0304m	SN	SN 35.125	collated	3	S iv 130,23	15:130	366	0.057	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	-1 páginas → 0.086	
+s0305m	SN	SN 45.141	collated	3		16:43	251	0.743	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.151	collated	3		16:47	150	0.673	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.179	collated	3		16:60	299	0.538	con el código actual Eᵉ pasa el filtro	ke:ausente; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 46.17	collated	3	S v 81,26	16:81	286	0.254	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial	+1 páginas → 0.169	
+s0305m	SN	SN 53.45-54	collated	3		16:309	257	0.643	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:revisado		sin referencia: corregido en la rama
+s0402m2	AN	AN 3.116	collated	3	A i 267,2	17:267	387	0.295	no pasa el filtro de vocabulario compartido (<0,30)	bjt:índice	-1 páginas → 0.773	
+s0404m3	AN	AN 10.199	collated	3		21:281	118	0.412	con el código actual Eᵉ pasa el filtro	name-differs; ke:pagina-inferida; enlace:corregido		sin referencia: corregido en la rama
+s0506m	Vv	Vv 58	collated	3	Vv 58	27:87	55	0.143	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; bjt:índice; bjt:sin-etiqueta	-2 páginas → 0.367	
+s0510m2	Tha-ap	Tha-ap 557	collated	3	-				referencia «-» en la tabla (sin página)	se:suspect; pts:not-collated; ke:ausente; se:ausente; pts:ausente; thap:revisada		
+s0304m	SN	SN 35.110	collated	2	S iv 110,16	15:110	706	0.174	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	-3 páginas → 0.435	
+s0305m	SN	SN 45.140	collated	2		16:43	119	0.560	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.152	collated	2		16:47	336	0.632	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.157	collated	2		16:50	325	0.636	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.158	collated	2		16:51	147	0.651	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.177	collated	2		16:60	150	0.857	con el código actual Eᵉ pasa el filtro	ke:ausente; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 52.17	collated	2	S v 304,19	16:304	122	0.167	no pasa el filtro de vocabulario compartido (<0,30)		-5 páginas → 0.333	
+s0305m	SN	SN 52.22	collated	2	S v 305,12	16:305	106	0.200	no pasa el filtro de vocabulario compartido (<0,30)		-2 páginas → 0.200	
+s0401m	AN	AN 1.296-305	quarantine	2	A i 30,6	17:30	148	0.821	con el código actual Eᵉ pasa el filtro	pts-numbering-divergent; ke:ausente; quarantine		en cuarentena
+s0402m1	AN	AN 2.65-77	collated	2	A I 82	17:82	488	0.294	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; bjt:índice	-1 páginas → 0.176	
+s0402m2	AN	AN 3.10	collated	2	A i 163,23	17:163	809	0.105	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; pts:1-units-folded; enlace:revisado; bjt:índice	-2 páginas → 0.132	
+s0508m	Thag	Thag 3.15	collated	2	Th 261-263	29:32	110	0.138	no pasa el filtro de vocabulario compartido (<0,30)	ke:parcial; bjt:índice; enlace:revisado	-3 páginas → 0.793	
+s0510m2	Tha-ap	Tha-ap 555	collated	2	-				referencia «-» en la tabla (sin página)	se:suspect; pts:not-collated; ke:ausente; se:ausente; pts:ausente; thap:revisada		
+s0510m2	Tha-ap	Tha-ap 556	collated	2	-				referencia «-» en la tabla (sin página)	se:suspect; pts:not-collated; ke:ausente; se:ausente; pts:ausente; thap:revisada		
+s0513m	Ja	Ja 192	collated	2	Ja ii 115	31:115			la ventana PTS no entra: pts: el jātaka no tiene versos en la PTS	pts:not-collated; ke:parcial; ke:pagina-inferida; bjt:índice; ke:no-confirma		
+s0304m	SN	SN 35.109	collated	1	S iv 110,3	15:110	164	0.087	no pasa el filtro de vocabulario compartido (<0,30)	name-differs; ke:parcial; enlace:corregido	-2 páginas → 0.391	
+s0305m	SN	SN 45.156	collated	1		16:50	179	0.639	con el código actual Eᵉ pasa el filtro	ke:parcial; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.174	collated	1		16:59	124	0.750	con el código actual Eᵉ pasa el filtro	ke:ausente; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 45.178	collated	1		16:60	150	0.640	con el código actual Eᵉ pasa el filtro	ke:ausente; enlace:corregido		sin referencia: corregido en la rama
+s0305m	SN	SN 52.18	collated	1	S v 304,22	16:304	228	0.167	no pasa el filtro de vocabulario compartido (<0,30)	enlace:corregido	-5 páginas → 0.333	
+s0305m	SN	SN 52.19	collated	1	S v 305,1	16:305	106	0.231	no pasa el filtro de vocabulario compartido (<0,30)		-2 páginas → 0.308	
+s0305m	SN	SN 52.20	collated	1	S v 305,4	16:305	106	0.286	no pasa el filtro de vocabulario compartido (<0,30)		-2 páginas → 0.286	
+s0305m	SN	SN 52.23	collated	1	S v 305,17	16:305	106	0.263	no pasa el filtro de vocabulario compartido (<0,30)		+0 páginas → 0.316	
+s0402m1	AN	AN 2.310-479	quarantine	1	A i 100,8	17:100	292	0.720	con el código actual Eᵉ pasa el filtro	pts-numbering-divergent; ke:ausente; quarantine		en cuarentena
+s0510m2	Tha-ap	Tha-ap 559	collated	1	-				referencia «-» en la tabla (sin página)	se:suspect; pts:not-collated; ke:ausente; se:ausente; pts:ausente; thap:revisada		
+s0510m2	Tha-ap	Tha-ap 561	collated	1	-				referencia «-» en la tabla (sin página)	se:suspect; pts:not-collated; ke:ausente; se:ausente; pts:ausente; thap:revisada		

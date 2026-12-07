@@ -22,6 +22,8 @@ counted wrong, lower Jeffreys bound).
 
 Sample.  60 collated units drawn with probability proportional to their base word count
 (SHA-256 of a seed, systematic PPS), so the pooled ratio estimates the word-weighted share.
+Since 2026-12-06 each edition's figure (`by_witness`) has its own 60, drawn only from the
+units that collate it (`witness_frame`); the pooled figure (`all`) keeps the common sample.
 Bound: the 5th percentile of a bootstrap over units (one-sided 95 %).  Quarantined units
 count 0 for the canon-wide figure.
 
@@ -127,16 +129,44 @@ def covered(site, spans) -> bool:
     return False
 
 
+_FRAMES = {}
+
+
+def _read_frame(folder: str) -> tuple:
+    """`({uid: base words}, {uid: editions collated})` of every collated unit in the cache."""
+    if folder not in _FRAMES:
+        sizes, editions = {}, {}
+        for f in glob.glob(os.path.join(folder, '*.pkl')):
+            try:
+                _, acta = pickle.load(open(f, 'rb'))
+            except Exception:
+                continue
+            sizes[acta['unidad']] = len(acta.get('lema_base') or [])
+            editions[acta['unidad']] = frozenset(acta.get('cotejados') or ())
+        _FRAMES[folder] = (sizes, editions)
+    return _FRAMES[folder]
+
+
 def frame(folder: str) -> dict:
     """`{uid: base words}` of every collated unit in the cache."""
-    out = {}
-    for f in glob.glob(os.path.join(folder, '*.pkl')):
-        try:
-            _, acta = pickle.load(open(f, 'rb'))
-        except Exception:
-            continue
-        out[acta['unidad']] = len(acta.get('lema_base') or [])
-    return out
+    return dict(_read_frame(folder)[0])
+
+
+def witness_frame(folder: str, witness: str) -> dict:
+    """`{uid: base words}` of the units that collate `witness`.
+
+    **Each edition is measured on units it is collated in** (Jorge, 2026-12-06: «quita del
+    cálculo de cobertura a los volúmenes que no se pueden cotejar»). Drawn from `frame`, the
+    huge Paṭṭhāna units took 7 of the 60 places and gave Eᵉ 50 units: the edition is not
+    collated there (no PTS print), so its figure rested on fewer units. Drawn from this frame,
+    each edition gets its own 60."""
+    sizes, editions = _read_frame(folder)
+    return {u: n for u, n in sizes.items() if witness in editions[u]}
+
+
+def witness_seed(seed: str, witness: str) -> str:
+    """The seed of an edition's own sample."""
+    return f'{seed}|{witness}'
 
 
 def pps(sizes: dict, n: int, seed: str) -> list:
@@ -242,9 +272,21 @@ def main():
            'all': bootstrap(rows, P_MIN),
            'all_minus_spelling': bootstrap(rows, P_MIN, minus_spelling=True),
            'by_witness': {}, 'by_witness_minus_spelling': {}, 'rows': rows}
+    # each edition on its own PPS sample of the units that collate it (`witness_frame`)
+    res['samples'] = {}
     for w in KEY:
-        sub = [{'words': r['words'], 'witness': {w: r['witness'][w]}}
-               for r in rows if w in r['witness']]
+        frame_w = witness_frame(folder, w)
+        if not frame_w:
+            continue
+        sample_w = pps(frame_w, a.n, witness_seed(a.seed, w))
+        res['samples'][w] = {'frame_units': len(frame_w), 'frame_words': sum(frame_w.values()),
+                             'units': sample_w}
+        for u in sample_w:
+            if u not in done:
+                print(u, file=sys.stderr, flush=True)
+                done[u] = measure(u, folder, notes)
+        sub = [{'words': done[u]['words'], 'witness': {w: done[u]['witness'][w]}}
+               for u in sample_w if w in done[u]['witness']]
         if sub:
             res['by_witness'][w] = bootstrap(sub, P_MIN) | {'units': len(sub)}
             res['by_witness_minus_spelling'][w] = bootstrap(sub, P_MIN, minus_spelling=True)

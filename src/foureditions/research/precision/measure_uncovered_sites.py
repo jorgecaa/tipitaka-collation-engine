@@ -5,7 +5,9 @@ measures converge; Jorge, 2026-11-28: «haz los tres pasos, empezando por el 1»
 (minus the declared identities) and as covered the sites a published claim touches.  Recall is
 T / (T + (1 − p)·U), where U are the uncovered sites and p the share of them that are not
 readings the XML should carry by its own written rules.  This classifies **every** uncovered
-site of the same 60-unit PPS sample, mechanically, in this order (first that applies):
+site of the same 60-unit PPS sample, mechanically, in this order (first that applies). Since
+2026-12-06 each edition's figure uses its own 60 units, drawn from those that collate it
+(`measure_coverage_bound.witness_frame`); the pooled figure keeps the common sample:
 
   grafía por regla        the form rule's spelling pairs, doubled consonant, `vya`/`bya`
                           (already out of S in `measure_coverage_bound`; listed, not counted)
@@ -206,9 +208,12 @@ def main():
     folder = max(glob.glob(os.path.join(cb.CACHE, '*/')), key=os.path.getmtime)
     sizes = cb.frame(folder)
     sample = cb.pps(sizes, 60, cb.SEED)
+    # each edition on its own sample of the units that collate it (`cb.witness_frame`)
+    samples = {w: cb.pps(cb.witness_frame(folder, w), 60, cb.witness_seed(cb.SEED, w))
+               for w in cb.KEY}
     notes = json.load(open(cb.SIDECAR))
     units = {}
-    for u in sample:
+    for u in dict.fromkeys(sample + [u for s_ in samples.values() for u in s_]):
         if u in units:
             continue
         print(u, file=sys.stderr, flush=True)
@@ -220,12 +225,15 @@ def main():
         wr.writeheader()
         for u in units.values():
             wr.writerows(u['rows'])
-    res = {'sample': sample, 'units_without_base_marks': [u for u, d in units.items() if not d['marks_ok']],
+    res = {'sample': sample, 'samples': samples,
+           'units_without_base_marks': [u for u, d in units.items() if not d['marks_ok']],
            'all': summarize(units, sample), 'by_witness': {}}
     for w in cb.KEY:
+        if not samples[w]:
+            continue
         sub = {u: {'words': d['words'], 'counts': {w: d['counts'][w]} if w in d['counts'] else {},
                    'rows': [r for r in d['rows'] if r['witness'] == w]} for u, d in units.items()}
-        res['by_witness'][w] = summarize(sub, sample)
+        res['by_witness'][w] = summarize(sub, samples[w])
     json.dump(res, open(OUT_JSON, 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: res[k] for k in ('units_without_base_marks', 'all', 'by_witness')},
                      ensure_ascii=False, indent=1))
