@@ -623,8 +623,14 @@ def limit(edicion: str, words: int) -> int:
     return (sheets + MARGIN) * STEP[edicion]
 
 
+def _vri_start(u: dict):
+    """Where a unit begins in the VRI: (file, paragraph), or None."""
+    c = u.get('cst') or {}
+    return (c.get('file'), str(c.get('paragraph'))) if c.get('file') else None
+
+
 def _until_the_next(units: list, i: int, pagina,
-                        limit_: int = MAXIMUM_PAGES) -> Optional[int]:
+                        limit_: int = MAXIMUM_PAGES, same_start_bounds: bool = True) -> Optional[int]:
     """End of unit `i`, inferred from the next unit's START.
 
     The table stores only starts, sufficient since one unit ends where the
@@ -641,12 +647,21 @@ def _until_the_next(units: list, i: int, pagina,
     6,610 base words but Eᵉ supplied 190, Cᵉ 124. Excess is harmless:
     nonexistent pages are skipped, extra text handled by collation.
     Shortfall invents omissions.
+
+    `same_start_bounds=False` (the PTS window): a following row that begins at the same VRI
+    paragraph and has no PTS citation of its own does not bound the unit (2026-12-07). «AN 2.1-10» begins where AN 2.1 does and
+    has no PTS citation; since its page is taken from the VRI mark (`PTS_SNAN_UNCITED_BY_VRI`)
+    it is AN 2.1's own page, and it cut AN 2.1's window to that page: 102 Eᵉ words for 313
+    of the base, 0.205 shared, Eᵉ out. Rows with a PTS citation of their own bound as before.
     """
     aqui = pagina(units[i])
+    start = None if same_start_bounds else _vri_start(units[i])
     if aqui is None:
         return None
     book, desde = aqui
     for v in units[i + 1:]:
+        if start is not None and _vri_start(v) == start and not (v.get('pts') or {}).get('ref'):
+            continue                    # begins where this unit does, paged by the VRI mark only
         there = pagina(v)
         if there is None:
             continue
@@ -1134,7 +1149,8 @@ def texts(units: list, i: int, report: dict = None,
         # `document` read the table's unit citation (`Nidd II 5`) as a page through
         # `parse_ref`: without its own page, PTS has no span here.
         raw.pop('pts', None)
-    end = None if pg is None else _until_the_next(units, i, _pts_page, limit('pts', medida))
+    end = None if pg is None else _until_the_next(units, i, _pts_page, limit('pts', medida),
+                                                  same_start_bounds=False)
     if pg and end is not None:
         # The window cap may exceed the book's end: nonexistent pages are not gaps
         # (Peṭakopadesa's last unit reached p. 264 in a 260-page book).

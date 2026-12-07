@@ -462,7 +462,7 @@ def _vl_pts(units: list, i: int, txt: dict = None) -> list:
     txt = txt if txt is not None else C.texts(units, i)
     medida = max(len(txt.get('vri', '').split()), len(txt.get('se', '').split())) \
         or len(txt.get('pts', '').split())
-    end = C._until_the_next(units, i, C._pts_page, C.limit('pts', medida))
+    end = C._until_the_next(units, i, C._pts_page, C.limit('pts', medida), same_start_bounds=False)
     if end is None:
         return []
     book = pg[0]

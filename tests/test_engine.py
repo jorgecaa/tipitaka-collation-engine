@@ -277,6 +277,20 @@ def test_snan_unit_without_pts_citation_starts_at_vri_mark():
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
+def test_pts_window_skips_uncited_row_with_the_same_start():
+    """«AN 2.1-10» begins where AN 2.1 does and is paged by the VRI mark only: it does not end
+    AN 2.1's PTS window, which reaches the next cited unit (AN 2.2, A i 49)."""
+    from foureditions.alignment import collate
+    units = collate._units()
+    i = collate.locate(units, 'AN 2.1')
+    end = collate._until_the_next(units, i, collate._pts_page, collate.limit('pts', 313),
+                                  same_start_bounds=False)
+    assert end == 49
+    assert collate._until_the_next(units, i, collate._pts_page, collate.limit('pts', 313)) == 47
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
 def test_patthana_pts_page_from_thai_marks():
     """Paṭṭhāna units start at the Thai's PTS mark; Tikapaṭṭhāna commentary pages are listed."""
     from foureditions.alignment import collate
