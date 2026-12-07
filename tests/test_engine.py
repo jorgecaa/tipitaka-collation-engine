@@ -289,6 +289,156 @@ def test_pts_window_skips_uncited_row_with_the_same_start():
     assert collate._until_the_next(units, i, collate._pts_page, collate.limit('pts', 313)) == 47
 
 
+def test_trim_takes_the_units_own_crossing_chain():
+    """A neighbour's formula at the window's head (unique words, anchored first) must not
+    carry the trim when the unit's own text forms a crossing chain after it."""
+    from foureditions.alignment import collate
+    own = ['ca'] * 25 + 'tena samayena caṇḍakālī bhikkhunī kupitā vadeti'.split()
+    formula = ('dhammakamme dhammakammasaññā paṭinissajjati āpatti saṅghādisesassa adhammakamme '
+               'vematikā dukkaṭassa anāpatti ummattikāya').split()
+    base = own + formula
+    neighbour = ['pada%d' % k for k in range(60)] + formula
+    window = neighbour + own + ['tail%d' % k for k in range(5)]
+    old = collate.TRIM_CROSSED_CHAIN
+    try:
+        collate.TRIM_CROSSED_CHAIN = True          # off by default: the cases are exceptions
+        trimmed = collate.trim_window(' '.join(base), ' '.join(window)).split()
+        assert 'pada0' not in trimmed and 'vadeti' in trimmed    # starts in the neighbour's tail
+        collate.TRIM_CROSSED_CHAIN = False
+        assert 'vadeti' not in collate.trim_window(' '.join(base), ' '.join(window)).split()
+    finally:
+        collate.TRIM_CROSSED_CHAIN = old
+
+
+def test_vin_index_and_addresses():
+    """The PTS Khandhaka volumes number as printed; instructions name chapters and sections."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    import collections
+    for abbr, counts in (('Vin I', [79, 36, 14, 18, 13, 40, 13, 32, 7, 6]),
+                         ('Vin II', [35, 9, 36, 14, 37, 21, 5, 14, 5, 27, 1, 2])):
+        _, _, chapters = collate._vin_index(pts.book(abbr).book_no)
+        per = collections.Counter(k for k, _ in chapters)
+        assert [per[k] for k in sorted(per)] == counts, abbr
+    assert collate._vin_address('I.25.8-24; instead of upajjhāyo', (1, 32)) == [(1, 25, 8, 24)]
+    assert collate._vin_address('ch 6. 2-7. Instead of', (1, 11)) == [(1, 6, 2, 7)]
+    assert collate._vin_address('ch.x 25-30. Instead', (1, 31))[-1] == (1, 30, None, None)
+    assert collate._vin_address('II.34.1-35,5. Read', (4, 12)) == [(2, 34, 1, None), (2, 35, 1, 5)]
+    assert ('upajjhāyaṃ', 'ācariyaṃ') in collate._vin_substitutions(
+        'I.25.8-24; instead of upajjhāyo, upajjhāyaṃ, etc., read ācariyo, ācariyaṃ, etc.')
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_vin_referral_admits_and_marks():
+    """Vin IV.20 (Vin I 61, «= I.25.8-24») and VI.37 (Vin II 25, «=ch.x 25-30», which refers
+    on to «=ch. 2-5») are admitted by the passages referred to, and mark notes in them."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    for uid in ('Vin IV.20', 'Vin VI.37'):
+        sheets, report, r2 = {}, {}, {}
+        t = collate.texts(units, collate.locate(units, uid), report, sheets)
+        assert report.get('pts: pasajes del Vinaya remitidos por capítulo'), uid
+        v = collate.variantes(t, r2, sheets)
+        assert 'Ee' not in (r2.get('testigos descartados') or {}), uid
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_ja_not_repeated_by_the_pts_is_referred():
+    """Ja 170 is not repeated by the PTS (it refers to the Mahāummagga): Eᵉ is not collated,
+    every entry names it referred, and `unknown` says abbreviated-passage, not unavailable."""
+    from foureditions.alignment import collate
+    from foureditions.apparatus import unknown
+    units = collate._units()
+    sheets, report = {}, {}
+    t = collate.texts(units, collate.locate(units, 'Ja 170'), report, sheets)
+    assert 'pts' not in t and report.get('pts: jātaka que la PTS no repite (remite)')
+    v = collate.variantes(t, {}, sheets)
+    assert v and all('Ee' in x.referred for x in v)
+    assert 'Ee:abbreviated-passage' in unknown.with_unavailable(
+        '', {}, set(), {'cotejados': ['Be'], 'pasaje_remitido': ['Ee']})
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_pts_window_passes_over_quarantine_rows():
+    """«AN 3.37-38» (quarantine, A i 142,14) does not end AN 3.37's PTS window."""
+    from foureditions.alignment import collate
+    units = collate._units()
+    i = collate.locate(units, 'AN 3.37')
+    assert 'quarantine' in units[i + 1].get('flags', ())
+    assert collate._until_the_next(units, i, collate._pts_page, collate.limit('pts', 287),
+                                   same_start_bounds=False) > 142
+    assert collate._until_the_next(units, i, collate._pts_page, collate.limit('pts', 287)) == 142
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_pts_implicit_referral_and_short_units():
+    """SN 22.123 is printed only by its title (S iii 169): referred whole to SN 22.122.
+    SN 52.19 is printed with «satiº bhāº bahu-»: admitted by letter fragments (window against
+    control pages), not by words."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    sheets, report = {}, {}
+    t = collate.texts(units, collate.locate(units, 'SN 22.123'), report, sheets)
+    assert report['pts: sutta impreso solo por título o número'] == 'SN 22.123'
+    v = collate.variantes(t, {}, sheets)
+    assert v and all(x.referred == ('Ee',) for x in v)
+    sheets, report, r2 = {}, {}, {}
+    t = collate.texts(units, collate.locate(units, 'SN 52.19'), report, sheets)
+    window, control = report['pts: unidad corta, fragmentos en la ventana y en el control']
+    assert window >= collate.PTS_SHORT_SHARE and window >= collate.PTS_SHORT_RATIO * control
+    collate.variantes(t, r2, sheets)
+    assert 'pts: admitida por fragmentos de letras (unidad corta)' in r2
+    assert 'Eᵉ' not in (r2.get('testigos descartados') or {}) and 'Ee' not in (r2.get('testigos descartados') or {})
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_pts_sutta_nipata_referral_is_whole():
+    """MN 92 and MN 98 are not printed in the PTS MN, which refers to the Sutta Nipāta: every
+    entry names Eᵉ as referred, none keeps a reading of the neighbouring suttas."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    for uid in ('MN 92', 'MN 98'):
+        sheets, report = {}, {}
+        t = collate.texts(units, collate.locate(units, uid), report, sheets)
+        assert report['pts: sutta remitido al Sutta Nipāta'] == collate.PTS_SN_REFERRAL[uid]
+        v = collate.variantes(t, {}, sheets)
+        assert v and all(x.referred == ('Ee',) and not x.readings.get('Ee') for x in v), uid
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_pts_start_moves_when_the_page_shows_the_opening():
+    """SN 35.103 is cited 21 pages late (S iv 103; it opens on 83): the VRI page holds the
+    opening, so the window starts there and keeps the table's length. AN 3.112 is one page
+    late and the next sutta repeats its words 2–6: the opening's share decides."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    for uid, first, last in (('SN 35.103', 'SN IV 82', 'SN IV 85'), ('AN 3.112', 'AN I 263', 'AN I 265')):
+        sheets = {}
+        collate.texts(units, collate.locate(units, uid), {}, sheets)
+        pages = [r for r, _ in collate._walk_sheets(sheets)['pts']]
+        assert (pages[0], pages[-1]) == (first, last), uid
+
+
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
 def test_patthana_pts_page_from_thai_marks():

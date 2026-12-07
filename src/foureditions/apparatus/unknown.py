@@ -134,7 +134,11 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict) -> tuple:
 
 def with_unavailable(value: str, cited: dict, concord: set, entry: dict) -> str:
     collated = set(ordered(entry.get('cotejados') or []))
-    parts = value.split() + [f'{e}:unavailable' for e in ORDER
+    # an edition not collated because it refers the whole unit elsewhere (the Jātakas the PTS
+    # does not repeat) abbreviates the passage: it is not unavailable
+    referred = set(entry.get('pasaje_remitido') or ())
+    parts = value.split() + [f'{e}:abbreviated-passage' if e in referred else f'{e}:unavailable'
+                             for e in ORDER
                              if e not in collated and e not in cited and e not in concord]
     return ' '.join(sorted(parts, key=lambda p: ORDER.index(p.split(':')[0])))
 

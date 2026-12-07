@@ -623,6 +623,10 @@ def limit(edicion: str, words: int) -> int:
     return (sheets + MARGIN) * STEP[edicion]
 
 
+#: The PTS window passes over rows in quarantine (`_until_the_next`)
+PTS_WINDOW_SKIPS_QUARANTINE = True
+
+
 def _vri_start(u: dict):
     """Where a unit begins in the VRI: (file, paragraph), or None."""
     c = u.get('cst') or {}
@@ -648,6 +652,11 @@ def _until_the_next(units: list, i: int, pagina,
     nonexistent pages are skipped, extra text handled by collation.
     Shortfall invents omissions.
 
+    `same_start_bounds=False` (the PTS window) also passes over rows in quarantine (2026-12-07):
+    they are not collated, and they duplicate a VRI unit under the PTS's numbering with their
+    own citation. «AN 3.37-38» (A i 142,14) cut AN 3.37's window to p. 142: 169 Eᵉ words for
+    287 of the base, the rest Ee:unavailable; likewise AN 10.115, 8.21, 5.205 (86 notes).
+
     `same_start_bounds=False` (the PTS window): a following row that begins at the same VRI
     paragraph and has no PTS citation of its own does not bound the unit (2026-12-07). «AN 2.1-10» begins where AN 2.1 does and
     has no PTS citation; since its page is taken from the VRI mark (`PTS_SNAN_UNCITED_BY_VRI`)
@@ -660,6 +669,9 @@ def _until_the_next(units: list, i: int, pagina,
         return None
     book, desde = aqui
     for v in units[i + 1:]:
+        if not same_start_bounds and PTS_WINDOW_SKIPS_QUARANTINE \
+                and 'quarantine' in (v.get('flags') or ()):
+            continue                    # not collated: a duplicate under the PTS's numbering
         if start is not None and _vri_start(v) == start and not (v.get('pts') or {}).get('ref'):
             continue                    # begins where this unit does, paged by the VRI mark only
         there = pagina(v)
@@ -1042,6 +1054,37 @@ def _start_only_in(vri_span, libro, before: int, table: int) -> bool:
     return en_antes and not en_tabla
 
 
+#: **The unit's opening, measured on the page** (2026-12-07). Share of the letter 6-grams of
+#: the unit's first 40 words found on a PTS page. Measured over the four nikāyas: of 244 units
+#: whose opening is not on the table page, 85 were not reached by the corrections above:
+#: SN 35.74–127 lag 20–25 pages (beyond the 20-page bound), AN 3.112 and the like lag one page
+#: but the next sutta repeats words 2–6 (`_start_only_in` refuses). AN 3.112: page 263 holds
+#: 100 % of its opening, the table page 264 holds 28 %.
+PTS_OPENING_WORDS = 40
+#: Minimum share of the opening on the VRI page for the start to move there
+PTS_OPENING_SHARE = 0.6
+#: For a one-page difference, the VRI page must also beat the table page by this much
+PTS_OPENING_MARGIN = 0.2
+
+
+def _letters(t: str) -> str:
+    return re.sub(r'[^a-z]', '', ''.join(_plain(t)))
+
+
+def _opening_share(vri_span, libro, page: int) -> float:
+    """Share (0–1) of the unit opening's letter 6-grams that occur on PTS page `page`."""
+    words = _plain(' '.join(x.text for x in vri_span))[:PTS_OPENING_WORDS]
+    if len(words) < 12:
+        return 0.0
+    s = re.sub(r'[^a-z]', '', ''.join(words))
+    grams = {s[k:k + 6] for k in range(len(s) - 5)}
+    try:
+        on = _letters(_pts.text(libro, page, page))
+    except Exception:
+        return 0.0
+    return sum(g in on for g in grams) / len(grams) if grams and on else 0.0
+
+
 def _bjt_page(u):
     b = u.get('bjt', {})
     if not b.get('file') or b.get('page') is None:
@@ -1120,6 +1163,11 @@ def texts(units: list, i: int, report: dict = None,
     # Collation trims excess. Beyond 20 pages, do not adjust: it may identify
     # the preceding volume's last page
     # (MN 77: VRI retains M I 524 while the sutta opens at M II 1).
+    # **Unless the page shows the opening** (2026-12-07): beyond 20 pages, move when the
+    # VRI page (or the next) holds ≥ PTS_OPENING_SHARE of the opening (SN 35.74–127 lag
+    # 20–25 pages); one page, also when the VRI page holds it and the table page clearly
+    # less (AN 3.112: 1.00 vs 0.28), since repeated formulas defeat `_start_only_in`.
+    shifted = 0
     if VRI_PTS_PAGE and pg and vri_span and (vri_span[0].pages or {}).get('P') \
             and u.get('book') not in PTS_OTHER_PAGINATION:
         try:
@@ -1129,10 +1177,22 @@ def texts(units: list, i: int, report: dict = None,
         if vp and 2 <= pg[1] - vp <= 20:
             report['pts: página de inicio tomada de la VRI'] = pg[1] - vp
             pg = (pg[0], vp)
-        elif vp and pg[1] - vp == 1 and PTS_ONE_PAGE \
-                and _start_only_in(vri_span, pg[0], vp, pg[1]):
-            report['pts: página de inicio tomada de la VRI'] = 1
+        elif vp and pg[1] - vp > 20 and max(_opening_share(vri_span, pg[0], vp),
+                                            _opening_share(vri_span, pg[0], vp + 1)) \
+                >= PTS_OPENING_SHARE:
+            report['pts: página de inicio tomada de la VRI (más de 20)'] = pg[1] - vp
+            shifted = pg[1] - vp
             pg = (pg[0], vp)
+        elif vp and pg[1] - vp == 1 and PTS_ONE_PAGE:
+            if _start_only_in(vri_span, pg[0], vp, pg[1]):
+                report['pts: página de inicio tomada de la VRI'] = 1
+                pg = (pg[0], vp)
+            else:
+                antes = _opening_share(vri_span, pg[0], vp)
+                if antes >= PTS_OPENING_SHARE and \
+                        antes - _opening_share(vri_span, pg[0], pg[1]) >= PTS_OPENING_MARGIN:
+                    report['pts: página de inicio tomada de la VRI (por el texto)'] = 1
+                    pg = (pg[0], vp)
     ja_pts = None
     pts_window = None
     if u.get('book') == 'Ja':
@@ -1151,6 +1211,11 @@ def texts(units: list, i: int, report: dict = None,
         raw.pop('pts', None)
     end = None if pg is None else _until_the_next(units, i, _pts_page, limit('pts', medida),
                                                   same_start_bounds=False)
+    if shifted and end is not None:
+        # the end comes from the next row's citation, which lags as this one did (SN 35:
+        # 20–25 pages): keep the table's window length, one page more, from the new start.
+        # Without it SN 35.79 read 30 pages for a sutta of one (2026-12-07)
+        end = max(pg[1], end - shifted + 1)
     if pg and end is not None:
         # The window cap may exceed the book's end: nonexistent pages are not gaps
         # (Peṭakopadesa's last unit reached p. 264 in a 260-page book).
@@ -1274,10 +1339,43 @@ def texts(units: list, i: int, report: dict = None,
     if PRINTED_TRUNCATION and out.get('pts') and raw.get('pts'):
         _record_truncations(out['pts'], _printed_truncations(raw['pts'], pts_book))
     if PTS_EXPLICIT_REPEAT and pts_window and out.get('pts') and not ja_pts:
-        borrowed = _explicit_repeats(*pts_window, base=out.get(BASE))
+        borrowed = [pn.normalize(b, 'pts', libro=pts_book)
+                    for b in _explicit_repeats(*pts_window, base=out.get(BASE))]
+        if PTS_VIN_REFERRAL and u.get('book') == 'Vin':
+            vin = _vin_referrals(*pts_window, base=out.get(BASE))
+            if vin:
+                borrowed += [pn.normalize(b, 'pts', libro=pts_book) for b in vin]
+                report['pts: pasajes del Vinaya remitidos por capítulo'] = len(vin)
+        sn, sn_book = _referral(units, u.get('id'), *pts_window, medida)
+        if sn:
+            borrowed.append(pn.normalize(sn, 'pts', libro=sn_book))
+            if u['id'] in PTS_SN_REFERRAL:
+                report['pts: sutta remitido al Sutta Nipāta'] = PTS_SN_REFERRAL[u['id']]
+            else:
+                report['pts: sutta impreso solo por título o número'] = u['id']
         if borrowed:
-            _record_borrowed(out['pts'], [pn.normalize(b, 'pts', libro=pts_book) for b in borrowed])
+            _record_borrowed(out['pts'], borrowed)
             report['pts: pasajes remitidos por la PTS'] = len(borrowed)
+        if sn:
+            _WHOLE_REFERRAL.add(out['pts'])
+    if PTS_JA_REFERRAL and u.get('book') == 'Ja' and not ja_pts and out.get(BASE):
+        from foureditions.alignment import pair_ja as _pj
+        n_ja = re.match(r'Ja (\d+)$', u.get('id', ''))
+        target = _pj.REFERS.get(int(n_ja.group(1))) if n_ja else None
+        if target:
+            if len(_JA_REFERRED) > 256:
+                _JA_REFERRED.clear()
+            _JA_REFERRED[out[BASE]] = target
+            report['pts: jātaka que la PTS no repite (remite)'] = target
+    if PTS_SHORT_GRAMS and pts_window and out.get('pts') and not ja_pts \
+            and len(out.get(BASE, '').split()) < PTS_SHORT_WORDS \
+            and pn.vocabulary_overlap(out[BASE], out['pts']) < WITNESS_THRESHOLD:
+        x = _short_admission(out[BASE], out['pts'], *pts_window)
+        if x and x[0] >= PTS_SHORT_SHARE and x[0] >= PTS_SHORT_RATIO * x[1]:
+            if len(_SHORT_ADMITTED) > 256:
+                _SHORT_ADMITTED.clear()
+            _SHORT_ADMITTED.add(out['pts'])
+            report['pts: unidad corta, fragmentos en la ventana y en el control'] = [round(x[0], 3), round(x[1], 3)]
     if ja_pts:
         t, con, sin = ja_pts
         out['pts'] = t
@@ -1355,6 +1453,49 @@ WINDOW_EXCEPTIONS = {
     ('SN 45.122-126', 'bjt'): (('sn-5:90', 2), ('sn-5:90', 100)),
     ('AN 1.98-139', 'pts'): (('AN I 16', 93), ('AN I 19', 84)),
     ('Vin VIII.32', 'bjt'): (('vp-pv:140', 99), ('vp-pv:142', 48)),
+    # 2026-12-07: the page window opens on the previous unit's ending, which repeats the
+    # formula the unit ends in; the anchor trim kept that ending and dropped the unit's own
+    # text (III.12: 61 of 66 notes with Eᵉ silent; VII.21: 23 Eᵉ readings, all from the
+    # «avissajjiya» passage; VI.69 and IV.97: 2 and 4 anchors, all in the neighbour)
+    ('Vin III.12', 'pts'): (('Vin IV 237', 142), ('Vin IV 239', 19)),
+    ('Vin VII.21', 'pts'): (('Vin II 170', 235), ('Vin II 171', 238)),
+    ('Vin VI.69', 'pts'): (('Vin II 48', 109), ('Vin II 49', 38)),
+    ('Vin IV.97', 'pts'): (('Vin I 131', 26), ('Vin I 131', 92)),
+    ('SN 38.3', 'pts'): (('SN IV 252', 135), ('SN IV 253', 128)),
+    ('SN 24.10', 'pts'): (('SN III 214', 48), ('SN III 214', 142)),
+    # 2026-12-07, same pattern, read case by case: the trim kept the previous unit's text
+    # (SN 25.2: «cakkhu … kāyo anicco»; AN 4.165: AN 4.164's «vyantikaroti»; Vin IV.20: the
+    # ācariyavatta) or the next one's (Vv 59: the nāgavimāna; Thag 1.100: the preceding
+    # theras' verses)
+    ('SN 25.2', 'pts'): (('SN III 225', 133), ('SN III 226', 67)),
+    ('AN 4.165', 'pts'): (('AN II 153', 59), ('AN II 153', 173)),
+    ('Vv 59', 'pts'): (('Vv 87', 31), ('Vv 87', 55)),
+    ('Thag 1.100', 'pts'): (('Th & Th 14', 137), ('Th & Th 14', 144)),
+    ('Vin IV.20', 'pts'): (('Vin I 61', 97), ('Vin I 61', 152)),
+    # 2026-12-07: Vinaya candidates reviewed one by one; the trimmed Eᵉ window
+    # held the neighbouring rule (same formula), so its words came out as readings.
+    # Bounds = the unit's own rule in the PTS page, closing mark included.
+    ('Vin II.9', 'pts'): (('Vin III 217', 143), ('Vin III 219', 129)),
+    ('Vin II.85', 'pts'): (('Vin IV 114', 32), ('Vin IV 115', 37)),
+    ('Vin II.105', 'pts'): (('Vin IV 146', 177), ('Vin IV 147', 139)),
+    ('Vin II.120', 'pts'): (('Vin IV 171', 176), ('Vin IV 172', 122)),
+    ('Vin III.19', 'pts'): (('Vin IV 249', 131), ('Vin IV 250', 139)),
+    ('Vin III.21', 'pts'): (('Vin IV 251', 161), ('Vin IV 252', 109)),
+    ('Vin III.28', 'pts'): (('Vin IV 259', 159), ('Vin IV 260', 110)),
+    ('Vin III.39', 'pts'): (('Vin IV 270', 3), ('Vin IV 270', 100)),
+    ('Vin IV.98', 'pts'): (('Vin I 131', 94), ('Vin I 131', 159)),
+    ('Vin IV.128', 'pts'): (('Vin I 166', 70), ('Vin I 166', 133)),
+    ('Vin IV.129', 'pts'): (('Vin I 166', 135), ('Vin I 166', 197)),
+    ('Vin V.96', 'pts'): (('Vin I 330', 138), ('Vin I 330', 173)),
+    ('Vin V.99', 'pts'): (('Vin I 331', 16), ('Vin I 331', 61)),
+    ('Vin V.111', 'pts'): (('Vin I 333', 9), ('Vin I 333', 31)),
+    ('Vin V.112', 'pts'): (('Vin I 333', 32), ('Vin I 333', 54)),
+    ('Vin III.42', 'pts'): (('Vin IV 273', 3), ('Vin IV 274', 16)),
+    ('Vin III.104', 'pts'): (('Vin IV 333', 3), ('Vin IV 333', 105)),
+    ('Vin IV.88', 'pts'): (('Vin I 121', 143), ('Vin I 122', 108)),
+    ('Vin IV.110', 'pts'): (('Vin I 147', 121), ('Vin I 148', 25)),
+    ('Vin VII.46', 'pts'): (('Vin II 216', 205), ('Vin II 217', 237)),
+    ('Vin VIII.21', 'pts'): (('Vin V 35', 160), ('Vin V 36', 81)),
 }
 
 #: **Note exceptions** (2026-11-24): runs of notes the aligner misplaces INSIDE
@@ -1362,7 +1503,13 @@ WINDOW_EXCEPTIONS = {
 #: (first, last base position as `Variant.position`, base word at each, reason).
 #: The siglum's readings in that span are not printed; if the base words no
 #: longer stand there (the VRI changed) nothing is removed and the report says so.
+#: A sixth element, when given, is the reading put there instead of removing it
+#: ('' = the witness is silent, as where it abbreviates).
 NOTE_EXCEPTIONS = {
+    # The PTS abbreviates the rest of the rule with «(see VII.2.1-3. Instead of māyye kupitā
+    # etc. read …)» (Vin IV 238); the instruction's words were taken as Eᵉ's reading of
+    # «sace paṭinissajjati … sā bhikkhunī» («see instead of»). Eᵉ is silent there.
+    ('Vin III.12', 'Ee'): [(292, 292, 'bhikkhunī', 'bhikkhunī', 'instrucción de remisión de la PTS', '')],
     # The VRI writes the cakkhu–sota, –ghāna, –itthi blocks in full and abridges
     # cakkhu–purisa as «sadisaṃ»; the Thai writes all four. The aligner shifts
     # the series one block (sota→ghāna, ghāna→itthi, itthi→purisa), ~20 notes.
@@ -1493,7 +1640,7 @@ def _note_exceptions(out: list, base_words: list, unit, report: dict) -> list:
     for (u, sig), spans in NOTE_EXCEPTIONS.items():
         if u != unit:
             continue
-        for a, b, wa, wb, _ in spans:
+        for a, b, wa, wb, *rest in spans:
             if not (0 < a <= b <= len(base_words)
                     and base_words[a - 1] == wa and base_words[b - 1] == wb):
                 report['excepción de nota sin su sitio'] = \
@@ -1502,10 +1649,14 @@ def _note_exceptions(out: list, base_words: list, unit, report: dict) -> list:
             for k, v in enumerate(out):
                 if a <= v.position <= b and sig in v.readings:
                     l = dict(v.readings)
-                    l.pop(sig)
+                    if len(rest) > 1:
+                        l[sig] = rest[1]
+                        key = 'lecturas sustituidas por excepción de nota'
+                    else:
+                        l.pop(sig)
+                        key = 'lecturas quitadas por excepción de nota'
                     out[k] = dataclasses.replace(v, readings=l)
-                    report['lecturas quitadas por excepción de nota'] = \
-                        report.get('lecturas quitadas por excepción de nota', 0) + 1
+                    report[key] = report.get(key, 0) + 1
     return out
 
 
@@ -2100,6 +2251,32 @@ _TRUNCATIONS: dict = {}
 #: pages are taken: the line numbers are badly transcribed («1.85», «p.2406»).
 PTS_EXPLICIT_REPEAT = True
 _BORROWED: dict = {}
+#: **Short units: Eᵉ admitted by letter fragments** (2026-12-07). A unit under
+#: `PTS_SHORT_WORDS` base words has few words to share, and the PTS abbreviates them:
+#: S v 304 «Imesañ ca panāham āvuso catunnaṃ satiº bhāº bahu-|sabbatthagāminipaṭipadaṃ…»
+#: for SN 52.17's «imesañca panāhaṃ, āvuso, catunnaṃ satipaṭṭhānānaṃ bhāvitattā bahulīkatattā
+#: sabbatthagāminippaṭipadaṃ…»: 0.17 of its words, 0.41 of its 6-letter fragments. A fixed
+#: fragment threshold is not enough: over 565 short units of the four nikāyas, the pages 8
+#: further on (a wrong window) hold ≥ 0.35 of the fragments in 48 (formulaic suttas, SN 24).
+#: So Eᵉ is admitted when its window holds ≥ PTS_SHORT_SHARE of the fragments AND
+#: PTS_SHORT_RATIO times what those control pages hold. Of the 44 short units under the word
+#: threshold, 23 are admitted: SN 55 12, SN 52 7 (0.36–0.49 against 0.06–0.08), AN 7 2, SN 47 1,
+#: AN 9 1; formulaic series whose control also holds them stay out (SN 45.78-89, SN 46.59–74…).
+PTS_SHORT_GRAMS = True
+PTS_SHORT_WORDS = 40
+PTS_SHORT_SHARE = 0.35
+PTS_SHORT_RATIO = 3
+PTS_SHORT_CONTROL = 8
+_SHORT_ADMITTED: set = set()
+#: **Jātakas the PTS does not repeat** (2026-12-07): Fausbøll writes «… āvibhavissati» and
+#: refers to the jātaka telling it whole (`pair_ja.REFERS`: Mahāummagga, Kuṇāla, Vidhura,
+#: Sudhābhojana). Eᵉ has no text in the unit, so it is not collated; every entry names it
+#: `referred` (Ee:abbreviated-passage, as MN 92/98), not Ee:unavailable. Base text → the
+#: jātaka referred to. Before: 13 units, 291 notes Ee:unavailable.
+PTS_JA_REFERRAL = True
+_JA_REFERRED: dict = {}
+#: Eᵉ texts whose whole unit is referred elsewhere (`PTS_SN_REFERRAL`): the span is the whole base
+_WHOLE_REFERRAL: set = set()
 #: The end is a page («to p. 167 l. 35») or, within the same page, only a line
 #: («p. 182 l. 19 to l. 33», MN II 226–227): then the passage is that one page.
 _REPEAT = re.compile(
@@ -2219,6 +2396,273 @@ def _ours(raw: str, start: int, base: str) -> bool:
     return len(context & _grams(base)) / len(context) >= CONTEXT_SHARE
 
 
+#: **Suttas the PTS does not print, referring to the Sutta Nipāta** (2026-12-07). M ii 146:
+#: «The text of this Sutta is not printed here, as it is identical with that of the same name
+#: in the Sutta Nipāta…» (MN 92, Sela); M ii 196: «The text of this Sutta is identical with
+#: that of Sutta No. 35 of the Sutta Nipāta» (MN 98, Vāseṭṭha). Like «repeat from», the
+#: referred text enters the gate and marks the notes Eᵉ lacks (`Ee:abbreviated-passage`); it is
+#: never collated as Eᵉ's. The note must be on the window's page: the table names the target.
+#: Before: 173 notes Ee:unavailable (MN 92 89, MN 98 84).
+PTS_SN_REFERRAL = {'MN 92': 'Snp 3.7', 'MN 98': 'Snp 3.9'}
+_SN_REFERRAL = re.compile(r'text\s+of\s+this\s+Sutta\s+is\s+(?:not\s+printed\s+here,?\s+as\s+it\s+is\s+)?'
+                          r'identical\s+with\s+that\s+of\b.{0,60}?\bSutta\s+Nip', re.I | re.S)
+
+
+#: **Suttas the PTS prints only by title or number** (2026-12-07): the referral is not written,
+#: the reader is meant to repeat the text printed before. Each entry: the PTS book and pages of
+#: that text, what to substitute in it, and the evidence that must be on the window's page.
+#: SN 22.123 (S iii 169): «(11) Sutavā / 1 Bārāṇasi-nidānaṃ», no more: SN 22.122 Sīlavanta
+#: (S iii 167–169) with «sutavā» for «sīlavā». SN 45.122-126 and 45.128-132 (S v 41):
+#: «--126. (7--12) Samudda1--6.», «--132. (1--6) Pācīna1--6.»: the rivers of the Gaṅgā
+#: peyyāla printed at S v 38–40. Before: 31 notes Ee:unavailable (17, 7, 7).
+PTS_IMPLICIT_REFERRAL = {
+    'SN 22.123': ('SN III', 167, 169, (('sīlav', 'sutav'),), r'\(11\)\s*Sutav[āa]\s+1\s+Bārāṇasi'),
+    'SN 45.122-126': ('SN V', 38, 40, (), r'--126\.\s*\(7--12\)\s*Samudda'),
+    'SN 45.128-132': ('SN V', 38, 40, (), r'--132\.\s*\(1--6\)\s*Pācīna'),
+}
+
+
+def _referral(units: list, uid: str, book_no: int, pages: list, medida: int) -> tuple:
+    """(raw PTS text, its PTS book) of what this unit's whole text is referred to, or ('', None):
+    the Sutta Nipāta sutta (`PTS_SN_REFERRAL`) or the text printed before (`PTS_IMPLICIT_REFERRAL`).
+    The evidence must be on the window's pages."""
+    if uid not in PTS_SN_REFERRAL and uid not in PTS_IMPLICIT_REFERRAL:
+        return '', None
+    raw = re.sub(r'-\s+', '', ' '.join(p.text for p in (_pts.page(book_no, n, raw=True) for n in pages)
+                                         if p and p.text))
+    if uid in PTS_IMPLICIT_REFERRAL:
+        abbr, a, b, subs, evidence = PTS_IMPLICIT_REFERRAL[uid]
+        there = _pts.book(abbr)
+        if not there or not re.search(evidence, raw):
+            return '', None
+        t = ' '.join(p.text for n in range(a, b + 1) if (p := _pts.page(there.book_no, n)) and p.text)
+        for old, new in subs:
+            t = re.sub(old, new, t, flags=re.I)
+        return t, there.book_no
+    if not _SN_REFERRAL.search(raw):
+        return '', None
+    k = locate(units, PTS_SN_REFERRAL[uid])
+    pg = _pts_page(units[k]) if k is not None else None
+    end = _until_the_next(units, k, _pts_page, limit('pts', medida)) if pg else None
+    if not pg or end is None:
+        return '', None
+    return ' '.join(p.text for n in range(pg[1], end + 1) if (p := _pts.page(pg[0], n)) and p.text), pg[0]
+
+
+#: **Vinaya referrals by chapter and section** (2026-12-07). Oldenberg's Mahāvagga and
+#: Cullavagga (PTS Vin I–II) print «. . .» and an instruction instead of a passage told before:
+#: Vin I 61 «(= I.25.8-24; instead of upajjhāyo … read ācariyo …)», Vin I 167 «(comp. IV.8.2,3.
+#: Read āpatti thullaccayassa instead of āpatti dukkaṭassa …)», Vin II 8 «(=ch. 2-5. Instead of
+#: tajjaniyakammaṃ …)», Vin II 9 «(=ch 6. 2-7 …)», Vin II 28 «(see ch. 12 …)». The address is
+#: khandhaka.chapter.sections, or a chapter of the same khandhaka, or sections of the same
+#: chapter; the printed text keeps the section and chapter ends («║2║9║»: section 2 and
+#: chapter 9 end), so the passage is found there (`_vin_index`). Like «repeat», the passage
+#: enters the gate and marks the notes Eᵉ lacks inside it (Ee:abbreviated-passage); what the
+#: PTS does print is collated as always. Before: 24 units, 258 notes Ee:unavailable.
+#: The Suttavibhaṅga and Parivāra (Vin III–V) refer to rules («Pāc. XXXII»): not read here.
+PTS_VIN_REFERRAL = True
+_VIN_KHANDHAKA_BOOKS = ('Vin I', 'Vin II')
+_VIN_MARK = re.compile(r'(?:║\s*\d+\s*)+║')
+_VIN_ORDINAL = {'paṭhamaṃ': 1, 'dutiyaṃ': 2, 'tatiyaṃ': 3, 'catutthaṃ': 4, 'pañcamaṃ': 5,
+                'chaṭṭhaṃ': 6, 'sattamaṃ': 7, 'aṭṭhamaṃ': 8, 'navamaṃ': 9, 'dasamaṃ': 10,
+                'ekādasamaṃ': 11, 'dvādasamaṃ': 12}
+_VIN_END = re.compile(r'khandh?ak(?:aṃ|o)\s+(?:niṭṭhit\S*\s+)?(\S+)')
+_VIN_INSTRUCTION = re.compile(r'\(\s*(?:=|comp\.?|see)\s*([^)]{0,300})\)', re.I)
+_ROMAN_VALUE = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6, 'VII': 7, 'VIII': 8,
+                'IX': 9, 'X': 10, 'XI': 11, 'XII': 12}
+VIN_REFERRAL_MAX_WORDS = 8000
+#: An instruction whose preceding words are another unit's (`_ours`) still counts for this one
+#: when the passage it refers to holds this share of the base's vocabulary: «(=ch.x 25-30 …)»
+#: stands at the start of Vin VI.36 and refers the whole series, VI.37–42 included.
+VIN_REFERRAL_CONTENT = 0.6
+
+
+@functools.lru_cache(maxsize=4)
+def _vin_index(book_no: int) -> tuple:
+    """(text, page starts, {(khandhaka, chapter): [(section, start, end)]}) of a PTS Khandhaka
+    volume, from its printed section and chapter ends. A grouped mark ends sections and, last,
+    its chapter («║2║9║»); a lone number is the next section, else the next chapter. Khandhakas
+    are numbered by their printed endings («kammakkhandhakaṃ niṭṭhitaṃ paṭhamaṃ»,
+    «mahākhandhako paṭhamo»); where one is not printed, a chapter 1 starts the next. Measured:
+    Vin I 10 khandhakas (79, 36, 14, 18, 13, 40, 13, 32, 7, 6 chapters), Vin II 12 (35, 9, 36,
+    14, 37, 21, 5, 14, 5, 27, 1, 2), every chapter number in sequence."""
+    import bisect
+    last = _pts.book(book_no).last_page
+    parts, starts, pos = [], [], 0
+    for k in range(1, last + 1):
+        p = _pts.page(book_no, k)
+        t = (p.text if p and p.text else '') + '\n'
+        starts.append(pos)
+        parts.append(t)
+        pos += len(t)
+    text = ''.join(parts)
+    ends = []
+    for m in _VIN_END.finditer(text):
+        w = m.group(1).strip('.')
+        o = _VIN_ORDINAL.get(w) or (_VIN_ORDINAL.get(w[:-1] + 'aṃ') if w.endswith('o') else None)
+        if o:
+            ends.append((m.end(), o))
+    at = [x for x, _ in ends]
+    nums = []
+    for m in _VIN_MARK.finditer(text):
+        ns = re.findall(r'\d+', m.group(0))
+        for q, n in enumerate(ns):
+            nums.append((int(n), m.end(), 'sec' if q < len(ns) - 1 else ('ch' if len(ns) > 1 else '?')))
+    kh, ch, sec, pending, sec_start, chapters = 1, 0, 0, [], 0, {}
+    for j, (n, e, kind) in enumerate(nums):
+        gap = not ends
+        if ends:
+            k = bisect.bisect_left(at, e)
+            floor = ends[k - 1][1] + 1 if k else 1
+            if kh < floor:
+                kh, ch, sec = floor, 0, 0
+            gap = k < len(ends) and ends[k][1] > kh
+        nxt = nums[j + 1][0] if j + 1 < len(nums) else None
+        if kind == 'sec' or (kind == '?' and n == sec + 1 and (n != ch + 1 or nxt in (n + 1, ch + 1))):
+            pending.append((n, sec_start, e))
+            sec, sec_start = n, e
+            continue
+        if n == 1 and ch > 1 and gap:
+            kh += 1
+        chapters[(kh, n)] = pending or [(1, sec_start, e)]
+        pending, ch, sec, sec_start = [], n, 0, e
+    return text, tuple(starts), chapters
+
+
+def _vin_where(chapters: dict, offset: int):
+    """(khandhaka, chapter) whose sections contain `offset`."""
+    for key, secs in chapters.items():
+        if secs[0][1] <= offset < secs[-1][2]:
+            return key
+    return None
+
+
+def _vin_address(addr: str, here) -> list:
+    """[(khandhaka, chapter, first section or None, last section or None)] an instruction's
+    address names; `here` is (khandhaka, chapter) where it stands."""
+    a = re.sub(r'\s+', ' ', addr).strip()
+    a = re.split(r';|\. (?=[A-Za-z])', a)[0].strip(' .')
+    m = re.match(r'([IVX]+)\.\s*(\d+)(?:[.,]\s*(\d+(?:\s*[-,.]\s*\d+)*))?$', a)
+    if m:
+        kh, chap, rest = _ROMAN_VALUE.get(m.group(1)), int(m.group(2)), m.group(3)
+        if not kh:
+            return []
+        if not rest:
+            return [(kh, chap, None, None)]
+        r = re.match(r'(\d+)\s*-\s*(\d+)\s*[,.]\s*(\d+)$', rest)
+        if r:                           # II.34.1-35,5: chapter 34 from section 1 to 35, section 5
+            return [(kh, chap, int(r.group(1)), None), (kh, int(r.group(2)), 1, int(r.group(3)))]
+        ns = [int(x) for x in re.findall(r'\d+', rest)]
+        return [(kh, chap, ns[0], ns[-1])]
+    m = re.match(r'ch(?:ap)?\.?\s*x?\s*(\d[\d\s.,-]*)$', a)
+    if m and here:
+        kh = here[0]
+        t = re.findall(r'\d+|[-,.]', m.group(1))
+        n = [int(x) for x in t if x.isdigit()]
+        seps = [x for x in t if not x.isdigit()]
+        if len(n) == 1:                 # ch. 12
+            return [(kh, n[0], None, None)]
+        if len(n) == 2 and seps[0] == '-':          # ch. 2-5, ch.x 25-30
+            return [(kh, c, None, None) for c in range(n[0], n[1] + 1)]
+        if len(n) == 3 and seps[:2] == ['-', '.']:  # ch. 2-4.1: chapters 2–3, and 4 to section 1
+            return [(kh, c, None, None) for c in range(n[0], n[1])] + [(kh, n[1], 1, n[2])]
+        if len(n) == 2 and seps[0] == ',' and n[1] == n[0] + 1:     # ch. 2, 3: two chapters
+            return [(kh, n[0], None, None), (kh, n[1], None, None)]
+        if len(n) >= 2:                 # ch. 4. 11, ch. 5, 2, ch 6. 2-7, ch. 1. 1, 2
+            return [(kh, n[0], n[1], n[-1])]
+        return []
+    m = re.match(r'(\d+)(?:\s*[-,]\s*(\d+))*$', a)
+    if m and here:                      # = 2, comp. 2-5: sections of this chapter
+        ns = [int(x) for x in re.findall(r'\d+', a)]
+        return [(here[0], here[1], ns[0], ns[-1])]
+    return []
+
+
+def _vin_substitutions(tail: str) -> list:
+    """(old, new) pairs of «instead of X read Y» and «read Y instead of X»."""
+    out = []
+    for clause in re.split(r';|\.\s', tail):
+        m = re.search(r'instead of (.+?),?\s+read\s+(.+)', clause, re.I)
+        olds, news = (m.group(1), m.group(2)) if m else (None, None)
+        if not m:
+            m = re.search(r'read (.+?) instead of (.+)', clause, re.I)
+            if m:
+                news, olds = m.group(1), m.group(2)
+        if not olds:
+            continue
+        split = lambda t: [w.strip(' .') for w in re.split(r',|\band\b', t)
+                           if w.strip(' .') and w.strip(' .') != 'etc']
+        o, n = split(olds), split(news)
+        if len(o) == len(n):
+            out += list(zip(o, n))
+        elif o and n:
+            out.append((o[0], n[0]))
+    return out
+
+
+def _vin_instructions(book_no: int, pages, first: int = 0, last: int = None):
+    """(instruction match, raw page text, where it stands) on `pages`, within the volume's
+    text offsets first..last when given."""
+    text, starts, chapters = _vin_index(book_no)
+    for n in pages:
+        p, d = _pts.page(book_no, n, raw=True), _pts.page(book_no, n)
+        if not p or not p.text or not d:
+            continue
+        raw = re.sub(r'-\s*\n\s*', '', p.text)
+        for m in _VIN_INSTRUCTION.finditer(raw):
+            # where it stands, in the volume's text: its share of the raw page, on the page
+            at = starts[n - 1] + int(len(d.text or '') * m.start() / max(1, len(raw)))
+            if last is not None and not first <= at < last:
+                continue
+            yield m, raw, _vin_where(chapters, at)
+
+
+def _vin_passage(book_no: int, m, here, depth: int = 1) -> str:
+    """The text an instruction refers to, its substitutions applied; the instructions inside
+    it are followed once more (`depth`): «(=ch.x 25-30 …)» refers to chapters that themselves
+    say «tīhi bhikkhave aṅgehi . . . (=ch. 2-5 …)»."""
+    import bisect
+    text, starts, chapters = _vin_index(book_no)
+    out = []
+    for kh, c, s1, s2 in _vin_address(m.group(1), here):
+        secs = chapters.get((kh, c)) or []
+        pick = [x for x in secs if (s1 is None or x[0] >= s1) and (s2 is None or x[0] <= s2)]
+        if not pick:
+            continue
+        a, b = pick[0][1], pick[-1][2]
+        out.append(text[a:b])
+        if depth:
+            pages = range(bisect.bisect_right(starts, a), bisect.bisect_right(starts, b) + 1)
+            for m2, _, here2 in _vin_instructions(book_no, pages, a, b):
+                out.append(_vin_passage(book_no, m2, here2, depth - 1))
+    t = _VIN_MARK.sub(' ', ' '.join(out))
+    for old, new in _vin_substitutions(m.group(1)):
+        t = re.sub(rf'\b{_loose(old)}\b', new, t, flags=re.I)
+    return t
+
+
+def _vin_referrals(book_no: int, pages: list, base: str = None) -> list:
+    """Raw text of each passage a Vinaya window refers to by chapter and section."""
+    book = _pts.book(book_no)
+    if not book or book.abbr not in _VIN_KHANDHAKA_BOOKS:
+        return []
+    out, seen = [], set()
+    for m, raw, here in _vin_instructions(book_no, pages):
+        key = (re.sub(r'\s+', ' ', m.group(1)), here)
+        if key in seen:
+            continue
+        seen.add(key)
+        ours = base is None or _ours(raw, m.start(), base)
+        t = _vin_passage(book_no, m, here)
+        if not t.strip() or len(t.split()) > VIN_REFERRAL_MAX_WORDS:
+            continue
+        if not ours and pn.vocabulary_overlap(base, pn.normalize(t, 'pts', libro=book_no)) \
+                < VIN_REFERRAL_CONTENT:
+            continue
+        out.append(t)
+    return out
+
+
 def _explicit_repeats(book_no: int, pages: list, base: str = None) -> list:
     """Raw text of each passage the window's pages tell the reader to repeat; with `base`,
     only the instructions whose preceding words are the unit's (`_ours`)."""
@@ -2251,10 +2695,31 @@ def _explicit_repeats(book_no: int, pages: list, base: str = None) -> list:
     return out
 
 
+def _fragments(t: str) -> set:
+    """6-letter fragments of a normalized text (letters only, lowercased)."""
+    s = re.sub(r'[^a-zāīūṃṅñṭḍṇḷ]', '', t.lower())
+    return {s[k:k + 6] for k in range(len(s) - 5)}
+
+
+def _short_admission(base: str, pts_text: str, book_no: int, pages: list):
+    """(share in the window, share in the control pages) for a short unit, or None."""
+    g = _fragments(base)
+    if not g or not pages:
+        return None
+    c0 = pages[0] + PTS_SHORT_CONTROL
+    ctl = ' '.join(pn.normalize(p.text, 'pts', libro=book_no)
+                   for k in range(c0, c0 + len(pages)) if (p := _pts.page(book_no, k)) and p.text)
+    if not ctl:
+        return None
+    return len(g & _fragments(pts_text)) / len(g), len(g & _fragments(ctl)) / len(g)
+
+
 def _record_borrowed(text: str, borrowed: list) -> None:
     """Keep the passages (normalized, one per instruction) under the Eᵉ text."""
     if len(_BORROWED) > 256:
         _BORROWED.clear()
+        _WHOLE_REFERRAL.clear()
+        _SHORT_ADMITTED.clear()
     _BORROWED[text] = list(borrowed)
 
 
@@ -2290,11 +2755,23 @@ def _referred_spans(base_words: list, passages: list) -> list:
 def _mark_referred(out: list, base_words: list, pts_text: str, report: dict) -> list:
     """Name Eᵉ as `referred` on the entries inside a passage PTS sends elsewhere, where Eᵉ
     has no reading."""
-    spans = _referred_spans(base_words, _BORROWED.get(pts_text) or [])
+    # a sutta the PTS does not print at all is referred whole: the Sutta Nipāta's text and the
+    # VRI's differ in arrangement, and the densest run covered MN 92 94 of 115 notes, MN 98 75 of 198
+    whole = pts_text in _WHOLE_REFERRAL and bool(base_words)
+    spans = [(0, len(base_words) - 1)] if whole \
+        else _referred_spans(base_words, _BORROWED.get(pts_text) or [])
     if not spans:
         return out
-    ee, n = SIGLUM['pts'], 0
+    ee, n, drop = SIGLUM['pts'], 0, set()
     for k, v in enumerate(out):
+        if whole and v.readings.get(ee):
+            # the window's printed text is the neighbouring suttas' (MN 91, MN 99): what it
+            # aligned is not this unit's reading (MN 92 «brahmāyu brāhmaṇo» for «keṇiyo jaṭilo»);
+            # an entry with no other witness differing was only that, and goes (MN 92 4, MN 98 5)
+            v = dataclasses.replace(v, readings={s_: r for s_, r in v.readings.items() if s_ != ee})
+            if not v.readings:
+                drop.add(k)
+                continue
         a = v.position - len((v.base or '').split())
         if v.readings.get(ee) or not any(x <= a and v.position - 1 <= y for x, y in spans):
             continue
@@ -2302,6 +2779,9 @@ def _mark_referred(out: list, base_words: list, pts_text: str, report: dict) -> 
         n += 1
     report['pts: tramos remitidos (palabras de la base)'] = [list(x) for x in spans]
     report['pts: notas en pasajes remitidos'] = n
+    if drop:
+        report['pts: notas que solo eran el texto vecino (sutta remitido)'] = len(drop)
+        out = [v for k, v in enumerate(out) if k not in drop]
     return out
 _UNIT_CUT: frozenset = frozenset()     # the unit being collated (set by `variantes`)
 _CUT_WORD = re.compile(r"(’?[^\W\d_](?:[^\W\d_]|’|-(?=[^\W\d_]))*’?)([.°]?)")
@@ -2911,7 +3391,46 @@ ANCHOR_MARGIN = 20       # word margin on either side of the anchored span
 TRIM_BY_NGRAMS = False   # under measurement (2026-11-24); see PLAN-concordancia-con-la-base.md
 
 
+#: **A neighbour's formula at the window's head** (2026-12-07). Vinaya units often end in the
+#: formula the previous unit ended in («dhammakamme dhammakammasaññā … āpatti dukkaṭassa»);
+#: the page window opens on that previous ending, the formula's words are unique in both
+#: texts, and the anchor chain takes them: Vin III.12 kept Eᵉ words 0–139 (III.11's end)
+#: and lost its own text, which starts near word 120 (61 of 66 notes with Eᵉ silent);
+#: VII.21 and IV.97 the same. The unit's own text then forms a SECOND chain among the
+#: unique pairs the first left out, starting earlier in the base and after the first's end in
+#: the witness: when it is as long as half the first (at least `TRIM_CROSS_MIN`), it is the
+#: unit's.
+#: OFF (2026-12-07, Jorge: «esos casos bordes debes tratarlo como excepciones»): measured on
+#: the corpus it changed 9 windows: right in Vin VII.21, III.12, SN 38.3, 24.10; mixed in
+#: SN 25.2, AN 4.165, Vin IV.20; worse in Vv 59, Thag 1.100. The right ones are entries of
+#: `WINDOW_EXCEPTIONS`.
+TRIM_CROSSED_CHAIN = False
+TRIM_CROSS_MIN = 5
+
+
+def _own_chain(base: list, test: list, chain: list) -> list:
+    """`chain`, or the crossing chain of the unit's own text (`TRIM_CROSSED_CHAIN`)."""
+    if not TRIM_CROSSED_CHAIN or not chain:
+        return chain
+    taken = set(chain)
+    rest = sorted(q for q in _unique_pairs(base, test, 1) if q not in taken)
+    other = _increasing(rest)
+    if len(other) >= max(TRIM_CROSS_MIN, len(chain) / 2) \
+            and other[0][0] < chain[0][0] and other[0][1] > chain[-1][1]:
+        return other
+    return chain
+
+
 def trim_window(base_txt: str, txt_witness: str) -> str:
+    if TRIM_CROSSED_CHAIN and not TRIM_BY_NGRAMS:
+        base, test = base_txt.split(), txt_witness.split()
+        chain = anchors(base, test)
+        own = _own_chain(base, test, chain)
+        if own is not chain:
+            (b0, w0), (b1, w1) = own[0], own[-1]
+            desde = max(0, w0 - b0 - ANCHOR_MARGIN)
+            hasta = min(len(test), w1 + (len(base) - b1) + ANCHOR_MARGIN)
+            return Text(test[desde:hasta])
     if TRIM_BY_NGRAMS:
         return trim_window_ngrams(base_txt, txt_witness)
     if PREP_IN_C and _prep_fast is not None:
@@ -3811,6 +4330,9 @@ def variantes(txt: dict, report: dict = None,
             if s2 >= WITNESS_THRESHOLD:
                 report['pts: admitida por su texto expandido'] = [round(s, 3), round(s2, 3)]
                 s = s2
+        if s < WITNESS_THRESHOLD and e == 'pts' and PTS_SHORT_GRAMS and txt[e] in _SHORT_ADMITTED:
+            report['pts: admitida por fragmentos de letras (unidad corta)'] = round(s, 3)
+            s = WITNESS_THRESHOLD
         if s < WITNESS_THRESHOLD:
             discarded[SIGLUM[e]] = round(s, 3)
         else:
@@ -4052,6 +4574,10 @@ def variantes(txt: dict, report: dict = None,
     out = [v for v in out if v.readings]
     if PTS_EXPLICIT_REPEAT and 'pts' in order and txt.get('pts') in _BORROWED:
         out = _mark_referred(out, base_txt.split(), txt['pts'], report)
+    if PTS_JA_REFERRAL and 'pts' not in txt and txt.get(BASE) in _JA_REFERRED:
+        ee = SIGLUM['pts']
+        out = [dataclasses.replace(v, referred=tuple(v.referred or ()) + (ee,)) for v in out]
+        report['pts: notas en pasajes remitidos'] = len(out)
     return _with_concord(out, agree, quiet, collated) if own_agree and CONCORD else out
 
 
