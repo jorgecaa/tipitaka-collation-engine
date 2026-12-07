@@ -205,13 +205,14 @@ def summarize(units: dict, sample: list) -> dict:
 
 
 def main():
-    folder = max(glob.glob(os.path.join(cb.CACHE, '*/')), key=os.path.getmtime)
+    folder, sidecar = cb.published()
+    print(f'caché: {folder}\nnotas: {sidecar}', file=sys.stderr, flush=True)
     sizes = cb.frame(folder)
     sample = cb.pps(sizes, 60, cb.SEED)
     # each edition on its own sample of the units that collate it (`cb.witness_frame`)
     samples = {w: cb.pps(cb.witness_frame(folder, w), 60, cb.witness_seed(cb.SEED, w))
                for w in cb.KEY}
-    notes = json.load(open(cb.SIDECAR))
+    notes = json.load(open(sidecar))
     units = {}
     for u in dict.fromkeys(sample + [u for s_ in samples.values() for u in s_]):
         if u in units:
@@ -234,6 +235,7 @@ def main():
         sub = {u: {'words': d['words'], 'counts': {w: d['counts'][w]} if w in d['counts'] else {},
                    'rows': [r for r in d['rows'] if r['witness'] == w]} for u, d in units.items()}
         res['by_witness'][w] = summarize(sub, samples[w])
+    os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     json.dump(res, open(OUT_JSON, 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: res[k] for k in ('units_without_base_marks', 'all', 'by_witness')},
                      ensure_ascii=False, indent=1))

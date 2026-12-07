@@ -50,6 +50,23 @@ ROOT = workspace_root()
 CACHE = os.path.join(ROOT, 'var', 'cache-cotejo')
 SIDECAR = os.path.join(ROOT, 'research', 'informes', 'notas-del-xml.json')
 OUT_DIR = os.path.join(ROOT, 'research', 'precision')
+#: What `python -m tipitaka_collation_engine regenerate` publishes (`--output`, by default
+#: `build/collated`): the collation cache of the current run, named by `cotejo-vigente`, and
+#: the notes of the XML. Used when present, before the `var/` and `research/` layout above.
+PUBLISHED = os.path.join(ROOT, 'build', 'collated')
+
+
+def published() -> tuple:
+    """(collation cache folder, notes of the XML) of the last regeneration."""
+    current = os.path.join(PUBLISHED, 'cotejo-vigente')
+    if os.path.isfile(current):
+        with open(current) as fh:
+            key = fh.read().strip()
+        folder = os.path.join(PUBLISHED, 'cache-cotejo', key)
+        sidecar = os.path.join(PUBLISHED, 'informes', 'notas-del-xml.json')
+        if os.path.isdir(folder) and os.path.isfile(sidecar):
+            return folder, sidecar
+    return max(glob.glob(os.path.join(CACHE, '*/')), key=os.path.getmtime), SIDECAR
 SEED = 'foureditions-coverage-bound-2026-11-28'
 P_MIN = 0.9346   # stats.json A_bracket, global, pending counted wrong, Jeffreys lower
 KEY = {'Se': 'se', 'Ee': 'pts', 'Ce': 'bjt', 'Ke': 'ke', 'Ms': 'ms'}
@@ -255,10 +272,12 @@ def main():
     ap.add_argument('--seed', default=SEED)
     ap.add_argument('--cache', default=None)
     a = ap.parse_args()
-    folder = a.cache or max(glob.glob(os.path.join(CACHE, '*/')), key=os.path.getmtime)
+    folder, sidecar = published()
+    folder = a.cache or folder
+    print(f'caché: {folder}\nnotas: {sidecar}', file=sys.stderr, flush=True)
     sizes = frame(folder)
     sample = pps(sizes, a.n, a.seed)
-    notes = json.load(open(SIDECAR))
+    notes = json.load(open(sidecar))
     rows, done = [], {}
     for u in sample:
         print(u, file=sys.stderr, flush=True)
@@ -291,6 +310,7 @@ def main():
             res['by_witness'][w] = bootstrap(sub, P_MIN) | {'units': len(sub)}
             res['by_witness_minus_spelling'][w] = bootstrap(sub, P_MIN, minus_spelling=True)
     out = os.path.join(OUT_DIR, 'coverage_bound.json')
+    os.makedirs(OUT_DIR, exist_ok=True)
     json.dump(res, open(out, 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: res[k] for k in ('frame_units', 'frame_words', 'all', 'by_witness',
                                           'all_minus_spelling', 'by_witness_minus_spelling')},
