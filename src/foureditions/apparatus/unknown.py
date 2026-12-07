@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import collections
+import functools
 import csv
 import html
 import json
@@ -17,7 +18,7 @@ import sys
 
 ATTRIBUTE = 'unknown'
 CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits', 'variant', 'spelling', 'base',
-          'infull', 'heading', 'unavailable')
+          'infull', 'heading', 'unavailable', 'absent')
 ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
 LIKE = 'like-'
 CALLAN = {'fuera': 'unreached', 'abbr.': 'abbreviates', 'om.': 'omits', 'igual': 'base',
@@ -132,12 +133,40 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict) -> tuple:
     return ' '.join(parts), unknown
 
 
-def with_unavailable(value: str, cited: dict, concord: set, entry: dict) -> str:
+#: Table flags saying an edition does not contain the unit at all (`pts:ausente`: the PTS
+#: Therāpadāna ends with the Bhaddiyavagga, Ap ii 511; Tha-ap 553-563 are not in it). Only Eᵉ
+#: for now (Jorge, 2026-12-07: «debería decir "ausente" en inglés»).
+ABSENT_FLAGS = {'pts:ausente': 'Ee'}
+
+
+@functools.lru_cache(maxsize=1)
+def _absent_table() -> dict:
+    from foureditions.alignment import collate
+    out = {}
+    for u in collate._units():
+        sig = {ABSENT_FLAGS[f] for f in u.get('flags') or () if f in ABSENT_FLAGS}
+        if sig:
+            out[u['id']] = sig
+    return out
+
+
+def absent_in(unit: str) -> set:
+    """Sigla of the editions the units table marks as not containing `unit`."""
+    try:
+        return _absent_table().get(unit, set())
+    except Exception:                       # no units table: nothing known to be absent
+        return set()
+
+
+def with_unavailable(value: str, cited: dict, concord: set, entry: dict, unit: str = '') -> str:
     collated = set(ordered(entry.get('cotejados') or []))
     # an edition not collated because it refers the whole unit elsewhere (the Jātakas the PTS
     # does not repeat) abbreviates the passage: it is not unavailable
     referred = set(entry.get('pasaje_remitido') or ())
-    parts = value.split() + [f'{e}:abbreviated-passage' if e in referred else f'{e}:unavailable'
+    # one that does not contain the unit at all is absent, not unavailable
+    absent = absent_in(unit) if unit else set()
+    parts = value.split() + [f'{e}:abbreviated-passage' if e in referred
+                             else f'{e}:absent' if e in absent else f'{e}:unavailable'
                              for e in ORDER
                              if e not in collated and e not in cited and e not in concord]
     return ' '.join(sorted(parts, key=lambda p: ORDER.index(p.split(':')[0])))
@@ -249,7 +278,7 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
         set_aside = {e: x for e, x in set_aside.items() if x[0] or e in lecturas}
         concord = set((a.get('concord') or '').split())
         value, nothing = value_of(cited, concord, entry, set_aside)
-        out[m.start()] = (with_unavailable(value, cited, concord, entry), nothing)
+        out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing)
         for e in out[m.start()][1]:
             told[f'sin causa: {unit} · {e}'] += 1
     return out
@@ -360,6 +389,7 @@ MEANS = {
     'base': 'el cotejo la lee como la base ahí, y la verificación no la confirmó',
     'infull': 'escribe entero donde la base abrevia: aún no hay ruta que lo demuestre en su sitio',
     'heading': 'la nota es sobre un título o colofón de la VRI: que los demás lo omitan no se anota',
+    'absent': 'la edición no contiene esta unidad (la PTS del Therāpadāna acaba en el vagga 55)',
     'unavailable': 'la unidad no la coteja: la edición no tiene lugar para ella en la tabla, o su texto '
                    'no entró al cotejo',
 }

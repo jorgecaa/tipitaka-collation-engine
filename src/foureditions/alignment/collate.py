@@ -1351,6 +1351,10 @@ def texts(units: list, i: int, report: dict = None,
             _EE_ABBREVIATED_REST.add(out[BASE])
         if u.get('id') in PTS_GATE_EXCEPTIONS and out.get(BASE):
             _GATE_ADMITTED.add(out[BASE])
+        vv, vv_book = _vv_expansion(u.get('id'))
+        if vv:
+            borrowed.append(pn.normalize(vv, 'pts', libro=vv_book))
+            report['pts: vimāna desarrollado según la instrucción de la PTS'] = u['id']
         sn, sn_book = _referral(units, u.get('id'), *pts_window, medida)
         if sn:
             borrowed.append(pn.normalize(sn, 'pts', libro=sn_book))
@@ -1374,6 +1378,17 @@ def texts(units: list, i: int, report: dict = None,
                 _JA_REFERRED.clear()
             _JA_REFERRED[out[BASE]] = target
             report['pts: jātaka que la PTS no repite (remite)'] = target
+    if u.get('id') in PTS_AP_NOT_REPEATED and 'pts' not in out and out.get(BASE):
+        target = PTS_AP_NOT_REPEATED[u['id']]
+        ev_book, ev_page, ev = _AP_NOT_REPEATED_EVIDENCE
+        ev_raw = _pts.page(_pts.book(ev_book).book_no, ev_page)
+        k_t = locate(units, target)
+        if ev_raw and re.search(ev, re.sub(r'-\s+', '-', ev_raw.text or '')) \
+                and k_t is not None and _pts_page(units[k_t]):
+            if len(_JA_REFERRED) > 256:
+                _JA_REFERRED.clear()
+            _JA_REFERRED[out[BASE]] = target
+            report['pts: apadāna que la PTS no repite (remite)'] = target
     if PTS_SHORT_GRAMS and pts_window and out.get('pts') and not ja_pts \
             and len(out.get(BASE, '').split()) < PTS_SHORT_WORDS \
             and pn.vocabulary_overlap(out[BASE], out['pts']) < WITNESS_THRESHOLD:
@@ -1521,6 +1536,9 @@ NOTE_EXCEPTIONS = {
     # etc. read …)» (Vin IV 238); the instruction's words were taken as Eᵉ's reading of
     # «sace paṭinissajjati … sā bhikkhunī» («see instead of»). Eᵉ is silent there.
     ('Vin III.12', 'Ee'): [(292, 292, 'bhikkhunī', 'bhikkhunī', 'instrucción de remisión de la PTS', '')],
+    ('Vv 58', 'Ee'): [(1, 6, 'uccamidaṃ', 'yojanāni',
+                        'la PTS abrevia la estrofa común con «…pe…» (Vv 87); la lectura era el '
+                        'colofón de Vv 57 y el título de Vv 58', '')],
     ('AN 2.65-77', 'Ee'): [(7, 7, 'pabbajitasukhañca', 'pabbajitasukhañca',
                              'la PTS imprime «gihīsukhañ ca pabbajjāsukhañ ca» (A I 82); el cotejo puso '
                              'las dos palabras en la celda anterior', 'pabbajjāsukhañ ca')],
@@ -2289,6 +2307,15 @@ _SHORT_ADMITTED: set = set()
 #: jātaka referred to. Before: 13 units, 291 notes Ee:unavailable.
 PTS_JA_REFERRAL = True
 _JA_REFERRED: dict = {}
+#: **Apadānas the VRI repeats and the PTS does not** (2026-12-07, as the Jātakas the PTS does
+#: not repeat): Tha-ap 334-336 repeat Tha-ap 108, 161 and 424 (bases 94, 94, 88 % alike), which
+#: the PTS prints at Ap i 142, i 180 and ii 379. At Ap i 267 it goes from «331. Gandhathūpiya»
+#: to «332. Phussitakammiya» with no text, title or reference; the vagga's uddāna (Ap i 276)
+#: names them: «Gandhodaka-Pūjanī ca Punnāga-Ekadussikā». Eᵉ is not collated; every note says
+#: Ee:abbreviated-passage. Before: 3 units, 24 notes Ee:unavailable.
+PTS_AP_NOT_REPEATED = {'Tha-ap 334': 'Tha-ap 108', 'Tha-ap 335': 'Tha-ap 161',
+                       'Tha-ap 336': 'Tha-ap 424'}
+_AP_NOT_REPEATED_EVIDENCE = ('Ap', 276, r'Pūjanī\s+ca\s+Punnāga-\s*Ekadussikā')
 #: Units whose PTS prints only an opening sentence and «. . .», with no reference to where the
 #: rest is (Cv VIII.13-14, Vin II 231): past the printed words Eᵉ abbreviates (`'abbr.'`),
 #: rather than its text not reaching the lemma (`BEYOND`). Jorge, 2026-12-07: option 1, «1».
@@ -2467,7 +2494,35 @@ PTS_IMPLICIT_REFERRAL = {
     'SN 22.123': ('SN III', 167, 169, (('sīlav', 'sutav'),), r'\(11\)\s*Sutav[āa]\s+1\s+Bārāṇasi'),
     'SN 45.122-126': ('SN V', 38, 40, (), r'--126\.\s*\(7--12\)\s*Samudda'),
     'SN 45.128-132': ('SN V', 38, 40, (), r'--132\.\s*\(1--6\)\s*Pācīna'),
+    # Thag 3.15 Hārita (Th 32): «Yo pubbe karaṇīyāni . . . ║ -263 ║ Hārito thero»; the three
+    # verses are printed in full as Paccaya's (Th 29). Before: 2 notes Ee:unavailable.
+    'Thag 3.15': ('Th & Th', 29, 29, (), r'Yo\s+pubbe\s+karaṇīyāni\s*\.\s*\.\s*\.'),
 }
+
+#: **Vimānas the PTS expands by instruction** (2026-12-07, as the Vinaya referrals): Vv p. 86,
+#: after Vv 54, «Anantaraṃ pañcavimānaṃ yathā Kakkaṭarasadāyakavimānaṃ tathā vitthāretabbaṃ»:
+#: of Vv 55-59 it prints only their own verses, «…pe…» for the stock stanzas. Vv 56, 57, 59
+#: pass the gate on their own verses; Vv 55 and 58 do not (0.193, 0.143). Vv 54's PTS text
+#: enters the gate and marks the notes Eᵉ lacks inside it; what is printed is collated as
+#: always. Each entry: PTS book, pages of the model, page and text of the instruction.
+#: Before: 2 units, 7 notes Ee:unavailable.
+_VV_54 = ('Vv', 84, 86, 86, r'Anantaraṃ\s+pañcavimānaṃ\s+yathā\s+Kakkaṭarasadāyakavimānaṃ'
+                            r'\s+tathā\s+vitthāretabbaṃ')
+PTS_VV_EXPANSION = {'Vv 55': _VV_54, 'Vv 58': _VV_54}
+
+
+def _vv_expansion(uid: str) -> tuple:
+    """(raw PTS text of the model vimāna, its book number) for a unit in `PTS_VV_EXPANSION`
+    whose instruction is printed where the table says, or ('', None)."""
+    if uid not in PTS_VV_EXPANSION:
+        return '', None
+    abbr, a, b, ev_page, ev = PTS_VV_EXPANSION[uid]
+    bk = _pts.book(abbr)
+    page = _pts.page(bk.book_no, ev_page)
+    if not page or not re.search(ev, page.text or ''):
+        return '', None
+    return ' '.join(p.text for n in range(a, b + 1) if (p := _pts.page(bk.book_no, n)) and p.text), \
+        bk.book_no
 
 
 def _referral(units: list, uid: str, book_no: int, pages: list, medida: int) -> tuple:

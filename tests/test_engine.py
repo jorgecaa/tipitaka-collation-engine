@@ -384,6 +384,35 @@ def test_ja_not_repeated_by_the_pts_is_referred():
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
+def test_apadana_not_repeated_by_the_pts_is_referred():
+    """Tha-ap 335 repeats Tha-ap 161; the PTS prints it only there (Ap i 180) and names it in
+    the uddāna of Ap i 276: Eᵉ is not collated and every entry names it referred."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    sheets, report = {}, {}
+    t = collate.texts(units, collate.locate(units, 'Tha-ap 335'), report, sheets)
+    assert 'pts' not in t
+    assert report.get('pts: apadāna que la PTS no repite (remite)') == 'Tha-ap 161'
+    v = collate.variantes(t, {}, sheets)
+    assert v and all('Ee' in x.referred for x in v)
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_unknown_says_absent_where_the_pts_lacks_the_unit():
+    """Tha-ap 555 is not in the PTS Therāpadāna (it ends at Ap ii 511): `unknown` says
+    Ee:absent, not Ee:unavailable; Tha-ap 552, which the PTS has, is untouched."""
+    from foureditions.apparatus import unknown
+    entry = {'cotejados': ['Ce', 'Se']}
+    assert 'Ee:absent' in unknown.with_unavailable('', {}, set(), entry, 'Tha-ap 555')
+    assert 'Ee:unavailable' in unknown.with_unavailable('', {}, set(), entry, 'Tha-ap 552')
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
 def test_pts_window_passes_over_quarantine_rows():
     """«AN 3.37-38» (quarantine, A i 142,14) does not end AN 3.37's PTS window."""
     from foureditions.alignment import collate
@@ -556,3 +585,23 @@ def test_referred_span_is_the_densest_stretch():
     base = formula + ['x'] * 100 + ['y'] * 3 + passage + ['z'] * 60 + formula
     spans = collate._referred_spans(base, [' '.join(formula + passage)])
     assert spans == [(103 + len(formula), 103 + len(formula) + len(passage) - 1)]
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_vv_expansion_and_thag_implicit_referral():
+    """Vv 55 (expanded as Vv 54 by the instruction of Vv p. 86) and Thag 3.15 (printed only by
+    its first words; the verses are Paccaya's, Th 29): Eᵉ passes the gate and marks notes as
+    referred; Thag 3.15 wholly."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    for uid, whole in (('Vv 55', False), ('Thag 3.15', True)):
+        sheets, report, r2 = {}, {}, {}
+        t = collate.texts(units, collate.locate(units, uid), report, sheets)
+        v = collate.variantes(t, r2, sheets)
+        assert 'Ee' not in (r2.get('testigos descartados') or {}), uid
+        refd = [x for x in v if 'Ee' in (x.referred or ())]
+        assert refd and (len(refd) == len(v)) == whole, uid
