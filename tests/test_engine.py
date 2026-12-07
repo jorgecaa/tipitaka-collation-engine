@@ -440,6 +440,24 @@ def test_pts_sutta_nipata_referral_is_whole():
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
+def test_pts_petavatthu_referral_to_vimanavatthu():
+    """Pv 39 is not printed in the PTS Pv, which refers to Vimānavatthu no. 52: Eᵉ passes the
+    gate on the referred text and every entry names it referred, with no reading of its own."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    sheets, report, r2 = {}, {}, {}
+    t = collate.texts(units, collate.locate(units, 'Pv 39'), report, sheets)
+    assert report['pts: peta remitido al Vimānavatthu'] == 'Vv 52'
+    v = collate.variantes(t, r2, sheets)
+    assert 'Ee' not in (r2.get('testigos descartados') or {})
+    assert v and all(x.referred == ('Ee',) and not x.readings.get('Ee') for x in v)
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
 def test_pts_start_moves_when_the_page_shows_the_opening():
     """SN 35.103 is cited 21 pages late (S iv 103; it opens on 83): the VRI page holds the
     opening, so the window starts there and keeps the table's length. AN 3.112 is one page

@@ -1356,6 +1356,8 @@ def texts(units: list, i: int, report: dict = None,
             borrowed.append(pn.normalize(sn, 'pts', libro=sn_book))
             if u['id'] in PTS_SN_REFERRAL:
                 report['pts: sutta remitido al Sutta Nipāta'] = PTS_SN_REFERRAL[u['id']]
+            elif u['id'] in PTS_VV_REFERRAL:
+                report['pts: peta remitido al Vimānavatthu'] = PTS_VV_REFERRAL[u['id']]
             else:
                 report['pts: sutta impreso solo por título o número'] = u['id']
         if borrowed:
@@ -2444,6 +2446,15 @@ PTS_SN_REFERRAL = {'MN 92': 'Snp 3.7', 'MN 98': 'Snp 3.9'}
 _SN_REFERRAL = re.compile(r'text\s+of\s+this\s+Sutta\s+is\s+(?:not\s+printed\s+here,?\s+as\s+it\s+is\s+)?'
                           r'identical\s+with\s+that\s+of\b.{0,60}?\bSutta\s+Nip', re.I | re.S)
 
+#: **Petavatthu stories the PTS refers to the Vimānavatthu** (2026-12-07, as `PTS_SN_REFERRAL`):
+#: Pv 17 «Maṭṭakuṇḍalīpetavatthu see Vimānavatthu no…pe… 186-206», Pv 37 «Serissakapetavatthu
+#: see Vimānavatthu no…pe… 603-656», Pv 39 «Revatīpetavatthu see Vimānavatthu no. 52. 712-736».
+#: The source lost the number of the first two; the target is the vimāna of the same story
+#: (bases 96-98 % alike). Vocabulary of the base in the target's PTS text: 0.75, 0.79, 0.79.
+#: Before: 3 units, 106 notes Ee:unavailable.
+PTS_VV_REFERRAL = {'Pv 17': 'Vv 83', 'Pv 37': 'Vv 84', 'Pv 39': 'Vv 52'}
+_VV_REFERRAL = re.compile(r'\bsee\s+vim[aā]navatthu\s+no\b', re.I)
+
 
 #: **Suttas the PTS prints only by title or number** (2026-12-07): the referral is not written,
 #: the reader is meant to repeat the text printed before. Each entry: the PTS book and pages of
@@ -2463,7 +2474,8 @@ def _referral(units: list, uid: str, book_no: int, pages: list, medida: int) -> 
     """(raw PTS text, its PTS book) of what this unit's whole text is referred to, or ('', None):
     the Sutta Nipāta sutta (`PTS_SN_REFERRAL`) or the text printed before (`PTS_IMPLICIT_REFERRAL`).
     The evidence must be on the window's pages."""
-    if uid not in PTS_SN_REFERRAL and uid not in PTS_IMPLICIT_REFERRAL:
+    if uid not in PTS_SN_REFERRAL and uid not in PTS_IMPLICIT_REFERRAL \
+            and uid not in PTS_VV_REFERRAL:
         return '', None
     raw = re.sub(r'-\s+', '', ' '.join(p.text for p in (_pts.page(book_no, n, raw=True) for n in pages)
                                          if p and p.text))
@@ -2476,9 +2488,11 @@ def _referral(units: list, uid: str, book_no: int, pages: list, medida: int) -> 
         for old, new in subs:
             t = re.sub(old, new, t, flags=re.I)
         return t, there.book_no
-    if not _SN_REFERRAL.search(raw):
+    table, evidence = (PTS_VV_REFERRAL, _VV_REFERRAL) if uid in PTS_VV_REFERRAL \
+        else (PTS_SN_REFERRAL, _SN_REFERRAL)
+    if not evidence.search(raw):
         return '', None
-    k = locate(units, PTS_SN_REFERRAL[uid])
+    k = locate(units, table[uid])
     pg = _pts_page(units[k]) if k is not None else None
     end = _until_the_next(units, k, _pts_page, limit('pts', medida)) if pg else None
     if not pg or end is None:
