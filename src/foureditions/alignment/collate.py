@@ -1341,11 +1341,16 @@ def texts(units: list, i: int, report: dict = None,
     if PTS_EXPLICIT_REPEAT and pts_window and out.get('pts') and not ja_pts:
         borrowed = [pn.normalize(b, 'pts', libro=pts_book)
                     for b in _explicit_repeats(*pts_window, base=out.get(BASE))]
-        if PTS_VIN_REFERRAL and u.get('book') == 'Vin':
+        if PTS_VIN_REFERRAL and u.get('book') == 'Vin' \
+                and u.get('id') not in VIN_REFERRAL_EXCEPTIONS:
             vin = _vin_referrals(*pts_window, base=out.get(BASE))
             if vin:
                 borrowed += [pn.normalize(b, 'pts', libro=pts_book) for b in vin]
                 report['pts: pasajes del Vinaya remitidos por capítulo'] = len(vin)
+        if u.get('id') in EE_ABBREVIATES_REST and out.get(BASE):
+            _EE_ABBREVIATED_REST.add(out[BASE])
+        if u.get('id') in PTS_GATE_EXCEPTIONS and out.get(BASE):
+            _GATE_ADMITTED.add(out[BASE])
         sn, sn_book = _referral(units, u.get('id'), *pts_window, medida)
         if sn:
             borrowed.append(pn.normalize(sn, 'pts', libro=sn_book))
@@ -1496,6 +1501,10 @@ WINDOW_EXCEPTIONS = {
     ('Vin IV.110', 'pts'): (('Vin I 147', 121), ('Vin I 148', 25)),
     ('Vin VII.46', 'pts'): (('Vin II 216', 205), ('Vin II 217', 237)),
     ('Vin VIII.21', 'pts'): (('Vin V 35', 160), ('Vin V 36', 81)),
+    # Cv VIII.13-14: the PTS prints only the opening sentence and «. . .»;
+    # the rest of the unit is the edition's abbreviation, not chs. 11-12.
+    ('Vin VII.52', 'pts'): (('Vin II 231', 13), ('Vin II 231', 20)),
+    ('Vin VII.53', 'pts'): (('Vin II 231', 23), ('Vin II 231', 30)),
 }
 
 #: **Note exceptions** (2026-11-24): runs of notes the aligner misplaces INSIDE
@@ -1510,6 +1519,9 @@ NOTE_EXCEPTIONS = {
     # etc. read …)» (Vin IV 238); the instruction's words were taken as Eᵉ's reading of
     # «sace paṭinissajjati … sā bhikkhunī» («see instead of»). Eᵉ is silent there.
     ('Vin III.12', 'Ee'): [(292, 292, 'bhikkhunī', 'bhikkhunī', 'instrucción de remisión de la PTS', '')],
+    ('AN 2.65-77', 'Ee'): [(7, 7, 'pabbajitasukhañca', 'pabbajitasukhañca',
+                             'la PTS imprime «gihīsukhañ ca pabbajjāsukhañ ca» (A I 82); el cotejo puso '
+                             'las dos palabras en la celda anterior', 'pabbajjāsukhañ ca')],
     # The VRI writes the cakkhu–sota, –ghāna, –itthi blocks in full and abridges
     # cakkhu–purisa as «sadisaṃ»; the Thai writes all four. The aligner shifts
     # the series one block (sota→ghāna, ghāna→itthi, itthi→purisa), ~20 notes.
@@ -2275,6 +2287,31 @@ _SHORT_ADMITTED: set = set()
 #: jātaka referred to. Before: 13 units, 291 notes Ee:unavailable.
 PTS_JA_REFERRAL = True
 _JA_REFERRED: dict = {}
+#: Units whose PTS prints only an opening sentence and «. . .», with no reference to where the
+#: rest is (Cv VIII.13-14, Vin II 231): past the printed words Eᵉ abbreviates (`'abbr.'`),
+#: rather than its text not reaching the lemma (`BEYOND`). Jorge, 2026-12-07: option 1, «1».
+EE_ABBREVIATES_REST = frozenset({'Vin VII.52', 'Vin VII.53'})
+_EE_ABBREVIATED_REST: set = set()
+#: Units whose PTS text is the unit but fails the vocabulary gate for word division alone
+#: (Jorge, 2026-12-07: edge cases as exceptions). AN 2.65-77 (A I 82, sukhavagga §1-13):
+#: the VRI joins «gihisukhañca», «-sukhanti», «dvemāni», the PTS divides «gihīsukhañ ca»,
+#: «-sukhan ti», «dve māni»; nearly every word of the unit carries them: 0.294 against 0.30;
+#: with that division undone, 0.882.
+PTS_GATE_EXCEPTIONS = frozenset({'AN 2.65-77'})
+_GATE_ADMITTED: set = set()
+
+
+def _abbreviated_rest(base_txt: str, quiet: dict, agree: dict) -> None:
+    """For a unit in `EE_ABBREVIATES_REST`, mark Eᵉ as abbreviating on every base word after
+    the last one its printed text covers."""
+    ee = SIGLUM['pts']
+    seen = [p for p in set(quiet) | set(agree)
+            if (quiet.get(p) or {}).get(ee) not in (None, BEYOND) or ee in (agree.get(p) or {})]
+    if not seen:
+        return
+    for p in range(max(seen) + 1, len(base_txt.split()) + 1):
+        if ee not in (agree.get(p) or {}) and (quiet.get(p) or {}).get(ee) in (None, BEYOND):
+            quiet.setdefault(p, {})[ee] = 'abbr.'
 #: Eᵉ texts whose whole unit is referred elsewhere (`PTS_SN_REFERRAL`): the span is the whole base
 _WHOLE_REFERRAL: set = set()
 #: The end is a page («to p. 167 l. 35») or, within the same page, only a line
@@ -2461,6 +2498,11 @@ def _referral(units: list, uid: str, book_no: int, pages: list, medida: int) -> 
 #: PTS does print is collated as always. Before: 24 units, 258 notes Ee:unavailable.
 #: The Suttavibhaṅga and Parivāra (Vin III–V) refer to rules («Pāc. XXXII»): not read here.
 PTS_VIN_REFERRAL = True
+# Units where no instruction on the PTS pages is theirs, though one there
+# passes the content rule: Cv VIII.13-14 (Vin II 231) print only the opening
+# sentence and «. . .»; the instruction on those pages is ch. 11's own (the
+# preceptor's duties), so borrowing it would collate the preceptor's text.
+VIN_REFERRAL_EXCEPTIONS = frozenset({'Vin VII.52', 'Vin VII.53'})
 _VIN_KHANDHAKA_BOOKS = ('Vin I', 'Vin II')
 _VIN_MARK = re.compile(r'(?:║\s*\d+\s*)+║')
 _VIN_ORDINAL = {'paṭhamaṃ': 1, 'dutiyaṃ': 2, 'tatiyaṃ': 3, 'catutthaṃ': 4, 'pañcamaṃ': 5,
@@ -4330,6 +4372,9 @@ def variantes(txt: dict, report: dict = None,
             if s2 >= WITNESS_THRESHOLD:
                 report['pts: admitida por su texto expandido'] = [round(s, 3), round(s2, 3)]
                 s = s2
+        if s < WITNESS_THRESHOLD and e == 'pts' and txt[BASE] in _GATE_ADMITTED:
+            report['pts: admitida por excepción de la puerta'] = round(s, 3)
+            s = WITNESS_THRESHOLD
         if s < WITNESS_THRESHOLD and e == 'pts' and PTS_SHORT_GRAMS and txt[e] in _SHORT_ADMITTED:
             report['pts: admitida por fragmentos de letras (unidad corta)'] = round(s, 3)
             s = WITNESS_THRESHOLD
@@ -4578,6 +4623,9 @@ def variantes(txt: dict, report: dict = None,
         ee = SIGLUM['pts']
         out = [dataclasses.replace(v, referred=tuple(v.referred or ()) + (ee,)) for v in out]
         report['pts: notas en pasajes remitidos'] = len(out)
+    if 'pts' in txt and txt.get(BASE) in _EE_ABBREVIATED_REST:
+        _abbreviated_rest(base_txt, quiet, agree)
+        report['pts: resto abreviado tras lo impreso'] = 1
     return _with_concord(out, agree, quiet, collated) if own_agree and CONCORD else out
 
 

@@ -348,6 +348,23 @@ def test_vin_referral_admits_and_marks():
         assert 'Ee' not in (r2.get('testigos descartados') or {}), uid
 
 
+def test_vin_printed_opening_then_abbreviation():
+    """Vin VII.52 (Cv VIII.13, Vin II 231): the PTS prints the opening sentence and «. . .».
+    Eᵉ is collated on those words only, borrows no neighbour's instruction, and abbreviates
+    the rest: no Eᵉ reading, every note says `abbr.` of it."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    sheets, report, r2 = {}, {}, {}
+    t = collate.texts(units, collate.locate(units, 'Vin VII.52'), report, sheets)
+    assert 'pts: pasajes del Vinaya remitidos por capítulo' not in report
+    v = collate.variantes(t, r2, sheets)
+    assert v and not any(x.readings.get('Ee') for x in v)
+    assert all((x.quiet or {}).get('Ee') == 'abbr.' for x in v)
+
+
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
 def test_ja_not_repeated_by_the_pts_is_referred():
