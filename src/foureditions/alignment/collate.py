@@ -209,6 +209,10 @@ class Variant:
     #: some words and not on others; `'igual'`: a reading that is the base by Jorge's list
     #: (`same_reading`: notation). `None`: nothing of the kind to say.
     quiet: dict = None
+    #: Sigla silent here because their edition sends the reader elsewhere for the passage
+    #: with an explicit reference (PTS «repeat from Vol. I p. 163 … to p. 167»;
+    #: `_referred_spans`). The XML says `Ee:abbreviated-passage` (Jorge, 2026-12-06).
+    referred: tuple = ()
 
     @property
 
@@ -1115,6 +1119,7 @@ def texts(units: list, i: int, report: dict = None,
             report['pts: página de inicio tomada de la VRI'] = 1
             pg = (pg[0], vp)
     ja_pts = None
+    pts_window = None
     if u.get('book') == 'Ja':
         # **PTS Jātaka: verses only** (Jorge, 2026-10-29: "Fausbøll added commentary,
         # but commentary is outside Tipiṭaka"). GRETIL embeds verses in commentary prose;
@@ -1157,6 +1162,7 @@ def texts(units: list, i: int, report: dict = None,
         t = ' '.join(p.text for _, p in ps if p)
         if t:
             raw['pts'] = t
+            pts_window = (pg[0], [n for n, p in ps if p])
 
     pb = _bjt_page(u)
     end_b = _until_the_next(units, i, _bjt_page, limit('bjt', medida))
@@ -1251,6 +1257,11 @@ def texts(units: list, i: int, report: dict = None,
         _record_elisions(out['pts'], _printed_elisions(raw['pts'], pts_book))
     if PRINTED_TRUNCATION and out.get('pts') and raw.get('pts'):
         _record_truncations(out['pts'], _printed_truncations(raw['pts'], pts_book))
+    if PTS_EXPLICIT_REPEAT and pts_window and out.get('pts') and not ja_pts:
+        borrowed = _explicit_repeats(*pts_window)
+        if borrowed:
+            _record_borrowed(out['pts'], [pn.normalize(b, 'pts', libro=pts_book) for b in borrowed])
+            report['pts: pasajes remitidos por la PTS'] = len(borrowed)
     if ja_pts:
         t, con, sin = ja_pts
         out['pts'] = t
@@ -2062,6 +2073,119 @@ def _printed_elisions_py(raw: str, libro=None) -> frozenset:
 #: whole words the PTS prints with the sign (`samayena°`, `sambuddhassa°`).
 PRINTED_TRUNCATION = True
 _TRUNCATIONS: dict = {}
+#: **What PTS sends the reader to read elsewhere** (2026-12-06). PTS sometimes abbreviates
+#: a passage with an instruction printed in its text, in parentheses: «(repeat from Vol. I
+#: p. 163 l. 28 to p. 167 l. 35; for bhikkhave substitute rājakumāra)» (MN 85), «(repeat from
+#: p. 85, l. 30 to p. 87, l. 26, with Mahānāma substituted for bhikkhave)» (MN I 92). 27
+#: occurrences of «repeat» in the whole database (MN, Vin, AN, Vv, Dhs, Vibh, Yam). The clean
+#: text drops them as editorial. The pages it names, with the vocative substituted, are
+#: kept here by the normalized Eᵉ text, as `_TRUNCATIONS` is: **borrowed text, only for the
+#: witness gate** (`PTS_GATE_EXPANDED`), never collated nor attributed to the page. Whole
+#: pages are taken: the line numbers are badly transcribed («1.85», «p.2406»).
+PTS_EXPLICIT_REPEAT = True
+_BORROWED: dict = {}
+#: The end is a page («to p. 167 l. 35») or, within the same page, only a line
+#: («p. 182 l. 19 to l. 33», MN II 226–227): then the passage is that one page.
+_REPEAT = re.compile(
+    r'repeat(?:ed)?\s+from\s+(?:vol\.?\s*([ivx]+)\s*,?\s*)?p\.?\s*(\d+)[^;)]*?\bto\s*'
+    r'(?:(?:\S+\s+)?p\.?\s*(\d+)|[l1]\.\s*\d+)([^)]*)', re.I | re.S)
+_SUBSTITUTE = (re.compile(r'for\s+(\w+)\s+substitute\s+(\w+)', re.I),
+               re.compile(r'with\s+(\w+)\s+substituted\s+for\s+(\w+)', re.I))
+#: Longest stretch taken (pages): a number still impossible after removing a glued footnote
+#: call is not followed.
+REPEAT_MAX_PAGES = 15
+
+
+def _explicit_repeats(book_no: int, pages: list) -> list:
+    """Raw text of each passage the window's pages tell the reader to repeat."""
+    raw = '\n'.join(p.text for p in (_pts.page(book_no, n, raw=True) for n in pages)
+                     if p and p.text)
+    here = _pts.book(book_no)
+    series = here.abbr.split()[0]
+    out, seen = [], set()
+    for m in _REPEAT.finditer(raw):
+        vol, a, tail = m.group(1), int(m.group(2)), m.group(4)
+        b = int(m.group(3)) if m.group(3) else a
+        # A footnote call glued to a page number: «p.2406 1.30 to p.249» is p. 240 with
+        # note 6 (MN II 93; MN I 240 l. 30 begins «Api-ssu maṃ Aggivessana tisso upamā»).
+        # Drop the last digit only when the pair is impossible as printed and possible so.
+        if not a <= b <= a + REPEAT_MAX_PAGES:
+            a, b = next(((x, y) for x, y in ((a // 10, b), (a, b // 10), (a // 10, b // 10))
+                         if 1 <= x <= y <= x + REPEAT_MAX_PAGES), (a, b))
+        try:
+            src = _pts.book(f'{series} {vol.upper()}') if vol else here
+        except Exception:
+            continue
+        if not src or not 1 <= a <= b <= a + REPEAT_MAX_PAGES or (src.book_no, a, b) in seen:
+            continue
+        seen.add((src.book_no, a, b))
+        text = ' '.join(p.text for p in (_pts.page(src.book_no, k) for k in range(a, b + 1))
+                        if p and p.text)
+        for i, rx in enumerate(_SUBSTITUTE):
+            x = rx.search(tail)
+            if x:
+                old, new = (x.group(1), x.group(2)) if i == 0 else (x.group(2), x.group(1))
+                # a letter of the instruction may stand for a doubled one in the text:
+                # «for Aggivesana substitute» (MN II 93), the text reads «Aggivessana»
+                loose = ''.join(re.escape(c) + '+' if c.isalpha() else re.escape(c) for c in old)
+                text = re.sub(rf'\b{loose}\b', new, text, flags=re.I)
+                break
+        out.append(text)
+    return out
+
+
+def _record_borrowed(text: str, borrowed: list) -> None:
+    """Keep the passages (normalized, one per instruction) under the Eᵉ text."""
+    if len(_BORROWED) > 256:
+        _BORROWED.clear()
+    _BORROWED[text] = list(borrowed)
+
+
+#: Shortest run of words shared with the base that counts as the borrowed passage being there,
+#: and the widest gap (base words) between two runs of the same stretch.
+REFERRED_MIN_RUN = 4
+REFERRED_MAX_GAP = 40
+
+
+def _referred_spans(base_words: list, passages: list) -> list:
+    """Base word spans (first, last; 0-based) that each borrowed passage covers. The runs
+    of `REFERRED_MIN_RUN` or more words it shares with the base, in order (`difflib`), are
+    grouped while the gap between them is at most `REFERRED_MAX_GAP` words; the group with
+    the most shared words is the span. Formulas the passage shares with the rest of the
+    unit fall into small groups and are left out. A passage with no such run gives no span."""
+    import difflib
+    out = []
+    for p in passages:
+        sm = difflib.SequenceMatcher(None, base_words, p.split(), autojunk=False)
+        runs = [b for b in sm.get_matching_blocks() if b.size >= REFERRED_MIN_RUN]
+        groups = []
+        for b in runs:
+            if groups and b.a - groups[-1][-1][1] <= REFERRED_MAX_GAP:
+                groups[-1].append((b.a, b.a + b.size, b.size))
+            else:
+                groups.append([(b.a, b.a + b.size, b.size)])
+        if groups:
+            g = max(groups, key=lambda g: sum(x[2] for x in g))
+            out.append((g[0][0], g[-1][1] - 1))
+    return out
+
+
+def _mark_referred(out: list, base_words: list, pts_text: str, report: dict) -> list:
+    """Name Eᵉ as `referred` on the entries inside a passage PTS sends elsewhere, where Eᵉ
+    has no reading."""
+    spans = _referred_spans(base_words, _BORROWED.get(pts_text) or [])
+    if not spans:
+        return out
+    ee, n = SIGLUM['pts'], 0
+    for k, v in enumerate(out):
+        a = v.position - len((v.base or '').split())
+        if v.readings.get(ee) or not any(x <= a and v.position - 1 <= y for x, y in spans):
+            continue
+        out[k] = dataclasses.replace(v, referred=tuple(v.referred or ()) + (ee,))
+        n += 1
+    report['pts: tramos remitidos (palabras de la base)'] = [list(x) for x in spans]
+    report['pts: notas en pasajes remitidos'] = n
+    return out
 _UNIT_CUT: frozenset = frozenset()     # the unit being collated (set by `variantes`)
 _CUT_WORD = re.compile(r"(’?[^\W\d_](?:[^\W\d_]|’|-(?=[^\W\d_]))*’?)([.°]?)")
 _WORD_FINAL = frozenset('aāiīuūeoṃmnñṅ')
@@ -3303,6 +3427,26 @@ def _for_collation_of_py(t: str) -> str:
 # overexclusion loses genuine readings,
 # so admission requires less evidence.
 WITNESS_THRESHOLD = 0.30
+#: **The gate reads Eᵉ with its abbreviations opened** (2026-12-06, Jorge: «la ventana
+#: adaptativa debe funcionar para MN 85 y DN 10»). The window holds the whole sutta, but PTS
+#: abbreviates passages written elsewhere: DN 10 shares 0.235 of the base's vocabulary, MN
+#: 85 0.252. When Eᵉ falls below the threshold, it is measured again on its text with the
+#: peyyāla opened (`expansion.expand`) plus the passages PTS itself sends the reader to
+#: (`_BORROWED`): DN 10 0.614, MN 100 0.385, SN 46.17 0.712. Only the admission changes:
+#: what is collated is what the pages print.
+PTS_GATE_EXPANDED = True
+
+
+def _expanded_overlap(base: str, pts_text: str, sheets) -> float:
+    """The base's vocabulary share in Eᵉ with its abbreviations opened."""
+    from foureditions.alignment import expansion as _exp
+    from foureditions.alignment import index as _ind
+    t = pts_text
+    if _ind.exists():
+        avoid = tuple(r for r, _ in _walk_sheets(sheets).get('pts', []))
+        t = _exp.expand(pts_text, 'pts', avoid).texto
+    borrowed = ' '.join(_BORROWED.get(pts_text) or [])
+    return pn.vocabulary_overlap(base, t + ' ' + borrowed if borrowed else t)
 
 
 def _report_total(report: dict, otro: dict) -> None:
@@ -3545,6 +3689,11 @@ def variantes(txt: dict, report: dict = None,
             order.append(e)             # passed in `texts`, against verses (`_pts_ja`)
             continue
         s = pn.vocabulary_overlap(txt[BASE], txt[e])
+        if s < WITNESS_THRESHOLD and e == 'pts' and PTS_GATE_EXPANDED:
+            s2 = _expanded_overlap(txt[BASE], txt[e], sheets)
+            if s2 >= WITNESS_THRESHOLD:
+                report['pts: admitida por su texto expandido'] = [round(s, 3), round(s2, 3)]
+                s = s2
         if s < WITNESS_THRESHOLD:
             discarded[SIGLUM[e]] = round(s, 3)
         else:
@@ -3784,6 +3933,8 @@ def variantes(txt: dict, report: dict = None,
     if TRUNCATED_OUT:
         out = _withdraw_truncated(out, report)
     out = [v for v in out if v.readings]
+    if PTS_EXPLICIT_REPEAT and 'pts' in order and txt.get('pts') in _BORROWED:
+        out = _mark_referred(out, base_txt.split(), txt['pts'], report)
     return _with_concord(out, agree, quiet, collated) if own_agree and CONCORD else out
 
 

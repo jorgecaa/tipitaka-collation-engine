@@ -293,3 +293,39 @@ def test_patthana_pts_page_from_thai_marks():
     skipped = collate._tikap_not_text()
     assert len(skipped) == 148 and {8, 68, 230, 315, 316} <= skipped
     assert collate._tikap_page(70).abbr == 'Tikap II'
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_pts_gate_reads_abbreviations_opened():
+    """MN 85 and DN 10: Eᵉ passes the gate on its expanded text and PTS's own repeats."""
+    from foureditions.alignment import collate
+    from foureditions.alignment import pali_norm as pn
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('PTS source not available')
+    repeats = collate._explicit_repeats(pts.book('MN II').book_no, list(range(91, 98)))
+    # three: MN I 163–167, MN I 240–249 («p.2406»: p. 240 with footnote call 6) and
+    # MN I 167–173; the vocative substituted, «Aggivesana» standing for «Aggivessana»
+    assert len(repeats) == 3 and all('rājakumāra' in r for r in repeats)
+    assert 'Aggivessana' not in repeats[1] and 'tisso upamā' in repeats[1]
+    # within one page: «p. 182 l. 19 to l. 33» (MN II 226–227)
+    assert len(collate._explicit_repeats(pts.book('MN II').book_no, [226, 227])) == 4
+    units = collate._units()
+    for uid in ('MN 85', 'DN 10'):
+        i = collate.locate(units, uid)
+        report, sheets = {}, {}
+        txt = collate.texts(units, i, report, sheets)
+        assert pn.vocabulary_overlap(txt[collate.BASE], txt['pts']) < collate.WITNESS_THRESHOLD
+        assert collate._expanded_overlap(txt[collate.BASE], txt['pts'], sheets) \
+            >= collate.WITNESS_THRESHOLD
+
+
+def test_referred_span_is_the_densest_stretch():
+    """The span a borrowed passage covers in the base leaves out formulas shared elsewhere."""
+    from foureditions.alignment import collate
+    formula = 'evaṃ me sutaṃ ekaṃ samayaṃ'.split()
+    passage = 'so kho ahaṃ aparena samayena daharova samāno susukāḷakeso bhadrena yobbanena'.split()
+    base = formula + ['x'] * 100 + ['y'] * 3 + passage + ['z'] * 60 + formula
+    spans = collate._referred_spans(base, [' '.join(formula + passage)])
+    assert spans == [(103 + len(formula), 103 + len(formula) + len(passage) - 1)]

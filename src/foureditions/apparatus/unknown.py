@@ -16,8 +16,8 @@ import re
 import sys
 
 ATTRIBUTE = 'unknown'
-CAUSES = ('unreached', 'abbreviates', 'omits', 'variant', 'spelling', 'base', 'infull', 'heading',
-          'unavailable')
+CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits', 'variant', 'spelling', 'base',
+          'infull', 'heading', 'unavailable')
 ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
 LIKE = 'like-'
 CALLAN = {'fuera': 'unreached', 'abbr.': 'abbreviates', 'om.': 'omits', 'igual': 'base',
@@ -107,7 +107,10 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict) -> tuple:
     for e in ordered(entry.get('cotejados') or []):
         if e in cited or e in concord:
             continue
-        if e in lecturas:
+        if e in (entry.get('remite') or ()):
+            # its edition sends the reader elsewhere for this passage, with a reference
+            cause, like = 'abbreviated-passage', ''
+        elif e in lecturas:
             read = lecturas[e] or {}
             why, clase = rows.get(e, ('', '', ''))[:2]
             cause, like = cause_of(why, clase or read.get('clase', 'lectura')), twin_of(read.get('lectura', ''), cited)
@@ -345,6 +348,8 @@ def strip(xml_dir: str = None, write: bool = True) -> dict:
 MEANS = {
     'unreached': 'su texto no llega a ese sitio',
     'abbreviates': 'abrevia ahí',
+    'abbreviated-passage': 'abrevia el pasaje entero y remite con una referencia a donde está escrito '
+                           '(PTS: «repeat from Vol. I p. 163 … to p. 167»)',
     'omits': 'omite el lema, y la omisión se apartó',
     'variant': 'lee otra cosa, y la lectura se apartó',
     'spelling': 'solo grafía o división de palabras, que el aparato no escribe a propósito',

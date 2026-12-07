@@ -2305,6 +2305,9 @@ def _record_of(v, unit_id, n, anchor: str, repeat: bool, posicion: int = None,
         # nor have a reading in this entry (`Variant.quiet`,
         # PLAN-ediciones-sin-decir.md): `{'Ke': 'om.', 'Ms': 'fuera', 'Ee': 'otro'}`.
         'callan': {s: c for s, c in (v.quiet or {}).items() if s not in v.readings},
+        # Witnesses silent here because their edition sends the reader elsewhere for the
+        # passage with an explicit reference (`Variant.referred`): `['Ee']`.
+        'remite': list(getattr(v, 'referred', ()) or ()),
     }
 
 
