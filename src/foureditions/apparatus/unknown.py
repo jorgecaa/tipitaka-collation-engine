@@ -107,7 +107,7 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict) -> tuple:
     for e in ordered(entry.get('cotejados') or []):
         if e in cited or e in concord:
             continue
-        if e in (entry.get('remite') or ()):
+        if e in (entry.get('pasaje_remitido') or ()):
             # its edition sends the reader elsewhere for this passage, with a reference
             cause, like = 'abbreviated-passage', ''
         elif e in lecturas:

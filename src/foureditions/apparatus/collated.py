@@ -3859,6 +3859,10 @@ def referencia(nota: dict, pags: dict, mark: bool = False, nikaya: str = '') -> 
                 eds['Ms'] = segment
         elif e in _PAGE_OF:
             eds.setdefault(e, None)
+    # Eᵉ sends the reader elsewhere for this passage («repeat from Vol. I p. 163 … to p. 167»):
+    # its page here is the one that prints the instruction, the scan the reader is shown
+    if 'Ee' in (nota.get('pasaje_remitido') or ()):
+        eds.setdefault('Ee', None)
     vals = {}
     for e in sorted(eds):
         if e in ('Ce', 'Ms', 'Ke') or (e == 'Ee' and nikaya in EE_FROM_COLLATION):
@@ -4408,7 +4412,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                         'lecturas': readings_of(note),
                         'concuerda': concord_refs(note, pags, nikaya),
                         'callan': dict(note.get('callan') or {}),
-                        'remite': list(note.get('remite') or ()),
+                        'pasaje_remitido': list(note.get('pasaje_remitido') or ()),
                         'apartan': {sigla(s): x for s, x in (note.get('apartan') or {}).items()},
                         # the editions the unit collates: of each, `unknown` says what became
                         # of it at the note (`apparatus/unknown.py`)
@@ -4446,7 +4450,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     'lecturas': readings_of(note),
                     'concuerda': concord_refs(note, pags, nikaya),
                     'callan': dict(note.get('callan') or {}),
-                    'remite': list(note.get('remite') or ()),
+                    'pasaje_remitido': list(note.get('pasaje_remitido') or ()),
                     'apartan': {sigla(s): x for s, x in (note.get('apartan') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),
                     'revisor': note.get('revisor') or {}}
@@ -4470,7 +4474,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     'lecturas': readings_of(s_['nota']),
                     'concuerda': concord_refs(s_['nota'], pags, nikaya),
                     'callan': dict(s_['nota'].get('callan') or {}),
-                    'remite': list(s_['nota'].get('remite') or ()),
+                    'pasaje_remitido': list(s_['nota'].get('pasaje_remitido') or ()),
                     'apartan': {sigla(s): x for s, x in (s_['nota'].get('apartan') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),
                     'revisor': s_['nota'].get('revisor') or {}}
