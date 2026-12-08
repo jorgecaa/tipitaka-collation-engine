@@ -367,6 +367,26 @@ def test_vin_printed_opening_then_abbreviation():
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
+def test_pts_whole_unit_abbreviated_from_the_corrected_page():
+    """AN 2.231-246 cites A I 101 (the Tikanipāta); its text is on A I 100, where the PTS
+    compresses the peyyāla into lists. The start moves to p. 100, Eᵉ passes the gate, and
+    every note says Eᵉ abbreviates, with no Eᵉ reading."""
+    from foureditions.alignment import collate
+    from foureditions.sources import pts
+    if not pts.source_available():
+        pytest.skip('needs the PTS source')
+    units = collate._units()
+    sheets, report, r2 = {}, {}, {}
+    t = collate.texts(units, collate.locate(units, 'AN 2.231-246'), report, sheets)
+    assert report.get('pts: página de inicio por excepción') == [101, 100]
+    v = collate.variantes(t, r2, sheets)
+    assert 'pts: la PTS abrevia toda la unidad' in r2
+    assert v and not any('Ee' in x.readings for x in v)
+    assert all((x.quiet or {}).get('Ee') == 'abbr.' for x in v)
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
 def test_ja_not_repeated_by_the_pts_is_referred():
     """Ja 170 is not repeated by the PTS (it refers to the Mahāummagga): Eᵉ is not collated,
     every entry names it referred, and `unknown` says abbreviated-passage, not unavailable."""

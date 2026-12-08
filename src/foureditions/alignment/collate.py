@@ -688,6 +688,13 @@ def _until_the_next(units: list, i: int, pagina,
 
 #: Correct the PTS starting page using VRI marks (`texts`)
 VRI_PTS_PAGE = True
+#: **PTS starting page, per unit** (2026-12-07, Jorge: «si»). Units whose table citation
+#: names the wrong page and whose VRI mark cannot correct it, read case by case.
+#: AN 2.231-246 (Rāgapeyyāla) cites A I 101, which opens the Tikanipāta; the text is on
+#: A I 100 («3. Rāgassa bhikkhave abhiññāya…»), as the VRI mark says (1.100). Its VRI
+#: span cannot be bounded (the next rows follow SuttaCentral's numbering), so
+#: `VRI_PTS_PAGE` never reads that mark. Eᵉ was left out: 1 note Ee:unavailable.
+PTS_START_EXCEPTIONS = {'AN 2.231-246': 100}
 #: **Books whose VRI P marks refer to an edition other than GRETIL's** (2026-10-29):
 #: Cariyāpiṭaka (pp. 73–102 versus 1–37), Buddhavaṃsa (pp. 1–68, Morris, versus 1–102,
 #: Jayawickrama). These marks do not locate the window start; Cp never triggered the
@@ -1193,6 +1200,9 @@ def texts(units: list, i: int, report: dict = None,
                         antes - _opening_share(vri_span, pg[0], pg[1]) >= PTS_OPENING_MARGIN:
                     report['pts: página de inicio tomada de la VRI (por el texto)'] = 1
                     pg = (pg[0], vp)
+    if pg and u.get('id') in PTS_START_EXCEPTIONS:
+        report['pts: página de inicio por excepción'] = [pg[1], PTS_START_EXCEPTIONS[u['id']]]
+        pg = (pg[0], PTS_START_EXCEPTIONS[u['id']])
     ja_pts = None
     pts_window = None
     if u.get('book') == 'Ja':
@@ -1349,6 +1359,8 @@ def texts(units: list, i: int, report: dict = None,
                 report['pts: pasajes del Vinaya remitidos por capítulo'] = len(vin)
         if u.get('id') in EE_ABBREVIATES_REST and out.get(BASE):
             _EE_ABBREVIATED_REST.add(out[BASE])
+        if u.get('id') in EE_ABBREVIATES_WHOLE and out.get(BASE):
+            _EE_ABBREVIATED_WHOLE.add(out[BASE])
         if u.get('id') in PTS_GATE_EXCEPTIONS and out.get(BASE):
             _GATE_ADMITTED.add(out[BASE])
         vv, vv_book = _vv_expansion(u.get('id'))
@@ -1454,6 +1466,9 @@ SE_SPAN = 'se·tramo'
 UNIT_ID = 'unidad·id'
 NOT_COLLATED = 'no se coteja'    # the witness is left out of that unit
 WINDOW_EXCEPTIONS = {
+    # the Rāgapeyyāla on A I 100, from «Rāgassa» to the «ti» before «Vaggo sattarasamo»
+    # (start page: `PTS_START_EXCEPTIONS`)
+    ('AN 2.231-246', 'pts'): (('AN I 100', 37), ('AN I 100', 118)),
     ('SN 19.3', 'pts'): (('SN II 256', 47), ('SN II 256', 67)),
     ('SN 38.2', 'bjt'): (('sn-4-2:474', 118), ('sn-4-2:474', 194)),
     ('SN 38.2', 'pts'): (('SN IV 252', 53), ('SN IV 252', 134)),
@@ -2321,6 +2336,15 @@ _AP_NOT_REPEATED_EVIDENCE = ('Ap', 276, r'Pūjanī\s+ca\s+Punnāga-\s*Ekadussik�
 #: rather than its text not reaching the lemma (`BEYOND`). Jorge, 2026-12-07: option 1, «1».
 EE_ABBREVIATES_REST = frozenset({'Vin VII.52', 'Vin VII.53'})
 _EE_ABBREVIATED_REST: set = set()
+#: Units whose PTS compresses the whole peyyāla into lists, so no Eᵉ reading of the unit can be
+#: aligned: every note says Eᵉ abbreviates (`'abbr.'`), and Eᵉ readings are withdrawn.
+#: AN 2.231-246 (A I 100, Rāgapeyyāla): the PTS prints the first formula, then «pariññāya
+#: . . . pe . . . parikkhayāya pahānāya … paṭinissaggāya» and «Dosassa mohassa … pamādassa» as
+#: running lists; the VRI repeats the formula for each term. Admitted, the alignment gave about
+#: eight false Eᵉ omissions and misplaced readings (`abhiññāya` against `parikkhayā`).
+#: Jorge, 2026-12-07: option 2, «2».
+EE_ABBREVIATES_WHOLE = frozenset({'AN 2.231-246'})
+_EE_ABBREVIATED_WHOLE: set = set()
 #: Units whose PTS text is the unit but fails the vocabulary gate for word division alone
 #: (Jorge, 2026-12-07: edge cases as exceptions). AN 2.65-77 (A I 82, sukhavagga §1-13):
 #: the VRI joins «gihisukhañca», «-sukhanti», «dvemāni», the PTS divides «gihīsukhañ ca»,
@@ -4695,6 +4719,16 @@ def variantes(txt: dict, report: dict = None,
     if 'pts' in txt and txt.get(BASE) in _EE_ABBREVIATED_REST:
         _abbreviated_rest(base_txt, quiet, agree)
         report['pts: resto abreviado tras lo impreso'] = 1
+    if 'pts' in txt and txt.get(BASE) in _EE_ABBREVIATED_WHOLE:
+        ee = SIGLUM['pts']
+        n = sum(1 for v in out if ee in v.readings)
+        out = [dataclasses.replace(v, readings={k: x for k, x in v.readings.items() if k != ee})
+               for v in out]
+        out = [v for v in out if v.readings]
+        for p in range(1, len(base_txt.split()) + 1):
+            (agree.get(p) or {}).pop(ee, None)
+            quiet.setdefault(p, {})[ee] = 'abbr.'
+        report['pts: la PTS abrevia toda la unidad'] = n
     return _with_concord(out, agree, quiet, collated) if own_agree and CONCORD else out
 
 
