@@ -5760,6 +5760,12 @@ def _main(argv: list) -> int:
                                   if set(d) - set(before.get(u, {}))} - {''})
                 print(f'  rebuilding {len(tocados)} file(s): {", ".join(tocados)}',
                       file=sys.stderr, flush=True)
+                if not tocados:
+                    # nothing to rebuild: `--files ''` would name no file and return 2,
+                    # skipping the final marking (2026-12-07)
+                    print(f'after {vuelta + 1} rounds undemonstrated claims remain: XML carries '
+                          'them without double or triple agreement', file=sys.stderr, flush=True)
+                    break
                 extra = ['--files', ','.join(tocados)]
             r = subprocess.run([sys.executable, '-m', "foureditions.apparatus.collated",
                                 *[a for a in argv if a != '--no-mark'],
