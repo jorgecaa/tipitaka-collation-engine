@@ -28,7 +28,7 @@ fabricated truth (`measure_truth`'s twelve units × 2 seeds, 1,396 omission clai
 control sites where the witness reads the base): when it says OMITS it is right 1,208 of 1,210;
 of the true omissions it finds 1,208 of 1,287 (41 called HAS, in formulas repeated within twelve
 words). Against 1,546 set-aside SN omissions labelled by two language models and by hand: 84 %
-without `hint`. Reads only; writes nothing.
+without `hint`. Reads only; `main` writes the verdicts the card reads (`VERDICTS`).
 
 **Known limitation, left for later** (2026-12-08): a passage repeated on the page with the lemma
 missing from one copy only, or with a parallel. `hint` lands on another copy, or on none, and the
@@ -635,3 +635,143 @@ def of_claim(p: dict) -> dict:
         return {'kind': TITLE, 'reading': '', 'why': 'título o colofón de la VRI'}
     return classify(W[max(0, wi - n - CONTEXT): wi - n], W[wi - n: wi], W[wi: wi + CONTEXT], page,
                     p['edicion'], hint_of(span, ia, ip, page), bounds_of(span, ia, ip, page))
+
+
+# ───────────────────────────────────────────────── the card's file
+#: The verdicts the card reads (`apparatus/unknown.py`, Jorge 2026-12-08: «conectar»): every SN
+#: set-aside omission of Eᵉ, Cᵉ, Sᵉ and Kᵉ, through `of_claim` (the hand-checked list first). Only the
+#: SN: the bank and the list that measure this module are SN.
+VERDICTS = ('editorial', 'cotejo', 'silencio-veredictos.json')
+VERDICT_WITNESSES = ('Ee', 'Ce', 'Se', 'Ke')
+_SN_FILES = ('s0301m', 's0302m', 's0303m', 's0304m', 's0305m')
+_SIGLUM = {'Ee': 'Eᵉ', 'Ce': 'Cᵉ', 'Se': 'Sᵉ', 'Ke': 'Kᵉ'}
+
+
+@functools.lru_cache(maxsize=1)
+def _population() -> dict:
+    """(unit, note number) → (the XML note's claim, its file), SN only."""
+    from foureditions.apparatus import xml_notes
+    from foureditions.verification import verify as ve
+    out = {}
+    for f in _SN_FILES:
+        name = f + '.mul.xml'
+        for p in ve._enrich(xml_notes.population_of(name, _raw(name))):
+            if not p['aparato']:
+                out.setdefault((p['unidad'], p['nota']), (p, name))
+    return out
+
+
+def _page_ref(witness: str, base: dict, name: str, note: dict) -> str | None:
+    from foureditions.apparatus import collated as C
+    if witness in ('Ee', 'Se'):
+        m = re.search(r'page-%s="([^"]+)"' % C._PAGE_OF[witness], _raw(name)[base['_ini']:base['_fin'] + 2000])
+        if m and '.' in m.group(1):
+            a, b = m.group(1).split('.', 1)
+            return f'{a}.{int(b)}' if b.isdigit() else None
+        return None
+    cita = (note.get('paginas') or {}).get(witness)
+    return C.bjt_page(cita) if witness == 'Ce' else C.ke_page(cita)
+
+
+def verdict_of(unit: str, n: int, witness: str, k, acta: dict) -> dict:
+    """The verdict for one set-aside omission: `nota`, `testigo`, `lema`, `veredicto`, `lectura`,
+    `por`. `acta`: the unit's collation notes by `_k`; `k`: this note's."""
+    from foureditions.verification import verify as ve
+    nt = acta.get(k) or {}
+    lema = nt.get('_lema_cotejo') or nt.get('lema') or ''
+    row = {'nota': f'{unit}|{n}', 'testigo': witness, 'lema': lema}
+    hand = _reviewed().get((row['nota'], witness)) if REVIEWED else None
+    if hand:
+        return {**row, 'veredicto': hand['veredicto'], 'lectura': hand.get('lectura', ''),
+                'por': 'revisado a mano'}
+    found = _population().get((unit, n))
+    if not found:
+        return {**row, 'veredicto': NOT_FOUND, 'lectura': '', 'por': 'sin la nota del XML'}
+    base, name = found
+    lw = ve.words(lema)
+    W, wi = base['_W'], base['_wi']
+    if not lw or [ve.letters(x) for x in W[wi - len(lw):wi]] != [ve.letters(x) for x in lw]:
+        return {**row, 'veredicto': NOT_FOUND, 'lectura': '', 'por': 'el lema no casa con la VRI'}
+    ref = _page_ref(witness, base, name, nt)
+    if not ref:
+        return {**row, 'veredicto': NOT_FOUND, 'lectura': '', 'por': 'sin página del testigo'}
+    sig = _SIGLUM[witness]
+    p = ve.Claim(dict(base))
+    p.update(sigla=sig, edicion=witness, clausula=f'{sig} omits',
+             texto=f"{(lema + '] ') if len(lw) > 1 else ''}{sig} omits",
+             clase='omisión', lectura=None, aparato=False, direccion={},
+             referencias={**base['referencias'], witness: ref})
+    r = of_claim(p)
+    return {**row, 'veredicto': r['kind'], 'lectura': r.get('reading', ''), 'por': r.get('why', '')}
+
+
+def _unit_verdicts(args) -> list:
+    unit, items = args
+    from foureditions.apparatus import collated as C
+    try:
+        acta = {nt['_k']: nt for nt in C.aparato(unit)['acta']['notas']}
+    except Exception:                       # no collation for the unit: the page is still read
+        acta = {}
+    out = []
+    for n, witness, k in items:
+        try:
+            out.append(verdict_of(unit, n, witness, k, acta))
+        except Exception as e:              # one bad page does not stop the file
+            out.append({'nota': f'{unit}|{n}', 'testigo': witness, 'lema': '', 'veredicto': NOT_FOUND,
+                        'lectura': '', 'por': f'error: {type(e).__name__}'})
+    return out
+
+
+def verdicts(units: set = None, workers: int = 3, sidecar: str = None) -> list:
+    """Every SN set-aside omission of the sidecar (`collated.XML_NOTES`, or `sidecar`), or those of
+    `units`."""
+    import collections
+    import json
+    import multiprocessing
+    from foureditions.apparatus import collated as C
+    with open(sidecar or C.XML_NOTES, encoding='utf-8') as fh:
+        side = json.load(fh)
+    by = collections.defaultdict(list)
+    for key, e in side.items():
+        unit, _, n = key.rpartition('|')
+        if not unit.startswith('SN ') or (units and unit not in units):
+            continue
+        for w, a in (e.get('apartan') or {}).items():
+            if w in VERDICT_WITNESSES and (a.get('que') or {}).get('silencio') == 'om.':
+                by[unit].append((int(n), w, e.get('k')))
+    _population()
+    jobs = sorted(by.items())
+    if workers > 1 and len(jobs) > 1:
+        with multiprocessing.get_context('fork').Pool(workers) as pool:
+            rows = [r for rs in pool.map(_unit_verdicts, jobs) for r in rs]
+    else:
+        rows = [r for job in jobs for r in _unit_verdicts(job)]
+    return sorted(rows, key=lambda r: (r['nota'], r['testigo']))
+
+
+def main(argv: list = None) -> None:
+    """`python -m foureditions.verification.silence [--out PATH] [--sidecar PATH] [UNIT ...]`: writes the card's
+    verdicts (`VERDICTS`), or those of the units given."""
+    import argparse
+    import collections
+    import json
+    from foureditions.config.runtime import project_path
+    ap = argparse.ArgumentParser()
+    ap.add_argument('units', nargs='*')
+    ap.add_argument('--out')
+    ap.add_argument('--sidecar', help='the notes sidecar (default `collated.XML_NOTES`)')
+    ap.add_argument('--workers', type=int, default=3)
+    a = ap.parse_args(argv)
+    rows = verdicts(set(a.units) or None, a.workers, a.sidecar)
+    out = a.out or project_path(*VERDICTS)
+    with open(out, 'w', encoding='utf-8') as fh:
+        json.dump({'descripcion': 'Omisiones apartadas del SN (Eᵉ, Cᵉ, Sᵉ, Kᵉ) leídas en la página del '
+                   'testigo por `verification/silence.py` (la lista revisada a mano primero). La tarjeta '
+                   '(`apparatus/unknown.py`) cambia «omits» por lo que dice el veredicto; NOT_FOUND la '
+                   'deja como está. Se aplica solo si la nota sigue teniendo ese lema.',
+                   'veredictos': rows}, fh, ensure_ascii=False, indent=1)
+    print(out, len(rows), dict(collections.Counter(r['veredicto'] for r in rows).most_common()))
+
+
+if __name__ == '__main__':
+    main()

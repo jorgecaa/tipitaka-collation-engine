@@ -29,7 +29,10 @@ BACK = 1200
 _WORD = re.compile(r'[^\W\d_]+')
 _NOT_LETTER = re.compile(r'[\W\d_]+')
 _LABEL = re.compile(r'<[^>]+>')
-_ATTRIBUTE = re.compile(r' unknown="[^"]*"')
+_ATTRIBUTE = re.compile(r' unknown(?:-reading)?="[^"]*"')
+#: the text a witness reads where the card says `variant` because its page was read
+#: (`SILENCE_VERDICTS`, Jorge 2026-12-08: «atributo nuevo»): `Ke:ahitāya dukkhāyāti|Ce:bahukāro`
+READING_ATTRIBUTE = 'unknown-reading'
 _AFTER = (re.compile(r' concord="[^"]*"'), re.compile(r' agree2="[^"]*"'))
 _RDG = re.compile(r'<rdg ([^>]*)/>')
 _APP = re.compile(r'<app ([^>]*)>')
@@ -140,6 +143,79 @@ def with_checked(value: str, key: str, lemma: str, told: collections.Counter) ->
     return ' '.join(parts)
 
 
+#: What the witness's page has where an SN set-aside omission stands (`verification/silence.py`,
+#: Jorge 2026-12-08: «conectar»): the card says that instead of «omission set aside». Applied after
+#: `CHECKED_OMISSIONS`, to the omissions that file left as they were; NOT_FOUND changes nothing.
+#: An OTHER's text goes in `READING_ATTRIBUTE`: the classifier's only, no model in the chain
+#: (Jorge 2026-12-08).
+SILENCE_VERDICTS = os.path.join('editorial', 'cotejo', 'silencio-veredictos.json')
+_SILENCE_CAUSE = {'OMITS': 'omits-checked', 'ABBREVIATES': 'abbreviates', 'TITLE': 'heading'}
+
+
+@functools.lru_cache(maxsize=1)
+def silence_verdicts() -> dict:
+    """(note key `unit|n`, siglum) → its verdict row (`lema`, `veredicto`, `lectura`)."""
+    from foureditions.config.runtime import project_path
+    path = project_path(*SILENCE_VERDICTS.split(os.sep))
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as fh:
+        return {(x['nota'], x['testigo']): x for x in json.load(fh)['veredictos']}
+
+
+def silence_cause(row: dict, lemma: str, cited: dict) -> str:
+    """The card's cause for one verdict: `omits-checked`, `abbreviates`, `heading`; HAS → `base`
+    (the lemma's letters) or `spelling`; OTHER → `variant`; either with its twin among the cited
+    witnesses. '' for NOT_FOUND."""
+    v, reading = row.get('veredicto'), row.get('lectura') or ''
+    if v in _SILENCE_CAUSE:
+        return _SILENCE_CAUSE[v]
+    if v == 'HAS':
+        cause = 'base' if not reading or letters(reading) == letters(lemma) else 'spelling'
+    elif v == 'OTHER':
+        cause = 'variant'
+    else:
+        return ''
+    like = twin_of(reading, cited) if cause != 'base' else ''
+    return cause + (f'-{LIKE}{like}' if like else '')
+
+
+def with_silence(value: str, key: str, lemma: str, cited: dict, told: collections.Counter,
+                 readings: dict = None) -> str:
+    """`Ce:omits` → what the page has there (`silence_cause`), while the note still stands on the
+    lemma the verdict was read on (one of the two ends with the other). An OTHER's text goes into
+    `readings` (siglum → text)."""
+    verdicts = silence_verdicts()
+    if not verdicts:
+        return value
+    parts = value.split()
+    for i, part in enumerate(parts):
+        e, _, cause = part.partition(':')
+        row = verdicts.get((key, e))
+        if cause != 'omits' or not row:
+            continue
+        ours, theirs = letters(lemma), letters(row.get('lema') or '')
+        if not ours or not theirs or not (ours.endswith(theirs) or theirs.endswith(ours)):
+            told['veredicto de silencio cuyo lema ya no casa con la nota'] += 1
+            continue
+        new = silence_cause(row, lemma, cited)
+        if not new:
+            told['omisiones apartadas sin sitio en la página'] += 1
+            continue
+        parts[i] = f'{e}:{new}'
+        told[f"omisiones apartadas leídas en la página: {row['veredicto']}"] += 1
+        if readings is not None and new.startswith('variant') and (row.get('lectura') or '').strip():
+            readings[e] = row['lectura']
+    return ' '.join(parts)
+
+
+def reading_value(readings: dict) -> str:
+    """`READING_ATTRIBUTE`'s value: `siglum:text` in the order of `ORDER`, joined by `|` (a text's
+    own `|` and blanks at its ends dropped)."""
+    return '|'.join(f"{e}:{' '.join(readings[e].replace('|', ' ').split())}"
+                    for e in ORDER if e in readings)
+
+
 @functools.lru_cache(maxsize=1)
 def _form_pairs() -> dict:
     from foureditions.apparatus import collated
@@ -238,11 +314,13 @@ def with_unavailable(value: str, cited: dict, concord: set, entry: dict, unit: s
     return ' '.join(sorted(parts, key=lambda p: ORDER.index(p.split(':')[0])))
 
 
-def with_unknown(attributes: str, value: str) -> str:
+def with_unknown(attributes: str, value: str, readings: str = '') -> str:
     attributes = _ATTRIBUTE.sub('', attributes)
     if not value:
         return attributes
     new = f' {ATTRIBUTE}="{value}"'
+    if readings:
+        new += f' {READING_ATTRIBUTE}="{html.escape(readings, quote=True)}"'
     for after in _AFTER:
         m = after.search(attributes)
         if m:
@@ -345,7 +423,10 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
         concord = set((a.get('concord') or '').split())
         value, nothing = value_of(cited, concord, entry, set_aside, lemma)
         value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
-        out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing)
+        readings = {}
+        value = with_silence(value, f"{unit}|{a.get('n')}", lemma, cited, told, readings)
+        out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing,
+                          reading_value(readings))
         for e in out[m.start()][1]:
             told[f'sin causa: {unit} · {e}'] += 1
     return out
@@ -396,9 +477,10 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
         def put(attributes, whole, start):
             if start not in values:
                 return _ATTRIBUTE.sub('', attributes)
-            value, unknown = values[start]
+            value, unknown, readings = values[start]
             count_of(value, unknown, counts, by_cause)
-            return with_unknown(attributes, value)
+            counts['textos leídos en la página'] += len(readings.split('|')) if readings else 0
+            return with_unknown(attributes, value, readings)
         new = rewrite(raw, put)
         if _ATTRIBUTE.sub('', new) != _ATTRIBUTE.sub('', raw):
             raise SystemExit(f'{name}: al marcar `{ATTRIBUTE}` cambiaría algo más que el '
@@ -413,6 +495,7 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
     out = {'notas': counts['notas'], 'archivos': counts['archivos'],
            'ediciones': counts['ediciones'], 'ediciones gemelas': counts['ediciones gemelas'],
            'ediciones de las que no se sabe nada': counts['ediciones de las que no se sabe nada'],
+           'textos leídos en la página': counts['textos leídos en la página'],
            'por causa': dict(by_cause.most_common())}
     out.update({k: v for k, v in told.items()})
     return out
@@ -483,6 +566,10 @@ def section(out: dict) -> str:
         t.append(f'| `{cause}` | {MEANS.get(cause, "")} | {_mil(n)} |')
     t += [f'| **Total** | | **{said}** |', '',
           f'De {said}, en {twins} la lectura es la de otra edición que la nota cita (`-like-X`).', '']
+    read = out.get('textos leídos en la página')
+    if read:
+        t += [f'En {_mil(read)} `variant` el texto de la edición se leyó en su página impresa '
+              '(`verification/silence.py`) y va en `' + READING_ATTRIBUTE + '="Ke:…|Ce:…"`.', '']
     nothing = out.get('ediciones de las que no se sabe nada')
     if nothing:
         where = sorted(((k[len(NOTHING):], n) for k, n in out.items() if k.startswith(NOTHING)),
