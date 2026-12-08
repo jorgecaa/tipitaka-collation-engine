@@ -1,13 +1,17 @@
-# Omisiones fabricadas que el clasificador lee como «la trae»: pendiente
+# Omisiones fabricadas que el clasificador lee como «la trae» u «otra lectura»: pendiente
 
 Fecha: 2026-12-08. Módulo: `src/foureditions/verification/silence.py`.
 
 ## 1. Resumen
 
-- En el banco fabricado (`measure_truth`: 12 unidades × 2 semillas), **24 omisiones verdaderas salen como `HAS`** («la trae»).
-- Se revisaron una por una. En las 24 el testigo fabricado omite de verdad el lema; **ninguna es un defecto de la fabricación**.
-- **Causa común:** el pasaje del lema se repite en la página. En la repetición que corresponde al sitio, el lema falta. El clasificador sitúa el sitio en otra repetición, completa, y lee allí el lema.
-- **Se dejan así.** No pueden ir a la lista revisada a mano (`data/support/silencio-revisado.json`): la lista es para notas reales del SN, y estos testigos son fabricados. Resolverlas pide una regla, que queda para más adelante.
+- En el banco fabricado (`measure_truth`: 12 unidades × 2 semillas) hay **35 omisiones verdaderas mal clasificadas** que se revisaron una por una:
+  - **24 salen como `HAS`** («la trae»): sección 3.
+  - **11 salen como `OTHER`** («otra lectura»): sección 4.
+- En las 35 el testigo fabricado omite de verdad el lema; **ninguna es un defecto de la fabricación**.
+- **Causa principal (32 de 35):** el pasaje del lema se repite en la página, o tiene un paralelo. En el sitio, el lema falta. El clasificador sitúa el sitio en otra repetición o en el paralelo:
+  - si allí está el lema, da «la trae»;
+  - si hay otras palabras, da «otra lectura».
+- **Se dejan así.** No pueden ir a la lista revisada a mano (`data/support/silencio-revisado.json`): la lista es para notas reales del SN, y estos testigos son fabricados. Resolverlas pide reglas, que quedan para más adelante.
 
 ## 2. Cómo falla
 
@@ -22,7 +26,7 @@ Hay dos grupos:
 
 En 13 de los 24 casos hay otra alteración fabricada a 3 palabras o menos del lema: grafía, palabra partida, sandhi, transposición, abreviación u otra omisión.
 
-## 3. Los 24 casos
+## 3. Los 24 casos que salen como «la trae»
 
 Identificación: unidad, semilla de `ground_truth.fabricate`, testigo y posición `a` del lema en las palabras de la base fabricada.
 
@@ -55,12 +59,49 @@ Identificación: unidad, semilla de `ground_truth.fabricate`, testigo y posició
 
 Las distancias del grupo A, marcadas con «~», se midieron hasta una estimación del hueco que no corrige las abreviaciones fabricadas anteriores. Pueden desviarse unas decenas de palabras.
 
-## 4. Lo que ya se probó
+## 4. Los 11 casos que salen como «otra lectura»
+
+Revisados el 2026-12-08, en la medición completa de ese día. Hay tres causas.
+
+### 4.1. Lee otro sitio de un pasaje repetido o paralelo (8)
+
+Es la misma familia que los 24 de la sección 3. La diferencia es que el lugar que lee tiene otras palabras, así que las da como lectura.
+
+| # | Unidad | Semilla | Testigo | a | Lema | Lo que lee | Dónde |
+|---|---|---|---|---|---|---|---|
+| 25 | DN 9 | 1 | Kᵉ | 1598 | sassato lokoti vā asassato | «sassato» | la segunda narración (la que repite Poṭṭhapāda), a ~190 palabras |
+| 26 | DN 9 | 2 | Eᵉ | 1821 | vāti evaṃ vuttāhaṃ | «vāti evaṃ vutte potṭhapādo paribbājako» | la narración paralela, a ~187 palabras |
+| 27 | DN 9 | 2 | Eᵉ | 2230 | ekantasukhassa lokassa | «jānātha» | la frase paralela «jānātha ayaṃ maggo … ekantasukhassa lokassa», unas 30 palabras antes; el clasificador no obtuvo pista |
+| 28 | DN 9 | 2 | Sᵉ | 2558 | karosi jānāsi taṃ pāsādaṃ | palabras del símil de la janapadakalyāṇī | el símil paralelo, a ~242 palabras; además, «da kkhiṇāya» partida (+7) |
+| 29 | DN 9 | 2 | Kᵉ | 2929 | vepullattañca diṭṭheva dhamme | «vepullattañca» | otra copia de la fórmula, que el testigo fabricado abrevia allí con «…pe…»; además, grafías «bodāniyā», «dhamma» (−4, −3) |
+| 30 | MN 10 | 1 | Cᵉ | 1795 | yañca tadubhayaṃ paṭicca uppajjati | «an» | el final del párrafo paralelo siguiente, a ~89 palabras |
+| 31 | MN 26 | 2 | Kᵉ | 2110 | kho udako | «bahukārā kho me pañcavaggiyā bhikkhū …» | el paralelo de los cinco monjes, a ~88 palabras |
+| 32 | MN 10 | 2 | Sᵉ | 283 | ṭhitomhīti pajānāti | «abhikkante paṭikkante sampajānakārī» | la sección siguiente (sampajāna), a ~88 palabras |
+
+### 4.2. Una palabra partida rompe el ancla derecha (1)
+
+| # | Unidad | Semilla | Testigo | a | Lema | Página | Qué pasa |
+|---|---|---|---|---|---|---|---|
+| 33 | MN 10 | 2 | Cᵉ | 3283 | ñāṇaṃ dukkhasamudaye | «dukkhe ñā ṇaṃ dukkhanirodhe» | El testigo omite dos palabras y además parte el «ñāṇaṃ» que queda. El ancla derecha («ñāṇaṃ dukkhanirodhe») no coincide, y el clasificador toma «ñā ṇaṃ» como lectura del sitio. Lo correcto: «omite». |
+
+### 4.3. Texto del sutta vecino junto al hueco (2)
+
+| # | Unidad | Semilla | Testigo | a | Lema | Página |
+|---|---|---|---|---|---|---|
+| 34 | MN 10 | 1 | Cᵉ | 1 | me sutaṃ | «…Mahāsatipaṭṭhānasuttaṃ evaṃ evaṃ ekaṃ samayaṃ» |
+| 35 | MN 26 | 1 | Eᵉ | 1 | me sutaṃ | «…Pāsarāsisuttaṃ evaṃ evaṃ ekaṃ samayaṃ» |
+
+- La fabricación omite «me sutaṃ» al comienzo de la unidad.
+- Además, la alteración `sobrante_pegado` imita que el recorte de la página arrastra el final del sutta vecino, y que ese texto acaba en la palabra con la que empieza la unidad («evaṃ»). Viene del caso real de MN 147.
+- El clasificador lee ese «evaṃ» como lectura del sitio y da «otra lectura».
+- Ese «evaṃ» es texto del sutta vecino; el aparato no debe registrarlo («NOTHING» en `ground_truth`). La etiqueta del banco es la correcta: el testigo omite «me sutaṃ». **Es error del clasificador.**
+
+## 5. Lo que ya se probó
 
 - **Recuento de copias** (plan 2a, interruptor `COPY_COUNT`, medido el 2026-12-08). La regla era: si entre las dos palabras que el motor alinea a cada lado la página tiene una copia del lema menos que la VRI, y no hay marca de abreviación, el testigo omite. **Resultado:** no resolvió ninguno de 15 casos de este tipo y añadió 78 omisiones falsas en los controles. Está apagada.
 - **Ampliar los límites** (2b) y **pista en el centro del lema** (2g): no superaron la aceptación. Están apagadas.
 
-## 5. Cómo reproducirlos
+## 6. Cómo reproducirlos
 
 El banco fabricado está en `measure_truth` y `ground_truth`. Para un caso:
 
@@ -75,7 +116,7 @@ bw, tw = lb.base.split(), lb.witnesses['Ke'].split()
 a, n = 1584, 1
 T = mt.page(bw, tw, a, a + n)[3]; page = ' '.join(T)
 sl, ia = bw[max(0, a - 120):a + n + 120], min(a, 120)
-print(si.classify(bw[a - 40:a], bw[a:a + n], bw[a + n:a + n + 40], page, 'Ke',
+print(si.classify(bw[max(0, a - 40):a], bw[a:a + n], bw[a + n:a + n + 40], page, 'Ke',
                   si.hint_of(sl, ia, ia + n, page), si.bounds_of(sl, ia, ia + n, page)))
 ```
 
