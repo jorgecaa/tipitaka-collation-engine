@@ -2305,6 +2305,9 @@ def _record_of(v, unit_id, n, anchor: str, repeat: bool, posicion: int = None,
         # nor have a reading in this entry (`Variant.quiet`,
         # PLAN-ediciones-sin-decir.md): `{'Ke': 'om.', 'Ms': 'fuera', 'Ee': 'otro'}`.
         'callan': {s: c for s, c in (v.quiet or {}).items() if s not in v.readings},
+        # and of those that say `otro`, the witness's own text there (`Variant.other`)
+        'callan_texto': {s: x for s, x in (getattr(v, 'other', None) or {}).items()
+                         if s not in v.readings and (v.quiet or {}).get(s) == 'otro'},
         # Witnesses silent here because their edition sends the reader elsewhere for the
         # passage with an explicit reference (`Variant.referred`): `['Ee']`. Not `remite`,
         # which the reviewer reads as a note without claims of its own and skips.

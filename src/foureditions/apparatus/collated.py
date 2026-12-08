@@ -4480,6 +4480,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                         'lecturas': readings_of(note),
                         'concuerda': concord_refs(note, pags, nikaya),
                         'callan': dict(note.get('callan') or {}),
+                        'callan_texto': dict(note.get('callan_texto') or {}),
                         'pasaje_remitido': list(note.get('pasaje_remitido') or ()),
                         'apartan': {sigla(s): x for s, x in (note.get('apartan') or {}).items()},
                         # the editions the unit collates: of each, `unknown` says what became
@@ -4518,6 +4519,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     'lecturas': readings_of(note),
                     'concuerda': concord_refs(note, pags, nikaya),
                     'callan': dict(note.get('callan') or {}),
+                    'callan_texto': dict(note.get('callan_texto') or {}),
                     'pasaje_remitido': list(note.get('pasaje_remitido') or ()),
                     'apartan': {sigla(s): x for s, x in (note.get('apartan') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),
@@ -4542,6 +4544,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     'lecturas': readings_of(s_['nota']),
                     'concuerda': concord_refs(s_['nota'], pags, nikaya),
                     'callan': dict(s_['nota'].get('callan') or {}),
+                    'callan_texto': dict(s_['nota'].get('callan_texto') or {}),
                     'pasaje_remitido': list(s_['nota'].get('pasaje_remitido') or ()),
                     'apartan': {sigla(s): x for s, x in (s_['nota'].get('apartan') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),

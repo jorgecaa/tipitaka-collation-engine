@@ -213,6 +213,11 @@ class Variant:
     #: with an explicit reference (PTS «repeat from Vol. I p. 163 … to p. 167»;
     #: `_referred_spans`). The XML says `Ee:abbreviated-passage` (Jorge, 2026-12-06).
     referred: tuple = ()
+    #: siglum → the witness's own text on the lemma where `quiet` says `'otro'` (text of its own
+    #: not made a reading), when the rows that carry it cover exactly the lemma's words
+    #: (Jorge, 2026-12-08: «tenemos que mostrar lecturas cuando sea posible»): the note may say
+    #: of it «spelling or word division only» with the text (`apparatus/unknown.py`).
+    other: dict = None
 
     @property
 
@@ -4713,8 +4718,31 @@ def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
             code = 'om.'
         for p in range(position - n + 1, position + 1):
             quiet.setdefault(p, {})[t] = code
+        if code == OTHER and v:
+            _OTHER_TEXT[(position, t)] = (n, str(v))
         if FUSION_KEEPS_CELLS and code == OTHER and v and n == 1:
             _CF_CELL_TEXT[(position, t)] = str(v)
+
+
+#: (row's last base position, siglum) → (base words of the row, the witness's text there), for the
+#: rows where a witness has text of its own (`OTHER`); cleared with each unit (`Variant.other`)
+_OTHER_TEXT: dict = {}
+
+
+def _other_text(t: str, positions: range) -> str:
+    """The witness's text on exactly the lemma's words: the rows with text of its own that end
+    on them, when together they cover every word and none begins before the lemma; else ''."""
+    texts, covered = [], set()
+    for p in positions:
+        got = _OTHER_TEXT.get((p, t))
+        if not got:
+            continue
+        n, text = got
+        if p - n + 1 < positions.start:
+            return ''
+        covered.update(range(p - n + 1, p + 1))
+        texts.append(text)
+    return ' '.join(texts) if covered == set(positions) else ''
 
 
 def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=()) -> list:
@@ -4745,9 +4773,11 @@ def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=()) -> li
                                or (SAME if t in (agree.get(p) or {}) else BEYOND)
                                for p in positions])
                 callan[t] = code
+        other = {t: x for t in callan if callan[t] == OTHER
+                 for x in [_other_text(t, positions)] if x}
         if c or callan:
             v = dataclasses.replace(v, concord=tuple(sorted(c)), concord_page=pages or None,
-                                    quiet=callan or None)
+                                    quiet=callan or None, other=other or None)
         out.append(v)
     return out
 
@@ -5021,6 +5051,8 @@ def variantes(txt: dict, report: dict = None,
                 for s, t in prepared.items()
                 if _por_sigla[s] == 'pts' and not BRACES_ARE_READING}
     out, shift, last, limits = [], 0, {}, {}
+    if not aparte:                  # the Mahāsaṅgīti's pass adds to the unit's, does not clear it
+        _OTHER_TEXT.clear()
     if FUSION_KEEPS_CELLS:
         _CF_CELL_TEXT.clear()
     block_starts = set()     # CF: first base position of each block

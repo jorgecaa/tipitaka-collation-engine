@@ -102,7 +102,28 @@ def twin_of(reading: str, cited: dict) -> str:
     return next((s for s in ORDER if s in cited and letters(cited[s]) == ours), '')
 
 
-def value_of(cited: dict, concord: set, entry: dict, rows: dict) -> tuple:
+@functools.lru_cache(maxsize=1)
+def _form_pairs() -> dict:
+    from foureditions.apparatus import collated
+    return collated._discard_pairs()
+
+
+def spelling_only(lemma: str, text: str) -> bool:
+    """Whether a witness's own text differs from the lemma only in spelling or word division:
+    the same letters divided otherwise, `vya`/`bya`, a single consonant for a double, or a pair
+    the form rule sets aside (`collated._discard_pairs`)."""
+    from foureditions.rendering import tex
+    lemma, text = (lemma or '').lower(), (text or '').lower()
+    if not lemma or not text:
+        return False
+    if letters(lemma) == letters(text):
+        return True
+    if tex._vyabya_only(lemma, text) or tex._geminates_only(lemma, text):
+        return True
+    return len(lemma.split()) == 1 and len(text.split()) == 1 and f'{lemma}>{text}' in _form_pairs()
+
+
+def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = '') -> tuple:
     callan, lecturas = entry.get('callan') or {}, entry.get('lecturas') or {}
     parts, unknown = [], []
     for e in ordered(entry.get('cotejados') or []):
@@ -122,6 +143,13 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict) -> tuple:
             que = entry['apartan'][e].get('que') or {}
             cause, like = cause_of(entry['apartan'][e].get('por') or '', _class_of(que)), \
                 twin_of(que.get('lectura', ''), cited)
+        elif e in callan and callan[e] == 'otro':
+            # text of its own not made a reading (Jorge, 2026-12-08): «spelling only» when its text,
+            # kept by the collation (`callan_texto`), differs from the lemma only so; else a
+            # reading set aside, and without its text, too
+            text = (entry.get('callan_texto') or {}).get(e) or ''
+            cause = 'spelling' if spelling_only(lemma, text) else 'variant'
+            like = twin_of(text, cited) if cause == 'spelling' else ''
         elif e in callan:
             cause, like = CALLAN.get(callan[e], 'variant'), ''
         elif e in (entry.get('concuerda') or {}):
@@ -277,7 +305,7 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
                      if e not in cited}
         set_aside = {e: x for e, x in set_aside.items() if x[0] or e in lecturas}
         concord = set((a.get('concord') or '').split())
-        value, nothing = value_of(cited, concord, entry, set_aside)
+        value, nothing = value_of(cited, concord, entry, set_aside, lemma)
         out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing)
         for e in out[m.start()][1]:
             told[f'sin causa: {unit} · {e}'] += 1
