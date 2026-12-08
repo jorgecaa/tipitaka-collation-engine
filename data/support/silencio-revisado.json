@@ -25,6 +25,37 @@
    "lectura": "sahāvajaṃ"
   },
   {
+   "nota": "SN 10.5|1",
+   "testigo": "Ee",
+   "veredicto": "OTHER",
+   "lectura": "yāva",
+   "pagina": "Cātuddasiṃ pañcaddasiṃ yāva pakkhassa aṭṭhamī",
+   "nota_revision": "«yāva» por «yā ca»"
+  },
+  {
+   "nota": "SN 10.8|15",
+   "testigo": "Ee",
+   "veredicto": "OTHER",
+   "pagina": "udapādi tato ca puna nivattitukāmo ahosi",
+   "nota_revision": "",
+   "lectura": "tato ca"
+  },
+  {
+   "nota": "SN 12.20|23",
+   "testigo": "Ee",
+   "veredicto": "OTHER",
+   "pagina": "so kuhiṅgāmī bhavissatī ti Netaṃ ṭhānaṃ vijjati",
+   "nota_revision": "",
+   "lectura": "kuhiṅgāmī bhavissatī ti"
+  },
+  {
+   "nota": "SN 12.25|77",
+   "testigo": "Ke",
+   "veredicto": "OMITS",
+   "pagina": "khettaṃ vā na hoti . vatthuṃ vā na hoti yaṃpaccayāyataṃ",
+   "nota_revision": "falta «āyatanaṃ taṃ na hoti adhikaraṇaṃ taṃ na hoti»"
+  },
+  {
    "nota": "SN 12.32|113",
    "testigo": "Ee",
    "veredicto": "HAS",
@@ -57,6 +88,60 @@
    "lectura": "Sāriputtam"
   },
   {
+   "nota": "SN 12.32|124",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "Tīni rattidivāni ce paham Sāriputto",
+   "nota_revision": "",
+   "lectura": "ce paham"
+  },
+  {
+   "nota": "SN 12.32|125",
+   "testigo": "Ee",
+   "veredicto": "OTHER",
+   "pagina": "Tīni rattidivāni ce paham Sāriputto etam attham puccheyyam",
+   "nota_revision": "",
+   "lectura": "Sāriputto"
+  },
+  {
+   "nota": "SN 12.32|128",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "Cattāri rattidivāni ce paham Sāriputtam",
+   "nota_revision": "",
+   "lectura": "ce paham Sāriputtam"
+  },
+  {
+   "nota": "SN 12.32|134",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "Cha rattidivāni ce pahaṃ Sāriputtaṃ",
+   "nota_revision": "",
+   "lectura": "ce pahaṃ"
+  },
+  {
+   "nota": "SN 12.32|138",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "Satta rattidivāni ce paham Sāriputtam etam attham",
+   "nota_revision": "",
+   "lectura": "ce paham Sāriputtam"
+  },
+  {
+   "nota": "SN 12.32|35",
+   "testigo": "Ke",
+   "veredicto": "OMITS",
+   "pagina": "khīṇasmiṃ khīṇamiti viditvā khīṇā jāti",
+   "nota_revision": "una sola copia de khīṇāmhīti"
+  },
+  {
+   "nota": "SN 12.32|35",
+   "testigo": "Se",
+   "veredicto": "OMITS",
+   "pagina": "khīṇasmiṃ khīṇamiti viditvā khīṇā jāti",
+   "nota_revision": "una sola copia de khīṇāmhīti"
+  },
+  {
    "nota": "SN 12.4|18",
    "testigo": "Ke",
    "veredicto": "HAS",
@@ -87,6 +172,21 @@
    "lectura": "bahujanam"
   },
   {
+   "nota": "SN 12.66|38",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "Te taṇhaṃ vaḍḍhessanti. ye taṇhaṃ vaḍḍhessanti, te dukkhaṃ vaḍḍhessanti",
+   "nota_revision": "falta el eslabón «te upadhiṃ vaḍḍhissanti ye upadhiṃ vaḍḍhissanti»"
+  },
+  {
+   "nota": "SN 12.66|48",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "So tam āpāniyakaṃsaṃ sahasā",
+   "nota_revision": "",
+   "lectura": "āpāniyakaṃsaṃ"
+  },
+  {
    "nota": "SN 12.66|55",
    "testigo": "Ke",
    "veredicto": "HAS",
@@ -115,6 +215,13 @@
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
    "nota_revision": ""
+  },
+  {
+   "nota": "SN 12.68|46",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi aham etam passāmi Bhavanirodho nibbānanti",
+   "nota_revision": "las secciones 32-57 se dan solo por su comienzo y su final"
   },
   {
    "nota": "SN 12.68|47",
@@ -153,6 +260,14 @@
    "nota_revision": "cabecera «Sāvatthi»"
   },
   {
+   "nota": "SN 15.3|11",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "rodantānam assupasannaṃ paggharitaṃ",
+   "nota_revision": "unido a assu",
+   "lectura": "assupasannaṃ"
+  },
+  {
    "nota": "SN 16.4|34",
    "testigo": "Ee",
    "veredicto": "HAS",
@@ -173,6 +288,30 @@
    "veredicto": "OMITS",
    "pagina": "maṃsaṃ nahārum chetvā aṭṭhiṃ chindeyya",
    "nota_revision": "falta una de las dos copias; la que queda va con «chetvā», como la segunda"
+  },
+  {
+   "nota": "SN 2.29|87",
+   "testigo": "Se",
+   "veredicto": "HAS",
+   "lectura": "rattiyā paccūsasamayaṃ",
+   "pagina": "…evamevaṃ susimassa seyyathāpi nāma rattiyā paccūsasamayaṃ. devaputtassa…",
+   "nota_revision": "Sᵉ da el símil sin «rattiyā paccūsasamayaṃ» y pone las palabras poco después, fuera de sitio. Jorge 2026-12-08: la trae"
+  },
+  {
+   "nota": "SN 22.108|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "108. sāvatthiyaṃ: Pañcime bhikkhave",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
+   "nota": "SN 22.116|1",
+   "testigo": "Se",
+   "veredicto": "OTHER",
+   "pagina": "sāvatthī. ekamantaṃ nisinno",
+   "nota_revision": "«sāvatthī» por sāvatthinidānaṃ",
+   "lectura": "sāvatthī"
   },
   {
    "nota": "SN 22.122|37",
@@ -198,6 +337,22 @@
    "nota_revision": "«Bārāṇasinidānaṃ» abrevia la apertura; el banco decía «no se encontró»"
   },
   {
+   "nota": "SN 22.148|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "148. sāvatthiyaṃ: Saddhāpabbajitassa",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
+   "nota": "SN 22.149|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "149. sāvatthiyaṃ: Saddhāpabbajitassa",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
    "nota": "SN 22.158|1",
    "testigo": "Ce",
    "veredicto": "OTHER",
@@ -220,11 +375,55 @@
    "nota_revision": "la página 33.8 acaba antes de «evaṃ kho gahapati āturakāyo hoti no ca āturacittoti»; el «āturakāyo» de la página es el de «āturakāyo ceva hoti āturacitto ca»"
   },
   {
+   "nota": "SN 22.26|4",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "7 Yaṃ vedanam paṭicca 8 Yaṃ saññam paṭicca 9 Yaṃ saṅkhāre paṭicca uppajjati",
+   "nota_revision": "las secciones 7 y 8 se dan solo por su comienzo"
+  },
+  {
+   "nota": "SN 22.38|18",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "tassa uppādo paññāyissati … …pe… Yaṃ viññāṇam ajātam",
+   "nota_revision": ""
+  },
+  {
    "nota": "SN 22.44|4",
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "Ayaṃ vuccati bhikkhave, sakkāyasamudayagāminīpaṭipadāti. Itihidaṃ",
    "nota_revision": "la VRI repite «sakkāyasamudayagāminī paṭipadā»; Cᵉ la da una vez, la que acaba en -ti. Decisión de Jorge: gana la evidencia textual, omite"
+  },
+  {
+   "nota": "SN 22.55|14",
+   "testigo": "Ke",
+   "veredicto": "ABBREVIATES",
+   "pagina": "anattaṃ vedanaṃ . anattaṃ saññaṃ . anatte saṅkhāre . anattaṃ viññāṇaṃ anattaṃ viññāṇanti yathābhūtaṃ nappajānāti .",
+   "nota_revision": "lista con los miembros separados por puntos y la fórmula dicha una vez al final, sin …pe…. Jorge 2026-12-08: abreviación, como SN 22.39"
+  },
+  {
+   "nota": "SN 22.55|14",
+   "testigo": "Se",
+   "veredicto": "ABBREVIATES",
+   "pagina": "anattaṃ vedanaṃ. anattaṃ saññaṃ. anatte saṅkhāre. anattaṃ viññāṇaṃ anattaṃ viññāṇanti yathābhūtaṃ nappajānāti.",
+   "nota_revision": "lista con los miembros separados por puntos y la fórmula dicha una vez al final, sin …pe…. Jorge 2026-12-08: abreviación, como SN 22.39"
+  },
+  {
+   "nota": "SN 22.79|44",
+   "testigo": "Ke",
+   "veredicto": "HAS",
+   "pagina": "rūpaṃ visineti na ussineti . kiñca vidhūpeti",
+   "nota_revision": "la palabra está tras «rūpaṃ visineti na»; lo que Kᵉ no trae es lo que sigue (vedanaṃ … viññāṇaṃ visineti na ussineti)",
+   "lectura": "ussineti"
+  },
+  {
+   "nota": "SN 22.7|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "7. sāvatthiyaṃ Upādāparitassanañca",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
   },
   {
    "nota": "SN 22.7|1",
@@ -243,12 +442,91 @@
    "nota_revision": "lee «sāvatthiyaṃ»; el …pe… que sigue abrevia el resto de la apertura, no el lema"
   },
   {
+   "nota": "SN 22.80|28",
+   "testigo": "Ke",
+   "veredicto": "HAS",
+   "pagina": "yathā te bhikkhū ekadvīhikāya sārajjamānarūpā yena bhagavā",
+   "nota_revision": "primera copia; decisión de Jorge sobre SN 22.80",
+   "lectura": "ekadvīhikāya sārajjamānarūpā"
+  },
+  {
+   "nota": "SN 22.80|28",
+   "testigo": "Se",
+   "veredicto": "HAS",
+   "pagina": "yathā te bhikkhū ekadvīhikāya sārajjamānarūpā yena bhagavā",
+   "nota_revision": "primera copia; decisión de Jorge sobre SN 22.80",
+   "lectura": "ekadvīhikāya sārajjamānarūpā"
+  },
+  {
+   "nota": "SN 22.80|29",
+   "testigo": "Ke",
+   "veredicto": "OTHER",
+   "lectura": "yena",
+   "pagina": "sārajjamānarūpā yena bhagavā tenupasaṅkamiṃsu",
+   "nota_revision": "salta del primer «ekadvīhikāya sārajjamānarūpā» al segundo; queda «yena» (yenāhaṃ = yena + ahaṃ, decisión de Jorge)"
+  },
+  {
+   "nota": "SN 22.80|29",
+   "testigo": "Se",
+   "veredicto": "OTHER",
+   "lectura": "yena",
+   "pagina": "sārajjamānarūpā yena bhagavā tenupasaṅkamiṃsu",
+   "nota_revision": "salta del primer «ekadvīhikāya sārajjamānarūpā» al segundo; queda «yena» (yenāhaṃ = yena + ahaṃ, decisión de Jorge)"
+  },
+  {
+   "nota": "SN 22.85|23",
+   "testigo": "Ce",
+   "veredicto": "ABBREVIATES",
+   "pagina": "yamaka, rūpaṃ -…pe…- vedanaṃ -…pe…- saññaṃ -…pe…- saṅkhāre -…pe…- viññāṇaṃ tathāgatoti",
+   "nota_revision": "las palabras están, con -…pe…- entre ellas: abreviación por el criterio de Jorge para SN 45.181 (marcas intercaladas). El banco decía «la trae»"
+  },
+  {
    "nota": "SN 22.95|42",
    "testigo": "Ee",
    "veredicto": "HAS",
    "pagina": "divāvāya divārattiṃ sampajāno",
    "nota_revision": "compuesto divā-rattiṃ",
    "lectura": "divārattiṃ"
+  },
+  {
+   "nota": "SN 22.97|11",
+   "testigo": "Ke",
+   "veredicto": "OTHER",
+   "lectura": "ettakaṃ cepi",
+   "pagina": "ettakaṃ cepi bhikkhu viññāṇaṃ abhavissa",
+   "nota_revision": "«ettakaṃ cepi» por «ettakampi kho»: la partícula pasa a la vecina"
+  },
+  {
+   "nota": "SN 22.97|11",
+   "testigo": "Se",
+   "veredicto": "OTHER",
+   "lectura": "ettakaṃ cepi",
+   "pagina": "ettakaṃ cepi bhikkhu viññāṇaṃ abhavissa",
+   "nota_revision": "«ettakaṃ cepi» por «ettakampi kho»: la partícula pasa a la vecina"
+  },
+  {
+   "nota": "SN 23.7|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "166. sāvatthiyaṃ: Ekamantaṃ nisinnaṃ",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
+   "nota": "SN 24.12|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "217. sāvatthiyaṃ: Kismiṃ nu kho",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
+   "nota": "SN 24.13|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "218. sāvatthiyaṃ: Kismiṃ nu kho",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
   },
   {
    "nota": "SN 24.39|1",
@@ -281,11 +559,59 @@
    "lectura": "Karato"
   },
   {
+   "nota": "SN 24.71|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "276-300. sāvatthiyaṃ: Kismiṃ nu kho",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
    "nota": "SN 24.8|44",
    "testigo": "Ce",
    "veredicto": "NOT_FOUND",
    "pagina": "",
    "nota_revision": "el tramo visto es la doctrina de Makkhali, no el sitio"
+  },
+  {
+   "nota": "SN 24.96|4",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "Yaṃ kiñci viññāṇaṃ atītanāgatapaccuppannaṃ …pe…",
+   "nota_revision": "",
+   "lectura": "atītanāgatapaccuppannaṃ"
+  },
+  {
+   "nota": "SN 25.1|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "302. sāvatthiyaṃ: Cakkhuṃ bhikkhave",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
+   "nota": "SN 28.4|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "335. sāvatthiyaṃ: Addasā kho",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
+   "nota": "SN 28.5|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "336. sāvatthiyaṃ: Addasā kho",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
+   "nota": "SN 29.10|1",
+   "testigo": "Ke",
+   "veredicto": "OTHER",
+   "pagina": "sāvatthī . ekamantaṃ nisinno",
+   "nota_revision": "«sāvatthī» por sāvatthinidānaṃ",
+   "lectura": "sāvatthī"
   },
   {
    "nota": "SN 3.19|32",
@@ -295,11 +621,75 @@
    "nota_revision": "«Taṃ» corresponde a «tañca»; falta udakaṃ"
   },
   {
+   "nota": "SN 34.16|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "lectura": "sāvatthiyaṃ",
+   "pagina": "677. sāvatthiyaṃ: -…pe…- samādhismiṃ samāpattikusalo hoti, na samādhismiṃ abhinīhārakusalo",
+   "nota_revision": "«sāvatthiyaṃ:» por sāvatthinidānaṃ (decisión de Jorge)"
+  },
+  {
    "nota": "SN 34.17|3",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "678. sāvatthiyaṃ: -…pe…- samādhismiṃ samāpattikusalo hoti, na samādhismiṃ sakkaccakārī -…pe…-",
    "nota_revision": "el tipo «neva … hoti na ca …» queda dentro del segundo -…pe…-"
+  },
+  {
+   "nota": "SN 34.19|1",
+   "testigo": "Ce",
+   "veredicto": "OTHER",
+   "pagina": "680. sāvatthiyaṃ: Idha pana bhikkhave",
+   "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
+   "lectura": "sāvatthiyaṃ"
+  },
+  {
+   "nota": "SN 35.132|29",
+   "testigo": "Se",
+   "veredicto": "OTHER",
+   "lectura": "anupaṭṭhitāya satiyāva",
+   "pagina": "byāpajjati anupaṭṭhitāya satiyāva viharati parittacetaso",
+   "nota_revision": "«anupaṭṭhitāya satiyāva» por «anupaṭṭhitakāyassati ca»"
+  },
+  {
+   "nota": "SN 35.132|34",
+   "testigo": "Se",
+   "veredicto": "OTHER",
+   "lectura": "anupaṭṭhitāya satiyāva",
+   "pagina": "dhamme byāpajjati anupaṭṭhitāya satiyāva viharati parittacetaso",
+   "nota_revision": "«anupaṭṭhitāya satiyāva» por «anupaṭṭhitakāyassati ca»"
+  },
+  {
+   "nota": "SN 35.132|40",
+   "testigo": "Se",
+   "veredicto": "OTHER",
+   "lectura": "upaṭṭhitāya satiyāva",
+   "pagina": "na byāpajjati upaṭṭhitāya satiyāva viharati appamāṇacetaso",
+   "nota_revision": "«upaṭṭhitāya satiyāva» por «upaṭṭhitakāyassati ca»"
+  },
+  {
+   "nota": "SN 35.132|44",
+   "testigo": "Se",
+   "veredicto": "OTHER",
+   "lectura": "upaṭṭhitāya satiyāva",
+   "pagina": "dhamme na byāpajjati upaṭṭhitāya satiyāva viharati appamāṇacetaso",
+   "nota_revision": "«upaṭṭhitāya satiyāva» por «upaṭṭhitakāyassati ca»"
+  },
+  {
+   "nota": "SN 35.152|5",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "Yam pidam manosamphassapaccayā uppajjati",
+   "nota_revision": "",
+   "lectura": "manosamphassapaccayā"
+  },
+  {
+   "nota": "SN 35.19|2",
+   "testigo": "Ce",
+   "veredicto": "HAS",
+   "pagina": "Yo kāyaṃ abhinandati, dukkhaṃ so abhinandati.",
+   "nota_revision": "Cᵉ lo da completo; la VRI lo resume",
+   "lectura": "Yo kāyaṃ"
   },
   {
    "nota": "SN 35.34|2",
@@ -316,12 +706,26 @@
    "nota_revision": "como SN 35.34|2: el sutta reducido a su primera frase, sin marca. Jorge 2026-12-08: el sutta reducido así es abreviación"
   },
   {
+   "nota": "SN 36.31|16",
+   "testigo": "Ke",
+   "veredicto": "OMITS",
+   "pagina": "rūpappaṭisaṃyutto vimokkho sāmiso arūpappaṭisaṃyutto vimokkho nirāmiso",
+   "nota_revision": "falta «vimokkho katamo ca bhikkhave nirāmiso vimokkho»"
+  },
+  {
    "nota": "SN 4.7|6",
    "testigo": "Ee",
    "veredicto": "HAS",
    "pagina": "soppasi sūriyuggate ti",
    "nota_revision": "compuesto sūriy-uggate",
    "lectura": "sūriyuggate ti"
+  },
+  {
+   "nota": "SN 40.10|13",
+   "testigo": "Ce",
+   "veredicto": "NOT_FOUND",
+   "pagina": "Sādhu kho devānaminda buddhaṃ saraṇagamanaṃ hoti …",
+   "nota_revision": "la página citada (4.500) solo trae las secciones del refugio; ninguna con «aveccappasādena»"
   },
   {
    "nota": "SN 40.10|16",
@@ -331,6 +735,13 @@
    "nota_revision": "la página citada trae la sección del refugio, no la de los sīla"
   },
   {
+   "nota": "SN 40.10|19",
+   "testigo": "Ce",
+   "veredicto": "NOT_FOUND",
+   "pagina": "Saṅghaṃ saraṇagamanahetu kho moggallāna … 358. Atha kho sakko",
+   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)"
+  },
+  {
    "nota": "SN 40.10|20",
    "testigo": "Ce",
    "veredicto": "NOT_FOUND",
@@ -338,11 +749,144 @@
    "nota_revision": "la página 4.502 no tiene la sección de los sīla («ariyakantehi» no aparece)"
   },
   {
+   "nota": "SN 40.10|26",
+   "testigo": "Ce",
+   "veredicto": "NOT_FOUND",
+   "pagina": "Saṅghaṃ saraṇagamanahetu kho moggallāna … 358. Atha kho sakko",
+   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)"
+  },
+  {
+   "nota": "SN 40.10|27",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|28",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|29",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|31",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|32",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|33",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|34",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|37",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|38",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|39",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|44",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|45",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|49",
+   "testigo": "Ce",
+   "veredicto": "NOT_FOUND",
+   "pagina": "",
+   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)"
+  },
+  {
+   "nota": "SN 40.10|55",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|56",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
+   "nota": "SN 40.10|57",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+  },
+  {
    "nota": "SN 40.10|62",
    "testigo": "Ce",
    "veredicto": "NOT_FOUND",
    "pagina": "yadidaṃ cattāri purisayugāni aṭṭhapurisapuggalā",
    "nota_revision": "la VRI tiene en SN 40.10 dos secciones «devānaminda, saṅghe aveccappasādena»; la página trae una y no se puede saber cuál es"
+  },
+  {
+   "nota": "SN 40.10|69",
+   "testigo": "Ce",
+   "veredicto": "NOT_FOUND",
+   "pagina": "",
+   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)"
+  },
+  {
+   "nota": "SN 40.10|71",
+   "testigo": "Ce",
+   "veredicto": "NOT_FOUND",
+   "pagina": "",
+   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)"
   },
   {
    "nota": "SN 42.1|22",
@@ -358,6 +902,14 @@
    "veredicto": "OMITS",
    "pagina": "sammāsatiṃ bhāveti. katamo ca bhikkhave asaṅkhatagāmimaggo. idha bhikkhave bhikkhu sammāsamādhiṃ",
    "nota_revision": "Sᵉ pasa de sammāsatiṃ bhāveti a «katamo ca bhikkhave asaṅkhatagāmimaggo» sin «asaṅkhatañca vo bhikkhave desessāmi … katamañca bhikkhave asaṅkhataṃ» y sin marca"
+  },
+  {
+   "nota": "SN 43.14|19",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "Taṇhakkhayaṃ ca vo bhikkhave desissāmi",
+   "nota_revision": "",
+   "lectura": "Taṇhakkhayaṃ ca"
   },
   {
    "nota": "SN 43.14|21",
@@ -445,6 +997,14 @@
    "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
   },
   {
+   "nota": "SN 45.12|2",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "Icchāmāham bhikkhave temāsam patisalliyituṃ",
+   "nota_revision": "",
+   "lectura": "patisalliyituṃ"
+  },
+  {
    "nota": "SN 45.134-138|3",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
@@ -473,11 +1033,33 @@
    "nota_revision": "la apertura se abrevia con «°» y el número de sección"
   },
   {
+   "nota": "SN 46.38|6",
+   "testigo": "Ce",
+   "veredicto": "OMITS",
+   "pagina": "…paññāya dubbalīkaraṇāti. 584. Yasmiṃ bhikkhave",
+   "nota_revision": "falta el pasaje de los bojjhaṅga anāvaraṇa, como en SN 46.38|7"
+  },
+  {
    "nota": "SN 46.38|7",
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "…paññāya dubbalīkaraṇāti. 584. Yasmiṃ bhikkhave",
    "nota_revision": "la página entera no trae «anāvaraṇā»: Cᵉ pasa de los nīvaraṇa («…dubbalīkaraṇāti.») a «584. Yasmiṃ» sin el pasaje de los bojjhaṅga que acaba en saṃvattantīti"
+  },
+  {
+   "nota": "SN 46.52|22",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "nīvaranaṃ Thīnamiddhanīvaraṇam ti iti hidam",
+   "nota_revision": "",
+   "lectura": "Thīnamiddhanīvaraṇam ti"
+  },
+  {
+   "nota": "SN 47.16|4",
+   "testigo": "Ce",
+   "veredicto": "ABBREVIATES",
+   "pagina": "Atha kho āyasmā uttiyo yena bhagavā tenupasaṅkami -…pe…- tato tvaṃ uttiya",
+   "nota_revision": ""
   },
   {
    "nota": "SN 47.22|5",
@@ -509,12 +1091,75 @@
    "nota_revision": "la cabecera «sāvatthīnidānaṃ» corresponde a la sāvatthinidānaṃ de la VRI; «tatra kho bhagavā bhikkhū āmantesi», que en la VRI va además de ella, falta sin marca"
   },
   {
+   "nota": "SN 48.34|3",
+   "testigo": "Ce",
+   "veredicto": "ABBREVIATES",
+   "pagina": "yathābhūtaṃ nappajānanti -…pe…- pajānanti -…pe…- sayaṃ abhiññāsacchikatvā",
+   "nota_revision": "el pasaje «ye ca kho keci … pajānanti» queda dentro de -…pe…-"
+  },
+  {
+   "nota": "SN 48.64|2",
+   "testigo": "Ce",
+   "veredicto": "HAS",
+   "pagina": "1745. … bahulīkatāni saṃyojanappahānāya saṃvattanti",
+   "nota_revision": "Cᵉ da cada término como sutta aparte (1745-1748)",
+   "lectura": "saṃyojanappahānāya"
+  },
+  {
+   "nota": "SN 48.64|3",
+   "testigo": "Ce",
+   "veredicto": "HAS",
+   "pagina": "addhānapariññāya saṃvattantīti. 1748.",
+   "nota_revision": "Cᵉ da cada término como sutta aparte (1745-1748)",
+   "lectura": "saṃvattantīti"
+  },
+  {
    "nota": "SN 48.6|7",
    "testigo": "Ce",
    "veredicto": "HAS",
    "pagina": "samaṇesu ceva … Te ca panāyasmanto sāmaññatthañca brahmaññatthañca … viharantīti. 1692.",
    "nota_revision": "final de SN 48.6; la cita de los modelos («sāmaññatthaṃ vā brahmaññatthaṃ vā … 1691.») es el final de SN 48.5. El banco decía «otra lectura»",
    "lectura": "brahmaññatthañca"
+  },
+  {
+   "nota": "SN 51.10|52",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "supakāsitan ti Tayidam bhante Bhagavato",
+   "nota_revision": "",
+   "lectura": "Tayidam"
+  },
+  {
+   "nota": "SN 51.10|53",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "iddham ceva phitañca vitthāritam bahujaññam",
+   "nota_revision": "",
+   "lectura": "vitthāritam"
+  },
+  {
+   "nota": "SN 51.11|33",
+   "testigo": "Ee",
+   "veredicto": "OTHER",
+   "lectura": "tatravāsim",
+   "pagina": "amutra uppādiṃ tatravāsim evaṃnāmo",
+   "nota_revision": "tatravāsim por tatrāpāsiṃ"
+  },
+  {
+   "nota": "SN 51.17|40",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "4. Ye hi keci bhikkhave etarahi … iddhividam paccanubhonti eko pi hutvā",
+   "nota_revision": "sección 4, completa",
+   "lectura": "paccanubhonti"
+  },
+  {
+   "nota": "SN 52.8|20",
+   "testigo": "Ke",
+   "veredicto": "OTHER",
+   "lectura": "vivekapabbhāraṃtathā",
+   "pagina": "vivekapabbhāraṃtathā hīnāyāvattissatīti",
+   "nota_revision": "«taṃ vata» se lee «tathā», unido a vivekapabbhāraṃ"
   },
   {
    "nota": "SN 54.15|10",
@@ -531,11 +1176,27 @@
    "nota_revision": ""
   },
   {
+   "nota": "SN 55.6|37",
+   "testigo": "Ee",
+   "veredicto": "OTHER",
+   "pagina": "14. Yadā mayam bhante suṇoma Kāsīhi Vajjī …pe…",
+   "nota_revision": "",
+   "lectura": "suṇoma"
+  },
+  {
    "nota": "SN 55.6|45",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "15. Vajjīhi Malle 16. Mallehi Kosale 17.",
    "nota_revision": "secciones numeradas sin texto"
+  },
+  {
+   "nota": "SN 55.6|46",
+   "testigo": "Ee",
+   "veredicto": "HAS",
+   "pagina": "16. Mallehi Kosale 17.",
+   "nota_revision": "la sección se reduce a «Mallehi Kosale», que contiene la palabra",
+   "lectura": "Mallehi"
   },
   {
    "nota": "SN 55.6|48",
