@@ -34,7 +34,9 @@ without `hint`. Reads only; writes nothing.
 missing from one copy only, or with a parallel. `hint` lands on another copy, or on none, and the
 answer is HAS (24 fabricated omissions), OTHER (8) or NOT_FOUND (8); eight more fail at the gap
 itself (an anchor broken by sandhi, a split word, a neighbouring sutta's word; one rule that abstains). They cannot go in
-the hand-checked list. Cases, diagnosis and what was tried: docs/silencio-fabricados-pendientes.md.
+the hand-checked list. Also two false OMITS in the fabricated controls: the words after the lemma
+repeat its first two, so the right anchor is found at the lemma's own start with nothing between.
+Cases, diagnosis and what was tried: docs/silencio-fabricados-pendientes.md.
 """
 from __future__ import annotations
 

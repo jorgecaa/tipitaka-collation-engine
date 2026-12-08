@@ -1,4 +1,4 @@
-# Omisiones fabricadas que el clasificador no clasifica como omisión: pendiente
+# Banco fabricado: errores del clasificador revisados a mano, pendientes
 
 Fecha: 2026-12-08. Módulo: `src/foureditions/verification/silence.py`.
 
@@ -15,6 +15,7 @@ Fecha: 2026-12-08. Módulo: `src/foureditions/verification/silence.py`.
   - si no encuentra anclas, o las repeticiones discrepan, da «no se encontró».
 - **Causa secundaria (7 de 48):** en el propio sitio, una alteración de la frontera del hueco rompe el ancla. Puede ser un sandhi que une las dos vecinas, una palabra partida o una palabra del sutta vecino.
 - **El caso restante (1 de 48):** una regla que se abstiene a propósito cuando junto al tramo que falta hay otra copia del lema (caso 48).
+- Aparte, en los controles (sitios donde el testigo trae el texto) hay **2 omisiones falsas**: el clasificador dice «omite» y no falta nada. Están en la sección 6. Su causa es distinta: las dos palabras que siguen al lema repiten las dos con que empieza.
 - **Se dejan así.** No pueden ir a la lista revisada a mano (`data/support/silencio-revisado.json`): la lista es para notas reales del SN, y estos testigos son fabricados. Resolverlas pide reglas, que quedan para más adelante.
 
 ## 2. Cómo falla
@@ -133,12 +134,31 @@ Aun con la pista y la página puestas en el hueco, no da «omite».
 | 47 | MN 26 | 1 | Eᵉ | 2615 | upasampajja | «tathāgato bāhulliko ▮ vi harissathāti» | «viharissathāti» está partida y rompe el ancla derecha. |
 | 48 | DN 11 | 2 | Cᵉ | 445 | ādisantaṃ | «parasattānaṃ ▮ vitakkitampi ādisantaṃ» | Falta un tramo de cinco palabras («parapuggalānaṃ cittampi ādisantaṃ cetasikampi ādisantaṃ»), y la página sigue con otro «ādisantaṃ». La regla «falta un tramo con otra copia del lema al lado» se abstiene a propósito. Aquí sí se podía decidir: el «ādisantaṃ» que queda va con «vitakkitampi». |
 
-## 6. Lo que ya se probó
+## 6. Los 2 controles que salen como «omite»
+
+Revisados el 2026-12-08. En estos sitios el testigo fabricado trae el lema sin alteraciones, pero el clasificador dice «omite». Para la ficha es el error más grave: ese veredicto se imprimiría como «omite, comprobado en la página».
+
+| # | Unidad | Semilla | Testigo | a | Lema | Sigue en la VRI | Página en el sitio |
+|---|---|---|---|---|---|---|---|
+| 49 | DN 11 | 2 | Cᵉ | 1490 | vā bāhaṃ pasāreyya pasāritaṃ | vā bāhaṃ samiñjeyya | «samiñjitaṃ vā bāhaṃ pasāreyya pasāritaṃ vā bā haṃ samiñjeyya» |
+| 50 | MN 10 | 2 | Kᵉ | 234 | kāyasmiṃ viharati vayadhammānupassī vā | kāyasmiṃ viharati samudayavayadhammānupassī vā | igual a la VRI |
+
+**Causa.** Las dos palabras que siguen al lema son las mismas con que el lema empieza. El clasificador encuentra el ancla derecha (`K = 2` palabras) en el comienzo del propio lema, justo detrás del ancla izquierda. Entre las anclas no queda nada, y concluye «omite».
+- **Caso 49:** el ancla derecha verdadera está rota por una palabra partida fabricada («bā haṃ»). Solo queda el candidato vacío, y todas las repeticiones «coinciden» en «omite».
+- **Caso 50:** hay dos candidatos con la misma ancla izquierda, el vacío y el completo. El desempate por cercanía a la pista (`abs(c[1] - hint)`) mide solo el ancla izquierda, así que no los distingue y toma el primero, que es el vacío.
+
+**Comprobación.** Con la pista puesta en el sitio, los dos siguen dando «omite». Con las dos primeras palabras de la continuación cambiadas por otras ajenas, ninguno da «omite». El efecto viene, por tanto, del ancla derecha.
+
+**Riesgo en notas reales.** El patrón existe en fórmulas encadenadas («… vā kāyasmiṃ viharati … vā kāyasmiṃ viharati …»). En el banco real no ha producido ningún «omite» falso (190 de 190 correctos), pero no se ha contado cuántas notas reales lo tienen.
+
+**Regla posible, sin probar.** Descartar el candidato vacío cuando su ancla derecha es el comienzo del propio lema (las dos primeras palabras de la continuación iguales a las dos primeras del lema). Su aceptación es la misma de siempre.
+
+## 7. Lo que ya se probó
 
 - **Recuento de copias** (plan 2a, interruptor `COPY_COUNT`, medido el 2026-12-08). La regla era: si entre las dos palabras que el motor alinea a cada lado la página tiene una copia del lema menos que la VRI, y no hay marca de abreviación, el testigo omite. **Resultado:** no resolvió ninguno de 15 casos de este tipo y añadió 78 omisiones falsas en los controles. Está apagada.
 - **Ampliar los límites** (2b) y **pista en el centro del lema** (2g): no superaron la aceptación. Están apagadas.
 
-## 7. Cómo reproducirlos
+## 8. Cómo reproducirlos
 
 El banco fabricado está en `measure_truth` y `ground_truth`. Para un caso:
 
