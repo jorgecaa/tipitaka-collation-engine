@@ -29,6 +29,11 @@ control sites where the witness reads the base): when it says OMITS it is right 
 of the true omissions it finds 1,208 of 1,287 (41 called HAS, in formulas repeated within twelve
 words). Against 1,546 set-aside SN omissions labelled by two language models and by hand: 84 %
 without `hint`. Reads only; writes nothing.
+
+**Known limitation, left for later** (2026-12-08): a passage repeated on the page with the lemma
+missing from one copy only. `hint` lands on a complete copy and the answer is HAS; 24 fabricated
+omissions fail so (they cannot go in the hand-checked list). Cases, diagnosis and what was tried:
+docs/silencio-fabricados-pendientes.md.
 """
 from __future__ import annotations
 
