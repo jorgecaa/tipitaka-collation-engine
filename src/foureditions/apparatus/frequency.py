@@ -24,6 +24,14 @@ _LEMMA = re.compile(r'<app lemma="([^"]*)"')
 _VOWELS = set('aāiīuūeo')
 
 
+def _like_base(a: dict) -> list:
+    """The `concord` editions and those the collation reads as the base (`unknown="Ee:base"`):
+    both are shown with the lemma, so both carry their frequency in `concord-freq` (2026-12-07)."""
+    eds = (a.get('concord') or '').split()
+    return eds + [s for s in re.findall(r'(?:^|\s)(\w+):base(?=\s|$)', a.get('unknown') or '')
+                  if s not in eds]
+
+
 def _safe_child(base_dir: str, name: str) -> Path:
     base = Path(base_dir).resolve()
     target = (base / name).resolve()
@@ -190,7 +198,7 @@ def mark(folder: str = None) -> dict:
         for m in _NOTE.finditer(_read(path)):
             a, lm = dict(_ATTR.findall(m.group(1))), _LEMMA.search(m.group(2))
             if lm and lemma_key(lm.group(1)):
-                for s in (a.get('concord') or '').split():
+                for s in _like_base(a):
                     if s in EDITIONS or s in BASE:
                         wanted_c[s].add(lemma_key(lm.group(1)))
     cfreq = {}
@@ -203,7 +211,7 @@ def mark(folder: str = None) -> dict:
         attrs, body = m.group(1), m.group(2)
         attrs = _CONCORD_FREQ.sub('', attrs)
         a, lm = dict(_ATTR.findall(attrs)), _LEMMA.search(body)
-        eds = [s for s in (a.get('concord') or '').split() if s in EDITIONS or s in BASE]
+        eds = [s for s in _like_base(a) if s in EDITIONS or s in BASE]
         if lm and eds and lemma_key(lm.group(1)):
             k = lemma_key(lm.group(1))
             vals = ' '.join(f'{s}:{cfreq[s, k]}' for s in eds)

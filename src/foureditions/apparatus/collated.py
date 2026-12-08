@@ -762,6 +762,53 @@ CHECKED = 'el testigo trae la lectura'
 RECOVER = 'calidad|lectura|entra bajo el umbral, por comprobada en el testigo'
 
 
+#: **Twin readings** (2026-12-07, Jorge: «Sí»). A reading set aside only for its score enters when
+#: another edition's reading in the same note, which entered, has the same letters (spaces and
+#: punctuation aside): SN 24.5, Sᵉ and Kᵉ «parammaraṇā» were set aside at 0.74 («otro número de
+#: palabras (±1)») while Eᵉ «param maraṇā» entered. Measured on the 2026-12-07 XML: ~1,790 rows of
+#: the review record, 1,221 distinct cases. Not when the reading is a piece of the lemma (Vibh I.3,
+#: «cāti» → Cᵉ «ti»: the twin may be the same misalignment), nor for silences or deliberate
+#: set-asides (spelling, form, verification paths).
+TWIN_READINGS = True
+#: **The nidāna's abbreviated forms** (2026-12-07, Jorge: «Sí, aplica la regla de forma»). The VRI
+#: abbreviates the opening as «Sāvatthinidānaṃ»; each edition prints its own short form: Eᵉ
+#: «Sāvatthi», Sᵉ and Kᵉ «Sāvatthī», Cᵉ «Sāvatthiyaṃ». At a unit's opening the truth verification
+#: reconstructs it by one path only, so it was set aside (SN 25: Eᵉ in five suttas; corpus, ~330
+#: rows). A reading that is exactly one of these forms, on that lemma, enters by form; a reading
+#: with other words attached (a neighbour sutta's last word, «rūpa sāvatthi») does not.
+NIDANA_FORMS = True
+NIDANA = 'lectura|entra por forma: abreviatura del nidāna'
+_NIDANA = {'sāvatthinidānaṃ': {'sāvatthi', 'sāvatthī', 'sāvatthiyaṃ'}}
+
+
+def _nidana_form(note: dict, s: str) -> bool:
+    lemma = ''.join(letters(note.get('lema', '').lower().split()))
+    reading = ''.join(letters(((note.get('testigos') or {}).get(s, {}).get('lectura') or '').lower().split()))
+    return reading in _NIDANA.get(lemma, ())
+TWIN = 'calidad|lectura|entra: gemela de otra edición que entró'
+
+
+def _admit_twins(notes: list, excluded: dict, counts: dict) -> None:
+    """Take out of `excluded` the score-only set-asides whose reading is that of a witness that
+    entered in the same note (`TWIN_READINGS`)."""
+    for note in notes:
+        key, wits = note['_k'], note.get('testigos') or {}
+        kept = {''.join(letters((wits[s].get('lectura') or '').split()))
+                for s in wits if (key, s) not in excluded and (wits[s].get('lectura') or '').strip()}
+        kept.discard('')
+        if not kept:
+            continue
+        for s in list(wits):
+            got = excluded.get((key, s))
+            if not got or not str(got[0]).startswith('puntaje ') \
+                    or got[3] == 'la lectura es un trozo del lema':
+                continue
+            ours = ''.join(letters((wits[s].get('lectura') or '').split()))
+            if ours and ours in kept:
+                del excluded[(key, s)]
+                counts[TWIN] = counts.get(TWIN, 0) + 1
+
+
 def recovered(kind: str, forma: str, como: str) -> bool:
     return kind == 'lectura' and forma in RECOVERED and como == CHECKED
 RELIABILITY = project_path('fiabilidad.json')
@@ -1701,6 +1748,15 @@ def aparato(uid: str, review: bool = None) -> dict:
                     if not enters:
                         excluded[(key, s)] = (reason, como, q, form)
 
+    if TWIN_READINGS:
+        _admit_twins(record['notas'], excluded, counts)
+    if NIDANA_FORMS:
+        for note in record['notas']:
+            for s in list(note.get('testigos') or ()):
+                got = excluded.get((note['_k'], s))
+                if got and str(got[0]).startswith('puntaje ') and _nidana_form(note, s):
+                    del excluded[(note['_k'], s)]
+                    counts[NIDANA] = counts.get(NIDANA, 0) + 1
 
     # **Truth verification** (second `--todos` pass): set aside claims not rated
     # VERDAD by `verifica.py` in first-pass XML, retaining their reasons.
@@ -1721,6 +1777,9 @@ def aparato(uid: str, review: bool = None) -> dict:
                 # own location** (Jorge, 2026-10-16, option "b"): without
                 # `throughout`, the note asserts only its demonstrated location;
                 # other occurrences remain unannotated. Previously the whole note was excluded.
+                if reason and NIDANA_FORMS and _nidana_form(note, s):
+                    counts[NIDANA] = counts.get(NIDANA, 0) + 1
+                    continue
                 if stays_in_place(reason, s, v.always):
                     sin_siempre.add((key, s))
                     counts['verdad|throughout no demostrado: queda solo en su sitio'] = \

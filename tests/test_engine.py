@@ -625,3 +625,34 @@ def test_vv_expansion_and_thag_implicit_referral():
         assert 'Ee' not in (r2.get('testigos descartados') or {}), uid
         refd = [x for x in v if 'Ee' in (x.referred or ())]
         assert refd and (len(refd) == len(v)) == whole, uid
+
+
+def test_twin_reading_enters_with_the_edition_that_entered():
+    """SN 24.5: Sᵉ and Kᵉ «parammaraṇā», set aside at 0.74, enter beside Eᵉ «param maraṇā»;
+    a piece of the lemma («cāti» → «ti») and a non-score set-aside stay out."""
+    from foureditions.apparatus import collated
+    notes = [{'_k': 1, 'testigos': {'Ee': {'lectura': 'param maraṇā'},
+                                    'Se': {'lectura': 'parammaraṇā'},
+                                    'Ke': {'lectura': 'parammaraṇā'},
+                                    'Ce': {'lectura': 'param maraṇā'}}},
+             {'_k': 2, 'testigos': {'Ee': {'lectura': 'ti'}, 'Ce': {'lectura': 'ti'}}}]
+    excluded = {(1, 'Se'): ('puntaje 0.74, bajo el umbral 0.93', '', 0.74, 'otro número de palabras (±1)'),
+                (1, 'Ke'): ('puntaje 0.74, bajo el umbral 0.93', '', 0.74, 'otro número de palabras (±1)'),
+                (1, 'Ce'): ('grafía: consonante doblada', '', None, ''),
+                (2, 'Ce'): ('puntaje 0.69, bajo el umbral 0.93', '', 0.69, 'la lectura es un trozo del lema')}
+    counts = {}
+    collated._admit_twins(notes, excluded, counts)
+    assert set(excluded) == {(1, 'Ce'), (2, 'Ce')}
+    assert counts[collated.TWIN] == 2
+
+
+def test_nidana_abbreviated_forms_enter_by_form():
+    """«Sāvatthinidānaṃ»: Eᵉ «sāvatthi», Sᵉ «sāvatthī», Cᵉ «sāvatthiyaṃ» are the editions' own
+    short forms; a reading with a neighbour's word attached is not."""
+    from foureditions.apparatus import collated
+    note = {'lema': 'Sāvatthinidānaṃ', 'testigos': {
+        'Ee': {'lectura': 'sāvatthi'}, 'Se': {'lectura': 'sāvatthī'},
+        'Ce': {'lectura': 'sāvatthiyaṃ'}, 'Ke': {'lectura': 'rūpa sāvatthi'}}}
+    assert [collated._nidana_form(note, s) for s in ('Ee', 'Se', 'Ce', 'Ke')] == [True, True, True, False]
+
+
