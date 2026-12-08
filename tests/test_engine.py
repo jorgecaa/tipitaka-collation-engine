@@ -685,3 +685,20 @@ def test_feer_developed_words_are_marked():
     assert dev == frozenset({1, 2})
     t = C._feer_marked(C.Text(['ev', 'ariyaṃ', 'aṭṭhaṅgikaṃ', 'maggaṃ']), dev)
     assert [C.origin_of(w)[:1] for w in t.split()] == [(), ((C.FEER_REF, 2),), ((C.FEER_REF, 3),), ()]
+
+
+def test_nidana_opening_found_on_its_line():
+    """SN III 19: Feer prints «1 Sāvatthi ║ ║ Tatra ║ voca ║ ║» after the sutta's title; the
+    line is the unit's introduction, written «Sāvatthinidānaṃ» and without «tatra voca». A line
+    where the form is narrative («Sāvatthiyaṃ piṇḍāya caritvā») is not an introduction."""
+    from foureditions.alignment import collate
+    base = 'Sāvatthinidānaṃ. Rūpaṃ, bhikkhave, aniccaṃ atītānāgataṃ'
+    pages = [('SN III 19', 'hotīti ║ ║\n\n Atītānāgatapaccuppanna \n1 Sāvatthi ║ ║ Tatra ║ voca ║ ║\n'
+                           '2 Rūpam bhikkhave aniccam atītānāgataṃ')]
+    got = collate._nidana_rewrite(pages, base, 'SN III 19')
+    assert got is not None
+    (ref, text), = got[0]
+    assert '1 Sāvatthinidānaṃ ║' in text and 'voca' not in text
+    assert got[1][0] == 'Sāvatthi'
+    narrative = [('SN I 77', 'x\nSāvatthiyaṃ piṇḍāya caritvā pacchābhattaṃ\nRūpam bhikkhave')]
+    assert collate._nidana_rewrite(narrative, base, 'SN I 77') is None

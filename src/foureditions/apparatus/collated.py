@@ -775,16 +775,25 @@ TWIN_READINGS = True
 #: «Sāvatthi», Sᵉ and Kᵉ «Sāvatthī», Cᵉ «Sāvatthiyaṃ». At a unit's opening the truth verification
 #: reconstructs it by one path only, so it was set aside (SN 25: Eᵉ in five suttas; corpus, ~330
 #: rows). A reading that is exactly one of these forms, on that lemma, enters by form; a reading
-#: with other words attached (a neighbour sutta's last word, «rūpa sāvatthi») does not.
+#: with other words attached (a neighbour sutta's last word, «rūpa sāvatthi») does not. Also the
+#: PTS's printed introductions with the words of their line («sāvatthiyaṃ viharati», «sāvatthi
+#: jetavane»), and Sᵉ/Kᵉ «sāvatthīnidānaṃ» (`_NIDANA_PRINTED`).
 NIDANA_FORMS = True
 NIDANA = 'lectura|entra por forma: abreviatura del nidāna'
 _NIDANA = {'sāvatthinidānaṃ': {'sāvatthi', 'sāvatthī', 'sāvatthiyaṃ'}}
+#: the PTS Saṃyutta's printed introductions (`collate.NIDANA_OPENING`, Jorge 2026-12-07: «(b)»):
+#: a form of Sāvatthi, as printed (also without macron), and the words of its line
+_NIDANA_PRINTED = re.compile(r's[āa]vatth(?:i|ī|iyaṃ|iyam|īnidānaṃ)'
+                             r'(?: (?:nidānaṃ|nidānam|ārāme|viharati|viharatī|jetavane|anāthapiṇḍikassa))*')
 
 
 def _nidana_form(note: dict, s: str) -> bool:
     lemma = ''.join(letters(note.get('lema', '').lower().split()))
-    reading = ''.join(letters(((note.get('testigos') or {}).get(s, {}).get('lectura') or '').lower().split()))
-    return reading in _NIDANA.get(lemma, ())
+    raw = ((note.get('testigos') or {}).get(s, {}).get('lectura') or '').lower()
+    reading = ''.join(letters(raw.split()))
+    if reading in _NIDANA.get(lemma, ()):
+        return True
+    return lemma in _NIDANA and bool(_NIDANA_PRINTED.fullmatch(' '.join(raw.split())))
 TWIN = 'calidad|lectura|entra: gemela de otra edición que entró'
 
 

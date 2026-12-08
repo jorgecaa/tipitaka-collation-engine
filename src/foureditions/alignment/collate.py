@@ -1227,6 +1227,7 @@ def texts(units: list, i: int, report: dict = None,
         # Without it SN 35.79 read 30 pages for a sutta of one (2026-12-07)
         end = max(pg[1], end - shifted + 1)
     feer_printed = None
+    nidana_info = None
     if pg and end is not None:
         # The window cap may exceed the book's end: nonexistent pages are not gaps
         # (Peṭakopadesa's last unit reached p. 264 in a 260-page book).
@@ -1255,6 +1256,30 @@ def texts(units: list, i: int, report: dict = None,
         if FEER_EXPANSION and _pts.book(pg[0]).abbr.startswith('SN '):
             feer_printed = t
             t = ' '.join(_feer_expanded(f'{p.abbr} {n}', p.text, report) for n, p in ps if p)
+        if NIDANA_OPENING and _pts.book(pg[0]).abbr.startswith('SN ') and raw.get(BASE) \
+                and _nidana_words(raw[BASE])[:1] \
+                and _nidana_words(raw[BASE])[0].startswith('sāvatthinidān'):
+            exc = NIDANA_EXCEPTIONS.get(u.get('id'))
+            printed_pages = [(f'{p.abbr} {n}', p.text) for n, p in ps if p]
+            if exc == NIDANA_OMITS:
+                nidana_info = (NIDANA_OMITS,)
+                report['pts: introducción «Sāvatthi» por excepción'] = NIDANA_OMITS
+            elif exc and exc[0] == NIDANA_IN_FULL:
+                full = _nidana_in_full(dict(printed_pages).get(exc[1], ''), exc[2])
+                if full:
+                    nidana_info = (NIDANA_IN_FULL, full)
+                    report['pts: introducción «Sāvatthi» por excepción'] = [NIDANA_IN_FULL, full]
+            else:
+                got = _nidana_rewrite(
+                    [(f'{p.abbr} {n}', _feer_expanded(f'{p.abbr} {n}', p.text)
+                      if FEER_EXPANSION else p.text) for n, p in ps if p], raw[BASE],
+                    f'{_pts.book(pg[0]).abbr} {pg[1]}', report, forced=exc,
+                    printed_pages=printed_pages)
+                if got:
+                    t = ' '.join(x for _, x in got[0])
+                    nidana_info = got[1]
+                    if exc:
+                        report['pts: introducción «Sāvatthi» por excepción'] = list(exc)
         if t:
             raw['pts'] = t
             pts_window = (pg[0], [n for n, p in ps if p])
@@ -1353,8 +1378,18 @@ def texts(units: list, i: int, report: dict = None,
             _FEER_DEVELOPED.clear()
         # a word printed whole beside its sign (`°majjhantikaṃ`, `bhikkhū°`) is printed:
         # compared without the sign, it matches; a cut one (`viveka°`) does not
-        _FEER_DEVELOPED[out['pts']] = _feer_developed(
+        dev = _feer_developed(
             out['pts'], pn.normalize(feer_printed.replace('°', ' '), 'pts', libro=pts_book))
+        if nidana_info:
+            # the opening written «Sāvatthinidānaṃ» is Feer's printed introduction, not a
+            # developed `°` (`NIDANA_OPENING`)
+            ws = out['pts'].split()
+            dev = frozenset(k for k in dev if not ws[k].lower().startswith('sāvatthinidān'))
+        _FEER_DEVELOPED[out['pts']] = dev
+    if NIDANA_OPENING and nidana_info and out.get('pts'):
+        if len(_NIDANA_OPENING) > 256:
+            _NIDANA_OPENING.clear()
+        _NIDANA_OPENING[out['pts']] = nidana_info
     if PRINTED_ELISION and pn.SIGNS and out.get('pts') and raw.get('pts'):
         _record_elisions(out['pts'], _printed_elisions(raw['pts'], pts_book))
     if PRINTED_TRUNCATION and out.get('pts') and raw.get('pts'):
@@ -2955,6 +2990,206 @@ WITHDRAWN_TAP = None                     # diagnosis only: list to collect what 
 
 def _truncated_word(w: str) -> bool:
     return '°' in w
+
+
+#: **The Saṃyutta's opening «Sāvatthi»** (Jorge, 2026-12-07: «Sāvatthī, Sāvatthi, Sāvatthiyaṃ,
+#: Sāvatthinidānaṃ son variantes regionales para introducir un sutta»; «para que sea
+#: introducción, la línea debe iniciar con Sāvatthi»; «(b), pero con hardening»). Where the VRI
+#: opens a unit with «Sāvatthinidānaṃ», Feer prints his own form on a line of its own: «1.
+#: Sāvatthi ║», «1-2 Sāvatthiyaṃ viharati ║», «1. Sāvatthi nidānaṃ ║», often after the sutta's
+#: title and before «Tatra ║ voca ║». The aligner had no anchor there and glued title, form and
+#: «tatra voca» into one reading, set aside: Eᵉ showed its form in 4 of 482 such units.
+#: An introduction is a line that begins (after the paragraph number) with a form of Sāvatthi,
+#: followed only by words of a closed list (`_NIDANA_EXTRA`) and closed by «║» or «.» on that
+#: line. Of the introductions in the window, the unit's is the one whose following words best
+#: match the base's (`NIDANA_MATCH` at least). There the PTS text reads «Sāvatthinidānaṃ», so
+#: the unit anchors on it; «tatra voca» (Feer's abbreviation of what the nidāna also abridges)
+#: is left out; and Eᵉ's reading on the lemma is the printed introduction, with its address.
+NIDANA_OPENING = True
+NIDANA_MATCH = 0.6
+NIDANA_FOLLOW = 60
+_NIDANA_FORM = r'S[āa]vatth(?:i|ī|iyaṃ|iyam|inidānaṃ|inidānam)'
+_NIDANA_EXTRA = r'(?:-?n[iī]d[āa]na[ṃm]|ārāme|viharat[iī]|Jetavane|Anāthapiṇḍikassa)'
+_NIDANA_LINE = re.compile(
+    # one character a turn and no going back (`*+`): `(?:[\d.-]+ *)*` split a page's
+    # 74-dash rule every possible way (SN III 196 hung)
+    r'^(?P<num>[ \t]*+(?:[\d.\-–][ \t]*+)*+)'
+    r'(?P<intro>' + _NIDANA_FORM + r'(?:[ \t]*(?:║[ \t]*)?' + _NIDANA_EXTRA + r')*)'
+    r'(?P<end>[ \t]*(?:║|\.|(?=[ \t]*--[ \t]*[Tt]atra)))'
+    r'(?P<voca>(?:[ \t]*║)*[ \t]*(?:--[ \t]*)?[Tt]atra(?:[ \t]*(?:║|--|-)[ \t]*)*[ \t]*(?:voca|kho)'
+    r'(?:[ \t]*(?:║|--))*'
+    r'(?:[ \t]*pe[ \t]*║(?:[ \t]*║)*)?)?', re.M)
+#: normalized PTS text → (printed introduction, page ref, prefix of the page before it)
+_NIDANA_OPENING: dict = {}
+
+
+def _nidana_words(t: str) -> list:
+    return [w.lower() for w in re.findall(r'[^\W\d_]+', t or '')]
+
+
+def _nidana_rewrite(pages: list, base_raw: str, start_ref: str = None, report: dict = None,
+                    forced: tuple = None, printed_pages: list = None):
+    """`pages`: [(ref, text)] of the PTS window (Feer developed). If the base opens with
+    «Sāvatthinidānaṃ» and the window has the unit's introduction (`NIDANA_OPENING`), the pages
+    with it written «Sāvatthinidānaṃ», without the «tatra voca» after it, and (printed, ref,
+    prefix of the page before it); else `None`. The unit's introduction is the one whose
+    following `NIDANA_FOLLOW` words best match the base's (at least `NIDANA_MATCH`); among
+    those within `NIDANA_TIE` of the best, the one on the unit's starting page `start_ref`."""
+    bw = _nidana_words(base_raw)
+    if not bw or not bw[0].startswith('sāvatthinidān'):
+        return None
+    f = min(NIDANA_FOLLOW, len(bw) - 1)
+    follow = ' '.join(bw[1:1 + f])
+    cands = []
+    for k, (ref, text) in enumerate(pages):
+        for m in _NIDANA_LINE.finditer(text):
+            rest = text[m.end():] + ' ' + ' '.join(t for _, t in pages[k + 1:k + 3])
+            after = ' '.join(_nidana_words(rest)[:f])
+            cands.append((difflib.SequenceMatcher(None, after, follow, autojunk=False).ratio(),
+                          k, m))
+    if forced:
+        # `NIDANA_EXCEPTIONS`: the introduction on that page and line of the printed page,
+        # the same one (by its order on the page) in the developed text
+        ref_f, line_f = forced
+        raw = dict(printed_pages or pages).get(ref_f, '')
+        order = [x.start() for x in _NIDANA_LINE.finditer(raw)]
+        at = [j for j, x in enumerate(order) if raw.count('\n', 0, x) + 1 == line_f]
+        k_f = next((k for k, (r_, _) in enumerate(pages) if r_ == ref_f), None)
+        mine = [c for c in cands if c[1] == k_f]
+        if not at or k_f is None or len(mine) != len(order):
+            if report is not None:
+                report['pts: introducción «Sāvatthi» por excepción no hallada'] = list(forced)
+            return None
+        cands = [mine[at[0]]]
+    if not cands:
+        if report is not None:
+            report['pts: introducción «Sāvatthi» no hallada'] = 1
+        return None
+    top = max(c[0] for c in cands)
+    if forced:
+        close = cands
+    elif top < NIDANA_MATCH:
+        if report is not None:
+            report['pts: introducción «Sāvatthi» sin parecido suficiente'] = round(top, 2)
+        return None
+    else:
+        close = [c for c in cands if c[0] >= top - NIDANA_TIE]
+    on_start = [c for c in close if pages[c[1]][0] == start_ref]
+    r, k, m = (on_start or [max(close, key=lambda c: c[0])])[0] if len(close) > 1 \
+        else close[0]
+    ref, text = pages[k]
+    printed = re.sub(r'[\s║]+', ' ', m.group('intro')).strip()
+    if report is not None:
+        report['pts: introducción «Sāvatthi» de la PTS'] = [ref, printed, round(r, 2)]
+        if len(close) > 1:
+            report['pts: introducción «Sāvatthi» entre candidatas parecidas'] = len(close)
+    out = list(pages)
+    out[k] = (ref, text[:m.start('intro')] + 'Sāvatthinidānaṃ' + m.group('end') + text[m.end():])
+    return out, (printed, ref, text[:m.start('intro')])
+
+
+NIDANA_TIE = 0.03
+NIDANA_OMITS = 'om.'
+NIDANA_IN_FULL = 'in full'
+#: **Opening exceptions** (Jorge, 2026-12-07: «Lo no resuelto trátalo como excepción, como hemos
+#: hecho anteriormente»). Units of the Saṃyutta whose PTS introduction the rule does not find or
+#: does not take, read on the page case by case:
+#: · `NIDANA_OMITS`: Feer prints no introduction (title, then «Ekam antaṃ ṭhitā…»): Eᵉ om.;
+#: · (`NIDANA_IN_FULL`, page, line): Feer prints the nidāna in full on that line («1 Ekaṃ samayam
+#:   Bhagavā Sāvatthiyaṃ viharati Jetavane…»): Eᵉ in full, to the first «║»;
+#: · (page, line): the introduction on that line of the printed page (the 60 following words
+#:   match too little, Feer abridging with «pe»).
+NIDANA_EXCEPTIONS: dict = {
+    # title, then «Ekam antaṃ ṭhitā/ṭhito/nisinno…», «Tena kho pana samayena…», «2. …»
+    **{u: NIDANA_OMITS for u in (
+        'SN 1.3', 'SN 1.4', 'SN 1.5', 'SN 1.6', 'SN 1.7', 'SN 1.8', 'SN 1.9', 'SN 1.10',
+        'SN 1.12', 'SN 1.13', 'SN 1.71', 'SN 2.4', 'SN 2.6', 'SN 2.7', 'SN 2.8', 'SN 2.10',
+        'SN 3.5', 'SN 3.7', 'SN 34.3', 'SN 35.43', 'SN 35.84', 'SN 35.94', 'SN 43.1',
+        'SN 45.48', 'SN 45.49', 'SN 45.71-75', 'SN 46.5')},
+    # «1 Ekaṃ samayam Bhagavā Sāvatthiyaṃ viharati Jetavane Anāthapiṇḍikassa ārāme ║»
+    'SN 35.104': (NIDANA_IN_FULL, 'SN IV 105', 13),
+    'SN 42.1': (NIDANA_IN_FULL, 'SN IV 305', 5),
+    'SN 55.19': (NIDANA_IN_FULL, 'SN V 367', 18),
+    # the introduction after the sutta's title, on the table's starting line or just after
+    'SN 3.3': ('SN I 71', 4), 'SN 4.16': ('SN I 112', 4),
+    'SN 22.14': ('SN III 21', 29), 'SN 22.29': ('SN III 31', 13), 'SN 22.77': ('SN III 84', 7),
+    'SN 22.111': ('SN III 161', 19), 'SN 22.119': ('SN III 166', 11),
+    'SN 22.145': ('SN III 179', 12), 'SN 23.10': ('SN III 194', 6), 'SN 26.9': ('SN III 231', 6),
+    'SN 28.9': ('SN III 238', 9), 'SN 34.16': ('SN III 271', 7),
+    'SN 34.28-34': ('SN III 273', 29), 'SN 34.35-40': ('SN III 275', 3),
+    'SN 34.41-45': ('SN III 275', 28), 'SN 35.34': ('SN IV 28', 21),
+    'SN 45.41': ('SN V 27', 13), 'SN 47.16': ('SN V 166', 14), 'SN 54.13': ('SN V 328', 25),
+    'SN 55.29': ('SN V 389', 12),
+}
+
+
+def _nidana_in_full(page_text: str, line: int) -> str:
+    """The text of the printed page from `line` to its first «║», number and hyphens out."""
+    t = '\n'.join(page_text.split('\n')[line - 1:])
+    t = t.split('║', 1)[0]
+    t = re.sub(r'-\s*\n\s*', '', t)
+    return re.sub(r'^[\s\d.\-–]+', '', ' '.join(t.split()))
+
+
+def _nidana_reading(out: list, base_txt: str, info: tuple, sheets_e, agree: dict,
+                    quiet: dict, report: dict) -> list:
+    """Eᵉ's reading on the opening «Sāvatthinidānaṃ»: the printed introduction
+    (`NIDANA_OPENING`), addressed on its page."""
+    ee = SIGLUM['pts']
+    first = (base_txt.split() or [''])[0]
+    if info[0] == NIDANA_OMITS:
+        k = next((x for x, v in enumerate(out) if v.position == 1 and len(v.base.split()) == 1), None)
+        if k is None:
+            out.insert(0, Variant(1, first, {ee: ''}, {}))
+        else:
+            v = out[k]
+            out[k] = dataclasses.replace(
+                v, readings={**v.readings, ee: ''},
+                lectura={a: b for a, b in (v.lectura or {}).items() if a != ee},
+                abbreviate=tuple(a for a in (v.abbreviate or ()) if a != ee),
+                address={a: b for a, b in (v.address or {}).items() if a != ee} or None,
+                quiet={a: b for a, b in (v.quiet or {}).items() if a != ee} or None)
+        (agree.get(1) or {}).pop(ee, None)
+        (quiet.get(1) or {}).pop(ee, None)
+        report['pts: lectura de la introducción «Sāvatthi»'] = NIDANA_OMITS
+        return out
+    if info[0] == NIDANA_IN_FULL:
+        printed, ref, prefix = info[1], None, ''
+    else:
+        printed, ref, prefix = info
+    reading = ' '.join(_for_collation(pn.normalize(printed, 'pts')).split())
+    if not reading or ''.join(reading.split()).lower() == first.lower():
+        return out
+    address = None
+    sheet = dict(sheets_e or ()).get(ref) if ref else None
+    if sheet:
+        ws = sheet.split()
+        guess = len(pn.normalize(prefix, 'pts').split())
+        head = reading.split()[:1]
+        near = [j for j in range(max(0, guess - 6), min(len(ws), guess + 7))
+                if _for_collation(ws[j]).split()[:1] == head]
+        if near:
+            j = min(near, key=lambda x: abs(x - guess))
+            address = {ee: {'start': (ref, j + 1), 'end': (ref, j + len(reading.split())),
+                            'check': 'literal'}}
+    full = (ee,) if info[0] == NIDANA_IN_FULL else ()
+    k = next((x for x, v in enumerate(out) if v.position == 1 and len(v.base.split()) == 1), None)
+    if k is None:
+        out.insert(0, Variant(1, first, {ee: reading}, {ee: _measure(first, reading)},
+                              address=address, complete=full))
+    else:
+        v = out[k]
+        q = {a: b for a, b in (v.quiet or {}).items() if a != ee} or None
+        out[k] = dataclasses.replace(
+            v, readings={**v.readings, ee: reading},
+            lectura={**(v.lectura or {}), ee: _measure(first, reading)},
+            abbreviate=tuple(a for a in (v.abbreviate or ()) if a != ee),
+            address={**(v.address or {}), **(address or {})} or None, quiet=q,
+            complete=tuple(v.complete or ()) + tuple(x for x in full if x not in (v.complete or ())))
+    (agree.get(1) or {}).pop(ee, None)
+    (quiet.get(1) or {}).pop(ee, None)
+    report['pts: lectura de la introducción «Sāvatthi»'] = [ref, reading]
+    return out
 
 
 #: **Feer's `°` abbreviations, developed** (Jorge, 2026-12-07: «es necesario» resolver los °
@@ -4848,6 +5083,9 @@ def variantes(txt: dict, report: dict = None,
         report['pts: notas en pasajes remitidos'] = len(out)
     if FEER_EXPANSION and txt.get('pts') in _FEER_DEVELOPED:
         out = _feer_silences(out, txt['pts'], _FEER_DEVELOPED[txt['pts']], report)
+    if NIDANA_OPENING and txt.get('pts') in _NIDANA_OPENING:
+        out = _nidana_reading(out, base_txt, _NIDANA_OPENING[txt['pts']],
+                              _address_sheets(sheets, 'pts'), agree, quiet, report)
     if 'pts' in txt and txt.get(BASE) in _EE_ABBREVIATED_REST:
         _abbreviated_rest(base_txt, quiet, agree)
         report['pts: resto abreviado tras lo impreso'] = 1
