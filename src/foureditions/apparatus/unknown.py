@@ -17,7 +17,7 @@ import re
 import sys
 
 ATTRIBUTE = 'unknown'
-CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits', 'variant', 'spelling', 'base',
+CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits-checked', 'omits', 'variant', 'spelling', 'base',
           'infull', 'heading', 'unavailable', 'absent')
 ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
 LIKE = 'like-'
@@ -100,6 +100,44 @@ def twin_of(reading: str, cited: dict) -> str:
     if not ours:
         return ''
     return next((s for s in ORDER if s in cited and letters(cited[s]) == ours), '')
+
+
+#: Omissions the collation set aside and a reading of the witness's printed page confirmed
+#: (Jorge, 2026-12-08: «llévalas a la tarjeta»): the note keeps its readings; the card says the
+#: witness omits, checked on the page, instead of «omission set aside».
+CHECKED_OMISSIONS = os.path.join('editorial', 'cotejo', 'omisiones-comprobadas.json')
+
+
+@functools.lru_cache(maxsize=1)
+def checked_omissions() -> dict:
+    """(note key `unit|n`, siglum) → the collation lemma it was checked on."""
+    from foureditions.config.runtime import project_path
+    path = project_path(*CHECKED_OMISSIONS.split(os.sep))
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as fh:
+        return {(x['nota'], x['testigo']): x['lema'] for x in json.load(fh)['omisiones']}
+
+
+def with_checked(value: str, key: str, lemma: str, told: collections.Counter) -> str:
+    """`Ce:omits` → `Ce:omits-checked` where that omission was checked on the page, while the note
+    still stands on the lemma it was checked on (one of the two ends with the other: the XML may
+    print only the lemma's last words)."""
+    checked = checked_omissions()
+    if not checked:
+        return value
+    parts = value.split()
+    for i, part in enumerate(parts):
+        e, _, cause = part.partition(':')
+        if cause != 'omits' or (key, e) not in checked:
+            continue
+        ours, theirs = letters(lemma), letters(checked[(key, e)])
+        if not ours or not theirs or not (ours.endswith(theirs) or theirs.endswith(ours)):
+            told['omisión comprobada cuyo lema ya no casa con la nota'] += 1
+            continue
+        parts[i] = f'{e}:omits-checked'
+        told['omisiones comprobadas en la página'] += 1
+    return ' '.join(parts)
 
 
 @functools.lru_cache(maxsize=1)
@@ -306,6 +344,7 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
         set_aside = {e: x for e, x in set_aside.items() if x[0] or e in lecturas}
         concord = set((a.get('concord') or '').split())
         value, nothing = value_of(cited, concord, entry, set_aside, lemma)
+        value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
         out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing)
         for e in out[m.start()][1]:
             told[f'sin causa: {unit} · {e}'] += 1
@@ -411,6 +450,7 @@ MEANS = {
     'abbreviates': 'abrevia ahí',
     'abbreviated-passage': 'abrevia el pasaje entero y remite con una referencia a donde está escrito '
                            '(PTS: «repeat from Vol. I p. 163 … to p. 167»)',
+    'omits-checked': 'omite el lema: la omisión se apartó, y la lectura de su página impresa la comprobó',
     'omits': 'omite el lema, y la omisión se apartó',
     'variant': 'lee otra cosa, y la lectura se apartó',
     'spelling': 'solo grafía o división de palabras, que el aparato no escribe a propósito',
