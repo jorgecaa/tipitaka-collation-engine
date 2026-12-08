@@ -448,8 +448,9 @@ def test_pts_window_passes_over_quarantine_rows():
                     reason='needs the derived units table')
 def test_pts_implicit_referral_and_short_units():
     """SN 22.123 is printed only by its title (S iii 169): referred whole to SN 22.122.
-    SN 52.19 is printed with «satiº bhāº bahu-»: admitted by letter fragments (window against
-    control pages), not by words."""
+    SN 52.19 is printed with «satiº bhāº bahu-»: with Feer's abbreviations developed
+    (`FEER_EXPANSION`) it is admitted by its words; without them, by letter fragments
+    (window against control pages)."""
     from foureditions.alignment import collate
     from foureditions.sources import pts
     if not pts.source_available():
@@ -462,10 +463,14 @@ def test_pts_implicit_referral_and_short_units():
     assert v and all(x.referred == ('Ee',) for x in v)
     sheets, report, r2 = {}, {}, {}
     t = collate.texts(units, collate.locate(units, 'SN 52.19'), report, sheets)
-    window, control = report['pts: unidad corta, fragmentos en la ventana y en el control']
-    assert window >= collate.PTS_SHORT_SHARE and window >= collate.PTS_SHORT_RATIO * control
+    if collate.FEER_EXPANSION:
+        assert report['pts: abreviaturas de Feer desarrolladas'] > 0
+    else:
+        window, control = report['pts: unidad corta, fragmentos en la ventana y en el control']
+        assert window >= collate.PTS_SHORT_SHARE and window >= collate.PTS_SHORT_RATIO * control
     collate.variantes(t, r2, sheets)
-    assert 'pts: admitida por fragmentos de letras (unidad corta)' in r2
+    if not collate.FEER_EXPANSION:
+        assert 'pts: admitida por fragmentos de letras (unidad corta)' in r2
     assert 'Eᵉ' not in (r2.get('testigos descartados') or {}) and 'Ee' not in (r2.get('testigos descartados') or {})
 
 
@@ -656,3 +661,27 @@ def test_nidana_abbreviated_forms_enter_by_form():
     assert [collated._nidana_form(note, s) for s in ('Ee', 'Se', 'Ce', 'Ke')] == [True, True, True, False]
 
 
+def test_feer_abbreviations_developed_on_the_page():
+    """Feer's `°` groups are read as the table develops them, a word split at the line end
+    included («sammāsambud- / dhassa°»); the page with no table entry stays as printed."""
+    from foureditions.alignment import collate as C
+    C._FEER.clear()
+    C._FEER.update({'SN X 1': [([(1, 3), (1, 6)], 'a1 ariyaṃ aṭṭhaṅgikaṃ'),
+                               ([(3, 0)], 'sammāsambuddhassa pubbeva')]})
+    try:
+        page = 'Ev a° a° maggaṃ\narahato sammāsambud-\ndhassa° pe'
+        assert C._feer_expanded('SN X 1', page) == \
+            'Ev a1 ariyaṃ aṭṭhaṅgikaṃ maggaṃ\narahato sammāsambuddhassa pubbeva pe'
+        assert C._feer_expanded('SN X 2', page) == page
+    finally:
+        C._FEER.clear()
+
+
+def test_feer_developed_words_are_marked():
+    """The developed words are those the printed text lacks in sequence; they carry the
+    `FEER_REF` origin, by which an Eᵉ reading made of them is given as `abbr.`."""
+    from foureditions.alignment import collate as C
+    dev = C._feer_developed('ev ariyaṃ aṭṭhaṅgikaṃ maggaṃ', 'ev qnullq qnullq maggaṃ')
+    assert dev == frozenset({1, 2})
+    t = C._feer_marked(C.Text(['ev', 'ariyaṃ', 'aṭṭhaṅgikaṃ', 'maggaṃ']), dev)
+    assert [C.origin_of(w)[:1] for w in t.split()] == [(), ((C.FEER_REF, 2),), ((C.FEER_REF, 3),), ()]

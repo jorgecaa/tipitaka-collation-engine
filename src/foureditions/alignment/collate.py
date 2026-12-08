@@ -1226,6 +1226,7 @@ def texts(units: list, i: int, report: dict = None,
         # 20–25 pages): keep the table's window length, one page more, from the new start.
         # Without it SN 35.79 read 30 pages for a sutta of one (2026-12-07)
         end = max(pg[1], end - shifted + 1)
+    feer_printed = None
     if pg and end is not None:
         # The window cap may exceed the book's end: nonexistent pages are not gaps
         # (Peṭakopadesa's last unit reached p. 264 in a 260-page book).
@@ -1251,6 +1252,9 @@ def texts(units: list, i: int, report: dict = None,
         pieces[WITHOUT_BRACES] = [(f'{p.abbr} {n}', p.without_braces)
                               for n, p in ps if p and p.text]
         t = ' '.join(p.text for _, p in ps if p)
+        if FEER_EXPANSION and _pts.book(pg[0]).abbr.startswith('SN '):
+            feer_printed = t
+            t = ' '.join(_feer_expanded(f'{p.abbr} {n}', p.text, report) for n, p in ps if p)
         if t:
             raw['pts'] = t
             pts_window = (pg[0], [n for n, p in ps if p])
@@ -1344,6 +1348,13 @@ def texts(units: list, i: int, report: dict = None,
         sheets[SE_SPAN] = [((u.get('se') or {}).get('ref', 'Se'), out['se'])]
     if TRUNCATED_OUT and out.get('pts'):
         out['pts'] = _without_truncated(out['pts'])
+    if FEER_EXPANSION and out.get('pts') and feer_printed is not None and raw.get('pts') != feer_printed:
+        if len(_FEER_DEVELOPED) > 256:
+            _FEER_DEVELOPED.clear()
+        # a word printed whole beside its sign (`°majjhantikaṃ`, `bhikkhū°`) is printed:
+        # compared without the sign, it matches; a cut one (`viveka°`) does not
+        _FEER_DEVELOPED[out['pts']] = _feer_developed(
+            out['pts'], pn.normalize(feer_printed.replace('°', ' '), 'pts', libro=pts_book))
     if PRINTED_ELISION and pn.SIGNS and out.get('pts') and raw.get('pts'):
         _record_elisions(out['pts'], _printed_elisions(raw['pts'], pts_book))
     if PRINTED_TRUNCATION and out.get('pts') and raw.get('pts'):
@@ -2946,6 +2957,123 @@ def _truncated_word(w: str) -> bool:
     return '°' in w
 
 
+#: **Feer's `°` abbreviations, developed** (Jorge, 2026-12-07: «es necesario» resolver los °
+#: de Feer; «sí, usa ese orden»: the formula Feer prints whole, then the VRI, then review).
+#: `editorial/feer/abreviaturas.json` gives, for each group of contiguous `°` words of the
+#: Saṃyutta (795 groups, 1,273 signs), the text to read in place of what is printed: from the
+#: group's first printed word to its last, with what Feer leaves out in between (`a° a°` →
+#: `ariyaṃ aṭṭhaṅgikaṃ`). It is put into the PTS window's text before normalization; the
+#: sheets keep the printed page, so the developed words carry no page address. A `°` the
+#: table does not cover still goes to `TRUNCATED_TOKEN`. `False` leaves the pages as printed.
+FEER_EXPANSION = True
+FEER_TABLE = project_path('editorial', 'feer', 'abreviaturas.json')
+_FEER: dict = {}
+#: The developed words carry the origin `(FEER_REF, k)` instead of a page address, and a
+#: reading of Eᵉ made with them is given as `abbr.`: Feer prints nothing there (Jorge,
+#: 2026-12-07: «1, pero en inglés»). Where they agree with the base, Eᵉ agrees.
+FEER_REF = 'Feer°'
+#: normalized PTS text → indexes of its words that are developed, not printed
+_FEER_DEVELOPED: dict = {}
+
+
+def _feer_developed(expanded: str, printed: str) -> frozenset:
+    """Indexes of the words of `expanded` that `printed` (the page with the signs taken
+    out) does not have in sequence."""
+    ew, pw = expanded.split(), printed.split()
+    kept = set()
+    for a, b, n in sequences.blocks(pw, ew):
+        kept.update(range(b, b + n))
+    return frozenset(k for k in range(len(ew)) if k not in kept)
+
+
+def _feer_silences(out: list, pts_text: str, developed: frozenset, report: dict) -> list:
+    """An Eᵉ omission whose lemma lies whole inside a developed stretch is the aligner leaving
+    developed words aside (SN 55.43 «puññassa pamāṇaṃ»): Feer abbreviates there, so `abbr.`."""
+    ee = SIGLUM['pts']
+    words, runs, cur = pts_text.split(), [], []
+    for k, w in enumerate(words):
+        if k in developed:
+            cur.append(w)
+        elif cur:
+            runs.append(cur); cur = []
+    if cur:
+        runs.append(cur)
+    canon = lambda t: ' '.join(canonical_sandhi(x) for x in _for_collation(t).split())
+    stretches = [f' {canon(" ".join(r))} ' for r in runs]
+    n = 0
+    for k, v in enumerate(out):
+        if v.readings.get(ee, None) != '' or ee in (v.abbreviate or ()):
+            continue
+        lemma = canon(v.base or '')
+        if lemma and any(f' {lemma} ' in x for x in stretches):
+            q = dict(v.quiet or {})
+            if ee in q:
+                q[ee] = 'abbr.'
+            out[k] = dataclasses.replace(v, abbreviate=tuple(v.abbreviate or ()) + (ee,),
+                                         quiet=q or v.quiet)
+            n += 1
+    if n:
+        report['pts: omisiones dentro de palabras desarrolladas de Feer (abbr.)'] = n
+    return out
+
+
+def _feer_marked(t, developed: frozenset):
+    """The witness `Text` with each developed word's origin set to `FEER_REF`."""
+    return Text([Word(str(w), ((FEER_REF, k + 1),)) if k in developed else w
+                 for k, w in enumerate(t.split())])
+
+
+def _feer_groups() -> dict:
+    """The table by page (`'SN V 27'`): [(line, column) of each sign, text]."""
+    if not _FEER:
+        for g in json.load(open(FEER_TABLE, encoding='utf-8'))['grupos']:
+            occ = [o.rsplit(':', 2) for o in g['ocurrencias']]
+            _FEER.setdefault(occ[0][0], []).append(
+                ([(int(a), int(b)) for _, a, b in occ], g['texto']))
+    return _FEER
+
+
+def _feer_expanded(ref: str, text: str, report: dict = None) -> str:
+    """The page `ref` with each tabled `°` group replaced by its text. A token split at a
+    line end (`sammā-` / `sambuddhassa°`) is taken whole; a group whose signs are not where
+    the table says is left as printed and counted."""
+    groups = _feer_groups().get(ref)
+    if not groups:
+        return text
+    lines = text.split('\n')
+    starts = [0]
+    for ln in lines:
+        starts.append(starts[-1] + len(ln) + 1)
+    spans = []
+    for occ, new in groups:
+        try:
+            pos = [starts[a - 1] + b for a, b in occ]
+        except IndexError:
+            pos = None
+        toks = [re.match(r'\S*', text[p:]).group(0) for p in pos] if pos else []
+        if not toks or not all('°' in t for t in toks):
+            if report is not None:
+                report['pts: abreviaturas de Feer no halladas en la página'] = \
+                    report.get('pts: abreviaturas de Feer no halladas en la página', 0) + 1
+            continue
+        a, z = pos[0], pos[-1] + len(toks[-1])
+        # a word broken at the line end before the first sign, or after the last
+        pre = re.search(r'(\S+)-\n[ \t]*$', text[:a])
+        if pre:
+            a = pre.start(1)
+        if text[a:z].endswith('-'):
+            nxt = re.match(r'\n[ \t]*\S+', text[z:])
+            if nxt:
+                z += nxt.end()
+        spans.append((a, z, new))
+    for a, z, new in sorted(spans, reverse=True):
+        text = text[:a] + new + text[z:]
+    if report is not None and spans:
+        report['pts: abreviaturas de Feer desarrolladas'] = \
+            report.get('pts: abreviaturas de Feer desarrolladas', 0) + len(spans)
+    return text
+
+
 def _without_truncated(t: str) -> str:
     """The normalized PTS text with each word carrying `°` replaced by `TRUNCATED_TOKEN`."""
     return ' '.join(TRUNCATED_TOKEN if _truncated_word(w) else w for w in t.split())
@@ -4495,8 +4623,10 @@ def variantes(txt: dict, report: dict = None,
         elision = _ELISIONS.get(txt[e], frozenset()) if PRINTED_ELISION and e == 'pts' else frozenset()
         other = {canonical_sandhi(w) for o in order if o != e
                  for w in _for_collation(txt[o]).split()} if elision else frozenset()
-        t = _join_divisions(base_txt, _for_collation_words(_with_origins(
-            txt[e], _address_sheets(sheets, e))), report, elision, other)
+        t = _with_origins(txt[e], _address_sheets(sheets, e))
+        if FEER_EXPANSION and e == 'pts' and txt[e] in _FEER_DEVELOPED:
+            t = _feer_marked(t, _FEER_DEVELOPED[txt[e]])
+        t = _join_divisions(base_txt, _for_collation_words(t), report, elision, other)
         trimmed = _window_exception(t, sheets, e, report)
         if trimmed is None:
             trimmed = trim_window(base_txt, t)
@@ -4716,6 +4846,8 @@ def variantes(txt: dict, report: dict = None,
         ee = SIGLUM['pts']
         out = [dataclasses.replace(v, referred=tuple(v.referred or ()) + (ee,)) for v in out]
         report['pts: notas en pasajes remitidos'] = len(out)
+    if FEER_EXPANSION and txt.get('pts') in _FEER_DEVELOPED:
+        out = _feer_silences(out, txt['pts'], _FEER_DEVELOPED[txt['pts']], report)
     if 'pts' in txt and txt.get(BASE) in _EE_ABBREVIATED_REST:
         _abbreviated_rest(base_txt, quiet, agree)
         report['pts: resto abreviado tras lo impreso'] = 1
@@ -6815,6 +6947,16 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
                 disagree = cuadran
             if not disagree:
                 continue
+            if FEER_EXPANSION:
+                # a reading made of words developed from Feer's `°` is not what the PTS
+                # prints: Eᵉ abbreviates there (`FEER_EXPANSION`, Jorge 2026-12-07: «1»)
+                dev = [t for t, v in disagree.items() if v and any(
+                    o[0] == FEER_REF for w in v.split() for o in origin_of(w))]
+                if dev:
+                    disagree = {t: ('' if t in dev else v) for t, v in disagree.items()}
+                    abbreviate = list(abbreviate) + [t for t in dev if t not in abbreviate]
+                    report['pts: lecturas sobre palabras desarrolladas de Feer (abbr.)'] = \
+                        report.get('pts: lecturas sobre palabras desarrolladas de Feer (abbr.)', 0) + len(dev)
             reading = {t: _measure(str(base), str(v)) for t, v in disagree.items()}
             address = _addresses(disagree, sheet_words, report)
             disagree = {t: str(v) for t, v in disagree.items()}

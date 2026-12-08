@@ -1,0 +1,7149 @@
+{
+ "descripcion": "Desarrollo de cada abreviatura «°» de Feer (PTS, SN I–V). 'ocurrencias': 'VOL PÁG:línea:columna' de cada «°» en el texto de la página (GRETIL); 'texto': lo que se lee en lugar de lo impreso, desde la primera palabra impresa del grupo hasta la última.",
+ "fecha": "2026-12-07",
+ "grupos": [
+  {
+   "ocurrencias": [
+    "SN I 139:15:38"
+   ],
+   "impreso": "pāripūriyā°",
+   "texto": "pāripūriyā aññaṃ samaṇaṃ vā brāhmaṇaṃ vā sakkatvā garuṃ katvā upanissāya vihareyyaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN I 184:16:20"
+   ],
+   "impreso": "Khomadussake°",
+   "texto": "Khomadussake brāhmaṇagahapatike",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN I 197:11:17"
+   ],
+   "impreso": "samayena°",
+   "texto": "samayena āyasmā Vaṅgīso aciraarahattappatto hutvā vimutti-sukha-paṭisaṃvedī tāyaṃ velāyaṃ imā gāthāyo abhāsi Kāveyyamattā vicarimha pubbe gāmāgamam purāpuraṃ ath-addasāma sambuddhaṃ ║saddhā no udapajjatha",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 9:18:0"
+   ],
+   "impreso": "sammāsambuddhassa°",
+   "texto": "sammāsambuddhassa pubbeva sambodhā anabhisambuddhassa bodhisattassa sato etad ahosi",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 9:22:0"
+   ],
+   "impreso": "sammāsambuddhassa°",
+   "texto": "sammāsambuddhassa pubbeva sambodhā anabhisambuddhassa bodhisattassa sato etad ahosi",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 9:26:0"
+   ],
+   "impreso": "sammāsambuddhassa°",
+   "texto": "sammāsambuddhassa pubbeva sambodhā anabhisambuddhassa bodhisattassa sato etad ahosi",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 9:30:0"
+   ],
+   "impreso": "sammāsambuddhassa°",
+   "texto": "sammāsambuddhassa pubbeva sambodhā anabhisambuddhassa bodhisattassa sato etad ahosi",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 9:34:0"
+   ],
+   "impreso": "sammāsambuddhassa°",
+   "texto": "sammāsambuddhassa pubbeva sambodhā anabhisambuddhassa bodhisattassa sato etad ahosi",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 28:19:24",
+    "SN II 28:19:35"
+   ],
+   "impreso": "bhikkhave° °evam",
+   "texto": "bhikkhave Tathāgato catūhi ca vesārajjehi samannāgato āsabhaṃ ṭhānam patijānāti parisāsu sīhanādam nadati brahmacakkam pavatteti Iti rūpam iti rūpassa samudayo iti rūpassa atthaṅgamo Iti vedanā iti vedanāya samudayo iti vedanāya atthaṅgamo Iti saññā iti saññāya samudayo iti saññāya atthaṅgamo Iti saṅkhārā iti saṅkhārānam samudayo iti saṅkhārāṇam atthaṅgamo Iti viññāṇam iti viññāṇassa samudayo iti viññāṇassa atthaṅgamo Iti imasmiṃ sati idaṃ hoti imassuppādā idam uppajjati imasmiṃ asati idaṃ na hoti imassa nirodhā idaṃ nirujjhati Yad idam avijjāpaccayā saṅkhārā saṅkhārapaccayā viññāṇaṃ pe Evam etassa kevalassa dukkhakkhandhassa samudayo hoti Avijjāya tveva asesavirāganirodhā saṅkhāranirodho saṅkhāranirodhā viññāṇanirodho pe evam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 31:18:0"
+   ],
+   "impreso": "°",
+   "texto": "Kā ca bhikkhave vedanāya upanisā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN II 31:19:0"
+   ],
+   "impreso": "°",
+   "texto": "Phassam pāham bhikkhave sa-upanisaṃ vadāmi no anupanisaṃ Kā ca bhikkhave phassassa upanisā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN II 31:20:0"
+   ],
+   "impreso": "°",
+   "texto": "Saḷāyatanam pāham bhikkhave sa-upanisaṃ vadāmi no anupanisaṃ Kā ca bhikkhave saḷāyatanassa upanisā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN II 31:21:0"
+   ],
+   "impreso": "°",
+   "texto": "Nāmarūpam pāham bhikkhave sa-upanisaṃ vadāmi no anupanisaṃ Kā ca bhikkhave nāmarūpassa upanisā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN II 31:22:0"
+   ],
+   "impreso": "°",
+   "texto": "Viññāṇam pāham bhikkhave sa-upanisaṃ vadāmi no anupanisaṃ Kā ca bhikkhave viññāṇassa upanisā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN II 70:31:34",
+    "SN II 70:32:0"
+   ],
+   "impreso": "Bhagavā° °Bhagavā",
+   "texto": "Bhagavā tenupasaṅkami Upasaṅkamitvā Bhagavantam abhivādetvā ekam antaṃ nisīdi Ekam antaṃ nisinnam kho Anāthapiṇḍikam gahapatim Bhagavā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 117:26:29",
+    "SN II 117:26:39"
+   ],
+   "impreso": "saddhayā° °Aham",
+   "texto": "saddhayā aññatra ruciyā aññatra anussavā aññatra ākāraparivitakkā aññatra diṭṭhinijjhānakhantiyā Aham",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 131:36:0"
+   ],
+   "impreso": "°yogo",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya yogo",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:3:0"
+   ],
+   "impreso": "°chando",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya chando",
+   "origen": "sustitución revisada",
+   "correccion": "quitado «karaṇīya…» final, que está impreso a continuación"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:6:0"
+   ],
+   "impreso": "°ussoḷhi",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya ussoḷhi",
+   "origen": "sustitución revisada",
+   "correccion": "quitado «karaṇīya…» final, que está impreso a continuación"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:9:0"
+   ],
+   "impreso": "°appaṭivānī",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya appaṭivānī",
+   "origen": "sustitución revisada",
+   "correccion": "quitado «karaṇīyā» final, que está impreso a continuación"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:12:0"
+   ],
+   "impreso": "°ātappaṃ",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya ātappaṃ",
+   "origen": "sustitución revisada",
+   "correccion": "quitado «karaṇīya…» final, que está impreso a continuación"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:15:0"
+   ],
+   "impreso": "°viriyaṃ",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya viriyaṃ",
+   "origen": "sustitución revisada",
+   "correccion": "quitado «karaṇīya…» final, que está impreso a continuación"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:18:0"
+   ],
+   "impreso": "°sātaccaṃ",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya sātaccaṃ",
+   "origen": "sustitución revisada",
+   "correccion": "quitado «karaṇīya…» final, que está impreso a continuación"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:21:0"
+   ],
+   "impreso": "°sati",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya sati",
+   "origen": "sustitución revisada",
+   "correccion": "quitado «karaṇīyā» final, que está impreso a continuación"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:24:0"
+   ],
+   "impreso": "°sampajaññaṃ",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya sampajaññaṃ",
+   "origen": "sustitución revisada",
+   "correccion": "quitado «karaṇīya…» final, que está impreso a continuación"
+  },
+  {
+   "ocurrencias": [
+    "SN II 132:27:0"
+   ],
+   "impreso": "°appamādo",
+   "texto": "Jarāmaraṇaṃ bhikkhave ajānatā apassatā yathābhūtaṃ jarāmaraṇe yathābhūtaṃ ñāṇāya appamādo",
+   "origen": "revisión final",
+   "modelo": "SN II 131 (Sikkhā)",
+   "nota": "«karaṇīyo ti» está impreso después y no entra en el desarrollo.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN II 155:18:40"
+   ],
+   "impreso": "°caṅkamati",
+   "texto": "bhikkhūhi saddhiṃ Bhagavato avidūre caṅkamati",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:16:18"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:16:51"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:16:92"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:17:23"
+   ],
+   "impreso": "saddhim°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:23:16"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:23:49"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:24:16"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:25:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 159:30:18"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandissanti samessanti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 161:27:23"
+   ],
+   "impreso": "addhānam°",
+   "texto": "addhānaṃ dhātusova sattā saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 162:24:24"
+   ],
+   "impreso": "addhānaṃ°",
+   "texto": "addhānaṃ dhātusova sattā saṃsandanti samenti. assaddhā assaddhehi saddhiṃ saṃsandanti samenti; ahirikā ahirikehi saddhiṃ saṃsandanti samenti, duppaññā duppaññehi saddhiṃ saṃsandanti samenti; saddhā saddhehi saddhiṃ saṃsandanti samenti; hirimanā hirimanehi saddhiṃ saṃsandanti samenti; paññavanto paññavantehi saddhiṃ saṃsandanti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:5:0"
+   ],
+   "impreso": "addhānaṃ°",
+   "texto": "addhānaṃ dhātuso va sattā saṃsandanti samenti Ahirikā ahirikehi saddhiṃ saṃsandanti samenti anottāpino anottāpīhi saddhiṃ duppaññā duppaññehi saddhiṃ Hirimanā hirimanehi saddhiṃ ottāpino ottāpīhi saddhiṃ paññavanto paññavantehi saddhiṃ saṃsandanti",
+   "origen": "revisión final",
+   "modelo": "SN II 155 (comienzo) y SN II 162-163 (lista de este sutta)",
+   "nota": "La lista sigue la forma de Feer, sin repetir «saṃsandanti samenti» tras cada par. La VRI sí lo repite.",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:10:33"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:11:12"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:16:46"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:17:20"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:18:5"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:23:25"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:24:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:24:33"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:3:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhimo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:3:31"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ Hirimanā hirimanehi saddhiṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:4:42"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:8:0"
+   ],
+   "impreso": "addhānaṃ°",
+   "texto": "addhānamo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:10:16"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:11:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ Hirimanā hirimanehi saddhiṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:11:28"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:12:12"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:17:34"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:18:11"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer",
+   "correccion": "el programa tomó «saddhiṃ Hirimanā hirimanehi saddhiṃ» (se pasó a la línea siguiente); es «saddhiṃ saṃsandanti samenti»"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:19:32"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:29:16"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:30:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:30:32"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 165:1:16"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ upaṭṭhitasatino upaṭṭhitasatīhi saddhimo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 165:4:4"
+   ],
+   "impreso": "addhānaṃ°",
+   "texto": "addhānaṃ dhātuso va sattā saṃsandanti samenti Appassutā appassutehi saddhiṃ saṃsandanti samenti kusītā kusītehi saddhiṃ duppaññā duppaññehi saddhiṃ Bahussutā bahussutehi saddhiṃ āraddhaviriyā āraddhaviriyehi saddhiṃ paññavanto paññavantehi saddhiṃ saṃsandanti",
+   "origen": "revisión final",
+   "modelo": "SN II 155 y SN II 164-165 (lista de este sutta)",
+   "nota": "Igual que el caso anterior.",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN II 165:6:34"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 165:7:11"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 165:7:46"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 165:11:0"
+   ],
+   "impreso": "addhānaṃ°",
+   "texto": "addhānaṃ dhātuso va sattā saṃsandanti samenti Appassutā appassutehi saddhiṃ saṃsandanti samenti muṭṭhasatino muṭṭhasatīhi saddhiṃ duppaññā duppaññehi saddhiṃ Bahussutā bahussutehi saddhiṃ upaṭṭhitasatino upaṭṭhitasatīhi saddhiṃ paññavanto paññavantehi saddhiṃ saṃsandanti",
+   "origen": "revisión final",
+   "modelo": "SN II 155 y SN II 165 (lista de este sutta)",
+   "nota": "Igual que el caso anterior.",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN II 165:18:20"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:14:18"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:15:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:15:30"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:18:20"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:19:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:19:28"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:26:18"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:27:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:27:26"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:30:16"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:1:22"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:8:31"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:9:27"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:10:7"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:15:13"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:16:31"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:17:29"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:25:31"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:26:25"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:27:0"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 167:27:35"
+   ],
+   "impreso": "saddhiṃ°",
+   "texto": "saddhiṃ saṃsandanti samenti; pharusavācā pharusavācehi saddhiṃ saṃsandanti samenti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN II 201:12:16"
+   ],
+   "impreso": "bahukaṃ°",
+   "texto": "bahukaṃ tena bhikkhu na sandiyyati so na tato nidānam dukkhaṃ domanassaṃ paṭisaṃvediyati",
+   "origen": "fórmula impresa entera por Feer",
+   "correccion": "el programa copió el párrafo 9 (Kassapo); este es el párrafo 7 (bhikkhu)"
+  },
+  {
+   "ocurrencias": [
+    "SN II 201:12:43"
+   ],
+   "impreso": "paṇītaṃ°",
+   "texto": "paṇītaṃ tena bhikkhu na sandiyyati so na tato nidānaṃ dukkhaṃ domanassaṃ paṭisaṃvediyati",
+   "origen": "fórmula impresa entera por Feer",
+   "correccion": "el programa copió el párrafo 9 (Kassapo); este es el párrafo 7 (bhikkhu)"
+  },
+  {
+   "ocurrencias": [
+    "SN II 201:13:17"
+   ],
+   "impreso": "sīghaṃ°",
+   "texto": "sīghaṃ tena bhikkhu na sandiyyati so na tato nidānaṃ dukkhaṃ domanassaṃ paṭisaṃvediyati",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN II 240:5:2"
+   ],
+   "impreso": "°Sikkhitabbanti",
+   "texto": "Evañhi vo bhikkhave sikkhitabbanti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN III 10:17:0"
+   ],
+   "impreso": "nandi°",
+   "texto": "nandi yā taṇhā ye upāyupādānā cetaso adhiṭṭhānābhinivesānusayā te Tathāgatassa pahīnā ucchinnamūlā tālāvatthukatā anabhāvakatā āyatiṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 11:24:35"
+   ],
+   "impreso": "anā°",
+   "texto": "anāgatamaddhānaṃ,",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN III 11:25:32"
+   ],
+   "impreso": "anā°",
+   "texto": "anāgatamaddhānaṃ,",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN III 14:24:37",
+    "SN III 14:25:0",
+    "SN III 14:25:11"
+   ],
+   "impreso": "°vedanāya °saññāya °saṅkhārānaṃ°",
+   "texto": "hoti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 41:1:11"
+   ],
+   "impreso": "pari°",
+   "texto": "parimuccati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 41:1:27"
+   ],
+   "impreso": "pari°",
+   "texto": "parimuccati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 41:1:45"
+   ],
+   "impreso": "pari°",
+   "texto": "parimuccati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 41:2:10"
+   ],
+   "impreso": "pari°",
+   "texto": "parimuccati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 45:7:25",
+    "SN III 45:7:34"
+   ],
+   "impreso": "aniccam° °cittam",
+   "texto": "aniccaṃ taṃ duk- khaṃ yaṃ dukkhaṃ tad anattā yad anattā taṃ netam mama neso ham asmi na me so attāti Evam etaṃ yathābhūtaṃ sammappaññāya daṭṭhabbam evam etaṃ sammappaññāya passato cittaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 45:10:50"
+   ],
+   "impreso": "ce°",
+   "texto": "ce, bhikkhave, bhikkhuno cittaṃ virattaṃ vimuttaṃ hoti anupādāya āsavehi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 45:11:13"
+   ],
+   "impreso": "ce°",
+   "texto": "ce, bhikkhave, bhikkhuno cittaṃ virattaṃ vimuttaṃ hoti anupādāya āsavehi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 45:11:37"
+   ],
+   "impreso": "ce°",
+   "texto": "ce, bhikkhave, bhikkhuno cittaṃ virattaṃ vimuttaṃ hoti anupādāya āsavehi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 46:6:50",
+    "SN III 46:7:0"
+   ],
+   "impreso": "jāti° °itthattāyāti",
+   "texto": "jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ itthattāyāti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN III 79:9:25"
+   ],
+   "impreso": "Atha°",
+   "texto": "atha kho aññataro bhikkhu",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN III 84:12:4",
+    "SN III 84:12:12"
+   ],
+   "impreso": "Vedanā° °daṭṭhabbaṃ",
+   "texto": "Vedanā aniccā yad aniccaṃ taṃ dukkhaṃ yaṃ dukkhaṃ tad anattā yad anattā taṃ netaṃ mama neso ham asmi na me so attā ti Evam etaṃ yathābhūtaṃ sammappaññāya daṭṭhabbaṃ Saññā aniccā yad aniccaṃ taṃ dukkhaṃ yaṃ dukkhaṃ tad anattā yad anattā taṃ netaṃ mama neso ham asmi na me so attā ti Evam etaṃ yathābhūtaṃ sammappaññāya daṭṭhabbaṃ Saṅkhārā aniccā yad aniccaṃ taṃ dukkhaṃ yaṃ dukkhaṃ tad anattā yad anattā taṃ netaṃ mama neso ham asmi na me so attā ti Evam etaṃ yathābhūtaṃ sammappaññāya daṭṭhabbaṃ Viññāṇaṃ aniccaṃ yad aniccaṃ taṃ dukkhaṃ yaṃ dukkhaṃ tad anattā yad anattā taṃ netaṃ mama neso ham asmi na me so attā ti Evam etaṃ yathābhūtaṃ sammappaññāya daṭṭhabbaṃ",
+   "origen": "revisión final",
+   "modelo": "SN III 84, párrafo 3",
+   "nota": "Los párrafos 4-7 son los cuatro khandhas restantes.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN III 112:18:39",
+    "SN III 112:18:43"
+   ],
+   "impreso": "so° °kiṃ",
+   "texto": "so āvuso Yamaka bhikkhu arahaṃ khīṇāsavo so kāyassa bhedā param maraṇā kiṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 143:13:32"
+   ],
+   "impreso": "aññataro°",
+   "texto": "aññataro bhikkhu yena Bhagavā tenupasaṅkami upasaṅkamitvā Bhagavantam abhivādetvā ekam antaṃ",
+   "origen": "revisión final",
+   "modelo": "SN III 73 (Feer la imprime entera)",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN III 180:1:4"
+   ],
+   "impreso": "°parimuccati",
+   "texto": "parimuccati jātiyā jarāmaraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi parimuccati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 226:8:35"
+   ],
+   "impreso": "°yāva",
+   "texto": "evam paññāya mattaso nijjhānaṃ khamanti ayaṃ vuccati dhammānusārī okkanto sammattaniyāmaṃ sappurisabhūmim okkanto vītivatto puthujjanabhūmiṃ abhabbo taṃ kammaṃ kātum yaṃ kammaṃ katvā nirayaṃ vā tiracchānayoniṃ vā pettivisayaṃ vā uppajjeyya abhabbo ca tāva kālaṃ kātuṃ yāva",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 240:24:4",
+    "SN III 240:24:14"
+   ],
+   "impreso": "Sāvatthi° °opapātikā",
+   "texto": "Sāvatthi Catasso imā bhikkhave nāgayoniyo Katamā catasso Aṇḍajā nāgā jalābujā nāgā saṃsedajā nāgā opapātikā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN III 241:10:7",
+    "SN III 241:10:16"
+   ],
+   "impreso": "samayaṃ° Sāvatthiyaṃ°",
+   "texto": "samayaṃ bhagavā sāvatthiyaṃ viharati jetavane anāthapiṇḍikassa",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN III 260:8:18",
+    "SN III 260:8:24"
+   ],
+   "impreso": "hetu° °param",
+   "texto": "hetu ayam paccayo yānimāni anekavihitāni diṭṭhigatāni loke uppajjanti Sassato loko ti vā Asassato loko ti vā pe Neva hoti na na hoti tathāgato param",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN III 271:2:19"
+   ],
+   "impreso": "°samāpattikusalo",
+   "texto": "samādhismiṃ samāpattikusalo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN III 271:20:20"
+   ],
+   "impreso": "°samādhismiṃ",
+   "texto": "Idha pana bhikkhave ekacco jhāyī samādhismiṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 1:25:21",
+    "SN IV 1:25:30"
+   ],
+   "impreso": "aniccam° °sammappaññāya",
+   "texto": "aniccam taṃ dukkhaṃ yaṃ dukkham tad anattā yad anattā taṃ Netam mama neso ham asmi na meso attāti Evam etaṃ yathābhūtaṃ sammappaññāya",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 2:2:23",
+    "SN IV 2:2:37"
+   ],
+   "impreso": "sotasmimpi° ghānasmimpi°",
+   "texto": "sotasmimpi nibbindati ghānasmimpi nibbindati",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 2:3:8"
+   ],
+   "impreso": "pi°",
+   "texto": "pi nibbindati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 2:3:23"
+   ],
+   "impreso": "pi°",
+   "texto": "pi nibbindati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 3:9:24"
+   ],
+   "impreso": "pi°",
+   "texto": "pi nibbindati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 3:9:39"
+   ],
+   "impreso": "pi°",
+   "texto": "pi nibbindati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 3:9:52"
+   ],
+   "impreso": "pi°",
+   "texto": "pi nibbindati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 3:10:13"
+   ],
+   "impreso": "pi°",
+   "texto": "pi nibbindati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 18:5:0"
+   ],
+   "impreso": "°bhabbo",
+   "texto": "parijānaṃ virājayaṃ pajahaṃ bhabbo",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 18:6:0"
+   ],
+   "impreso": "°bhabbo",
+   "texto": "parijānaṃ virājayaṃ pajahaṃ bhabbo",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 18:7:0"
+   ],
+   "impreso": "°bhabbo",
+   "texto": "parijānaṃ virājayaṃ pajahaṃ bhabbo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 20:17:5",
+    "SN IV 20:17:16"
+   ],
+   "impreso": "vedayitaṃ° °tasmim",
+   "texto": "vedayitaṃ sukhaṃ vā dukkhaṃ vā adukkham asukhaṃ vā tam pi ādittaṃ Kena ādittam Rāgagginā dosagginā mohagginā ādittaṃ jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi ādittanti vadāmi Evam passam bhikkhave sutavā ariyasāvako cakkhusmim pi nibbindati rūpesu pi nibbindati cakkhuviññāṇe pi nibbindati cakkhusamphasse pi nibbindati yam pidam cakkhusamphassapaccayā uppajjati vedayitaṃ sukham vā dukkhaṃ vā adukkham asukham vā tasmim",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 21:13:28",
+    "SN IV 21:13:36"
+   ],
+   "impreso": "jarāya° °upāyāsehi",
+   "texto": "jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 21:20:36",
+    "SN IV 21:20:44"
+   ],
+   "impreso": "jarāya° °upāyāsehi",
+   "texto": "jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 22:19:51",
+    "SN IV 22:20:0"
+   ],
+   "impreso": "rasesu° °rasato",
+   "texto": "rasesu na maññati, rasato",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 24:9:40"
+   ],
+   "impreso": "°Tam",
+   "texto": "manosamphassapaccayā uppajjati vedayitaṃ sukhaṃ vā dukkhaṃ vā adukkhamasukhaṃ vā Tam",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 32:16:2",
+    "SN IV 32:16:10"
+   ],
+   "impreso": "Kathaṃ° °anusayā",
+   "texto": "Kathaṃ nu kho bhante jānato katham passato anusayā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 32:16:41"
+   ],
+   "impreso": "°anusayā",
+   "texto": "Kathaṃ nu kho bhante jānato katham passato anusayā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 34:22:43",
+    "SN IV 34:23:0"
+   ],
+   "impreso": "vedayitaṃ° °niccaṃ",
+   "texto": "vedayitaṃ sukhaṃ vā dukkhaṃ vā adukkham asukhaṃ vā tam pi niccaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 39:3:10"
+   ],
+   "impreso": "sotaṃ°",
+   "texto": "sotaṃ atthi saddā atthi sotaviññāṇaṃ atthi sotaviññāṇaviññātabbā dhammā atthi tattha māro vā mārapaññatti vā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 39:3:23"
+   ],
+   "impreso": "ghānam°",
+   "texto": "ghānam atthi gandhā atthi ghānaviññāṇaṃ atthi ghānaviññāṇaviññātabbā dhammā atthi tattha māro vā mārapaññatti vā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 43:35:2",
+    "SN IV 43:35:9"
+   ],
+   "impreso": "Manam° °esevanto",
+   "texto": "Manam etam mama eso ham asmi eso me attāti samanupassasī ti No hetam bhante Sādhu bhikkhu ettha ca te bhikkhu Mano netaṃ mama neso ham asmi na me so attāti evam etaṃ yathābhūtaṃ sammappaññāya sudiṭṭhaṃ bhavissati esevanto",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 79:5:13"
+   ],
+   "impreso": "Kāyindriya°",
+   "texto": "Kāyindriyaṃ saṃvutassa bhikkhave viharato cittaṃ na vyāsiñcati kāyaviññeyyesu phoṭṭhabbesu Tassa avyāsittacittassa pāmujjaṃ jāyati pamuditassa pīti jāyati pītimanassa kāyo passambhati passaddhakāyo sukhaṃ vediyati sukhino cittaṃ samādhiyati samāhite citte dhammā pātubhavanti dhammānam pātubhāvā appamādavihārī tveva saṅkhaṃ gacchati",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 92:28:0",
+    "SN IV 92:28:7"
+   ],
+   "impreso": "iṭṭhā° °rajanīyā",
+   "texto": "iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 92:33:30",
+    "SN IV 92:33:37"
+   ],
+   "impreso": "iṭṭhā° °rajanīyā",
+   "texto": "iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 102:10:27",
+    "SN IV 102:10:35"
+   ],
+   "impreso": "Sota° Ghāna°",
+   "texto": "Sotaviññeyyā saddā iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati tassa tam abhinandato abhivadato ajjhosāya tiṭṭhato tannissitaṃ viññāṇaṃ hoti tadupādānaṃ Saupādāno devānam inda bhikkhu no parinibbāyati Santi kho devānam inda ghānaviññeyyā gandhā iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati tassa tam abhinandato abhivadato ajjhosāya tiṭṭhato tannissitaṃ viññāṇaṃ hoti tadupādānaṃ Saupādāno devānam inda bhikkhu no parinibbāyati Santi kho devānam inda",
+   "origen": "revisión final",
+   "modelo": "SN IV 102, párrafo 4",
+   "nota": "Cada «°» abrevia el párrafo 4 entero con otro sentido.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 102:10:58"
+   ],
+   "impreso": "rasā°",
+   "texto": "rasā iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati tassa tam abhinandato abhivadato ajjhosāya tiṭṭhato tannissitaṃ viññāṇaṃ hoti tadupādānaṃ Saupādāno devānam inda bhikkhu no parinibbāyati Santi kho devānam inda",
+   "origen": "revisión final",
+   "modelo": "SN IV 102, párrafo 4",
+   "nota": "Corrige el desarrollo aceptado antes, que se detenía en «rajanīyā». La sílaba impresa «gha» que sigue no se toca.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 102:10:72"
+   ],
+   "impreso": "Kāya°",
+   "texto": "Kāyaviññeyyā phoṭṭhabbā iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati tassa tam abhinandato abhivadato ajjhosāya tiṭṭhato tannissitaṃ viññāṇaṃ hoti tadupādānaṃ Saupādāno devānam inda bhikkhu no parinibbāyati",
+   "origen": "revisión final",
+   "modelo": "SN IV 102, párrafo 4",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 102:11:45",
+    "SN IV 102:12:0"
+   ],
+   "impreso": "iṭṭhā° °rajanīyā",
+   "texto": "iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 102:25:37",
+    "SN IV 102:25:44"
+   ],
+   "impreso": "iṭṭhā° °rajanīyā",
+   "texto": "iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 107:18:13",
+    "SN IV 107:18:17"
+   ],
+   "impreso": "pi° °nibbindati",
+   "texto": "pi nibbindati rasesu pi nibbindati jivhāviññāṇe pi nibbindati jivhāsamphasse pi nibbindati yam pidam jivhāsamphassapaccayā uppajjati vedanāgataṃ saññāgataṃ saṅkhāragataṃ viññāṇagataṃ tasmim pi nibbindati",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 108:20:10",
+    "SN IV 108:20:21"
+   ],
+   "impreso": "bhikkhave° °ime",
+   "texto": "bhikkhave cakkhuviññeyyā rūpā iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā ime",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 109:14:43",
+    "SN IV 109:15:0"
+   ],
+   "impreso": "iṭṭhā° °saupādāno",
+   "texto": "iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati tassa tam abhinandato abhivadato ajjhosāya tiṭṭhato tannissitaṃ viññāṇaṃ hoti tadupādānaṃ Saupādāno",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 109:18:45",
+    "SN IV 109:19:0"
+   ],
+   "impreso": "iṭṭhā° °anupādāno",
+   "texto": "iṭṭhā kantā manāpā piyarūpā kāmupasaṃhitā rajanīyā Tañce bhikkhu nābhinandati nābhivadati na ajjhosāya tiṭṭhati tassa tam anabhinandato anabhivadato anajjhosāya tiṭṭhato na taṃ nissitaṃ viññāṇaṃ hoti na tadupādānam Anupādāno",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 116:24:38"
+   ],
+   "impreso": "rūpā°",
+   "texto": "rūpā, iṭṭhā kantā manāpā piyarūpā kāmūpasaṃhitā rajanīyā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 116:27:40"
+   ],
+   "impreso": "rūpā°",
+   "texto": "rūpā, iṭṭhā kantā manāpā piyarūpā kāmūpasaṃhitā rajanīyā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 125:23:30",
+    "SN IV 125:23:37"
+   ],
+   "impreso": "jivhā° kāya°",
+   "texto": "jivhāviññeyyā rasā manoramā pi amanoramā pi tyāssa phussaphussa cittaṃ na pariyādāya tiṭṭhanti cetaso apariyādānā āraddhaṃ hoti viriyam asallīnaṃ upaṭṭhitā sati asammuṭṭhā passaddho kāyo asāraddho samāhitaṃ cittam ekaggaṃ Imaṃ khvāham bhikkhave appamādaphalaṃ sampassamāno tesam bhikkhūnaṃ chasu phassāyatanesu appamādena karaṇīyanti vadāmi Santi bhikkhave kāyaviññeyyā phoṭṭhabbā manoramā pi amanoramā pi tyāssa phussaphussa cittaṃ na pariyādāya tiṭṭhanti cetaso apariyādānā āraddhaṃ hoti viriyam asallīnaṃ upaṭṭhitā sati asammuṭṭhā passaddho kāyo asāraddho samāhitaṃ cittam ekaggaṃ Imaṃ khvāham bhikkhave appamādaphalaṃ sampassamāno tesam bhikkhūnaṃ chasu phassāyatanesu appamādena karaṇīyanti vadāmi",
+   "origen": "revisión final",
+   "modelo": "SN IV 125, párrafo 6",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 146:16:0"
+   ],
+   "impreso": "samphasso°",
+   "texto": "samphasso dukkho tatra te chando pahātabbo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 146:17:8"
+   ],
+   "impreso": "vedayitaṃ°",
+   "texto": "vedayitaṃ sukhaṃ vā dukkhaṃ vā adukkhamasukhaṃ vā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 159:12:38",
+    "SN IV 159:12:45"
+   ],
+   "impreso": "iṭṭhā° °rajanīyā",
+   "texto": "iṭṭhā kantā manāpā piyarūpā kāmūpasaṃhitā rajanīyā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 159:23:45",
+    "SN IV 159:24:0"
+   ],
+   "impreso": "kantā° °rajanīyā",
+   "texto": "kantā manāpā piyarūpā kāmūpasaṃhitā rajanīyā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 166:21:0",
+    "SN IV 166:21:12"
+   ],
+   "impreso": "upasaṅkamitvā° °vītisāretvā",
+   "texto": "upasaṅkamitvā āyasmatā Ānandena saddhim sammodi sammodanīyaṃ katham sārāṇīyaṃ vītisāretvā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 172:8:0",
+    "SN IV 172:8:12"
+   ],
+   "impreso": "pādesusati° °manosamphassapaccayā",
+   "texto": "pādesu sati abhikkamapaṭikkamo paññāyati pabbesu sati sammiñjanapasāraṇam paññāyati kucchismiṃ sati jighacchā pipāsā paññāyati Evam eva kho bhikkhave cakkhusmiṃ sati cakkhusamphassapaccayā uppajjati ajjhattam sukhaṃ dukkham pe jivhāya sati jivhāsamphassapaccayā uppajjati ajjhattaṃ sukhaṃ dukkham pa manasmiṃ sati manosamphassapaccayā uppajjati ajjhattaṃ sukhaṃ dukkhaṃ Hatthesu bhikkhave asati ādānanikkhepanaṃ na paññāyati pādesu asati abhikkamapaṭikkamo na paññāyati pabbesu asati sammiñjanapasāraṇaṃ na paññāyati kucchismim asati jighacchā pipāsā na paññāyati Evam eva kho bhikkhave cakkhusmim asati cakkhusamphassapaccayā nuppajjati ajjhattaṃ sukhaṃ dukkhaṃ vā pe jivhāya asati jivhāsamphassapaccayā nuppajjati pa Manasmim asati manosamphassapaccayā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 192:17:22",
+    "SN IV 192:17:34"
+   ],
+   "impreso": "asantuṭṭho° °hotīti",
+   "texto": "asantuṭṭho tassa bhikkhussa pañhavyākaraṇena yenaññataro bhikkhu tenupasaṅkami upasaṅkamitvā tam bhikkhum etad avoca Kittāvatā nu kho āvuso bhikkhuno dassanaṃ suvisuddhaṃ hotīti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 214:26:12",
+    "SN IV 214:26:26"
+   ],
+   "impreso": "jhāyeyya° °sītībhavissantīti",
+   "texto": "jhāyeyya tasseva telassa ca vaṭṭiyā ca pariyādānā anāhāro nibbāyeyya Evam eva kho bhikkhave bhikkhu kāyapariyantikaṃ vedanaṃ vediyamāno Kāyapariyantikaṃ vedanaṃ vediyāmīti pajānāti Jīvitapariyantikaṃ vedanaṃ vediyamāno Jīvitapariyantikaṃ vedanaṃ vediyāmīti pajānāti kāyassa bhedā uddhaṃ jīvitapariyādānā Idheva sabbavedayitāni anabhinanditāni sītibhavissantīti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 245:21:4"
+   ],
+   "impreso": "Manāpā°",
+   "texto": "Manāpā",
+   "origen": "revisión final",
+   "modelo": "—",
+   "nota": "No es abreviatura: está en una lista de títulos (uddāna), y «amanāpā» sigue impreso.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 359:6:5"
+   ],
+   "impreso": "IX°",
+   "texto": "IX",
+   "origen": "revisión final",
+   "modelo": "—",
+   "nota": "No es abreviatura: es el número del libro en un título («BOOK IX°»).",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 370:28:34"
+   ],
+   "impreso": "amatagāmiñca°",
+   "texto": "amatagāmiñca maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 370:32:35"
+   ],
+   "impreso": "paṇītagāmiñca°",
+   "texto": "paṇītagāmiñca maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 370:36:33"
+   ],
+   "impreso": "sivagāmiñca°",
+   "texto": "sivagāmiñca maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 371:4:34"
+   ],
+   "impreso": "khemagāmiñca°",
+   "texto": "khemagāmiñca maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 371:17:36"
+   ],
+   "impreso": "abbhutagāmiñca°",
+   "texto": "abbhutagāmiñca maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 371:21:36"
+   ],
+   "impreso": "anītikagāmiñca°",
+   "texto": "anītikagāmiñca maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 371:30:36"
+   ],
+   "impreso": "nibbānagāmiñca°",
+   "texto": "nibbānagāmiñca maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 371:39:35"
+   ],
+   "impreso": "virāgagāmiñca°",
+   "texto": "virāgagāmiñca maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN IV 377:6:40"
+   ],
+   "impreso": "hoti°",
+   "texto": "hoti tathāgato paraṃ maraṇātipi na upeti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 2:2:14"
+   ],
+   "impreso": "pa°",
+   "texto": "pahoti;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 15:18:28",
+    "SN V 15:18:40"
+   ],
+   "impreso": "parisuddhā° °uppajjanti",
+   "texto": "parisuddhā pariodātā anaṅgaṇā vigatupakkilesā anuppannā uppajjanti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 15:22:0",
+    "SN V 15:22:8"
+   ],
+   "impreso": "parisuddhā° °uppajjanti",
+   "texto": "parisuddhā pariyodātā anaṅgaṇā vigatūpakkilesā anuppannā uppajjanti, nāññatra tathāgatassa pātubhāvā arahato sammāsambuddhassāti. chaṭṭhaṃ. 7. dutiyaparisuddhasuttaṃ sāvatthinidānaṃ. aṭṭhime, bhikkhave, dhammā parisuddhā pariyodātā anaṅgaṇā vigatūpakkilesā anuppannā uppajjanti,",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 18:15:3",
+    "SN V 18:15:11",
+    "SN V 18:15:19",
+    "SN V 18:15:27"
+   ],
+   "impreso": "Katame° °kusalā dhammā° °Sammādiṭṭhi",
+   "texto": "Katame ca bhikkhave kusalā dhammā seyyathīdaṃ Sammādiṭṭhi",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 18:16:14",
+    "SN V 18:16:19"
+   ],
+   "impreso": "Ime° °kusalā",
+   "texto": "Ime vuccanti bhikkhave kusalā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 21:15:13",
+    "SN V 21:15:23",
+    "SN V 21:15:30",
+    "SN V 21:15:37"
+   ],
+   "impreso": "°kammanto °ājīvo °āyāmo °sati",
+   "texto": "sammākammanto sammāājīvo sammāvāyāmo sammāsati",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 27:14:22",
+    "SN V 27:14:31"
+   ],
+   "impreso": "bhikkhū° °etad",
+   "texto": "bhikkhū yena Bhagavā tenupasaṅkamiṃsu upasaṅkamitvā Bhagavantam abhivādetvā ekam antaṃ nisīdiṃsu ekam antaṃ nisinnā kho te bhikkhū Bhagavantam etad",
+   "origen": "revisión final",
+   "modelo": "SN V 224 (Feer la imprime entera)",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 27:23:39",
+    "SN V 27:23:45"
+   ],
+   "impreso": "añña° parib°",
+   "texto": "aññatitthiyānam paribbājakānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 28:4:29",
+    "SN V 28:4:35"
+   ],
+   "impreso": "añña° parib°",
+   "texto": "aññatitthiyānam paribbājakānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 28:11:0",
+    "SN V 28:11:6"
+   ],
+   "impreso": "añña° parib°",
+   "texto": "aññatitthiyānam paribbājakānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 28:15:3"
+   ],
+   "impreso": "°anusayasamugghāṭanatthaṃ",
+   "texto": "Sace vo bhikkhave aññatitthiyā paribbājakā evam puccheyyuṃ Kim atthi yam āvuso samaṇe Gotame brahmacariyaṃ vussatī ti evam puṭṭhā tumhe bhikkhave tesam aññatitthiyānam paribbājakānam evam vyākareyyātha anusayasamugghāṭanatthaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 28:19:3"
+   ],
+   "impreso": "°addhānapariññatthaṃ",
+   "texto": "Sace vo bhikkhave aññatitthiyā paribbājakā evam puccheyyuṃ Kim atthi yam āvuso samaṇe Gotame brahmacariyaṃ vussatī ti evam puṭṭhā tumhe bhikkhave tesam aññatitthiyānam paribbājakānam evam vyākareyyātha addhānapariññatthaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 28:23:3"
+   ],
+   "impreso": "°āsavānaṃ",
+   "texto": "Sace vo bhikkhave aññatitthiyā paribbājakā evam puccheyyuṃ Kim atthi yam āvuso samaṇe Gotame brahmacariyaṃ vussatī ti evam puṭṭhā tumhe bhikkhave tesam aññatitthiyānam paribbājakānam evam vyākareyyātha āsavānaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 28:27:3"
+   ],
+   "impreso": "°vijjāvimuttiphalasacchikiriyatthaṃ",
+   "texto": "Sace vo bhikkhave aññatitthiyā paribbājakā evam puccheyyuṃ Kim atthi yam āvuso samaṇe Gotame brahmacariyaṃ vussatī ti evam puṭṭhā tumhe bhikkhave tesam aññatitthiyānam paribbājakānam evam vyākareyyātha vijjāvimuttiphalasacchikiriyatthaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 28:31:3"
+   ],
+   "impreso": "°ñāṇadassanatthaṃ",
+   "texto": "Sace vo bhikkhave aññatitthiyā paribbājakā evam puccheyyuṃ Kim atthi yam āvuso samaṇe Gotame brahmacariyaṃ vussatī ti evam puṭṭhā tumhe bhikkhave tesam aññatitthiyānam paribbājakānam evam vyākareyyātha ñāṇadassanatthaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 29:6:0",
+    "SN V 29:6:6"
+   ],
+   "impreso": "añña° pari°",
+   "texto": "aññatitthiyānam paribbājakānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 29:11:6",
+    "SN V 29:11:12"
+   ],
+   "impreso": "añña° parib°",
+   "texto": "aññatitthiyānam paribbājakānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 30:5:42",
+    "SN V 30:5:45"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 30:7:42",
+    "SN V 30:7:45"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 30:11:33",
+    "SN V 30:11:41"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 30:13:47"
+   ],
+   "impreso": "a°",
+   "texto": "ariyam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 30:26:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Suriyassa bhikkhave udayato etam pubbaṅgamam etam pubbanimittaṃ yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 30:29:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Suriyassa bhikkhave udayato etam pubbaṅgamam etam pubbanimittaṃ yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 30:32:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Suriyassa bhikkhave udayato etam pubbaṅgamam etam pubbanimittaṃ yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 30:35:3"
+   ],
+   "impreso": "°yad",
+   "texto": "etam pubbaṅgamam etam pubbanimittam yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 31:9:48"
+   ],
+   "impreso": "a°",
+   "texto": "ariyam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 31:12:8",
+    "SN V 31:12:11"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 31:15:27",
+    "SN V 31:15:35"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "viveka-nissitam virāganissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 31:18:5",
+    "SN V 31:18:8"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam atthaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 31:22:23"
+   ],
+   "impreso": "udayato°",
+   "texto": "udayato etam pubbaṅgamam etam pubbanimittaṃ yad idam aruṇuggaṃ evam eva kho bhikkhave bhikkhuno ariyassa aṭṭhaṅgikassa maggassa uppādāya etam pubbaṅgamam etam pubbanimittam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 31:24:22"
+   ],
+   "impreso": "bhikkhave°",
+   "texto": "bhikkhave bhikkhuno pāṭikaṅkhaṃ ariyam aṭṭhaṅgikam bhāvessati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 31:28:37",
+    "SN V 31:28:43"
+   ],
+   "impreso": "rāga° dosa°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 31:30:42",
+    "SN V 31:30:45"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 32:3:3"
+   ],
+   "impreso": "°yad",
+   "texto": "ca Attasampadā Diṭṭhi ca Appamādo ca Yoniso bhavati sattamaṃ EKADHAMMAPEYYĀLO I. Sāvatthinidānam I. VIVEKANISSITAM. Kalyāṇamittam. Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo Yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 32:6:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Suriyassa bhikkhave udayato etam pubbaṅgamam etam pubbanimittaṃ yad idam aruṇuggaṃ evam eva kho bhikkhave bhikkhuno ariyassa aṭṭhaṅgikassa maggassa uppādāya etam pubbaṅgamam etam pubbanimittaṃ yad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 32:9:3"
+   ],
+   "impreso": "°yad",
+   "texto": "ca Appamādo ca Yoniso bhavati sattamaṃ EKADHAMMAPEYYĀLO I. Sāvatthinidānam I. VIVEKANISSITAM. Kalyāṇamittam. Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo Yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 32:12:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Suriyassa bhikkhave udayato etam pubbaṅgamam etam pubbanimittaṃ yad idam aruṇuggaṃ evam eva kho bhikkhave bhikkhuno ariyassa aṭṭhaṅgikassa maggassa uppādāya etam pubbaṅgamam etam pubbanimittaṃ yad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 32:15:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Suriyassa bhikkhave udayato etam pubbaṅgamaṃ etam pubbanimittaṃ yad idam aruṇuggam evam eva kho bhikkhave bhikkhuno ariyassa aṭṭhaṅgikassa maggassa uppādāya etam pubbaṅgamam etam pubbanimittaṃ yad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 32:20:37",
+    "SN V 32:21:0"
+   ],
+   "impreso": "rāgavinaya° dosavinaya°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 32:23:15",
+    "SN V 32:23:18"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ maggaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:2:37",
+    "SN V 33:2:40"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:4:8",
+    "SN V 33:4:11"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:4:29",
+    "SN V 33:4:32"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:7:38",
+    "SN V 33:7:46"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:9:51"
+   ],
+   "impreso": "a°",
+   "texto": "ariyam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:18:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa uppādāya Katamo ca ekadhammo yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:21:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa uppādāya Katamo ca ekadhammo yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:24:3"
+   ],
+   "impreso": "°yad",
+   "texto": "ca Appamādo ca Yoniso bhavati sattamaṃ EKADHAMMAPEYYĀLO I. Sāvatthinidānam I. VIVEKANISSITAM. Kalyāṇamittam. Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo Yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:27:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa uppādāya Katamo ca ekadhammo yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:30:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa uppādāya Katamo ca ekadhammo yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 33:33:0",
+    "SN V 33:33:3"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:4:22",
+    "SN V 34:4:30"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:7:0",
+    "SN V 34:7:3"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:16:22",
+    "SN V 34:16:33"
+   ],
+   "impreso": "bhikkhave° °maggam",
+   "texto": "bhikkhave bhikkhuno paṭikaṅkhaṃ ariyam aṭṭhaṅgikam maggam bhāvessati ariyam aṭṭhaṅgikam maggam bahulīkarissati Kathañ ca bhikkhave bhikkhu kalyāṇamitto ariyam aṭṭhaṅgikam maggam bhāveti ariyam aṭṭhaṅgikam maggam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:20:37",
+    "SN V 34:20:43"
+   ],
+   "impreso": "rāga° dosa°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:22:44",
+    "SN V 34:22:47"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:25:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo yad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:28:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo yad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:31:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo yad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 34:34:3"
+   ],
+   "impreso": "°yad",
+   "texto": "ca Appamādo ca Yoniso bhavati sattamaṃ EKADHAMMAPEYYĀLO I. Sāvatthinidānam I. VIVEKANISSITAM. Kalyāṇamittam. Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo Yad",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:3:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo yad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:6:3"
+   ],
+   "impreso": "°yad",
+   "texto": "Ekadhammo bhikkhave bahupakāro ariyassa aṭṭhaṅgikassa maggassa uppādāya Katamo ekadhammo yad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:7:33"
+   ],
+   "impreso": "bhikkhave°",
+   "texto": "bhikkhave bhikkhuno pāṭikaṅkhaṃ ariyaṃ aṭṭhaṅgikaṃ maggaṃ bhāvessati ariyaṃ aṭṭhaṅgikaṃ maggaṃ bahulīkarissati",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:8:0"
+   ],
+   "impreso": "°maggam",
+   "texto": "ariyam aṭṭhaṅgikam maggam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:10:43"
+   ],
+   "impreso": "dosa°",
+   "texto": "dosavinayapariyosānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:22:3"
+   ],
+   "impreso": "VIVEKANISSITAṂ°",
+   "texto": "vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:27:23",
+    "SN V 35:27:26"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyo aṭṭhaṅgiko",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:30:5",
+    "SN V 35:30:8"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:30:29",
+    "SN V 35:30:32"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:31:50"
+   ],
+   "impreso": "a°",
+   "texto": "ariyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 35:32:15",
+    "SN V 35:32:18"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:2:43"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:4:27",
+    "SN V 36:4:30"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:4:48"
+   ],
+   "impreso": "a°",
+   "texto": "ariyam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:9:0"
+   ],
+   "impreso": "samanupassāmi°",
+   "texto": "samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:9:19"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:13:3"
+   ],
+   "impreso": "°yathayidaṃ",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:16:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:19:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:22:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:25:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:27:49"
+   ],
+   "impreso": "a°",
+   "texto": "ariyam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:29:0",
+    "SN V 36:29:3"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:29:21",
+    "SN V 36:29:24"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:32:27",
+    "SN V 36:32:35"
+   ],
+   "impreso": "viveka° viraga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:34:25",
+    "SN V 36:34:28"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 36:34:46"
+   ],
+   "impreso": "a°",
+   "texto": "ariyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:5:0"
+   ],
+   "impreso": "samanupassāmi°",
+   "texto": "samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:5:14"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "yathayidam",
+   "origen": "revisión final",
+   "modelo": "—",
+   "nota": "No omite nada más: lo omitido ya está en «samanupassāmi°» y en el «pe» impreso antes.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:12:13",
+    "SN V 37:12:16"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:12:34",
+    "SN V 37:12:37"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:17:0"
+   ],
+   "impreso": "samanupassāmi°",
+   "texto": "samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:17:16"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "yathayidam",
+   "origen": "revisión final",
+   "modelo": "—",
+   "nota": "Igual que el caso anterior.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:20:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:23:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:26:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:28:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:31:3"
+   ],
+   "impreso": "°yathayidam",
+   "texto": "Nāham bhikkhave aññam ekadhammam pi samanupassāmi yena anuppanno vā ariyo aṭṭhaṅgiko maggo uppajjati uppanno vā ariyo aṭṭhaṅgiko maggo bhāvanāpāripūrim gacchati yathayidam",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:33:6"
+   ],
+   "impreso": "pāṭikaṅkhaṃ°",
+   "texto": "pāṭikaṅkhaṃ ariyam aṭṭhaṅgikam maggam bhāvessati ariyam aṭṭhaṅgikam maggam bahulīkarissati",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes",
+   "correccion": "«a° a°» dentro del desarrollo sustituido por «ariyam aṭṭhaṅgikam» (SN V 38)"
+  },
+  {
+   "ocurrencias": [
+    "SN V 37:33:29",
+    "SN V 37:33:32"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:2:0"
+   ],
+   "impreso": "rāgadosa°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:3:5",
+    "SN V 38:3:11"
+   ],
+   "impreso": "rāga° dosa°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:4:43",
+    "SN V 38:4:46"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:5:12",
+    "SN V 38:5:15"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:19:14",
+    "SN V 38:19:17"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:19:36",
+    "SN V 38:19:39"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:23:0",
+    "SN V 38:23:4"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:24:22",
+    "SN V 38:24:30"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:25:49"
+   ],
+   "impreso": "a°",
+   "texto": "ariyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 38:26:16",
+    "SN V 38:26:19"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 39:23:8",
+    "SN V 39:23:11"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 39:23:30",
+    "SN V 39:23:33"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 39:27:31"
+   ],
+   "impreso": "nadī°",
+   "texto": "nadī samuddaninnā samuddapoṇa samuddappabbhārā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 39:30:34"
+   ],
+   "impreso": "nadī°",
+   "texto": "nadī samuddaninnā samuddapoṇa samuddappabhārā Evam eva kho bhikkhave bhikkhu ariyam aṭṭhaṅgikam maggam bhāvento ariyam aṭṭhaṅgikam maggam bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes",
+   "correccion": "«a° a°» dentro del desarrollo sustituido por «ariyam aṭṭhaṅgikam» (SN V 38)"
+  },
+  {
+   "ocurrencias": [
+    "SN V 40:3:32"
+   ],
+   "impreso": "nadī°",
+   "texto": "nadī samuddaninnā samuddapoṇā samuddapabbhārā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 40:6:29"
+   ],
+   "impreso": "nadī°",
+   "texto": "nadī samuddaninnā samuddapoṇā samuddapabbhārā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 40:12:14",
+    "SN V 40:12:23"
+   ],
+   "impreso": "bhikkhu° °nibbānapabbhāro",
+   "texto": "bhikkhu ariyam aṭṭhaṅgikam maggam bhāvento ariyam aṭṭhaṅgikam maggam bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 40:13:18",
+    "SN V 40:13:27",
+    "SN V 40:13:30"
+   ],
+   "impreso": "bhikkhu° a° a°",
+   "texto": "bhikkhu ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 40:26:3",
+    "SN V 40:26:9"
+   ],
+   "impreso": "Idha° °bhikkhu",
+   "texto": "Idha bhikkhave bhikkhu",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 40:27:8",
+    "SN V 40:27:14"
+   ],
+   "impreso": "dosa° mohavinayapariyosānaṃ°",
+   "texto": "dosavinayapariyosānaṃ mohavinayapariyosānaṃ…pe… sammāsamādhiṃ bhāveti rāgavinayapariyosānaṃ dosavinayapariyosānaṃ mohavinayapariyosānaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 41:6:3",
+    "SN V 41:6:9"
+   ],
+   "impreso": "Idha° °bhikkhu",
+   "texto": "Idha bhikkhave bhikkhu",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 41:7:15"
+   ],
+   "impreso": "amatapariyosānaṃ°",
+   "texto": "amatapariyosānaṃ…pe… sammāsamādhiṃ bhāveti amatogadhaṃ amataparāyanaṃ amatapariyosānaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 41:14:3",
+    "SN V 41:14:9"
+   ],
+   "impreso": "Idha° °bhikkhu",
+   "texto": "Idha bhikkhave bhikkhu",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 41:16:34",
+    "SN V 41:16:44"
+   ],
+   "impreso": "bhāvento° °bahulīkaronto",
+   "texto": "bhāvento ariyaṃ aṭṭhaṅgikaṃ maggaṃ bahulīkaronto",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 42:7:37",
+    "SN V 42:7:40"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 42:9:40",
+    "SN V 42:9:43"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 42:16:27",
+    "SN V 42:16:30"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 42:21:37",
+    "SN V 42:22:0"
+   ],
+   "impreso": "rāgavinaya° dosavinaya°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 43:21:37",
+    "SN V 43:21:40"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 45:9:37",
+    "SN V 45:9:40"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 45:11:34",
+    "SN V 45:11:37"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 45:14:11",
+    "SN V 45:14:19"
+   ],
+   "impreso": "virāga° nirodha°",
+   "texto": "virāganissitaṃ nirodhanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:3:40",
+    "SN V 46:3:43"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:5:11",
+    "SN V 46:5:14"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:5:32",
+    "SN V 46:5:35"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:8:38"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:10:22",
+    "SN V 46:10:25"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:10:45",
+    "SN V 46:10:48"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:21:28",
+    "SN V 46:21:31"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:24:0",
+    "SN V 46:24:3"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:24:22",
+    "SN V 46:24:25"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 46:27:40"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 47:2:38",
+    "SN V 47:2:41"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam maggam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 47:2:53"
+   ],
+   "impreso": "a°",
+   "texto": "ariyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 47:15:46"
+   ],
+   "impreso": "a°",
+   "texto": "ariyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 47:23:17",
+    "SN V 47:23:25"
+   ],
+   "impreso": "viveka° viraga°",
+   "texto": "vivekanissitaṃ virāganissitam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 47:26:0"
+   ],
+   "impreso": "aa°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:3:16",
+    "SN V 48:3:19"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:5:18",
+    "SN V 48:5:21"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:5:40",
+    "SN V 48:5:43"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:8:47"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:9:32",
+    "SN V 48:9:40"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitam virāganissitam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:11:8",
+    "SN V 48:11:11"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:11:30",
+    "SN V 48:11:33"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:17:39",
+    "SN V 48:17:42"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:19:39",
+    "SN V 48:19:42"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:20:9",
+    "SN V 48:20:12"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:22:47"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:23:27",
+    "SN V 48:23:35"
+   ],
+   "impreso": "viveva° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:24:47"
+   ],
+   "impreso": "a°",
+   "texto": "ariyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 48:25:16",
+    "SN V 48:25:19"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:9:43"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:23:17",
+    "SN V 49:23:20"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:25:0"
+   ],
+   "impreso": "sammappadhānā°",
+   "texto": "sammappadhānā bhāvanā pāripūriṃ gacchanti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:25:46"
+   ],
+   "impreso": "indriyāni°",
+   "texto": "indriyāni bhāvanā pāripūriṃ gacchanti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:26:9"
+   ],
+   "impreso": "balāni°",
+   "texto": "balāni bhāvanā pāripūriṃ gacchanti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:27:43",
+    "SN V 49:27:46"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam maggam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:28:0",
+    "SN V 49:28:3"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:33:29",
+    "SN V 49:33:37"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 49:34:51"
+   ],
+   "impreso": "a°",
+   "texto": "ariyam aṭṭhaṅgikam maggam bhāvayato",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:1:17",
+    "SN V 50:1:20"
+   ],
+   "impreso": "ā° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:10:8",
+    "SN V 50:10:11"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:10:30",
+    "SN V 50:10:33"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:13:8",
+    "SN V 50:13:11"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:13:30",
+    "SN V 50:13:33"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:17:22",
+    "SN V 50:17:30"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:18:47"
+   ],
+   "impreso": "a°",
+   "texto": "ariyaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:19:16",
+    "SN V 50:19:19"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:26:31",
+    "SN V 50:26:34"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:27:13",
+    "SN V 50:27:16"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:29:38",
+    "SN V 50:29:41"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:30:9",
+    "SN V 50:30:12"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 50:34:30",
+    "SN V 50:34:38"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:2:8",
+    "SN V 51:2:11"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:2:30",
+    "SN V 51:2:33"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:12:20",
+    "SN V 51:12:23"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:12:43",
+    "SN V 51:12:46"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:15:6",
+    "SN V 51:15:9"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:15:29",
+    "SN V 51:15:32"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:19:29",
+    "SN V 51:19:37"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:21:6",
+    "SN V 51:21:9"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 51:21:29",
+    "SN V 51:21:32"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 52:4:0",
+    "SN V 52:4:3"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 52:24:30",
+    "SN V 52:24:33"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 52:29:29",
+    "SN V 52:29:37"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 52:31:4",
+    "SN V 52:31:7"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 52:31:26",
+    "SN V 52:31:29"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 53:19:24"
+   ],
+   "impreso": "a°",
+   "texto": "aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 53:24:51"
+   ],
+   "impreso": "a°",
+   "texto": "ariyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 53:25:16",
+    "SN V 53:25:19"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 53:30:14",
+    "SN V 53:30:17"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 53:30:35",
+    "SN V 53:30:38"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 54:2:38"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 54:4:14",
+    "SN V 54:4:17"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyam aṭṭhaṅgikam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 54:4:35",
+    "SN V 54:4:38"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyaṃ aṭṭhaṅgikaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 54:24:45"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 54:28:6"
+   ],
+   "impreso": "°sammāsamādhim",
+   "texto": "Idha bhikkhave bhikkhu sammādiṭṭhim bhāveti vivekanissitaṃ la sammāsamādhim",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 54:28:29",
+    "SN V 54:28:35"
+   ],
+   "impreso": "rāga° dosa°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānaṃ",
+   "origen": "revisión final",
+   "modelo": "SN V 37 (Feer la imprime entera)",
+   "nota": "Feer imprime a continuación «mohapariyosānaṃ», sin «-vinaya-». Se sigue la fórmula entera de SN V 37.",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN V 54:30:6"
+   ],
+   "impreso": "°sammāsamādhim",
+   "texto": "Idha bhikkhave bhikkhu sammādiṭṭhim bhāveti vivekanissitaṃ la sammāsamādhim",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 55:1:6"
+   ],
+   "impreso": "°sammāsamādhim",
+   "texto": "sammādiṭṭhiṃ bhāveti vivekanissitaṃ…pe… sammāsamādhim",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 55:2:6"
+   ],
+   "impreso": "nibbānapabbhāraṃ°",
+   "texto": "nibbānapabbhāraṃ Imāsaṃ kho bhikkhave tissannam esanānam abhiññāya ayam ariyo aṭṭhaṅgiko maggo bhāvetabbo ti",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 56:10:22",
+    "SN V 56:10:30"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 58:7:0"
+   ],
+   "impreso": "vivekaviraga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 58:8:17",
+    "SN V 58:8:25"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 58:16:24",
+    "SN V 58:16:36"
+   ],
+   "impreso": "rāgavinaya° dosavinaya°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 60:22:42",
+    "SN V 60:22:45"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyo aṭṭhaṅgiko",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 61:23:7",
+    "SN V 61:23:10"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyo aṭṭhaṅgiko",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 61:25:44"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 61:28:47"
+   ],
+   "impreso": "a°",
+   "texto": "ariyo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 62:2:17",
+    "SN V 62:2:20"
+   ],
+   "impreso": "a° a°",
+   "texto": "ariyo aṭṭhaṅgiko",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 62:2:49"
+   ],
+   "impreso": "a°",
+   "texto": "ariyo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 62:5:27",
+    "SN V 62:5:39"
+   ],
+   "impreso": "rāgavinaya° dosavinaya°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 63:24:15"
+   ],
+   "impreso": "virāga°",
+   "texto": "virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 64:5:22",
+    "SN V 64:5:30"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 66:20:32"
+   ],
+   "impreso": "pīti°",
+   "texto": "pītisambojjhaṅgassa",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 66:21:9"
+   ],
+   "impreso": "pīti°",
+   "texto": "pītisambojjhaṅgassa",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 66:26:36",
+    "SN V 66:26:47"
+   ],
+   "impreso": "passaddhi° °ssa",
+   "texto": "passaddhisambojjhaṅgassa",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 66:27:23",
+    "SN V 66:27:34"
+   ],
+   "impreso": "passaddhi° °ssa",
+   "texto": "passaddhisambojjhaṅgassa",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 66:30:36",
+    "SN V 66:30:45"
+   ],
+   "impreso": "samādhi° °ssa",
+   "texto": "samādhisambojjhaṅgassa",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 66:34:14",
+    "SN V 66:34:23"
+   ],
+   "impreso": "samādhi° °ssa",
+   "texto": "samādhisambojjhaṅgassa",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 67:20:6"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhūnam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 67:21:16"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhūnam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 67:22:22"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhūnam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 71:5:9",
+    "SN V 71:5:25",
+    "SN V 71:5:35",
+    "SN V 71:5:43",
+    "SN V 71:5:56"
+   ],
+   "impreso": "dhammavicaya° viriya° pīti° passaddhi° samādhi°",
+   "texto": "dhammavicayasambojjhaṅgo, vīriyasambojjhaṅgo, pītisambojjhaṅgo, passaddhisambojjhaṅgo, samādhisambojjhaṅgo,",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:3:24"
+   ],
+   "impreso": "yena°",
+   "texto": "yena bojjhaṅgena ākaṅkhāmi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:4:16"
+   ],
+   "impreso": "yena°",
+   "texto": "yena bojjhaṅgena ākaṅkhāmi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:6:6"
+   ],
+   "impreso": "hoti°",
+   "texto": "hoti, susamāraddhoti me hoti, tiṭṭhantañca naṃ tiṭṭhatīti pajānāmi. sacepi me cavati, idappaccayā me",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:8:4",
+    "SN V 72:8:25"
+   ],
+   "impreso": "Upekhāsambhojjhaṅgo° °Idappaccayā",
+   "texto": "Upekhāsambhojjhaṅgo iti ce me āvuso hoti Appamāṇo ti me hoti Susamāraddho ti me hoti tiṭṭhantaṃ ca naṃ Tiṭṭhatīti pajānāmi Sa ce pi me cavati Idappaccayā",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:20:0",
+    "SN V 72:20:8"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:21:28",
+    "SN V 72:21:36"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 75:20:41"
+   ],
+   "impreso": "viveka°",
+   "texto": "vivekanissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 75:22:12",
+    "SN V 75:22:20"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 76:4:22",
+    "SN V 76:4:30"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 76:6:5",
+    "SN V 76:6:13"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 78:14:8",
+    "SN V 78:14:16"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 78:15:38",
+    "SN V 78:15:46"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 78:29:15"
+   ],
+   "impreso": "satta°",
+   "texto": "satta bojjhaṅge",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 78:31:28",
+    "SN V 78:31:36"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 79:16:0"
+   ],
+   "impreso": "vivekavirāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 80:27:0",
+    "SN V 80:27:10"
+   ],
+   "impreso": "vuṭṭhito° °Tathā",
+   "texto": "vuṭṭhito yenāyasmā Mahā-Moggalāno tenupasaṅkami upasaṅkamitvā paññatte āsane nisidi Nisajja kho Bhagavā āyasmantam Mahā-Moggalānam etad avoca Kacci te Moggalāna khamanīyam kacci yāpanīyaṃ kacci dukkhā vedanā paṭikkamanti no abhikkamanti paṭikkamo sānaṃ paññāyati no abhikkamo ti Na me bhante khamanīyaṃ na me yāpanīyaṃ bāḷhā me dukkhā vedanā abhikkamanti no paṭikammanti abhikkamo sānam paññāyati no patikkamo ti Sattime Moggalāna bojjhaṅgā mayā sammad akkhātā bhāvitā bahulīkatā abhiññāya sambodhāya nibbānāya saṃvattanti katame satta Satisambojjhaṅgo kho Moggalāna mayā sammad akkhāto bhāvito bahulīkato abhiññāya sambodhāya nibbānāya saṃvattati la Upekhāsambojjhaṅgo kho Moggalāna mayā sammad akkhāto bhāvito bahulīkato abhiññāya sambodhāya nibbānāya saṃvattati Ime kho Moggalāna satta bojjhaṅgā mayā sammad akkhātā bhāvitā bahulīkatā abhiññāya sambodhāya nibbānāya saṃvattantī ti Taggha Bhagava bojjhaṅgā taggha Sugata bojjhaṅgā ti Idam avoca Bhagavā attamano āyasmā Mahā-Moggalāno Bhagavato bhāsitam abhinandi vuṭṭhāhi ca āyasmā Mahā-Moggalāno tamhā ābādhā Tathā",
+   "origen": "revisión final",
+   "modelo": "SN V 79-80 (Gilāna 1, Mahā-Kassapa)",
+   "nota": "Mahā-Kassapa se sustituye por Mahā-Moggalāno. Se conserva el «la» que Feer pone en su propio modelo.",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN V 86:17:0",
+    "SN V 86:17:8"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 86:19:24",
+    "SN V 86:19:32"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 86:24:32",
+    "SN V 86:24:40"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 86:27:10",
+    "SN V 86:27:18"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 87:16:0",
+    "SN V 87:16:8"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 87:17:28",
+    "SN V 87:17:36"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 87:32:0",
+    "SN V 87:32:8"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 88:7:0"
+   ],
+   "impreso": "vivekavirāga°",
+   "texto": "vivekanissitam virāganissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 88:26:19",
+    "SN V 88:26:27"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 90:10:0",
+    "SN V 90:10:11"
+   ],
+   "impreso": "Khīnājati° °itthattāyāti",
+   "texto": "Khīnā jāti vusitam brahmacariyaṃ nāparam itthattāyāti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 90:13:15",
+    "SN V 90:13:21"
+   ],
+   "impreso": "jāti° °itthattāyati",
+   "texto": "jāti vusitam brahmacariyaṃ nāparam itthattāyāti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 90:16:10",
+    "SN V 90:16:16"
+   ],
+   "impreso": "jati° °nāparam",
+   "texto": "jāti vusitam brahmacariyaṃ nāparam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 91:15:0"
+   ],
+   "impreso": "vivekavirāga°",
+   "texto": "vivekanissitam virāganissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 91:31:0",
+    "SN V 91:31:8"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 91:33:18"
+   ],
+   "impreso": "satta°",
+   "texto": "satta bojjhaṅge",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 99:7:0"
+   ],
+   "impreso": "gahapatiratanassa°",
+   "texto": "gahapatiratanassa pātubhāvo hoti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 101:11:16",
+    "SN V 101:11:25"
+   ],
+   "impreso": "bhāveti° °bahulīkaroti",
+   "texto": "bhāveti satta bojjhaṅge bahulīkaroti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 101:14:0"
+   ],
+   "impreso": "vivekavirāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 101:23:34"
+   ],
+   "impreso": "bhāvessati°",
+   "texto": "bhāvessati satta bojjhaṅge",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 101:29:0",
+    "SN V 101:29:6"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 102:7:21"
+   ],
+   "impreso": "bhāvessati°",
+   "texto": "bhāvessati satta bojjhaṅge",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 102:9:8"
+   ],
+   "impreso": "°bahulīkaroti",
+   "texto": "satta bojjhaṅge bahulīkaroti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 102:12:0",
+    "SN V 102:12:6"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 102:14:10"
+   ],
+   "impreso": "bhāveti°",
+   "texto": "bhāveti sattabojjhaṅge",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 104:28:10"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhave",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 104:30:41"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhave",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 105:1:10"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhave",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 105:3:37"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhave",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 109:15:7"
+   ],
+   "impreso": "°anusāsaniyā",
+   "texto": "Etha tumhe bhikkhave pañca nīvaraṇe pahāya cetaso upakkilese paññāya dubbalīkaraṇe sattabojjhaṅge yathābhūtam bhāvethāti Mayam pi kho āvuso sāvakānam evaṃ dhammaṃ desema Etha tumhe āvuso pañca nīvaraṇe pahāya cetaso upakkilese paññāya dubbalīkaraṇe satta bojjhaṅge yathābhūtam bhāvethāti Idha no āvuso ko viseso ko adhippāyo kiṃ nānākaraṇaṃ samaṇassa vā Gotamassa amhākaṃ vā yadidam dhammadesanāya vā dhammadesanam anusāsaniyā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 114:26:31"
+   ],
+   "impreso": "pakkhipeyya°",
+   "texto": "pakkhipeyya",
+   "origen": "revisión final",
+   "modelo": "—",
+   "nota": "No es abreviatura: la frase sigue entera («allāni ca kaṭṭhāni pakkhipeyya»).",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 118:26:24",
+    "SN V 118:26:43"
+   ],
+   "impreso": "upekhācetovimutti° °kim",
+   "texto": "upekkhācetovimutti, kiṅgatikā hoti, kiṃparamā kimphalā kim",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 119:5:12",
+    "SN V 119:5:20"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 119:24:19",
+    "SN V 119:24:27"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 120:7:19",
+    "SN V 120:7:27"
+   ],
+   "impreso": "viveka° virāgā°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 120:21:16",
+    "SN V 120:21:24"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 120:23:12",
+    "SN V 120:23:20"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 122:26:24",
+    "SN V 122:26:28"
+   ],
+   "impreso": "pi° °na",
+   "texto": "pi tasmiṃ samaye yathābhūtaṃ na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 122:27:32",
+    "SN V 122:27:36"
+   ],
+   "impreso": "pi° °na",
+   "texto": "pi tasmiṃ samaye yathābhūtaṃ na jānāti na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 123:6:37",
+    "SN V 123:6:41"
+   ],
+   "impreso": "pi° °na",
+   "texto": "pi tasmiṃ samaye yathābhūtaṃ na jānāti na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 123:12:36",
+    "SN V 123:12:40"
+   ],
+   "impreso": "pi° °na",
+   "texto": "pi tasmiṃ samaye na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 123:13:47",
+    "SN V 123:13:51"
+   ],
+   "impreso": "pi° °na",
+   "texto": "pi tasmiṃ samaye yathābhūtaṃ na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 123:21:34",
+    "SN V 123:21:46"
+   ],
+   "impreso": "nissaraṇam° °nappajānāti",
+   "texto": "nissaraṇaṃ yathābhūtaṃ nappajānāti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 123:22:19",
+    "SN V 123:22:23"
+   ],
+   "impreso": "pi° °na",
+   "texto": "pi tasmiṃ samaye na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 123:23:22",
+    "SN V 123:23:26"
+   ],
+   "impreso": "pi° °na",
+   "texto": "pi tasmiṃ samaye yathābhūtaṃ na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 124:28:9",
+    "SN V 124:28:13"
+   ],
+   "impreso": "ca° °yasmiṃ",
+   "texto": "ca param brāhmaṇa yasmiṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 124:29:7",
+    "SN V 124:29:19"
+   ],
+   "impreso": "viharati° °sajjhāyakatā",
+   "texto": "viharati na byāpādaparetena uppannassa ca byāpādassa nissaraṇaṃ yathābhūtam pajānāti attattham pi tasmiṃ samaye yathābhūtam jānāti passati parattham pi tasmiṃ samaye yathābhūtam jānāti passati ubhayattam pi tasmiṃ samaye yathābhūtam jānāti passati dīgharattam asajjhāyakatā pi mantā paṭibhanti pageva sajjhāyakatā",
+   "origen": "fórmula impresa entera por Feer",
+   "correccion": "el programa copió la fórmula de kāmarāga (párrafo 10); este párrafo 11 es de byāpāda"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:2:26",
+    "SN V 125:2:42"
+   ],
+   "impreso": "viharati° °pageva",
+   "texto": "viharati na byāpādaparetena uppannassa ca byāpādassa nissaraṇaṃ yathābhūtam pajānāti attattham pi tasmiṃ samaye yathābhūtam jānāti passati parattham pi tasmiṃ samaye yathābhūtam jānāti passati ubhayattham pi tasmiṃ samaye yathābhūtam jānāti passati dīgharattam asajjhāyakatā pi mantā paṭibhanti pageva",
+   "origen": "revisión final",
+   "modelo": "SN V 124, párrafo 10 (kāmarāga)",
+   "nota": "Forma de Feer, no la de la VRI.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:4:4",
+    "SN V 125:4:16"
+   ],
+   "impreso": "Puna° °yasmiṃ",
+   "texto": "puna caparaṃ, brāhmaṇa, yasmiṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:4:67",
+    "SN V 125:4:83"
+   ],
+   "impreso": "viharati° °pageva",
+   "texto": "viharati na thīnamiddhaparetena uppannassa ca thīnamiddhassa nissaraṇaṃ yathābhūtam pajānāti attattham pi tasmiṃ samaye yathābhūtam jānāti passati parattham pi tasmiṃ samaye yathābhūtam jānāti passati ubhayattham pi tasmiṃ samaye yathābhūtam jānāti passati dīgharattam asajjhāyakatā pi mantā paṭibhanti pageva",
+   "origen": "revisión final",
+   "modelo": "SN V 124, párrafo 10",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:6:25",
+    "SN V 125:6:39"
+   ],
+   "impreso": "puriso° °evam",
+   "texto": "puriso sakam mukhanimittam paccavekkhamāno yathābhūtaṃ jāneyya passeyya evam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:8:7",
+    "SN V 125:8:23"
+   ],
+   "impreso": "viharati° °pāgeva",
+   "texto": "viharati na thīnamiddhaparetena uppannassa ca thīnamiddhassa nissaraṇaṃ yathābhūtam pajānāti attattham pi tasmiṃ samaye yathābhūtam jānāti passati parattham pi tasmiṃ samaye yathābhūtam jānāti passati ubhayattham pi tasmiṃ samaye yathābhūtam jānāti passati dīgharattam asajjhāyakatā pi mantā paṭibhanti pāgeva",
+   "origen": "revisión final",
+   "modelo": "SN V 124, párrafo 10",
+   "nota": "Se conserva la errata impresa «pāgeva».",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:9:4",
+    "SN V 125:9:16"
+   ],
+   "impreso": "Puna° °yasmiṃ",
+   "texto": "puna caparaṃ, brāhmaṇa, yasmiṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:10:22",
+    "SN V 125:10:38"
+   ],
+   "impreso": "viharati° °sajjhāyakatā",
+   "texto": "viharati na uddhaccakukkuccaparetena uppannassa ca uddhaccakukkuccassa nissaraṇaṃ yathābhūtam pajānāti attattham pi tasmiṃ samaye yathābhūtam jānāti passati parattham pi tasmiṃ samaye yathābhūtam jānāti passati ubhayattham pi tasmiṃ samaye yathābhūtam jānāti passati dīgharattam asajjhāyakatā pi mantā paṭibhanti pageva sajjhāyakatā",
+   "origen": "revisión final",
+   "modelo": "SN V 124, párrafo 10",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:12:39",
+    "SN V 125:13:0"
+   ],
+   "impreso": "puriso° °Evam",
+   "texto": "puriso sakam mukhanimittam paccavekkhamāno yathābhūtaṃ jāneyya passeyya Evam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:14:30",
+    "SN V 125:14:46"
+   ],
+   "impreso": "viharati° °sajjhāyakatā",
+   "texto": "viharati na uddhaccakukkuccaparetena uppannassa ca uddhaccakukkuccassa nissaraṇaṃ yathābhūtam pajānāti attattham pi tasmiṃ samaye yathābhūtam jānāti passati parattham pi tasmiṃ samaye yathābhūtam jānāti passati ubhayattham pi tasmiṃ samaye yathābhūtam jānāti passati dīgharattam asajjhāyakatā pi mantā paṭibhanti pageva sajjhāyakatā",
+   "origen": "revisión final",
+   "modelo": "SN V 124, párrafo 10",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 125:15:9",
+    "SN V 125:15:19"
+   ],
+   "impreso": "ca° °yasmiṃ",
+   "texto": "ca param brāhmaṇa yasmiṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 128:2:0",
+    "SN V 128:2:8"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 128:8:32",
+    "SN V 128:8:40"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 129:12:22",
+    "SN V 129:12:30"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 129:14:25",
+    "SN V 129:14:33"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 129:28:28",
+    "SN V 129:28:36"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 130:8:28",
+    "SN V 130:8:36"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 130:19:25",
+    "SN V 130:19:33"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 130:30:28",
+    "SN V 130:30:36"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 131:8:25",
+    "SN V 131:8:33"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 133:16:31"
+   ],
+   "impreso": "nirodhasaññā°",
+   "texto": "nirodhasaññāya",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 133:17:26"
+   ],
+   "impreso": "nirodhasaññāsahagataṃ°",
+   "texto": "nirodhasaññāsahagataṃ satisambojjhaṅgam bhāveti vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ pe nirodhasaññāsahagatam upekhāsambojjhaṅgam bhāveti vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ",
+   "origen": "revisión final",
+   "modelo": "SN V 129 (aṭṭhikasaññā)",
+   "nota": "El modelo de Feer también abrevia con «pe» los cinco bojjhaṅgas del medio. Se conserva.",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN V 133:18:20"
+   ],
+   "impreso": "bhikkhave°",
+   "texto": "bhikkhave nirodhasaññā evam bahulīkatā mahapphalā hoti mahānisaṃsāti",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 133:22:8"
+   ],
+   "impreso": "phalānam°",
+   "texto": "phalānam aññataram phalam pāṭikaṅkhaṃ diṭṭheva dhamme aññā sati vā upādisese anāgāmitā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 133:25:22",
+    "SN V 133:25:33"
+   ],
+   "impreso": "bhikkhave° °anāgāmitāti",
+   "texto": "bhikkhave nirodhasaññāya evam bahulīkatāya dvinnam phalānam aññataram phalam pāṭikaṅkham diṭṭheva dhamme aññā sati vā upādisese anāgāmitāti",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 134:6:25",
+    "SN V 134:6:33"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 134:22:36",
+    "SN V 134:23:0"
+   ],
+   "impreso": "pacīnaninnā° °evam",
+   "texto": "pācīnaninnā pācīnapoṇā pācīnapabbhārā evam",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 134:23:47",
+    "SN V 134:24:0"
+   ],
+   "impreso": "bhāvento° °bahulīkaronto",
+   "texto": "bhāvento satta bojjhaṅge bahulīkaronto",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 134:27:22",
+    "SN V 134:27:30"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 134:28:36",
+    "SN V 134:28:45"
+   ],
+   "impreso": "bhikkhu° °nibbānaninno",
+   "texto": "bhikkhu satta bojjhaṅge bhāvento satta bojjhaṅge bahulīkaronto nibbānaninno",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 137:7:33",
+    "SN V 137:7:41"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 137:22:35"
+   ],
+   "impreso": "pācinaninnā°",
+   "texto": "pācīnaninnā pācīnapoṇā pācīnapabbhārā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 137:23:18",
+    "SN V 137:23:27"
+   ],
+   "impreso": "bhikkhu° °nibbānupabbhāro",
+   "texto": "bhikkhu satta bojjhaṅge bhāvento satta bojjhaṅge bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānupabbhāro",
+   "origen": "revisión final",
+   "modelo": "SN V 76",
+   "nota": "Se conserva la errata impresa «nibbānupabbhāro».",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 137:24:33",
+    "SN V 137:24:43"
+   ],
+   "impreso": "bhāvento° °nibbānapabbhāro",
+   "texto": "bhāvento satta bojjhaṅge bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 137:27:34"
+   ],
+   "impreso": "ragavinaya°",
+   "texto": "ragavinayapariyosānaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 137:28:43",
+    "SN V 137:29:0"
+   ],
+   "impreso": "bhikkhu° °nibbānapabbhāro",
+   "texto": "bhikkhu satta bojjhaṅge bhāvento satta bojjhaṅge bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro.",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 139:25:28"
+   ],
+   "impreso": "rāgavinaya°",
+   "texto": "rāgavinayapariyosānaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 141:19:38"
+   ],
+   "impreso": "sampajāno°",
+   "texto": "sampajāno satimā vineyya loke abhijjhādomanassam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 141:20:30"
+   ],
+   "impreso": "sampajāno°",
+   "texto": "sampajāno satimā vineyya loke abhijjhādomanassam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 164:28:34",
+    "SN V 164:28:45"
+   ],
+   "impreso": "viharathā° °anaññasaraṇā",
+   "texto": "viharatha attasaraṇā anaññasaraṇā dhammadīpā dhammasaraṇā anaññasaraṇā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 164:30:31",
+    "SN V 164:30:44"
+   ],
+   "impreso": "kāyānupassī° °anaññasaraṇo",
+   "texto": "kāyānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ Vedanāsu Citte Dhammesu dhammānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ Evaṃ kho Ānanda bhikkhu attadīpo viharati attasaraṇo anaññasaraṇo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 165:2:9",
+    "SN V 165:2:23"
+   ],
+   "impreso": "viharissanti° °tamatagge",
+   "texto": "viharissanti attasaraṇā anaññasaraṇā dhammadīpā dhammasaraṇā anaññasaraṇā tamatagge",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 172:7:14",
+    "SN V 172:7:24"
+   ],
+   "impreso": "nisinnam° °etad",
+   "texto": "nisinnam kho āyasmā Bhaddo āyasmantam Ānandam etad",
+   "origen": "revisión final",
+   "modelo": "SN V 15 (Feer la imprime entera)",
+   "nota": "Se conserva «nisinnam», tal como está impreso (en el modelo: «nisinno»).",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 174:18:29",
+    "SN V 174:18:42"
+   ],
+   "impreso": "kāyānupassī° °domanassaṃ",
+   "texto": "kāyānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ Vedanāsu Citte Dhammesu dhammānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 174:19:29",
+    "SN V 174:19:39"
+   ],
+   "impreso": "catunnaṃ° °ciraṭṭhitiko",
+   "texto": "catunnaṃ satipaṭṭhānānaṃ abhāvitattā abahulīkatattā tathāgate parinibbute saddhammo na ciraṭṭhitiko",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 175:16:32",
+    "SN V 175:16:39"
+   ],
+   "impreso": "antam° °Anuruddham",
+   "texto": "antam nisinno kho āyasmā Sāriputto āyasmantam Anuruddham",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 175:30:38",
+    "SN V 175:31:0"
+   ],
+   "impreso": "nisinno° °Anuruddham",
+   "texto": "nisinno kho āyasmā Sāriputto āyasmantam Anuruddham",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 179:6:24"
+   ],
+   "impreso": "ti°",
+   "texto": "ti me bhikkhave pubbe ananussutesu dhammesu cakkhum udapādi ñāṇam udapādi vijjā udapādi āloko udapādi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 179:8:32"
+   ],
+   "impreso": "ti°",
+   "texto": "ti me bhikkhave pubbe ananussutesu dhammesu cakkhum udapādi ñāṇam udapādi vijjā udapādi āloko udapādi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 181:29:3",
+    "SN V 181:29:13"
+   ],
+   "impreso": "Vedanāsu° °yo",
+   "texto": "vedanāsu vedanānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ. tassa vedanāsu vedanānupassino viharato yo",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 182:1:3",
+    "SN V 182:1:10"
+   ],
+   "impreso": "Citte° °yo",
+   "texto": "citte cittānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ. tassa citte cittānupassino viharato yo",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 182:14:3"
+   ],
+   "impreso": "Vedanāsu°",
+   "texto": "vedanāsu vedanānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ. tassa vedanāsu vedanānupassino viharato",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 182:16:3",
+    "SN V 182:16:10"
+   ],
+   "impreso": "Citte° °cittam",
+   "texto": "citte cittānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ. tassa citte cittānupassino viharato cittaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 187:32:33"
+   ],
+   "impreso": "bhāsitaṃ°",
+   "texto": "bhāsitaṃ abhinanditvā anumoditvā uṭṭhāyāsanā bhagavantaṃ abhivādetvā padakkhiṇaṃ katvā pakkāmi. atha kho so bhikkhu eko vūpakaṭṭho appamatto ātāpī pahitatto viharanto nacirasseva yassatthāya kulaputtā sammadeva agārasmā anagāriyaṃ pabbajanti, tadanuttaraṃ brahmacariyapariyosānaṃ diṭṭheva dhamme sayaṃ abhiññā sacchikatvā upasampajja viharati. khīṇā jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ itthattāyāti abbhaññāsi. aññataro ca pana so bhikkhu arahataṃ ahosīti.",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 188:1:27",
+    "SN V 188:1:39"
+   ],
+   "impreso": "vūpakattho° °abbhaññāsi",
+   "texto": "vūpakaṭṭho appamatto ātāpī pahitatto viharanto nacirasseva yassatthāya kulaputtā sammadeva agārasmā anagāriyaṃ pabbajanti, tadanuttaraṃ brahmacariyapariyosānaṃ diṭṭheva dhamme sayaṃ abhiññā sacchikatvā upasampajja viharati. khīṇā jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ itthattāyāti abbhaññāsi.",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 188:12:21",
+    "SN V 188:12:29"
+   ],
+   "impreso": "vacī° mano°",
+   "texto": "vacīduccaritaṃ pahāya vacīsucaritaṃ bhāvessasi manoduccaritaṃ pahāya mano",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 188:14:23",
+    "SN V 188:14:31",
+    "SN V 188:14:37"
+   ],
+   "impreso": "vacī° mano° °sucaritam",
+   "texto": "vacīduccaritaṃ pahāya vacīsucaritaṃ bhāvessasi manoduccaritaṃ pahāya mano sucaritam",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 190:19:35",
+    "SN V 190:19:48"
+   ],
+   "impreso": "pācīnaninnā° °evam",
+   "texto": "pācīnaninnā pācīnapoṇā pācīnapabbhārā evam",
+   "origen": "revisión final",
+   "modelo": "SN V 38",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 190:20:47",
+    "SN V 190:21:0"
+   ],
+   "impreso": "bhāvento° °nibbānapubbhāro",
+   "texto": "bhāvento cattāro satipaṭṭhāne bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapubbhāro",
+   "origen": "revisión final",
+   "modelo": "SN V 38 y 249, con «cattāro satipaṭṭhāne»",
+   "nota": "Se conserva la errata impresa «nibbānapubbhāro».",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 190:22:22",
+    "SN V 190:22:31"
+   ],
+   "impreso": "bhikkhu° °nibbānapabbhāro",
+   "texto": "bhikkhu cattāro satipaṭṭhāne bhāvento cattāro satipaṭṭhāne bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "revisión final",
+   "modelo": "SN V 249, con «cattāro satipaṭṭhāne»",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 190:23:31",
+    "SN V 190:23:44"
+   ],
+   "impreso": "kāyānupassī° °abhijjhādomanassam",
+   "texto": "kāyānupassī viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 190:24:35"
+   ],
+   "impreso": "dhammesu°",
+   "texto": "Dhammesu dhammānupassī viharāhi ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ Yato kho tvam bhikkhu sīlaṃ nissāya sīle patiṭṭhāya ime cattāro satipaṭṭhāne",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 190:25:18",
+    "SN V 190:25:27"
+   ],
+   "impreso": "bhikkhu° °nibbānapabbhāro",
+   "texto": "bhikkhu cattāro satipaṭṭhāne bhāvento cattāro satipaṭṭhāne bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "revisión final",
+   "modelo": "SN V 249, con «cattāro satipaṭṭhāne»",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 194:21:45",
+    "SN V 194:22:0"
+   ],
+   "impreso": "khīṇāsavo° °samadaññā",
+   "texto": "khīṇāsavo vusitavā katakaraṇīyo ohītabhāro anuppattasadattho parikkhīṇabhavasaṃyojano sammadaññā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 200:30:25",
+    "SN V 200:30:33"
+   ],
+   "impreso": "hoti° °saddhānusarī",
+   "texto": "hoti tato mudutarehi anāgāmī hoti tato mudutarehi sakadāgāmī hoti tato mudutarehi sotāpanno hoti tato mudutarehi dhammānusārī hoti tato mudutarehi saddhānusārī",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 201:7:25",
+    "SN V 201:7:31"
+   ],
+   "impreso": "hoti° °saddhānusārī",
+   "texto": "hoti tato mudutarehi anāgāmī hoti tato mudutarehi sakadāgāmī hoti tato mudutarehi sotāpanno hoti tato mudutarehi dhammānusārī hoti tato mudutarehi saddhānusārī",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 201:31:0",
+    "SN V 201:31:13"
+   ],
+   "impreso": "antarāparinibbāyī° °saddhānusārī",
+   "texto": "antarāparinibbāyī hoti, tato mudutarehi upahaccaparinibbāyī hoti, tato mudutarehi asaṅkhāraparinibbāyī hoti, tato mudutarehi sasaṅkhāraparinibbāyī hoti, tato mudutarehi uddhaṃsoto hoti akaniṭṭhagāmī, tato mudutarehi sakadāgāmī hoti, tato mudutarehi sotāpanno hoti, tato mudutarehi dhammānusārī hoti, tato mudutarehi saddhānusārī",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 202:8:0",
+    "SN V 202:8:13"
+   ],
+   "impreso": "antarāparinibbāyī° °saddhānusārī",
+   "texto": "antarāparinibbāyī hoti tato mudutarehi upahacca parinibbāyī hoti tato mudutarehi asaṅkhāraparinibbāyī hoti tato mudutarehi sasaṅkhāraparinibbāyī hoti tato mudutarehi uddhaṃsoto hoti akaniṭṭhagāmī tato mudutarehi sakadāgāmī hoti tato mudutarehi sotāpanno hoti tato mudutarehi dammānusārī hoti tato mudutarehi saddhānusārī",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 206:3:42",
+    "SN V 206:3:48"
+   ],
+   "impreso": "neva° °abhisambuddhoti",
+   "texto": "neva tāvāhaṃ, bhikkhave, sadevake loke samārake sabrahmake sassamaṇabrāhmaṇiyā pajāya sadevamanussāya anuttaraṃ sammāsambodhiṃ abhisambuddhoti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 206:4:33",
+    "SN V 206:4:37"
+   ],
+   "impreso": "ca° °abbhaññasiṃ",
+   "texto": "ca khvāhaṃ, bhikkhave, imesaṃ channaṃ indriyānaṃ samudayañca atthaṅgamañca assādañca ādīnavañca nissaraṇañca yathābhūtaṃ abbhaññāsiṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 206:15:48",
+    "SN V 206:16:0"
+   ],
+   "impreso": "vā° °upasampajja",
+   "texto": "vā samaṇesu vā samaṇasammatā brāhmaṇesu vā brāhmaṇasammatā na ca panete āyasmanto sāmaññatthaṃ vā brahmaññatthaṃ vā diṭṭheva dhamme sayaṃ abhiññā sacchikatvā upasampajja",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 206:17:43"
+   ],
+   "impreso": "vā°",
+   "texto": "vā imesaṃ channaṃ indriyānaṃ samudayañca atthaṅgamañca assādañca ādīnavañca nissaraṇañca yathābhūtaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 206:18:20",
+    "SN V 206:18:31"
+   ],
+   "impreso": "bhikkhave° °sayam",
+   "texto": "bhikkhave, samaṇā vā brāhmaṇā vā samaṇesu ceva samaṇasammatā brāhmaṇesu ca brāhmaṇasammatā, te ca panāyasmanto sāmaññatthañca brahmaññatthañca diṭṭheva dhamme sayaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 207:2:14"
+   ],
+   "impreso": "pajānanti°",
+   "texto": "pajānanti cakkhundriyasamudayaṃ pajānanti, cakkhundriyanirodhaṃ pajānanti, cakkhundriyanirodhagāminiṃ paṭipadaṃ pajānanti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 207:3:5",
+    "SN V 207:3:9"
+   ],
+   "impreso": "vā° °sayam",
+   "texto": "vā samaṇesu ceva samaṇasammatā brāhmaṇesu ca brāhmaṇasammatā, te ca panāyasmanto sāmaññatthañca brahmaññatthañca diṭṭheva dhamme sayam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 208:18:0",
+    "SN V 208:18:11",
+    "SN V 208:18:24"
+   ],
+   "impreso": "assādañca° °yathābhūtam nappajānanti°",
+   "texto": "assādañca ādīnavañca nissaraṇañca yathābhūtaṃ nappajānanti na me te bhikkhave samaṇā vā brāhmaṇā vā samaṇesu vā samaṇasammatā brāhmaṇesu vā brāhmaṇasammatā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 208:18:44",
+    "SN V 208:18:52"
+   ],
+   "impreso": "panete° °viharanti",
+   "texto": "panete āyasmanto sāmaññatthaṃ vā brahmaññatthaṃ vā diṭṭheva dhamme sayaṃ abhiññā sacchikatvā upasampajja viharanti.",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 208:20:9",
+    "SN V 208:20:15"
+   ],
+   "impreso": "keci° °pajjānanti",
+   "texto": "keci bhikkhave samaṇā vā brāhmaṇā vā imesaṃ pañcannaṃ indriyānaṃ samudayañca atthaṅgamañca assādañca ādīnavañca nissaraṇañca yathābhūtaṃ pajānanti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 208:20:32",
+    "SN V 208:20:37"
+   ],
+   "impreso": "kho° °sayam",
+   "texto": "kho me, bhikkhave, samaṇā vā brāhmaṇā vā samaṇesu ceva samaṇasammatā brāhmaṇesu ca brāhmaṇasammatā, te ca panāyasmanto sāmaññatthañca brahmaññatthañca diṭṭheva dhamme sayaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 208:24:23",
+    "SN V 208:24:34"
+   ],
+   "impreso": "indriyāni° °upekhindriyaṃ",
+   "texto": "indriyāni katamāni pañca sukhindriyaṃ dukkhindriyaṃ somanassindriyaṃ domanassindriyaṃ upekhindriyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 209:2:0"
+   ],
+   "impreso": "te°",
+   "texto": "te, bhikkhave, samaṇā vā brāhmaṇā vā samaṇesu vā samaṇasammatā brāhmaṇesu vā brāhmaṇasammatā, na ca panete āyasmanto sāmaññatthaṃ vā brahmaññatthaṃ vā diṭṭheva dhamme sayaṃ abhiññā sacchikatvā upasampajja",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 209:3:16"
+   ],
+   "impreso": "°pajānananti°",
+   "texto": "bhikkhave samaṇā vā brāhmaṇā vā sukhindriyaṃ pajānanti sukhindriyasamudayaṃ pajānanti sukhindriyanirodhaṃ pajānanti sukhindriyanirodhagāminipaṭipadaṃ pajānanti pe upekhindriyaṃ pajānanti upekhindriyasamudayaṃ pajānanti upekhindriyanirodhaṃ pajānanti upekhindriyanirodhagāminipaṭipadaṃ pajānananti",
+   "origen": "revisión final",
+   "modelo": "SN V 208-209, párrafo 3 en negativo",
+   "nota": "Es el párrafo negativo en positivo. Se conserva el «pe» del modelo de Feer y la errata impresa «pajānananti».",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN V 209:3:36",
+    "SN V 209:3:41"
+   ],
+   "impreso": "kho° °sayam",
+   "texto": "kho me, bhikkhave, samaṇā vā brāhmaṇā vā samaṇesu ceva samaṇasammatā brāhmaṇesu ca brāhmaṇasammatā, te ca panāyasmanto sāmaññatthañca brahmaññatthañca diṭṭheva dhamme sayaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 222:15:44",
+    "SN V 222:16:0"
+   ],
+   "impreso": "Khīnājāti° °nāparam",
+   "texto": "Khīṇā jāti vusitam brahmacariyaṃ kataṃ karaṇīyaṃ nāparam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 223:2:48",
+    "SN V 223:3:0"
+   ],
+   "impreso": "Khīṇājāti° °nāparam",
+   "texto": "khīṇā jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ nāparaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 223:9:6",
+    "SN V 223:9:12"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 223:15:0",
+    "SN V 223:15:6"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti vusitam brahmacariyaṃ kataṃ karaṇīyaṃ nāparam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 223:19:0",
+    "SN V 223:19:6"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 223:25:6",
+    "SN V 223:25:12"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti vusitam brahmacariyaṃ kataṃ karaṇīyaṃ nāparam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 223:29:37"
+   ],
+   "impreso": "bhāvitattā°",
+   "texto": "bhāvitattā bahulīkatattā khīṇāsavo bhikkhu aññaṃ byākaroti khīṇā jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 223:34:0",
+    "SN V 223:34:6"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 224:19:39",
+    "SN V 224:19:45"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 224:22:11",
+    "SN V 224:22:17"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 224:25:14",
+    "SN V 224:25:20"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti, vusitaṃ brahmacariyaṃ, kataṃ karaṇīyaṃ, nāparaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 224:30:0",
+    "SN V 224:30:6"
+   ],
+   "impreso": "jāti° °nāparam",
+   "texto": "jāti vusitam brahmacariyaṃ kataṃ karaṇīyaṃ nāparam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 229:24:6",
+    "SN V 229:24:10"
+   ],
+   "impreso": "ya° pa°",
+   "texto": "yathābhūtam pajānāti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 229:24:38",
+    "SN V 229:24:42"
+   ],
+   "impreso": "ya° pa°",
+   "texto": "yathābhūtam pajānāti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 229:25:32",
+    "SN V 229:25:36"
+   ],
+   "impreso": "ya° pa°",
+   "texto": "yathābhūtam pajānāti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 230:8:32",
+    "SN V 230:8:41",
+    "SN V 230:8:49"
+   ],
+   "impreso": "viriy° sati° samādhi°",
+   "texto": "vīriyindriyaṃ, satindriyaṃ, samādhindriyaṃ,",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 231:11:0",
+    "SN V 231:11:17",
+    "SN V 231:11:32"
+   ],
+   "impreso": "viriyindriyam° satindriyaṃ° samādhindriyaṃ°",
+   "texto": "vīriyindriyaṃ padaṃ, taṃ bodhāya saṃvattati; satindriyaṃ padaṃ, taṃ bodhāya saṃvattati; samādhindriyaṃ padaṃ, taṃ bodhāya saṃvattati;",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 231:29:43",
+    "SN V 231:29:59"
+   ],
+   "impreso": "lohitacandanam° °paññindriyaṃ",
+   "texto": "lohitacandanaṃ tesam aggam akkhāyati evam eva kho bhikkhave ye keci bodhapakkhiyā dhammā paññindriyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 233:8:0",
+    "SN V 233:8:10"
+   ],
+   "impreso": "bhāvitam° °amatapariyosānaṃ",
+   "texto": "bhāvitam bahulīkatam amatogadhaṃ hoti amataparāyanam amatapariyosānam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 234:28:0",
+    "SN V 234:28:10"
+   ],
+   "impreso": "saṅghe° sikkhāya°",
+   "texto": "saṅghe sagāravo viharati sappatisso, sikkhāya sagāravo viharati sappatisso,",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 236:10:3"
+   ],
+   "impreso": "°anusayasamugghātāya",
+   "texto": "pañcimāni, bhikkhave, indriyāni bhāvitāni bahulīkatāni anusayasamugghātāya",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 236:13:3"
+   ],
+   "impreso": "°addhānapariññaya",
+   "texto": "pañcimāni, bhikkhave, indriyāni bhāvitāni bahulīkatāni addhānapariññāya",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 236:16:3"
+   ],
+   "impreso": "°āsavānaṃ",
+   "texto": "pañcimāni, bhikkhave, indriyāni bhāvitāni bahulīkatāni āsavānaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 238:22:14",
+    "SN V 238:22:25"
+   ],
+   "impreso": "bhikkhave° °tam",
+   "texto": "bhikkhave bodhapakkhiko dhammo tam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 238:23:7",
+    "SN V 238:23:21"
+   ],
+   "impreso": "paññindriyaṃ° °tam",
+   "texto": "paññindriyam bodhapakkhiko dhammo tam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 238:25:27",
+    "SN V 238:25:32"
+   ],
+   "impreso": "eva° °paññindriyaṃ",
+   "texto": "eva kho bhikkhave ye keci bodhapakkhikā dhammā paññindriyaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 239:2:14",
+    "SN V 239:2:25"
+   ],
+   "impreso": "bhikkhave° °bodhāya",
+   "texto": "bhikkhave bodhapakkhiko dhammo tam bodhāya",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 239:3:0",
+    "SN V 239:3:14"
+   ],
+   "impreso": "paññindriyaṃ° °bodhāya",
+   "texto": "paññindriyaṃ bodhipakkhiyo dhammo taṃ bodhāya",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 239:19:0",
+    "SN V 239:19:8"
+   ],
+   "impreso": "pācīnapoṇā° °evam",
+   "texto": "pācīnapoṇā pācīnapabbhārā evam",
+   "origen": "revisión final",
+   "modelo": "SN V 38",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 239:19:44",
+    "SN V 239:20:0"
+   ],
+   "impreso": "bhāvento° °nibbānapabbhāro°",
+   "texto": "bhāvento pañcindriyāni bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "revisión final",
+   "modelo": "SN V 249, con «pañcindriyāni»",
+   "nota": "El «°» final no omite nada: lo que sigue («kathaṃ ca°») está impreso.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 239:20:25",
+    "SN V 239:20:29"
+   ],
+   "impreso": "ca° °nibbānapabbhāro",
+   "texto": "ca bhikkhave bhikkhu pañcindriyāni bhāvento pañcindriyāni bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "revisión final",
+   "modelo": "SN V 249, con «pañcindriyāni»",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 239:22:0",
+    "SN V 239:22:6"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "revisión final",
+   "modelo": "fórmula fija (SN V 249)",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 239:24:12",
+    "SN V 239:24:22"
+   ],
+   "impreso": "nissitaṃ° °vossaggapariṇāmim",
+   "texto": "nissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmim",
+   "origen": "revisión final",
+   "modelo": "fórmula fija (SN V 239, línea 22)",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 239:25:22",
+    "SN V 239:25:31"
+   ],
+   "impreso": "bhikkhu° °nibbānaninno",
+   "texto": "bhikkhu pañcindriyāni bhāvento pañcindriyāni bahulīkaronto nibbānaninno",
+   "origen": "revisión final",
+   "modelo": "SN V 249, con «pañcindriyāni»",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 241:14:0"
+   ],
+   "impreso": "vivekanissisaṃ°",
+   "texto": "vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 241:14:40"
+   ],
+   "impreso": "vivekanissitaṃ°",
+   "texto": "vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 241:27:30"
+   ],
+   "impreso": "nadī°",
+   "texto": "nadī pācīnaninnā pācīnapoṇā pācīnapabbhārā evam eva kho bhikkhave bhikkhu pañcindriyāni bhāvento pañcindriyāni bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro Kathañca bhikkhave bhikkhu pañcindriyāni bhāvento pañcindriyāni bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "revisión final",
+   "modelo": "SN V 249, con «pañcindriyāni»",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 241:30:21",
+    "SN V 241:30:35",
+    "SN V 241:30:42",
+    "SN V 241:30:52"
+   ],
+   "impreso": "paññindriyaṃ° °evamo °bhikkhu° °hoti",
+   "texto": "paññindriyaṃ bhāveti rāgavinayapariyosānaṃ dosavinayapariyosānaṃ mohavinayapariyosānaṃ evaṃ kho bhikkhave bhikkhu pañcindriyāni bhāvento pañcindriyāni bahulīkaronto nibbānaninno hoti",
+   "origen": "revisión final",
+   "modelo": "SN V 241, párrafo 3, y SN V 249",
+   "nota": "La forma impresa «°evamo» se lee como «evaṃ».",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN V 242:33:0",
+    "SN V 242:33:8"
+   ],
+   "impreso": "rāgavinaya° dosavinaya°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 242:33:42"
+   ],
+   "impreso": "viriyi°",
+   "texto": "viriyindriyaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 243:1:0"
+   ],
+   "impreso": "samādhi°",
+   "texto": "samādhindriyaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 243:1:30"
+   ],
+   "impreso": "rāgavinaya°",
+   "texto": "rāgavinayapariyosānaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 244:29:11",
+    "SN V 244:29:21"
+   ],
+   "impreso": "bhāvento° °bahulīkaronto",
+   "texto": "bhāvento cattāro sammappadhāne bahulīkaronto",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 244:29:49",
+    "SN V 244:30:0"
+   ],
+   "impreso": "hoti° °nibbānapabbhāro",
+   "texto": "hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 245:5:13",
+    "SN V 245:5:21"
+   ],
+   "impreso": "janeti° °padahati",
+   "texto": "janeti vāyamati viriyam ārabhati cittam paggaṇhāti padahati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 245:6:33",
+    "SN V 245:6:41"
+   ],
+   "impreso": "janeti° °padahati",
+   "texto": "janeti vāyamati viriyam ārabhati cittam paggaṇhāti padahati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 245:12:6",
+    "SN V 245:12:16"
+   ],
+   "impreso": "bhāvento° °bahulīkaronto",
+   "texto": "bhāvento cattāro sammappadhāne bahulīkaronto",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 249:21:25",
+    "SN V 249:21:33"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 251:10:13"
+   ],
+   "impreso": "Imesam°",
+   "texto": "Imesaṃ kho bhikkhave pañcannam uddhambhāgiyānam saṃyojanānam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 251:13:0"
+   ],
+   "impreso": "vivekavirāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 251:15:0",
+    "SN V 251:15:5"
+   ],
+   "impreso": "vivekanissitaṃ° °vossaggaparināmiṃ",
+   "texto": "vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossagganissitaṃ vossaggapariṇāmiṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 252:1:0"
+   ],
+   "impreso": "°evam",
+   "texto": "pācīnapoṇā pācīnapabbharā evam",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 252:1:20",
+    "SN V 252:1:29"
+   ],
+   "impreso": "bhikkhu° °hoti",
+   "texto": "bhikkhu pañcabalāni bhāvento pañcabalāni bahulīkaronto nibbānaninno hoti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 252:2:32",
+    "SN V 252:2:41"
+   ],
+   "impreso": "bhikkhu° °hoti",
+   "texto": "bhikkhu pañcabalāni bhāvento pañcabalāni bahulīkaronto nibbānaninno hoti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 252:3:5"
+   ],
+   "impreso": "°pabbhāro",
+   "texto": "nibbānapabbhāro",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 252:5:0",
+    "SN V 252:5:8"
+   ],
+   "impreso": "rāgavinaya° dosavinaya°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 252:7:0",
+    "SN V 252:7:10"
+   ],
+   "impreso": "bhāvento° °bahulīkaronto",
+   "texto": "bhāvento pañcabalāni bahulīkaronto",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 253:10:24",
+    "SN V 253:10:35"
+   ],
+   "impreso": "bhikkhave° °abhiññāya",
+   "texto": "bhikkhave pañcannam uddhambhāgiyānam samyojanānam abhiññāya",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 253:14:19",
+    "SN V 253:14:31"
+   ],
+   "impreso": "rāgavinaya° dosavinaya°",
+   "texto": "rāgavinayapariyosānaṃ dosavinayapariyosānaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 258:13:0",
+    "SN V 258:13:15"
+   ],
+   "impreso": "viriyasamādhi° °samannāgato",
+   "texto": "vīriyasamādhippadhānasaṅkhārasamannāgato",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 258:20:0",
+    "SN V 258:20:7"
+   ],
+   "impreso": "cittasamadhi° °samannāgato",
+   "texto": "cittasamādhippadhānasaṅkhārasamannāgato",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 258:26:0",
+    "SN V 258:26:16"
+   ],
+   "impreso": "vīmaṃsāsamādhi° °samannāgato",
+   "texto": "vīmaṃsāsamādhippadhānasaṅkhārasamannāgato",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 270:27:32",
+    "SN V 270:28:0"
+   ],
+   "impreso": "Bhagavaṃnettikā° °Bhagavato",
+   "texto": "bhagavaṃnettikā bhagavaṃpaṭisaraṇā. sādhu vata, bhante, bhagavantaṃyeva paṭibhātu etassa bhāsitassa attho. bhagavato",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 273:30:26",
+    "SN V 273:30:39"
+   ],
+   "impreso": "bhavissanti° °bahulīkatattā",
+   "texto": "bhavissanti mahānubhāvā sabbe te catunnam iddhipādānam bhāvitattā bahulīkatattā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 284:25:24"
+   ],
+   "impreso": "iddhipādā°",
+   "texto": "iddhipadā katame cattāro Idha bhikkhave bhikkhu chandasamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti viriyasamādhi cittasamādhi vīmaṃsāsamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 285:3:24",
+    "SN V 285:3:39"
+   ],
+   "impreso": "iddhipādā° Ime°",
+   "texto": "iddhipadā katame cattāro Idha bhikkhave bhikkhu chandasamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti viriyasamādhi cittasamādhi vīmaṃsāsamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti Ime kho bhikkhave",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 285:11:24",
+    "SN V 285:11:39"
+   ],
+   "impreso": "iddhipādā° °Ime",
+   "texto": "iddhipadā katame cattāro Idha bhikkhave bhikkhu chandasamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti viriyasamādhi cittasamādhi vīmaṃsāsamādhipadhānasaṅkhārasamannāgatam iddhipādam bhāveti Ime",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 287:9:38"
+   ],
+   "impreso": "Brahmalokāpi°",
+   "texto": "brahmalokāpi kāyena vasaṃ vatteti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 290:22:43",
+    "SN V 290:23:0"
+   ],
+   "impreso": "bhāvento° °nibbānapabbhāro",
+   "texto": "bhāvento cattāro iddhipāde bhāvento nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 296:7:32"
+   ],
+   "impreso": "vaya°",
+   "texto": "vayadhammānupassī viharati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 297:11:45",
+    "SN V 297:12:0"
+   ],
+   "impreso": "ātāpī° °abhijjhādomanassaṃ",
+   "texto": "ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ.",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 297:13:15"
+   ],
+   "impreso": "°abhijjhādomanassaṃ",
+   "texto": "sampajāno satimā vineyya loke abhijjhādomanassaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 299:7:34"
+   ],
+   "impreso": "ni°",
+   "texto": "nisinno",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 299:7:42"
+   ],
+   "impreso": "ā°",
+   "texto": "āyasmā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 299:8:0"
+   ],
+   "impreso": "ā°",
+   "texto": "āyasmantaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 299:15:49",
+    "SN V 299:16:0"
+   ],
+   "impreso": "ātāpī° °domanassaṃ",
+   "texto": "ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 299:20:27",
+    "SN V 299:20:34"
+   ],
+   "impreso": "antaṃ° °etad",
+   "texto": "antaṃ nisinno kho āyasmā Sāriputto āyasmantaṃ Anuruddham etad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 299:27:49",
+    "SN V 299:28:0"
+   ],
+   "impreso": "ātāpī° °abhijjhādomanassaṃ",
+   "texto": "ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 303:25:0",
+    "SN V 303:25:5"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvitattā bahulīkatattā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 304:3:36",
+    "SN V 304:4:0"
+   ],
+   "impreso": "sati° bhābahu°",
+   "texto": "satipaṭṭhānānam bhāvitattā bahulīkatattā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 304:9:36",
+    "SN V 304:9:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 304:15:36",
+    "SN V 304:15:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 304:20:38",
+    "SN V 304:20:44"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 304:25:36",
+    "SN V 304:25:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 304:29:36",
+    "SN V 304:29:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 305:3:36",
+    "SN V 305:3:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 305:7:36",
+    "SN V 305:7:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 305:12:36",
+    "SN V 305:12:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 305:17:36",
+    "SN V 305:17:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 305:23:36",
+    "SN V 305:23:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 305:28:36",
+    "SN V 305:28:42"
+   ],
+   "impreso": "sati° bhā°",
+   "texto": "satipaṭṭhānānaṃ bhāvitattā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 308:3:32",
+    "SN V 308:3:42"
+   ],
+   "impreso": "bhāvento° °nibbānapabbhāro",
+   "texto": "bhāvento cattāro jhāne bahulīkaronto nibbānaninno hoti nibbānapoṇo nibbānapabbhāro",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 312:30:26",
+    "SN V 312:30:34"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 313:2:0",
+    "SN V 313:2:8"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 313:26:12"
+   ],
+   "impreso": "nisīdati°",
+   "texto": "nisīdati pallaṅkaṃ ābhujitvā ujuṃ kāyaṃ paṇidhāya parimukhaṃ satiṃ upaṭṭhapetvā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 314:7:25",
+    "SN V 314:7:30"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvitā bahulīkatā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 314:11:29"
+   ],
+   "impreso": "nisīdati°",
+   "texto": "nisīdati pallaṅkaṃ ābhujitvā ujuṃ kāyaṃ paṇidhāya parimukhaṃ satiṃ upaṭṭhapetvā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 314:11:50",
+    "SN V 314:12:0"
+   ],
+   "impreso": "yāva° °sikkhati",
+   "texto": "yāva paṭinissaggānupassī Assasissāmīti sikkhati",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 315:11:19"
+   ],
+   "impreso": "āyasmā°",
+   "texto": "āyasmā Ariṭṭho Bhagavato",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 315:15:36"
+   ],
+   "impreso": "pallaṅkam°",
+   "texto": "pallaṅkaṃ ābhujitvā ujuṃ kāyaṃ paṇidhāya parimukhaṃ satiṃ upaṭṭhapetvā so satova assasati satova passasati dīghaṃ vā assasanto",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 316:19:29"
+   ],
+   "impreso": "nisīdati°",
+   "texto": "nisīdati pallaṅkaṃ ābhujitvā ujuṃ kāyaṃ paṇidhāya parimukhaṃ satiṃ upaṭṭhapetvā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 316:19:57",
+    "SN V 316:20:0"
+   ],
+   "impreso": "yāva° °sikkhati",
+   "texto": "yāva paṭinissaggānupassī Assasissāmī ti sikkhati",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 317:2:38",
+    "SN V 317:2:49"
+   ],
+   "impreso": "pallaṅkam° °Dīgham",
+   "texto": "pallaṅkaṃ ābhujitvā ujuṃ kāyaṃ paṇidhāya parimukhaṃ satiṃ upaṭṭhapetvā. so satova assasati, satova passasati. dīghaṃ vā assasanto dīghaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 317:3:40"
+   ],
+   "impreso": "°patinissaggānupassī",
+   "texto": "yāva paṭinissaggānupassī Assasissamī ti sikkhati paṭinissaggānupassī",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 321:7:0"
+   ],
+   "impreso": "vīsampi°",
+   "texto": "vīsampi bhikkhū ekāhena sattham āharanti",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 328:13:0"
+   ],
+   "impreso": "āmantesi°",
+   "texto": "āmantesi icchāmahaṃ, bhikkhave, temāsaṃ paṭisallīyituṃ. nāmhi kenaci upasaṅkamitabbo, aññatra ekena piṇḍapātanīhārakenāti. evaṃ, bhanteti kho, āvuso mahānāma, te bhikkhū bhagavato paṭissutvā nāssudha koci bhagavantaṃ upasaṅkamati, aññatra ekena piṇḍapātanīhārakena.",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 328:14:15"
+   ],
+   "impreso": "Bhagavā°",
+   "texto": "Bhagavā tassa temāsassa accayena paṭisallānā vuṭṭhito bhikkhū āmantesi Sa ce vo bhikkhave aññatitthiyā paribbājakā evam puccheyyuṃ Katamena āvuso vihārena Samaṇo Gotamo vassāvāsam bahulaṃ vihāsī ti evam puṭṭhā tumhe bhikkhave tesam aññatitthiyānam paribbājakānam evam vyākareyyātha Ānāpānasatisamādhinā kho āvuso Bhagavā vassāvāsam bahulaṃ vihāsī ti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 328:15:15"
+   ],
+   "impreso": "bhikkhave°",
+   "texto": "bhikkhave sato assasāmi sato passassāmi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 328:16:23"
+   ],
+   "impreso": "assasanto°",
+   "texto": "assasanto dīghaṃ assasāmīti pajānāmi",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 328:17:18"
+   ],
+   "impreso": "bhikkhave°",
+   "texto": "bhikkhave sammāvadamāno vadeyya ariyavihāro iti pi brahmavihāro iti pi tathagātavihāro iti pi ānāpānasatisamādhiṃ sammāvadamāno vadeyya ariyavihāro iti pi brahmavihāro iti pi tathāgatavihāro iti pi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 328:18:31"
+   ],
+   "impreso": "sekhā°",
+   "texto": "sekhā appattamānasā anuttaraṃ yogakkhemaṃ patthayamānā viharanti tesam ānāpānasatisamādhi bhāvito bahulīkato āsavānaṃ khayāya saṃvattati ye ca kho te bhikkhave bhikkhū arahanto khīṇāsavā vusitavanto katakaraṇīyā ohitabhārā anuppattasadatthā parikkhīṇabhavasaṃyojanā sammadaññā vimuttā tesam ānāpānasatisamādhi bhāvito bahulīkato diṭṭheva dhamme sukhavihārāya ceva saṃvattati satisampajaññāya ca",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 328:19:18",
+    "SN V 328:19:29"
+   ],
+   "impreso": "bhikkhave° °tathāgatavihāro",
+   "texto": "bhikkhave sammāvadamāno vadeyya ariyavihāro iti pi brahmavihāro iti pi ānāpānasatisamādhiṃ sammāvadamāno vadeyya ariyavihāro iti pi brahmavihāro iti pi tathāgatavihāro",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 333:26:12"
+   ],
+   "impreso": "ā°",
+   "texto": "āyasmā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 333:27:16"
+   ],
+   "impreso": "ni°",
+   "texto": "nisinnaṃ",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 334:26:34"
+   ],
+   "impreso": "bhā°",
+   "texto": "bhāvito",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 334:27:43"
+   ],
+   "impreso": "bhā°",
+   "texto": "bhāvitā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 334:28:40"
+   ],
+   "impreso": "bhā°",
+   "texto": "bhāvitā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 334:30:31",
+    "SN V 334:30:36"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvito bahulīkato",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 334:31:35",
+    "SN V 334:31:40"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvitā bahulīkatā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:1:34",
+    "SN V 335:1:39"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvitā bahulīkatā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:3:33",
+    "SN V 335:3:38"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvito bahulīkato",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:4:35",
+    "SN V 335:4:40"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvitā bahulīkatā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:5:34",
+    "SN V 335:5:39"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvitā bahulīkatā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:8:0"
+   ],
+   "impreso": "bhābahu°",
+   "texto": "bhāvito bahulīkato",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:9:0",
+    "SN V 335:9:5"
+   ],
+   "impreso": "bhā° bahu°",
+   "texto": "bhāvitā bahulīkatā",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:10:0"
+   ],
+   "impreso": "bhābahu°",
+   "texto": "bhāvitā bahulīkatā",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:19:22"
+   ],
+   "impreso": "bhikkhū°",
+   "texto": "bhikkhū yena",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:22:25"
+   ],
+   "impreso": "dhammā°",
+   "texto": "dhammā Bhagavannettikā Bhagavaṃpaṭisaraṇā sādhu bhante Bhagavantaññeva paṭibhātu etassa bhāsitassa attho Bhagavato sutvā bhikkhū dhāressantīti",
+   "origen": "revisión final",
+   "modelo": "SN IV 221 (Feer la imprime entera)",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:23:20"
+   ],
+   "impreso": "dhammo°",
+   "texto": "dhammo bhāvito bahulīkato cattāro dhamme paripūreti cattāro dhammā bhāvitā bahulīkatā satta dhamme paripūrenti satta dhammā bhāvitā bahulīkatā dve dhamme paripūrenti I.",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 335:24:27",
+    "SN V 335:24:35"
+   ],
+   "impreso": "dhammo° °vijjāvimuttim",
+   "texto": "dhammo bhāvito bahulīkato cattāro dhamme paripūreti cattāro dhammā bhāvitā bahulīkatā satta dhamme paripūrenti satta dhammā bhāvitā bahulīkatā dve dhamme paripūrentī ti Ānāpānasatisamādhi kho bhikkhave eko dhammo bhāvito bahulīkato cattāro satipaṭṭhāne paripūreti cattāro satipaṭṭhānā bhāvitā bahulīkatā satta bojjhaṅge paripūrenti satta bojjhaṅgā bhāvitā bahulīkatā vijjāvimuttim",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 340:7:0",
+    "SN V 340:7:8"
+   ],
+   "impreso": "vivekavirāga° nirodha°",
+   "texto": "vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 340:8:19",
+    "SN V 340:8:27"
+   ],
+   "impreso": "viveka° virāga°",
+   "texto": "vivekanissitaṃ virāganissitaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 347:23:34",
+    "SN V 347:24:0"
+   ],
+   "impreso": "sappurisasaṃsevo° °dhammānudhammapaṭipatti",
+   "texto": "sappurisasaṃsevo hi, sāriputta, sotāpattiyaṅgaṃ, saddhammassavanaṃ sotāpattiyaṅgaṃ, yonisomanasikāro sotāpattiyaṅgaṃ, dhammānudhammappaṭipatti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 361:2:52"
+   ],
+   "impreso": "la°",
+   "texto": "acchiddehi asabalehi akammāsehi bhūjissehi viññūpasatthehi aparāmaṭṭhehi",
+   "origen": "revisión final",
+   "modelo": "SN V 343",
+   "nota": "«la°» es el signo de peyyāla, no una palabra. El «[pe]» que sigue señala la misma omisión.",
+   "seguridad": "media"
+  },
+  {
+   "ocurrencias": [
+    "SN V 363:8:38",
+    "SN V 363:8:43"
+   ],
+   "impreso": "bhe° pa°",
+   "texto": "bhedā param",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 363:9:7"
+   ],
+   "impreso": "dug°",
+   "texto": "duggatiṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 363:12:17",
+    "SN V 363:12:22",
+    "SN V 363:12:26"
+   ],
+   "impreso": "bhe° pa° ma°",
+   "texto": "bhedā param maraṇā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 363:16:35",
+    "SN V 363:16:40",
+    "SN V 363:16:44"
+   ],
+   "impreso": "bhe° pa° ma°",
+   "texto": "bhedā param maraṇā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 363:20:15",
+    "SN V 363:20:20",
+    "SN V 363:20:24"
+   ],
+   "impreso": "bhe° pa° ma°",
+   "texto": "bhedā param maraṇā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 363:25:28",
+    "SN V 363:25:33",
+    "SN V 363:25:37"
+   ],
+   "impreso": "bhe° pa° ma°",
+   "texto": "bhedā param maraṇā āpāyam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 363:28:27",
+    "SN V 363:28:32",
+    "SN V 363:28:36"
+   ],
+   "impreso": "bhe° pa° ma°",
+   "texto": "bhedā param maraṇā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 364:19:3",
+    "SN V 364:19:11"
+   ],
+   "impreso": "Catuhi° °ariyasāvako",
+   "texto": "Catuhi bhikkhave dhammehi samannāgato ariyasāvako",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 364:21:33",
+    "SN V 364:22:3"
+   ],
+   "impreso": "Buddhe° Imehi°",
+   "texto": "Buddhe aveccappasādena samannāgato hoti Iti pi so Bhagavā la-pe satthā devamanussānam buddho bhagavā ti Dhamme Saṅghe Ariyakantehi sīlehi samannāgāto hoti akhaṇḍehi la-pe samādhisaṃvattanikehi Imehi kho bhikkhave catuhi dhammehi samannāgato",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 365:30:15",
+    "SN V 365:30:20"
+   ],
+   "impreso": "āpo° tejo°",
+   "texto": "āpodhātuyā tejodhātuyā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 367:22:17"
+   ],
+   "impreso": "mārisa°",
+   "texto": "mārisa moggallāna buddhe aveccappasādena samannāgamanaṃ hoti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 370:18:10"
+   ],
+   "impreso": "khā°",
+   "texto": "khādanti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 370:18:27"
+   ],
+   "impreso": "khā°",
+   "texto": "khādanti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 370:18:45"
+   ],
+   "impreso": "khā°",
+   "texto": "khādanti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 370:19:3"
+   ],
+   "impreso": "khā°",
+   "texto": "khādanti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 371:5:11"
+   ],
+   "impreso": "sutaṃ°",
+   "texto": "sutaṃ ekaṃ samayam Bhagavā Sakkesu viharati Kapilavatthusmiṃ Nigrodhārāme",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 371:6:12"
+   ],
+   "impreso": "Mahānamo°",
+   "texto": "Mahānāmo sakko yena Bhagavā tenupasaṅkami upasaṅkamitvā Bhagavantam abhivādetvā ekam antaṃ nisīdi Ekam antaṃ nisinno kho Mahānāmo sakko Bhagavantam etad avoca",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 371:7:15"
+   ],
+   "impreso": "Kapilavatthu°",
+   "texto": "Kapilavatthu iddhaṃ ceva phitañca bahujanam ākiṇṇamanussam sambādhavyūhaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 373:8:12",
+    "SN V 373:8:23",
+    "SN V 373:8:27"
+   ],
+   "impreso": "avinipāta° ni° sambodhi°",
+   "texto": "avinipātadhammaṃ niyataṃ sambodhiparāyaṇanti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 373:11:8",
+    "SN V 373:11:13",
+    "SN V 373:11:17"
+   ],
+   "impreso": "avi° ni° sambodhi°",
+   "texto": "avinipātadhammam niyatam sambodhiparāyanaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 373:18:24",
+    "SN V 373:18:29",
+    "SN V 373:18:33"
+   ],
+   "impreso": "avi° ni° sambodhi°",
+   "texto": "avinipātadhammam niyataṃ sambodhiparāyanaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 373:20:24",
+    "SN V 373:20:31"
+   ],
+   "impreso": "avini° ni°",
+   "texto": "avinipātadhammaṃ niyataṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 373:23:34",
+    "SN V 373:23:39",
+    "SN V 373:23:43"
+   ],
+   "impreso": "avi° ni° sambodhi°",
+   "texto": "avinipātadhammaṃ niyataṃ sambodhiparāyaṇaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 373:30:8",
+    "SN V 373:30:15"
+   ],
+   "impreso": "avini° ni°",
+   "texto": "avinipātadhammaṃ niyataṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 375:17:15",
+    "SN V 375:17:19",
+    "SN V 375:17:23"
+   ],
+   "impreso": "ek° an° ni°",
+   "texto": "ekamantaṃ nisinno",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 375:29:17"
+   ],
+   "impreso": "sa°",
+   "texto": "saraṇaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 375:29:34"
+   ],
+   "impreso": "sa°",
+   "texto": "saraṇaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 375:32:20",
+    "SN V 375:32:29",
+    "SN V 375:32:38"
+   ],
+   "impreso": "buddham° dhammam° saṅghaṃ°",
+   "texto": "Buddhaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 376:2:0"
+   ],
+   "impreso": "Buddhaṃdhammaṃ°",
+   "texto": "Buddhaṃ saraṇaṃ gato dhammaṃ saraṇaṃ gato",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 377:2:0"
+   ],
+   "impreso": "aveccappasadena°",
+   "texto": "aveccappasādena samannāgato hoti na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:4:26"
+   ],
+   "impreso": "Sarakāni°",
+   "texto": "Sarakāni sakko kālakato hoti so Bhagavatā vyākato sotāpanno avinipātadhammo niyato sambodhiparāyano ti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:5:25",
+    "SN V 378:5:32"
+   ],
+   "impreso": "sakkā° °Etthadaniko",
+   "texto": "sakkā saṅgamma samāgamma ujjhāyanti khīyanti vipācenti Acchariyam vata bho abbhutaṃ vata bho Etthadaniko",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:6:23"
+   ],
+   "impreso": "°sambodhisamparāyano",
+   "texto": "yatra hi nāma Sarakāṇi sakko kālakato so Bhagavatā vyākato sotāpanno avinipātadhammo niyato sambodhisamparāyano",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:8:21"
+   ],
+   "impreso": "°etad",
+   "texto": "sakko yena Bhagavā tenupasaṅkami upasaṅkamitvā Bhagavantam abhivādetvā ekam antaṃ nisīdi Ekam antaṃ nisinno kho Mahānāmo sakko Bhagavantam etad",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:9:24",
+    "SN V 378:9:31"
+   ],
+   "impreso": "sakko° °etthadāniko",
+   "texto": "sakko kālakato hoti so Bhagavatā vyākato sotāpanno avinipātadhammo niyato sambodhiparāyano ti Tatra sudam bhante sambahulā Sakkā saṅgamma samāgamma ujjhāyanti bhīyanti vipācenti Acchariyaṃ vata bho abbhutaṃ vata bho etthadāniko",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:10:6",
+    "SN V 378:10:18"
+   ],
+   "impreso": "bhavissati° °sambodhiparāyano",
+   "texto": "bhavissati yatra hi nāma Sarakāṇi sakko kālakato so Bhagavatā vyākato sotāpanno avinipātadhammo niyato sambodhiparāyano",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:12:6",
+    "SN V 378:12:16"
+   ],
+   "impreso": "Mahānama° °kathaṃ",
+   "texto": "mahānāma, dīgharattaṃ upāsako buddhaṃ saraṇaṃ gato dhammaṃ saraṇaṃ gato saṅghaṃ saraṇaṃ gato, so kathaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:13:23",
+    "SN V 378:13:38"
+   ],
+   "impreso": "sammāvadamano° °so",
+   "texto": "sammāvadamano vadeyya Dīgharattam upāsako Buddhaṃ saraṇaṃ gato dhammaṃ saraṇaṃ gato saṅghaṃ saraṇaṃ gato ti Sarakānisakkaṃ sammāvadamāno vadeyya Sarakāni Mahānāma sakko dīgharattam upāsako Buddhaṃ saraṇaṃ gato dhammaṃ saraṇaṃ gato saṅghaṃ saraṇaṃ gato so",
+   "origen": "revisión final",
+   "modelo": "SN V 375-376",
+   "nota": "El modelo de Feer también abrevia «saraṇaṃ gato». Se desarrolla con la fórmula fija.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 378:16:30",
+    "SN V 378:16:39"
+   ],
+   "impreso": "Bhagavā° °parimutto",
+   "texto": "Bhagavā la-pe satthā devamanussānam buddho bhagavā ti Dhamme Saṅghe Hāsapañño javanapañño vimuttiyā ca samannāgato so āsavanānaṃ khayā anāsavaṃ cetovimuttim paññāvimuttim diṭṭheva dhamme sayam abhiññā sacchikatvā upasampajja viharati Ayam pi kho Mahānāma puggalo parimutto nirayā parimutto tiracchānayoniyā parimutto pittivisayā parimutto",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 379:12:24"
+   ],
+   "impreso": "hāsa°",
+   "texto": "hāsapañño na javanapañño na ca vimuttiyā samannāgato",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 379:13:41"
+   ],
+   "impreso": "°nijjhānaṃ",
+   "texto": "tathāgatapaveditā cassa dhammā paññāya mattaso nijjhānaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 379:14:44",
+    "SN V 379:15:0"
+   ],
+   "impreso": "nirayaṃ° °apāyaduggativinipātaṃ",
+   "texto": "nirayaṃ agantā tiracchānayoniṃ agantā pittivisayam agantā apāyaduggativinipātaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 379:18:13"
+   ],
+   "impreso": "°na",
+   "texto": "na hāsapañño na javanapañño na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 379:21:16",
+    "SN V 379:21:26"
+   ],
+   "impreso": "ayantā° °apāyaduggatinininipātaṃ",
+   "texto": "ayantā nirayam agantā tiracchānayonim agantā pittivisayaṃ agantā apāyaduggatinininipātaṃ",
+   "origen": "revisión final",
+   "modelo": "SN V 377, párrafo 12",
+   "nota": "Se conservan las erratas impresas «ayantā» (por «agantā») y «…inininipātaṃ».",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 381:7:0",
+    "SN V 381:7:5",
+    "SN V 381:7:10"
+   ],
+   "impreso": "ābā° duk° bāla°",
+   "texto": "ābādhiko dukkhito bāḷhagilāno",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 381:7:48",
+    "SN V 381:7:52"
+   ],
+   "impreso": "si° van°",
+   "texto": "sirasā vandati",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 381:8:34"
+   ],
+   "impreso": "āy°",
+   "texto": "āyasmā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 381:9:0"
+   ],
+   "impreso": "Anā°",
+   "texto": "Anāthapiṇḍikassa",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 381:11:15"
+   ],
+   "impreso": "āy°",
+   "texto": "āyasmā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 381:12:12"
+   ],
+   "impreso": "āy°",
+   "texto": "āyasmā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 382:1:7",
+    "SN V 382:1:12",
+    "SN V 382:1:17"
+   ],
+   "impreso": "apā° dug° vini°",
+   "texto": "apāyaṃ duggatiṃ vinipātaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 382:9:7",
+    "SN V 382:9:12",
+    "SN V 382:9:17"
+   ],
+   "impreso": "apā° dug° vi°",
+   "texto": "apāyaṃ duggatiṃ vinipātaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 382:17:0",
+    "SN V 382:17:5"
+   ],
+   "impreso": "apādug° vini°",
+   "texto": "apāyaṃ duggatiṃ vinipātaṃ",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 382:23:39",
+    "SN V 382:23:43",
+    "SN V 382:23:47",
+    "SN V 382:24:0"
+   ],
+   "impreso": "pa° ma° apā° dugvi°",
+   "texto": "parammaraṇā apāyaṃ duggatiṃ vinipātaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 382:29:38",
+    "SN V 382:29:45"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā paraṃ maraṇā apāyaṃ duggatiṃ vinipātaṃ nirayaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 383:2:33",
+    "SN V 383:2:40"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā parammaraṇā apāyaṃ duggatiṃ vinipātaṃ nirayam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 383:7:38",
+    "SN V 383:7:45"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā parammaraṇā apāyaṃ duggatiṃ vinipātaṃ nirayam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 383:13:33",
+    "SN V 383:13:40"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā parammaraṇā apāyaṃ duggatiṃ vinipātaṃ nirayam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 383:18:35",
+    "SN V 383:18:42"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā paraṃ maraṇā apāyaṃ duggatiṃ vinipātaṃ nirayaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 383:24:33",
+    "SN V 383:24:40"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā parammaraṇā apāyaṃ duggatiṃ vinipātaṃ nirayam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 383:29:38",
+    "SN V 383:29:45"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā parammaraṇā apāyaṃ duggatiṃ vinipātaṃ nirayam",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 384:2:33",
+    "SN V 384:2:40"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā paraṃ maraṇā apāyaṃ duggatiṃ vinipātaṃ nirayaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 384:8:35",
+    "SN V 384:8:42"
+   ],
+   "impreso": "bhedā° °nirayam",
+   "texto": "bhedā paraṃ maraṇā apāyaṃ duggatiṃ vinipātaṃ nirayaṃ",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 387:19:0"
+   ],
+   "impreso": "tenupa°",
+   "texto": "tenupasaṅkami",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 389:13:43"
+   ],
+   "impreso": "tenupa°",
+   "texto": "tenupasaṅkami",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 392:15:33",
+    "SN V 392:15:41"
+   ],
+   "impreso": "Buddhe° °Iti",
+   "texto": "Buddhe aveccappasādena samannāgato hoti Iti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 392:16:18",
+    "SN V 392:16:26"
+   ],
+   "impreso": "satthā° °bhagavāti",
+   "texto": "satthā devamanussānam buddho bhagavāti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 401:6:12"
+   ],
+   "impreso": "hoti°",
+   "texto": "hoti itipi so bhagavā…pe… satthā devamanussānaṃ buddho bhagavāti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 401:10:8"
+   ],
+   "impreso": "puññā°",
+   "texto": "puññābhisandā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 401:11:23",
+    "SN V 401:11:31"
+   ],
+   "impreso": "catuhi° °teva",
+   "texto": "catuhi puññābhisandehi kusalābhisandehi samannāgatassa ariyasāvakassa na sukaram puññassa pamāṇaṃ gaṇetuṃ ettako puññābhisando kusalābhisando sukhassāhāro ti atha kho Asaṅkheyyo appameyyo mahāpuññakkhandho teva",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 401:15:0",
+    "SN V 401:15:9"
+   ],
+   "impreso": "gaṇetuṃ° °teva",
+   "texto": "gaṇetuṃ ettakāni udakāḷhakānīti vā ettakāni udakāḷhakasatānīti vā ettakāni udakāḷhakasahassānī ti vā ettakāni udakāḷhakasatasahassānī ti vā atha kho Asaṅkheyyo appameyyo mahā udakakkhandho teva",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 401:27:14",
+    "SN V 401:27:19"
+   ],
+   "impreso": "bhi° puññabhisandā°",
+   "texto": "bhikkhave puññābhisandā kusalābhisandā sukhassāhārā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 401:28:30",
+    "SN V 401:28:38"
+   ],
+   "impreso": "Buddhe° °Dhamme",
+   "texto": "Buddhe aveccappasādena samannāgato hoti Iti pi so Bhagavā la satthā devamanussānam buddho bhagavā ti ayam pathamo puññābhisando Puna ca param bhikkhave ariyasāvako Dhamme",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 402:3:35",
+    "SN V 402:3:44"
+   ],
+   "impreso": "cattāro° °sukhassāhārā",
+   "texto": "cattāro puññābhisandā kusalābhisandā sukhassāhārā",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 402:5:13",
+    "SN V 402:5:24"
+   ],
+   "impreso": "bhikkhave° °na",
+   "texto": "bhikkhave catuhi puññābhisandehi kusalābhisandehi samannāgatassa ariyasāvakassa na",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 402:5:36",
+    "SN V 402:5:45"
+   ],
+   "impreso": "gaṇetuṃ° °mahapuññakkhandho",
+   "texto": "gaṇetuṃ ettako puññabhisando kusalābhisando sukhassāhāro ti atha kho Asaṅkheyyo appameyyo mahapuññakkhandho",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 402:27:20",
+    "SN V 402:27:30"
+   ],
+   "impreso": "dhammehi° °mahābhogo",
+   "texto": "dhammehi samannāgato ariyasāvako aḍḍho mahaddhano mahābhogo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 402:29:8",
+    "SN V 402:29:19"
+   ],
+   "impreso": "bhikkhave° °samādhisaṃvattanikehi",
+   "texto": "bhikkhave ariyasāvako Buddhe aveccappasādena samannāgato hoti Iti pi so Bhagavā la-pe satthā devamanussānam buddho bhagavā ti Dhamme Saṅghe Ariyakantehi sīlehi samannāgato hoti akhaṇḍehi la samādhisaṃvattanikehi",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 402:30:13",
+    "SN V 402:30:24"
+   ],
+   "impreso": "bhikkhave° °mahābhogo",
+   "texto": "bhikkhave catuhi dhammehi samannāgato ariyasāvako aḍḍho mahaddhano mahābhogo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 403:18:34"
+   ],
+   "impreso": "hoti°",
+   "texto": "hoti avinipātadhammo niyato sambodhiparāyano",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 403:20:28"
+   ],
+   "impreso": "Buddhe°",
+   "texto": "Buddhe aveccappasādena samannāgato hoti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 403:21:28",
+    "SN V 403:21:38"
+   ],
+   "impreso": "dhammehi° °niyato",
+   "texto": "dhammehi samannāgato ariyasāvako sotāpanno hoti avinipātadhammo niyato",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 403:26:37"
+   ],
+   "impreso": "sakkaṃ°",
+   "texto": "sakkaṃ bhagavā etadavoca catūhi kho, bhaddiya, dhammehi samannāgato ariyasāvako sotāpanno hoti avinipātadhammo niyato sambodhiparāyaṇo. katamehi catūhi?",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 403:27:17"
+   ],
+   "impreso": "ariyasāvako°",
+   "texto": "ariyasāvako Buddhe aveccappasādena samannāgato hoti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 403:28:22",
+    "SN V 403:28:30"
+   ],
+   "impreso": "catuhi° °sambodhiparāyano",
+   "texto": "catuhi dhammehi samannāgato ariyasāvako sotāpanno hoti avinipātadhammo niyato sambodhiparāyano",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 404:4:27"
+   ],
+   "impreso": "Mahānāmam°",
+   "texto": "Mahānāmam sakkam Bhagavā etad avoca",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 404:5:17"
+   ],
+   "impreso": "ariyasāvako°",
+   "texto": "ariyasāvako buddhe aveccappasādena samannāgato hoti",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 404:6:29",
+    "SN V 404:6:39"
+   ],
+   "impreso": "dhammehi° °sambodhiparāyano",
+   "texto": "dhammehi samannāgato ariyasāvako sotāpanno hoti avinipātadhammo niyato sambodhiparāyano",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 414:13:15"
+   ],
+   "impreso": "pa°",
+   "texto": "pajānāti Samādhim bhikkhave bhāvetha samāhito bhikkhave bhikkhu yathābhūtam pajānāti Tasmā ti ha bhikkhave Idam dukkhanti yogo karaṇīyo Ayaṃ dukkhasamudayo ti yogo karanīyo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 414:14:0"
+   ],
+   "impreso": "pa°",
+   "texto": "pajānāti Samādhim bhikkhave bhāvetha samāhito bhikkhave bhikkhu yathābhūtam pajānāti Tasmā ti ha bhikkhave Idam dukkhanti yogo karaṇīyo Ayaṃ dukkhasamudayo ti yogo karanīyo Ayam dukkhanirodho ti yogo karaṇīyo",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 416:20:3",
+    "SN V 416:20:7",
+    "SN V 416:20:17",
+    "SN V 416:20:27"
+   ],
+   "impreso": "Ye° °anāgatam addhānam° °abhisambujjhissanti",
+   "texto": "Ye hi keci bhikkhave anāgatam addhānam samaṇā vā brāhmaṇā vā yathābhūtam abhisambujjhissanti sabbe te cattāri ariyasaccāni yathābhūtam abhisambujjhissanti",
+   "origen": "sustitución revisada"
+  },
+  {
+   "ocurrencias": [
+    "SN V 417:13:14"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhave",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 419:29:22",
+    "SN V 419:29:32",
+    "SN V 419:29:40",
+    "SN V 419:29:48",
+    "SN V 419:30:0",
+    "SN V 419:30:10",
+    "SN V 419:30:20",
+    "SN V 419:30:32",
+    "SN V 419:30:41",
+    "SN V 419:30:51"
+   ],
+   "impreso": "gandha° ñāti° yāna° gāmā° nigama° nagara° janapada° itthi° purisa° surā°",
+   "texto": "gandhakathaṃ,",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 420:1:0",
+    "SN V 420:1:11",
+    "SN V 420:1:27",
+    "SN V 420:1:40"
+   ],
+   "impreso": "visikhā° kumbhaṭṭhāna° pubbapeta° nānatta°",
+   "texto": "visikhākathaṃ kumbhaṭṭhānakathaṃ, pubbapetakathaṃ nānattakathaṃ,",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 421:17:0",
+    "SN V 421:17:8"
+   ],
+   "impreso": "cakkhu° ñaṇa°",
+   "texto": "cakkhukaraṇī ñāṇakaraṇī",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 425:16:47"
+   ],
+   "impreso": "ariya°",
+   "texto": "ariyasaccaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 425:17:15"
+   ],
+   "impreso": "ariya°",
+   "texto": "ariyasaccaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 426:6:25",
+    "SN V 426:6:41"
+   ],
+   "impreso": "ariyasaccāni° °ayaṃ",
+   "texto": "ariyasaccāni katamāni cattāri Dukkham ariyasaccaṃ dukkhasamudayam ariyasaccaṃ dukkhanirodham ariyasaccaṃ ayaṃ",
+   "origen": "revisión final",
+   "modelo": "SN V 425",
+   "nota": "Feer imprime «ayaṃ» delante de la cuarta verdad (en el modelo no aparece). Se conserva.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 426:12:13"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhave",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 426:17:13"
+   ],
+   "impreso": "bhi°",
+   "texto": "bhikkhave",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 429:13:21",
+    "SN V 429:13:30"
+   ],
+   "impreso": "bhikkhu° °nisīdi",
+   "texto": "bhikkhu yena Bhagavā tenupasaṅkami upasaṅkamitvā Bhagavantam abhivādetvā ekam antaṃ nisīdi",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 432:18:10"
+   ],
+   "impreso": "yathā°",
+   "texto": "yathābhūtaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 432:19:0"
+   ],
+   "impreso": "yathā°",
+   "texto": "yathābhūtaṃ",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 448:19:23",
+    "SN V 448:19:29",
+    "SN V 448:19:33",
+    "SN V 448:19:38",
+    "SN V 448:19:44"
+   ],
+   "impreso": "virā° ni° upa° abhi° sambo°",
+   "texto": "virāgāya nirodhāya upasamāya abhiññāya sambodhāya",
+   "origen": "texto VRI"
+  },
+  {
+   "ocurrencias": [
+    "SN V 449:14:10",
+    "SN V 449:14:17"
+   ],
+   "impreso": "yathā° nappa°",
+   "texto": "yathābhūtaṃ nappajānanti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 449:15:0"
+   ],
+   "impreso": "yathānappa°",
+   "texto": "yathābhūtaṃ nappajānanti",
+   "origen": "segunda pasada de DeepSeek, comprobada en las fuentes"
+  },
+  {
+   "ocurrencias": [
+    "SN V 449:17:44"
+   ],
+   "impreso": "abhi°",
+   "texto": "abhiramanti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 449:18:28"
+   ],
+   "impreso": "abhi°",
+   "texto": "abhiramanti",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 450:15:45"
+   ],
+   "impreso": "saṅ°",
+   "texto": "saṅkhāre",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN V 451:13:28",
+    "SN V 451:13:34"
+   ],
+   "impreso": "Pari° mahan°",
+   "texto": "pariḷāho mahantataro",
+   "origen": "fórmula impresa entera por Feer"
+  },
+  {
+   "ocurrencias": [
+    "SN II 162:13:24"
+   ],
+   "impreso": "addhānam°",
+   "texto": "addhānaṃ dhātuso va sattā saṃsandanti samenti Asaddhā asaddhehi saddhiṃ saṃsandanti samenti kusītā kusītehi saddhiṃ duppaññā duppaññehi saddhiṃ Saddhā saddhehi saddhiṃ āraddhaviriyā āraddhaviriyehi saddhiṃ paññavanto paññavantehi saddhiṃ saṃsandanti",
+   "origen": "revisión final",
+   "modelo": "SN II 155 y SN II 162, párrafo 14",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:28:0"
+   ],
+   "impreso": "addhānam°",
+   "texto": "addhānaṃ dhātuso va sattā saṃsandanti samenti Ahirikā ahirikehi saddhiṃ saṃsandanti samenti muṭṭhasatino muṭṭhasatīhi saddhiṃ duppaññā duppaññehi saddhiṃ Hirimanā hirimanehi saddhiṃ upaṭṭhitasatino upaṭṭhitasatīhi saddhiṃ paññavanto paññavantehi saddhiṃ saṃsandanti",
+   "origen": "revisión final",
+   "modelo": "SN II 155 y SN II 163, párrafo 5",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:9:22"
+   ],
+   "impreso": "saddhim°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "revisión final",
+   "modelo": "SN II 162-166 (fórmula de la lista)",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN II 163:10:0"
+   ],
+   "impreso": "saddhim°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "revisión final",
+   "modelo": "SN II 162-166 (fórmula de la lista)",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:4:9"
+   ],
+   "impreso": "saddhim°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "revisión final",
+   "modelo": "SN II 162-166 (fórmula de la lista)",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN II 164:18:42"
+   ],
+   "impreso": "saddhim°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "revisión final",
+   "modelo": "SN II 162-166 (fórmula de la lista)",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN II 165:20:28"
+   ],
+   "impreso": "saddhim°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "revisión final",
+   "modelo": "SN II 162-166 (fórmula de la lista)",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN II 166:30:45"
+   ],
+   "impreso": "saddhim°",
+   "texto": "saddhiṃ saṃsandanti samenti",
+   "origen": "revisión final",
+   "modelo": "SN II 162-166 (fórmula de la lista)",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:3:30"
+   ],
+   "impreso": "°majjhantikaṃ",
+   "texto": "majjhantikaṃ samayaṃ viharituṃ tena tena bojjhaṅgena majjhantikaṃ",
+   "origen": "revisión final",
+   "modelo": "SN V 71",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:4:22"
+   ],
+   "impreso": "°sāyaṇhasamayaṃ",
+   "texto": "sāyanhasamayaṃ viharitum tena tena bojjhaṅgena sāyaṇhasamayaṃ",
+   "origen": "revisión final",
+   "modelo": "SN V 71",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 72:6:12"
+   ],
+   "impreso": "°cavatīti",
+   "texto": "cavatīti",
+   "origen": "revisión final",
+   "modelo": "—: lo omitido ya está en «hoti°»",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 313:26:22"
+   ],
+   "impreso": "°sato",
+   "texto": "so sato va assasati sato",
+   "origen": "revisión final",
+   "modelo": "SN V 313 (Feer, sutta anterior)",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 315:11:27"
+   ],
+   "impreso": "°paccassosi",
+   "texto": "paccassosi",
+   "origen": "revisión final",
+   "modelo": "—: lo omitido ya está en «āyasmā°»",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 315:15:47"
+   ],
+   "impreso": "°Dīgham",
+   "texto": "Dīgham",
+   "origen": "revisión final",
+   "modelo": "—: lo omitido ya está en «pallaṅkam°»",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 367:22:25"
+   ],
+   "impreso": "°sattā",
+   "texto": "Iti pi so Bhagavā la-pe satthā devamanussānam buddho bhagavā ti Buddhe aveccappasādena samannāgamana hetu kho mārisa Moggalāna evam idhekacce sattā",
+   "origen": "revisión final",
+   "modelo": "SN V 367, párrafo 8 (sutta anterior)",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  },
+  {
+   "ocurrencias": [
+    "SN V 403:18:40"
+   ],
+   "impreso": "°katamehi",
+   "texto": "katamehi",
+   "origen": "revisión final",
+   "modelo": "—: lo omitido ya está en «hoti°»",
+   "nota": "Signo que GRETIL copió como la letra «o»; corregido en la capa de GRETIL el 2026-12-07.",
+   "seguridad": "alta"
+  }
+ ]
+}
