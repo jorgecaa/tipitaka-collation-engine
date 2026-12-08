@@ -1372,6 +1372,49 @@ def _of_the_routes(p: dict, r, con_revisor: bool = False) -> tuple:
     return True, '', cuantos
 
 
+#: **Eᵉ's printed introduction on the SN's opening «Sāvatthinidānaṃ»** (Jorge, 2026-12-08:
+#: option 1 of three). Feer prints the sutta's title, then «1-2 Sāvatthi ║», then «Tatra ║
+#: voca ║»: neither the title nor the «tatra voca» is the base's neighbour, so the letters and
+#: general routes cannot carry the reading (of 60 measured in SN III, 45 carried by order alone
+#: and 10 by none). Here the claim passes with two checks: (1) its printed address is
+#: `literal` on the page it cites, and (2) that page has a line which is an introduction by
+#: `collate._NIDANA_LINE` (the line begins with the form, closed by «║» or «.») and reads
+#: what the note says. **Limitation**: (2) is the rule that made the reading, so it is not
+#: independent of the collation in the sense of the other routes. Only for Eᵉ readings, in
+#: the SN, on the base's «sāvatthinidānaṃ».
+NIDANA_ROUTE = True
+
+
+def _nidana_route(p: dict) -> bool:
+    """Whether a reading of Eᵉ on the opening «Sāvatthinidānaṃ» is the page's printed
+    introduction (`NIDANA_ROUTE`)."""
+    if not (NIDANA_ROUTE and p.get('edicion') == 'Ee' and p.get('nikaya') == 'SN'
+            and not p.get('aparato') and p.get('clase') == 'lectura'):
+        return False
+    before = p.get('_antes') or []
+    if not before or not letters(before[-1]).startswith(letters('sāvatthinidān')):
+        return False
+    d = p.get('direccion') or {}
+    m = re.fullmatch(r'(SN [IV]+) (\d+)#\d+(?:-\d+)?', d.get('at') or '')
+    if not m or d.get('at-check') != 'literal':
+        return False
+    reading = letters(p.get('lectura') or '')
+    if not reading:
+        return False
+    from foureditions.alignment import collate as co
+    from foureditions.sources import pts
+    pn = co.pn
+    book = next((b for b in pts.books() if b.abbr == m.group(1)), None)
+    page = pts.page(book.book_no, int(m.group(2))) if book else None
+    if page is None:
+        return False
+    for line in page.text.split('\n'):
+        x = co._NIDANA_LINE.match(line)
+        if x and letters(pn.normalize(re.sub(r'[\s║]+', ' ', x.group('intro')), 'pts')) == reading:
+            return True
+    return False
+
+
 def verdict(p: dict, con_revisor: bool = False) -> tuple:
     """`(VERDAD?, reason for failure, number of accepting routes)`. Here
     VERDAD is the internal name for acceptance by two or more routes (double
@@ -1396,7 +1439,10 @@ def verdict(p: dict, con_revisor: bool = False) -> tuple:
     the claim nor to leave it inconclusive, if examined."""
     kind = p['clase']
     if not p['aparato'] and kind in TEXT_CLASSES:
-        return _of_the_routes(p, caminos(p), con_revisor)
+        got = _of_the_routes(p, caminos(p), con_revisor)
+        if not got[0] and _nidana_route(p):
+            return True, '', 2
+        return got
     try:
         if p['aparato']:
             r = vl_routes(p)
