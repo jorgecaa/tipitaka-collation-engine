@@ -633,6 +633,18 @@ def _vri_start(u: dict):
     return (c.get('file'), str(c.get('paragraph'))) if c.get('file') else None
 
 
+
+#: **Released from quarantine** (Jorge, 2026-12-08: «sácalas de la cuarentena, ya están ok»).
+#: Units the table puts in quarantine (`flags`) that are collated and published all the same,
+#: read case by case: SN 34.35-40 and SN 24.39 (quarantined for their Thai span, `ke:ausente`).
+QUARANTINE_RELEASED = frozenset({'SN 34.35-40', 'SN 24.39'})
+
+
+def in_quarantine(u: dict) -> bool:
+    """The unit is left out of the collation: in quarantine and not released."""
+    return 'quarantine' in (u.get('flags') or ()) and u.get('id') not in QUARANTINE_RELEASED
+
+
 def _until_the_next(units: list, i: int, pagina,
                         limit_: int = MAXIMUM_PAGES, same_start_bounds: bool = True) -> Optional[int]:
     """End of unit `i`, inferred from the next unit's START.
@@ -669,8 +681,7 @@ def _until_the_next(units: list, i: int, pagina,
         return None
     book, desde = aqui
     for v in units[i + 1:]:
-        if not same_start_bounds and PTS_WINDOW_SKIPS_QUARANTINE \
-                and 'quarantine' in (v.get('flags') or ()):
+        if not same_start_bounds and PTS_WINDOW_SKIPS_QUARANTINE and in_quarantine(v):
             continue                    # not collated: a duplicate under the PTS's numbering
         if start is not None and _vri_start(v) == start and not (v.get('pts') or {}).get('ref'):
             continue                    # begins where this unit does, paged by the VRI mark only
@@ -3105,7 +3116,10 @@ NIDANA_EXCEPTIONS: dict = {
         'SN 1.3', 'SN 1.4', 'SN 1.5', 'SN 1.6', 'SN 1.7', 'SN 1.8', 'SN 1.9', 'SN 1.10',
         'SN 1.12', 'SN 1.13', 'SN 1.71', 'SN 2.4', 'SN 2.6', 'SN 2.7', 'SN 2.8', 'SN 2.10',
         'SN 3.5', 'SN 3.7', 'SN 34.3', 'SN 35.43', 'SN 35.84', 'SN 35.94', 'SN 43.1',
-        'SN 45.48', 'SN 45.49', 'SN 45.71-75', 'SN 46.5')},
+        'SN 45.48', 'SN 45.49', 'SN 45.71-75', 'SN 46.5',
+        # SN III 219: «Rūpī ca arūpī ca ║ 3 Rūpī ca arūpī ca attā hoti…», the peyyāla's
+        # introduction is SN 24.38's («Arūpī attā ║ 1-3 Sāvatthi»)
+        'SN 24.39')},
     # «1 Ekaṃ samayam Bhagavā Sāvatthiyaṃ viharati Jetavane Anāthapiṇḍikassa ārāme ║»
     'SN 35.104': (NIDANA_IN_FULL, 'SN IV 105', 13),
     'SN 42.1': (NIDANA_IN_FULL, 'SN IV 305', 5),

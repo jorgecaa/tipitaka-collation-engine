@@ -4334,7 +4334,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
     for u in units_of(file):
         if only and u['id'] not in only:
             continue
-        quarantine = 'quarantine' in (u.get('flags') or [])
+        quarantine = co.in_quarantine(u)
         ap = None
         if not quarantine:
             ap = facts.get(u['id']) if facts is not None else aparato(u['id'])
@@ -4858,7 +4858,7 @@ def run_all(names: list) -> list:
     files_of = collections.defaultdict(list)       # unit → files that carry it
     for f in names:
         for u in units_of(f):
-            if 'quarantine' not in (u.get('flags') or []) and f not in files_of[u['id']]:
+            if not co.in_quarantine(u) and f not in files_of[u['id']]:
                 files_of[u['id']].append(f)
     sizes = _unit_sizes(list(files_of))
     ids = _longest_first(list(files_of), sizes)
