@@ -268,6 +268,13 @@
    "lectura": "assupasannaṃ"
   },
   {
+   "nota": "SN 16.1|19",
+   "testigo": "Se",
+   "veredicto": "ABBREVIATES",
+   "pagina": "paribhuñjissāma. santuṭṭhā bhavissāma itarītarena piṇḍapātena …pe… santuṭṭhā bhavissāma itarītarena senāsanena …pe…",
+   "nota_revision": "la VRI dice «evaṃ sabbaṃ kātabbaṃ»; Sᵉ abrevia con «…pe…» tras cada miembro. Jorge 2026-12-08: pe es peyyāla y cumple la función de abreviar"
+  },
+  {
    "nota": "SN 16.4|34",
    "testigo": "Ee",
    "veredicto": "HAS",
@@ -505,6 +512,34 @@
    "nota_revision": "«ettakaṃ cepi» por «ettakampi kho»: la partícula pasa a la vecina"
   },
   {
+   "nota": "SN 22.99|12",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "rūpam attato samanupassati …pe… vedanaṃ saññaṃ saṅkhāre viññāṇam attato samanupassati",
+   "nota_revision": "«…pe…» dos palabras antes del sitio. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+  },
+  {
+   "nota": "SN 23.2|18",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "12-14 Vedanaṃ vikiratha Saññam vikiratha Saṅkhāre vikiratha 15 Viññāṇaṃ vikiratha",
+   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)"
+  },
+  {
+   "nota": "SN 23.2|19",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "12-14 Vedanaṃ vikiratha Saññam vikiratha Saṅkhāre vikiratha 15 Viññāṇaṃ vikiratha",
+   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)"
+  },
+  {
+   "nota": "SN 23.2|20",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "12-14 Vedanaṃ vikiratha Saññam vikiratha Saṅkhāre vikiratha 15 Viññāṇaṃ vikiratha",
+   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)"
+  },
+  {
    "nota": "SN 23.7|1",
    "testigo": "Ce",
    "veredicto": "OTHER",
@@ -627,6 +662,13 @@
    "lectura": "sāvatthiyaṃ",
    "pagina": "677. sāvatthiyaṃ: -…pe…- samādhismiṃ samāpattikusalo hoti, na samādhismiṃ abhinīhārakusalo",
    "nota_revision": "«sāvatthiyaṃ:» por sāvatthinidānaṃ (decisión de Jorge)"
+  },
+  {
+   "nota": "SN 34.16|2",
+   "testigo": "Ce",
+   "veredicto": "ABBREVIATES",
+   "pagina": "677. sāvatthiyaṃ: -…pe…- samādhismiṃ samāpattikusalo hoti, na samādhismiṃ abhinīhārakusalo -…pe…-",
+   "nota_revision": "«-…pe…-» tras el primer miembro abarca el resto de la lista. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
   },
   {
    "nota": "SN 34.17|3",
@@ -976,6 +1018,13 @@
    "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
   },
   {
+   "nota": "SN 45.122-126|5",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "--114. Samudda--6. 3. Idha° °bhikkhu sammādiṭṭhim bhāveti",
+   "nota_revision": "la serie se da por título («Samudda--6») con «°». Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+  },
+  {
    "nota": "SN 45.122-126|6",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
@@ -1003,6 +1052,13 @@
    "pagina": "Icchāmāham bhikkhave temāsam patisalliyituṃ",
    "nota_revision": "",
    "lectura": "patisalliyituṃ"
+  },
+  {
+   "nota": "SN 45.134-138|2",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "--138. Samudda--6. 3. Idha° °bhikkhu sammādiṭṭhim bhāveti",
+   "nota_revision": "la serie se da por título («Samudda--6») con «°». Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
   },
   {
    "nota": "SN 45.134-138|3",
@@ -1176,6 +1232,20 @@
    "nota_revision": ""
   },
   {
+   "nota": "SN 55.33|1",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "3--5. Idha bhikkhave ariyasāvako Buddhe° °Iti pi so Bhagavā …pe… satthā° °bhagavāti Dhamme Saṅghe 6. Paññavā hoti",
+   "nota_revision": "«°» y «…pe…» en la fórmula, unas 8 palabras antes. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+  },
+  {
+   "nota": "SN 55.42|1",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "Buddhe aveccappasādena samannāgato hoti° Dhamme Saṅghe Vigatamalamaccherena",
+   "nota_revision": "«°» dos palabras antes del sitio. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+  },
+  {
    "nota": "SN 55.6|37",
    "testigo": "Ee",
    "veredicto": "OTHER",
@@ -1204,6 +1274,13 @@
    "veredicto": "ABBREVIATES",
    "pagina": "15. Vajjīhi Malle 16. Mallehi Kosale 17.",
    "nota_revision": "secciones numeradas sin texto, como SN 55.6|45"
+  },
+  {
+   "nota": "SN 56.32|5",
+   "testigo": "Ee",
+   "veredicto": "ABBREVIATES",
+   "pagina": "Ahaṃ dukkham ariyasaccaṃ yathābhūtam abhisamecca …pe… dukkhanirodhagāminipaṭipadam",
+   "nota_revision": "«…pe…» (peyyāla) en el sitio, sección «Yo ca kho bhikkhave». Jorge 2026-12-08: abreviación. El clasificador daba «omite» porque la continuación repite el comienzo del lema"
   },
   {
    "nota": "SN 6.1|15",
