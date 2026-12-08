@@ -31,9 +31,10 @@ words). Against 1,546 set-aside SN omissions labelled by two language models and
 without `hint`. Reads only; writes nothing.
 
 **Known limitation, left for later** (2026-12-08): a passage repeated on the page with the lemma
-missing from one copy only, or with a parallel. `hint` lands on another copy and the answer is HAS
-(24 fabricated omissions) or OTHER (8); three more read as OTHER for other causes. They cannot go
-in the hand-checked list. Cases, diagnosis and what was tried: docs/silencio-fabricados-pendientes.md.
+missing from one copy only, or with a parallel. `hint` lands on another copy, or on none, and the
+answer is HAS (24 fabricated omissions), OTHER (8) or NOT_FOUND (8); eight more fail at the gap
+itself (an anchor broken by sandhi, a split word, a neighbouring sutta's word; one rule that abstains). They cannot go in
+the hand-checked list. Cases, diagnosis and what was tried: docs/silencio-fabricados-pendientes.md.
 """
 from __future__ import annotations
 

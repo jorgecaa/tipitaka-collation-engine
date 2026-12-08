@@ -1,16 +1,20 @@
-# Omisiones fabricadas que el clasificador lee como «la trae» u «otra lectura»: pendiente
+# Omisiones fabricadas que el clasificador no clasifica como omisión: pendiente
 
 Fecha: 2026-12-08. Módulo: `src/foureditions/verification/silence.py`.
 
 ## 1. Resumen
 
-- En el banco fabricado (`measure_truth`: 12 unidades × 2 semillas) hay **35 omisiones verdaderas mal clasificadas** que se revisaron una por una:
+- En el banco fabricado (`measure_truth`: 12 unidades × 2 semillas) hay **48 omisiones verdaderas mal clasificadas** que se revisaron una por una:
   - **24 salen como `HAS`** («la trae»): sección 3.
   - **11 salen como `OTHER`** («otra lectura»): sección 4.
-- En las 35 el testigo fabricado omite de verdad el lema; **ninguna es un defecto de la fabricación**.
-- **Causa principal (32 de 35):** el pasaje del lema se repite en la página, o tiene un paralelo. En el sitio, el lema falta. El clasificador sitúa el sitio en otra repetición o en el paralelo:
+  - **13 salen como `NOT_FOUND`** («no se encontró»): sección 5.
+- En las 48 el testigo fabricado omite de verdad el lema; **ninguna es un defecto de la fabricación**.
+- **Causa principal (40 de 48):** el pasaje del lema se repite en la página, o tiene un paralelo. En el sitio, el lema falta. El clasificador sitúa el sitio en otra repetición o en el paralelo, o no consigue situarlo:
   - si allí está el lema, da «la trae»;
-  - si hay otras palabras, da «otra lectura».
+  - si hay otras palabras, da «otra lectura»;
+  - si no encuentra anclas, o las repeticiones discrepan, da «no se encontró».
+- **Causa secundaria (7 de 48):** en el propio sitio, una alteración de la frontera del hueco rompe el ancla. Puede ser un sandhi que une las dos vecinas, una palabra partida o una palabra del sutta vecino.
+- **El caso restante (1 de 48):** una regla que se abstiene a propósito cuando junto al tramo que falta hay otra copia del lema (caso 48).
 - **Se dejan así.** No pueden ir a la lista revisada a mano (`data/support/silencio-revisado.json`): la lista es para notas reales del SN, y estos testigos son fabricados. Resolverlas pide reglas, que quedan para más adelante.
 
 ## 2. Cómo falla
@@ -96,12 +100,45 @@ Es la misma familia que los 24 de la sección 3. La diferencia es que el lugar q
 - El clasificador lee ese «evaṃ» como lectura del sitio y da «otra lectura».
 - Ese «evaṃ» es texto del sutta vecino; el aparato no debe registrarlo («NOTHING» en `ground_truth`). La etiqueta del banco es la correcta: el testigo omite «me sutaṃ». **Es error del clasificador.**
 
-## 5. Lo que ya se probó
+## 5. Los 13 casos que salen como «no se encontró»
+
+Revisados el 2026-12-08. Para separar las causas, cada caso se volvió a correr en dos condiciones:
+- con la pista del clasificador puesta en el hueco verdadero;
+- con la página recortada a 60 palabras alrededor del hueco.
+
+### 5.1. Busca en otro lugar (8)
+
+Con la pista puesta en el hueco, los 8 dan «omite»: el error está en dónde busca, no en cómo lee el sitio.
+
+| # | Unidad | Semilla | Testigo | a | Lema | Qué ocurre |
+|---|---|---|---|---|---|---|
+| 36 | DN 9 | 1 | Eᵉ | 2354 | vadeyyuṃ ambho | No obtiene pista. Las repeticiones del pasaje discrepan (unas «la trae», otra «omite») y no puede elegir. |
+| 37 | DN 9 | 2 | Eᵉ | 2195 | tumhe | No obtiene pista. La fórmula «api pana tumhe āyasmanto» se repite unas diez veces. |
+| 38 | DN 11 | 2 | Cᵉ | 1299 | abhibhū anabhibhūto aññadatthudaso | La pista se va a la repetición del pasaje, a 42 palabras. |
+| 39 | DN 9 | 1 | Sᵉ | 3337 | pāsādaṃ puratthimāya | La pista se va a 161 palabras. |
+| 40 | DN 9 | 2 | Sᵉ | 2546 | pāsādassa ārohaṇāya | La pista se va a 249 palabras antes. Hay grafías alteradas cerca («pūriso» −4, «evāṃ» +3). |
+| 41 | DN 9 | 2 | Eᵉ | 2546 | pāsādassa ārohaṇāya | El recorte de página del banco está centrado a ~222 palabras del hueco. |
+| 42 | DN 9 | 2 | Eᵉ | 2558 | karosi jānāsi taṃ pāsādaṃ | El recorte está centrado a ~224 palabras del hueco. |
+| 43 | MN 82 | 2 | Eᵉ | 515 | kho raṭṭhapālassa | El recorte está centrado a ~94 palabras, en otra frase «atha kho raṭṭhapālassa …». |
+
+### 5.2. En el propio sitio no puede leer (5)
+
+Aun con la pista y la página puestas en el hueco, no da «omite».
+
+| # | Unidad | Semilla | Testigo | a | Lema | Página en el hueco | Qué ocurre |
+|---|---|---|---|---|---|---|---|
+| 44 | DN 9 | 2 | Sᵉ | 3760 | tvaṃ citta kinti byākareyyāsīti | «anāgatoti evampuṭṭho ▮ sace pana» | El sandhi une «evaṃ puṭṭho», que es el ancla izquierda. |
+| 45 | SN 22.59 | 1 | Kᵉ | 247 | aniccaṃ bhante yaṃ panāniccaṃ | «niccaṃ vā aniccamvāti ▮ dukkhaṃ vā» | El sandhi une «aniccaṃ vāti». Además, el recorte de página está centrado 32 palabras después del hueco. |
+| 46 | SN 22.59 | 1 | Cᵉ | 247 | aniccaṃ bhante yaṃ panāniccaṃ | «ni ccaṃ vā aniccamvāti ▮ dukkhaṃ vā» | El sandhi une «aniccaṃ vāti». Con la pista en el hueco da «otra lectura». |
+| 47 | MN 26 | 1 | Eᵉ | 2615 | upasampajja | «tathāgato bāhulliko ▮ vi harissathāti» | «viharissathāti» está partida y rompe el ancla derecha. |
+| 48 | DN 11 | 2 | Cᵉ | 445 | ādisantaṃ | «parasattānaṃ ▮ vitakkitampi ādisantaṃ» | Falta un tramo de cinco palabras («parapuggalānaṃ cittampi ādisantaṃ cetasikampi ādisantaṃ»), y la página sigue con otro «ādisantaṃ». La regla «falta un tramo con otra copia del lema al lado» se abstiene a propósito. Aquí sí se podía decidir: el «ādisantaṃ» que queda va con «vitakkitampi». |
+
+## 6. Lo que ya se probó
 
 - **Recuento de copias** (plan 2a, interruptor `COPY_COUNT`, medido el 2026-12-08). La regla era: si entre las dos palabras que el motor alinea a cada lado la página tiene una copia del lema menos que la VRI, y no hay marca de abreviación, el testigo omite. **Resultado:** no resolvió ninguno de 15 casos de este tipo y añadió 78 omisiones falsas en los controles. Está apagada.
 - **Ampliar los límites** (2b) y **pista en el centro del lema** (2g): no superaron la aceptación. Están apagadas.
 
-## 6. Cómo reproducirlos
+## 7. Cómo reproducirlos
 
 El banco fabricado está en `measure_truth` y `ground_truth`. Para un caso:
 
