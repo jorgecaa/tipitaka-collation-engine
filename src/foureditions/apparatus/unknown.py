@@ -366,10 +366,23 @@ def unreliable_of(e: str, cause: str, entry: dict, text: str, lemma: str = '') -
     return {'silence': _SILENCE_OF[said]} if said in _SILENCE_OF else None
 
 
+def page_of_unreliable(app: str, nikaya: str) -> str:
+    """The PTS page key (`pts:MN:I:12`) of an unreliable Eᵉ reading, from the P mark the note's
+    `<app>` carries (`page-P="1.0012"`), as the notes that cite Eᵉ take their `Ee`; '' in the
+    books whose Eᵉ page comes from the collation (`EE_FROM_COLLATION`) or without a mark.
+    Jorge, 2026-12-09: «cuando veo alguna unreliable, dice que la imagen del escaneo no está
+    disponible. el texto tampoco aparece como disponible.»"""
+    from foureditions.apparatus import collated as cl
+    m = re.search(r' page-P="(\d+)\.(\d+)"', app or '')
+    if not m or not nikaya or nikaya in cl.EE_FROM_COLLATION:
+        return ''
+    return cl.facsimile_attribute(nikaya, f'{m.group(1)}.{int(m.group(2))}').get('Ee-facs', '')
+
+
 def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dict, unit: str,
-                    lemma: str = '') -> tuple:
+                    lemma: str = '', facs: str = '') -> tuple:
     """`(value, rdgs)`: the card's value without the editions that go into the note as unreliable
-    readings, and those readings' `<rdg>` elements."""
+    readings, and those readings' `<rdg>` elements, with the page they are on (`facs`)."""
     from foureditions.verification.ee_validators import out_of_scope
     if not UNRELIABLE:
         return value, ''
@@ -385,6 +398,8 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
             keep.append(part)
             continue
         readings.pop(e, None)
+        if facs:
+            got['facs'] = facs
         inner = ' '.join(f'{k}="{html.escape(v, quote=True)}"' for k, v in got.items())
         rdgs.append(f'<rdg wit="{e}" {inner} unreliable="true"/>')
     return ' '.join(keep), ''.join(rdgs)
@@ -514,7 +529,7 @@ def cited_of(whole: str) -> dict:
 
 
 def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
-              collated_of: dict = None) -> dict:
+              collated_of: dict = None, nikaya: str = '') -> dict:
     mine = notes_of(raw)
     sites = [site_of(m.group(0)) for m, _, _ in mine]
     at = collections.defaultdict(dict)
@@ -540,7 +555,9 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
         value, nothing = value_of(cited, concord, entry, set_aside, lemma, readings, texts)
         value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
         value = with_silence(value, f"{unit}|{a.get('n')}", lemma, cited, told, readings)
-        value, rdgs = with_unreliable(value, readings, texts, entry, a, unit, lemma)
+        app = _APP.search(m.group(0))
+        value, rdgs = with_unreliable(value, readings, texts, entry, a, unit, lemma,
+                                      page_of_unreliable(app.group(0) if app else '', nikaya))
         out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing,
                           reading_value(readings), rdgs)
         for e in out[m.start()][1]:
@@ -597,7 +614,8 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
         path = _safe_child(xml_dir, name)
         with path.open(encoding='utf-16', newline='') as fh:
             raw = fh.read()
-        values = values_of(raw, notes, rows, told, collated_of)
+        from foureditions.rendering import facsimile
+        values = values_of(raw, notes, rows, told, collated_of, facsimile.file_nikaya(name))
 
         def put(attributes, whole, start):
             if start not in values:
@@ -605,6 +623,7 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
             value, unknown, readings, rdgs = values[start]
             count_of(value, unknown, counts, by_cause)
             counts['lecturas no fiables en la nota'] += rdgs.count('<rdg ')
+            counts['lecturas no fiables con página'] += rdgs.count(' facs="')
             for x in (readings.split('|') if readings else ()):
                 cause = next((p.split(':', 1)[1].split('-' + LIKE)[0] for p in value.split()
                               if p.startswith(x.split(':', 1)[0] + ':')), '')
@@ -637,6 +656,7 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
            'textos leídos en la página': counts['textos leídos en la página'],
            'formas en la tarjeta': counts['formas en la tarjeta'],
            'lecturas no fiables en la nota': counts['lecturas no fiables en la nota'],
+           'lecturas no fiables con página': counts['lecturas no fiables con página'],
            'por causa': dict(by_cause.most_common())}
     out.update({k: v for k, v in told.items()})
     return out

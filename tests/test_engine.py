@@ -814,3 +814,16 @@ def test_set_aside_readings_enter_the_note_as_unreliable():
     assert U.with_unreliable('Ee:omits', {}, {}, {}, {'n': '3'}, 'Yam I.1') == ('Ee:omits', '')
     assert U.with_unreliable('Ee:variant', {}, {}, {}, a, 'SN 1.1') == ('Ee:variant', '')
     assert U.cited_of('<app lemma="x"><rdg wit="Ee" reading="y" unreliable="true"/></app>') == {}
+
+
+def test_unreliable_reading_carries_its_pts_page():
+    """Jorge, 2026-12-09: the scan of an unreliable reading was "not available": the note cites no
+    page of Eᵉ. The reading carries the page of the P mark at its place, as cited notes do."""
+    from foureditions.apparatus import unknown as U
+    from foureditions.rendering import facsimile
+    key = U.page_of_unreliable('<app lemma="x" page-P="1.0012">', 'MN')
+    assert key == facsimile.citation_pts_key('MN', '1.12') or key == ''
+    assert U.page_of_unreliable('<app lemma="x" page-P="4.0123">', 'Ja') == ''
+    assert U.page_of_unreliable('<app lemma="x">', 'MN') == ''
+    _, rdgs = U.with_unreliable('Ee:omits', {}, {}, {}, {'n': '3'}, 'SN 1.1', facs='pts:SN:I:2')
+    assert rdgs == '<rdg wit="Ee" silence="omits" facs="pts:SN:I:2" unreliable="true"/>'
