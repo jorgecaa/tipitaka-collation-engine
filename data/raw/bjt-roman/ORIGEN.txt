@@ -1,1 +1,1 @@
-github.com/pathnirvana/tipitaka.lk, public/static/text, commit ae84b8fb7feaa63aca9f8c903ca61b236485c476 2026-12-01 12:11:52 +0530 Aṅguttara Nikāya (BJT source): typed Pāḷi corrected from the print, CST and the BJT Sinhala
+github.com/pathnirvana/tipitaka.lk, public/static/text, commit ff1c05c46833b1f7df34bb1cd7204f4b8bbe38bc 2026-12-08 19:07:34 +0530 e2e: the forum link on the welcome page (both flavors and the Android app)

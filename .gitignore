@@ -25,3 +25,7 @@ src/sandhi_engine/sandhi_c.c
 # links to local results, used by the reader
 outputs/escaneos-pts
 outputs/tipitaka-collated/*.mul.xml
+
+# downloads of fuentes-originales/descarga.sh (about 1 GB); only the script is versioned
+data/raw/fuentes-originales/*
+!data/raw/fuentes-originales/descarga.sh
