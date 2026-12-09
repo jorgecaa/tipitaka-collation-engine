@@ -777,7 +777,8 @@ TWIN_READINGS = True
 #: rows). A reading that is exactly one of these forms, on that lemma, enters by form; a reading
 #: with other words attached (a neighbour sutta's last word, «rūpa sāvatthi») does not. Also the
 #: PTS's printed introductions with the words of their line («sāvatthiyaṃ viharati», «sāvatthi
-#: jetavane»), and Sᵉ/Kᵉ «sāvatthīnidānaṃ» (`_NIDANA_PRINTED`).
+#: jetavane»), and Sᵉ/Kᵉ «sāvatthīnidānaṃ» (`_NIDANA_PRINTED`). The note says which editions entered so:
+#: `declared="Ee Ke"` (`entry_note`; Jorge, 2026-12-08: «variantes comunes, pre-declaradas»).
 NIDANA_FORMS = True
 NIDANA = 'lectura|entra por forma: abreviatura del nidāna'
 _NIDANA = {'sāvatthinidānaṃ': {'sāvatthi', 'sāvatthī', 'sāvatthiyaṃ'}}
@@ -3695,6 +3696,14 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
                      and (nota['testigos'][s].get('silencio') == 'abbr.') == mark)
     if excepto:
         de += f' except="{" ".join(excepto)}"'
+    # **Forms declared beforehand** (Jorge, 2026-12-08: «como variantes comunes, pre-declaradas»):
+    # the editions whose reading entered by its form (`NIDANA_FORMS`: the opening «Sāvatthinidānaṃ»
+    # as each edition writes it), not by double or triple concordance. Without this mark the note
+    # cited them and nothing told a reader why they stand without `agree2`/`agree3`.
+    declared = sorted(sigla(s) for s in nota['testigos']
+                      if NIDANA_FORMS and not _of_the_vri(s) and _nidana_form(nota, s))
+    if not mark and declared:
+        de += f' declared="{" ".join(declared)}"'
     where_ = nota
     if inside:
         # references for every cited edition, including nested notes
