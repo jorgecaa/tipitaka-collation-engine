@@ -17,13 +17,21 @@ import re
 import sys
 
 ATTRIBUTE = 'unknown'
-CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits-checked', 'omits', 'variant', 'spelling', 'base',
-          'infull', 'heading', 'unavailable', 'absent')
+CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits-checked', 'omits', 'variant', 'spelling', 'vowel',
+          'base', 'infull', 'heading', 'omits-heading', 'unavailable', 'absent')
 ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
 LIKE = 'like-'
 CALLAN = {'fuera': 'unreached', 'abbr.': 'abbreviates', 'om.': 'omits', 'igual': 'base',
           'otro': 'spelling'}
 SPELLING = ('grafía', 'unión o división', 'sandhi de elisión', 'diferencia de forma')
+#: a long or short vowel (or a retroflex) not attested in the witness's edition: not a reading set
+#: aside but a form, as spelling is (Jorge, 2026-12-08: «salen de exclusión y ahora entran en la
+#: tarjeta. No crean variante»); before, the card said `variant` («reads otherwise»)
+VOWEL = ('variante de vocal',)
+#: the causes whose witness's own form goes in `READING_ATTRIBUTE` (Jorge, 2026-12-08, «B»: the
+#: edition stays out of the note's readings; the card shows the form it prints, for
+#: «visualmente abyākatā no es lo mismo que avyākatā»)
+FORM_CAUSES = ('spelling', 'vowel', 'heading')
 _EDITION = {'PTS': 'Ee', 'cingalesa (BJT)': 'Ce', 'tailandesa': 'Se', 'Ke': 'Ke', 'Ms': 'Ms'}
 BACK = 1200
 _WORD = re.compile(r'[^\W\d_]+')
@@ -31,7 +39,8 @@ _NOT_LETTER = re.compile(r'[\W\d_]+')
 _LABEL = re.compile(r'<[^>]+>')
 _ATTRIBUTE = re.compile(r' unknown(?:-reading)?="[^"]*"')
 #: the text a witness reads where the card says `variant` because its page was read
-#: (`SILENCE_VERDICTS`, Jorge 2026-12-08: «atributo nuevo»): `Ke:ahitāya dukkhāyāti|Ce:bahukāro`
+#: (`SILENCE_VERDICTS`, Jorge 2026-12-08: «atributo nuevo»): `Ke:ahitāya dukkhāyāti|Ce:bahukāro`;
+#: and the form it prints where the card says `spelling`, `vowel` or `heading` (`FORM_CAUSES`)
 READING_ATTRIBUTE = 'unknown-reading'
 _AFTER = (re.compile(r' concord="[^"]*"'), re.compile(r' agree2="[^"]*"'))
 _RDG = re.compile(r'<rdg ([^>]*)/>')
@@ -69,9 +78,12 @@ def _safe_parse_xml(raw: str) -> None:
 def cause_of(why: str, clase: str) -> str:
     w = why or ''
     if w.startswith('título o colofón'):
-        return 'heading'
+        # the edition has no title there: «omite el título» (Jorge, 2026-12-08)
+        return 'omits-heading' if clase in ('silencio', 'omisión') else 'heading'
     if w.startswith(SPELLING):
         return 'spelling'
+    if w.startswith(VOWEL):
+        return 'vowel'
     if w.startswith('abreviación'):
         return 'abbreviates'
     if clase in ('silencio', 'omisión'):
@@ -204,7 +216,7 @@ def with_silence(value: str, key: str, lemma: str, cited: dict, told: collection
             continue
         parts[i] = f'{e}:{new}'
         told[f"omisiones apartadas leídas en la página: {row['veredicto']}"] += 1
-        if readings is not None and new.startswith('variant') and (row.get('lectura') or '').strip():
+        if readings is not None and new.startswith(('variant', 'spelling')) and (row.get('lectura') or '').strip():
             readings[e] = row['lectura']
     return ' '.join(parts)
 
@@ -237,26 +249,32 @@ def spelling_only(lemma: str, text: str) -> bool:
     return len(lemma.split()) == 1 and len(text.split()) == 1 and f'{lemma}>{text}' in _form_pairs()
 
 
-def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = '') -> tuple:
+def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = '',
+             readings: dict = None) -> tuple:
+    """The card's value and the witnesses it knows nothing of; the form of a witness whose cause is
+    one of `FORM_CAUSES` goes into `readings` (siglum → text)."""
     callan, lecturas = entry.get('callan') or {}, entry.get('lecturas') or {}
     parts, unknown = [], []
     for e in ordered(entry.get('cotejados') or []):
         if e in cited or e in concord:
             continue
+        form = ''
         if e in (entry.get('pasaje_remitido') or ()):
             # its edition sends the reader elsewhere for this passage, with a reference
             cause, like = 'abbreviated-passage', ''
         elif e in lecturas:
             read = lecturas[e] or {}
             why, clase = rows.get(e, ('', '', ''))[:2]
-            cause, like = cause_of(why, clase or read.get('clase', 'lectura')), twin_of(read.get('lectura', ''), cited)
+            form = read.get('lectura', '')
+            cause, like = cause_of(why, clase or read.get('clase', 'lectura')), twin_of(form, cited)
         elif rows.get(e) and rows[e][0]:
-            why, clase, reading = rows[e]
-            cause, like = cause_of(why, clase), twin_of(reading, cited)
+            why, clase, form = rows[e]
+            cause, like = cause_of(why, clase), twin_of(form, cited)
         elif e in (entry.get('apartan') or {}):
             que = entry['apartan'][e].get('que') or {}
+            form = que.get('lectura', '')
             cause, like = cause_of(entry['apartan'][e].get('por') or '', _class_of(que)), \
-                twin_of(que.get('lectura', ''), cited)
+                twin_of(form, cited)
         elif e in callan and callan[e] == 'otro':
             # text of its own not made a reading (Jorge, 2026-12-08): «spelling only» when its text,
             # kept by the collation (`callan_texto`), differs from the lemma only so; else a
@@ -264,6 +282,7 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = ''
             text = (entry.get('callan_texto') or {}).get(e) or ''
             cause = 'spelling' if spelling_only(lemma, text) else 'variant'
             like = twin_of(text, cited) if cause == 'spelling' else ''
+            form = text if cause == 'spelling' else ''
         elif e in callan:
             cause, like = CALLAN.get(callan[e], 'variant'), ''
         elif e in (entry.get('concuerda') or {}):
@@ -271,7 +290,9 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = ''
         else:
             unknown.append(e)
             continue
-        parts.append(f'{e}:{cause}' + (f'-{LIKE}{like}' if like and cause in ('variant', 'spelling') else ''))
+        parts.append(f'{e}:{cause}' + (f'-{LIKE}{like}' if like and cause in ('variant', 'spelling', 'vowel') else ''))
+        if readings is not None and cause in FORM_CAUSES and (form or '').strip():
+            readings[e] = form
     return ' '.join(parts), unknown
 
 
@@ -421,9 +442,9 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
                      if e not in cited}
         set_aside = {e: x for e, x in set_aside.items() if x[0] or e in lecturas}
         concord = set((a.get('concord') or '').split())
-        value, nothing = value_of(cited, concord, entry, set_aside, lemma)
-        value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
         readings = {}
+        value, nothing = value_of(cited, concord, entry, set_aside, lemma, readings)
+        value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
         value = with_silence(value, f"{unit}|{a.get('n')}", lemma, cited, told, readings)
         out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing,
                           reading_value(readings))
@@ -479,7 +500,10 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
                 return _ATTRIBUTE.sub('', attributes)
             value, unknown, readings = values[start]
             count_of(value, unknown, counts, by_cause)
-            counts['textos leídos en la página'] += len(readings.split('|')) if readings else 0
+            for x in (readings.split('|') if readings else ()):
+                cause = next((p.split(':', 1)[1].split('-' + LIKE)[0] for p in value.split()
+                              if p.startswith(x.split(':', 1)[0] + ':')), '')
+                counts['formas en la tarjeta' if cause in FORM_CAUSES else 'textos leídos en la página'] += 1
             return with_unknown(attributes, value, readings)
         new = rewrite(raw, put)
         if _ATTRIBUTE.sub('', new) != _ATTRIBUTE.sub('', raw):
@@ -496,6 +520,7 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
            'ediciones': counts['ediciones'], 'ediciones gemelas': counts['ediciones gemelas'],
            'ediciones de las que no se sabe nada': counts['ediciones de las que no se sabe nada'],
            'textos leídos en la página': counts['textos leídos en la página'],
+           'formas en la tarjeta': counts['formas en la tarjeta'],
            'por causa': dict(by_cause.most_common())}
     out.update({k: v for k, v in told.items()})
     return out
@@ -536,10 +561,14 @@ MEANS = {
     'omits-checked': 'omite el lema: la omisión se apartó, y la lectura de su página impresa la comprobó',
     'omits': 'omite el lema, y la omisión se apartó',
     'variant': 'lee otra cosa, y la lectura se apartó',
-    'spelling': 'solo grafía o división de palabras, que el aparato no escribe a propósito',
+    'spelling': 'solo grafía o división de palabras: no crea variante; su forma va en `unknown-reading`',
+    'vowel': 'solo vocal larga o breve, o retrofleja, sin atestiguar en su edición: no crea variante; '
+             'su forma va en `unknown-reading`',
     'base': 'el cotejo la lee como la base ahí, y la verificación no la confirmó',
     'infull': 'escribe entero donde la base abrevia: aún no hay ruta que lo demuestre en su sitio',
-    'heading': 'la nota es sobre un título o colofón de la VRI: que los demás lo omitan no se anota',
+    'heading': 'la nota es sobre un título o colofón de la VRI, y la edición trae el suyo: su texto va en '
+               '`unknown-reading`',
+    'omits-heading': 'la nota es sobre un título o colofón de la VRI, y la edición no lo trae',
     'absent': 'la edición no contiene esta unidad (la PTS del Therāpadāna acaba en el vagga 55)',
     'unavailable': 'la unidad no la coteja: la edición no tiene lugar para ella en la tabla, o su texto '
                    'no entró al cotejo',
@@ -570,6 +599,10 @@ def section(out: dict) -> str:
     if read:
         t += [f'En {_mil(read)} `variant` el texto de la edición se leyó en su página impresa '
               '(`verification/silence.py`) y va en `' + READING_ATTRIBUTE + '="Ke:…|Ce:…"`.', '']
+    forms = out.get('formas en la tarjeta')
+    if forms:
+        t += [f'En {_mil(forms)} `spelling`, `vowel` y `heading` la forma que imprime la edición va en `'
+              + READING_ATTRIBUTE + '`.', '']
     nothing = out.get('ediciones de las que no se sabe nada')
     if nothing:
         where = sorted(((k[len(NOTHING):], n) for k, n in out.items() if k.startswith(NOTHING)),

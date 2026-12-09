@@ -742,3 +742,19 @@ def test_ee_validator_scope_leaves_out_yamaka_cullaniddesa_and_patthana_without_
     assert V.out_of_scope('Yam I.1', ' n="1"') and V.out_of_scope('Nidd II 5', ' n="1"')
     assert V.out_of_scope('Paṭṭh V.1', ' n="1"') and not V.out_of_scope('Paṭṭh I.1', ' Ee="1.2"')
     assert not V.out_of_scope('SN 12.38', ' n="1"')
+
+
+def test_card_carries_the_form_of_spelling_vowel_and_title():
+    """Jorge, 2026-12-08 («B»): spelling, long/short vowel and title leave the set-aside readings;
+    the edition stays out of the note and the card shows the form it prints (`unknown-reading`)."""
+    from foureditions.apparatus import unknown as U
+    entry = {'cotejados': ['Ce', 'Ee', 'Se', 'Ke'], 'apartan': {
+        'Ee': {'que': {'lectura': 'avyākatā'}, 'por': 'grafía: vya/bya'},
+        'Ce': {'que': {'lectura': 'sariputtaṃ'}, 'por': 'variante de vocal larga/breve o retrofleja sin atestiguar en su edición'},
+        'Se': {'que': {'silencio': 'om.'}, 'por': 'título o colofón de la VRI: solo se anota un título contra otro título'},
+        'Ke': {'que': {'lectura': 'paṭhamo vaggo'}, 'por': 'título o colofón de la VRI: solo se anota un título contra otro título'}}}
+    readings = {}
+    value, nothing = U.value_of({}, set(), entry, {}, 'abyākatā', readings)
+    assert value == 'Ce:vowel Ee:spelling Ke:heading Se:omits-heading' and not nothing
+    assert readings == {'Ee': 'avyākatā', 'Ce': 'sariputtaṃ', 'Ke': 'paṭhamo vaggo'}
+    assert U.reading_value(readings) == 'Ce:sariputtaṃ|Ee:avyākatā|Ke:paṭhamo vaggo'
