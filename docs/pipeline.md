@@ -105,8 +105,10 @@ sentinel for a word truncated in the PTS source; it is not Pāli text.
 pali_norm.vocabulary_overlap(base, witness)
 ```
 
-A witness below `WITNESS_THRESHOLD` (0.3 in the current engine) is discarded and
-reported. The trace’s gate table records the scores.
+A witness below `WITNESS_THRESHOLD` (0.3 in the current engine) is measured once
+more, with its word divisions joined to the base's (`collate.gate_score`). A witness
+below the threshold both ways is discarded and reported. The trace's gate table
+records both scores (`overlap`, `overlap_joined`) and the admission.
 
 The exact rules and constants are in [rules.md](rules.md). The preparation stages are:
 
@@ -219,7 +221,7 @@ Artifacts:
 
 | File | Stage |
 |---|---|
-| `00-gate.tsv` | overlap scores and admission |
+| `00-gate.tsv` | overlap scores (as printed, and with the divisions joined) and admission |
 | `01-collation-form/` | text after `_for_collation` |
 | `02-windows.tsv` | before/after `trim_window` |
 | `03-blocks.tsv` | `blocks()` output |

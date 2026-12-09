@@ -28,7 +28,9 @@ import re
 import sqlite3
 
 ROOT = workspace_root()
-DPD = os.path.abspath(project_path('..', 'dpd-db', 'dpd.db'))
+#: the DPD the engine opens: `FOUREDITIONS_DPD`, the in-memory copy, or the project's own
+from foureditions.apparatus.compounds import dpd_path
+DPD = dpd_path()
 MANUAL = project_path('tipitaka-collated', 'REVISION-MANUAL.tsv')
 OUTPUT = project_path('criterio-b.json')
 MODEL = os.environ.get(

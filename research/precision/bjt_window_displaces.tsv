@@ -1,0 +1,1378 @@
+editions	unit	change	position	lemma	witness	claim
+Ce	AN 2.231-246	-	167	dve dhammā bhāvetabbā katame dve samatho ca vipassanā ca rāgassa bhikkhave cāgā	Se	{'lectura': 'paṭinissaggāya'}
+Ce	AN 2.231-246	-	173	dve dhammā bhāvetabbā rāgassa bhikkhave	Se	{'silencio': 'om.'}
+Ce	AN 2.231-246	+	165	dve dhammā bhāvetabbā katame dve samatho ca vipassanā ca rāgassa	Se	{'lectura': 'paṭinissaggāya'}
+Ce	AN 2.231-246	+	166	bhikkhave	Se	{'silencio': 'om.'}
+Ce	AN 2.231-246	+	167	cāgā	Se	{'silencio': 'om.'}
+Ce	AN 2.231-246	+	172	dve dhammā bhāvetabbā rāgassa	Se	{'silencio': 'om.'}
+Ce	AN 2.231-246	+	173	bhikkhave	Se	{'silencio': 'om.'}
+Ce	AN 3.103	+	367	parisā	Ee	{'lectura': 'etad ahosi'}
+Ce	AN 3.103	+	368	tayo	Ee	{'lectura': 'nissaraṇan ti'}
+Ce	AN 3.103	+	374	potthako ca loṇaṃ dhovati nimittānīti	Ee	{'lectura': 'etad ahosi'}
+Ce	AN 3.51	+	291	sammukhī ṭhānatthavasaṃ pavatti paṇḍita sīlavaṃ	Ee	{'lectura': 'atha kho dve brāhmaṇā jiṇṇā'}
+Ce	AN 3.51	+	293	saṅkhataṃ pabbatātappaṃ	Ee	{'lectura': 'mahallakā addhagatā'}
+Ce	AN 3.51	+	294	mahācorenekādasāti	Ee	{'lectura': 'vayoanuppattā vīsaṃvassasatikā'}
+Ce	AN 4.200	-	917	kathañca	Ee	{'silencio': 'om.'}
+Ce	AN 4.200	-	921	sampajjhāyati	Ee	{'silencio': 'om.'}
+Ce	AN 4.200	-	926	pahīno	Ee	{'silencio': 'om.'}
+Ce	AN 4.200	-	930	anabhāvaṅkato	Ee	{'silencio': 'om.'}
+Ce	AN 4.200	-	934	āyatiṃ anuppādadhammo evaṃ kho	Ee	{'silencio': 'om.'}
+Ce	AN 4.200	+	916	sampajjhāyati	Ee	{'lectura': 'na'}
+Ce	AN 4.200	+	921	sampajjhāyati	Ee	{'lectura': 'etad avoca'}
+Ce	AN 4.200	+	926	bhikkhuno asmimāno pahīno	Ee	{'lectura': 'ekacco'}
+Ce	AN 4.200	+	934	ucchinnamūlo tālāvatthukato anabhāvaṅkato āyatiṃ anuppādadhammo evaṃ kho	Ee	{'lectura': 'ayaṃ vuccati'}
+Ce	AN 4.277-303	-	16	tiṃsatimaṃ dosaabhiññādisuttāni	Se	{'lectura': 'dosassa'}
+Ce	AN 4.277-303	-	16	tiṃsatimaṃ dosaabhiññādisuttāni	Ee	{'lectura': 'dosassa'}
+Ce	DN 16	+	14667	samā	Ee	{'silencio': 'om.'}
+Ce	DN 16	+	14669	dantā kesā	Ee	{'silencio': 'om.'}
+Ce	DN 16	+	14676	lomā ca sabbaso devā hariṃsu ekekaṃ cakkavāḷaparamparāti	Ee	{'silencio': 'om.'}
+Ce	Dhs I.9	+	9783	nikkhepakaṇḍaṃ niṭṭhitaṃ aṭṭhakathākaṇḍaṃ tikaatthuddhāro	Ee	{'lectura': 'nikkhepakhando niṭṭhito'}
+Ce	Kv I.1	+	10314	niṭṭhitā	Ee	{'lectura': 'parihāyati arahā'}
+Ce	Kv I.1	+	10315	parihānikathā	Ee	{'lectura': 'arahattā ti'}
+Ce	Kv I.105	-	65	taññeva	Se	{'silencio': 'om.'}
+Ce	Kv I.105	-	65	taññeva	Ke	{'silencio': 'om.'}
+Ce	Kv I.105	+	65	taññeva	Ke	{'lectura': ''}
+Ce	Kv I.105	+	65	taññeva	Se	{'lectura': ''}
+Ce	Kv I.61	+	526	niṭṭhitā aṭṭhamavaggo	Ee	{'lectura': 'āmantā'}
+Ce	Kv I.61	+	527	antarābhavakathā	Ee	{'lectura': 'kāmabhavo ti'}
+Ce	Kv I.9	+	519	dutiyavaggo parūpahārakathā	Ee	{'lectura': 'atthi'}
+Ce	MN 110	+	708	niṭṭhitaṃ	Ee	{'lectura': 'devadahavaggo'}
+Ce	MN 110	+	709	dasamaṃ	Ee	{'lectura': 'paṭhamo'}
+Ce	MN 110	+	710	tassuddānaṃ	Ee	{'lectura': 'evam'}
+Ce	MN 120	+	1214	tassuddānaṃ anupādasodhanaporisadhammo	Ee	{'lectura': 'anupadavaggo dutiyo evam'}
+Ce	MN 120	+	1215	sevitabbabahudhātuvibhatti	Ee	{'silencio': 'om.'}
+Ce	MN 120	+	1220	buddhassa kittināmacattārīsena ānāpāno kāyagato upapatti	Ee	{'silencio': 'om.'}
+Ce	MN 130	-	1837	aciravatabhūmijanāmo anuruddhupakkilesaṃ bālapaṇḍito devadūtañca	Ee	{'silencio': 'om.'}
+Ce	MN 130	+	1837	abbhutadhammabākulaṃ aciravatabhūmijanāmo anuruddhupakkilesaṃ bālapaṇḍito devadūtañca	Ee	{'lectura': 'evam'}
+Ce	MN 130	+	1839	dasāti	Ee	{'lectura': 'bhikkhū'}
+Ce	MN 142	+	882	tassuddānaṃ	Ee	{'lectura': 'evam'}
+Ce	MN 20	-	857	dasamaṃ	Ee	{'lectura': 'sīhanādavaggo dutiyo'}
+Ce	MN 20	+	857	dasamaṃ	Ee	{'lectura': 'sīhanādavaggo'}
+Ce	MN 30	+	1648	tassuddānaṃ moḷiyaphaggunariṭṭhañca nāmo andhavane kathipuṇṇaṃ nivāpo rāsikaṇerumahāgajanāmo sārūpamo puna piṅgalakoccho	Ee	{'lectura': 'vaggo'}
+Ce	MN 50	-	1469	sāleyya verañjaduve ca	Ee	{'silencio': 'om.'}
+Ce	MN 50	-	1473	tuṭṭhi cūḷamahādhammasamādānañca vīmaṃsakā kosambi	Ee	{'silencio': 'om.'}
+Ce	MN 50	-	1475	brāhmaṇo	Ee	{'lectura': 'hatthārohaputto kandarako'}
+Ce	MN 50	-	1476	dūsī	Ee	{'silencio': 'om.'}
+Ce	MN 50	-	1479	dasamo	Ee	{'silencio': 'om.'}
+Ce	MN 50	-	1481	ca vaggo	Ee	{'silencio': 'om.'}
+Ce	MN 50	+	1473	tassuddānaṃ sāleyya verañjaduve ca tuṭṭhi cūḷamahādhammasamādānañca vīmaṃsakā kosambi	Ee	{'lectura': 'mūlapaṇṇāsaṃ niṭṭhitaṃ'}
+Ce	MN 50	+	1476	brāhmaṇo dūsī	Ee	{'lectura': 'hatthārohaputto kandarako'}
+Ce	MN 50	+	1495	māro dasamo ca vaggo idaṃ vaggānamuddānaṃ mūlapariyāyo ceva sīhanādo ca uttamo kakaco ceva gosiṅgo sāleyyo ca ime pañca	Ee	{'lectura': 'paribbājako yena bhagavā tenupasaṅkamiṃsu upasaṅkamitvā pesso hatthārohaputto bhagavantaṃ abhivādetvā ekamantaṃ nisīdi kandarako pana'}
+Ce	MN 60	+	2977	tassuddānaṃ kandaranāgarasekhavato ca	Ke	{'lectura': 'kandaranāgarasaṃvaro'}
+Ce	MN 80	+	918	tassuddānaṃ puṇḍarīaggisahakathināmo	Ee	{'lectura': 'paribbājakavaggo tatiyo evam'}
+Ce	MN 80	+	919	dīghanakho	Ee	{'silencio': 'om.'}
+Ce	MN 80	+	925	puna bhāradvājagotto sandakaudāyimuṇḍikaputto maṇiko tathākaccāno varavaggo	Ee	{'silencio': 'om.'}
+Ce	MN 90	-	1592	maghadevo	Se	{'silencio': 'om.'}
+Ce	MN 90	-	1592	maghadevo	Ke	{'lectura': 'jotisahāyakaraṭṭhanāmo'}
+Ce	MN 90	-	1595	madhuriyaṃ bodhi aṅgulimālo	Se	{'silencio': 'om.'}
+Ce	MN 90	-	1595	madhuriyaṃ bodhi aṅgulimālo	Ke	{'silencio': 'om.'}
+Ce	MN 90	+	1595	maghadevo madhuriyaṃ bodhi aṅgulimālo	Ee	{'lectura': 'evam'}
+Ce	MN 90	+	1595	maghadevo madhuriyaṃ bodhi aṅgulimālo	Se	{'silencio': 'om.'}
+Ce	MN 90	+	1595	maghadevo madhuriyaṃ bodhi aṅgulimālo	Ke	{'lectura': 'jotisahāyakaraṭṭhanāmo'}
+Ce	Paṭṭh II.1	-	27971	anantarasamanantarapaccayā dassanena pahātabbahetukaṃ dhammaṃ paṭicca dassanena pahātabbahetuko dhammo uppajjati	Se	{'lectura': 'dassanenanabhāvanāya'}
+Ce	Paṭṭh II.1	-	28576	tīṇi	Se	{'lectura': 'paṭicca saṅkhittaṃ'}
+Ce	Paṭṭh II.1	-	28614	nevadassanena nabhāvanāya pahātabbahetukaṃ dhammaṃ paṭicca nevadassanena nabhāvanāya pahātabbahetuko dhammo uppajjati napurejātapaccayā arūpe nevadassanena nabhāvanāya pahātabbahetukaṃ ekaṃ khandhaṃ paṭicca tayo khandhā dve khandhā nevadassanena nabhāvanāya pahātabbahetuke khandhe paṭicca cittasamuṭṭhānaṃ rūpaṃ vicikicchāsahagataṃ uddhaccasahagataṃ mohaṃ paṭicca cittasamuṭṭhānaṃ rūpaṃ paṭisandhikkhaṇe	Se	{'lectura': 'nevadassanena nabhāvanāya pahātabbahetukaṃ dhammaṃ paṭicca nevadassanena nabhāvanāya pahātabbahetuko dhammo uppajjati napurejātapaccayā arūpe nevadassanena nabhāvanāya pahātabbahetukaṃ ekaṃ khandhaṃ paṭicca tayo khandhā dve khandhā nevadassanena nabhāvanāya pahātabbahetuke khandhe paṭicca cittasamuṭṭhānaṃ rūpaṃ vicikicchāsahagataṃ uddhaccasahagataṃ mohaṃ paṭicca cittasamuṭṭhānaṃ rūpaṃ paṭisandhikkhaṇe saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	-	28731	naāsevanapaccayā nakammapaccayo dassanena pahātabbahetukaṃ dhammaṃ paṭicca dassanena pahātabbahetuko dhammo uppajjati	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	28870	pahātabbahetuko dhammo uppajjati naāhārapaccayā	Se	{'lectura': 'nāahārapaccayā'}
+Ce	Paṭṭh II.1	-	30074	paccayā	Se	{'lectura': 'paccayā saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	-	31217	naāsevanapaccayā nakammapaccayo	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	31688	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	31689	ārammaṇapaccayo	Ms	{'lectura': 'ārammaṇa'}
+Ce	Paṭṭh II.1	-	31853	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	31854	adhipatipaccayādi	Ms	{'lectura': 'adhipatyādi'}
+Ce	Paṭṭh II.1	-	32043	saṃsaṭṭho naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	34295	nevadassanena nabhāvanāya pahātabbahetukassa	Se	{'lectura': 'nevadassanenanabhāvanāyapahātabajabahetukassa'}
+Ce	Paṭṭh II.1	-	36346	tīṇi apacayagāmiṃ dhammaṃ paṭicca apacayagāmī	Se	{'lectura': 'apacayagāmi'}
+Ce	Paṭṭh II.1	-	36544	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	36556	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	36568	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	36591	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	36607	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	36643	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	36676	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	36692	uppajjati naanantarapaccayā	Se	{'lectura': 'nānantarapaccayā'}
+Ce	Paṭṭh II.1	-	36728	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	36741	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	37286	tīṇi apacayagāmiṃ dhammaṃ paccayā apacayagāmī dhammo	Se	{'lectura': 'apacayagāmi'}
+Ce	Paṭṭh II.1	-	37292	nevācayagāmināpacayagāmiṃ dhammaṃ paccayā nevācayagāmināpacayagāmī dhammo	Se	{'lectura': 'nevācayagāmināpacayagāmi nevācayagāmiṃ'}
+Ce	Paṭṭh II.1	-	37523	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	37541	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	37612	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	37673	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	37699	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	37707	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	37737	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	37828	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	37951	uppajjati naāhārapaccayā	Se	{'lectura': 'nāahārapaccayā'}
+Ce	Paṭṭh II.1	-	37977	nevācayagāmināpacayagāmī	Se	{'lectura': 'nevācayagāmināpacayagāmi saṅkhittaṃ'}
+Ce	Paṭṭh II.1	-	38266	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	38284	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	39014	uppajjati nevācayagāmināpacayagāmī	Se	{'lectura': 'nevācayagāmināpacayagāmi'}
+Ce	Paṭṭh II.1	-	39158	upanissayapaccayo ācayagāmī	Se	{'lectura': 'ācayagāmi'}
+Ce	Paṭṭh II.1	-	40469	pannarasa naārammaṇe naadhipatiyā naanantare	Se	{'lectura': 'paṇṇarasa nāarammaṇe nādhipatiyā nānantare'}
+Ce	Paṭṭh II.1	-	40484	pannarasa naāsevane	Se	{'lectura': 'paṇṇarasa nāasevane'}
+Ce	Paṭṭh II.1	-	40591	ācayagāmittikaṃ	Se	{'lectura': 'ācayagāmittikaṃ dasamaṃ'}
+Ce	Paṭṭh II.1	-	41005	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	41017	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	41030	uppajjati naārammaṇapaccayā nevasekkhanāsekkhe	Se	{'lectura': 'nāarammaṇapaccayā nevasekkhānāsekkhe'}
+Ce	Paṭṭh II.1	-	41049	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	41065	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	41081	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	41134	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	41149	uppajjanti naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	41174	uppajjati naāsevanapaccayā nevasekkhanāsekkhaṃ	Se	{'lectura': 'nāasevanapaccayā nevasekkhānāsekkhaṃ'}
+Ce	Paṭṭh II.1	-	41479	nevasekkhanāsekkho	Se	{'lectura': 'nevasekkhānāsekkho'}
+Ce	Paṭṭh II.1	-	41711	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	41712	adhipatipaccayādi	Ms	{'lectura': 'adhipatyādi'}
+Ce	Paṭṭh II.1	-	41776	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	41777	kammapaccayādi	Ms	{'lectura': 'kammādi'}
+Ce	Paṭṭh II.1	-	41912	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	41919	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	41951	nevasekkhanāsekkhā khandhā nevasekkhanāsekkhaṃ	Se	{'lectura': 'nevasekkhānāsekkho adhipati nevasekkhānāsekkhaṃ'}
+Ce	Paṭṭh II.1	-	42010	uppajjati naanantarapaccayā	Se	{'lectura': 'nānantarapaccayā'}
+Ce	Paṭṭh II.1	-	42105	uppajjati naāhārapaccayā	Se	{'lectura': 'nāahārapaccayā'}
+Ce	Paṭṭh II.1	-	42641	suṇāti cetopariyañāṇena nevasekkhanāsekkhacittasamaṅgissa	Se	{'lectura': 'cetopariyāñāṇena nevasekkhānāsekkhacittasamaṅgissa'}
+Ce	Paṭṭh II.1	-	44286	cattāri naāhāre	Se	{'lectura': 'nāahāre'}
+Ce	Paṭṭh II.1	-	44350	pañhāvāro	Se	{'lectura': 'pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	-	45036	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	45282	uppajjati naanantarapaccayā	Se	{'lectura': 'nānantarapaccayā'}
+Ce	Paṭṭh II.1	-	45529	uppajjanti naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	45567	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	45583	uppajjanti naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	45605	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	45624	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	45639	uppajjanti naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	45656	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	45672	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	45696	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	46569	uppajjanti naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	46586	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	46687	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	46715	uppajjanti naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	48741	upanissayapaccayena paccayo ārammaṇūpanissayo	Se	{'lectura': 'ārammaṇūpanisyo'}
+Ce	Paṭṭh II.1	-	50158	pannarasa naārammaṇe pannarasa naadhipatiyā naanantare	Se	{'lectura': 'paṇṇarasa nāarammaṇe paṇṇarasa nādhipatiyā nānantare'}
+Ce	Paṭṭh II.1	-	50174	pannarasa naāsevane pannarasa	Se	{'lectura': 'paṇṇarasa nāasevane saṅkhittaṃ'}
+Ce	Paṭṭh II.1	-	50262	parittattikaṃ	Se	{'lectura': 'parittattikaṃ dvādasamaṃ'}
+Ce	Paṭṭh II.1	-	50324	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	50325	ārammaṇapaccayādi	Ms	{'lectura': 'ārammaṇādi'}
+Ce	Paṭṭh II.1	-	50422	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	50423	naadhipatipaccayo	Ms	{'lectura': 'naadhipati'}
+Ce	Paṭṭh II.1	-	50462	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	50470	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	50471	napurejātapaccayādi	Ms	{'lectura': 'napurejātādi'}
+Ce	Paṭṭh II.1	-	50525	naāsevanapaccayañca naadhipatisadisaṃ nakammapaccayo	Se	{'lectura': 'nāasevanapaccayañca nādhipatisadisaṃ'}
+Ce	Paṭṭh II.1	-	50625	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	50626	navippayuttapaccayo	Ms	{'lectura': 'navippayutta'}
+Ce	Paṭṭh II.1	-	50670	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	50672	paccayapaccanīyaṃ saṅkhyāvāro	Ms	{'lectura': 'saṅkhyāvāra suddha'}
+Ce	Paṭṭh II.1	-	51106	appamāṇārammaṇaṃ cetopariyañāṇaṃ paccavekkhanti pubbenivāsānussatiñāṇaṃ paccavekkhanti anāgataṃsañāṇaṃ	Se	{'lectura': 'appamāṇārammaṇacetopariyañāṇaṃ'}
+Ce	Paṭṭh II.1	-	51299	paccavekkhanti sahajātādhipati	Se	{'lectura': 'sahājātādhipati'}
+Ce	Paṭṭh II.1	-	51582	upanissayapaccayo parittārammaṇo dhammo parittārammaṇassa dhammassa upanissayapaccayena paccayo	Se	{'lectura': 'upanissayapaccaye'}
+Ce	Paṭṭh II.1	-	52945	uppajjati naanantarapaccayā	Se	{'lectura': 'nānantarapaccayā'}
+Ce	Paṭṭh II.1	-	53351	uppajjati naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	-	53367	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	53378	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	53389	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	53418	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	53428	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	53439	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	53748	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	55880	maggādhipatī ca	Se	{'lectura': 'maggādhipatiñca'}
+Ce	Paṭṭh II.1	-	56240	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	56311	uppajjati naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	56388	uppajjanti naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	56418	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	56452	uppajjanti naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	56471	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	56486	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	56505	uppajjanti naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	56525	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	56543	uppajjati naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	56564	uppajjanti naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	-	56768	naāsevane nava	Se	{'lectura': 'nāasevane'}
+Ce	Paṭṭh II.1	-	57117	paccayo	Se	{'lectura': 'paccayo ārammaṇādhipati sahajātādhipati'}
+Ce	Paṭṭh II.1	-	58048	sahajātā nānākkhaṇikā	Se	{'lectura': 'sahajātapaccayena paccayo nānākhaṇikā'}
+Ce	Paṭṭh II.1	-	58776	āhārasamuṭṭhānaṃ utusamuṭṭhānaṃ	Se	{'lectura': 'āhāra utu'}
+Ce	Paṭṭh II.1	-	58870	cittasamuṭṭhānānaṃ rūpānaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	-	59283	āhārasamuṭṭhānaṃ utusamuṭṭhānaṃ	Se	{'lectura': 'āhāra utu'}
+Ce	Paṭṭh II.1	-	59932	pakatūpanissayo	Se	{'lectura': 'anantarūpanissayo pakatūpatissayo'}
+Ce	Paṭṭh II.1	-	60331	pañhāvāro	Se	{'lectura': 'pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	-	60407	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	-	60408	ārammaṇapaccayādi	Ms	{'lectura': 'ārammaṇādi'}
+Ce	Paṭṭh II.1	-	61285	paccayo	Se	{'lectura': 'paccayo ārammaṇādhipati sahajātādhipati'}
+Ce	Paṭṭh II.1	-	62189	pañhāvāro	Se	{'lectura': 'pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	-	62803	naāhārapaccayā utusamuṭṭhānaṃ	Se	{'lectura': 'nāahārapaccayā utu'}
+Ce	Paṭṭh II.1	-	62811	bahiddhā dhammo uppajjati naāhārapaccayā	Se	{'lectura': 'nāahārapaccayā'}
+Ce	Paṭṭh II.1	-	63139	naārammaṇapaccayādi naārammaṇapaccayā naadhipatipaccayā	Se	{'lectura': 'nāarammaṇapaccayā nādhipatipaccayā'}
+Ce	Paṭṭh II.1	-	64895	pañhāvāro	Se	{'lectura': 'pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	-	65336	paccayo	Se	{'lectura': 'paccayo paro'}
+Ce	Paṭṭh II.1	-	65819	āsevanapaccayena paccayo purimā purimā bahiddhārammaṇā khandhā pacchimānaṃ pacchimānaṃ bahiddhārammaṇānaṃ khandhānaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	-	66037	naāsevane	Se	{'lectura': 'nāasevane saṅkhittaṃ'}
+Ce	Paṭṭh II.1	-	66039	cattāri	Se	{'lectura': 'cattāri saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	-	66099	pañhāvāro	Se	{'lectura': 'pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	-	66174	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66242	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66297	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66350	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66457	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66506	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66598	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66735	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66784	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66834	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66938	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	66941	ārammaṇapaccayo anidassanaappaṭighaṃ	Se	{'lectura': 'anidassanāppaṭighaṃ'}
+Ce	Paṭṭh II.1	-	67065	anantarasamanantarapaccayā anidassanaappaṭighaṃ	Se	{'lectura': 'anidassanāppaṭighaṃ'}
+Ce	Paṭṭh II.1	-	67134	anidassanaappaṭighaṃ cittasamuṭṭhānañca	Se	{'lectura': 'anidassanāppaṭighañca cittasamuṭṭhānaṃ'}
+Ce	Paṭṭh II.1	-	67167	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	67178	upādārūpaṃ anidassanaappaṭighamūlake	Se	{'lectura': 'anidassanāppaṭighamūlake'}
+Ce	Paṭṭh II.1	-	67297	bāhiraṃ anidassanaappaṭighaṃ	Se	{'lectura': 'anidassanāppaṭighaṃ'}
+Ce	Paṭṭh II.1	-	67537	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	67704	itthindriyaṃ kabaḷīkāro	Se	{'lectura': 'indriyaṃ kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	-	68041	pañhāvāro paccayānulomaṃ vibhaṅgavāro hetupaccayo	Ms	{'lectura': 'pañhāvāra paccayānuloma vibhaṅgavāra hetu'}
+Ce	Paṭṭh II.1	-	68042	paccayānulomaṃ vibhaṅgavāro hetupaccayo anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	-	68356	anidassanaappaṭighādhipati sanidassanasappaṭighānaṃ	Se	{'lectura': 'anidassanāppaṭighādhipati anidassanasappaṭighānaṃ'}
+Ce	Paṭṭh II.1	-	68368	anantarapaccayo anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	-	68405	samanantarapaccayo anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	-	68710	pacchājātapaccayo anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	-	68746	āsevanapaccayo anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	-	68773	kammapaccayo anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	-	68793	paṭisandhikkhaṇe nānākkhaṇikā anidassanaappaṭighā	Se	{'lectura': 'nānākhaṇikā anidassanāppaṭighā'}
+Ce	Paṭṭh II.1	-	68819	paṭisandhikkhaṇe nānākkhaṇikā anidassanaappaṭighā	Se	{'lectura': 'nānākhaṇikā anidassanāppaṭighā'}
+Ce	Paṭṭh II.1	-	68835	vipākapaccayo anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	-	68894	āhārapaccayo	Ms	{'lectura': 'āhāra'}
+Ce	Paṭṭh II.1	-	68895	pavattipaṭisandhi āhārapaccayo anidassanaappaṭigho	Se	{'lectura': 'pavatti paṭisandhi anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	-	69051	paccayo	Se	{'lectura': 'paccayo saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	-	69346	itthindriyassa kabaḷīkārāhārassa	Se	{'lectura': 'indriyassa kabaḷiṅkārāhārassa'}
+Ce	Paṭṭh II.1	-	70076	hetu sahajātaaññamaññanissayaatthiavigatanti naārammaṇe	Se	{'lectura': 'hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe'}
+Ce	Paṭṭh II.1	+	27967	anantarasamanantarapaccayā dassanena pahātabbahetukaṃ dhammaṃ paṭicca	Se	{'lectura': 'dassanenanabhāvanāya'}
+Ce	Paṭṭh II.1	+	28576	tīṇi	Se	{'lectura': 'paṭicca'}
+Ce	Paṭṭh II.1	+	28614	paṭisandhikkhaṇe	Se	{'lectura': 'paṭisandhikkhaṇe saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	+	28722	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	28731	nakammapaccayo dassanena pahātabbahetukaṃ dhammaṃ paṭicca dassanena pahātabbahetuko dhammo uppajjati	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	30074	pahātabbahetukaṃ dhammaṃ paccayā	Se	{'lectura': 'pahātabbahetukaṃ dhammaṃ paccayā saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	+	31216	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	31217	nakammapaccayo	Ms	{'lectura': 'nakamma'}
+Ce	Paṭṭh II.1	+	31217	nakammapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	31689	khandhā ārammaṇapaccayo	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	31854	khandhā adhipatipaccayādi	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	32043	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	33936	upanissayapaccayena paccayo	Se	{'lectura': 'upanissayapaccayena paccayo anantarūpanissayo pakatūpanissayo'}
+Ce	Paṭṭh II.1	+	36343	tīṇi apacayagāmiṃ	Se	{'lectura': 'apacayagāmi'}
+Ce	Paṭṭh II.1	+	36346	dhammaṃ paṭicca apacayagāmī	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	36544	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	36556	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	36591	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	36607	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	36643	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	36676	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	36692	naanantarapaccayā	Se	{'lectura': 'nānantarapaccayā'}
+Ce	Paṭṭh II.1	+	36728	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	36741	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	37286	apacayagāmiṃ dhammaṃ paccayā apacayagāmī dhammo	Se	{'lectura': 'apacayagāmi'}
+Ce	Paṭṭh II.1	+	37292	nevācayagāmināpacayagāmiṃ dhammaṃ paccayā nevācayagāmināpacayagāmī dhammo	Se	{'lectura': 'nevācayagāmināpacayagāmi'}
+Ce	Paṭṭh II.1	+	37523	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	37541	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	37612	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	37673	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	37699	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	37828	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	37977	nevācayagāmināpacayagāmī	Se	{'lectura': 'nevācayagāmināpacayagāmi'}
+Ce	Paṭṭh II.1	+	38266	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	38284	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	39014	nevācayagāmināpacayagāmī	Se	{'lectura': 'nevācayagāmināpacayagāmi'}
+Ce	Paṭṭh II.1	+	39157	upanissayapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	39158	ācayagāmī	Se	{'lectura': 'ācayagāmi'}
+Ce	Paṭṭh II.1	+	40466	pannarasa	Se	{'lectura': 'paṇṇarasa'}
+Ce	Paṭṭh II.1	+	40469	naārammaṇe naadhipatiyā naanantare	Se	{'lectura': 'nāarammaṇe nādhipatiyā nānantare'}
+Ce	Paṭṭh II.1	+	40483	pannarasa	Se	{'lectura': 'paṇṇarasa'}
+Ce	Paṭṭh II.1	+	40484	naāsevane	Se	{'lectura': 'nāasevane'}
+Ce	Paṭṭh II.1	+	40591	paccanīyānulomaṃ ācayagāmittikaṃ	Se	{'lectura': 'paccanīyānulomaṃ ācayagāmittikaṃ dasamaṃ'}
+Ce	Paṭṭh II.1	+	41005	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	41017	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	41029	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	41030	nevasekkhanāsekkhe	Se	{'lectura': 'nevasekkhānāsekkhe'}
+Ce	Paṭṭh II.1	+	41049	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	41065	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	41081	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	41134	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	41149	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	41173	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	41174	nevasekkhanāsekkhaṃ	Se	{'lectura': 'nevasekkhānāsekkhaṃ'}
+Ce	Paṭṭh II.1	+	41481	nevasekkhanāsekkho dhammo uppajjati	Se	{'lectura': 'nevasekkhānāsekkho'}
+Ce	Paṭṭh II.1	+	41712	khandhā adhipatipaccayādi	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	41777	khandhā kammapaccayādi	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	41912	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	41919	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	41951	nevasekkhanāsekkhā khandhā nevasekkhanāsekkhaṃ	Se	{'lectura': 'nevasekkhānāsekkho'}
+Ce	Paṭṭh II.1	+	42010	naanantarapaccayā	Se	{'lectura': 'nānantarapaccayā'}
+Ce	Paṭṭh II.1	+	42640	cetopariyañāṇena	Se	{'lectura': 'cetopariyāñāṇena'}
+Ce	Paṭṭh II.1	+	42641	nevasekkhanāsekkhacittasamaṅgissa	Se	{'lectura': 'nevasekkhānāsekkhacittasamaṅgissa'}
+Ce	Paṭṭh II.1	+	43136	atthappaṭisambhidāya paṭibhānappaṭisambhidāya	Se	{'lectura': 'atthapaṭisambhidāya'}
+Ce	Paṭṭh II.1	+	44350	paccanīyānulomaṃ pañhāvāro	Se	{'lectura': 'paccanīyānulomaṃ pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	+	45036	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	45282	naanantarapaccayā	Se	{'lectura': 'nānantarapaccayā'}
+Ce	Paṭṭh II.1	+	45529	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	45567	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	45583	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	45605	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	45624	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	45639	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	45656	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	45696	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	46569	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	46586	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	46687	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	46715	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	48925	atthappaṭisambhidāya paṭibhānappaṭisambhidāya	Se	{'lectura': 'atthapaṭisambhidāya'}
+Ce	Paṭṭh II.1	+	50154	pannarasa	Se	{'lectura': 'paṇṇarasa'}
+Ce	Paṭṭh II.1	+	50155	naārammaṇe	Se	{'lectura': 'nāarammaṇe'}
+Ce	Paṭṭh II.1	+	50156	pannarasa	Se	{'lectura': 'paṇṇarasa'}
+Ce	Paṭṭh II.1	+	50158	naadhipatiyā naanantare	Se	{'lectura': 'nādhipatiyā nānantare'}
+Ce	Paṭṭh II.1	+	50172	pannarasa	Se	{'lectura': 'paṇṇarasa'}
+Ce	Paṭṭh II.1	+	50173	naāsevane	Se	{'lectura': 'nāasevane'}
+Ce	Paṭṭh II.1	+	50174	pannarasa	Se	{'lectura': 'saṅkhittaṃ'}
+Ce	Paṭṭh II.1	+	50262	paccanīyānulomaṃ parittattikaṃ	Se	{'lectura': 'paccanīyānulomaṃ parittattikaṃ dvādasamaṃ'}
+Ce	Paṭṭh II.1	+	50325	khandhā ārammaṇapaccayādi	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	50423	khandhā naadhipatipaccayo	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	50462	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	50471	khandhā napurejātapaccayādi	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	50524	naāsevanapaccayañca naadhipatisadisaṃ	Se	{'lectura': 'nāasevanapaccayañca nādhipatisadisaṃ'}
+Ce	Paṭṭh II.1	+	50525	nakammapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	50525	nakammapaccayo	Ms	{'lectura': 'nakamma'}
+Ce	Paṭṭh II.1	+	50626	khandhā navippayuttapaccayo	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	50672	khandhā paccayapaccanīyaṃ saṅkhyāvāro	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	51106	paccavekkhanti pubbenivāsānussatiñāṇaṃ paccavekkhanti anāgataṃsañāṇaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	51299	sahajātādhipati	Se	{'lectura': 'sahājātādhipati'}
+Ce	Paṭṭh II.1	+	51576	upanissayapaccayo	Se	{'lectura': 'upanissayapaccaye'}
+Ce	Paṭṭh II.1	+	51582	parittārammaṇo dhammo parittārammaṇassa dhammassa upanissayapaccayena paccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	52945	naanantarapaccayā	Se	{'lectura': 'nānantarapaccayā'}
+Ce	Paṭṭh II.1	+	53351	naārammaṇapaccayā	Se	{'lectura': 'nāarammaṇapaccayā'}
+Ce	Paṭṭh II.1	+	53367	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	53378	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	53389	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	53418	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	53428	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	53439	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	53748	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	55879	maggādhipatī	Se	{'lectura': 'maggādhipatiñca'}
+Ce	Paṭṭh II.1	+	55880	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	56240	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	56311	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	56388	naadhipatipaccayā	Se	{'lectura': 'nādhipatipaccayā'}
+Ce	Paṭṭh II.1	+	56418	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	56452	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	56471	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	56486	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	56525	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	56543	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	56564	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh II.1	+	56767	naāsevane	Se	{'lectura': 'nāasevane'}
+Ce	Paṭṭh II.1	+	56768	nava	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	57117	adhipatipaccayena paccayo	Se	{'lectura': 'adhipatipaccayena paccayo ārammaṇādhipati sahajātādhipati'}
+Ce	Paṭṭh II.1	+	57688	upanissayapaccayena paccayo	Se	{'lectura': 'upanissayapaccayena paccayo saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	+	58048	sahajātā nānākkhaṇikā	Se	{'lectura': 'sahajātapaccayena paccayo'}
+Ce	Paṭṭh II.1	+	58775	āhārasamuṭṭhānaṃ	Se	{'lectura': 'āhāra'}
+Ce	Paṭṭh II.1	+	58776	utusamuṭṭhānaṃ	Se	{'lectura': 'utu'}
+Ce	Paṭṭh II.1	+	58869	cittasamuṭṭhānānaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	58870	rūpānaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	59283	āhārasamuṭṭhānaṃ utusamuṭṭhānaṃ	Se	{'lectura': 'āhāra'}
+Ce	Paṭṭh II.1	+	59932	pakatūpanissayo	Se	{'lectura': 'pakatūpatissayo'}
+Ce	Paṭṭh II.1	+	60331	paccanīyānulomaṃ pañhāvāro	Se	{'lectura': 'paccanīyānulomaṃ pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	+	60408	khandhā ārammaṇapaccayādi	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh II.1	+	61285	adhipatipaccayena paccayo	Se	{'lectura': 'adhipatipaccayena paccayo ārammaṇādhipati sahajātādhipati'}
+Ce	Paṭṭh II.1	+	62189	paccanīyānulomaṃ pañhāvāro	Se	{'lectura': 'paccanīyānulomaṃ pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	+	62802	naāhārapaccayā	Se	{'lectura': 'nāahārapaccayā'}
+Ce	Paṭṭh II.1	+	62803	utusamuṭṭhānaṃ	Se	{'lectura': 'utu'}
+Ce	Paṭṭh II.1	+	64895	paccanīyānulomaṃ pañhāvāro	Se	{'lectura': 'paccanīyānulomaṃ pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	+	65336	ārammaṇapaccayena paccayo	Se	{'lectura': 'ārammaṇapaccayena paccayo paro'}
+Ce	Paṭṭh II.1	+	65810	āsevanapaccayena	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	65819	paccayo purimā purimā bahiddhārammaṇā khandhā pacchimānaṃ pacchimānaṃ bahiddhārammaṇānaṃ khandhānaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	66037	naāsevane	Se	{'lectura': 'nāasevane'}
+Ce	Paṭṭh II.1	+	66039	navippayutte cattāri	Se	{'lectura': 'navippayutte cattāri saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	+	66099	paccanīyānulomaṃ pañhāvāro	Se	{'lectura': 'paccanīyānulomaṃ pañhāvāro niṭṭhito'}
+Ce	Paṭṭh II.1	+	66173	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66174	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66241	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66242	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66296	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66297	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66349	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66350	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66456	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66457	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66505	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66506	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66597	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66598	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66734	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66735	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66783	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66784	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66833	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66834	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66937	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	66938	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	66940	ārammaṇapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	66941	anidassanaappaṭighaṃ	Se	{'lectura': 'anidassanāppaṭighaṃ'}
+Ce	Paṭṭh II.1	+	67064	anantarasamanantarapaccayā	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	67065	anidassanaappaṭighaṃ	Se	{'lectura': 'anidassanāppaṭighaṃ'}
+Ce	Paṭṭh II.1	+	67133	anidassanaappaṭighaṃ	Se	{'lectura': 'anidassanāppaṭighañca'}
+Ce	Paṭṭh II.1	+	67134	cittasamuṭṭhānañca	Se	{'lectura': 'cittasamuṭṭhānaṃ'}
+Ce	Paṭṭh II.1	+	67166	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	67167	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	67177	upādārūpaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	67178	anidassanaappaṭighamūlake	Se	{'lectura': 'anidassanāppaṭighamūlake'}
+Ce	Paṭṭh II.1	+	67296	bāhiraṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	67297	anidassanaappaṭighaṃ	Se	{'lectura': 'anidassanāppaṭighaṃ'}
+Ce	Paṭṭh II.1	+	67536	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	67537	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	67703	itthindriyaṃ	Se	{'lectura': 'indriyaṃ'}
+Ce	Paṭṭh II.1	+	67704	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh II.1	+	68355	anidassanaappaṭighādhipati	Se	{'lectura': 'anidassanāppaṭighādhipati'}
+Ce	Paṭṭh II.1	+	68356	sanidassanasappaṭighānaṃ	Se	{'lectura': 'anidassanasappaṭighānaṃ'}
+Ce	Paṭṭh II.1	+	68367	anantarapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	68368	anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	+	68404	samanantarapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	68405	anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	+	68709	pacchājātapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	68710	anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	+	68745	āsevanapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	68746	anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	+	68772	kammapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	68773	anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	+	68792	paṭisandhikkhaṇe nānākkhaṇikā	Se	{'lectura': 'nānākhaṇikā'}
+Ce	Paṭṭh II.1	+	68793	anidassanaappaṭighā	Se	{'lectura': 'anidassanāppaṭighā'}
+Ce	Paṭṭh II.1	+	68818	paṭisandhikkhaṇe nānākkhaṇikā	Se	{'lectura': 'nānākhaṇikā'}
+Ce	Paṭṭh II.1	+	68819	anidassanaappaṭighā	Se	{'lectura': 'anidassanāppaṭighā'}
+Ce	Paṭṭh II.1	+	68834	vipākapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh II.1	+	68835	anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	+	68894	pavattipaṭisandhi āhārapaccayo	Se	{'lectura': 'pavatti paṭisandhi'}
+Ce	Paṭṭh II.1	+	68895	anidassanaappaṭigho	Se	{'lectura': 'anidassanāppaṭigho'}
+Ce	Paṭṭh II.1	+	69051	indriyapaccayena paccayo	Se	{'lectura': 'indriyapaccayena paccayo saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh II.1	+	69345	itthindriyassa	Se	{'lectura': 'indriyassa'}
+Ce	Paṭṭh II.1	+	69346	kabaḷīkārāhārassa	Se	{'lectura': 'kabaḷiṅkārāhārassa'}
+Ce	Paṭṭh II.1	+	70075	hetu sahajātaaññamaññanissayaatthiavigatanti	Se	{'lectura': 'hetusahajātāññamaññanissayātthiavigatanti nāarammaṇe'}
+Ce	Paṭṭh II.1	+	70076	naārammaṇe	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	-	4204	paccayo	Se	{'lectura': 'paccayo pañca paṭiccavārasadisā', 'completa': True}
+Ce	Paṭṭh IV.1	-	7456	saṅkhittaṃ kammapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	-	8534	mohaṃ mūlapade naārammaṇapaccayo	Se	{'lectura': 'mohamūlaṃ pūretabbaṃ'}
+Ce	Paṭṭh IV.1	-	11094	tīṇi paṭiccavārasadisaṃ	Se	{'lectura': 'paṭiccasadisā'}
+Ce	Paṭṭh IV.1	-	11227	tīṇi paṭiccavārasadisā	Se	{'lectura': 'paṭiccasadisā'}
+Ce	Paṭṭh IV.1	-	11255	kāyāyatanaṃ	Se	{'lectura': 'kāyaviññāṇaṃ'}
+Ce	Paṭṭh IV.1	-	11756	passati	Se	{'lectura': 'passati saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	-	11975	pacchimassa	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	-	12379	paccayo	Se	{'lectura': 'paccayo cittasamuṭṭhānaṃ phoṭṭhabbāyatanañca'}
+Ce	Paṭṭh IV.1	-	12410	cakkhāyatanañca cakkhuviññāṇassa cittasamuṭṭhānaṃ phoṭṭhabbāyatanañca kāyāyatanañca kāyaviññāṇassa	Se	{'lectura': 'vatthu ca cittassa'}
+Ce	Paṭṭh IV.1	-	14006	paṭisandhikkhaṇe paṭiccavārasadisaṃ	Se	{'lectura': 'paṭisandhi paṭiccasadisā'}
+Ce	Paṭṭh IV.1	-	14058	paṭisandhikkhaṇe paṭiccasadisaṃ	Se	{'lectura': 'paṭisandhi paṭiccasadisā'}
+Ce	Paṭṭh IV.1	-	14093	ca paṭisandhikkhaṇe paṭiccasadisaṃ	Se	{'lectura': 'paṭisandhi paṭiccasadisā'}
+Ce	Paṭṭh IV.1	-	14128	paṭisandhikkhaṇe paṭiccasadisaṃ	Se	{'lectura': 'paṭisandhi paṭiccasadisā'}
+Ce	Paṭṭh IV.1	-	14167	ca paṭisandhikkhaṇe paṭiccasadisaṃ	Se	{'lectura': 'paṭisandhi paṭiccasadisā'}
+Ce	Paṭṭh IV.1	-	15148	kabaḷīkāro	Se	{'lectura': 'khandhā kabaḷiṅkāro'}
+Ce	Paṭṭh IV.1	-	15414	cittānuparivattidukaṃ paṭiccavāro	Ms	{'lectura': 'cittānuparivattiduka paṭiccādivāra'}
+Ce	Paṭṭh IV.1	-	16215	khandhā	Se	{'lectura': 'khandhe'}
+Ce	Paṭṭh IV.1	-	16218	khandhe ca	Se	{'lectura': 'khandhā'}
+Ce	Paṭṭh IV.1	-	17799	cittasamuṭṭhānaṃ	Se	{'lectura': 'cittaṃ cittasamuṭṭhānañca'}
+Ce	Paṭṭh IV.1	-	19408	passati	Se	{'lectura': 'passati saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	-	19465	passati	Se	{'lectura': 'passati saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	-	19499	ārammaṇādhipati	Se	{'lectura': 'ārammaṇādhipati ajjhattike khandhe'}
+Ce	Paṭṭh IV.1	-	20718	khandhānaṃ	Se	{'lectura': 'khandhānaṃ vippayuttapaccayena paccayo', 'completa': True}
+Ce	Paṭṭh IV.1	-	20724	paccayo	Se	{'lectura': 'paccayo pacchājātaṃ'}
+Ce	Paṭṭh IV.1	-	20767	paccayo	Se	{'lectura': 'paccayo pacchājātaṃ'}
+Ce	Paṭṭh IV.1	-	20803	paccayo	Se	{'lectura': 'paccayo pacchājātaṃ'}
+Ce	Paṭṭh IV.1	-	21626	paṭicca upādā cittasamuṭṭhānaṃ rūpaṃ mahābhūte	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	-	22165	utusamuṭṭhāne	Ms	{'lectura': 'utusamuṭṭhāne mahābhūte paṭicca upādārūpaṃ'}
+Ce	Paṭṭh IV.1	-	23754	kāyindriyañca jhānapaccayādi no upādā	Se	{'lectura': 'kāyindriyaṃ noupādā'}
+Ce	Paṭṭh IV.1	-	23764	paṭisandhikkhaṇe	Se	{'lectura': 'paṭisandhi kātabbā'}
+Ce	Paṭṭh IV.1	-	24430	ca pacchājātaṃ āhāraṃ indriyaṃ paccayapaccanīyaṃ saṅkhyāvāro suddhaṃ	Se	{'lectura': 'pacchājātapaccayena paccayo āhārapaccayena paccayo indriyapaccayena paccayo'}
+Ce	Paṭṭh IV.1	-	25033	naāsevanapaccayā nakammapaccayo	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh IV.1	-	26175	ākāsānañcāyatanaṃ	Se	{'lectura': 'ākāsānañcāyatanaṃ viññāṇañcāyatanassa', 'completa': True}
+Ce	Paṭṭh IV.1	-	26211	ākāsānañcāyatanakusalaṃ viññāṇañcāyatanavipākassa ākiñcaññāyatanakusalaṃ	Se	{'lectura': 'ākāsānañcāyatanaṃ viññāṇañcāyatanassa ākiñcaññāyatanaṃ nevasaññānāsaññāyatanassa'}
+Ce	Paṭṭh IV.1	-	26547	pariyiṭṭhimūlakaṃ	Se	{'lectura': 'pariyiṭṭhi'}
+Ce	Paṭṭh IV.1	-	26559	pariyiṭṭhimūlakaṃ	Se	{'lectura': 'pariyiṭṭhi'}
+Ce	Paṭṭh IV.1	-	27003	āhārapaccayena paccayo upādinno kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh IV.1	-	27532	vatthu ca upādinnānaṃ khandhānaṃ	Se	{'lectura': 'kāyāyatanañca kāyaviññāṇassa'}
+Ce	Paṭṭh IV.1	-	28348	sahajātavāro sahajātavāro	Se	{'lectura': 'sahajātavāropi'}
+Ce	Paṭṭh IV.1	-	28528	kāmupādānaṃ cittasamuṭṭhānañca	Se	{'lectura': 'kāmupādānañca cittasamuṭṭhānaṃ'}
+Ce	Paṭṭh IV.1	-	29056	garuṃ katvā paccavekkhanti	Se	{'lectura': 'garuṃ katvā paccavekkhanti nibbānaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	-	30260	paccayānulomapaccanīyaṃ hetupaccayā naārammaṇe	Se	{'lectura': 'nahetupaccayā nāarammaṇe'}
+Ce	Paṭṭh IV.1	-	30903	naāsevanapaccayā nakammapaccayo	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh IV.1	-	31636	vipassati assādeti abhinandati	Se	{'lectura': 'vipassanti assādenti abhinandanti'}
+Ce	Paṭṭh IV.1	-	32053	anantarapaccayena paccayo diṭṭhigatavippayutto lobho vuṭṭhānassa	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	-	33445	paccayānulomaṃ vibhaṅgavāro hetupaccayo upādāno ceva upādāniyo ca	Se	{'lectura': 'upādānocevaupādāniyoca'}
+Ce	Paṭṭh IV.1	-	33495	ārammaṇapaccayo upādāno ceva upādāniyo ca	Se	{'lectura': 'upādānocevaupādāniyoca'}
+Ce	Paṭṭh IV.1	-	33603	adhipatipaccayo upādāniyo ceva no ca upādāno	Se	{'lectura': 'upādāniyocevanocaupādāno'}
+Ce	Paṭṭh IV.1	-	33777	paccayānulomaṃ vibhaṅgavāro hetupaccayo upādāno ceva upādānasampayutto ca	Se	{'lectura': 'upādānocevaupādānasampayuttoca'}
+Ce	Paṭṭh IV.1	-	33939	ārammaṇapaccayo upādāno ceva upādānasampayutto ca	Se	{'lectura': 'upādānocevaupādānasampayuttoca'}
+Ce	Paṭṭh IV.1	-	34010	adhipatipaccayo upādāno ceva upādānasampayutto ca	Se	{'lectura': 'upādānocevaupādānasampayuttoca'}
+Ce	Paṭṭh IV.1	-	34047	anantarapaccayo upādāno ceva upādānasampayutto ca	Se	{'lectura': 'upādānocevaupādānasampayuttoca'}
+Ce	Paṭṭh IV.1	-	34062	upādānā ceva upādānasampayuttā ca khandhā	Se	{'lectura': 'upādānācevaupādānasampayuttāca'}
+Ce	Paṭṭh IV.1	-	34079	samanantarapaccayādi upādāno ceva upādānasampayutto ca	Se	{'lectura': 'upādānocevaupādānasampayuttoca'}
+Ce	Paṭṭh IV.1	-	34139	upādānasampayuttakānañceva no ca upādānānaṃ	Se	{'lectura': 'upādānasampayuttānañcevanocaupādānānaṃ'}
+Ce	Paṭṭh IV.1	-	34154	kammapaccayādi upādānasampayutto ceva no ca upādāno	Se	{'lectura': 'upādānasampayuttocevanocaupādāno'}
+Ce	Paṭṭh IV.1	-	34239	paccanīyuddhāro upādāno ceva upādānasampayutto ca	Se	{'lectura': 'upādānocevaupādānasampayuttoca'}
+Ce	Paṭṭh IV.1	-	34292	evaṃ navapi	Se	{'lectura': 'evampi nava'}
+Ce	Paṭṭh IV.1	+	4204	anantarapaccayena paccayo samanantarapaccayena paccayo sahajātapaccayena paccayo	Se	{'lectura': 'anantarapaccayena paccayo samanantarapaccayena paccayo sahajātapaccayena paccayo pañca paṭiccavārasadisā', 'completa': True}
+Ce	Paṭṭh IV.1	+	5714	sampayuttakā	Se	{'lectura': 'sampayuttakā ca'}
+Ce	Paṭṭh IV.1	+	7455	saṅkhittaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	7456	kammapaccayo	Ms	{'lectura': 'kamma'}
+Ce	Paṭṭh IV.1	+	7456	kammapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	8533	mohaṃ mūlapade	Se	{'lectura': 'mohamūlaṃ pūretabbaṃ'}
+Ce	Paṭṭh IV.1	+	8534	naārammaṇapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	8534	naārammaṇapaccayo	Ms	{'lectura': 'naārammaṇa'}
+Ce	Paṭṭh IV.1	+	10017	paccayapaccanīyaṃ saṅkhyāvāro suddhaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	11227	paṭiccavārasadisā	Se	{'lectura': 'paṭiccasadisā'}
+Ce	Paṭṭh IV.1	+	11258	kāyāyatanaṃ paccayā kāyaviññāṇasahagatā khandhā	Se	{'lectura': 'kāyaviññāṇaṃ'}
+Ce	Paṭṭh IV.1	+	11756	rūpaṃ passati	Se	{'lectura': 'rūpaṃ passati saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	+	12379	purejātapaccayena paccayo	Se	{'lectura': 'purejātapaccayena paccayo cittasamuṭṭhānaṃ phoṭṭhabbāyatanañca'}
+Ce	Paṭṭh IV.1	+	12410	cakkhāyatanañca cakkhuviññāṇassa cittasamuṭṭhānaṃ phoṭṭhabbāyatanañca kāyāyatanañca kāyaviññāṇassa	Se	{'lectura': 'vatthu ca'}
+Ce	Paṭṭh IV.1	+	12997	dhammassa vippayuttapaccayena paccayo	Se	{'lectura': 'dhammassa vippayuttapaccayena paccayo sahajātaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	+	14005	paṭisandhikkhaṇe	Se	{'lectura': 'paṭisandhi'}
+Ce	Paṭṭh IV.1	+	14006	paṭiccavārasadisaṃ	Se	{'lectura': 'paṭiccasadisā'}
+Ce	Paṭṭh IV.1	+	14057	paṭisandhikkhaṇe	Se	{'lectura': 'paṭisandhi'}
+Ce	Paṭṭh IV.1	+	14058	paṭiccasadisaṃ	Se	{'lectura': 'paṭiccasadisā'}
+Ce	Paṭṭh IV.1	+	14092	ca paṭisandhikkhaṇe	Se	{'lectura': 'paṭisandhi'}
+Ce	Paṭṭh IV.1	+	14093	paṭiccasadisaṃ	Se	{'lectura': 'paṭiccasadisā'}
+Ce	Paṭṭh IV.1	+	14127	paṭisandhikkhaṇe	Se	{'lectura': 'paṭisandhi'}
+Ce	Paṭṭh IV.1	+	14128	paṭiccasadisaṃ	Se	{'lectura': 'paṭiccasadisā'}
+Ce	Paṭṭh IV.1	+	14166	ca paṭisandhikkhaṇe	Se	{'lectura': 'paṭisandhi'}
+Ce	Paṭṭh IV.1	+	14167	paṭiccasadisaṃ	Se	{'lectura': 'paṭiccasadisā'}
+Ce	Paṭṭh IV.1	+	15147	ca	Se	{'lectura': 'ca khandhā'}
+Ce	Paṭṭh IV.1	+	15148	kabaḷīkāro	Se	{'lectura': 'kabaḷiṅkāro'}
+Ce	Paṭṭh IV.1	+	17799	cittasamuṭṭhānaṃ	Se	{'lectura': 'cittasamuṭṭhānañca'}
+Ce	Paṭṭh IV.1	+	19408	rūpaṃ passati	Se	{'lectura': 'rūpaṃ passati saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	+	19465	rūpaṃ passati	Se	{'lectura': 'rūpaṃ passati saṅkhittaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	+	19499	dhammassa adhipatipaccayena paccayo ārammaṇādhipati	Se	{'lectura': 'dhammassa adhipatipaccayena paccayo ārammaṇādhipati ajjhattike khandhe'}
+Ce	Paṭṭh IV.1	+	20718	sampayuttakānañca khandhānaṃ	Se	{'lectura': 'sampayuttakānañca khandhānaṃ vippayuttapaccayena paccayo', 'completa': True}
+Ce	Paṭṭh IV.1	+	20724	khandhānaṃ vippayuttapaccayena paccayo	Se	{'lectura': 'khandhānaṃ vippayuttapaccayena paccayo pacchājātaṃ'}
+Ce	Paṭṭh IV.1	+	20767	vippayuttapaccayena paccayo	Se	{'lectura': 'vippayuttapaccayena paccayo pacchājātaṃ'}
+Ce	Paṭṭh IV.1	+	20803	vippayuttapaccayena paccayo	Se	{'lectura': 'vippayuttapaccayena paccayo pacchājātaṃ'}
+Ce	Paṭṭh IV.1	+	21624	paṭicca upādā cittasamuṭṭhānaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	21626	rūpaṃ mahābhūte	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	22163	bāhire	Se	{'lectura': 'bāhire mahābhūte'}
+Ce	Paṭṭh IV.1	+	22165	āhārasamuṭṭhāne utusamuṭṭhāne	Ms	{'lectura': 'āhārasamuṭṭhāne utusamuṭṭhāne mahābhūte paṭicca upādārūpaṃ'}
+Ce	Paṭṭh IV.1	+	23752	kāyindriyañca jhānapaccayādi	Se	{'lectura': 'kāyindriyaṃ'}
+Ce	Paṭṭh IV.1	+	23754	jhānapaccayādi no upādā	Ms	{'lectura': 'jhānādi noupādā'}
+Ce	Paṭṭh IV.1	+	23764	paṭisandhikkhaṇe	Se	{'lectura': 'paṭisandhi'}
+Ce	Paṭṭh IV.1	+	24188	kāyāyatanañca kāyaviññāṇassa	Se	{'lectura': 'vatthu ca'}
+Ce	Paṭṭh IV.1	+	24430	paccayapaccanīyaṃ saṅkhyāvāro suddhaṃ	Ms	{'lectura': 'paccayapaccanīya saṅkhyāvāra suddha'}
+Ce	Paṭṭh IV.1	+	24430	paccayapaccanīyaṃ saṅkhyāvāro suddhaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	25032	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh IV.1	+	25033	nakammapaccayo	Ms	{'lectura': 'nakamma'}
+Ce	Paṭṭh IV.1	+	25033	nakammapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	26175	cittaṃ jānāti ākāsānañcāyatanaṃ	Se	{'lectura': 'cittaṃ jānāti ākāsānañcāyatanaṃ viññāṇañcāyatanassa', 'completa': True}
+Ce	Paṭṭh IV.1	+	26211	ākāsānañcāyatanakusalaṃ viññāṇañcāyatanavipākassa ākiñcaññāyatanakusalaṃ	Se	{'lectura': 'ākāsānañcāyatanaṃ'}
+Ce	Paṭṭh IV.1	+	26549	pariyiṭṭhimūlakaṃ dukkhaṃ paccanubhoti	Se	{'lectura': 'pariyiṭṭhi'}
+Ce	Paṭṭh IV.1	+	26561	pariyiṭṭhimūlakaṃ dukkhaṃ paccanubhoti	Se	{'lectura': 'pariyiṭṭhi'}
+Ce	Paṭṭh IV.1	+	27532	vatthu ca upādinnānaṃ khandhānaṃ	Se	{'lectura': 'kāyāyatanañca'}
+Ce	Paṭṭh IV.1	+	28347	sahajātavāro	Se	{'lectura': 'sahajātavāropi'}
+Ce	Paṭṭh IV.1	+	28348	sahajātavāro	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	28527	kāmupādānaṃ	Se	{'lectura': 'kāmupādānañca'}
+Ce	Paṭṭh IV.1	+	28528	cittasamuṭṭhānañca	Se	{'lectura': 'cittasamuṭṭhānaṃ'}
+Ce	Paṭṭh IV.1	+	29056	paccavekkhanti	Se	{'lectura': 'paccavekkhanti nibbānaṃ', 'completa': True}
+Ce	Paṭṭh IV.1	+	30258	paccayānulomapaccanīyaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	30259	hetupaccayā	Se	{'lectura': 'nahetupaccayā'}
+Ce	Paṭṭh IV.1	+	30260	naārammaṇe	Se	{'lectura': 'nāarammaṇe'}
+Ce	Paṭṭh IV.1	+	30902	naāsevanapaccayā	Se	{'lectura': 'nāasevanapaccayā'}
+Ce	Paṭṭh IV.1	+	30903	nakammapaccayo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	31635	vipassati assādeti	Se	{'lectura': 'vipassanti assādenti abhinandanti'}
+Ce	Paṭṭh IV.1	+	31636	abhinandati	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	32049	anantarapaccayena	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	32053	paccayo diṭṭhigatavippayutto lobho vuṭṭhānassa	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33224	upādāno ceva upādāniyo ca upādāniyo ceva no ca	Se	{'lectura': 'upādānocevaupādāniyoca upādāniyocevanocaupādāno'}
+Ce	Paṭṭh IV.1	+	33225	upādāno	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33304	upādāno ceva upādāniyo ca upādāniyo ceva no ca	Se	{'lectura': 'upādānocevaupādāniyoca upādāniyocevanocaupādāno'}
+Ce	Paṭṭh IV.1	+	33305	upādāno	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33351	upādāniyañceva no ca	Se	{'lectura': 'upādāniyañcevanocaupādānañca'}
+Ce	Paṭṭh IV.1	+	33352	upādānañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33390	upādāniyañceva no ca	Se	{'lectura': 'upādāniyañcevanocaupādānañca'}
+Ce	Paṭṭh IV.1	+	33391	upādānañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33468	upādāniyassa	Se	{'lectura': 'upādāniyassacevanocaupādānassa'}
+Ce	Paṭṭh IV.1	+	33471	ceva no ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33472	upādānassa	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33700	upādāno ceva upādānasampayutto	Se	{'lectura': 'upādānocevaupādānasampayuttoca'}
+Ce	Paṭṭh IV.1	+	33701	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33903	upādānā ceva	Se	{'lectura': 'upādānācevaupādānasampayuttāca upādāna sampayuttācevanocaupādānā'}
+Ce	Paṭṭh IV.1	+	33904	upādānasampayuttā	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	33910	ca upādānasampayuttā ceva no ca upādānā	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	34062	khandhā	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	34079	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	34083	upādānassa ceva upādānasampayuttassa	Se	{'lectura': 'upādānassacevaupādānasampayuttassaca'}
+Ce	Paṭṭh IV.1	+	34084	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	34136	upādānasampayuttakānañceva	Se	{'lectura': 'upādānasampayuttānañcevanocaupādānānaṃ'}
+Ce	Paṭṭh IV.1	+	34139	no ca upādānānaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	34272	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh IV.1	+	34292	evaṃ navapi	Se	{'lectura': 'evampi'}
+Ce	Paṭṭh IV.1	+	34470	upādānagocchakaṃ niṭṭhitaṃ tatiyo bhāgo niṭṭhito	Se	{'lectura': 'kilesadukaṃ paṭiccavāro'}
+Ce	Ps 1.1	-	12233	kathaṃ cariyāvavatthāne paññā cariyānānatte ñāṇaṃ cariyāti tisso cariyāyo viññāṇacariyā aññāṇacariyā ñāṇacariyā katamā viññāṇacariyā	Se	{'lectura': 'kathaṃ cariyāvavatthāne paññā cariyānānatte ñāṇaṃ cariyāti tisso cariyāyo viññāṇacariyā aññāṇacariyā ñāṇacariyā katamā viññāṇacariyā rūpesu'}
+Ce	Ps 1.1	-	12233	kathaṃ cariyāvavatthāne paññā cariyānānatte ñāṇaṃ cariyāti tisso cariyāyo viññāṇacariyā aññāṇacariyā ñāṇacariyā katamā viññāṇacariyā	Ke	{'lectura': 'kathaṃ cariyāvavatthāne paññā cariyānānatte ñāṇaṃ cariyāti tisso cariyāyo viññāṇacariyā aññāṇacariyā ñāṇacariyā katamā viññāṇacariyā rūpesu'}
+Ce	Ps 1.1	-	12233	kathaṃ cariyāvavatthāne paññā cariyānānatte ñāṇaṃ cariyāti tisso cariyāyo viññāṇacariyā aññāṇacariyā ñāṇacariyā katamā viññāṇacariyā	Ee	{'lectura': 'kathaṃ cariyāvavatthāne paññā cariyānānatte ñāṇaṃ cariyāti tisso cariyāyo viññāṇacariyā aññāṇacariyā ñāṇacariyā katamā viññāṇacariyā rūpesu'}
+Ce	Ps 1.1	-	12562	javanā aññāṇacariyā vinibandhassa mānassa javanatthāya āvajjanakiriyābyākatā viññāṇacariyā mānassa	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	-	12562	javanā aññāṇacariyā vinibandhassa mānassa javanatthāya āvajjanakiriyābyākatā viññāṇacariyā mānassa	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	-	12782	caratīti ñāṇacariyā nānusayā caratīti ñāṇacariyā rāgavippayuttā caratīti ñāṇacariyā dosavippayuttā caratīti ñāṇacariyā mohavippayuttā caratīti ñāṇacariyā mānavippayuttā	Ee	{'lectura': 'caratīti ñāṇacariyā nānusayā caratīti ñāṇacariyā rāgavippayuttā caratīti ñāṇacariyā dosavippayuttā caratīti ñāṇacariyā mohavippayuttā caratīti ñāṇacariyā mānavippayuttā caratīti ñāṇacariyā', 'completa': True}
+Ce	Ps 1.1	-	13663	pañca	Ee	{'lectura': 'pañc'}
+Ce	Ps 1.1	-	13825	pañca	Ee	{'lectura': 'pañc'}
+Ce	Ps 1.1	-	14050	ñāṇaṃ sattasu dhammesu ñāṇāni sattasu atthesu ñāṇāni cuddasasu niruttīsu ñāṇāni aññāni dhammesu ñāṇāni aññāni atthesu ñāṇāni aññāni niruttīsu ñāṇāni yena ñāṇena ime nānā ñāṇā ñātā teneva ñāṇena ime nānā	Ee	{'lectura': 'ñāṇaṃ sattasu dhammesu ñāṇāni sattasu atthesu ñāṇāni cuddasasu niruttīsu ñāṇāni aññāni dhammesu ñāṇāni aññāni atthesu ñāṇāni aññāni niruttīsu ñāṇāni yena ñāṇena ime nānā ñāṇā ñātā teneva ñāṇena ime nānā ñātā'}
+Ce	Ps 1.1	-	16544	avūpasanto hoti	Se	{'lectura': 'avūpasantā honti'}
+Ce	Ps 1.1	-	16544	avūpasanto hoti	Ke	{'lectura': 'avūpasantā honti'}
+Ce	Ps 1.1	-	16558	avūpasanto hoti	Se	{'lectura': 'avūpasantā honti'}
+Ce	Ps 1.1	-	16558	avūpasanto hoti	Ke	{'lectura': 'avūpasantā honti'}
+Ce	Ps 1.1	-	17410	cittaṃ abhinīharati abhininnāmeti so dibbāya sotadhātuyā visuddhāya atikkantamānusikāya ubho sadde suṇāti dibbe ca mānuse ca ye dūre	Ee	{'lectura': 'cittaṃ abhinīharati abhininnāmeti so dibbāya sotadhātuyā visuddhāya atikkantamānusikāya ubho sadde suṇāti dibbe ca mānuse ca ye dūre ca'}
+Ce	Ps 1.1	-	17508	cittaṃ abhinīharati abhininnāmeti so parasattānaṃ parapuggalānaṃ cetasā ceto paricca pajānāti sarāgaṃ vā cittaṃ sarāgaṃ cittanti pajānāti vītarāgaṃ vā cittaṃ vītarāgaṃ cittanti pajānāti sadosaṃ vā cittaṃ	Se	{'lectura': 'cittaṃ abhinīharati abhininnāmeti so parasattānaṃ parapuggalānaṃ cetasā ceto paricca pajānāti sarāgaṃ vā cittaṃ sarāgaṃ cittanti pajānāti vītarāgaṃ vā cittaṃ vītarāgaṃ cittanti pajānāti sadosaṃ vā cittaṃ sadosaṃ cittanti pajānāti', 'completa': True}
+Ce	Ps 1.1	-	17508	cittaṃ abhinīharati abhininnāmeti so parasattānaṃ parapuggalānaṃ cetasā ceto paricca pajānāti sarāgaṃ vā cittaṃ sarāgaṃ cittanti pajānāti vītarāgaṃ vā cittaṃ vītarāgaṃ cittanti pajānāti sadosaṃ vā cittaṃ	Ke	{'lectura': 'cittaṃ abhinīharati abhininnāmeti so parasattānaṃ parapuggalānaṃ cetasā ceto paricca pajānāti sarāgaṃ vā cittaṃ sarāgaṃ cittanti pajānāti vītarāgaṃ vā cittaṃ vītarāgaṃ cittanti pajānāti sadosaṃ vā cittaṃ sadosaṃ cittanti pajānāti', 'completa': True}
+Ce	Ps 1.1	-	18949	katamaṃ tathāgatassa sattānaṃ āsayānusaye ñāṇaṃ idha tathāgato sattānaṃ āsayaṃ jānāti anusayaṃ jānāti caritaṃ jānāti adhimuttiṃ jānāti bhabbābhabbe satte pajānāti katamo	Se	{'lectura': 'katamaṃ tathāgatassa sattānaṃ āsayānusaye ñāṇaṃ idha tathāgato sattānaṃ āsayaṃ jānāti anusayaṃ jānāti caritaṃ jānāti adhimuttiṃ jānāti bhabbābhabbe satte pajānāti katamo ca'}
+Ce	Ps 1.1	-	18949	katamaṃ tathāgatassa sattānaṃ āsayānusaye ñāṇaṃ idha tathāgato sattānaṃ āsayaṃ jānāti anusayaṃ jānāti caritaṃ jānāti adhimuttiṃ jānāti bhabbābhabbe satte pajānāti katamo	Ee	{'lectura': 'katamaṃ tathāgatassa sattānaṃ āsayānusaye ñāṇaṃ idha tathāgato sattānaṃ āsayaṃ jānāti anusayaṃ jānāti caritaṃ jānāti adhimuttiṃ jānāti bhabbābhabbe satte pajānāti katamo ca'}
+Ce	Ps 1.1	-	18949	katamaṃ tathāgatassa sattānaṃ āsayānusaye ñāṇaṃ idha tathāgato sattānaṃ āsayaṃ jānāti anusayaṃ jānāti caritaṃ jānāti adhimuttiṃ jānāti bhabbābhabbe satte pajānāti katamo	Ke	{'lectura': 'katamaṃ tathāgatassa sattānaṃ āsayānusaye ñāṇaṃ idha tathāgato sattānaṃ āsayaṃ jānāti anusayaṃ jānāti caritaṃ jānāti adhimuttiṃ jānāti bhabbābhabbe satte pajānāti katamo ca'}
+Ce	Ps 1.1	-	19097	sevantaññeva jānāti ayaṃ puggalo byāpādagaruko byāpādāsayo byāpādādhimuttoti thinamiddhaṃ sevantaññeva jānāti ayaṃ puggalo thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti thinamiddhaṃ	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19097	sevantaññeva jānāti ayaṃ puggalo byāpādagaruko byāpādāsayo byāpādādhimuttoti thinamiddhaṃ sevantaññeva jānāti ayaṃ puggalo thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti thinamiddhaṃ	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19097	sevantaññeva jānāti ayaṃ puggalo byāpādagaruko byāpādāsayo byāpādādhimuttoti thinamiddhaṃ sevantaññeva jānāti ayaṃ puggalo thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti thinamiddhaṃ	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19120	ayaṃ puggalo thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19120	ayaṃ puggalo thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19120	ayaṃ puggalo thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19669	tantākulakajāto kulāgaṇḍikajāto	Se	{'lectura': 'tantākulajāto guḷāguṇṭhikajāto'}
+Ce	Ps 1.1	-	19669	tantākulakajāto kulāgaṇḍikajāto	Ke	{'lectura': 'tantākulajāto guḷāguṇṭhikajāto'}
+Ce	Ps 1.1	-	19669	tantākulakajāto kulāgaṇḍikajāto	Ee	{'lectura': 'tantākulajāto gulāguṇṭhikajāto'}
+Ce	Ps 1.1	-	19787	parikkhitto lokasannivāsoti passantānaṃ mahābandhanabandho lokasannivāso rāgabandhanena dosabandhanena mohabandhanena mānabandhanena diṭṭhibandhanena kilesabandhanena duccaritabandhanena tassa natthañño koci	Ms	{'lectura': 'parikkhitto lokasannivāsoti passantānaṃ mahābandhanabaddho lokasannivāso rāgabandhanena dosabandhanena mohabandhanena mānabandhanena diṭṭhibandhanena kilesabandhanena duccaritabandhanena tassa natthañño koci'}
+Ce	Ps 1.1	-	19867	lokasannivāso tassa natthañño koci palipā uddhatā aññatra mayāti passantānaṃ abbhāhato	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19867	lokasannivāso tassa natthañño koci palipā uddhatā aññatra mayāti passantānaṃ abbhāhato	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19868	lokasannivāsoti	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19868	lokasannivāsoti	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19868	lokasannivāsoti	Ee	{'lectura': 'lokasannivāso'}
+Ce	Ps 1.1	-	19869	passantānaṃ	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19869	passantānaṃ	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	-	19882	sokehi paridevehi dukkhehi domanassehi upāyāsehi	Se	{'lectura': 'sokehi paridevehi dukkhehi domanassehi upāyāsehi abbhāhato'}
+Ce	Ps 1.1	-	19882	sokehi paridevehi dukkhehi domanassehi upāyāsehi	Ke	{'lectura': 'sokehi paridevehi dukkhehi domanassehi upāyāsehi abbhāhato'}
+Ce	Ps 1.1	-	19992	lokasannivāsoti passantānaṃ catūhi upādānehi upādiyati lokasannivāsoti passantānaṃ pañcagatisamāruḷho lokasannivāsoti passantānaṃ pañcahi kāmaguṇehi rajjati lokasannivāsoti passantānaṃ pañcahi nīvaraṇehi	Ms	{'lectura': 'lokasannivāsoti passantānaṃ catūhi upādānehi upādīyati lokasannivāsoti passantānaṃ pañcagatisamāruḷho lokasannivāsoti passantānaṃ pañcahi kāmaguṇehi rajjati lokasannivāsoti passantānaṃ pañcahi nīvaraṇehi'}
+Ce	Ps 1.1	-	20210	cakkhu	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	-	20210	cakkhu	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	-	20211	ceva	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	-	20211	ceva	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	-	20513	kiñci atho aviññātamajānitabbaṃ sabbaṃ abhiññāsi yadatthi neyyaṃ tathāgato tena	Se	{'lectura': 'kiñci atho aviññātamajānitabbaṃ sabbaṃ abhiññāsi yadatthi neyyaṃ tathāgato tena samayena'}
+Ce	Ps 1.1	-	20513	kiñci atho aviññātamajānitabbaṃ sabbaṃ abhiññāsi yadatthi neyyaṃ tathāgato tena	Ke	{'lectura': 'kiñci atho aviññātamajānitabbaṃ sabbaṃ abhiññāsi yadatthi neyyaṃ tathāgato tena samayena'}
+Ce	Ps 1.1	+	12233	viññāṇacariyā	Ee	{'lectura': 'viññāṇacariyā rūpesu'}
+Ce	Ps 1.1	+	12233	viññāṇacariyā	Ke	{'lectura': 'viññāṇacariyā rūpesu'}
+Ce	Ps 1.1	+	12233	viññāṇacariyā	Se	{'lectura': 'viññāṇacariyā rūpesu'}
+Ce	Ps 1.1	+	12556	javanā aññāṇacariyā	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	12556	javanā aññāṇacariyā	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	12557	vinibandhassa	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	12557	vinibandhassa	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	12562	mānassa javanatthāya āvajjanakiriyābyākatā viññāṇacariyā mānassa	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	12562	mānassa javanatthāya āvajjanakiriyābyākatā viññāṇacariyā mānassa	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	12782	mānavippayuttā	Ee	{'lectura': 'mānavippayuttā caratīti ñāṇacariyā', 'completa': True}
+Ce	Ps 1.1	+	12789	sampayuttā	Ee	{'lectura': 'vippayuttā'}
+Ce	Ps 1.1	+	12798	sampayuttā	Ee	{'lectura': 'vippayuttā'}
+Ce	Ps 1.1	+	12804	sampayuttā	Ee	{'lectura': 'vippayuttā'}
+Ce	Ps 1.1	+	12807	sampayuttā	Ee	{'lectura': 'vippayuttā'}
+Ce	Ps 1.1	+	14050	nānā	Ee	{'lectura': 'nānā ñātā'}
+Ce	Ps 1.1	+	16543	avūpasanto	Se	{'lectura': 'avūpasantā'}
+Ce	Ps 1.1	+	16543	avūpasanto	Ke	{'lectura': 'avūpasantā'}
+Ce	Ps 1.1	+	16544	hoti	Ke	{'lectura': 'honti'}
+Ce	Ps 1.1	+	16544	hoti	Se	{'lectura': 'honti'}
+Ce	Ps 1.1	+	16557	avūpasanto	Ke	{'lectura': 'avūpasantā'}
+Ce	Ps 1.1	+	16557	avūpasanto	Se	{'lectura': 'avūpasantā'}
+Ce	Ps 1.1	+	16558	hoti	Ke	{'lectura': 'honti'}
+Ce	Ps 1.1	+	16558	hoti	Se	{'lectura': 'honti'}
+Ce	Ps 1.1	+	17410	dūre	Ee	{'lectura': 'dūre ca'}
+Ce	Ps 1.1	+	17508	cittaṃ	Se	{'lectura': 'cittaṃ sadosaṃ cittanti pajānāti', 'completa': True}
+Ce	Ps 1.1	+	17508	cittaṃ	Ke	{'lectura': 'cittaṃ sadosaṃ cittanti pajānāti', 'completa': True}
+Ce	Ps 1.1	+	18949	katamo	Se	{'lectura': 'katamo ca'}
+Ce	Ps 1.1	+	18949	katamo	Ee	{'lectura': 'katamo ca'}
+Ce	Ps 1.1	+	18949	katamo	Ke	{'lectura': 'katamo ca'}
+Ce	Ps 1.1	+	19082	sevantaññeva	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19082	sevantaññeva	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19082	sevantaññeva	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19084	jānāti ayaṃ	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19084	jānāti ayaṃ	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19084	jānāti ayaṃ	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19085	puggalo	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19085	puggalo	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19085	puggalo	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19088	byāpādagaruko byāpādāsayo byāpādādhimuttoti	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19088	byāpādagaruko byāpādāsayo byāpādādhimuttoti	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19088	byāpādagaruko byāpādāsayo byāpādādhimuttoti	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19089	thinamiddhaṃ	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19089	thinamiddhaṃ	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19089	thinamiddhaṃ	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19094	sevantaññeva jānāti ayaṃ puggalo thinamiddhagaruko	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19094	sevantaññeva jānāti ayaṃ puggalo thinamiddhagaruko	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19094	sevantaññeva jānāti ayaṃ puggalo thinamiddhagaruko	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19097	thinamiddhāsayo thinamiddhādhimuttoti thinamiddhaṃ	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19097	thinamiddhāsayo thinamiddhādhimuttoti thinamiddhaṃ	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19097	thinamiddhāsayo thinamiddhādhimuttoti thinamiddhaṃ	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19117	ayaṃ puggalo	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19117	ayaṃ puggalo	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19117	ayaṃ puggalo	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19120	thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti	Ee	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19120	thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19120	thinamiddhagaruko thinamiddhāsayo thinamiddhādhimuttoti	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19668	tantākulakajāto	Ee	{'lectura': 'tantākulajāto'}
+Ce	Ps 1.1	+	19668	tantākulakajāto	Ke	{'lectura': 'tantākulajāto'}
+Ce	Ps 1.1	+	19668	tantākulakajāto	Se	{'lectura': 'tantākulajāto'}
+Ce	Ps 1.1	+	19669	kulāgaṇḍikajāto	Ee	{'lectura': 'gulāguṇṭhikajāto'}
+Ce	Ps 1.1	+	19669	kulāgaṇḍikajāto	Se	{'lectura': 'guḷāguṇṭhikajāto'}
+Ce	Ps 1.1	+	19669	kulāgaṇḍikajāto	Ke	{'lectura': 'guḷāguṇṭhikajāto'}
+Ce	Ps 1.1	+	19776	mahābandhanabandho	Ms	{'lectura': 'mahābandhanabaddho'}
+Ce	Ps 1.1	+	19834	passantānaṃ	Ee	{'lectura': 'passantanaṃ'}
+Ce	Ps 1.1	+	19861	lokasannivāso tassa natthañño koci	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19861	lokasannivāso tassa natthañño koci	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19863	palipā uddhatā	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19863	palipā uddhatā	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19867	aññatra mayāti passantānaṃ abbhāhato	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19867	aññatra mayāti passantānaṃ abbhāhato	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19869	lokasannivāsoti passantānaṃ	Se	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19869	lokasannivāsoti passantānaṃ	Ee	{'lectura': 'lokasannivāso'}
+Ce	Ps 1.1	+	19869	lokasannivāsoti passantānaṃ	Ke	{'silencio': 'om.'}
+Ce	Ps 1.1	+	19882	upāyāsehi	Se	{'lectura': 'upāyāsehi abbhāhato'}
+Ce	Ps 1.1	+	19882	upāyāsehi	Ke	{'lectura': 'upāyāsehi abbhāhato'}
+Ce	Ps 1.1	+	19980	upādiyati	Ms	{'lectura': 'upādīyati'}
+Ce	Ps 1.1	+	20513	tena	Se	{'lectura': 'tena samayena'}
+Ce	Ps 1.1	+	20513	tena	Ke	{'lectura': 'tena samayena'}
+Ce	SN 12.40	+	156	pañcaverabhayasuttaṃ	Ee	{'lectura': 'pañcamo pañcaverabhayā'}
+Ce	SN 45.181	-	140	oruddhambhāgiyāti	Se	{'lectura': 'oruddhambhāgiyāti maggasaṃyuttaṃ'}
+Ce	SN 45.181	-	143	vagguddānaṃ avijjāvaggo paṭhamo	Se	{'lectura': 'samattaṃ'}
+Ce	SN 45.181	-	143	vagguddānaṃ avijjāvaggo paṭhamo	Ke	{'lectura': 'samattaṃ'}
+Ce	SN 45.181	-	145	dutiyaṃ vihāraṃ	Se	{'silencio': 'om.'}
+Ce	SN 45.181	-	146	vuccati	Se	{'silencio': 'om.'}
+Ce	SN 45.181	-	147	micchattaṃ	Se	{'silencio': 'om.'}
+Ce	SN 45.181	-	148	tatiyo	Se	{'silencio': 'om.'}
+Ce	SN 45.181	-	151	vaggo catutthaṃ paṭipanneneva	Se	{'silencio': 'om.'}
+Ce	SN 45.181	+	151	vagguddānaṃ avijjāvaggo paṭhamo dutiyaṃ vihāraṃ vuccati micchattaṃ tatiyo vaggo catutthaṃ paṭipanneneva	Se	{'lectura': 'maggasaṃyuttaṃ samattaṃ'}
+Ce	SN 45.181	+	151	vagguddānaṃ avijjāvaggo paṭhamo dutiyaṃ vihāraṃ vuccati micchattaṃ tatiyo vaggo catutthaṃ paṭipanneneva	Ee	{'lectura': 'maggasaṃyuttaṃ'}
+Ce	SN 45.181	+	151	vagguddānaṃ avijjāvaggo paṭhamo dutiyaṃ vihāraṃ vuccati micchattaṃ tatiyo vaggo catutthaṃ paṭipanneneva	Ke	{'lectura': 'maggasaṃyuttaṃ'}
+Ce	SN 45.181	+	155	chaṭṭho	Ee	{'lectura': 'kusubbhe'}
+Ce	SN 45.181	+	161	sūriyena ca bahukate sattamo vaggo uppādo	Ee	{'lectura': 'otaritvā mahāsobbhe otaranti mahāsobbhe otaritvā'}
+Ce	SN 45.181	+	162	aṭṭhamena	Ee	{'lectura': 'kunnadiyo otaranti'}
+Ce	SN 45.181	+	171	ca divasavaggo navamo dasamo appamādena ca ekādasabalavaggo dvādasa esanā	Ee	{'lectura': 'kunnadiyo'}
+Ce	Vin I.38	-	1939	paṭhamaaniyatasikkhāpadaṃ ime kho panāyasmanto dve aniyatā dhammā uddesaṃ āgacchanti	Ms	{'lectura': 'saṅghādisesakaṇḍaṃ niṭṭhitaṃ'}
+Ce	Vin VIII.38	-	3307	pakaraṇe tato ariṭṭho medhāvī tissadatto ca paṇḍito visārado kāḷasumano thero ca dīghanāmako dīghasumano ca paṇḍito punadeva kāḷasumano nāgatthero ca buddharakkhito tissatthero ca medhāvī devatthero ca paṇḍito punadeva sumano medhāvī vinaye ca visārado bahussuto cūḷanāgo gajova duppadhaṃsiyo dhammapālitanāmo ca rohaṇe sādhupūjito tassa sisso mahāpañño khemanāmo tipeṭako dīpe tārakarājāva paññāya atirocatha upatisso ca medhāvī phussadevo mahākathī punadeva sumano medhāvī pupphanāmo bahussuto mahākathī mahāsivo piṭake sabbattha kovido punadeva upāli medhāvī vinaye ca visārado mahānāgo mahāpañño saddhammavaṃsakovido punadeva abhayo medhāvī piṭake sabbattha kovido tissatthero ca medhāvī vinaye ca visārado tassa sisso mahāpañño pupphanāmo bahussuto sāsanaṃ anurakkhanto jambudīpe patiṭṭhito cūḷābhayo ca medhāvī vinaye ca visārado tissatthero ca medhāvī saddhammavaṃsakovido cūḷadevo ca medhāvī vinaye ca visārado sivatthero ca medhāvī vinaye sabbattha kovido	Se	{'lectura': 'sambalo'}
+Ce	Vin VIII.38	-	3307	pakaraṇe tato ariṭṭho medhāvī tissadatto ca paṇḍito visārado kāḷasumano thero ca dīghanāmako dīghasumano ca paṇḍito punadeva kāḷasumano nāgatthero ca buddharakkhito tissatthero ca medhāvī devatthero ca paṇḍito punadeva sumano medhāvī vinaye ca visārado bahussuto cūḷanāgo gajova duppadhaṃsiyo dhammapālitanāmo ca rohaṇe sādhupūjito tassa sisso mahāpañño khemanāmo tipeṭako dīpe tārakarājāva paññāya atirocatha upatisso ca medhāvī phussadevo mahākathī punadeva sumano medhāvī pupphanāmo bahussuto mahākathī mahāsivo piṭake sabbattha kovido punadeva upāli medhāvī vinaye ca visārado mahānāgo mahāpañño saddhammavaṃsakovido punadeva abhayo medhāvī piṭake sabbattha kovido tissatthero ca medhāvī vinaye ca visārado tassa sisso mahāpañño pupphanāmo bahussuto sāsanaṃ anurakkhanto jambudīpe patiṭṭhito cūḷābhayo ca medhāvī vinaye ca visārado tissatthero ca medhāvī saddhammavaṃsakovido cūḷadevo ca medhāvī vinaye ca visārado sivatthero ca medhāvī vinaye sabbattha kovido	Ke	{'lectura': 'sambalo'}
+Ce	Vin VIII.38	-	3347	paññattaṃ kaṃ ārabbhāti thullanandaṃ bhikkhuniṃ ārabbha kismiṃ vatthusminti thullanandā bhikkhunī jānaṃ pārājikaṃ dhammaṃ ajjhāpannaṃ bhikkhuniṃ nevattanā paṭicodesi	Ee	{'lectura': 'paññattaṃ kaṃ ārabbhāti thullanandaṃ bhikkhuniṃ ārabbha kismiṃ vatthusminti thullanandā bhikkhunī jānaṃ pārājikaṃ dhammaṃ ajjhāpannaṃ bhikkhuniṃ nevattanā paṭicodesi na'}
+Ce	Vin VIII.38	-	3347	paññattaṃ kaṃ ārabbhāti thullanandaṃ bhikkhuniṃ ārabbha kismiṃ vatthusminti thullanandā bhikkhunī jānaṃ pārājikaṃ dhammaṃ ajjhāpannaṃ bhikkhuniṃ nevattanā paṭicodesi	Ke	{'lectura': 'paññattaṃ kaṃ ārabbhāti thullanandaṃ bhikkhuniṃ ārabbha kismiṃ vatthusminti thullanandā bhikkhunī jānaṃ pārājikaṃ dhammaṃ ajjhāpannaṃ bhikkhuniṃ nevattanā paṭicodesi na'}
+Ce	Vin VIII.38	-	3347	paññattaṃ kaṃ ārabbhāti thullanandaṃ bhikkhuniṃ ārabbha kismiṃ vatthusminti thullanandā bhikkhunī jānaṃ pārājikaṃ dhammaṃ ajjhāpannaṃ bhikkhuniṃ nevattanā paṭicodesi	Se	{'lectura': 'paññattaṃ kaṃ ārabbhāti thullanandaṃ bhikkhuniṃ ārabbha kismiṃ vatthusminti thullanandā bhikkhunī jānaṃ pārājikaṃ dhammaṃ ajjhāpannaṃ bhikkhuniṃ nevattanā paṭicodesi na'}
+Ce	Vin VIII.38	-	3999	tumhe viharatha mā tumhe nānā viharitthāti	Ee	{'lectura': 'ti'}
+Ce	Vin VIII.38	+	3172	sambalo	Se	{'silencio': 'om.'}
+Ce	Vin VIII.38	+	3172	sambalo	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.38	+	3251	pakaraṇe tato ariṭṭho medhāvī tissadatto ca paṇḍito visārado kāḷasumano thero ca dīghanāmako dīghasumano ca paṇḍito punadeva kāḷasumano nāgatthero ca buddharakkhito tissatthero ca medhāvī devatthero ca paṇḍito punadeva sumano medhāvī vinaye ca visārado bahussuto cūḷanāgo gajova duppadhaṃsiyo dhammapālitanāmo ca rohaṇe sādhupūjito tassa sisso mahāpañño khemanāmo tipeṭako dīpe tārakarājāva paññāya atirocatha upatisso ca medhāvī phussadevo mahākathī punadeva sumano medhāvī pupphanāmo bahussuto mahākathī	Se	{'lectura': 'sambalo'}
+Ce	Vin VIII.38	+	3251	pakaraṇe tato ariṭṭho medhāvī tissadatto ca paṇḍito visārado kāḷasumano thero ca dīghanāmako dīghasumano ca paṇḍito punadeva kāḷasumano nāgatthero ca buddharakkhito tissatthero ca medhāvī devatthero ca paṇḍito punadeva sumano medhāvī vinaye ca visārado bahussuto cūḷanāgo gajova duppadhaṃsiyo dhammapālitanāmo ca rohaṇe sādhupūjito tassa sisso mahāpañño khemanāmo tipeṭako dīpe tārakarājāva paññāya atirocatha upatisso ca medhāvī phussadevo mahākathī punadeva sumano medhāvī pupphanāmo bahussuto mahākathī	Ke	{'lectura': 'sambalo'}
+Ce	Vin VIII.38	+	3347	paṭicodesi	Se	{'lectura': 'paṭicodesi na'}
+Ce	Vin VIII.38	+	3347	paṭicodesi	Ee	{'lectura': 'paṭicodesi na'}
+Ce	Vin VIII.38	+	3347	paṭicodesi	Ke	{'lectura': 'paṭicodesi na'}
+Ce	Vin VIII.38	+	3998	tumhe viharatha mā tumhe nānā	Ee	{'lectura': 'ti'}
+Ce	Vin VIII.38	+	3999	viharitthāti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.38	+	4458	pācittiyakaṇḍaṃ	Ee	{'lectura': 'yan'}
+Ce	Vin VIII.56	-	285	katāpattivāro niṭṭhito dutiyo vipattivāro avassutā	Ee	{'lectura': 'katāpattivāraṃ niṭṭhitaṃ dutiyaṃ avassutāya'}
+Ce	Vin VIII.56	-	285	katāpattivāro niṭṭhito dutiyo vipattivāro avassutā	Se	{'lectura': 'katāpattivāraṃ niṭṭhitaṃ dutiyaṃ avassutāya'}
+Ce	Vin VIII.56	-	336	vipattivāro niṭṭhito tatiyo saṅgahavāro avassutā	Ee	{'lectura': 'vipattivāraṃ niṭṭhitaṃ tatiyaṃ avassutāya'}
+Ce	Vin VIII.56	-	336	vipattivāro niṭṭhito tatiyo saṅgahavāro avassutā	Se	{'lectura': 'vipattivāraṃ niṭṭhitaṃ tatiyaṃ avassutāya'}
+Ce	Vin VIII.56	-	476	samuṭṭhānavāro niṭṭhito pañcamo adhikaraṇavāro avassutā	Ee	{'lectura': 'samuṭṭhānavāraṃ niṭṭhitaṃ pañcamaṃ avassutāya'}
+Ce	Vin VIII.56	-	476	samuṭṭhānavāro niṭṭhito pañcamo adhikaraṇavāro avassutā	Se	{'lectura': 'samuṭṭhānavāraṃ niṭṭhitaṃ pañcamaṃ avassutāya'}
+Ce	Vin VIII.56	-	834	samuccayavāro niṭṭhito aṭṭhamo katthapaññattivāro pārājikakaṇḍaṃ yaṃ	Ee	{'lectura': 'samuccayavāraṃ niṭṭhitaṃ aṭṭhamaṃ yan'}
+Ce	Vin VIII.56	-	834	samuccayavāro niṭṭhito aṭṭhamo katthapaññattivāro pārājikakaṇḍaṃ yaṃ	Se	{'lectura': 'samuccayavāraṃ niṭṭhitaṃ aṭṭhamaṃ'}
+Ce	Vin VIII.56	-	848	tena bhagavatā jānatā passatā arahatā sammāsambuddhena kāyasaṃsaggaṃ sādiyanapaccayā pārājikaṃ kattha paññattaṃ kaṃ ārabbha kismiṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	1084	saṅghādisesakaṇḍādi yaṃ tena bhagavatā jānatā passatā arahatā sammāsambuddhena ussayavādikāya bhikkhuniyā aḍḍaṃ karaṇapaccayā saṅghādiseso kattha paññatto kaṃ ārabbha kismiṃ vatthusmiṃ kenābhatanti	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	1084	saṅghādisesakaṇḍādi yaṃ tena bhagavatā jānatā passatā arahatā sammāsambuddhena ussayavādikāya bhikkhuniyā aḍḍaṃ karaṇapaccayā saṅghādiseso kattha paññatto kaṃ ārabbha kismiṃ vatthusmiṃ kenābhatanti	Ee	{'lectura': 'yan'}
+Ce	Vin VIII.56	-	2829	akālaṃ acchinde duggahī	Se	{'lectura': 'akālācchinde duggahi'}
+Ce	Vin VIII.56	-	2829	akālaṃ acchinde duggahī	Ee	{'lectura': 'akālaacchinde duggahi'}
+Ce	Vin VIII.56	-	2878	sañcarittasamuṭṭhānaṃ sañcarī	Se	{'lectura': 'sañcari'}
+Ce	Vin VIII.56	-	2878	sañcarittasamuṭṭhānaṃ sañcarī	Ee	{'lectura': 'sañcari'}
+Ce	Vin VIII.56	-	3040	saṅkamanī dvepi	Ee	{'lectura': 'saṅkamaṇī dve'}
+Ce	Vin VIII.56	-	3052	ca cittā	Se	{'lectura': 'cittato'}
+Ce	Vin VIII.56	-	3070	gaṇavikālasannidhi dantaponena celakā	Se	{'lectura': 'gaṇavikāle sannidhi dantapoṇenacelakā'}
+Ce	Vin VIII.56	-	3070	gaṇavikālasannidhi dantaponena celakā	Ee	{'lectura': 'gaṇavikāle sannidhi dantapoṇenacelakā'}
+Ce	Vin VIII.56	-	3649	appatisso dhamme saṅghe sikkhāya	Se	{'lectura': 'appaṭisso dhammepi saṅghepi sikkhāyapi'}
+Ce	Vin VIII.56	-	3872	appatisso dhamme saṅghe sikkhāya	Se	{'lectura': 'appaṭisso dhammepi saṅghepi sikkhāyapi'}
+Ce	Vin VIII.56	-	3986	appatisso dhamme saṅghe sikkhāya	Se	{'lectura': 'appaṭisso dhammepi saṅghepi sikkhāyapi'}
+Ce	Vin VIII.56	-	4351	sāraṇīyaṃ	Se	{'lectura': 'sārāṇīyaṃ'}
+Ce	Vin VIII.56	-	5286	katihi āpattisamuṭṭhānehi samuṭṭhanti	Se	{'lectura': 'katīhi samuṭṭhānehi samuṭṭhahanti'}
+Ce	Vin VIII.56	-	6961	sativinayo amūḷhavinayo tassapāpiyasikā	Ee	{'lectura': 'sativin amūḷhavin tassapāpiyyasikā'}
+Ce	Vin VIII.56	-	7312	samatho samatho tassapāpiyasikā	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	-	7350	amūḷhavinayo paṭiññātakaraṇaṃ tassapāpiyasikā tiṇavatthārako sammukhāvinayo ime samathā samathā no yebhuyyasikā yebhuyyasikā samatho ceva yebhuyyasikā ca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	7370	sativinayo sativinayo samatho ceva sativinayo ca paṭiññātakaraṇaṃ tassapāpiyasikā tiṇavatthārako sammukhāvinayo	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	7385	sativinayo ime samathā samathā no amūḷhavinayo amūḷhavinayo samatho ceva amūḷhavinayo ca tassapāpiyasikā tiṇavatthārako sammukhāvinayo	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	7412	sativinayo amūḷhavinayo paṭiññātakaraṇaṃ ime samathā samathā no tassapāpiyasikā tassapāpiyasikā samatho ceva tassapāpiyasikā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	7528	vinayo ceva paṭiññātakaraṇañca vinayo siyā tassapāpiyasikā siyā na tassapāpiyasikā tassapāpiyasikā vinayo ceva tassapāpiyasikā ca vinayo siyā	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	-	7612	siyā kusalaṃ siyā akusalaṃ siyā abyākataṃ tassapāpiyasikā siyā kusalā siyā akusalā siyā abyākatā	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	-	7755	labbhati na tattha tassapāpiyasikā labbhati na tattha	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	-	7860	labbhati na tattha tassapāpiyasikā	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	-	9059	na sammati tassapāpiyasikāya na sammati	Ee	{'lectura': 'tassapāpiyyasikāya'}
+Ce	Vin VIII.56	-	9150	na sammati tassapāpiyasikāya	Ee	{'lectura': 'tassapāpiyyasikāya'}
+Ce	Vin VIII.56	-	9569	na katamaṃ adhikaraṇaṃ samuṭṭhāpeti apica	Ee	{'lectura': 'api ca'}
+Ce	Vin VIII.56	-	9636	na katamaṃ adhikaraṇaṃ samuṭṭhāpeti apica	Ee	{'lectura': 'api ca'}
+Ce	Vin VIII.56	-	9688	na katamaṃ adhikaraṇaṃ samuṭṭhāpeti apica	Ee	{'lectura': 'api ca'}
+Ce	Vin VIII.56	-	10344	vassūpanāyikapavāraṇā cammabhesajjakathinā	Ee	{'lectura': 'vassupanāyikapavāraṇā cammabhesajjakaṭhinā'}
+Ce	Vin VIII.56	-	10566	ādi adhiccacodako	Ke	{'lectura': 'ādianiccacodako'}
+Ce	Vin VIII.56	-	10566	ādi adhiccacodako	Se	{'lectura': 'ādianiccacodako'}
+Ce	Vin VIII.56	-	10671	āpajjati atthāpatti paṭiggaṇhanto	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	11505	āpattikkhandhā ca	Se	{'lectura': 'āpattikhandhakā'}
+Ce	Vin VIII.56	-	11505	āpattikkhandhā ca	Ke	{'lectura': 'āpattikkhandhakā'}
+Ce	Vin VIII.56	-	11564	gaṇāvassa	Se	{'lectura': 'gaṇā vassaṃ'}
+Ce	Vin VIII.56	-	11564	gaṇāvassa	Ee	{'lectura': 'gaṇā'}
+Ce	Vin VIII.56	-	11564	gaṇāvassa	Ke	{'lectura': 'gaṇā vassaṃ'}
+Ce	Vin VIII.56	-	12076	pāpasamācārā dissanti ceva suyyanti ca	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	12076	pāpasamācārā dissanti ceva suyyanti ca	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	12590	pannarasiko sāmaggiuposatho	Se	{'lectura': 'paṇṇarasiko sāmaggīuposatho'}
+Ce	Vin VIII.56	-	12590	pannarasiko sāmaggiuposatho	Ke	{'lectura': 'paṇṇarasiko sāmaggīuposatho'}
+Ce	Vin VIII.56	-	13396	pisuṇā vācā pharusā vācā	Ee	{'lectura': 'pisuṇavācā pharusavācā'}
+Ce	Vin VIII.56	-	13396	pisuṇā vācā pharusā vācā	Se	{'lectura': 'pisuṇavācā pharusavācā'}
+Ce	Vin VIII.56	-	13396	pisuṇā vācā pharusā vācā	Ke	{'lectura': 'pisuṇavācā pharusavācā'}
+Ce	Vin VIII.56	-	13861	sāmukkaṃsā paṭiggahi	Se	{'lectura': 'samukkaṃsā paṭiggahā'}
+Ce	Vin VIII.56	-	13861	sāmukkaṃsā paṭiggahi	Ke	{'lectura': 'samukkaṃsā paṭiggahā'}
+Ce	Vin VIII.56	-	14705	momūhattā pattapiṇḍiko hoti pāpiccho icchāpakato	Ee	{'lectura': 'momuhattā'}
+Ce	Vin VIII.56	-	14706	pattapiṇḍiko	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	14711	hoti ummādā cittakkhepā pattapiṇḍiko hoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	14712	vaṇṇitaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	14714	buddhehi buddhasāvakehīti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	14896	jānāti pātimokkhaṃ jānāti pātimokkhuddesaṃ jānāti pañcavassā vā hoti atirekapañcavassā vā aparehipi pañcahaṅgehi samannāgatāya bhikkhuniyā nānissitāya vatthabbaṃ pavāraṇaṃ na jānāti pavāraṇākammaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	15231	kappantusaṅkitelañca	Ke	{'lectura': 'kappantussaṅki'}
+Ce	Vin VIII.56	-	15231	kappantusaṅkitelañca	Se	{'lectura': 'kappantussaṅki'}
+Ce	Vin VIII.56	-	15234	byasanā sampadā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	15234	byasanā sampadā	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	17495	ko ādi kiṃ majjhe kiṃ pariyosānaṃ sāṭiyaggāhāpakasammutiyo ko ādi kiṃ majjhe kiṃ pariyosānaṃ pattaggāhāpakasammutiyā ko ādi kiṃ majjhe kiṃ pariyosānaṃ	Ee	{'lectura': 'sāṭiyagāhāpakasammutiyā pattagāhāpakasammutiyā'}
+Ce	Vin VIII.56	-	17495	ko ādi kiṃ majjhe kiṃ pariyosānaṃ sāṭiyaggāhāpakasammutiyo ko ādi kiṃ majjhe kiṃ pariyosānaṃ pattaggāhāpakasammutiyā ko ādi kiṃ majjhe kiṃ pariyosānaṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	17495	ko ādi kiṃ majjhe kiṃ pariyosānaṃ sāṭiyaggāhāpakasammutiyo ko ādi kiṃ majjhe kiṃ pariyosānaṃ pattaggāhāpakasammutiyā ko ādi kiṃ majjhe kiṃ pariyosānaṃ	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	17664	avippavāsasammutiyā santhatasammutiyā rūpiyachaḍḍakasammutiyā sāṭiyaggāhāpakasammutiyā pattaggāhāpakasammutiyā daṇḍasammutiyā sikkāsammutiyā	Se	{'lectura': 'avippavāsasammatiyā santhatasammatiyā rūpiyacchaḍḍakasammatiyā'}
+Ce	Vin VIII.56	-	17664	avippavāsasammutiyā santhatasammutiyā rūpiyachaḍḍakasammutiyā sāṭiyaggāhāpakasammutiyā pattaggāhāpakasammutiyā daṇḍasammutiyā sikkāsammutiyā	Ke	{'lectura': 'avippavāsasammatiyā santhatasammatiyā rūpiyacchaḍḍakasammatiyā'}
+Ce	Vin VIII.56	-	17665	daṇḍasikkāsammutiyā	Se	{'lectura': 'sāṭiyagāhāpakasammatiyā pattagāhāpakasammatiyā'}
+Ce	Vin VIII.56	-	17665	daṇḍasikkāsammutiyā	Ke	{'lectura': 'sāṭiyaggāhāpakasammatiyā pattaggāhāpakasammatiyā'}
+Ce	Vin VIII.56	-	18017	byākara naṃ	Ke	{'lectura': 'byākaraṇaṃ'}
+Ce	Vin VIII.56	-	18017	byākara naṃ	Ee	{'lectura': 'byākaraṇaṃ'}
+Ce	Vin VIII.56	-	18088	methunaviggahuttari	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	18088	methunaviggahuttari	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	18264	catuvipattiṃ yaṃ taṃ pucchimha akittayi	Se	{'lectura': 'yantvaṃ apucchimhā akittayī'}
+Ce	Vin VIII.56	-	18264	catuvipattiṃ yaṃ taṃ pucchimha akittayi	Ke	{'lectura': 'yantvaṃ apucchimhā akittayī'}
+Ce	Vin VIII.56	-	18264	catuvipattiṃ yaṃ taṃ pucchimha akittayi	Ee	{'lectura': 'yan tvaṃ apucchimhā akittayī'}
+Ce	Vin VIII.56	-	18666	samasikkhatā aṭṭhe	Ee	{'lectura': 'samasikkhātā aṭṭheva'}
+Ce	Vin VIII.56	-	18666	samasikkhatā aṭṭhe	Se	{'lectura': 'samasikkhātā aṭṭheva'}
+Ce	Vin VIII.56	-	18666	samasikkhatā aṭṭhe	Ke	{'lectura': 'samasikkhātā aṭṭheva'}
+Ce	Vin VIII.56	-	18812	ekasseva ca	Ee	{'lectura': 'ekakasseva'}
+Ce	Vin VIII.56	-	18812	ekasseva ca	Se	{'lectura': 'ekakasseva'}
+Ce	Vin VIII.56	-	18812	ekasseva ca	Ke	{'lectura': 'ekakasseva'}
+Ce	Vin VIII.56	-	18986	gāthāsaṅgaṇikaṃ	Se	{'lectura': 'gāthāsaṅgaṇikaṃ niṭṭhitaṃ'}
+Ce	Vin VIII.56	-	18986	gāthāsaṅgaṇikaṃ	Ke	{'lectura': 'gāthāsaṅgaṇikaṃ niṭṭhitaṃ'}
+Ce	Vin VIII.56	-	18986	gāthāsaṅgaṇikaṃ	Ee	{'lectura': 'gāthāsaṅgaṇikaṃ niṭṭhitaṃ'}
+Ce	Vin VIII.56	-	19591	samuṭṭhanti katihi	Ke	{'lectura': 'samuṭṭhahanti katīhi'}
+Ce	Vin VIII.56	-	19591	samuṭṭhanti katihi	Se	{'lectura': 'samuṭṭhahanti katīhi'}
+Ce	Vin VIII.56	-	19742	samuṭṭhanti katihi	Ke	{'lectura': 'samuṭṭhahanti katīhi'}
+Ce	Vin VIII.56	-	19742	samuṭṭhanti katihi	Se	{'lectura': 'samuṭṭhahanti katīhi'}
+Ce	Vin VIII.56	-	19910	samuṭṭhanti katihi	Ke	{'lectura': 'samuṭṭhahanti katīhi'}
+Ce	Vin VIII.56	-	19910	samuṭṭhanti katihi	Se	{'lectura': 'samuṭṭhahanti katīhi'}
+Ce	Vin VIII.56	-	20347	sammukhāvinayo tattha tassapāpiyasikā	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	-	20404	ca sammukhāvinayena ca paṭiññātakaraṇena ca sammukhāvinayena ca yebhuyyasikāya ca sammukhāvinayena ca tassapāpiyasikāya	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	20469	tassapāpiyasikāti vā sammukhāvinayoti	Ee	{'lectura': 'sammukhavinayo ti'}
+Ce	Vin VIII.56	-	20517	vā sammukhāvinayoti vā paṭiññātakaraṇanti vā sammukhāvinayoti vā yebhuyyasikāti vā sammukhāvinayoti vā tassapāpiyasikāti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	20652	hetunidānaṃ hetusamudayaṃ hetujātikaṃ hetupabhavaṃ hetusambhāraṃ hetusamuṭṭhānaṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	20652	hetunidānaṃ hetusamudayaṃ hetujātikaṃ hetupabhavaṃ hetusambhāraṃ hetusamuṭṭhānaṃ	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	20836	vā sammukhāvinayoti vā yebhuyyasikāti vā sammukhāvinayoti vā tassapāpiyasikāti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	20874	vā sammukhāvinayoti vā paṭiññātakaraṇanti vā sammukhāvinayoti vā yebhuyyasikāti vā sammukhāvinayoti vā tassapāpiyasikāti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	21682	codesīti so ce evaṃ vadeyya diṭṭhena vā codemi sutena vā codemi parisaṅkāya vā codemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imaṃ bhikkhuṃ diṭṭhena codesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ	Se	{'lectura': 'codesīti so ce evaṃ vadeyya diṭṭhena vā codemi sutena vā codemi parisaṅkāya vā codemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imaṃ bhikkhuṃ diṭṭhena codesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ ajjhāpajjanto diṭṭho', 'completa': True}
+Ce	Vin VIII.56	-	21682	codesīti so ce evaṃ vadeyya diṭṭhena vā codemi sutena vā codemi parisaṅkāya vā codemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imaṃ bhikkhuṃ diṭṭhena codesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ	Ke	{'lectura': 'codesīti so ce evaṃ vadeyya diṭṭhena vā codemi sutena vā codemi parisaṅkāya vā codemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imaṃ bhikkhuṃ diṭṭhena codesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ ajjhāpajjanto diṭṭho', 'completa': True}
+Ce	Vin VIII.56	-	21817	parisaṅkāya codemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imaṃ bhikkhuṃ parisaṅkāya codesi kiṃ parisaṅkasi kinti parisaṅkasi kadā parisaṅkasi kattha parisaṅkasi pārājikaṃ ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ	Ke	{'lectura': 'parisaṅkāya codemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imaṃ bhikkhuṃ parisaṅkāya codesi kiṃ parisaṅkasi kinti parisaṅkasi kadā parisaṅkasi kattha parisaṅkasi pārājikaṃ ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ ajjhāpannoti parisaṅkasi', 'completa': True}
+Ce	Vin VIII.56	-	21817	parisaṅkāya codemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imaṃ bhikkhuṃ parisaṅkāya codesi kiṃ parisaṅkasi kinti parisaṅkasi kadā parisaṅkasi kattha parisaṅkasi pārājikaṃ ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ	Se	{'lectura': 'parisaṅkāya codemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imaṃ bhikkhuṃ parisaṅkāya codesi kiṃ parisaṅkasi kinti parisaṅkasi kadā parisaṅkasi kattha parisaṅkasi pārājikaṃ ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ ajjhāpannoti parisaṅkasi', 'completa': True}
+Ce	Vin VIII.56	-	21888	na upeti asuddhaparisaṅkito so puggalo paṭiññāya kātabbo tenuposatho	Ee	{'lectura': 'uposatho'}
+Ce	Vin VIII.56	-	22560	mando hāsetabbo	Se	{'lectura': 'vepo pahāsetabbo'}
+Ce	Vin VIII.56	-	22560	mando hāsetabbo	Ke	{'lectura': 'vepo pahāsetabbo'}
+Ce	Vin VIII.56	-	24140	pekkhanīye ṭhāne pekkhati adhammaṃ adhammoti dīpento pekkhanīye ṭhāne pekkhati dhammaṃ dhammoti dīpento pekkhanīye ṭhāne pekkhati duṭṭhullaṃ āpattiṃ duṭṭhullā āpattīti dīpento pekkhanīye ṭhāne pekkhati aduṭṭhullaṃ āpattiṃ aduṭṭhullā āpattīti dīpento pekkhanīye ṭhāne pekkhati evaṃ pekkhanīye	Ee	{'lectura': 'pekkhaniye'}
+Ce	Vin VIII.56	-	24170	dīpento pasādanīye ṭhāne pasādeti dhammaṃ dhammoti dīpento pasādanīye ṭhāne pasādeti duṭṭhullaṃ āpattiṃ duṭṭhullā āpattīti dīpento pasādanīye ṭhāne pasādeti aduṭṭhullaṃ āpattiṃ aduṭṭhullā āpattīti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	24495	ṭhapesīti so ce evaṃ vadeyya diṭṭhena vā ṭhapemi sutena vā ṭhapemi parisaṅkāya vā ṭhapemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imassa bhikkhuno diṭṭhena pavāraṇaṃ ṭhapesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ	Se	{'lectura': 'ṭhapesīti so ce evaṃ vadeyya diṭṭhena vā ṭhapemi sutena vā ṭhapemi parisaṅkāya vā ṭhapemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imassa bhikkhuno diṭṭhena pavāraṇaṃ ṭhapesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ ajjhāpajjanto diṭṭho', 'completa': True}
+Ce	Vin VIII.56	-	24495	ṭhapesīti so ce evaṃ vadeyya diṭṭhena vā ṭhapemi sutena vā ṭhapemi parisaṅkāya vā ṭhapemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imassa bhikkhuno diṭṭhena pavāraṇaṃ ṭhapesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ	Ke	{'lectura': 'ṭhapesīti so ce evaṃ vadeyya diṭṭhena vā ṭhapemi sutena vā ṭhapemi parisaṅkāya vā ṭhapemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imassa bhikkhuno diṭṭhena pavāraṇaṃ ṭhapesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ ajjhāpajjanto diṭṭho', 'completa': True}
+Ce	Vin VIII.56	-	24565	sutena pavāraṇaṃ ṭhapemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imassa bhikkhuno sutena pavāraṇaṃ ṭhapesi kiṃ te sutaṃ kinti te sutaṃ kadā te sutaṃ kattha te sutaṃ pārājikaṃ ajjhāpannoti sutaṃ saṅghādisesaṃ ajjhāpannoti sutaṃ thullaccayaṃ	Ke	{'lectura': 'sutena pavāraṇaṃ ṭhapemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imassa bhikkhuno sutena pavāraṇaṃ ṭhapesi kiṃ te sutaṃ kinti te sutaṃ kadā te sutaṃ kattha te sutaṃ pārājikaṃ ajjhāpannoti sutaṃ saṅghādisesaṃ ajjhāpannoti sutaṃ thullaccayaṃ ajjhāpannoti sutaṃ', 'completa': True}
+Ce	Vin VIII.56	-	24565	sutena pavāraṇaṃ ṭhapemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imassa bhikkhuno sutena pavāraṇaṃ ṭhapesi kiṃ te sutaṃ kinti te sutaṃ kadā te sutaṃ kattha te sutaṃ pārājikaṃ ajjhāpannoti sutaṃ saṅghādisesaṃ ajjhāpannoti sutaṃ thullaccayaṃ	Se	{'lectura': 'sutena pavāraṇaṃ ṭhapemīti so evamassa vacanīyo yaṃ kho tvaṃ āvuso imassa bhikkhuno sutena pavāraṇaṃ ṭhapesi kiṃ te sutaṃ kinti te sutaṃ kadā te sutaṃ kattha te sutaṃ pārājikaṃ ajjhāpannoti sutaṃ saṅghādisesaṃ ajjhāpannoti sutaṃ thullaccayaṃ ajjhāpannoti sutaṃ', 'completa': True}
+Ce	Vin VIII.56	-	24638	kiṃ parisaṅkasi kinti parisaṅkasi kadā parisaṅkasi kattha parisaṅkasi pārājikaṃ ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ	Ke	{'lectura': 'kiṃ parisaṅkasi kinti parisaṅkasi kadā parisaṅkasi kattha parisaṅkasi pārājikaṃ ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ ajjhāpannoti parisaṅkasi', 'completa': True}
+Ce	Vin VIII.56	-	24638	kiṃ parisaṅkasi kinti parisaṅkasi kadā parisaṅkasi kattha parisaṅkasi pārājikaṃ ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ	Se	{'lectura': 'kiṃ parisaṅkasi kinti parisaṅkasi kadā parisaṅkasi kattha parisaṅkasi pārājikaṃ ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ ajjhāpannoti parisaṅkasi', 'completa': True}
+Ce	Vin VIII.56	-	24890	vā pathaviyā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	24890	vā pathaviyā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	24890	vā pathaviyā	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	26968	vatthabbaṃ katihi	Ke	{'lectura': 'vatthabbanti katīhi'}
+Ce	Vin VIII.56	-	26968	vatthabbaṃ katihi	Se	{'lectura': 'vatthabbanti katīhi'}
+Ce	Vin VIII.56	-	26968	vatthabbaṃ katihi	Ee	{'lectura': 'vatthabbanti katīhi'}
+Ce	Vin VIII.56	-	27009	anabhirataṃ	Ee	{'lectura': 'uppannaṃ anabhiratiṃ'}
+Ce	Vin VIII.56	-	31035	pattapiṇḍiko hoti api ca appicchaññeva nissāya santuṭṭhiññeva nissāya sallekhaññeva nissāya pavivekaññeva nissāya idamatthitaññeva	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	32120	sākacchitabboti bhikkhunovādavaggo niṭṭhito	Ke	{'lectura': 'sākacchātabboti bhikkhunīovādavaggo'}
+Ce	Vin VIII.56	-	32120	sākacchitabboti bhikkhunovādavaggo niṭṭhito	Se	{'lectura': 'sākacchātabboti bhikkhunīovādavaggo'}
+Ce	Vin VIII.56	-	34321	uddesena avinidhāya khantiṃ voharanto avinidhāya khantiṃ anussāvanena avinidhāya khantiṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	34379	imehi kho upāli pañcahaṅgehi samannāgato saṅghabhedako na āpāyiko na nerayiko na kappaṭṭho na atekiccho aparehipi upāli pañcahaṅgehi samannāgato saṅghabhedako na āpāyiko na nerayiko na kappaṭṭho na atekiccho katamehi pañcahi idhupāli bhikkhu adhammaṃ dhammoti dīpeti dhammaṃ adhammoti dīpeti avinayaṃ vinayoti dīpeti vinayaṃ avinayoti dīpeti avinidhāya ruciṃ kammena avinidhāya ruciṃ uddesena avinidhāya ruciṃ voharanto avinidhāya ruciṃ anussāvanena avinidhāya ruciṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	34918	pañca ānisaṃsā upaṭṭhitassatissa sampajānassa niddaṃ okkamatoti	Ee	{'lectura': 'pañcānisaṃsā okkamayato ti'}
+Ce	Vin VIII.56	-	35806	na samuṭṭhanti	Se	{'lectura': 'ca samuṭṭhahanti'}
+Ce	Vin VIII.56	-	35806	na samuṭṭhanti	Ke	{'lectura': 'ca samuṭṭhahanti'}
+Ce	Vin VIII.56	-	36506	āpatti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	-	36705	katinaṃ bhante	Se	{'lectura': 'katīnaṃ sante'}
+Ce	Vin VIII.56	-	36705	katinaṃ bhante	Ee	{'lectura': 'katīnaṃ sante'}
+Ce	Vin VIII.56	-	36705	katinaṃ bhante	Ke	{'lectura': 'katīnaṃ sante'}
+Ce	Vin VIII.56	-	36754	sabbeva	Ke	{'lectura': 'sabbe'}
+Ce	Vin VIII.56	-	36754	sabbeva	Se	{'lectura': 'sabbe'}
+Ce	Vin VIII.56	-	37906	kāyikā vācasikā ca tissitthī	Ee	{'lectura': 'kāyikavācasikā tiss itthi'}
+Ce	Vin VIII.56	-	37986	vatthuvipannaṃ adhammakammaṃ tassapāpiyasikākammārahassa tajjanīyakammaṃ	Ee	{'lectura': 'tassapāpiyyasikākammārahassa tajjaniyakammaṃ'}
+Ce	Vin VIII.56	-	38291	kammapatto nāpi	Se	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	38291	kammapatto nāpi	Ke	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	38312	kammapatto nāpi	Se	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	38312	kammapatto nāpi	Ke	{'lectura': 'kammappattā napi'}
+Ce	Vin VIII.56	-	38333	kammapatto nāpi	Se	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	38333	kammapatto nāpi	Ke	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	38749	kammapatto nāpi	Se	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	38749	kammapatto nāpi	Ke	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	38812	kammapatto nāpi	Se	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	38812	kammapatto nāpi	Ke	{'lectura': 'kammappatto napi'}
+Ce	Vin VIII.56	-	39078	apaññatte paññattavaggo pe apaññatte	Ee	{'lectura': 'appaññatte'}
+Ce	Vin VIII.56	-	39078	apaññatte paññattavaggo pe apaññatte	Se	{'lectura': 'appaññatte'}
+Ce	Vin VIII.56	-	39078	apaññatte paññattavaggo pe apaññatte	Ke	{'lectura': 'appaññatte'}
+Ce	Vin VIII.56	-	39583	vatthu saṅghapuggalañca ñattiṃ	Ee	{'lectura': 'vatthusaṅghapuggalañ ca ñattīnaṃ'}
+Ce	Vin VIII.56	-	39640	akusalaṃ gihīnañca	Ke	{'lectura': 'akusalañca gīhinaṃ'}
+Ce	Vin VIII.56	-	39640	akusalaṃ gihīnañca	Se	{'lectura': 'akusalañca gīhinaṃ'}
+Ce	Vin VIII.56	+	280	aṭṭha pāṭidesanīyā niṭṭhitā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	284	katāpattivāro niṭṭhito dutiyo vipattivāro	Ee	{'lectura': 'katāpattivāraṃ niṭṭhitaṃ dutiyaṃ avassutāya'}
+Ce	Vin VIII.56	+	284	katāpattivāro niṭṭhito dutiyo vipattivāro	Se	{'lectura': 'katāpattivāraṃ niṭṭhitaṃ dutiyaṃ avassutāya'}
+Ce	Vin VIII.56	+	285	avassutā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	285	avassutā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	335	vipattivāro niṭṭhito tatiyo saṅgahavāro	Se	{'lectura': 'vipattivāraṃ niṭṭhitaṃ tatiyaṃ avassutāya'}
+Ce	Vin VIII.56	+	335	vipattivāro niṭṭhito tatiyo saṅgahavāro	Ee	{'lectura': 'vipattivāraṃ niṭṭhitaṃ tatiyaṃ avassutāya'}
+Ce	Vin VIII.56	+	336	avassutā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	475	samuṭṭhānavāro niṭṭhito pañcamo adhikaraṇavāro	Se	{'lectura': 'samuṭṭhānavāraṃ niṭṭhitaṃ pañcamaṃ avassutāya'}
+Ce	Vin VIII.56	+	475	samuṭṭhānavāro niṭṭhito pañcamo adhikaraṇavāro	Ee	{'lectura': 'samuṭṭhānavāraṃ niṭṭhitaṃ pañcamaṃ avassutāya'}
+Ce	Vin VIII.56	+	476	avassutā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	833	samuccayavāro niṭṭhito aṭṭhamo katthapaññattivāro pārājikakaṇḍaṃ	Se	{'lectura': 'samuccayavāraṃ niṭṭhitaṃ aṭṭhamaṃ'}
+Ce	Vin VIII.56	+	833	samuccayavāro niṭṭhito aṭṭhamo katthapaññattivāro pārājikakaṇḍaṃ	Ee	{'lectura': 'samuccayavāraṃ niṭṭhitaṃ aṭṭhamaṃ'}
+Ce	Vin VIII.56	+	848	yaṃ tena bhagavatā jānatā passatā arahatā sammāsambuddhena kāyasaṃsaggaṃ sādiyanapaccayā pārājikaṃ kattha paññattaṃ kaṃ ārabbha kismiṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1065	saṅghādisesakaṇḍādi	Ee	{'lectura': 'yan'}
+Ce	Vin VIII.56	+	1065	saṅghādisesakaṇḍādi	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1068	yaṃ tena bhagavatā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1068	yaṃ tena bhagavatā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1072	jānatā passatā arahatā sammāsambuddhena	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1074	ussayavādikāya bhikkhuniyā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1074	ussayavādikāya bhikkhuniyā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1075	aḍḍaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1075	aḍḍaṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1084	karaṇapaccayā saṅghādiseso kattha paññatto kaṃ ārabbha kismiṃ vatthusmiṃ kenābhatanti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	1084	karaṇapaccayā saṅghādiseso kattha paññatto kaṃ ārabbha kismiṃ vatthusmiṃ kenābhatanti	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	2828	akālaṃ acchinde	Se	{'lectura': 'akālācchinde'}
+Ce	Vin VIII.56	+	2829	duggahī	Se	{'lectura': 'duggahi'}
+Ce	Vin VIII.56	+	2829	duggahī	Ee	{'lectura': 'duggahi'}
+Ce	Vin VIII.56	+	2877	sañcarittasamuṭṭhānaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	2877	sañcarittasamuṭṭhānaṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	2878	sañcarī	Ee	{'lectura': 'sañcari'}
+Ce	Vin VIII.56	+	2878	sañcarī	Se	{'lectura': 'sañcari'}
+Ce	Vin VIII.56	+	3039	saṅkamanī	Ee	{'lectura': 'saṅkamaṇī dve'}
+Ce	Vin VIII.56	+	3040	dvepi	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3051	ca	Se	{'lectura': 'cittato'}
+Ce	Vin VIII.56	+	3052	cittā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3069	dantaponena	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3069	dantaponena	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3070	celakā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3070	celakā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3195	upassuti	Ee	{'lectura': 'upassutiṃ'}
+Ce	Vin VIII.56	+	3646	appatisso	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3649	dhamme saṅghe sikkhāya	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3872	dhamme saṅghe sikkhāya	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	3986	dhamme saṅghe sikkhāya	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	4352	sāraṇīyaṃ bhedādhikaraṇena	Se	{'lectura': 'sārāṇīyaṃ bhedādhikaraṇena'}
+Ce	Vin VIII.56	+	5284	katihi	Se	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	5286	āpattisamuṭṭhānehi samuṭṭhanti	Se	{'lectura': 'samuṭṭhānehi samuṭṭhahanti'}
+Ce	Vin VIII.56	+	6737	āpattikkhandhā	Ee	{'lectura': 'āp'}
+Ce	Vin VIII.56	+	6960	sativinayo amūḷhavinayo	Ee	{'lectura': 'sativin amūḷhavin'}
+Ce	Vin VIII.56	+	6961	tassapāpiyasikā	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	+	6983	tassapāpiyasikā	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	+	7139	tassapāpiyasikāya	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7141	tiṇavatthārakassa yebhuyyasikāya	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7150	tiṇavatthārakassa yebhuyyasikāya sativinayassa	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7155	tassapāpiyasikāya	Ee	{'lectura': 'tassapāpiyyasikāya'}
+Ce	Vin VIII.56	+	7177	tassapāpiyasikāya	Ee	{'lectura': 'tassapāpiyyasikāya'}
+Ce	Vin VIII.56	+	7336	amūḷhavinayo	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7337	paṭiññātakaraṇaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7338	tassapāpiyasikā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7350	tiṇavatthārako sammukhāvinayo ime samathā samathā no yebhuyyasikā yebhuyyasikā samatho ceva yebhuyyasikā ca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7367	sativinayo sativinayo samatho ceva sativinayo ca paṭiññātakaraṇaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7368	tassapāpiyasikā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7370	tiṇavatthārako sammukhāvinayo	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7382	sativinayo ime samathā samathā no amūḷhavinayo amūḷhavinayo samatho ceva amūḷhavinayo ca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7383	tassapāpiyasikā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7385	tiṇavatthārako sammukhāvinayo	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7407	sativinayo amūḷhavinayo paṭiññātakaraṇaṃ ime samathā samathā no	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7409	tassapāpiyasikā tassapāpiyasikā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7411	samatho ceva	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7412	tassapāpiyasikā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	7517	vinayo ceva paṭiññātakaraṇañca vinayo siyā	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	+	7605	siyā kusalaṃ siyā akusalaṃ siyā abyākataṃ	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	+	7751	labbhati na tattha	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	+	7859	labbhati na tattha	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	+	9056	na sammati	Ee	{'lectura': 'tassapāpiyyasikāya'}
+Ce	Vin VIII.56	+	9149	na sammati	Ee	{'lectura': 'tassapāpiyyasikāya'}
+Ce	Vin VIII.56	+	10343	vassūpanāyikapavāraṇā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	10343	vassūpanāyikapavāraṇā	Ee	{'lectura': 'vassupanāyikapavāraṇā'}
+Ce	Vin VIII.56	+	10343	vassūpanāyikapavāraṇā	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	10344	cammabhesajjakathinā	Se	{'lectura': 'cammabhesajjakaṭhinā'}
+Ce	Vin VIII.56	+	10344	cammabhesajjakathinā	Ke	{'lectura': 'cammabhesajjakaṭhinā'}
+Ce	Vin VIII.56	+	10344	cammabhesajjakathinā	Ee	{'lectura': 'cammabhesajjakaṭhinā'}
+Ce	Vin VIII.56	+	10559	anānuppanna	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	10559	anānuppanna	Ee	{'lectura': 'anānuppannā'}
+Ce	Vin VIII.56	+	10559	anānuppanna	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	10670	āpajjati atthāpatti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	10671	paṭiggaṇhanto	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	10675	paṭiggaṇhanto	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	10677	āpajjati atthāpatti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	11497	pārājisaṅghathullaccaya	Ee	{'lectura': 'pārāji saṅghā thullaccayaṃ'}
+Ce	Vin VIII.56	+	11497	pārājisaṅghathullaccaya	Ke	{'lectura': 'pārāji saṅghā thullaccaṃ'}
+Ce	Vin VIII.56	+	11497	pārājisaṅghathullaccaya	Se	{'lectura': 'pārāji saṅghā thullaccaṃ'}
+Ce	Vin VIII.56	+	11504	āpattikkhandhā	Se	{'lectura': 'āpattikhandhakā'}
+Ce	Vin VIII.56	+	11504	āpattikkhandhā	Ke	{'lectura': 'āpattikkhandhakā'}
+Ce	Vin VIII.56	+	11505	ca	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	11505	ca	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	11565	gaṇāvassa ṭhapanā	Ee	{'lectura': 'gaṇā'}
+Ce	Vin VIII.56	+	12072	pāpasamācārā	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	12072	pāpasamācārā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	12074	dissanti ceva	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	12074	dissanti ceva	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	12076	suyyanti ca	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	12076	suyyanti ca	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	12589	pannarasiko	Ke	{'lectura': 'paṇṇarasiko'}
+Ce	Vin VIII.56	+	12589	pannarasiko	Se	{'lectura': 'paṇṇarasiko'}
+Ce	Vin VIII.56	+	12590	sāmaggiuposatho	Se	{'lectura': 'sāmaggīuposatho'}
+Ce	Vin VIII.56	+	12590	sāmaggiuposatho	Ke	{'lectura': 'sāmaggīuposatho'}
+Ce	Vin VIII.56	+	13541	āpajjati	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	13556	janapadesu kappati no majjhimesu	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	13558	atthi majjhimesu	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	13567	paccantimesu atthi paccantimesu ceva janapadesu kappati	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	13860	sāmukkaṃsā	Se	{'lectura': 'samukkaṃsā'}
+Ce	Vin VIII.56	+	13860	sāmukkaṃsā	Ke	{'lectura': 'samukkaṃsā'}
+Ce	Vin VIII.56	+	13861	paṭiggahi	Ke	{'lectura': 'paṭiggahā'}
+Ce	Vin VIII.56	+	13861	paṭiggahi	Se	{'lectura': 'paṭiggahā'}
+Ce	Vin VIII.56	+	14168	appaṭiggahitañca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	14169	hoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	14701	momūhattā	Ee	{'lectura': 'momuhattā'}
+Ce	Vin VIII.56	+	14895	jānāti pātimokkhaṃ jānāti pātimokkhuddesaṃ jānāti pañcavassā vā hoti atirekapañcavassā vā aparehipi pañcahaṅgehi samannāgatāya bhikkhuniyā nānissitāya vatthabbaṃ pavāraṇaṃ na jānāti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	14896	pavāraṇākammaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	15231	kappantusaṅkitelañca	Se	{'lectura': 'kappantussaṅki tela ca'}
+Ce	Vin VIII.56	+	15231	kappantusaṅkitelañca	Ke	{'lectura': 'kappantussaṅki tela ca'}
+Ce	Vin VIII.56	+	17273	tuvaṭṭaṃ	Ke	{'lectura': 'tuvaṭaṃ'}
+Ce	Vin VIII.56	+	17273	tuvaṭṭaṃ	Ee	{'lectura': 'tuvaṭaṃ'}
+Ce	Vin VIII.56	+	17273	tuvaṭṭaṃ	Se	{'lectura': 'tuvaṭaṃ'}
+Ce	Vin VIII.56	+	17488	ko ādi kiṃ majjhe kiṃ pariyosānaṃ sāṭiyaggāhāpakasammutiyo ko ādi kiṃ majjhe kiṃ pariyosānaṃ	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	17488	ko ādi kiṃ majjhe kiṃ pariyosānaṃ sāṭiyaggāhāpakasammutiyo ko ādi kiṃ majjhe kiṃ pariyosānaṃ	Ee	{'lectura': 'sāṭiyagāhāpakasammutiyā'}
+Ce	Vin VIII.56	+	17488	ko ādi kiṃ majjhe kiṃ pariyosānaṃ sāṭiyaggāhāpakasammutiyo ko ādi kiṃ majjhe kiṃ pariyosānaṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	17489	pattaggāhāpakasammutiyā	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	17489	pattaggāhāpakasammutiyā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	17495	ko ādi kiṃ majjhe kiṃ pariyosānaṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	17495	ko ādi kiṃ majjhe kiṃ pariyosānaṃ	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	17660	avippavāsasammutiyā santhatasammutiyā rūpiyachaḍḍakasammutiyā	Se	{'lectura': 'avippavāsasammatiyā santhatasammatiyā rūpiyacchaḍḍakasammatiyā'}
+Ce	Vin VIII.56	+	17660	avippavāsasammutiyā santhatasammutiyā rūpiyachaḍḍakasammutiyā	Ke	{'lectura': 'avippavāsasammatiyā santhatasammatiyā rūpiyacchaḍḍakasammatiyā'}
+Ce	Vin VIII.56	+	17662	sāṭiyaggāhāpakasammutiyā pattaggāhāpakasammutiyā	Ke	{'lectura': 'sāṭiyaggāhāpakasammatiyā pattaggāhāpakasammatiyā'}
+Ce	Vin VIII.56	+	17662	sāṭiyaggāhāpakasammutiyā pattaggāhāpakasammutiyā	Se	{'lectura': 'sāṭiyagāhāpakasammatiyā pattagāhāpakasammatiyā'}
+Ce	Vin VIII.56	+	17664	daṇḍasammutiyā sikkāsammutiyā	Ke	{'lectura': 'daṇḍasammatiyā sikkāsammatiyā daṇḍasikkāsammatiyā'}
+Ce	Vin VIII.56	+	17664	daṇḍasammutiyā sikkāsammutiyā	Se	{'lectura': 'daṇḍasammatiyā sikkāsammatiyā daṇḍasikkāsammatiyā'}
+Ce	Vin VIII.56	+	17665	daṇḍasikkāsammutiyā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	17665	daṇḍasikkāsammutiyā	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	18016	byākara	Ke	{'lectura': 'byākaraṇaṃ'}
+Ce	Vin VIII.56	+	18016	byākara	Ee	{'lectura': 'byākaraṇaṃ'}
+Ce	Vin VIII.56	+	18017	naṃ	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	18017	naṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	18065	chaūna	Ee	{'lectura': 'chaūnatīṇi'}
+Ce	Vin VIII.56	+	18065	chaūna	Se	{'lectura': 'chaūnatīṇi'}
+Ce	Vin VIII.56	+	18065	chaūna	Ke	{'lectura': 'cha ūnatīṇi'}
+Ce	Vin VIII.56	+	18087	yathātathaṃ	Ke	{'lectura': 'yathā kathaṃ'}
+Ce	Vin VIII.56	+	18087	yathātathaṃ	Se	{'lectura': 'yathā kathaṃ'}
+Ce	Vin VIII.56	+	18162	chaūna	Ee	{'lectura': 'cha ūnatīṇi'}
+Ce	Vin VIII.56	+	18162	chaūna	Ke	{'lectura': 'chaūnatīṇi'}
+Ce	Vin VIII.56	+	18162	chaūna	Se	{'lectura': 'chaūnatīṇi'}
+Ce	Vin VIII.56	+	18251	chaūna	Ee	{'lectura': 'chaūnatīṇi'}
+Ce	Vin VIII.56	+	18251	chaūna	Se	{'lectura': 'chaūnatīṇi'}
+Ce	Vin VIII.56	+	18251	chaūna	Ke	{'lectura': 'chaūnatīṇi'}
+Ce	Vin VIII.56	+	18260	catuvipattiṃ	Ke	{'lectura': 'yantvaṃ'}
+Ce	Vin VIII.56	+	18260	catuvipattiṃ	Ee	{'lectura': 'yan tvaṃ'}
+Ce	Vin VIII.56	+	18260	catuvipattiṃ	Se	{'lectura': 'yantvaṃ'}
+Ce	Vin VIII.56	+	18262	yaṃ taṃ	Ee	{'lectura': 'apucchimhā'}
+Ce	Vin VIII.56	+	18262	yaṃ taṃ	Se	{'lectura': 'apucchimhā'}
+Ce	Vin VIII.56	+	18262	yaṃ taṃ	Ke	{'lectura': 'apucchimhā'}
+Ce	Vin VIII.56	+	18665	samasikkhatā	Se	{'lectura': 'samasikkhātā'}
+Ce	Vin VIII.56	+	18665	samasikkhatā	Ke	{'lectura': 'samasikkhātā'}
+Ce	Vin VIII.56	+	18665	samasikkhatā	Ee	{'lectura': 'samasikkhātā'}
+Ce	Vin VIII.56	+	18666	aṭṭhe	Ke	{'lectura': 'aṭṭheva'}
+Ce	Vin VIII.56	+	18666	aṭṭhe	Ee	{'lectura': 'aṭṭheva'}
+Ce	Vin VIII.56	+	18666	aṭṭhe	Se	{'lectura': 'aṭṭheva'}
+Ce	Vin VIII.56	+	18811	ekasseva	Ee	{'lectura': 'ekakasseva'}
+Ce	Vin VIII.56	+	18811	ekasseva	Se	{'lectura': 'ekakasseva'}
+Ce	Vin VIII.56	+	18811	ekasseva	Ke	{'lectura': 'ekakasseva'}
+Ce	Vin VIII.56	+	18812	ca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	18812	ca	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	18812	ca	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	18986	gatīti gāthāsaṅgaṇikaṃ	Ke	{'lectura': 'gatīti gāthāsaṅgaṇikaṃ niṭṭhitaṃ'}
+Ce	Vin VIII.56	+	18986	gatīti gāthāsaṅgaṇikaṃ	Ee	{'lectura': 'gatīti gāthāsaṅgaṇikaṃ niṭṭhitaṃ'}
+Ce	Vin VIII.56	+	18986	gatīti gāthāsaṅgaṇikaṃ	Se	{'lectura': 'gatīti gāthāsaṅgaṇikaṃ niṭṭhitaṃ'}
+Ce	Vin VIII.56	+	19168	tassapāpiyasikaṃ	Ee	{'lectura': 'tassapāpiyyasikaṃ'}
+Ce	Vin VIII.56	+	19590	samuṭṭhanti	Ke	{'lectura': 'samuṭṭhahanti'}
+Ce	Vin VIII.56	+	19590	samuṭṭhanti	Se	{'lectura': 'samuṭṭhahanti'}
+Ce	Vin VIII.56	+	19591	katihi	Se	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	19591	katihi	Ke	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	19741	samuṭṭhanti	Se	{'lectura': 'samuṭṭhahanti'}
+Ce	Vin VIII.56	+	19741	samuṭṭhanti	Ke	{'lectura': 'samuṭṭhahanti'}
+Ce	Vin VIII.56	+	19742	katihi	Se	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	19742	katihi	Ke	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	19909	samuṭṭhanti	Se	{'lectura': 'samuṭṭhahanti'}
+Ce	Vin VIII.56	+	19909	samuṭṭhanti	Ke	{'lectura': 'samuṭṭhahanti'}
+Ce	Vin VIII.56	+	19910	katihi	Se	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	19910	katihi	Ke	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	20346	sammukhāvinayo tattha	Ee	{'lectura': 'tassapāpiyyasikā'}
+Ce	Vin VIII.56	+	20403	ca sammukhāvinayena ca paṭiññātakaraṇena ca sammukhāvinayena ca yebhuyyasikāya ca sammukhāvinayena ca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20404	tassapāpiyasikāya	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20516	vā sammukhāvinayoti vā paṭiññātakaraṇanti vā sammukhāvinayoti vā yebhuyyasikāti vā sammukhāvinayoti vā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20517	tassapāpiyasikāti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20650	hetunidānaṃ hetusamudayaṃ hetujātikaṃ hetupabhavaṃ	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20650	hetunidānaṃ hetusamudayaṃ hetujātikaṃ hetupabhavaṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20651	hetusambhāraṃ	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20651	hetusambhāraṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20652	hetusamuṭṭhānaṃ	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20652	hetusamuṭṭhānaṃ	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20835	vā sammukhāvinayoti vā yebhuyyasikāti vā sammukhāvinayoti vā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20836	tassapāpiyasikāti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20873	vā sammukhāvinayoti vā paṭiññātakaraṇanti vā sammukhāvinayoti vā yebhuyyasikāti vā sammukhāvinayoti vā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20874	tassapāpiyasikāti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20912	adhikaraṇañceva vivādo ca siyā vivādo vivādādhikaraṇaṃ siyā vivādo no adhikaraṇaṃ siyā adhikaraṇaṃ no vivādo siyā adhikaraṇañceva vivādo ca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20923	tattha katamo vivādo vivādādhikaraṇaṃ idha bhikkhū vivadanti dhammoti vā adhammoti vā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20925	duṭṭhullā āpattīti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20975	tattha katamo vivādo no adhikaraṇaṃ mātāpi puttena vivadati puttopi mātarā vivadati pitāpi puttena vivadati puttopi pitarā vivadati bhātāpi bhātarā vivadati bhātāpi bhaginiyā vivadati bhaginīpi bhātarā vivadati sahāyopi sahāyena vivadati ayaṃ vivādo no	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20978	adhikaraṇaṃ tattha katamaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20987	adhikaraṇaṃ no vivādo anuvādādhikaraṇaṃ āpattādhikaraṇaṃ kiccādhikaraṇaṃ idaṃ adhikaraṇaṃ no	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20991	vivādo tattha katamaṃ adhikaraṇañceva	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	20994	vivādo ca vivādādhikaraṇaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	21176	ca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	21184	kiccaṃ kiccādhikaraṇaṃ kiccaṃ no adhikaraṇaṃ adhikaraṇaṃ no kiccaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	21186	adhikaraṇañceva kiccañca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	21197	siyā kiccaṃ kiccādhikaraṇaṃ siyā kiccaṃ no adhikaraṇaṃ siyā adhikaraṇaṃ no kiccaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	21682	diṭṭhena codesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ	Se	{'lectura': 'diṭṭhena codesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ ajjhāpajjanto diṭṭho', 'completa': True}
+Ce	Vin VIII.56	+	21682	diṭṭhena codesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ	Ke	{'lectura': 'diṭṭhena codesi kiṃ te diṭṭhaṃ kinti te diṭṭhaṃ kadā te diṭṭhaṃ kattha te diṭṭhaṃ pārājikaṃ ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ ajjhāpajjanto diṭṭho', 'completa': True}
+Ce	Vin VIII.56	+	21817	thullaccayaṃ	Se	{'lectura': 'thullaccayaṃ ajjhāpannoti parisaṅkasi', 'completa': True}
+Ce	Vin VIII.56	+	21817	thullaccayaṃ	Ke	{'lectura': 'thullaccayaṃ ajjhāpannoti parisaṅkasi', 'completa': True}
+Ce	Vin VIII.56	+	21886	na upeti asuddhaparisaṅkito so puggalo paṭiññāya	Ee	{'lectura': 'uposatho'}
+Ce	Vin VIII.56	+	21887	kātabbo	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	21888	tenuposatho	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	21902	na upeti asuddhaparisaṅkito so puggalo paṭiññāya	Ee	{'lectura': 'uposatho'}
+Ce	Vin VIII.56	+	21903	kātabbo	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	21904	tenuposatho	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	22559	mando	Se	{'lectura': 'vepo'}
+Ce	Vin VIII.56	+	22559	mando	Ke	{'lectura': 'vepo'}
+Ce	Vin VIII.56	+	22560	hāsetabbo	Se	{'lectura': 'pahāsetabbo'}
+Ce	Vin VIII.56	+	22560	hāsetabbo	Ke	{'lectura': 'pahāsetabbo'}
+Ce	Vin VIII.56	+	24119	pekkhanīye ṭhāne pekkhati adhammaṃ adhammoti dīpento pekkhanīye ṭhāne pekkhati dhammaṃ dhammoti dīpento	Ee	{'lectura': 'pekkhaniye'}
+Ce	Vin VIII.56	+	24122	pekkhanīye ṭhāne pekkhati	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24127	duṭṭhullaṃ āpattiṃ duṭṭhullā āpattīti dīpento	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24130	pekkhanīye ṭhāne pekkhati	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24135	aduṭṭhullaṃ āpattiṃ aduṭṭhullā āpattīti dīpento	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24138	pekkhanīye ṭhāne pekkhati	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24140	evaṃ pekkhanīye	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24154	dīpento pasādanīye ṭhāne pasādeti dhammaṃ dhammoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24158	dīpento pasādanīye ṭhāne pasādeti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24162	duṭṭhullaṃ āpattiṃ duṭṭhullā āpattīti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24166	dīpento pasādanīye ṭhāne pasādeti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24170	aduṭṭhullaṃ āpattiṃ aduṭṭhullā āpattīti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24495	ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ	Se	{'lectura': 'ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ ajjhāpajjanto diṭṭho', 'completa': True}
+Ce	Vin VIII.56	+	24495	ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ	Ke	{'lectura': 'ajjhāpajjanto diṭṭho saṅghādisesaṃ ajjhāpajjanto diṭṭho thullaccayaṃ ajjhāpajjanto diṭṭho', 'completa': True}
+Ce	Vin VIII.56	+	24565	ajjhāpannoti sutaṃ thullaccayaṃ	Ke	{'lectura': 'ajjhāpannoti sutaṃ thullaccayaṃ ajjhāpannoti sutaṃ', 'completa': True}
+Ce	Vin VIII.56	+	24565	ajjhāpannoti sutaṃ thullaccayaṃ	Se	{'lectura': 'ajjhāpannoti sutaṃ thullaccayaṃ ajjhāpannoti sutaṃ', 'completa': True}
+Ce	Vin VIII.56	+	24638	ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ	Se	{'lectura': 'ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ ajjhāpannoti parisaṅkasi', 'completa': True}
+Ce	Vin VIII.56	+	24638	ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ	Ke	{'lectura': 'ajjhāpannoti parisaṅkasi saṅghādisesaṃ ajjhāpannoti parisaṅkasi thullaccayaṃ ajjhāpannoti parisaṅkasi', 'completa': True}
+Ce	Vin VIII.56	+	24889	vā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24889	vā	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24889	vā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24890	pathaviyā	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24890	pathaviyā	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	24890	pathaviyā	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	26722	atthārapuggalā	Ee	{'lectura': 'aṭṭha puggalā bhedā'}
+Ce	Vin VIII.56	+	26967	vatthabbaṃ	Ke	{'lectura': 'vatthabbanti'}
+Ce	Vin VIII.56	+	26967	vatthabbaṃ	Ee	{'lectura': 'vatthabbanti'}
+Ce	Vin VIII.56	+	26967	vatthabbaṃ	Se	{'lectura': 'vatthabbanti'}
+Ce	Vin VIII.56	+	26968	katihi	Ee	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	26968	katihi	Se	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	26968	katihi	Ke	{'lectura': 'katīhi'}
+Ce	Vin VIII.56	+	27008	vā	Ee	{'lectura': 'vā uppannaṃ'}
+Ce	Vin VIII.56	+	27009	anabhirataṃ	Ee	{'lectura': 'anabhiratiṃ'}
+Ce	Vin VIII.56	+	28859	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28864	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28869	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28895	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28900	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28906	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28912	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28936	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28941	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28946	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28951	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28968	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28974	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28979	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28985	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	28991	āvi karoti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	31026	pattapiṇḍiko hoti api ca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	31027	appicchaññeva	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	31035	nissāya santuṭṭhiññeva nissāya sallekhaññeva nissāya pavivekaññeva nissāya idamatthitaññeva	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	32118	sākacchitabboti	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	32118	sākacchitabboti	Ke	{'lectura': 'sākacchātabboti'}
+Ce	Vin VIII.56	+	32118	sākacchitabboti	Se	{'lectura': 'sākacchātabboti'}
+Ce	Vin VIII.56	+	32120	bhikkhunovādavaggo niṭṭhito	Ee	{'lectura': 'bhikkhunīovādavaggo'}
+Ce	Vin VIII.56	+	32120	bhikkhunovādavaggo niṭṭhito	Se	{'lectura': 'bhikkhunīovādavaggo'}
+Ce	Vin VIII.56	+	32120	bhikkhunovādavaggo niṭṭhito	Ke	{'lectura': 'bhikkhunīovādavaggo'}
+Ce	Vin VIII.56	+	32895	chandāgatiṃ	Ee	{'lectura': 'chandāgati'}
+Ce	Vin VIII.56	+	32895	chandāgatiṃ	Se	{'lectura': 'chandāgati'}
+Ce	Vin VIII.56	+	32895	chandāgatiṃ	Ke	{'lectura': 'chandāgati'}
+Ce	Vin VIII.56	+	32896	akusalo	Ke	{'lectura': 'na kusalo'}
+Ce	Vin VIII.56	+	32896	akusalo	Ee	{'lectura': 'na kusalo'}
+Ce	Vin VIII.56	+	32896	akusalo	Se	{'lectura': 'na kusalo'}
+Ce	Vin VIII.56	+	34027	khantiṃ	Se	{'lectura': 'khanti'}
+Ce	Vin VIII.56	+	34027	khantiṃ	Ke	{'lectura': 'khanti'}
+Ce	Vin VIII.56	+	34027	khantiṃ	Ee	{'lectura': 'khanti'}
+Ce	Vin VIII.56	+	34318	uddesena avinidhāya khantiṃ voharanto avinidhāya khantiṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	34319	anussāvanena	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	34321	avinidhāya khantiṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	34376	imehi kho upāli pañcahaṅgehi samannāgato saṅghabhedako na āpāyiko na nerayiko na kappaṭṭho na atekiccho aparehipi upāli pañcahaṅgehi samannāgato saṅghabhedako na āpāyiko na nerayiko na kappaṭṭho na atekiccho katamehi pañcahi idhupāli bhikkhu adhammaṃ dhammoti dīpeti dhammaṃ adhammoti dīpeti avinayaṃ vinayoti dīpeti vinayaṃ avinayoti dīpeti avinidhāya ruciṃ kammena avinidhāya ruciṃ uddesena avinidhāya ruciṃ voharanto avinidhāya ruciṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	34377	anussāvanena	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	34379	avinidhāya ruciṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	34918	upaṭṭhitassatissa sampajānassa niddaṃ okkamatoti	Ee	{'lectura': 'okkamayato ti'}
+Ce	Vin VIII.56	+	35805	na	Se	{'lectura': 'ca'}
+Ce	Vin VIII.56	+	35805	na	Ke	{'lectura': 'ca'}
+Ce	Vin VIII.56	+	35806	samuṭṭhanti	Se	{'lectura': 'samuṭṭhahanti'}
+Ce	Vin VIII.56	+	35806	samuṭṭhanti	Ke	{'lectura': 'samuṭṭhahanti'}
+Ce	Vin VIII.56	+	36505	katinañceva	Ee	{'lectura': 'katīnañ ceva'}
+Ce	Vin VIII.56	+	36506	āpatti	Ee	{'lectura': 'āpattiyo'}
+Ce	Vin VIII.56	+	36704	katinaṃ	Ke	{'lectura': 'katīnaṃ sante'}
+Ce	Vin VIII.56	+	36704	katinaṃ	Ee	{'lectura': 'katīnaṃ sante'}
+Ce	Vin VIII.56	+	36704	katinaṃ	Se	{'lectura': 'katīnaṃ sante'}
+Ce	Vin VIII.56	+	36705	bhante	Ke	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	36705	bhante	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	36705	bhante	Se	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	36755	sabbeva adhammikā	Ke	{'lectura': 'sabbe adhammikā'}
+Ce	Vin VIII.56	+	36755	sabbeva adhammikā	Se	{'lectura': 'sabbe adhammikā'}
+Ce	Vin VIII.56	+	37499	assārayitvā	Se	{'lectura': 'asārayitvā'}
+Ce	Vin VIII.56	+	37499	assārayitvā	Ke	{'lectura': 'asārayitvā'}
+Ce	Vin VIII.56	+	37499	assārayitvā	Ee	{'lectura': 'asārayitvā'}
+Ce	Vin VIII.56	+	37905	kāyikā vācasikā ca	Ee	{'lectura': 'kāyikavācasikā tissitthi'}
+Ce	Vin VIII.56	+	37906	tissitthī	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	37986	tajjanīyakammaṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	38290	kammapatto	Se	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38290	kammapatto	Ke	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38291	nāpi	Se	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38291	nāpi	Ke	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38311	kammapatto	Se	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38311	kammapatto	Ke	{'lectura': 'kammappattā'}
+Ce	Vin VIII.56	+	38312	nāpi	Ke	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38312	nāpi	Se	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38332	kammapatto	Se	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38332	kammapatto	Ke	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38333	nāpi	Ke	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38333	nāpi	Se	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38748	kammapatto	Se	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38748	kammapatto	Ke	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38749	nāpi	Se	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38749	nāpi	Ke	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38811	kammapatto	Se	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38811	kammapatto	Ke	{'lectura': 'kammappatto'}
+Ce	Vin VIII.56	+	38812	nāpi	Se	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	38812	nāpi	Ke	{'lectura': 'napi'}
+Ce	Vin VIII.56	+	39499	na paṭinissajjananti	Ke	{'lectura': 'nappaṭinissajjananti vatthuñceva'}
+Ce	Vin VIII.56	+	39499	na paṭinissajjananti	Se	{'lectura': 'nappaṭinissajjananti vatthuñceva'}
+Ce	Vin VIII.56	+	39512	na paṭinissajjananti	Se	{'lectura': 'nappaṭinissajjananti vatthuñceva'}
+Ce	Vin VIII.56	+	39512	na paṭinissajjananti	Ke	{'lectura': 'nappaṭinissajjananti vatthuñceva'}
+Ce	Vin VIII.56	+	39525	na paṭinissajjananti	Ke	{'lectura': 'nappaṭinissajjananti vatthuñceva'}
+Ce	Vin VIII.56	+	39525	na paṭinissajjananti	Se	{'lectura': 'nappaṭinissajjananti vatthuñceva'}
+Ce	Vin VIII.56	+	39538	na paṭinissajjananti	Ke	{'lectura': 'nappaṭinissajjananti vatthuñceva'}
+Ce	Vin VIII.56	+	39538	na paṭinissajjananti	Se	{'lectura': 'nappaṭinissajjananti vatthuñceva'}
+Ce	Vin VIII.56	+	39582	saṅghapuggalañca	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	39583	ñattiṃ	Ee	{'silencio': 'om.'}
+Ce	Vin VIII.56	+	39639	akusalaṃ	Se	{'lectura': 'akusalañca'}
+Ce	Vin VIII.56	+	39639	akusalaṃ	Ke	{'lectura': 'akusalañca'}
+Ce	Vin VIII.56	+	39640	gihīnañca	Ke	{'lectura': 'gīhinaṃ'}
+Ce	Vin VIII.56	+	39640	gihīnañca	Se	{'lectura': 'gīhinaṃ'}
+Ce	Vin VIII.56	+	39671	amūḷhapaṭiyebhuyya	Ee	{'lectura': 'amūḷhapaṭiyebhuyyapāpiyyatiṇavatthārakaṃ'}
+Ce	Vin VIII.56	+	39673	pāpiya tiṇavatthārakaṃ	Ee	{'silencio': 'om.'}
+Ce	Yam I.7	-	24726	chakkamūlakaṃ pajahanāvāre paṭilomaṃ pajahanavāro	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	24726	chakkamūlakaṃ pajahanāvāre paṭilomaṃ pajahanavāro	Se	{'lectura': 'pajahanavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	-	25127	chakkamūlakaṃ anulomaokāso	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	25127	chakkamūlakaṃ anulomaokāso	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	26115	chakkamūlakaṃ anulomapuggalokāsā	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	26115	chakkamūlakaṃ anulomapuggalokāsā	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	27181	chakkamūlakaṃ pariññāvāre	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	27181	chakkamūlakaṃ pariññāvāre	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	28308	chakkamūlakaṃ paṭilomaokāso	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	28308	chakkamūlakaṃ paṭilomaokāso	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	29511	chakkamūlakaṃ paṭilomapuggalokāsā	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	29511	chakkamūlakaṃ paṭilomapuggalokāsā	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	32663	chakkamūlakaṃ pariññāvāre paṭilomaṃ pariññāvāro	Se	{'lectura': 'pariññāvāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	-	32663	chakkamūlakaṃ pariññāvāre paṭilomaṃ pariññāvāro	Ke	{'lectura': 'pariññāvāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	-	33354	chakkamūlakaṃ anulomaokāso	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	33354	chakkamūlakaṃ anulomaokāso	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	34645	chakkamūlakaṃ anulomapuggalokāsā	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	34645	chakkamūlakaṃ anulomapuggalokāsā	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	36830	chakkamūlakaṃ pahīnavāre	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	36830	chakkamūlakaṃ pahīnavāre	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	37601	chakkamūlakaṃ paṭilomaokāso	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	37601	chakkamūlakaṃ paṭilomaokāso	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	38893	chakkamūlakaṃ paṭilomapuggalokāsā	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	-	38893	chakkamūlakaṃ paṭilomapuggalokāsā	Se	{'silencio': 'om.'}
+Ce	Yam I.7	-	41209	chakkamūlakaṃ pahīnavāre paṭilomaṃ pahīnavāro	Se	{'lectura': 'pahīnavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	-	41209	chakkamūlakaṃ pahīnavāre paṭilomaṃ pahīnavāro	Ke	{'lectura': 'pahīnavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	-	41307	vitthāretabbaṃ uppajjanavāro dhātupucchāvāro	Se	{'lectura': 'uppajjanavāraṃ niṭṭhitaṃ dhātuvāro'}
+Ce	Yam I.7	-	41307	vitthāretabbaṃ uppajjanavāro dhātupucchāvāro	Ke	{'lectura': 'uppajjanavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	+	24723	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	24723	chakkamūlakaṃ	Se	{'lectura': 'pajahanavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	+	24726	pajahanāvāre paṭilomaṃ pajahanavāro	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	24726	pajahanāvāre paṭilomaṃ pajahanavāro	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	25126	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	25126	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	25127	anulomaokāso	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	25127	anulomaokāso	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	26114	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	26114	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	26115	anulomapuggalokāsā	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	26115	anulomapuggalokāsā	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	27180	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	27180	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	27181	pariññāvāre	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	27181	pariññāvāre	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	28307	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	28307	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	28308	paṭilomaokāso	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	28308	paṭilomaokāso	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	29510	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	29510	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	29511	paṭilomapuggalokāsā	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	29511	paṭilomapuggalokāsā	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	32660	chakkamūlakaṃ	Ke	{'lectura': 'pariññāvāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	+	32660	chakkamūlakaṃ	Se	{'lectura': 'pariññāvāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	+	32663	pariññāvāre paṭilomaṃ pariññāvāro	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	32663	pariññāvāre paṭilomaṃ pariññāvāro	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	33353	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	33353	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	33354	anulomaokāso	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	33354	anulomaokāso	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	34644	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	34644	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	34645	anulomapuggalokāsā	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	34645	anulomapuggalokāsā	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	36829	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	36829	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	36830	pahīnavāre	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	36830	pahīnavāre	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	37600	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	37600	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	37601	paṭilomaokāso	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	37601	paṭilomaokāso	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	38892	chakkamūlakaṃ	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	38892	chakkamūlakaṃ	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	38893	paṭilomapuggalokāsā	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	38893	paṭilomapuggalokāsā	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	41206	chakkamūlakaṃ	Se	{'lectura': 'pahīnavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	+	41206	chakkamūlakaṃ	Ke	{'lectura': 'pahīnavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	+	41209	pahīnavāre paṭilomaṃ pahīnavāro	Se	{'silencio': 'om.'}
+Ce	Yam I.7	+	41209	pahīnavāre paṭilomaṃ pahīnavāro	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	41305	vitthāretabbaṃ	Ke	{'lectura': 'uppajjanavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	+	41305	vitthāretabbaṃ	Se	{'lectura': 'uppajjanavāraṃ niṭṭhitaṃ'}
+Ce	Yam I.7	+	41307	uppajjanavāro dhātupucchāvāro	Ke	{'silencio': 'om.'}
+Ce	Yam I.7	+	41307	uppajjanavāro dhātupucchāvāro	Se	{'lectura': 'dhātuvāro'}
+Ce	Yam II.5	-	29645	na uppajjissatīti āmantā	Ke	{'silencio': 'om.'}
+Ce	Yam II.5	-	33409	kāmāvacarā cavantānaṃ na purisānaṃ kāmāvacaraṃ upapajjantānaṃ rūpāvacarānaṃ arūpāvacarānaṃ tesaṃ tattha purisindriyaṃ na uppajjati no ca tesaṃ tattha jīvitindriyaṃ na uppajjittha suddhāvāsānaṃ tesaṃ tattha purisindriyañca na uppajjati jīvitindriyañca na	Se	{'silencio': 'om.'}
+Ce	Yam II.5	-	33409	kāmāvacarā cavantānaṃ na purisānaṃ kāmāvacaraṃ upapajjantānaṃ rūpāvacarānaṃ arūpāvacarānaṃ tesaṃ tattha purisindriyaṃ na uppajjati no ca tesaṃ tattha jīvitindriyaṃ na uppajjittha suddhāvāsānaṃ tesaṃ tattha purisindriyañca na uppajjati jīvitindriyañca na	Ke	{'silencio': 'om.'}
+Ce	Yam II.5	+	29594	na uppajjissatīti āmantā	Ke	{'silencio': 'om.'}
+Ce	Yam II.5	+	33406	kāmāvacarā cavantānaṃ na purisānaṃ kāmāvacaraṃ upapajjantānaṃ rūpāvacarānaṃ arūpāvacarānaṃ tesaṃ tattha purisindriyaṃ na uppajjati no ca tesaṃ tattha jīvitindriyaṃ na uppajjittha suddhāvāsānaṃ tesaṃ tattha purisindriyañca na	Se	{'silencio': 'om.'}
+Ce	Yam II.5	+	33406	kāmāvacarā cavantānaṃ na purisānaṃ kāmāvacaraṃ upapajjantānaṃ rūpāvacarānaṃ arūpāvacarānaṃ tesaṃ tattha purisindriyaṃ na uppajjati no ca tesaṃ tattha jīvitindriyaṃ na uppajjittha suddhāvāsānaṃ tesaṃ tattha purisindriyañca na	Ke	{'silencio': 'om.'}
+Ce	Yam II.5	+	33407	uppajjati	Ke	{'silencio': 'om.'}
+Ce	Yam II.5	+	33407	uppajjati	Se	{'silencio': 'om.'}
+Ce	Yam II.5	+	33409	jīvitindriyañca na	Ke	{'silencio': 'om.'}
+Ce	Yam II.5	+	33409	jīvitindriyañca na	Se	{'silencio': 'om.'}
+Ce	Yam II.5	+	36406	tattha saddhindriyaṃ	Ke	{'lectura': 'tattha saddhindriyaṃ uppajjissatīti pacchimabhavikānaṃ pañcavokāraṃ', 'completa': True}
+Ce	Yam II.5	+	36406	tattha saddhindriyaṃ	Se	{'lectura': 'tattha saddhindriyaṃ uppajjissatīti pacchimabhavikānaṃ pañcavokāraṃ', 'completa': True}

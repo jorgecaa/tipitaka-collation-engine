@@ -60,10 +60,19 @@ FLAGS = {
         'por eso no tiene tramo tailandés',
     'bjt:ausente':
         'la unidad no está en la edición cingalesa: lo comprobó Jorge a mano '
-        '(revision-thap/unidades.json); por eso no tiene página del BJT',
+        '(revision-thap/unidades.json; el Milinda entero, 2026-12-09); por eso no tiene '
+        'página del BJT',
     'pts:ausente':
         'la unidad no está en la edición de la PTS: lo comprobó Jorge a mano '
         '(revision-thap/unidades.json); por eso no tiene referencia PTS',
+    'ke:ausente':
+        'la unidad no tiene texto en la edición camboyana: por eso la tabla no le pone tramo '
+        'de Kᵉ, y la tarjeta la nombra como ausente (2026-12-09)',
+    'bjt:corregida':
+        'la página del BJT se corrigió contra el texto: la que traía la tabla era la de otra '
+        'entrada del índice cingalés',
+    'bjt:pagina-añadida':
+        'el índice cingalés traía la entrada, pero la tabla no tenía su página: se añadió',
     'thap:revisada':
         'los enlaces de esta fila del Thera-apadāna los alineó Jorge a mano en las cuatro '
         'ediciones, o se aprobaron solos porque el nombre casa en las cuatro y en las filas '

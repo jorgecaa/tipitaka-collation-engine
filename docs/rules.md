@@ -19,6 +19,22 @@ code changes: `BASE` in `alignment/collate.py`, and `normalize()` in
 `pali_norm.document()` reads the cited page and the next one for Eᵉ and Cᵉ. The
 collation window in `collate.texts()` can be longer.
 
+**When Cᵉ runs past the end of its file.** The window of Cᵉ ends where the next
+unit's page begins, or at a cap derived from the unit's length (`limit`). A unit
+that runs past the end of the BJT file its page is in is read on through the
+following files of its book, under the same cap (`BJT_WINDOW_CROSSES_FILES`): Vin
+VIII.56 opens at `vp-pv-2:264` and ends in `vp-pv-14`. Every page keeps its own
+citation (`file:page`), so a unit read in several files cites several volumes.
+`research/precision/measure_bjt_window.py` measures the switch over every row
+whose window reaches the end of its file; its summary is beside it. Measured on
+9 December 2026 over 191 such rows: 142 read other pages, none falls under the
+threshold, none ends with fewer Cᵉ words, and none loses Cᵉ at the gate. Cᵉ
+enters in Vin VIII.56 and Paṭṭh IV.1. The longer text of Cᵉ moves the alignment
+of the other editions in 32 units: 412 sites are said in another note, and 48
+are no longer said where they were (`bjt_window_silent.tsv`); 31 of these are
+said again within 40 words. Of the other 17, nine are Mᵉ compound abbreviations,
+six are sandhi spellings of Eᵉ or Sᵉ, and two are `dosassa` in AN 4.277-303.
+
 **When Mᵉ is too short.** If the linked text has fewer than `SHORT = 0.8` of the
 base words, the engine reads the following ids. It stops at the next unit's
 citation, or once it has read `base words × WORDS_PER_BASE (1.25) + MARGIN (300)`
@@ -59,10 +75,26 @@ direction matters: extra witness text is not penalised.
 
 A witness below `WITNESS_THRESHOLD = 0.30` is left out and reported.
 
+Below the threshold the witness is measured once more, after `_join_divisions` has
+joined the divisions the base writes as one word —Cᵉ prints `na kusalaṃ` where the
+VRI prints `nakusalaṃ`— (`GATE_AFTER_DIVISIONS`). When that measure passes, the
+witness is admitted and the report says so with both scores. Only the admission
+changes: what is collated is what the preparation below yields, as before. In the
+Paccanīya sections of the Paṭṭhāna 29–45 % of the base's words begin with that
+joined `na`: Cᵉ measured 0.15–0.22 there as printed, and 0.72–0.82 once joined.
+`research/precision/measure_gate_divisions.py` measures the switch over every
+unit; its summary is beside it. Measured on 9 December 2026 over the 6,255 units
+the collation reads: no witness leaves. Cᵉ enters in Paṭṭh VI.2–VI.6 and Eᵉ in
+Dhs I.6 (0.19 → 0.845); Kᵉ, Sᵉ and Mᵉ enter nowhere.
+
 ## 4. Preparing a witness
 
 1. **Word division** (`_join_divisions`). Two or three words are joined, or one is
-   split, only to match words found in the base.
+   split, only to match words found in the base. A joined witness form is
+   replaced by the base word of the same canonical form; when the base prints
+   two spellings of that form, the most frequent is taken, the first read
+   between equals (`FORMS_S_MOST_FREQUENT`), so that the result does not depend
+   on the order Python walks a set in.
 2. **Sandhi splitter** (`_by_sandhi`). It is the last attempt, for a word of six or
    more letters that is not in the base. The splitter proposes up to 8 readings
    (`SANDHI_CANDIDATES`). The first one that is a word sequence of the base is

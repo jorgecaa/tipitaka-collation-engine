@@ -5443,11 +5443,10 @@ def entries_fingerprint(argv: list) -> dict:
     code = [r for r in code_files('*.py', '*.pyx', '*.so')
               if not os.path.basename(r).startswith(_OUTSIDE_FINGERPRINT) and not _is_shim(r)]
     # DPD by file size and date: reading its version would require opening the database
-    # here, permitted only through its encapsulating module
-    # same choice as `compuestos`: empty `/dev/shm/dpd.db` is not the database (2026-11-01)
-    dpd_path = ('/dev/shm/dpd.db' if os.path.exists('/dev/shm/dpd.db') and os.path.getsize('/dev/shm/dpd.db')
-                else resource_path('dpd', os.path.join(os.path.dirname(workspace_root()), 'dpd-db', 'dpd.db')))
-    dpd = _fingerprint_of([dpd_path], False)
+    # here, permitted only through its encapsulating module, which also names the file
+    # (empty `/dev/shm/dpd.db` is not the database: 2026-11-01)
+    from foureditions.apparatus import compounds
+    dpd = _fingerprint_of([compounds.dpd_path()], False)
     return {
         'código del proyecto': _fingerprint_of(code),
         'CollateX propio (vendor)': _fingerprint_of(dependency_files('collatex')),

@@ -134,10 +134,11 @@ def siglas() -> dict:
 # page. This is finer than any locator previously available to this
 # project for this edition.
 #
-# Page index is RELATIVE to the file and requires conversion: actual page
-# is `first_page + 2*i`, since BJT numbers leaves (see the pagination trap
-# above). The seven Paṭṭhāna files, numbered in increments of one, are
-# exceptions and remain unchanged here.
+# Page index is RELATIVE to the file and requires conversion by the file's `step`:
+# `first_page + 2*i`, since BJT numbers leaves (see the pagination trap above), except in
+# the seven Paṭṭhāna files, numbered in increments of one: there `first_page + i`. Until
+# 2026-12-09 the exception was written here and not made: node `ap-pat-4-7` («7. Paccanīya
+# tika paṭṭhānaṃ») came out on a page 1546 that does not exist, for the real 1429.
 TREE_PATH = project_path('bjt-tree.json')
 
 
@@ -165,7 +166,7 @@ def tree() -> dict:
             b = book(fich)
         except BJTError:
             continue
-        out[key] = (name, level, fich, b.first_page + 2 * pi, ei)
+        out[key] = (name, level, fich, b.first_page + step(fich) * pi, ei)
     return out
 
 
@@ -776,6 +777,46 @@ def book(name: str) -> Book:
         if b.name == n:
             return b
     raise BJTError(f'no conozco el libro {name!r}; prueba con bjt.books()')
+
+
+@lru_cache(maxsize=None)
+def step(name: str) -> int:
+    """Step between a file's consecutive page numbers: 2, BJT numbering leaves; 1 in the
+    seven Paṭṭhāna files, numbered in increments of one."""
+    nums = sorted(_pages(name))
+    return nums[1] - nums[0] if len(nums) > 1 else 2
+
+
+def order_key(name: str) -> tuple:
+    """A corpus file's sort key in reading order: an-3, an-3-2, an-3-3.
+
+    The number in the name says where the file starts —`an-3` the third
+    nipāta, `kn-jat-22-6` the sixth section of the Mahānipāta— and only sorts if it is
+    read AS A NUMBER: as text, `kn-jat-5` goes after `kn-jat-22` and the Jātaka
+    would be read backwards. The prefix is not a single word either since there is
+    Khuddaka (`kn-jat`), so it is split by the numeric tail and not by a
+    letter pattern.
+    """
+    parts = name.split('-')
+    nums = []
+    while parts and parts[-1].isdigit():
+        nums.insert(0, int(parts.pop()))
+    return ('-'.join(parts), tuple(nums))
+
+
+@lru_cache(maxsize=None)
+def following(name: str) -> tuple:
+    """The files of the same book after `name`, in reading order.
+
+    The Parivāra is `vp-pv`, `vp-pv-2`, `vp-pv-5`, `vp-pv-14`: `following('vp-pv-2')` is
+    `('vp-pv-5', 'vp-pv-14')`. The book is the text prefix of `order_key` —`vp-prj`,
+    `vp-pct`, `vp-pv`, `ap-pat`, `an`, `sn`, `kn-jat`—: each khandha of the Vinaya and each
+    book of the other collections is a book of its own. Page numbers are not compared:
+    they begin again inside a book (`vp-pv-5` opens at page 2).
+    """
+    pre, propio = order_key(name)
+    return tuple(n for n in sorted(_names(), key=order_key)
+                 if order_key(n)[0] == pre and order_key(n)[1] > propio)
 
 
 # ---------------------------------------------------------------- reading

@@ -64,9 +64,12 @@ The engine’s readers use the locators directly:
 
 ## Flags
 
-Flags are notes about quality. No use of the flags in the table below was found in
-the SN 56.11 and SN I collation code, which reads the locators as they are. The meanings below are only
-those the names state; the table's builder is not part of this repository.
+Flags are notes about quality. The collation reads the locators as they are; it
+does not read the flags of the table. Four are read after it, by
+`apparatus/unknown.py` (`ABSENT_FLAGS`): a row marked with one says that the
+edition does not contain the unit, and the card prints `absent` instead of
+`unavailable`. The meanings below are only those the names state; the table's
+builder is not part of this repository.
 
 | Flag | Meaning of the name |
 |---|---|
@@ -74,8 +77,18 @@ those the names state; the table's builder is not part of this repository.
 | `ke:parcial` | partial Cambodian coverage |
 | `ke:tramos-unidos` | Cambodian spans joined |
 | `ke:no-confirma` | Cambodian text does not confirm the link |
-| `ke:ausente` | no Cambodian text |
+| `ke:ausente` | no Cambodian text: the card says `Ke:absent` |
+| `se:ausente` | the unit is not in the Siamese edition: the card says `Se:absent` |
+| `pts:ausente` | the unit is not in the PTS: the card says `Ee:absent` |
+| `bjt:ausente` | the unit is not in the Sinhalese edition: the card says `Ce:absent` |
+| `bjt:corregida` | the page of the BJT was corrected against the text |
+| `bjt:pagina-añadida` | a page of the BJT was given to a row that had none |
 | `enlace:corregido` | link corrected |
+
+A row marked absent must not carry a locator of that edition: the card would
+print `absent` over a reading. `ke:ausente` never has one; `se:ausente` may name
+a Siamese page without lines. `python -m foureditions.cli.ref` explains the
+flags in Spanish (`FLAGS`).
 
 Check the source text before trusting an inferred locator. `duplicada:…` does affect
 the engine (`alignment/collate.py`), and `quarantine` affects `regenerate`.

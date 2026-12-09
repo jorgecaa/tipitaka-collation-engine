@@ -76,10 +76,16 @@ python -m pytest -q
 make test
 ```
 
-Last result (4 December 2026; Python 3.14, working copy, with the
+Last result (9 December 2026; Python 3.14, working copy, with the
 builds present, the Cython accelerators compiled and the dictionary available):
-**438 passed, 5 skipped, 1 expected failure**, in 5 minutes 21 seconds. This is the whole
+**482 passed, 5 skipped, 1 expected failure**, in 7 minutes 2 seconds. This is the whole
 suite, with the slow test (about 4 minutes). Other Python versions were not tested.
+
+The count was 438 on 4 December. Of the 44 more, 10 are the test functions added in
+the working copy since the last commit: nine in `tests/test_engine.py` and one in
+`tests/test_colacionada.py` (the absent editions, the gate with the divisions joined,
+the Cᵉ window across files, the Paṭṭhāna pages, the hash seed and the DPD's place).
+Where the other 34 come from was not audited here.
 
 A fresh clone was also tried. Before the Cᵉ update it made all 61 XML files. After it,
 it made SN 56.11 (63 variants) and the SN I tables (4,331 variants).
@@ -90,9 +96,9 @@ skipped.
 
 This project ships without scans and applies every approved correction of the Eᵉ text.
 
-`tests/test_engine.py` has the 16 tests of this project. All 16 pass; run only those with
-`python -m pytest -q tests/test_engine.py`. The other files share
-code with the engine, so they are not an independent check.
+`tests/test_engine.py` has the tests of this project that read the whole table and the
+editions. Run only those with `python -m pytest -q tests/test_engine.py`. The other files
+share code with the engine, so they are not an independent check.
 
 | Test | What it checks |
 |---|---|
@@ -109,6 +115,16 @@ code with the engine, so they are not an independent check.
 | `test_sn1_volume_has_all_units` | 271 units, zero errors, 271 divisions |
 | `test_unit_xml_base_matches_collation_base_word_for_word` | every base word of `sn56.11.xml` |
 | `test_clean_removes_only_what_can_be_made_again` | `clean` keeps everything else |
+| `test_unknown_says_absent_where_the_pts_lacks_the_unit` | `pts:ausente` prints `Ee:absent` |
+| `test_unknown_says_absent_where_the_bjt_lacks_the_unit` | `bjt:ausente` prints `Ce:absent` |
+| `test_unknown_says_absent_where_the_table_marks_ke_and_se` | `ke:ausente` and `se:ausente` print `Ke:absent` and `Se:absent` |
+| `test_rows_marked_absent_do_not_locate_the_edition` | no row marked absent carries a locator of that edition |
+| `test_milinda_rows_say_the_bjt_lacks_them` | the 248 Mil rows carry `bjt:ausente` and no page |
+| `test_the_gate_reads_a_witness_with_its_divisions_joined` | a divided witness stays out as printed (0.25) and enters joined (1.0) |
+| `test_the_trace_gate_table_measures_as_the_gate_does` | `00-gate.tsv` measures as the gate does |
+| `test_the_bjt_index_numbers_the_patthana_pages_by_ones` | the index's page step per file; `following` |
+| `test_the_ce_window_crosses_into_the_following_files_of_its_book` | Vin VIII.56 reads `vp-pv-5`; Vin II.30 does not cross |
+| `test_the_base_spelling_of_a_canonical_form_does_not_depend_on_the_hash_seed` | two spellings of one canonical form: the most frequent wins, in Python and compiled |
 
 Five tests depend on build outputs: the XML, the variants table, the gate table,
 the decision log and the volume table. They are skipped, not failed, when those

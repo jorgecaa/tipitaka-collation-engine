@@ -303,19 +303,27 @@ class Tracer:
 
     # ------------------------------------------------------------ output
     def gate_rows(self) -> list[dict]:
-        from foureditions.alignment import pali_norm as pn
-
-        base = self.texts.get('vri', '')
+        """One row per witness, with the gate's own measure (`collate.gate_score`): the overlap
+        as printed and, where that falls short, with the witness's divisions joined, so that
+        `admitted` says whether the witness passes the measure `variantes` reads. Eᵉ's other
+        admissions there (its text expanded, `PTS_GATE_EXCEPTIONS`, the short unit, the Jātaka
+        gate) are not a measure and are not in this table."""
         threshold = getattr(self.engine, 'WITNESS_THRESHOLD', None)
+        base = self.texts.get('vri', '')
         rows = []
         for edition, text in self.texts.items():
-            score = pn.vocabulary_overlap(base, text) if edition != 'vri' else 1.0
+            if edition == 'vri':
+                score, joined = 1.0, None
+            else:
+                score, joined = self.engine.gate_score(base, text)
             rows.append({
                 'edition': edition,
                 'words': len(text.split()),
                 'overlap': round(score, 6),
                 'threshold': threshold,
-                'admitted': edition == 'vri' or threshold is None or score >= threshold,
+                'admitted': edition == 'vri' or threshold is None or score >= threshold
+                or (joined is not None and joined >= threshold),
+                'overlap_joined': None if joined is None else round(joined, 6),
             })
         return rows
 
@@ -390,10 +398,12 @@ def publish(tracer: Tracer, report: dict, root: Path | None = None) -> dict:
 
     gate = tracer.gate_rows()
     _write_tsv(root / '00-gate.tsv',
-               ['edition', 'words', 'overlap', 'threshold', 'admitted'],
+               ['edition', 'words', 'overlap', 'threshold', 'admitted', 'overlap_joined'],
                [[g['edition'], g['words'], f"{g['overlap']:.6f}",
                  g['threshold'] if g['threshold'] is not None else '',
-                 'yes' if g['admitted'] else 'no'] for g in gate])
+                 'yes' if g['admitted'] else 'no',
+                 '' if g['overlap_joined'] is None else f"{g['overlap_joined']:.6f}"]
+                for g in gate])
 
     for record in tracer.for_collation:
         _write(root / '01-collation-form' / f"{record['label']}.txt", record['output'])

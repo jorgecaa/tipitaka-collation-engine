@@ -670,6 +670,34 @@ def test_la_blacklist_local_se_lee_por_lectura_unidad_y_sitio(tmp_path, monkeypa
     assert col.site_of({'clave': None, 'posicion': 186}) == '@186'
 
 
+def test_el_dpd_se_busca_dentro_del_proyecto(monkeypatch):
+    """Jorge, 2026-12-09: «por diseño, no debería llamar a algún repositorio externo» y
+    «DPD ahora vive aquí» (`data/dpd/`). Without `FOUREDITIONS_DPD` every route is the
+    in-memory copy or a file of the project; the lexicon, `criterion_b` and the
+    fingerprint of the regeneration all name the same file."""
+    from foureditions.apparatus import compounds
+    from foureditions.config.runtime import workspace_root
+    from foureditions.verification import criterion_b
+    monkeypatch.delenv('FOUREDITIONS_DPD', raising=False)
+    monkeypatch.delenv('FOUREDITIONS_CONFIG', raising=False)
+    root = os.path.join(os.path.abspath(workspace_root()), '')
+    routes = compounds._dpd_routes()
+    assert routes
+    assert all(p == '/dev/shm/dpd.db' or os.path.abspath(p).startswith(root) for p in routes)
+    usables = [p for p in routes if os.path.isfile(p) and os.path.getsize(p)]
+    assert compounds.dpd_path() == (usables[0] if usables else routes[-1])
+    assert criterion_b.DPD == compounds.dpd_path()
+    assert col.entries_fingerprint(['regenerate', '--all'])['DPD'] == \
+        col._fingerprint_of([compounds.dpd_path()], False)
+    if usables:                                   # the dictionary is installed here
+        monkeypatch.setattr(compounds.LEXICON, '_connection', None)
+        monkeypatch.setattr(compounds.LEXICON, '_seen', False)
+        monkeypatch.setattr(compounds.LEXICON, '_known', {})
+        assert compounds.LEXICON.known('cittassa')
+        assert [row[2] for row in compounds.LEXICON._db().execute('PRAGMA database_list')] \
+            == [os.path.abspath(usables[0])]
+
+
 def test_la_regeneracion_trabaja_aparte_y_publica_solo_al_terminar(tmp_path, monkeypatch):
     """Jorge, 2026-10-27: work can continue during regeneration. Published
     data remains stable while building; success publishes changed files

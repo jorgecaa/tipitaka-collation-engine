@@ -406,9 +406,16 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
 
 
 #: Table flags saying an edition does not contain the unit at all (`pts:ausente`: the PTS
-#: Therāpadāna ends with the Bhaddiyavagga, Ap ii 511; Tha-ap 553-563 are not in it). Only Eᵉ
-#: for now (Jorge, 2026-12-07: «debería decir "ausente" en inglés»).
-ABSENT_FLAGS = {'pts:ausente': 'Ee'}
+#: Therāpadāna ends with the Bhaddiyavagga, Ap ii 511; Tha-ap 553-563 are not in it;
+#: `bjt:ausente`: the Sinhalese edition has no Milinda, nor Tha-ap 562-563). Eᵉ since Jorge,
+#: 2026-12-07: «debería decir "ausente" en inglés»; Cᵉ since 2026-12-09: «Sí, es lo correcto».
+#: Kᵉ and Sᵉ the same day (Jorge: «Sí, con comprobación previa»), checked over the table first:
+#: no row with `ke:ausente` has a Cambodian locator (998 rows, 514 of them read), and the nine
+#: with `se:ausente` that name a Siamese page read no text of Sᵉ there. Measured on the
+#: published XML: 21,804 notes in 463 units said `Ke:unavailable`, 52 in 8 `Se:unavailable`.
+#: The 439 notes in 20 units that keep saying it of Kᵉ are in rows without the flag: the gate
+#: set Kᵉ aside there, and that is not the table's to say.
+ABSENT_FLAGS = {'pts:ausente': 'Ee', 'bjt:ausente': 'Ce', 'ke:ausente': 'Ke', 'se:ausente': 'Se'}
 
 
 @functools.lru_cache(maxsize=1)
@@ -706,7 +713,9 @@ MEANS = {
     'heading': 'la nota es sobre un título o colofón de la VRI, y la edición trae el suyo: su texto va en '
                '`unknown-reading`',
     'omits-heading': 'la nota es sobre un título o colofón de la VRI, y la edición no lo trae',
-    'absent': 'la edición no contiene esta unidad (la PTS del Therāpadāna acaba en el vagga 55)',
+    'absent': 'la edición no contiene esta unidad: lo marca la tabla, tras comprobarlo Jorge a '
+              'mano (la PTS del Therāpadāna acaba en el vagga 55; la cingalesa no trae el '
+              'Milinda; de la camboyana y de la tailandesa hay unidades sin texto suyo)',
     'unavailable': 'la unidad no la coteja: la edición no tiene lugar para ella en la tabla, o su texto '
                    'no entró al cotejo',
 }

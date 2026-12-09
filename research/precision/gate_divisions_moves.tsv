@@ -1,0 +1,437 @@
+editions	unit	change	position	lemma	readings
+Ee	Dhs I.6	-	15	ganthaniyameva oghaniyameva yoganiyameva	Ce: ganthanīyameva oghanīyameva yoganīyameva
+Ee	Dhs I.6	-	50	neva ācayagāmi na apacayagāmimeva	Se: omits
+Ee	Dhs I.6	+	14	ganthaniyameva oghaniyameva	Ce: ganthanīyameva oghanīyameva yoganīyameva
+Ee	Dhs I.6	+	15	yoganiyameva	Ce: omits
+Ee	Dhs I.6	+	47	neva	Ke: nevaācayagāminaapacayagāmimeva; Se: omits
+Ee	Dhs I.6	+	50	ācayagāmi na apacayagāmimeva	Ke: omits; Se: omits
+Ce	Paṭṭh VI.2	-	207	naakusalañca naabyākatañca	Se: nākusalañca nābyākatañca
+Ce	Paṭṭh VI.2	-	427	cha naakusalo	Se: nākusalo
+Ce	Paṭṭh VI.2	-	638	satta naadukkhamasukhāya	Se: nādukkhamasukhāya
+Ce	Paṭṭh VI.2	-	793	saṅkhittaṃ ācayagāmittikaṃ paṭiccavārādi naācayagāmiṃ	Se: nāacayagāmittikaṃ nāacayagāmiṃ
+Ce	Paṭṭh VI.2	-	877	saṅkhittaṃ uppannattikaṃ paṭiccavārādi naanuppannaṃ	Se: nauppannattikaṃ nānuppannaṃ
+Ce	Paṭṭh VI.2	-	955	saṅkhittaṃ atītattikaṃ paṭiccavārādi naatītaṃ	Se: nātītattikaṃ nātītaṃ
+Ce	Paṭṭh VI.2	-	962	saṅkhittaṃ	Ms: saṅkhittaṃ hetuyā nava avigate nava
+Ce	Paṭṭh VI.2	-	963	saṅkhittaṃ naatīto	Se: nātīto
+Ce	Paṭṭh VI.2	-	1038	saṅkhittaṃ atītārammaṇattikaṃ paṭiccavārādi naatītārammaṇaṃ	Se: nātītārammaṇattikaṃ nātītārammaṇaṃ
+Ce	Paṭṭh VI.2	-	1050	saṅkhittaṃ ajjhattattikaṃ paṭiccavārādi naajjhattaṃ	Se: nājjhattattikaṃ nājjhattaṃ
+Ce	Paṭṭh VI.2	-	1067	saṅkhittaṃ ajjhattārammaṇattikaṃ paṭiccavārādi naajjhattārammaṇaṃ	Se: nājjhattārammaṇattikaṃ nājjhattārammaṇaṃ
+Ce	Paṭṭh VI.2	-	1736	hetusahetukadukaṃ paṭiccavārādi	Ms: omits
+Ce	Paṭṭh VI.2	-	1738	hetusahetukadukaṃ paṭiccavārādi nahetuñceva naahetukañca	Se: nahetusahetukadukaṃ nahetuñcevanāhetukañca
+Ce	Paṭṭh VI.2	-	1772	nahetu ceva naahetuko ca naahetuko ceva na nahetu ca	Se: nahetucevanāhetukoca nāhetukocevananahetuca
+Ce	Paṭṭh VI.2	-	1791	naahetukañceva na nahetuñca	Se: nāhetukañcevananahetuñca
+Ce	Paṭṭh VI.2	-	1822	nahetuñceva naahetukañca naahetukañceva na nahetuñca	Se: nahetuñcevanāhetukañca nāhetukañcevananahetuñca
+Ce	Paṭṭh VI.2	-	2112	satta hetugocchakaṃ niṭṭhitaṃ sappaccayadukaṃ paṭiccavārādi naappaccayaṃ	Se: cattāri pañhāvārampi evaṃ vitthāretabbaṃ nasappaccayadukaṃ nāppaccayaṃ
+Ce	Paṭṭh VI.2	-	2143	saṅkhatadukaṃ paṭiccavārādi	Ms: omits
+Ce	Paṭṭh VI.2	-	2144	saṅkhatadukaṃ paṭiccavārādi naasaṅkhataṃ	Se: nasaṅkhatadukaṃ nāsaṅkhataṃ
+Ce	Paṭṭh VI.2	-	2223	uppajjanti hetupaccayā naappaṭighaṃ dhammaṃ paṭicca naappaṭigho dhammo uppajjati hetupaccayā tīṇi nasappaṭighañca naappaṭighañca dhammaṃ paṭicca nasappaṭigho dhammo uppajjati	Se: appajjanti
+Ce	Paṭṭh VI.2	-	2277	rūpīdukaṃ paṭiccavārādi	Se: pañhāvārampi vitthāretabbaṃ narūpīdukaṃ
+Ce	Paṭṭh VI.2	-	2430	nanakenaci viññeyyo	Se: nakenacinaviññeyyo
+Ce	Paṭṭh VI.2	-	2460	nanakenaci viññeyyañca	Se: nakenacinaviññeyyañca
+Ce	Paṭṭh VI.2	-	2599	āsavasampayuttadukaṃ paṭiccavārādi	Ms: omits
+Ce	Paṭṭh VI.2	-	2600	āsavasampayuttadukaṃ paṭiccavārādi naāsavasampayuttaṃ	Se: nāasavasampayuttadukaṃ nāasavasampayuttaṃ
+Ce	Paṭṭh VI.2	-	2685	āsavasāsavadukaṃ paṭiccavārādi	Ms: omits
+Ce	Paṭṭh VI.2	-	2687	āsavasāsavadukaṃ paṭiccavārādi naāsavañceva naanāsavañca	Se: nāasavasāsavadukaṃ nāasavañcevanānāsavañca
+Ce	Paṭṭh VI.2	-	2693	naāsavo ceva naanāsavo ca	Se: nāasavoceva nānāsavoca
+Ce	Paṭṭh VI.2	-	2698	naāsavañceva naanāsavañca	Se: nāasavañcevanānāsavañca
+Ce	Paṭṭh VI.2	-	2710	naāsavañceva naanāsavañca	Se: nāasavañcevanānāsavañca
+Ce	Paṭṭh VI.2	-	2721	noāsavo ceva naanāsavo ca naanāsavo ceva nano ca āsavo	Se: nānāsavocevanānāsavoca nānāsavocevananocāasavo
+Ce	Paṭṭh VI.2	-	2729	naanāsavañceva nano ca āsavaṃ	Se: nānāsavañcevananocāasavaṃ
+Ce	Paṭṭh VI.2	-	2775	naāsavañceva naanāsavañca naanāsavañceva nanoāsavañca	Se: nāasavañcevanānāsavañca nānāsavañcevananocāasavañca
+Ce	Paṭṭh VI.2	-	2804	naāsavañceva naanāsavañca naanāsavañceva nanoāsavañca	Se: nāasavañcevanānāsavañca nānāsavañcevananocāasavañca
+Ce	Paṭṭh VI.2	-	2830	āsavaāsavasampayuttadukaṃ paṭiccavārādi	Ms: omits
+Ce	Paṭṭh VI.2	-	2832	āsavaāsavasampayuttadukaṃ paṭiccavārādi naāsavañceva naāsavavippayuttañca	Se: nāasavāasavasampayuttadukaṃ nāasavañcevanāasavavippayuttañca
+Ce	Paṭṭh VI.2	-	2870	naāsavavippayuttañceva nanoāsavañca	Se: nāasavavippayuttañcevananocāasavaṃ
+Ce	Paṭṭh VI.2	-	2881	naāsavavippayuttañceva nanoāsavañca	Se: nāasavavippayuttañcevananocāasavaṃ
+Ce	Paṭṭh VI.2	-	2905	paṭicca naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva nano ca āsavo	Se: paṭiccanāasavocevanāasavavippayuttoca nāasavavippayuttocevananocāasavo
+Ce	Paṭṭh VI.2	-	2913	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nanoāsavañca	Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca
+Ce	Paṭṭh VI.2	-	2928	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nano ca āsavañca	Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca
+Ce	Paṭṭh VI.2	-	2944	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nano ca āsavañca	Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca
+Ce	Paṭṭh VI.2	-	2955	naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva nano ca āsavo	Se: nāasavocevanāasavavippayuttoca nāasavavippayuttoceva nanocāasavo
+Ce	Paṭṭh VI.2	-	3252	saññojanasaññojaniyadukaṃ	Ms: omits
+Ce	Paṭṭh VI.2	-	3254	saññojanasaññojaniyadukaṃ nasaññojanañceva naasaññojaniyañca	Se: nasaññojanasaññojaniyadukaṃ nasaññojanañcevanāsaññojaniyañca
+Ce	Paṭṭh VI.2	-	3265	nasaññojanañceva naasaññojaniyañca	Se: nasaññojanañcevanāsaññojaniyañca
+Ce	Paṭṭh VI.2	-	3276	nasaññojanañceva naasaññojaniyañca	Se: nasaññojanañcevanāsaññojaniyañca
+Ce	Paṭṭh VI.2	-	3310	tīṇi nasaññojanañceva naasaññojaniyañca naasaññojaniyañceva nanosaññojanañca	Se: nasaññojanañcevanāsaññojaniyañca nāsaññojaniyañcevananocasaññojanañca
+Ce	Paṭṭh VI.2	-	3316	naasaññojaniyo ca	Se: nāsaññojaniyoca
+Ce	Paṭṭh VI.2	-	3321	tīṇi saṅkhittaṃ	Se: omits
+Ce	Paṭṭh VI.2	-	3717	ganthaganthaniyadukaṃ	Ms: omits
+Ce	Paṭṭh VI.2	-	3719	ganthaganthaniyadukaṃ naganthañceva naaganthaniyañca	Se: naganthaganthaniyadukaṃ naganthañcevanāganthaniyañca
+Ce	Paṭṭh VI.2	-	3730	naganthañceva naaganthaniyañca	Se: naganthañcevanāganthaniyañca
+Ce	Paṭṭh VI.2	-	3737	naaganthaniyo ceva nano ca gantho	Se: nāganthaniyocevananocagantho
+Ce	Paṭṭh VI.2	-	3742	naganthañceva naaganthaniyañca	Se: naganthañcevanāganthaniyañca
+Ce	Paṭṭh VI.2	-	3753	nagantho ceva naaganthaniyo ca naaganthaniyo ceva nano ca gantho	Se: naganthocevanāganthaniyoca nāganthaniyocevananocagantho
+Ce	Paṭṭh VI.2	-	3774	naaganthaniyañceva nano ca ganthaṃ	Se: nāganthaniyañcevananocaganthaṃ
+Ce	Paṭṭh VI.2	-	3798	nagantho ceva naaganthaniyo ca naaganthaniyo ceva nano ca gantho	Se: naganthocevanāganthaniyoca nāganthaniyocevananocagantho
+Ce	Paṭṭh VI.2	-	3808	naganthañceva naaganthaniyañca naaganthaniyañceva nano ca ganthañca	Se: naganthañcevanāganthaniyañca nāganthaniyañcevananocaganthañca
+Ce	Paṭṭh VI.2	-	4126	uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca naaparāmaṭṭho ceva nanoparāmāso ca dhammā uppajjanti hetupaccayā naaparāmaṭṭhañceva nano ca parāmāsaṃ dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca	Se: nāparāmaṭṭhocevananocaparāmāso
+Ce	Paṭṭh VI.2	-	4137	uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca naaparāmaṭṭhañceva nano ca parāmāsañca dhammaṃ paṭicca	Se: omits
+Ce	Paṭṭh VI.2	-	4172	naaparāmaṭṭho ca dhammo uppajjati hetupaccayā saṅkhittaṃ parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naaparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho ca parāmāsavippayutto naaparāmaṭṭho	Se: nāparāmaṭṭhoca nāparāmaṭṭhocevananocaparāmāso
+Ce	Paṭṭh VI.2	-	4326	hetupaccayā nanocittaṃ dhammaṃ paṭicca nacitto dhammo uppajjati hetupaccayā nacittañca nanocittañca dhammaṃ paṭicca nacitto dhammo uppajjati	Se: omits
+Ce	Paṭṭh VI.2	-	4477	hetuyā nava cittānuparivattidukaṃ	Se: nacittānuparivattidukaṃ
+Ce	Paṭṭh VI.2	-	4521	ajjhattikadukaṃ	Ms: omits
+Ce	Paṭṭh VI.2	-	4522	ajjhattikadukaṃ naajjhattikaṃ	Se: nājjhattikadukaṃ nājjhattikaṃ
+Ce	Paṭṭh VI.2	-	4822	kilesasaṅkilesikadukaṃ	Ms: omits
+Ce	Paṭṭh VI.2	-	4824	kilesasaṅkilesikadukaṃ nakilesañceva naasaṅkilesikañca	Se: nakilesasaṅkilesikadukaṃ nakilesañcevanāsaṅkilesikañca
+Ce	Paṭṭh VI.2	-	4838	tīṇi naasaṅkilesikañceva nano ca kilesaṃ	Se: nāsaṅkilesikañcevananocakilesaṃ
+Ce	Paṭṭh VI.2	-	4861	nakileso ceva naasaṅkilesiko ca	Se: nakilesocevanāsaṅkilesikoca
+Ce	Paṭṭh VI.2	-	4885	tīṇi naasaṅkiliṭṭhañceva nano ca kilesaṃ	Se: nāsaṅkiliṭṭhañcevananocakilesaṃ
+Ce	Paṭṭh VI.2	-	4902	tīṇi nakilesañceva naasaṅkiliṭṭhañca naasaṅkiliṭṭhañceva nano ca kilesañca	Se: nakilesañcevanāsaṅkiliṭṭhañca nāsaṅkiliṭṭhañcevananocakilesañca
+Ce	Paṭṭh VI.2	-	4908	nakileso ceva naasaṅkiliṭṭho ca	Se: nāsaṅkiliṭṭhocevananocakileso
+Ce	Paṭṭh VI.2	-	4949	nakilesavippayuttañceva nano ca kilesañca	Se: nakilesavippayutatañcevananocakilesañca
+Ce	Paṭṭh VI.2	-	4960	tīṇi saṅkhittaṃ	Se: omits
+Ce	Paṭṭh VI.2	-	5171	tīṇi naavitakkaṃ	Se: nāvitakkaṃ
+Ce	Paṭṭh VI.2	-	5200	tīṇi naavicāraṃ	Se: nāvicāraṃ
+Ce	Paṭṭh VI.2	-	5229	tīṇi naappītikaṃ	Se: nāppītikaṃ
+Ce	Paṭṭh VI.2	-	5391	tīṇi saṅkhittaṃ	Se: omits
+Ce	Paṭṭh VI.2	-	5395	arūpāvacaradukaṃ naarūpāvacaraṃ	Se: nārūpāvacaradukaṃ nārūpāvacaraṃ
+Ce	Paṭṭh VI.2	-	5411	tīṇi naarūpāvacarañca nanaarūpāvacarañca	Se: nārūpāvacarañca nanārūpāvacarañca
+Ce	Paṭṭh VI.2	-	5430	tīṇi naapariyāpannaṃ	Se: nāpariyāpannaṃ
+Ce	Paṭṭh VI.2	-	5511	tīṇi naanuttaraṃ	Se: nānuttaraṃ
+Ce	Paṭṭh VI.2	+	206	naakusalañca	Se: nākusalañca
+Ce	Paṭṭh VI.2	+	207	naabyākatañca	Se: nābyākatañca
+Ce	Paṭṭh VI.2	+	426	cha	Se: omits
+Ce	Paṭṭh VI.2	+	427	naakusalo	Se: nākusalo
+Ce	Paṭṭh VI.2	+	637	satta	Se: nādukkhamasukhāya
+Ce	Paṭṭh VI.2	+	638	naadukkhamasukhāya	Se: omits
+Ce	Paṭṭh VI.2	+	792	saṅkhittaṃ ācayagāmittikaṃ paṭiccavārādi	Se: nāacayagāmittikaṃ nāacayagāmiṃ
+Ce	Paṭṭh VI.2	+	793	naācayagāmiṃ	Se: omits
+Ce	Paṭṭh VI.2	+	876	saṅkhittaṃ uppannattikaṃ paṭiccavārādi	Se: nauppannattikaṃ nānuppannaṃ
+Ce	Paṭṭh VI.2	+	877	naanuppannaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	954	saṅkhittaṃ atītattikaṃ paṭiccavārādi	Se: nātītattikaṃ nātītaṃ
+Ce	Paṭṭh VI.2	+	955	naatītaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	962	saṅkhittaṃ	Ms: saṅkhittaṃ hetuyā nava avigate nava; Se: nātīto
+Ce	Paṭṭh VI.2	+	963	naatīto	Se: omits
+Ce	Paṭṭh VI.2	+	1037	saṅkhittaṃ atītārammaṇattikaṃ paṭiccavārādi	Se: nātītārammaṇattikaṃ nātītārammaṇaṃ
+Ce	Paṭṭh VI.2	+	1038	naatītārammaṇaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	1049	saṅkhittaṃ ajjhattattikaṃ paṭiccavārādi	Se: nājjhattattikaṃ nājjhattaṃ
+Ce	Paṭṭh VI.2	+	1050	naajjhattaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	1066	saṅkhittaṃ ajjhattārammaṇattikaṃ paṭiccavārādi	Se: nājjhattārammaṇattikaṃ nājjhattārammaṇaṃ
+Ce	Paṭṭh VI.2	+	1067	naajjhattārammaṇaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	1736	hetusahetukadukaṃ paṭiccavārādi	Ms: omits; Se: nahetusahetukadukaṃ nahetuñcevanāhetukañca
+Ce	Paṭṭh VI.2	+	1737	nahetuñceva	Se: omits
+Ce	Paṭṭh VI.2	+	1738	naahetukañca	Se: omits
+Ce	Paṭṭh VI.2	+	1765	nahetu ceva	Se: nahetucevanāhetukoca nāhetukocevananahetuca
+Ce	Paṭṭh VI.2	+	1767	naahetuko ca	Se: omits
+Ce	Paṭṭh VI.2	+	1772	naahetuko ceva na nahetu ca	Se: omits
+Ce	Paṭṭh VI.2	+	1789	naahetukañceva	Se: nāhetukañcevananahetuñca
+Ce	Paṭṭh VI.2	+	1791	na nahetuñca	Se: omits
+Ce	Paṭṭh VI.2	+	1818	nahetuñceva	Se: nahetuñcevanāhetukañca nāhetukañcevananahetuñca
+Ce	Paṭṭh VI.2	+	1819	naahetukañca	Se: omits
+Ce	Paṭṭh VI.2	+	1822	naahetukañceva na nahetuñca	Se: omits
+Ce	Paṭṭh VI.2	+	1891	nahetuvippayutto ceva	Se: nahetuvippayuttocevananahetuca
+Ce	Paṭṭh VI.2	+	1894	na nahetu ca	Se: omits
+Ce	Paṭṭh VI.2	+	2111	satta hetugocchakaṃ niṭṭhitaṃ sappaccayadukaṃ paṭiccavārādi	Se: cattāri pañhāvārampi evaṃ vitthāretabbaṃ
+Ce	Paṭṭh VI.2	+	2112	naappaccayaṃ	Se: nasappaccayadukaṃ nāppaccayaṃ
+Ce	Paṭṭh VI.2	+	2143	saṅkhatadukaṃ paṭiccavārādi	Ms: omits; Se: nasaṅkhatadukaṃ nāsaṅkhataṃ
+Ce	Paṭṭh VI.2	+	2144	naasaṅkhataṃ	Se: omits
+Ce	Paṭṭh VI.2	+	2207	uppajjanti	Se: appajjanti
+Ce	Paṭṭh VI.2	+	2223	hetupaccayā naappaṭighaṃ dhammaṃ paṭicca naappaṭigho dhammo uppajjati hetupaccayā tīṇi nasappaṭighañca naappaṭighañca dhammaṃ paṭicca nasappaṭigho dhammo uppajjati	Se: omits
+Ce	Paṭṭh VI.2	+	2277	rūpīdukaṃ paṭiccavārādi	Se: pañhāvārampi
+Ce	Paṭṭh VI.2	+	2429	nanakenaci	Se: nakenacinaviññeyyo
+Ce	Paṭṭh VI.2	+	2430	viññeyyo	Se: omits
+Ce	Paṭṭh VI.2	+	2459	nanakenaci	Se: nakenacinaviññeyyañca
+Ce	Paṭṭh VI.2	+	2460	viññeyyañca	Se: omits
+Ce	Paṭṭh VI.2	+	2599	āsavasampayuttadukaṃ paṭiccavārādi	Ms: omits; Se: nāasavasampayuttadukaṃ nāasavasampayuttaṃ
+Ce	Paṭṭh VI.2	+	2600	naāsavasampayuttaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	2685	āsavasāsavadukaṃ paṭiccavārādi	Ms: omits; Se: nāasavasāsavadukaṃ nāasavañcevanānāsavañca
+Ce	Paṭṭh VI.2	+	2686	naāsavañceva	Se: omits
+Ce	Paṭṭh VI.2	+	2687	naanāsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2692	naāsavo ceva naanāsavo	Se: nāasavoceva nānāsavoca
+Ce	Paṭṭh VI.2	+	2693	ca	Se: omits
+Ce	Paṭṭh VI.2	+	2697	naāsavañceva	Se: nāasavañcevanānāsavañca
+Ce	Paṭṭh VI.2	+	2698	naanāsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2709	naāsavañceva	Se: nāasavañcevanānāsavañca
+Ce	Paṭṭh VI.2	+	2710	naanāsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2718	noāsavo ceva naanāsavo ca naanāsavo ceva	Se: nānāsavocevanānāsavoca nānāsavocevananocāasavo
+Ce	Paṭṭh VI.2	+	2719	nano	Se: omits
+Ce	Paṭṭh VI.2	+	2721	ca āsavo	Se: omits
+Ce	Paṭṭh VI.2	+	2726	naanāsavañceva	Se: nānāsavañcevananocāasavaṃ
+Ce	Paṭṭh VI.2	+	2729	nano ca āsavaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	2774	naāsavañceva naanāsavañca naanāsavañceva	Se: nāasavañcevanānāsavañca nānāsavañcevananocāasavañca
+Ce	Paṭṭh VI.2	+	2775	nanoāsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2803	naāsavañceva naanāsavañca naanāsavañceva	Se: nāasavañcevanānāsavañca nānāsavañcevananocāasavañca
+Ce	Paṭṭh VI.2	+	2804	nanoāsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2830	āsavaāsavasampayuttadukaṃ paṭiccavārādi	Ms: omits; Se: nāasavāasavasampayuttadukaṃ nāasavañcevanāasavavippayuttañca
+Ce	Paṭṭh VI.2	+	2832	naāsavañceva naāsavavippayuttañca	Se: omits
+Ce	Paṭṭh VI.2	+	2869	naāsavavippayuttañceva	Se: nāasavavippayuttañcevananocāasavaṃ
+Ce	Paṭṭh VI.2	+	2870	nanoāsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2880	naāsavavippayuttañceva	Se: nāasavavippayuttañcevananocāasavaṃ
+Ce	Paṭṭh VI.2	+	2881	nanoāsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2902	paṭicca naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva	Se: paṭiccanāasavocevanāasavavippayuttoca nāasavavippayuttocevananocāasavo
+Ce	Paṭṭh VI.2	+	2905	nano ca āsavo	Se: omits
+Ce	Paṭṭh VI.2	+	2912	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva	Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca
+Ce	Paṭṭh VI.2	+	2913	nanoāsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2925	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva	Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca
+Ce	Paṭṭh VI.2	+	2926	nano	Se: omits
+Ce	Paṭṭh VI.2	+	2927	ca	Se: omits
+Ce	Paṭṭh VI.2	+	2928	āsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2941	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva	Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca
+Ce	Paṭṭh VI.2	+	2942	nano	Se: omits
+Ce	Paṭṭh VI.2	+	2943	ca	Se: omits
+Ce	Paṭṭh VI.2	+	2944	āsavañca	Se: omits
+Ce	Paṭṭh VI.2	+	2952	naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva	Se: nāasavocevanāasavavippayuttoca nāasavavippayuttoceva nanocāasavo
+Ce	Paṭṭh VI.2	+	2955	nano ca āsavo	Se: omits
+Ce	Paṭṭh VI.2	+	3252	saññojanasaññojaniyadukaṃ	Ms: omits; Se: nasaññojanasaññojaniyadukaṃ nasaññojanañcevanāsaññojaniyañca
+Ce	Paṭṭh VI.2	+	3254	nasaññojanañceva naasaññojaniyañca	Se: omits
+Ce	Paṭṭh VI.2	+	3264	nasaññojanañceva	Se: nasaññojanañcevanāsaññojaniyañca
+Ce	Paṭṭh VI.2	+	3265	naasaññojaniyañca	Se: omits
+Ce	Paṭṭh VI.2	+	3275	nasaññojanañceva	Se: nasaññojanañcevanāsaññojaniyañca
+Ce	Paṭṭh VI.2	+	3276	naasaññojaniyañca	Se: omits
+Ce	Paṭṭh VI.2	+	3309	tīṇi nasaññojanañceva naasaññojaniyañca naasaññojaniyañceva	Se: nasaññojanañcevanāsaññojaniyañca nāsaññojaniyañcevananocasaññojanañca
+Ce	Paṭṭh VI.2	+	3310	nanosaññojanañca	Se: omits
+Ce	Paṭṭh VI.2	+	3315	naasaññojaniyo	Se: nāsaññojaniyoca
+Ce	Paṭṭh VI.2	+	3316	ca	Se: omits
+Ce	Paṭṭh VI.2	+	3320	tīṇi	Se: omits
+Ce	Paṭṭh VI.2	+	3321	saṅkhittaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	3386	nasaññojanavippayuttañceva nano ca	Se: nasaññojanavippayuttañcevananocasaññojanaṃ
+Ce	Paṭṭh VI.2	+	3387	saññojanaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	3404	nasaññojano ceva	Se: nasaññojanocevanasaññojanavippayuttoca
+Ce	Paṭṭh VI.2	+	3406	nasaññojanavippayutto ca	Se: omits
+Ce	Paṭṭh VI.2	+	3717	ganthaganthaniyadukaṃ	Ms: omits; Se: naganthaganthaniyadukaṃ naganthañcevanāganthaniyañca
+Ce	Paṭṭh VI.2	+	3718	naganthañceva	Se: omits
+Ce	Paṭṭh VI.2	+	3719	naaganthaniyañca	Se: omits
+Ce	Paṭṭh VI.2	+	3729	naganthañceva	Se: naganthañcevanāganthaniyañca
+Ce	Paṭṭh VI.2	+	3730	naaganthaniyañca	Se: omits
+Ce	Paṭṭh VI.2	+	3734	naaganthaniyo ceva	Se: nāganthaniyocevananocagantho
+Ce	Paṭṭh VI.2	+	3735	nano	Se: omits
+Ce	Paṭṭh VI.2	+	3737	ca gantho	Se: omits
+Ce	Paṭṭh VI.2	+	3741	naganthañceva	Se: naganthañcevanāganthaniyañca
+Ce	Paṭṭh VI.2	+	3742	naaganthaniyañca	Se: omits
+Ce	Paṭṭh VI.2	+	3750	nagantho ceva naaganthaniyo ca naaganthaniyo ceva	Se: naganthocevanāganthaniyoca nāganthaniyocevananocagantho
+Ce	Paṭṭh VI.2	+	3753	nano ca gantho	Se: omits
+Ce	Paṭṭh VI.2	+	3771	naaganthaniyañceva	Se: nāganthaniyañcevananocaganthaṃ
+Ce	Paṭṭh VI.2	+	3774	nano ca ganthaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	3795	nagantho ceva naaganthaniyo ca naaganthaniyo ceva	Se: naganthocevanāganthaniyoca nāganthaniyocevananocagantho
+Ce	Paṭṭh VI.2	+	3798	nano ca gantho	Se: omits
+Ce	Paṭṭh VI.2	+	3805	naganthañceva naaganthaniyañca naaganthaniyañceva	Se: naganthañcevanāganthaniyañca nāganthaniyañcevananocaganthañca
+Ce	Paṭṭh VI.2	+	3806	nano	Se: omits
+Ce	Paṭṭh VI.2	+	3807	ca	Se: omits
+Ce	Paṭṭh VI.2	+	3808	ganthañca	Se: omits
+Ce	Paṭṭh VI.2	+	3855	nagantho ceva	Se: naganthocevanaganthavippayuttoca
+Ce	Paṭṭh VI.2	+	3856	naganthavippayutto	Se: omits
+Ce	Paṭṭh VI.2	+	3857	ca	Se: omits
+Ce	Paṭṭh VI.2	+	3914	naganthavippayuttañca	Se: omits
+Ce	Paṭṭh VI.2	+	3915	naganthavippayuttañceva	Se: omits
+Ce	Paṭṭh VI.2	+	3916	nano	Se: omits
+Ce	Paṭṭh VI.2	+	3917	ca	Se: omits
+Ce	Paṭṭh VI.2	+	3918	ganthañca	Se: omits
+Ce	Paṭṭh VI.2	+	3957	nagantho ceva naganthavippayutto ca naganthavippayutto ceva	Se: naganthocevanagantha vippayuttoca naganthavippayuttocevananocagantho
+Ce	Paṭṭh VI.2	+	3960	nano ca gantho	Se: omits
+Ce	Paṭṭh VI.2	+	4105	uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca dhammaṃ paṭicca	Se: nāparāmaṭṭhocevananocaparāmāso
+Ce	Paṭṭh VI.2	+	4111	naparāmāso ceva naaparāmaṭṭho ca naaparāmaṭṭho ceva	Se: omits
+Ce	Paṭṭh VI.2	+	4112	nanoparāmāso	Se: omits
+Ce	Paṭṭh VI.2	+	4126	ca dhammā uppajjanti hetupaccayā naaparāmaṭṭhañceva nano ca parāmāsaṃ dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca	Se: omits
+Ce	Paṭṭh VI.2	+	4133	uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca naaparāmaṭṭhañceva nano	Se: omits
+Ce	Paṭṭh VI.2	+	4134	ca	Se: omits
+Ce	Paṭṭh VI.2	+	4137	parāmāsañca dhammaṃ paṭicca	Se: omits
+Ce	Paṭṭh VI.2	+	4168	naaparāmaṭṭho ca dhammo uppajjati hetupaccayā saṅkhittaṃ parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naaparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto	Se: nāparāmaṭṭhoca nāparāmaṭṭhocevananocaparāmāso
+Ce	Paṭṭh VI.2	+	4169	naparāmaṭṭho	Se: omits
+Ce	Paṭṭh VI.2	+	4172	ca parāmāsavippayutto naaparāmaṭṭho	Se: omits
+Ce	Paṭṭh VI.2	+	4312	hetupaccayā	Se: omits
+Ce	Paṭṭh VI.2	+	4321	nanocittaṃ dhammaṃ paṭicca nacitto dhammo uppajjati hetupaccayā nacittañca nanocittañca	Se: omits
+Ce	Paṭṭh VI.2	+	4323	dhammaṃ paṭicca	Se: omits
+Ce	Paṭṭh VI.2	+	4324	nacitto	Se: omits
+Ce	Paṭṭh VI.2	+	4326	dhammo uppajjati	Se: omits
+Ce	Paṭṭh VI.2	+	4475	hetuyā	Se: omits
+Ce	Paṭṭh VI.2	+	4476	nava	Se: omits
+Ce	Paṭṭh VI.2	+	4477	cittānuparivattidukaṃ	Se: nacittānuparivattidukaṃ
+Ce	Paṭṭh VI.2	+	4521	ajjhattikadukaṃ	Ms: omits; Se: nājjhattikadukaṃ
+Ce	Paṭṭh VI.2	+	4522	naajjhattikaṃ	Se: nājjhattikaṃ
+Ce	Paṭṭh VI.2	+	4822	kilesasaṅkilesikadukaṃ	Ms: omits; Se: nakilesasaṅkilesikadukaṃ nakilesañcevanāsaṅkilesikañca
+Ce	Paṭṭh VI.2	+	4823	nakilesañceva	Se: omits
+Ce	Paṭṭh VI.2	+	4824	naasaṅkilesikañca	Se: omits
+Ce	Paṭṭh VI.2	+	4836	tīṇi naasaṅkilesikañceva nano	Se: nāsaṅkilesikañcevananocakilesaṃ
+Ce	Paṭṭh VI.2	+	4838	ca kilesaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	4858	nakileso	Se: nakilesocevanāsaṅkilesikoca
+Ce	Paṭṭh VI.2	+	4861	ceva naasaṅkilesiko ca	Se: omits
+Ce	Paṭṭh VI.2	+	4881	tīṇi	Se: nāsaṅkiliṭṭhañcevananocakilesaṃ
+Ce	Paṭṭh VI.2	+	4885	naasaṅkiliṭṭhañceva nano ca kilesaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	4896	tīṇi	Se: nakilesañcevanāsaṅkiliṭṭhañca nāsaṅkiliṭṭhañcevananocakilesañca
+Ce	Paṭṭh VI.2	+	4899	nakilesañceva naasaṅkiliṭṭhañca naasaṅkiliṭṭhañceva	Se: omits
+Ce	Paṭṭh VI.2	+	4900	nano	Se: omits
+Ce	Paṭṭh VI.2	+	4902	ca kilesañca	Se: omits
+Ce	Paṭṭh VI.2	+	4905	nakileso	Se: nāsaṅkiliṭṭhocevananocakileso
+Ce	Paṭṭh VI.2	+	4906	ceva	Se: omits
+Ce	Paṭṭh VI.2	+	4907	naasaṅkiliṭṭho	Se: omits
+Ce	Paṭṭh VI.2	+	4908	ca	Se: omits
+Ce	Paṭṭh VI.2	+	4948	nakilesavippayuttañceva nano ca	Se: nakilesavippayutatañcevananocakilesañca
+Ce	Paṭṭh VI.2	+	4949	kilesañca	Se: omits
+Ce	Paṭṭh VI.2	+	4959	tīṇi	Se: omits
+Ce	Paṭṭh VI.2	+	4960	saṅkhittaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	5170	tīṇi	Se: omits
+Ce	Paṭṭh VI.2	+	5171	naavitakkaṃ	Se: nāvitakkaṃ
+Ce	Paṭṭh VI.2	+	5199	tīṇi	Se: omits
+Ce	Paṭṭh VI.2	+	5200	naavicāraṃ	Se: nāvicāraṃ
+Ce	Paṭṭh VI.2	+	5228	tīṇi	Se: omits
+Ce	Paṭṭh VI.2	+	5229	naappītikaṃ	Se: nāppītikaṃ
+Ce	Paṭṭh VI.2	+	5390	tīṇi	Se: omits
+Ce	Paṭṭh VI.2	+	5391	saṅkhittaṃ	Se: omits
+Ce	Paṭṭh VI.2	+	5394	arūpāvacaradukaṃ	Se: nārūpāvacaradukaṃ
+Ce	Paṭṭh VI.2	+	5395	naarūpāvacaraṃ	Se: nārūpāvacaraṃ
+Ce	Paṭṭh VI.2	+	5409	tīṇi	Se: nārūpāvacarañca nanārūpāvacarañca
+Ce	Paṭṭh VI.2	+	5411	naarūpāvacarañca nanaarūpāvacarañca	Se: omits
+Ce	Paṭṭh VI.2	+	5429	tīṇi	Se: omits
+Ce	Paṭṭh VI.2	+	5430	naapariyāpannaṃ	Se: nāpariyāpannaṃ
+Ce	Paṭṭh VI.2	+	5510	tīṇi	Se: omits
+Ce	Paṭṭh VI.2	+	5511	naanuttaraṃ	Se: nānuttaraṃ
+Ce	Paṭṭh VI.3	-	395	hetudukavedanāttikaṃ	Ms: omits
+Ce	Paṭṭh VI.3	-	399	hetudukavedanāttikaṃ nahetuṃ nasukhāya vedanāya sampayuttaṃ	Se: nahetudukanavedanāttikaṃ nahetuṃnasukhāyavedanāyasampayuttaṃ
+Ce	Paṭṭh VI.3	-	1077	tīṇi naahetukaṃ naakusalaṃ	Se: nāhetukaṃ nākusalaṃ
+Ce	Paṭṭh VI.3	-	1115	naahetuko naabyākato	Se: nāhetuko nābyākato
+Ce	Paṭṭh VI.3	-	1137	hetusampayuttadukaṃ sahetukadukasadisaṃ hetusahetukadukādikusalattikaṃ nahetuñceva naahetukañca	Se: nahetusampayuttadukaṃ nahetu nasahetukadukasadisaṃ nahetusahetukadukanakusalattikaṃ nahetuñcevanāhetukañca
+Ce	Paṭṭh VI.3	-	1171	nahetu ceva naahetuko ca	Se: nanahetucevanāhetukoca
+Ce	Paṭṭh VI.3	-	1195	naahetuko ceva nana ca hetu	Se: nāhetukocevananacahetu
+Ce	Paṭṭh VI.3	-	1202	tīṇi nahetuñceva naahetukañca	Se: nahetuñcevanāhetukañca
+Ce	Paṭṭh VI.3	-	1214	naahetuko ca	Se: nāhetuko
+Ce	Paṭṭh VI.3	-	1305	cūḷantaradukānikusalattikaṃ naapaccayaṃ	Se: cūḷantaraduka nakusalattikaṃ nāppaccayaṃ
+Ce	Paṭṭh VI.3	-	1311	sabbattha ekaṃ naasaṅkhataṃ	Se: nāsaṅkhataṃ
+Ce	Paṭṭh VI.3	-	1354	āsavagocchakakusalattikaṃ naāsavaṃ	Se: noāsavagocchakaduka nakusalattikaṃ noāsavaṃ
+Ce	Paṭṭh VI.3	-	1367	naanāsavaṃ kusalaṃ	Se: nānāsavaṃ nakusalaṃ
+Ce	Paṭṭh VI.3	-	1408	āsavavippayuttaṃ naanāsavaṃ	Se: nāasavavippayuttaṃ nānāsavaṃ
+Ce	Paṭṭh VI.3	-	1440	nakusalaṃ dhammaṃ paṭicca naanārammaṇaṃ nakusalaṃ dhammaṃ paṭicca	Se: nānārammaṇaṃ
+Ce	Paṭṭh VI.3	-	1549	naasaṅkilesikañceva nano ca kilesaṃ	Se: nāsaṅkilesikañcevananocakilesaṃ
+Ce	Paṭṭh VI.3	-	1587	kilesavippayuttaṃ naasaṅkilesikaṃ	Se: nakilesavippayuttaṃ nāsaṅkilesikaṃ
+Ce	Paṭṭh VI.3	-	1944	naaraṇaṃ naanidassanasappaṭighaṃ	Se: nāraṇaṃ nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.3	-	1953	naaraṇaṃ naanidassanasappaṭighaṃ	Se: nāraṇaṃ nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.3	-	1962	naaraṇaṃ naanidassanasappaṭighaṃ	Se: nāraṇaṃ nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.3	-	1977	naanidassanasappaṭighañca naaraṇaṃ naanidassanasappaṭighañca	Se: nasanidassanasappaṭighañca nāraṇaṃ nānidassanasappaṭighañca
+Ce	Paṭṭh VI.3	+	395	hetudukavedanāttikaṃ	Ms: omits; Se: nahetudukanavedanāttikaṃ nahetuṃnasukhāyavedanāyasampayuttaṃ
+Ce	Paṭṭh VI.3	+	399	nahetuṃ nasukhāya vedanāya sampayuttaṃ	Se: omits
+Ce	Paṭṭh VI.3	+	1075	tīṇi	Se: nāhetukaṃ nākusalaṃ
+Ce	Paṭṭh VI.3	+	1077	naahetukaṃ naakusalaṃ	Se: omits
+Ce	Paṭṭh VI.3	+	1114	naahetuko	Se: nāhetuko
+Ce	Paṭṭh VI.3	+	1115	naabyākato	Se: nābyākato
+Ce	Paṭṭh VI.3	+	1135	hetusampayuttadukaṃ sahetukadukasadisaṃ hetusahetukadukādikusalattikaṃ	Se: nahetusampayuttadukaṃ
+Ce	Paṭṭh VI.3	+	1170	nahetu ceva naahetuko	Se: nanahetucevanāhetukoca
+Ce	Paṭṭh VI.3	+	1171	ca	Se: omits
+Ce	Paṭṭh VI.3	+	1191	naahetuko	Se: nāhetukocevananacahetu
+Ce	Paṭṭh VI.3	+	1195	ceva nana ca hetu	Se: omits
+Ce	Paṭṭh VI.3	+	1200	tīṇi	Se: nahetuñcevanāhetukañca
+Ce	Paṭṭh VI.3	+	1201	nahetuñceva	Se: omits
+Ce	Paṭṭh VI.3	+	1202	naahetukañca	Se: omits
+Ce	Paṭṭh VI.3	+	1213	naahetuko	Se: nāhetuko
+Ce	Paṭṭh VI.3	+	1214	ca	Se: omits
+Ce	Paṭṭh VI.3	+	1257	hetuhetusampayuttadukaṃ hetusahetukadukasadisaṃ nahetusahetukadukakusalattikaṃ	Se: nahetu ceva nahetuvippayuttadukaṃ nahetu ceva nahetusampayuttadukasadisaṃ nahetunasahetukadukanakusalattikaṃ
+Ce	Paṭṭh VI.3	+	1305	naapaccayaṃ	Se: omits
+Ce	Paṭṭh VI.3	+	1310	sabbattha ekaṃ	Se: nāsaṅkhataṃ
+Ce	Paṭṭh VI.3	+	1311	naasaṅkhataṃ	Se: omits
+Ce	Paṭṭh VI.3	+	1354	naāsavaṃ	Se: omits
+Ce	Paṭṭh VI.3	+	1366	naanāsavaṃ	Se: nānāsavaṃ
+Ce	Paṭṭh VI.3	+	1367	kusalaṃ	Se: nakusalaṃ
+Ce	Paṭṭh VI.3	+	1407	āsavavippayuttaṃ	Se: nāasavavippayuttaṃ
+Ce	Paṭṭh VI.3	+	1408	naanāsavaṃ	Se: nānāsavaṃ
+Ce	Paṭṭh VI.3	+	1436	nakusalaṃ dhammaṃ paṭicca	Se: nānārammaṇaṃ
+Ce	Paṭṭh VI.3	+	1437	naanārammaṇaṃ	Se: omits
+Ce	Paṭṭh VI.3	+	1440	nakusalaṃ dhammaṃ paṭicca	Se: omits
+Ce	Paṭṭh VI.3	+	1548	naasaṅkilesikañceva nano ca	Se: nāsaṅkilesikañcevananocakilesaṃ
+Ce	Paṭṭh VI.3	+	1549	kilesaṃ	Se: omits
+Ce	Paṭṭh VI.3	+	1586	kilesavippayuttaṃ	Se: nakilesavippayuttaṃ
+Ce	Paṭṭh VI.3	+	1587	naasaṅkilesikaṃ	Se: nāsaṅkilesikaṃ
+Ce	Paṭṭh VI.3	+	1943	naaraṇaṃ	Se: nāraṇaṃ nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.3	+	1944	naanidassanasappaṭighaṃ	Se: omits
+Ce	Paṭṭh VI.3	+	1952	naaraṇaṃ	Se: nāraṇaṃ
+Ce	Paṭṭh VI.3	+	1953	naanidassanasappaṭighaṃ	Se: nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.3	+	1961	naaraṇaṃ	Se: nāraṇaṃ
+Ce	Paṭṭh VI.3	+	1962	naanidassanasappaṭighaṃ	Se: nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.3	+	1975	naanidassanasappaṭighañca	Se: nasanidassanasappaṭighañca
+Ce	Paṭṭh VI.3	+	1977	naaraṇaṃ naanidassanasappaṭighañca	Se: nāraṇaṃ nānidassanasappaṭighañca
+Ce	Paṭṭh VI.4	-	234	nakusalaṃ nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naabyākato nahetu ca dhammā uppajjanti hetupaccayā nakusalaṃ nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naakusalo nahetu ca dhammā uppajjanti	Se: omits
+Ce	Paṭṭh VI.4	-	297	hetupaccayā naakusalaṃ nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca naakusalo nahetu ca naabyākato nahetu ca dhammā uppajjanti hetupaccayā naakusalaṃ nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naakusalo nahetu ca dhammā uppajjanti	Se: omits
+Ce	Paṭṭh VI.4	-	584	pañca naakusalaṃ naahetukaṃ	Se: nākusalaṃ nāhetukaṃ
+Ce	Paṭṭh VI.4	-	594	pañca naabyākataṃ naahetukaṃ	Se: nābyākataṃ nāhetukaṃ
+Ce	Paṭṭh VI.4	-	606	naahetukañca naabyākataṃ naahetukañca	Se: nāhetukañca nābyākataṃ nāhetukañca
+Ce	Paṭṭh VI.4	-	634	nakusalo naahetuko	Se: nākusalo nāhetuko
+Ce	Paṭṭh VI.4	-	662	naahetukañceva nanahetuñca	Se: nāhetukañcevananahetuñca
+Ce	Paṭṭh VI.4	-	771	naanāsavañceva naāsavavippayuttañca	Se: nāasavañcevanāasavavippayuttañca
+Ce	Paṭṭh VI.4	-	778	naāsavavippayuttañceva nano ca āsavaṃ	Se: nāasavavippayuttañcevananocāasavaṃ
+Ce	Paṭṭh VI.4	-	1093	pañca naabyākataṃ	Se: nābyākataṃ
+Ce	Paṭṭh VI.4	-	1209	satta saṅkhittaṃ naadukkhamasukhāya vedanāya sampayuttaṃ	Se: nādukkhamasukhāyavedanāyasampayuttaṃ
+Ce	Paṭṭh VI.4	-	1879	cha naanidassanasappaṭighaṃ	Se: nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.4	-	1898	cha naanidassanaappaṭighaṃ	Se: nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.4	-	2016	naaraṇañca naanidassanasappaṭighaṃ naaraṇañca	Se: nāraṇañca nānidassanasappaṭighaṃ nāraṇañca
+Ce	Paṭṭh VI.4	-	2020	naanidassanasappaṭigho naaraṇo	Se: nānidassanasappaṭigho nāraṇo
+Ce	Paṭṭh VI.4	+	206	nakusalaṃ	Se: omits
+Ce	Paṭṭh VI.4	+	216	nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naabyākato nahetu	Se: omits
+Ce	Paṭṭh VI.4	+	217	ca	Se: omits
+Ce	Paṭṭh VI.4	+	222	dhammā uppajjanti hetupaccayā nakusalaṃ nahetuñca	Se: omits
+Ce	Paṭṭh VI.4	+	223	naabyākataṃ	Se: omits
+Ce	Paṭṭh VI.4	+	231	nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naakusalo nahetu	Se: omits
+Ce	Paṭṭh VI.4	+	232	ca	Se: omits
+Ce	Paṭṭh VI.4	+	234	dhammā uppajjanti	Se: omits
+Ce	Paṭṭh VI.4	+	268	hetupaccayā	Se: omits
+Ce	Paṭṭh VI.4	+	269	naakusalaṃ	Se: omits
+Ce	Paṭṭh VI.4	+	279	nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca naakusalo nahetu ca naabyākato nahetu	Se: omits
+Ce	Paṭṭh VI.4	+	280	ca	Se: omits
+Ce	Paṭṭh VI.4	+	285	dhammā uppajjanti hetupaccayā naakusalaṃ nahetuñca	Se: omits
+Ce	Paṭṭh VI.4	+	286	naabyākataṃ	Se: omits
+Ce	Paṭṭh VI.4	+	297	nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naakusalo nahetu ca dhammā uppajjanti	Se: omits
+Ce	Paṭṭh VI.4	+	582	pañca	Se: nākusalaṃ nāhetukaṃ
+Ce	Paṭṭh VI.4	+	584	naakusalaṃ naahetukaṃ	Se: omits
+Ce	Paṭṭh VI.4	+	592	pañca	Se: nābyākataṃ nāhetukaṃ
+Ce	Paṭṭh VI.4	+	594	naabyākataṃ naahetukaṃ	Se: omits
+Ce	Paṭṭh VI.4	+	606	naabyākataṃ naahetukañca	Se: omits
+Ce	Paṭṭh VI.4	+	633	nakusalo	Se: nākusalo
+Ce	Paṭṭh VI.4	+	634	naahetuko	Se: nāhetuko
+Ce	Paṭṭh VI.4	+	661	naahetukañceva	Se: nāhetukañcevananahetuñca
+Ce	Paṭṭh VI.4	+	662	nanahetuñca	Se: omits
+Ce	Paṭṭh VI.4	+	770	naanāsavañceva	Se: nāasavañcevanāasavavippayuttañca
+Ce	Paṭṭh VI.4	+	771	naāsavavippayuttañca	Se: omits
+Ce	Paṭṭh VI.4	+	775	naāsavavippayuttañceva	Se: nāasavavippayuttañcevananocāasavaṃ
+Ce	Paṭṭh VI.4	+	778	nano ca āsavaṃ	Se: omits
+Ce	Paṭṭh VI.4	+	1092	pañca	Se: omits
+Ce	Paṭṭh VI.4	+	1093	naabyākataṃ	Se: nābyākataṃ
+Ce	Paṭṭh VI.4	+	1206	satta saṅkhittaṃ	Se: nādukkhamasukhāyavedanāyasampayuttaṃ
+Ce	Paṭṭh VI.4	+	1209	naadukkhamasukhāya vedanāya sampayuttaṃ	Se: omits
+Ce	Paṭṭh VI.4	+	1878	cha	Se: omits
+Ce	Paṭṭh VI.4	+	1879	naanidassanasappaṭighaṃ	Se: nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.4	+	1897	cha	Se: omits
+Ce	Paṭṭh VI.4	+	1898	naanidassanaappaṭighaṃ	Se: nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.4	+	2015	naanidassanasappaṭighaṃ	Se: omits
+Ce	Paṭṭh VI.4	+	2016	naaraṇañca	Se: omits
+Ce	Paṭṭh VI.4	+	2019	naanidassanasappaṭigho	Se: nānidassanasappaṭigho nāraṇo
+Ce	Paṭṭh VI.4	+	2020	naaraṇo	Se: omits
+Ce	Paṭṭh VI.5	-	11	nakusalo	Se: nakusalo nasukhāya vedanāya sampayutto ca nākusalo
+Ce	Paṭṭh VI.5	-	402	pañca naakusalaṃ naadukkhamasukhāya vedanāya sampayuttañca naabyākataṃ naadukkhamasukhāya vedanāya sampayuttañca	Se: nākusalaṃ nādukkhamasukhāyavedanāyasampayuttañca nābyākataṃ nādukkhamasukhāyavedanāyasampayuttañca
+Ce	Paṭṭh VI.5	-	502	pañca naabyākataṃ	Se: nābyākataṃ
+Ce	Paṭṭh VI.5	-	524	pañca naakusalaṃ	Se: nākusalaṃ
+Ce	Paṭṭh VI.5	-	1055	pañca naakusalaṃ	Se: nākusalaṃ
+Ce	Paṭṭh VI.5	-	1262	satta naadukkhamasukhāya vedanāya sampayuttaṃ	Se: nādukkhamasukhāyavedanāyasampayuttaṃ
+Ce	Paṭṭh VI.5	-	1788	cha naanidassanaappaṭighaṃ	Se: nānidassanāppaṭighaṃ
+Ce	Paṭṭh VI.5	-	2158	cha naanidassanasappaṭighaṃ	Se: nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.5	-	2168	cha naanidassanaappaṭighaṃ	Se: nānidassanāppaṭighaṃ
+Ce	Paṭṭh VI.5	-	2202	cha saṅkhittaṃ	Se: omits
+Ce	Paṭṭh VI.5	+	11	dhammaṃ paṭicca nakusalo	Se: dhammaṃ paṭicca nakusalo nasukhāya vedanāya sampayutto ca nākusalo
+Ce	Paṭṭh VI.5	+	402	naakusalaṃ naadukkhamasukhāya vedanāya sampayuttañca naabyākataṃ naadukkhamasukhāya vedanāya sampayuttañca	Se: omits
+Ce	Paṭṭh VI.5	+	501	pañca	Se: omits
+Ce	Paṭṭh VI.5	+	502	naabyākataṃ	Se: nābyākataṃ
+Ce	Paṭṭh VI.5	+	523	pañca	Se: omits
+Ce	Paṭṭh VI.5	+	524	naakusalaṃ	Se: nākusalaṃ
+Ce	Paṭṭh VI.5	+	1054	pañca	Se: omits
+Ce	Paṭṭh VI.5	+	1055	naakusalaṃ	Se: nākusalaṃ
+Ce	Paṭṭh VI.5	+	1259	satta	Se: nādukkhamasukhāyavedanāyasampayuttaṃ
+Ce	Paṭṭh VI.5	+	1262	naadukkhamasukhāya vedanāya sampayuttaṃ	Se: omits
+Ce	Paṭṭh VI.5	+	1787	cha	Se: omits
+Ce	Paṭṭh VI.5	+	1788	naanidassanaappaṭighaṃ	Se: nānidassanāppaṭighaṃ
+Ce	Paṭṭh VI.5	+	2157	cha	Se: omits
+Ce	Paṭṭh VI.5	+	2158	naanidassanasappaṭighaṃ	Se: nānidassanasappaṭighaṃ
+Ce	Paṭṭh VI.5	+	2167	cha	Se: omits
+Ce	Paṭṭh VI.5	+	2168	naanidassanaappaṭighaṃ	Se: nānidassanāppaṭighaṃ
+Ce	Paṭṭh VI.5	+	2201	cha	Se: omits
+Ce	Paṭṭh VI.5	+	2202	saṅkhittaṃ	Se: omits
+Ce	Paṭṭh VI.6	-	40	naadhipatiyā	Ms: naadhipatiyā tīṇi nakamme ekaṃ naāhāre naindriye najhāne namagge ekaṃ novigate
+Ce	Paṭṭh VI.6	-	43	naadhipatiyā tīṇi hetuārammaṇapaccayā nanahetu	Se: nādhipatiyā nava nahetu
+Ce	Paṭṭh VI.6	-	229	nahetuñceva naahetukañca	Se: nahetuñcevanāhetukañca
+Ce	Paṭṭh VI.6	-	551	nocittasampayuttaṃ	Ms: nacittasampayuttaṃ; Se: nacittasampayuttaṃ
+Ce	Paṭṭh VI.6	-	553	dhammaṃ paṭicca	Se: omits
+Ce	Paṭṭh VI.6	-	592	naupādādhammaṃ paṭicca	Se: naupādā dhammaṃ
+Ce	Paṭṭh VI.6	-	1030	cūḷantaradukānihetudukaṃ naappaccayaṃ	Se: cūḷantaradukanahetudukaṃ nāppaccayaṃ
+Ce	Paṭṭh VI.6	+	40	naadhipatiyā	Ms: naadhipatiyā tīṇi nakamme ekaṃ naāhāre naindriye najhāne namagge ekaṃ novigate; Se: nādhipatiyā
+Ce	Paṭṭh VI.6	+	43	tīṇi hetuārammaṇapaccayā nanahetu	Se: nava nahetu
+Ce	Paṭṭh VI.6	+	228	nahetuñceva	Se: nahetuñcevanāhetukañca
+Ce	Paṭṭh VI.6	+	229	naahetukañca	Se: omits
+Ce	Paṭṭh VI.6	+	551	nocittasampayuttaṃ	Ms: nacittasampayuttaṃ
+Ce	Paṭṭh VI.6	+	553	nocittasampayuttaṃ dhammaṃ paṭicca	Se: nacittasampayuttaṃ
+Ce	Paṭṭh VI.6	+	592	paṭicca	Se: omits
+Ce	Paṭṭh VI.6	+	1029	cūḷantaradukānihetudukaṃ	Se: cūḷantaradukanahetudukaṃ
+Ce	Paṭṭh VI.6	+	1030	naappaccayaṃ	Se: nāppaccayaṃ

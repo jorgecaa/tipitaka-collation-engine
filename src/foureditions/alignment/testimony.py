@@ -173,16 +173,17 @@ def _pieces(units: list, i: int, edicion: str):
         pb = C._bjt_page(u)
         if not pb:
             return []
-        end = C._until_the_next(units, i, C._bjt_page,
-                                    C.limit('bjt', _measure(units, i)))
+        tope = C.limit('bjt', _measure(units, i))
+        end = C._until_the_next(units, i, C._bjt_page, tope,
+                                skip_quarantine=C.BJT_WINDOW_SKIPS_QUARANTINE)
         if end is None:
             return []
-        for n in range(pb[1], end + 1, 2):
-            p = _bjt.page(pb[0], n)
+        for f, n in C._bjt_window(units, i, pb, end, tope):
+            p = _bjt.page(f, n)
             if p:
                 body = _bjt.clean('\n'.join(e.text for e in p.entries
                                               if e.is_body))
-                excluded.append((f'{pb[0]}:{n}', body, list(p.apparatus or ())))
+                excluded.append((f'{f}:{n}', body, list(p.apparatus or ())))
     elif edicion == 'se':
         ref = (u.get('se') or {}).get('ref') or ''
         r = _se.parse_ref(ref)

@@ -73,20 +73,8 @@ _IN_TWO = ('Thag', 'Ud')
 
 
 def _order(f):
-    """The files of a book in their reading order: an-3, an-3-2, an-3-3.
-
-    The number in the name says where the file starts —`an-3` the third
-    nipāta, `kn-jat-22-6` the sixth section of the Mahānipāta— and only sorts if it is
-    read AS A NUMBER: as text, `kn-jat-5` goes after `kn-jat-22` and the Jātaka
-    would be read backwards. The prefix is not a single word either since there is
-    Khuddaka (`kn-jat`), so it is split by the numeric tail and not by a
-    letter pattern.
-    """
-    parts = f.split('-')
-    nums = []
-    while parts and parts[-1].isdigit():
-        nums.insert(0, int(parts.pop()))
-    return ('-'.join(parts), tuple(nums))
+    """A file's sort key in reading order (`bjt.order_key`)."""
+    return bjt.order_key(f)
 
 
 def _sheets(prefix: str) -> list:

@@ -115,8 +115,11 @@ def test_variants_table_has_start_and_end():
 @pytest.mark.skipif(not (ROOT / 'build' / '05-engine' / '00-gate.tsv').is_file(),
                     reason='run `python -m tipitaka_collation_engine build` first')
 def test_trace_has_gate_windows_and_tables():
+    # the first five columns as traced since 2026-12-03; the sixth, `overlap_joined`, came
+    # with the gate that reads a witness with its divisions joined (2026-12-09), and the
+    # static table here was traced before it
     gate = (ROOT / 'build' / '05-engine' / '00-gate.tsv').read_text(encoding='utf-8').splitlines()
-    assert gate[0].split('\t') == ['edition', 'words', 'overlap', 'threshold', 'admitted']
+    assert gate[0].split('\t')[:5] == ['edition', 'words', 'overlap', 'threshold', 'admitted']
     assert len(gate) == 7
     windows = (ROOT / 'build' / '05-engine' / '02-windows.tsv').read_text(encoding='utf-8').splitlines()
     assert windows[0].split('\t')[:2] == ['witness', 'base_words']
@@ -420,6 +423,114 @@ def test_apadana_not_repeated_by_the_pts_is_referred():
     assert v and all('Ee' in x.referred for x in v)
 
 
+GATE_BASE = ('nakusalaṃ dhammaṃ paṭicca nakusalo dhammo uppajjati hetupaccayā nakammā '
+             'naabyākataṃ nahetuṃ nakāmaṃ narūpaṃ nasaññā naviññāṇaṃ nasankhāraṃ nakilesā '
+             'namaddā nasaddhā nayogā nadhātuā')
+#: the same text as the Paccanīya sections of the Paṭṭhāna print it: the negative apart
+GATE_DIVIDED = ('na kusalaṃ dhammaṃ paṭicca na kusalo dhammo uppajjati hetupaccayā na kammā '
+                'na abyākataṃ na hetuṃ na kāmaṃ na rūpaṃ na saññā na viññāṇaṃ na sankhāraṃ '
+                'na kilesā na maddā na saddhā na yogā na dhātuā')
+GATE_OTHER = 'tena samayena buddho bhagavā sāvatthiyaṃ viharati jetavane anāthapiṇḍikassa ārāme'
+
+
+def test_the_gate_reads_a_witness_with_its_divisions_joined(monkeypatch):
+    """A witness that prints apart what the base writes as one word is measured again with
+    the divisions joined (`GATE_AFTER_DIVISIONS`, Jorge, 2026-12-09: «Todas las ediciones»):
+    as printed it shares 0.25 of the base's vocabulary and stays out; joined, 1.0, and it
+    enters. Only the admission changes: what is collated is what the preparation yields,
+    so here nothing differs."""
+    from foureditions.alignment import collate
+    assert collate.GATE_AFTER_DIVISIONS
+    score, joined = collate.gate_score(GATE_BASE, GATE_DIVIDED)
+    assert score < collate.WITNESS_THRESHOLD <= joined
+    monkeypatch.setattr(collate, 'GATE_AFTER_DIVISIONS', False)
+    off = {}
+    collate.variantes({'vri': GATE_BASE, 'bjt': GATE_DIVIDED}, off)
+    assert (off.get('testigos descartados') or {}) == {'Ce': 0.25}
+    monkeypatch.setattr(collate, 'GATE_AFTER_DIVISIONS', True)
+    on = {}
+    assert not collate.variantes({'vri': GATE_BASE, 'bjt': GATE_DIVIDED}, on)
+    assert not on.get('testigos descartados')
+    assert on['Ce: admitida con sus divisiones unidas'] == [0.25, 1.0]
+
+
+def test_the_trace_gate_table_measures_as_the_gate_does():
+    """`00-gate.tsv` measures each witness as the gate does (`collate.gate_score`): the overlap
+    as printed and, where it falls short, with the divisions joined. A passage that is not
+    the unit stays out both ways."""
+    from tipitaka_collation_engine import trace
+    from foureditions.alignment import collate
+    rows = {r['edition']: r for r in trace.Tracer(
+        collate, {'vri': GATE_BASE, 'bjt': GATE_DIVIDED, 'se': GATE_OTHER}).gate_rows()}
+    assert (rows['bjt']['overlap'], rows['bjt']['overlap_joined'],
+            rows['bjt']['admitted']) == (0.25, 1.0, True)
+    assert rows['se']['overlap'] < collate.WITNESS_THRESHOLD and not rows['se']['admitted']
+    assert rows['vri'] == {**rows['vri'], 'overlap': 1.0, 'admitted': True, 'overlap_joined': None}
+
+
+def test_the_bjt_index_numbers_the_patthana_pages_by_ones():
+    """The seven files of the Paṭṭhāna number every page; the others, every other page (leaves).
+    `tree()` turns the index's position into a page with the step of its own file
+    (`bjt.step`): «7. Paccanīya tika paṭṭhāna», entry 5 of `ap-pat-4`, is on p. 1429, not 1449.
+    `following` gives the files of a book after one, in reading order."""
+    from foureditions.sources import bjt
+    assert bjt.step('ap-pat-4') == 1 and bjt.step('an-2') == 2
+    assert bjt.following('ap-pat-2') == ('ap-pat-2-47', 'ap-pat-2-83', 'ap-pat-3', 'ap-pat-4')
+    assert bjt.following('vp-prj-4') == ()
+    _name, _level, fich, page, entry = bjt.tree()['ap-pat-7']
+    assert (fich, page) == ('ap-pat-4', 1429)
+    assert bjt.page(fich, page).entries[entry].text.startswith('7. Paccanīya')
+    assert bjt.tree()['an-2-1-1'][3] == 96
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+@pytest.mark.lento
+def test_the_ce_window_crosses_into_the_following_files_of_its_book():
+    """Vin VIII.56 opens at `vp-pv-2:264` and ends in `vp-pv-14` (`BJT_WINDOW_CROSSES_FILES`,
+    2026-12-09): its window of Cᵉ follows on through `vp-pv-5`, every page under its own
+    citation, and `testimony` walks the same pages. Vin II.30, last of `vp-prj-4`, does not
+    cross: the row after it is in another book, which bounds nothing."""
+    from foureditions.alignment import collate, testimony
+    assert collate.BJT_WINDOW_CROSSES_FILES
+    units = collate._units()
+    i = collate.locate(units, 'Vin VIII.56')
+    assert collate._bjt_page(units[i]) == ('vp-pv-2', 264)
+    sheets = {}
+    collate.texts(units, i, {}, sheets=sheets)
+    pages = [r for r, _x in sheets['bjt']]
+    assert sorted({r.split(':')[0] for r in pages}) == ['vp-pv-14', 'vp-pv-2', 'vp-pv-5']
+    assert [c for c, _t, _n in testimony._pieces(units, i, 'bjt')] == pages
+    j = collate.locate(units, 'Vin II.30')
+    assert collate._bjt_page(units[j])[0] == 'vp-prj-4'
+    assert collate._bjt_page(units[j + 1])[:2] == ('vp-pct', 2)      # the Pācittiya, another book
+    sheets = {}
+    collate.texts(units, j, {}, sheets=sheets)
+    assert {r.split(':')[0] for r, _x in sheets['bjt']} == {'vp-prj-4'}
+
+
+def test_the_base_spelling_of_a_canonical_form_does_not_depend_on_the_hash_seed(monkeypatch):
+    """DN 27 (2026-12-09): the base prints `tesaṃyeva` six times and `tesaññeva` twice, and
+    Eᵉ `tesaṃ ñeva`. The word the set iteration met last won, and a set is walked in an
+    order that changes with `PYTHONHASHSEED`: the unit came out with 516 or 519 entries from
+    one run to the next. The most frequent spelling wins, the first read between equals, in
+    the Python and the compiled preparation alike."""
+    from foureditions.alignment import collate as C
+    assert C.FORMS_S_MOST_FREQUENT
+    forma = C.canonical_sandhi('taṇhā')
+    assert C.canonical_sandhi('tamhā') == forma                     # two words, one form
+    assert C._forms_by_canonical(['tamhā', 'taṇhā', 'taṇhā']) == {forma: 'taṇhā'}
+    assert C._forms_by_canonical(['taṇhā', 'tamhā']) == {forma: 'taṇhā'}   # equals: the first read
+    assert C._forms_by_canonical(['tamhā', 'taṇhā']) == {forma: 'tamhā'}
+    base = ' '.join(['ahosi', 'tesaññeva', 'sattānaṃ'] + ['ahosi', 'tesaṃyeva', 'sattānaṃ'] * 3)
+    wit = C._for_collation_words(C._with_origins(
+        ' '.join(['ahosi', 'tesaṃ', 'ñeva', 'sattānaṃ'] * 4), []))
+    for compilado in (True, False):
+        monkeypatch.setattr(C, 'PREP_IN_C', compilado)
+        out = str(C._join_divisions(base, wit, {})).split()
+        assert [w for w in out if w.startswith('tesa')] == ['tesaṃyeva'] * 4
+
+
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
 def test_unknown_says_absent_where_the_pts_lacks_the_unit():
@@ -429,6 +540,71 @@ def test_unknown_says_absent_where_the_pts_lacks_the_unit():
     entry = {'cotejados': ['Ce', 'Se']}
     assert 'Ee:absent' in unknown.with_unavailable('', {}, set(), entry, 'Tha-ap 555')
     assert 'Ee:unavailable' in unknown.with_unavailable('', {}, set(), entry, 'Tha-ap 552')
+
+
+def test_unknown_says_absent_where_the_bjt_lacks_the_unit(monkeypatch):
+    """`bjt:ausente` names Cᵉ as `pts:ausente` names Eᵉ (Jorge, 2026-12-09: «Sí, es lo
+    correcto»): the unit is absent, not unavailable; one of the same book that is not
+    flagged stays as it was, and the two flags together name both editions."""
+    from foureditions.apparatus import unknown
+    monkeypatch.setattr(unknown, '_absent_table',
+                        lambda: {'Mil 1': {'Ce'}, 'Tha-ap 562': {'Ce', 'Ee'}})
+    entry = {'cotejados': ['Ee', 'Se']}
+    assert 'Ce:absent' in unknown.with_unavailable('', {}, set(), entry, 'Mil 1')
+    assert 'Ce:unavailable' not in unknown.with_unavailable('', {}, set(), entry, 'Mil 1')
+    assert 'Ce:unavailable' in unknown.with_unavailable('', {}, set(), entry, 'Mil 2')
+    # neither edition collated there: the two flags name both, in the order of `ORDER`
+    assert unknown.with_unavailable('', {}, set(), {'cotejados': ['Se']},
+                                    'Tha-ap 562').split()[:2] == ['Ce:absent', 'Ee:absent']
+
+
+def test_unknown_says_absent_where_the_table_marks_ke_and_se(monkeypatch):
+    """`ke:ausente` and `se:ausente` name their editions as `pts:ausente` names Eᵉ (Jorge,
+    2026-12-09: «Sí, con comprobación previa»; the check is the test below). An edition the
+    row does not mark stays as it was."""
+    from foureditions.apparatus import unknown
+    monkeypatch.setattr(unknown, '_absent_table',
+                        lambda: {'Mil 1': {'Ce', 'Ke', 'Se'}, 'AN 4.1': {'Ke'}, 'Tha-ap 558': {'Ee', 'Se'}})
+    entry = {'cotejados': ['Ee']}
+    assert unknown.with_unavailable('', {}, set(), entry, 'Mil 1').split()[:3] \
+        == ['Ce:absent', 'Ke:absent', 'Se:absent']
+    ke = unknown.with_unavailable('', {}, set(), entry, 'AN 4.1').split()
+    assert 'Ke:absent' in ke and 'Ke:unavailable' not in ke and 'Se:unavailable' in ke
+    # neither edition collated there: the two flags name both
+    se = unknown.with_unavailable('', {}, set(), {'cotejados': ['Ce']}, 'Tha-ap 558').split()
+    assert 'Ee:absent' in se and 'Se:absent' in se and 'Se:unavailable' not in se
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'units' / 'tipitaka.json').is_file(),
+                    reason='needs the units table')
+def test_rows_marked_absent_do_not_locate_the_edition():
+    """A row cannot say of an edition both that it lacks the unit and where it prints it: the
+    card would print `absent` over a reading. Checked before Kᵉ and Sᵉ entered `ABSENT_FLAGS`
+    (2026-12-09): `ke:ausente` has no Cambodian locator in any of its 998 rows; `se:ausente`
+    names a Siamese page in nine —the Therāpadāna's (Se) Khu IX 290…— and no lines: nothing
+    of Sᵉ is read there."""
+    table = json.loads((ROOT / 'data' / 'units' / 'tipitaka.json').read_text(encoding='utf-8'))
+    for flag, edition, locator in (('ke:ausente', 'ke', ('file', 'lines')),
+                                   ('se:ausente', 'se', ('file', 'lines')),
+                                   ('bjt:ausente', 'bjt', ('page',)),
+                                   ('pts:ausente', 'pts', ('ref',))):
+        both = [u['id'] for u in table if flag in (u.get('flags') or ())
+                and any(k in (u.get(edition) or {}) for k in locator)]
+        assert not both, (flag, both[:5])
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'units' / 'tipitaka.json').is_file(),
+                    reason='needs the units table')
+def test_milinda_rows_say_the_bjt_lacks_them():
+    """The Sinhalese edition has no Milinda: its 248 rows carry `bjt:ausente`, and no row with
+    the flag has a BJT page. The Nettippakaraṇa and the Peṭakopadesa carry the same three flags
+    as Mil and are not marked: the BJT has them."""
+    table = json.loads((ROOT / 'data' / 'units' / 'tipitaka.json').read_text(encoding='utf-8'))
+    mil = [u for u in table if u.get('book') == 'Mil']
+    assert len(mil) == 248
+    assert all('bjt:ausente' in u['flags'] and not u.get('bjt') for u in mil)
+    assert not [u['id'] for u in table if 'bjt:ausente' in (u.get('flags') or ())
+                and (u.get('bjt') or {}).get('page') is not None]
 
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),

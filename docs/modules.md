@@ -75,7 +75,7 @@ origins and licences are in [sources.md](sources.md).
 | `sources/se.py` | Thai line layout: `page number:`, `---` page separators and `footnote:` markers | `se.file` + `se.lines` | a different page marker or line numbering shifts the unit and its page citations |
 | `sources/ke.py` | the same Thai-style layout in the local Khmer copy, plus `ke-volumes.json`, `ke-headers.json` and `ke-page-basis.json` | `ke.file` + `ke.lines` | wrong sidecar maps place the page boundary on another line; the text still builds |
 | `sources/pts.py`, `sources/gretil.py` | the GRETIL ZIP (`2_pali.zip`), its HTML page tables per volume, and the correction layer in `editorial/pts/` | `pts.ref` (printed page) | different GRETIL markup or page tables break page lookup; correction keys are `volumen`/`pagina` |
-| `sources/bjt.py` | Buddha Jayanti JSON; the leaf page is computed as `first_page + 2*i` | `bjt.file` + `bjt.page` | a different JSON schema or page convention shifts every leaf page and the window |
+| `sources/bjt.py` | Buddha Jayanti JSON; the leaf page is computed as `first_page + step*i`, by twos everywhere and by ones in the seven Paṭṭhāna files (`bjt.step`) | `bjt.file` + `bjt.page` | a different JSON schema or page convention shifts every leaf page and the window |
 | `sources/ms.py` | SuttaCentral `root/` and `html/` pairing; segment exclusions are applied | `sc.id` | a different bilara layout breaks the link; excluded segments would enter the witness |
 
 ## Call order

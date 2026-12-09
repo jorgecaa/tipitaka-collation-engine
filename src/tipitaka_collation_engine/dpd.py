@@ -21,8 +21,7 @@ def _candidates(home: Path) -> list[Path]:
         configured = resource_path('dpd')
         if configured:
             out.append(Path(configured))
-    return out + [Path('/dev/shm/dpd.db'), home / 'data' / 'dpd' / 'dpd.db',
-                  home.parent / 'dpd-db' / 'dpd.db']
+    return out + [Path('/dev/shm/dpd.db'), home / 'data' / 'dpd' / 'dpd.db']
 
 
 def _problem(path: Path) -> tuple[str, str]:

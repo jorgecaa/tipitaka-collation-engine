@@ -17,7 +17,7 @@ the others with a hyphen.
     parisuddhakāyakammataṃ / parisuddhakāyakammantaṃ → -kammantaṃ
 
 **Where the words come from.** From the DPD's compound decomposition
-(`../dpd-db/dpd.db`, read only), which `errata/` already uses and which the fingerprint of
+(`data/dpd/dpd.db`, read only), which the fingerprint of
 `colacionada` counts as a dependency. Only the entries whose grammar
 says `comp` are used: the DPD's other constructions are morphological analyses
 (`abhi + saṃ + khā + si`), not compound members, and cutting by them would be
@@ -124,14 +124,25 @@ class Lexicon:
         self._segments = {}
 
 
-#: The DPD's path: the in-memory copy if there is one, and if not the neighbour's. Same
-#: as `errata/morfologia.py`; `FOUREDITIONS_DPD` rules if set.
+#: The DPD's path: the in-memory copy if there is one, and if not the project's own
+#: (`data/dpd/dpd.db`). Nothing here looks outside the project (Jorge, 2026-12-09: «por
+#: diseño, no debería llamar a algún repositorio externo»; «DPD ahora vive aquí»): until
+#: that day the second route was the neighbouring `dpd-db` repository. `FOUREDITIONS_DPD`
+#: rules if set.
 def _dpd_routes() -> tuple:
     puesta = os.environ.get('FOUREDITIONS_DPD')
     if puesta:
         return (puesta,)
     root = workspace_root()
-    return ('/dev/shm/dpd.db', resource_path('dpd', os.path.join(os.path.dirname(root), 'dpd-db', 'dpd.db')))
+    return ('/dev/shm/dpd.db', resource_path('dpd', os.path.join(root, 'data', 'dpd', 'dpd.db')))
+
+
+def dpd_path() -> str:
+    """The DPD the lexicon opens —the first of `_dpd_routes` that exists and is not empty—,
+    or the last of them when there is none: a path to name, not a file to open. The
+    fingerprint of `colacionada` and `criterion_b` read it here, not on their own."""
+    routes = _dpd_routes()
+    return next((p for p in routes if os.path.isfile(p) and os.path.getsize(p)), routes[-1])
 
 
 class DpdLexicon(Lexicon):

@@ -738,8 +738,8 @@
    "lines": "8-684"
   },
   "bjt": {
-   "file": "vp-prj-2-3",
-   "page": 254
+   "file": "vp-prj-3",
+   "page": 256
   },
   "sc": {
    "id": "pli-tv-bu-vb-pj4",
@@ -757,7 +757,8 @@
    "ke:parcial",
    "ke:pagina-inferida",
    "ke:tramos-unidos",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:corregida"
   ]
  },
  {
@@ -8166,8 +8167,8 @@
    "lines": "7316-7419"
   },
   "bjt": {
-   "file": "vp-pct-1-1-5",
-   "page": 462
+   "file": "vp-pct-1-2",
+   "page": 464
   },
   "sc": {
    "id": "pli-tv-bu-vb-pc92",
@@ -8185,7 +8186,8 @@
    "ke:parcial",
    "ke:pagina-inferida",
    "enlace:revisado",
-   "ke:no-confirma"
+   "ke:no-confirma",
+   "bjt:corregida"
   ]
  },
  {
@@ -112501,15 +112503,22 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:parcial",
    "ke:pagina-inferida",
-   "ke:no-confirma"
-  ]
+   "ke:no-confirma",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 5. 1.",
+   "file": "sn-4",
+   "page": 62
+  }
  },
  {
   "id": "SN 35.35",
@@ -112536,12 +112545,19 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
-   "pts-numbering-divergent"
-  ]
+   "pts-numbering-divergent",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 5. 10.",
+   "file": "sn-4",
+   "page": 64
+  }
  },
  {
   "id": "SN 35.36",
@@ -112568,15 +112584,22 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:parcial",
    "ke:pagina-inferida",
-   "enlace:corregido"
-  ]
+   "enlace:corregido",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 1.",
+   "file": "sn-4",
+   "page": 68
+  }
  },
  {
   "id": "SN 35.37",
@@ -112603,14 +112626,21 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:parcial",
-   "enlace:corregido"
-  ]
+   "enlace:corregido",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 2.",
+   "file": "sn-4",
+   "page": 70
+  }
  },
  {
   "id": "SN 35.38",
@@ -112637,12 +112667,19 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
-   "pts-numbering-divergent"
-  ]
+   "pts-numbering-divergent",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 3.",
+   "file": "sn-4",
+   "page": 70
+  }
  },
  {
   "id": "SN 35.39",
@@ -112663,15 +112700,22 @@
   },
   "sources": [
    "se",
-   "pts"
+   "pts",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:ausente",
    "se:solape",
-   "quarantine"
-  ]
+   "quarantine",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 4.",
+   "file": "sn-4",
+   "page": 72
+  }
  },
  {
   "id": "SN 35.40",
@@ -112698,15 +112742,22 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:parcial",
    "se:solape",
-   "quarantine"
-  ]
+   "quarantine",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 5.",
+   "file": "sn-4",
+   "page": 72
+  }
  },
  {
   "id": "SN 35.41",
@@ -112733,7 +112784,8 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
@@ -112741,8 +112793,14 @@
    "ke:parcial",
    "se:solape",
    "ke:no-confirma",
-   "quarantine"
-  ]
+   "quarantine",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 6.",
+   "file": "sn-4",
+   "page": 72
+  }
  },
  {
   "id": "SN 35.42",
@@ -112769,12 +112827,19 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
-   "pts-numbering-divergent"
-  ]
+   "pts-numbering-divergent",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 7.",
+   "file": "sn-4",
+   "page": 74
+  }
  },
  {
   "id": "SN 35.43",
@@ -112868,14 +112933,21 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:parcial",
-   "enlace:corregido"
-  ]
+   "enlace:corregido",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 9.",
+   "file": "sn-4",
+   "page": 76
+  }
  },
  {
   "id": "SN 35.45",
@@ -112902,13 +112974,20 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
-   "enlace:corregido"
-  ]
+   "enlace:corregido",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 6. 10.",
+   "file": "sn-4",
+   "page": 78
+  }
  },
  {
   "id": "SN 35.46",
@@ -112942,15 +113021,22 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:parcial",
    "ke:pagina-inferida",
-   "enlace:corregido"
-  ]
+   "enlace:corregido",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 7. 1.",
+   "file": "sn-4",
+   "page": 80
+  }
  },
  {
   "id": "SN 35.47",
@@ -112984,13 +113070,20 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
-   "ke:parcial"
-  ]
+   "ke:parcial",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 7. 2.",
+   "file": "sn-4",
+   "page": 82
+  }
  },
  {
   "id": "SN 35.48",
@@ -113017,14 +113110,21 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:parcial",
-   "enlace:corregido"
-  ]
+   "enlace:corregido",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 7. 3.",
+   "file": "sn-4",
+   "page": 86
+  }
  },
  {
   "id": "SN 35.49",
@@ -113045,15 +113145,22 @@
   },
   "sources": [
    "se",
-   "pts"
+   "pts",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:ausente",
    "se:solape",
-   "quarantine"
-  ]
+   "quarantine",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 7. 4.",
+   "file": "sn-4",
+   "page": 86
+  }
  },
  {
   "id": "SN 35.50",
@@ -113074,15 +113181,22 @@
   },
   "sources": [
    "se",
-   "pts"
+   "pts",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:ausente",
    "se:solape",
-   "quarantine"
-  ]
+   "quarantine",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 7. 5.",
+   "file": "sn-4",
+   "page": 88
+  }
  },
  {
   "id": "SN 35.51",
@@ -113110,13 +113224,20 @@
   ],
   "sources": [
    "se",
-   "pts"
+   "pts",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
-   "ke:ausente"
-  ]
+   "ke:ausente",
+   "bjt:de-la-gemela"
+  ],
+  "bjt": {
+   "id": "sn 4. 1. 7. 6.",
+   "file": "sn-4",
+   "page": 88
+  }
  },
  {
   "id": "SN 35.52",
@@ -127755,8 +127876,14 @@
    "ke"
   ],
   "flags": [
-   "se:relocalizada"
-  ]
+   "se:relocalizada",
+   "bjt:dentro-de-otro-sutta"
+  ],
+  "bjt": {
+   "id": "sn 4. 3. 3. 4.",
+   "file": "sn-4-2",
+   "page": 466
+  }
  },
  {
   "id": "SN 37.29",
@@ -129969,9 +130096,9 @@
    "lines": "3027-3051"
   },
   "bjt": {
-   "id": "sn 4. 6. 1. 11.",
+   "id": "sn 4. 6. 1. 18-25.",
    "file": "sn-4-2",
-   "page": 502
+   "page": 518
   },
   "sc": {
    "id": "sn40.11",
@@ -129987,6 +130114,9 @@
    "se",
    "pts",
    "ke"
+  ],
+  "flags": [
+   "bjt:corregida"
   ]
  },
  {
@@ -132413,9 +132543,9 @@
    "lines": "6468-6474"
   },
   "bjt": {
-   "id": "sn 4. 9. 2. 2.",
+   "id": "sn 4. 9. 2. 46-101.",
    "file": "sn-4-8",
-   "page": 640
+   "page": 656
   },
   "sc": {
    "id": "sn43.13",
@@ -132431,6 +132561,9 @@
    "se",
    "pts",
    "ke"
+  ],
+  "flags": [
+   "bjt:corregida"
   ]
  },
  {
@@ -132475,9 +132608,9 @@
    "lines": "6475-6591"
   },
   "bjt": {
-   "id": "sn 4. 9. 2. 3.",
+   "id": "sn 4. 9. 2. 102-157.",
    "file": "sn-4-8",
-   "page": 640
+   "page": 656
   },
   "sc": {
    "id": "sn43.14",
@@ -132496,7 +132629,8 @@
   ],
   "flags": [
    "ke:parcial",
-   "ke:tramos-unidos"
+   "ke:tramos-unidos",
+   "bjt:corregida"
   ]
  },
  {
@@ -132524,14 +132658,21 @@
   "sources": [
    "se",
    "pts",
-   "ke"
+   "ke",
+   "bjt"
   ],
   "flags": [
    "se-numbering-divergent",
    "pts-numbering-divergent",
    "ke:parcial",
-   "enlace:corregido"
-  ]
+   "enlace:corregido",
+   "bjt:corregida"
+  ],
+  "bjt": {
+   "id": "sn 4. 9. 2. 1782-1837.",
+   "file": "sn-4-8",
+   "page": 664
+  }
  },
  {
   "id": "SN 43.44",
@@ -137258,9 +137399,9 @@
    "lines": "1324-1343"
   },
   "bjt": {
-   "id": "sn 5. 1. 9. 1.",
+   "id": "sn 5. 1. 8. 8.",
    "file": "sn-5",
-   "page": 74
+   "page": 68
   },
   "sc": {
    "id": "sn45.84",
@@ -137287,7 +137428,8 @@
   "flags": [
    "name-differs",
    "ke:parcial",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -137332,9 +137474,9 @@
    "lines": "1344-1350;1356-1356"
   },
   "bjt": {
-   "id": "sn 5. 1. 9. 2.",
+   "id": "sn 5. 1. 8. 9.",
    "file": "sn-5",
-   "page": 74
+   "page": 70
   },
   "sc": {
    "id": "sn45.85-89",
@@ -137355,7 +137497,8 @@
    "se:5-units-folded",
    "pts:5-units-folded",
    "ke:parcial",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -137400,9 +137543,9 @@
    "lines": "1357-1384"
   },
   "bjt": {
-   "id": "sn 5. 1. 9. 3.",
+   "id": "sn 5. 1. 8. 14.",
    "file": "sn-5",
-   "page": 74
+   "page": 72
   },
   "sc": {
    "id": "sn45.90",
@@ -137422,7 +137565,8 @@
   "flags": [
    "name-differs",
    "ke:parcial",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -143294,8 +143438,14 @@
    "ke"
   ],
   "flags": [
-   "ke:parcial"
-  ]
+   "ke:parcial",
+   "bjt:dentro-de-otro-sutta"
+  ],
+  "bjt": {
+   "id": "sn 5. 2. 4. 5.",
+   "file": "sn-5-2",
+   "page": 188
+  }
  },
  {
   "id": "SN 46.37",
@@ -174821,9 +174971,9 @@
    "lines": "1217-1259"
   },
   "bjt": {
-   "id": "an 1. 15.",
+   "id": "an 1. 15. 11.",
    "file": "an-1",
-   "page": 54
+   "page": 56
   },
   "sc": {
    "id": "an1.278-286",
@@ -174842,7 +174992,8 @@
   ],
   "flags": [
    "name-differs",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -174887,9 +175038,9 @@
    "lines": "1260-1265;1272-1325"
   },
   "bjt": {
-   "id": "an 1. 15.",
+   "id": "an 1. 15. 20.",
    "file": "an-1",
-   "page": 54
+   "page": 58
   },
   "sc": {
    "id": "an1.287-295",
@@ -174908,7 +175059,8 @@
   ],
   "flags": [
    "name-differs",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -177666,7 +177818,8 @@
   },
   "bjt": {
    "id": "an 2. 17. 2",
-   "file": "an-2"
+   "file": "an-2",
+   "page": 192
   },
   "sc": {
    "id": "an2.280-309",
@@ -177683,7 +177836,8 @@
    "ke"
   ],
   "flags": [
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:pagina-añadida"
   ]
  },
  {
@@ -177745,7 +177899,8 @@
   },
   "bjt": {
    "id": "an 2. 17. 3",
-   "file": "an-2"
+   "file": "an-2",
+   "page": 194
   },
   "sc": {
    "id": "an2.310-479",
@@ -177762,7 +177917,8 @@
   ],
   "flags": [
    "ke:ausente",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:pagina-añadida"
   ]
  },
  {
@@ -180383,9 +180539,9 @@
    "lines": "2032-2088"
   },
   "bjt": {
-   "id": "an 3. 1. 3. 2.",
+   "id": "an 3. 1. 4. 7.",
    "file": "an-3",
-   "page": 226
+   "page": 260
   },
   "sc": {
    "id": "an3.37",
@@ -180411,7 +180567,8 @@
   ],
   "flags": [
    "ke:parcial",
-   "ke:no-confirma"
+   "ke:no-confirma",
+   "bjt:corregida"
   ]
  },
  {
@@ -189895,9 +190052,9 @@
    "lines": "407-547"
   },
   "bjt": {
-   "id": "an 4. 1. 1. 1.",
+   "id": "an 4. 1. 1. 10.",
    "file": "an-4",
-   "page": 2
+   "page": 20
   },
   "sc": {
    "id": "an4.10",
@@ -189924,7 +190081,8 @@
   "flags": [
    "name-differs",
    "ke:parcial",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -197660,9 +197818,9 @@
    "lines": "5733-5745"
   },
   "bjt": {
-   "id": "an 4. 3. 1. 5.",
+   "id": "an 4. 3. 2. 10.",
    "file": "an-4-3",
-   "page": 206
+   "page": 234
   },
   "sc": {
    "id": "an4.120",
@@ -197678,6 +197836,9 @@
    "se",
    "pts",
    "ke"
+  ],
+  "flags": [
+   "bjt:corregida"
   ]
  },
  {
@@ -199770,9 +199931,9 @@
    "lines": "4731-4747"
   },
   "bjt": {
-   "id": "an 4. 3. 4. 5.",
+   "id": "an 4. 3. 5. 10.",
    "file": "an-4-3",
-   "page": 262
+   "page": 272
   },
   "sc": {
    "id": "an4.150",
@@ -199789,7 +199950,8 @@
    "pts"
   ],
   "flags": [
-   "ke:ausente"
+   "ke:ausente",
+   "bjt:corregida"
   ]
  },
  {
@@ -208507,9 +208669,9 @@
    "lines": "8628-8635"
   },
   "bjt": {
-   "id": "an 4. 6. 9.",
+   "id": "an 4. 8. 4.",
    "file": "an-4-5",
-   "page": 482
+   "page": 496
   },
   "sc": {
    "id": "an4.277-303",
@@ -208528,7 +208690,8 @@
   "flags": [
    "se:2-units-folded",
    "pts:9-units-folded",
-   "ke:ausente"
+   "ke:ausente",
+   "bjt:corregida"
   ]
  },
  {
@@ -210184,9 +210347,9 @@
    "lines": "559-691"
   },
   "bjt": {
-   "id": "an 5. 1. 1. 8.",
+   "id": "an 5. 1. 3. 3.",
    "file": "an-5",
-   "page": 10
+   "page": 28
   },
   "sc": {
    "id": "an5.23",
@@ -210209,6 +210372,9 @@
    "se",
    "pts",
    "ke"
+  ],
+  "flags": [
+   "bjt:corregida"
   ]
  },
  {
@@ -235835,9 +236001,9 @@
    "lines": "6484-6536"
   },
   "bjt": {
-   "id": "an 6. 2. 5. 10.",
+   "id": "an 6. 3. 2. 4.",
    "file": "an-6-2",
-   "page": 256
+   "page": 270
   },
   "sc": {
    "id": "an6.120-139",
@@ -235856,7 +236022,8 @@
   ],
   "flags": [
    "se:2-units-folded",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -243559,9 +243726,9 @@
    "lines": "659-783"
   },
   "bjt": {
-   "id": "an 8. 1. 1. 1.",
+   "id": "an 8. 1. 1. 10.",
    "file": "an-8",
-   "page": 2
+   "page": 34
   },
   "sc": {
    "id": "an8.10",
@@ -243587,7 +243754,8 @@
   ],
   "flags": [
    "name-differs",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -245132,9 +245300,9 @@
    "lines": "3016-3019"
   },
   "bjt": {
-   "id": "an 8. 1. 2. 7.",
+   "id": "an 8. 1. 4. 2.",
    "file": "an-8",
-   "page": 80
+   "page": 150
   },
   "sc": {
    "id": "an8.32",
@@ -245153,7 +245321,8 @@
   ],
   "flags": [
    "ke:pagina-inferida",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -250228,9 +250397,9 @@
    "lines": "805-825"
   },
   "bjt": {
-   "id": "an 9. 1. 1. 1.",
+   "id": "an 9. 1. 1. 10.",
    "file": "an-9",
-   "page": 366
+   "page": 400
   },
   "sc": {
    "id": "an9.10",
@@ -250249,7 +250418,8 @@
   ],
   "flags": [
    "name-differs",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -251474,9 +251644,9 @@
    "lines": "2027-2079"
   },
   "bjt": {
-   "id": "an 9. 1. 2. 3.",
+   "id": "an 9. 1. 3. 8.",
    "file": "an-9",
-   "page": 416
+   "page": 460
   },
   "sc": {
    "id": "an9.28",
@@ -251492,6 +251662,9 @@
    "se",
    "pts",
    "ke"
+  ],
+  "flags": [
+   "bjt:corregida"
   ]
  },
  {
@@ -253929,9 +254102,9 @@
    "lines": "4084-4100"
   },
   "bjt": {
-   "id": "an 9. 1. 5. 8.",
+   "id": "an 9. 2. 2. 2.",
    "file": "an-9",
-   "page": 544
+   "page": 552
   },
   "sc": {
    "id": "an9.64",
@@ -253947,6 +254120,9 @@
    "se",
    "pts",
    "ke"
+  ],
+  "flags": [
+   "bjt:corregida"
   ]
  },
  {
@@ -255828,9 +256004,9 @@
    "lines": "506-584"
   },
   "bjt": {
-   "id": "an 10. 1. 1. 1.",
+   "id": "an 10. 1. 1. 10.",
    "file": "an-10",
-   "page": 2
+   "page": 24
   },
   "sc": {
    "id": "an10.10",
@@ -255849,7 +256025,8 @@
   ],
   "flags": [
    "name-differs",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -266763,9 +266940,8 @@
    "lines": "2381-2590"
   },
   "bjt": {
-   "id": "an 10. 3. 5. 8.",
-   "file": "an-10-3",
-   "page": 450
+   "file": "an-10-4",
+   "page": 490
   },
   "sc": {
    "id": "an10.177",
@@ -266784,7 +266960,8 @@
   ],
   "flags": [
    "name-differs",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -266953,9 +267130,9 @@
    "lines": "2620-2632"
   },
   "bjt": {
-   "id": "an 10. 4. 1. 1.",
+   "id": "an 10. 4. 3. 3.",
    "file": "an-10-4",
-   "page": 452
+   "page": 502
   },
   "sc": {
    "id": "an10.180",
@@ -266973,7 +267150,8 @@
    "se"
   ],
   "flags": [
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:corregida"
   ]
  },
  {
@@ -267587,9 +267765,9 @@
    "lines": "2735-2745"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 9.",
+   "id": "an 10. 4. 4. 2.",
    "file": "an-10-4",
-   "page": 478
+   "page": 508
   },
   "sc": {
    "id": "an10.190",
@@ -267610,7 +267788,8 @@
    "name-differs",
    "se:relocalizada",
    "ke:parcial",
-   "ke:pagina-inferida"
+   "ke:pagina-inferida",
+   "bjt:corregida"
   ]
  },
  {
@@ -267655,9 +267834,9 @@
    "lines": "2746-2752"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 10.",
+   "id": "an 10. 4. 4. 3.",
    "file": "an-10-4",
-   "page": 480
+   "page": 508
   },
   "sc": {
    "id": "an10.191",
@@ -267676,7 +267855,8 @@
   ],
   "flags": [
    "name-differs",
-   "se:relocalizada"
+   "se:relocalizada",
+   "bjt:corregida"
   ]
  },
  {
@@ -267721,9 +267901,9 @@
    "lines": "2753-2765"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 11.",
+   "id": "an 10. 4. 4. 4.",
    "file": "an-10-4",
-   "page": 490
+   "page": 510
   },
   "sc": {
    "id": "an10.192",
@@ -267743,7 +267923,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -268196,9 +268377,9 @@
    "lines": "2836-2890"
   },
   "bjt": {
-   "id": "an 10. 4. 3. 7.",
+   "id": "an 10. 4. 5. 1.",
    "file": "an-10-4",
-   "page": 504
+   "page": 516
   },
   "sc": {
    "id": "an10.199-210",
@@ -268217,7 +268398,8 @@
   "flags": [
    "name-differs",
    "ke:pagina-inferida",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -269924,9 +270106,9 @@
    "lines": "4685-4758"
   },
   "bjt": {
-   "id": "an 11. 1. 1.",
+   "id": "an 11. 1. 10.",
    "file": "an-11",
-   "page": 584
+   "page": 614
   },
   "sc": {
    "id": "an11.10",
@@ -269952,7 +270134,8 @@
   ],
   "flags": [
    "name-differs",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -335881,10 +336064,14 @@
   ],
   "flags": [
    "ke:parcial",
-   "bjt:ausente",
    "thap:revisada",
-   "ke:no-confirma"
-  ]
+   "ke:no-confirma",
+   "bjt:hallado"
+  ],
+  "bjt": {
+   "file": "kn-ap-1-5",
+   "page": 238
+  }
  },
  {
   "id": "Tha-ap 101",
@@ -418225,7 +418412,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418258,7 +418446,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418291,7 +418480,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418324,7 +418514,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418357,7 +418548,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418390,7 +418582,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418423,7 +418616,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418456,7 +418650,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418489,7 +418684,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418522,7 +418718,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418555,7 +418752,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418588,7 +418786,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418621,7 +418820,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418654,7 +418854,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418687,7 +418888,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418720,7 +418922,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418753,7 +418956,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418786,7 +418990,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418819,7 +419024,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418852,7 +419058,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418885,7 +419092,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418918,7 +419126,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418951,7 +419160,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -418984,7 +419194,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419017,7 +419228,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419050,7 +419262,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419083,7 +419296,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419116,7 +419330,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419149,7 +419364,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419182,7 +419398,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419215,7 +419432,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419248,7 +419466,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419281,7 +419500,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419314,7 +419534,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419347,7 +419568,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419380,7 +419602,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419413,7 +419636,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419446,7 +419670,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419479,7 +419704,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419512,7 +419738,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419545,7 +419772,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419578,7 +419806,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419611,7 +419840,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419644,7 +419874,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419677,7 +419908,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419710,7 +419942,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419743,7 +419976,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419776,7 +420010,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419809,7 +420044,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419842,7 +420078,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419875,7 +420112,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419908,7 +420146,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419941,7 +420180,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -419974,7 +420214,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420007,7 +420248,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420040,7 +420282,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420073,7 +420316,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420106,7 +420350,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420139,7 +420384,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420172,7 +420418,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420205,7 +420452,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420238,7 +420486,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420271,7 +420520,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420304,7 +420554,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420337,7 +420588,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420370,7 +420622,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420403,7 +420656,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420436,7 +420690,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420469,7 +420724,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420502,7 +420758,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420535,7 +420792,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420568,7 +420826,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420601,7 +420860,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420634,7 +420894,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420667,7 +420928,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420700,7 +420962,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420733,7 +420996,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420766,7 +421030,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420799,7 +421064,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420832,7 +421098,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420865,7 +421132,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420898,7 +421166,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420931,7 +421200,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420964,7 +421234,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -420997,7 +421268,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421030,7 +421302,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421063,7 +421336,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421096,7 +421370,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421129,7 +421404,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421162,7 +421438,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421195,7 +421472,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421228,7 +421506,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421261,7 +421540,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421294,7 +421574,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421327,7 +421608,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421360,7 +421642,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421393,7 +421676,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421426,7 +421710,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421459,7 +421744,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421492,7 +421778,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421525,7 +421812,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421558,7 +421846,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421591,7 +421880,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421624,7 +421914,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421657,7 +421948,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421690,7 +421982,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421723,7 +422016,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421756,7 +422050,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421789,7 +422084,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421822,7 +422118,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421855,7 +422152,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421888,7 +422186,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421921,7 +422220,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421954,7 +422254,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -421987,7 +422288,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422020,7 +422322,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422053,7 +422356,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422086,7 +422390,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422119,7 +422424,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422152,7 +422458,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422185,7 +422492,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422218,7 +422526,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422251,7 +422560,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422284,7 +422594,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422317,7 +422628,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422350,7 +422662,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422383,7 +422696,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422416,7 +422730,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422449,7 +422764,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422482,7 +422798,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422515,7 +422832,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422548,7 +422866,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422581,7 +422900,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422614,7 +422934,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422647,7 +422968,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422680,7 +423002,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422713,7 +423036,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422746,7 +423070,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422779,7 +423104,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422812,7 +423138,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422845,7 +423172,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422878,7 +423206,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422911,7 +423240,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422944,7 +423274,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -422977,7 +423308,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423010,7 +423342,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423043,7 +423376,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423076,7 +423410,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423109,7 +423444,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423142,7 +423478,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423175,7 +423512,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423208,7 +423546,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423241,7 +423580,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423274,7 +423614,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423307,7 +423648,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423340,7 +423682,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423373,7 +423716,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423406,7 +423750,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423439,7 +423784,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423472,7 +423818,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423505,7 +423852,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423538,7 +423886,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423571,7 +423920,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423604,7 +423954,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423637,7 +423988,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423670,7 +424022,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423703,7 +424056,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423736,7 +424090,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423769,7 +424124,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423802,7 +424158,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423835,7 +424192,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423868,7 +424226,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423901,7 +424260,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423934,7 +424294,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -423967,7 +424328,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424000,7 +424362,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424033,7 +424396,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424066,7 +424430,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424099,7 +424464,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424132,7 +424498,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424165,7 +424532,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424198,7 +424566,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424231,7 +424600,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424264,7 +424634,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424297,7 +424668,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424330,7 +424702,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424363,7 +424736,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424396,7 +424770,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424429,7 +424804,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424462,7 +424838,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424495,7 +424872,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424528,7 +424906,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424561,7 +424940,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424594,7 +424974,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424627,7 +425008,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424660,7 +425042,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424693,7 +425076,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424726,7 +425110,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424759,7 +425144,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424792,7 +425178,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424825,7 +425212,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424858,7 +425246,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424891,7 +425280,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424924,7 +425314,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424957,7 +425348,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -424990,7 +425382,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425023,7 +425416,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425056,7 +425450,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425089,7 +425484,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425122,7 +425518,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425155,7 +425552,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425188,7 +425586,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425221,7 +425620,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425254,7 +425654,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425287,7 +425688,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425320,7 +425722,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425353,7 +425756,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425386,7 +425790,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425419,7 +425824,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425452,7 +425858,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425485,7 +425892,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425518,7 +425926,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425551,7 +425960,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425584,7 +425994,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425617,7 +426028,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425650,7 +426062,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425683,7 +426096,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425716,7 +426130,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425749,7 +426164,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425782,7 +426198,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425815,7 +426232,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425848,7 +426266,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425881,7 +426300,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425914,7 +426334,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425947,7 +426368,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -425980,7 +426402,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426013,7 +426436,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426046,7 +426470,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426079,7 +426504,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426112,7 +426538,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426145,7 +426572,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426178,7 +426606,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426211,7 +426640,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426244,7 +426674,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426277,7 +426708,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426310,7 +426742,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426343,7 +426776,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -426376,7 +426810,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:ausente"
   ]
  },
  {
@@ -436705,8 +437140,8 @@
    "lines": "8-323"
   },
   "bjt": {
-   "file": "ap-yam-3",
-   "page": 412
+   "file": "ap-yam-4",
+   "page": 414
   },
   "sc": {
    "id": "ya4.1.1",
@@ -436723,7 +437158,8 @@
    "ke:parcial",
    "ke:pagina-inferida",
    "enlace:revisado",
-   "ke:no-confirma"
+   "ke:no-confirma",
+   "bjt:corregida"
   ]
  },
  {
@@ -437295,8 +437731,8 @@
    "lines": "6-10495"
   },
   "bjt": {
-   "file": "ap-pat-1-12",
-   "page": 741
+   "file": "ap-pat-2",
+   "page": 742
   },
   "sc": {
    "id": "patthana2.1",
@@ -437310,7 +437746,8 @@
   ],
   "flags": [
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:corregida"
   ]
  },
  {
@@ -437430,8 +437867,8 @@
    "lines": "9378-15828"
   },
   "bjt": {
-   "file": "ap-pat-3",
-   "page": 1311
+   "file": "ap-pat-4",
+   "page": 1312
   },
   "sc": {
    "id": "patthana3.14",
@@ -437445,7 +437882,8 @@
   ],
   "flags": [
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "bjt:corregida"
   ]
  },
  {

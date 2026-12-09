@@ -1,0 +1,331 @@
+editions	unit	change	position	lemma	witness	claim
+Ee	Dhs I.6	-	15	ganthaniyameva oghaniyameva yoganiyameva	Ce	{'lectura': 'ganthanīyameva oghanīyameva yoganīyameva'}
+Ee	Dhs I.6	-	50	neva ācayagāmi na apacayagāmimeva	Se	{'silencio': 'om.'}
+Ee	Dhs I.6	+	14	ganthaniyameva oghaniyameva	Ce	{'lectura': 'ganthanīyameva oghanīyameva yoganīyameva'}
+Ee	Dhs I.6	+	15	yoganiyameva	Ce	{'silencio': 'om.'}
+Ee	Dhs I.6	+	47	neva	Se	{'silencio': 'om.'}
+Ee	Dhs I.6	+	50	ācayagāmi na apacayagāmimeva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	-	207	naakusalañca naabyākatañca	Se	{'lectura': 'nākusalañca nābyākatañca'}
+Ce	Paṭṭh VI.2	-	427	cha naakusalo	Se	{'lectura': 'nākusalo'}
+Ce	Paṭṭh VI.2	-	638	satta naadukkhamasukhāya	Se	{'lectura': 'nādukkhamasukhāya'}
+Ce	Paṭṭh VI.2	-	793	saṅkhittaṃ ācayagāmittikaṃ paṭiccavārādi naācayagāmiṃ	Se	{'lectura': 'nāacayagāmittikaṃ nāacayagāmiṃ'}
+Ce	Paṭṭh VI.2	-	877	saṅkhittaṃ uppannattikaṃ paṭiccavārādi naanuppannaṃ	Se	{'lectura': 'nauppannattikaṃ nānuppannaṃ'}
+Ce	Paṭṭh VI.2	-	955	saṅkhittaṃ atītattikaṃ paṭiccavārādi naatītaṃ	Se	{'lectura': 'nātītattikaṃ nātītaṃ'}
+Ce	Paṭṭh VI.2	-	963	saṅkhittaṃ naatīto	Se	{'lectura': 'nātīto'}
+Ce	Paṭṭh VI.2	-	1038	saṅkhittaṃ atītārammaṇattikaṃ paṭiccavārādi naatītārammaṇaṃ	Se	{'lectura': 'nātītārammaṇattikaṃ nātītārammaṇaṃ'}
+Ce	Paṭṭh VI.2	-	1050	saṅkhittaṃ ajjhattattikaṃ paṭiccavārādi naajjhattaṃ	Se	{'lectura': 'nājjhattattikaṃ nājjhattaṃ'}
+Ce	Paṭṭh VI.2	-	1067	saṅkhittaṃ ajjhattārammaṇattikaṃ paṭiccavārādi naajjhattārammaṇaṃ	Se	{'lectura': 'nājjhattārammaṇattikaṃ nājjhattārammaṇaṃ'}
+Ce	Paṭṭh VI.2	-	1738	hetusahetukadukaṃ paṭiccavārādi nahetuñceva naahetukañca	Se	{'lectura': 'nahetusahetukadukaṃ nahetuñcevanāhetukañca'}
+Ce	Paṭṭh VI.2	-	1772	nahetu ceva naahetuko ca naahetuko ceva na nahetu ca	Se	{'lectura': 'nahetucevanāhetukoca nāhetukocevananahetuca'}
+Ce	Paṭṭh VI.2	-	1791	naahetukañceva na nahetuñca	Se	{'lectura': 'nāhetukañcevananahetuñca'}
+Ce	Paṭṭh VI.2	-	1822	nahetuñceva naahetukañca naahetukañceva na nahetuñca	Se	{'lectura': 'nahetuñcevanāhetukañca nāhetukañcevananahetuñca'}
+Ce	Paṭṭh VI.2	-	2111	sappaccayadukaṃ paṭiccavārādi	Ms	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	-	2112	satta hetugocchakaṃ niṭṭhitaṃ sappaccayadukaṃ paṭiccavārādi naappaccayaṃ	Se	{'lectura': 'cattāri pañhāvārampi evaṃ vitthāretabbaṃ nasappaccayadukaṃ nāppaccayaṃ'}
+Ce	Paṭṭh VI.2	-	2144	saṅkhatadukaṃ paṭiccavārādi naasaṅkhataṃ	Se	{'lectura': 'nasaṅkhatadukaṃ nāsaṅkhataṃ'}
+Ce	Paṭṭh VI.2	-	2223	uppajjanti hetupaccayā naappaṭighaṃ dhammaṃ paṭicca naappaṭigho dhammo uppajjati hetupaccayā tīṇi nasappaṭighañca naappaṭighañca dhammaṃ paṭicca nasappaṭigho dhammo uppajjati	Se	{'lectura': 'appajjanti'}
+Ce	Paṭṭh VI.2	-	2277	rūpīdukaṃ paṭiccavārādi	Se	{'lectura': 'pañhāvārampi vitthāretabbaṃ narūpīdukaṃ'}
+Ce	Paṭṭh VI.2	-	2430	nanakenaci viññeyyo	Se	{'lectura': 'nakenacinaviññeyyo'}
+Ce	Paṭṭh VI.2	-	2460	nanakenaci viññeyyañca	Se	{'lectura': 'nakenacinaviññeyyañca'}
+Ce	Paṭṭh VI.2	-	2600	āsavasampayuttadukaṃ paṭiccavārādi naāsavasampayuttaṃ	Se	{'lectura': 'nāasavasampayuttadukaṃ nāasavasampayuttaṃ'}
+Ce	Paṭṭh VI.2	-	2687	āsavasāsavadukaṃ paṭiccavārādi naāsavañceva naanāsavañca	Se	{'lectura': 'nāasavasāsavadukaṃ nāasavañcevanānāsavañca'}
+Ce	Paṭṭh VI.2	-	2693	naāsavo ceva naanāsavo ca	Se	{'lectura': 'nāasavoceva nānāsavoca'}
+Ce	Paṭṭh VI.2	-	2698	naāsavañceva naanāsavañca	Se	{'lectura': 'nāasavañcevanānāsavañca'}
+Ce	Paṭṭh VI.2	-	2710	naāsavañceva naanāsavañca	Se	{'lectura': 'nāasavañcevanānāsavañca'}
+Ce	Paṭṭh VI.2	-	2721	noāsavo ceva naanāsavo ca naanāsavo ceva nano ca āsavo	Se	{'lectura': 'nānāsavocevanānāsavoca nānāsavocevananocāasavo'}
+Ce	Paṭṭh VI.2	-	2729	naanāsavañceva nano ca āsavaṃ	Se	{'lectura': 'nānāsavañcevananocāasavaṃ'}
+Ce	Paṭṭh VI.2	-	2775	naāsavañceva naanāsavañca naanāsavañceva nanoāsavañca	Se	{'lectura': 'nāasavañcevanānāsavañca nānāsavañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	-	2804	naāsavañceva naanāsavañca naanāsavañceva nanoāsavañca	Se	{'lectura': 'nāasavañcevanānāsavañca nānāsavañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	-	2832	āsavaāsavasampayuttadukaṃ paṭiccavārādi naāsavañceva naāsavavippayuttañca	Se	{'lectura': 'nāasavāasavasampayuttadukaṃ nāasavañcevanāasavavippayuttañca'}
+Ce	Paṭṭh VI.2	-	2870	naāsavavippayuttañceva nanoāsavañca	Se	{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}
+Ce	Paṭṭh VI.2	-	2881	naāsavavippayuttañceva nanoāsavañca	Se	{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}
+Ce	Paṭṭh VI.2	-	2905	paṭicca naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva nano ca āsavo	Se	{'lectura': 'paṭiccanāasavocevanāasavavippayuttoca nāasavavippayuttocevananocāasavo'}
+Ce	Paṭṭh VI.2	-	2913	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nanoāsavañca	Se	{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	-	2928	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nano ca āsavañca	Se	{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	-	2944	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nano ca āsavañca	Se	{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	-	2955	naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva nano ca āsavo	Se	{'lectura': 'nāasavocevanāasavavippayuttoca nāasavavippayuttoceva nanocāasavo'}
+Ce	Paṭṭh VI.2	-	3254	saññojanasaññojaniyadukaṃ nasaññojanañceva naasaññojaniyañca	Se	{'lectura': 'nasaññojanasaññojaniyadukaṃ nasaññojanañcevanāsaññojaniyañca'}
+Ce	Paṭṭh VI.2	-	3265	nasaññojanañceva naasaññojaniyañca	Se	{'lectura': 'nasaññojanañcevanāsaññojaniyañca'}
+Ce	Paṭṭh VI.2	-	3276	nasaññojanañceva naasaññojaniyañca	Se	{'lectura': 'nasaññojanañcevanāsaññojaniyañca'}
+Ce	Paṭṭh VI.2	-	3310	tīṇi nasaññojanañceva naasaññojaniyañca naasaññojaniyañceva nanosaññojanañca	Se	{'lectura': 'nasaññojanañcevanāsaññojaniyañca nāsaññojaniyañcevananocasaññojanañca'}
+Ce	Paṭṭh VI.2	-	3316	naasaññojaniyo ca	Se	{'lectura': 'nāsaññojaniyoca'}
+Ce	Paṭṭh VI.2	-	3719	ganthaganthaniyadukaṃ naganthañceva naaganthaniyañca	Se	{'lectura': 'naganthaganthaniyadukaṃ naganthañcevanāganthaniyañca'}
+Ce	Paṭṭh VI.2	-	3730	naganthañceva naaganthaniyañca	Se	{'lectura': 'naganthañcevanāganthaniyañca'}
+Ce	Paṭṭh VI.2	-	3737	naaganthaniyo ceva nano ca gantho	Se	{'lectura': 'nāganthaniyocevananocagantho'}
+Ce	Paṭṭh VI.2	-	3742	naganthañceva naaganthaniyañca	Se	{'lectura': 'naganthañcevanāganthaniyañca'}
+Ce	Paṭṭh VI.2	-	3753	nagantho ceva naaganthaniyo ca naaganthaniyo ceva nano ca gantho	Se	{'lectura': 'naganthocevanāganthaniyoca nāganthaniyocevananocagantho'}
+Ce	Paṭṭh VI.2	-	3774	naaganthaniyañceva nano ca ganthaṃ	Se	{'lectura': 'nāganthaniyañcevananocaganthaṃ'}
+Ce	Paṭṭh VI.2	-	3798	nagantho ceva naaganthaniyo ca naaganthaniyo ceva nano ca gantho	Se	{'lectura': 'naganthocevanāganthaniyoca nāganthaniyocevananocagantho'}
+Ce	Paṭṭh VI.2	-	3808	naganthañceva naaganthaniyañca naaganthaniyañceva nano ca ganthañca	Se	{'lectura': 'naganthañcevanāganthaniyañca nāganthaniyañcevananocaganthañca'}
+Ce	Paṭṭh VI.2	-	4126	uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca naaparāmaṭṭho ceva nanoparāmāso ca dhammā uppajjanti hetupaccayā naaparāmaṭṭhañceva nano ca parāmāsaṃ dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca	Se	{'lectura': 'nāparāmaṭṭhocevananocaparāmāso'}
+Ce	Paṭṭh VI.2	-	4172	naaparāmaṭṭho ca dhammo uppajjati hetupaccayā saṅkhittaṃ parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naaparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho ca parāmāsavippayutto naaparāmaṭṭho	Se	{'lectura': 'nāparāmaṭṭhoca nāparāmaṭṭhocevananocaparāmāso'}
+Ce	Paṭṭh VI.2	-	4326	hetupaccayā nanocittaṃ dhammaṃ paṭicca nacitto dhammo uppajjati hetupaccayā nacittañca nanocittañca dhammaṃ paṭicca nacitto dhammo uppajjati	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	-	4477	hetuyā nava cittānuparivattidukaṃ	Se	{'lectura': 'nacittānuparivattidukaṃ'}
+Ce	Paṭṭh VI.2	-	4522	ajjhattikadukaṃ naajjhattikaṃ	Se	{'lectura': 'nājjhattikadukaṃ nājjhattikaṃ'}
+Ce	Paṭṭh VI.2	-	4824	kilesasaṅkilesikadukaṃ nakilesañceva naasaṅkilesikañca	Se	{'lectura': 'nakilesasaṅkilesikadukaṃ nakilesañcevanāsaṅkilesikañca'}
+Ce	Paṭṭh VI.2	-	4838	tīṇi naasaṅkilesikañceva nano ca kilesaṃ	Se	{'lectura': 'nāsaṅkilesikañcevananocakilesaṃ'}
+Ce	Paṭṭh VI.2	-	4861	nakileso ceva naasaṅkilesiko ca	Se	{'lectura': 'nakilesocevanāsaṅkilesikoca'}
+Ce	Paṭṭh VI.2	-	4885	tīṇi naasaṅkiliṭṭhañceva nano ca kilesaṃ	Se	{'lectura': 'nāsaṅkiliṭṭhañcevananocakilesaṃ'}
+Ce	Paṭṭh VI.2	-	4902	tīṇi nakilesañceva naasaṅkiliṭṭhañca naasaṅkiliṭṭhañceva nano ca kilesañca	Se	{'lectura': 'nakilesañcevanāsaṅkiliṭṭhañca nāsaṅkiliṭṭhañcevananocakilesañca'}
+Ce	Paṭṭh VI.2	-	4908	nakileso ceva naasaṅkiliṭṭho ca	Se	{'lectura': 'nāsaṅkiliṭṭhocevananocakileso'}
+Ce	Paṭṭh VI.2	-	4949	nakilesavippayuttañceva nano ca kilesañca	Se	{'lectura': 'nakilesavippayutatañcevananocakilesañca'}
+Ce	Paṭṭh VI.2	-	5171	tīṇi naavitakkaṃ	Se	{'lectura': 'nāvitakkaṃ'}
+Ce	Paṭṭh VI.2	-	5200	tīṇi naavicāraṃ	Se	{'lectura': 'nāvicāraṃ'}
+Ce	Paṭṭh VI.2	-	5229	tīṇi naappītikaṃ	Se	{'lectura': 'nāppītikaṃ'}
+Ce	Paṭṭh VI.2	-	5395	arūpāvacaradukaṃ naarūpāvacaraṃ	Se	{'lectura': 'nārūpāvacaradukaṃ nārūpāvacaraṃ'}
+Ce	Paṭṭh VI.2	-	5411	tīṇi naarūpāvacarañca nanaarūpāvacarañca	Se	{'lectura': 'nārūpāvacarañca nanārūpāvacarañca'}
+Ce	Paṭṭh VI.2	-	5430	tīṇi naapariyāpannaṃ	Se	{'lectura': 'nāpariyāpannaṃ'}
+Ce	Paṭṭh VI.2	-	5511	tīṇi naanuttaraṃ	Se	{'lectura': 'nānuttaraṃ'}
+Ce	Paṭṭh VI.2	+	206	naakusalañca	Se	{'lectura': 'nākusalañca'}
+Ce	Paṭṭh VI.2	+	207	naabyākatañca	Se	{'lectura': 'nābyākatañca'}
+Ce	Paṭṭh VI.2	+	426	cha	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	427	naakusalo	Se	{'lectura': 'nākusalo'}
+Ce	Paṭṭh VI.2	+	792	saṅkhittaṃ ācayagāmittikaṃ paṭiccavārādi	Se	{'lectura': 'nāacayagāmittikaṃ nāacayagāmiṃ'}
+Ce	Paṭṭh VI.2	+	793	naācayagāmiṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	876	saṅkhittaṃ uppannattikaṃ paṭiccavārādi	Se	{'lectura': 'nauppannattikaṃ nānuppannaṃ'}
+Ce	Paṭṭh VI.2	+	877	naanuppannaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	954	saṅkhittaṃ atītattikaṃ paṭiccavārādi	Se	{'lectura': 'nātītattikaṃ nātītaṃ'}
+Ce	Paṭṭh VI.2	+	955	naatītaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1037	saṅkhittaṃ atītārammaṇattikaṃ paṭiccavārādi	Se	{'lectura': 'nātītārammaṇattikaṃ nātītārammaṇaṃ'}
+Ce	Paṭṭh VI.2	+	1038	naatītārammaṇaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1049	saṅkhittaṃ ajjhattattikaṃ paṭiccavārādi	Se	{'lectura': 'nājjhattattikaṃ nājjhattaṃ'}
+Ce	Paṭṭh VI.2	+	1050	naajjhattaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1066	saṅkhittaṃ ajjhattārammaṇattikaṃ paṭiccavārādi	Se	{'lectura': 'nājjhattārammaṇattikaṃ nājjhattārammaṇaṃ'}
+Ce	Paṭṭh VI.2	+	1067	naajjhattārammaṇaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1736	hetusahetukadukaṃ paṭiccavārādi	Se	{'lectura': 'nahetusahetukadukaṃ nahetuñcevanāhetukañca'}
+Ce	Paṭṭh VI.2	+	1737	nahetuñceva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1738	naahetukañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1765	nahetu ceva	Se	{'lectura': 'nahetucevanāhetukoca nāhetukocevananahetuca'}
+Ce	Paṭṭh VI.2	+	1767	naahetuko ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1772	naahetuko ceva na nahetu ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1789	naahetukañceva	Se	{'lectura': 'nāhetukañcevananahetuñca'}
+Ce	Paṭṭh VI.2	+	1791	na nahetuñca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1818	nahetuñceva	Se	{'lectura': 'nahetuñcevanāhetukañca nāhetukañcevananahetuñca'}
+Ce	Paṭṭh VI.2	+	1819	naahetukañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1822	naahetukañceva na nahetuñca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	1891	nahetuvippayutto ceva	Se	{'lectura': 'nahetuvippayuttocevananahetuca'}
+Ce	Paṭṭh VI.2	+	1894	na nahetu ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2111	satta hetugocchakaṃ niṭṭhitaṃ sappaccayadukaṃ paṭiccavārādi	Se	{'lectura': 'cattāri pañhāvārampi evaṃ vitthāretabbaṃ'}
+Ce	Paṭṭh VI.2	+	2112	naappaccayaṃ	Se	{'lectura': 'nasappaccayadukaṃ nāppaccayaṃ'}
+Ce	Paṭṭh VI.2	+	2143	saṅkhatadukaṃ paṭiccavārādi	Se	{'lectura': 'nasaṅkhatadukaṃ nāsaṅkhataṃ'}
+Ce	Paṭṭh VI.2	+	2144	naasaṅkhataṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2207	uppajjanti	Se	{'lectura': 'appajjanti'}
+Ce	Paṭṭh VI.2	+	2223	hetupaccayā naappaṭighaṃ dhammaṃ paṭicca naappaṭigho dhammo uppajjati hetupaccayā tīṇi nasappaṭighañca naappaṭighañca dhammaṃ paṭicca nasappaṭigho dhammo uppajjati	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2277	rūpīdukaṃ paṭiccavārādi	Se	{'lectura': 'pañhāvārampi'}
+Ce	Paṭṭh VI.2	+	2429	nanakenaci	Se	{'lectura': 'nakenacinaviññeyyo'}
+Ce	Paṭṭh VI.2	+	2430	viññeyyo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2459	nanakenaci	Se	{'lectura': 'nakenacinaviññeyyañca'}
+Ce	Paṭṭh VI.2	+	2460	viññeyyañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2599	āsavasampayuttadukaṃ paṭiccavārādi	Se	{'lectura': 'nāasavasampayuttadukaṃ nāasavasampayuttaṃ'}
+Ce	Paṭṭh VI.2	+	2600	naāsavasampayuttaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2685	āsavasāsavadukaṃ paṭiccavārādi	Se	{'lectura': 'nāasavasāsavadukaṃ nāasavañcevanānāsavañca'}
+Ce	Paṭṭh VI.2	+	2686	naāsavañceva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2687	naanāsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2692	naāsavo ceva naanāsavo	Se	{'lectura': 'nāasavoceva nānāsavoca'}
+Ce	Paṭṭh VI.2	+	2693	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2697	naāsavañceva	Se	{'lectura': 'nāasavañcevanānāsavañca'}
+Ce	Paṭṭh VI.2	+	2698	naanāsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2709	naāsavañceva	Se	{'lectura': 'nāasavañcevanānāsavañca'}
+Ce	Paṭṭh VI.2	+	2710	naanāsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2718	noāsavo ceva naanāsavo ca naanāsavo ceva	Se	{'lectura': 'nānāsavocevanānāsavoca nānāsavocevananocāasavo'}
+Ce	Paṭṭh VI.2	+	2719	nano	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2721	ca āsavo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2726	naanāsavañceva	Se	{'lectura': 'nānāsavañcevananocāasavaṃ'}
+Ce	Paṭṭh VI.2	+	2729	nano ca āsavaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2774	naāsavañceva naanāsavañca naanāsavañceva	Se	{'lectura': 'nāasavañcevanānāsavañca nānāsavañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	+	2775	nanoāsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2803	naāsavañceva naanāsavañca naanāsavañceva	Se	{'lectura': 'nāasavañcevanānāsavañca nānāsavañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	+	2804	nanoāsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2830	āsavaāsavasampayuttadukaṃ paṭiccavārādi	Se	{'lectura': 'nāasavāasavasampayuttadukaṃ nāasavañcevanāasavavippayuttañca'}
+Ce	Paṭṭh VI.2	+	2832	naāsavañceva naāsavavippayuttañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2869	naāsavavippayuttañceva	Se	{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}
+Ce	Paṭṭh VI.2	+	2870	nanoāsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2880	naāsavavippayuttañceva	Se	{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}
+Ce	Paṭṭh VI.2	+	2881	nanoāsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2902	paṭicca naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva	Se	{'lectura': 'paṭiccanāasavocevanāasavavippayuttoca nāasavavippayuttocevananocāasavo'}
+Ce	Paṭṭh VI.2	+	2905	nano ca āsavo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2912	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva	Se	{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	+	2913	nanoāsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2925	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva	Se	{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	+	2926	nano	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2927	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2928	āsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2941	naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva	Se	{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}
+Ce	Paṭṭh VI.2	+	2942	nano	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2943	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2944	āsavañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	2952	naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva	Se	{'lectura': 'nāasavocevanāasavavippayuttoca nāasavavippayuttoceva nanocāasavo'}
+Ce	Paṭṭh VI.2	+	2955	nano ca āsavo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3252	saññojanasaññojaniyadukaṃ	Se	{'lectura': 'nasaññojanasaññojaniyadukaṃ nasaññojanañcevanāsaññojaniyañca'}
+Ce	Paṭṭh VI.2	+	3254	nasaññojanañceva naasaññojaniyañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3264	nasaññojanañceva	Se	{'lectura': 'nasaññojanañcevanāsaññojaniyañca'}
+Ce	Paṭṭh VI.2	+	3265	naasaññojaniyañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3275	nasaññojanañceva	Se	{'lectura': 'nasaññojanañcevanāsaññojaniyañca'}
+Ce	Paṭṭh VI.2	+	3276	naasaññojaniyañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3309	tīṇi nasaññojanañceva naasaññojaniyañca naasaññojaniyañceva	Se	{'lectura': 'nasaññojanañcevanāsaññojaniyañca nāsaññojaniyañcevananocasaññojanañca'}
+Ce	Paṭṭh VI.2	+	3310	nanosaññojanañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3315	naasaññojaniyo	Se	{'lectura': 'nāsaññojaniyoca'}
+Ce	Paṭṭh VI.2	+	3316	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3386	nasaññojanavippayuttañceva nano ca	Se	{'lectura': 'nasaññojanavippayuttañcevananocasaññojanaṃ'}
+Ce	Paṭṭh VI.2	+	3387	saññojanaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3717	ganthaganthaniyadukaṃ	Se	{'lectura': 'naganthaganthaniyadukaṃ naganthañcevanāganthaniyañca'}
+Ce	Paṭṭh VI.2	+	3718	naganthañceva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3719	naaganthaniyañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3734	naaganthaniyo ceva	Se	{'lectura': 'nāganthaniyocevananocagantho'}
+Ce	Paṭṭh VI.2	+	3735	nano	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3737	ca gantho	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3750	nagantho ceva naaganthaniyo ca naaganthaniyo ceva	Se	{'lectura': 'naganthocevanāganthaniyoca nāganthaniyocevananocagantho'}
+Ce	Paṭṭh VI.2	+	3753	nano ca gantho	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3771	naaganthaniyañceva	Se	{'lectura': 'nāganthaniyañcevananocaganthaṃ'}
+Ce	Paṭṭh VI.2	+	3774	nano ca ganthaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3795	nagantho ceva naaganthaniyo ca naaganthaniyo ceva	Se	{'lectura': 'naganthocevanāganthaniyoca nāganthaniyocevananocagantho'}
+Ce	Paṭṭh VI.2	+	3798	nano ca gantho	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3805	naganthañceva naaganthaniyañca naaganthaniyañceva	Se	{'lectura': 'naganthañcevanāganthaniyañca nāganthaniyañcevananocaganthañca'}
+Ce	Paṭṭh VI.2	+	3806	nano	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3807	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3808	ganthañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3857	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3914	naganthavippayuttañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3915	naganthavippayuttañceva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3916	nano	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3917	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3918	ganthañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	3957	nagantho ceva naganthavippayutto ca naganthavippayutto ceva	Se	{'lectura': 'naganthocevanagantha vippayuttoca naganthavippayuttocevananocagantho'}
+Ce	Paṭṭh VI.2	+	3960	nano ca gantho	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4105	uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca dhammaṃ paṭicca	Se	{'lectura': 'nāparāmaṭṭhocevananocaparāmāso'}
+Ce	Paṭṭh VI.2	+	4111	naparāmāso ceva naaparāmaṭṭho ca naaparāmaṭṭho ceva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4112	nanoparāmāso	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4126	ca dhammā uppajjanti hetupaccayā naaparāmaṭṭhañceva nano ca parāmāsaṃ dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4168	naaparāmaṭṭho ca dhammo uppajjati hetupaccayā saṅkhittaṃ parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naaparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto	Se	{'lectura': 'nāparāmaṭṭhoca nāparāmaṭṭhocevananocaparāmāso'}
+Ce	Paṭṭh VI.2	+	4169	naparāmaṭṭho	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4172	ca parāmāsavippayutto naaparāmaṭṭho	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4312	hetupaccayā	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4321	nanocittaṃ dhammaṃ paṭicca nacitto dhammo uppajjati hetupaccayā nacittañca nanocittañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4323	dhammaṃ paṭicca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4324	nacitto	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4326	dhammo uppajjati	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4477	cittānuparivattidukaṃ	Se	{'lectura': 'nacittānuparivattidukaṃ'}
+Ce	Paṭṭh VI.2	+	4521	ajjhattikadukaṃ	Se	{'lectura': 'nājjhattikadukaṃ'}
+Ce	Paṭṭh VI.2	+	4522	naajjhattikaṃ	Se	{'lectura': 'nājjhattikaṃ'}
+Ce	Paṭṭh VI.2	+	4822	kilesasaṅkilesikadukaṃ	Se	{'lectura': 'nakilesasaṅkilesikadukaṃ nakilesañcevanāsaṅkilesikañca'}
+Ce	Paṭṭh VI.2	+	4823	nakilesañceva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4824	naasaṅkilesikañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4836	tīṇi naasaṅkilesikañceva nano	Se	{'lectura': 'nāsaṅkilesikañcevananocakilesaṃ'}
+Ce	Paṭṭh VI.2	+	4838	ca kilesaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4900	nano	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4902	ca kilesañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4905	nakileso	Se	{'lectura': 'nāsaṅkiliṭṭhocevananocakileso'}
+Ce	Paṭṭh VI.2	+	4906	ceva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4907	naasaṅkiliṭṭho	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4908	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	4948	nakilesavippayuttañceva nano ca	Se	{'lectura': 'nakilesavippayutatañcevananocakilesañca'}
+Ce	Paṭṭh VI.2	+	4949	kilesañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.2	+	5171	naavitakkaṃ	Se	{'lectura': 'nāvitakkaṃ'}
+Ce	Paṭṭh VI.2	+	5200	naavicāraṃ	Se	{'lectura': 'nāvicāraṃ'}
+Ce	Paṭṭh VI.2	+	5229	naappītikaṃ	Se	{'lectura': 'nāppītikaṃ'}
+Ce	Paṭṭh VI.2	+	5394	arūpāvacaradukaṃ	Se	{'lectura': 'nārūpāvacaradukaṃ'}
+Ce	Paṭṭh VI.2	+	5395	naarūpāvacaraṃ	Se	{'lectura': 'nārūpāvacaraṃ'}
+Ce	Paṭṭh VI.2	+	5430	naapariyāpannaṃ	Se	{'lectura': 'nāpariyāpannaṃ'}
+Ce	Paṭṭh VI.2	+	5511	naanuttaraṃ	Se	{'lectura': 'nānuttaraṃ'}
+Ce	Paṭṭh VI.3	-	399	hetudukavedanāttikaṃ nahetuṃ nasukhāya vedanāya sampayuttaṃ	Se	{'lectura': 'nahetudukanavedanāttikaṃ nahetuṃnasukhāyavedanāyasampayuttaṃ'}
+Ce	Paṭṭh VI.3	-	1077	tīṇi naahetukaṃ naakusalaṃ	Se	{'lectura': 'nāhetukaṃ nākusalaṃ'}
+Ce	Paṭṭh VI.3	-	1115	naahetuko naabyākato	Se	{'lectura': 'nāhetuko nābyākato'}
+Ce	Paṭṭh VI.3	-	1137	hetusampayuttadukaṃ sahetukadukasadisaṃ hetusahetukadukādikusalattikaṃ nahetuñceva naahetukañca	Se	{'lectura': 'nahetusampayuttadukaṃ nahetu nasahetukadukasadisaṃ nahetusahetukadukanakusalattikaṃ nahetuñcevanāhetukañca'}
+Ce	Paṭṭh VI.3	-	1171	nahetu ceva naahetuko ca	Se	{'lectura': 'nanahetucevanāhetukoca'}
+Ce	Paṭṭh VI.3	-	1195	naahetuko ceva nana ca hetu	Se	{'lectura': 'nāhetukocevananacahetu'}
+Ce	Paṭṭh VI.3	-	1202	tīṇi nahetuñceva naahetukañca	Se	{'lectura': 'nahetuñcevanāhetukañca'}
+Ce	Paṭṭh VI.3	-	1214	naahetuko ca	Se	{'lectura': 'nāhetuko'}
+Ce	Paṭṭh VI.3	-	1257	nahetusahetukadukakusalattikaṃ	Ms	{'silencio': 'om.'}
+Ce	Paṭṭh VI.3	-	1305	cūḷantaradukānikusalattikaṃ naapaccayaṃ	Se	{'lectura': 'cūḷantaraduka nakusalattikaṃ nāppaccayaṃ'}
+Ce	Paṭṭh VI.3	-	1311	sabbattha ekaṃ naasaṅkhataṃ	Se	{'lectura': 'nāsaṅkhataṃ'}
+Ce	Paṭṭh VI.3	-	1354	āsavagocchakakusalattikaṃ naāsavaṃ	Se	{'lectura': 'noāsavagocchakaduka nakusalattikaṃ noāsavaṃ'}
+Ce	Paṭṭh VI.3	-	1367	naanāsavaṃ kusalaṃ	Se	{'lectura': 'nānāsavaṃ nakusalaṃ'}
+Ce	Paṭṭh VI.3	-	1408	āsavavippayuttaṃ naanāsavaṃ	Se	{'lectura': 'nāasavavippayuttaṃ nānāsavaṃ'}
+Ce	Paṭṭh VI.3	-	1440	nakusalaṃ dhammaṃ paṭicca naanārammaṇaṃ nakusalaṃ dhammaṃ paṭicca	Se	{'lectura': 'nānārammaṇaṃ'}
+Ce	Paṭṭh VI.3	-	1549	naasaṅkilesikañceva nano ca kilesaṃ	Se	{'lectura': 'nāsaṅkilesikañcevananocakilesaṃ'}
+Ce	Paṭṭh VI.3	-	1587	kilesavippayuttaṃ naasaṅkilesikaṃ	Se	{'lectura': 'nakilesavippayuttaṃ nāsaṅkilesikaṃ'}
+Ce	Paṭṭh VI.3	-	1944	naaraṇaṃ naanidassanasappaṭighaṃ	Se	{'lectura': 'nāraṇaṃ nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.3	-	1953	naaraṇaṃ naanidassanasappaṭighaṃ	Se	{'lectura': 'nāraṇaṃ nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.3	-	1962	naaraṇaṃ naanidassanasappaṭighaṃ	Se	{'lectura': 'nāraṇaṃ nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.3	-	1977	naanidassanasappaṭighañca naaraṇaṃ naanidassanasappaṭighañca	Se	{'lectura': 'nasanidassanasappaṭighañca nāraṇaṃ nānidassanasappaṭighañca'}
+Ce	Paṭṭh VI.3	+	1114	naahetuko	Se	{'lectura': 'nāhetuko'}
+Ce	Paṭṭh VI.3	+	1115	naabyākato	Se	{'lectura': 'nābyākato'}
+Ce	Paṭṭh VI.3	+	1135	hetusampayuttadukaṃ sahetukadukasadisaṃ hetusahetukadukādikusalattikaṃ	Se	{'lectura': 'nahetusampayuttadukaṃ'}
+Ce	Paṭṭh VI.3	+	1170	nahetu ceva naahetuko	Se	{'lectura': 'nanahetucevanāhetukoca'}
+Ce	Paṭṭh VI.3	+	1171	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.3	+	1200	tīṇi	Se	{'lectura': 'nahetuñcevanāhetukañca'}
+Ce	Paṭṭh VI.3	+	1201	nahetuñceva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.3	+	1202	naahetukañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.3	+	1213	naahetuko	Se	{'lectura': 'nāhetuko'}
+Ce	Paṭṭh VI.3	+	1214	ca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.3	+	1305	naapaccayaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.3	+	1354	naāsavaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.3	+	1366	naanāsavaṃ	Se	{'lectura': 'nānāsavaṃ'}
+Ce	Paṭṭh VI.3	+	1367	kusalaṃ	Se	{'lectura': 'nakusalaṃ'}
+Ce	Paṭṭh VI.3	+	1407	āsavavippayuttaṃ	Se	{'lectura': 'nāasavavippayuttaṃ'}
+Ce	Paṭṭh VI.3	+	1408	naanāsavaṃ	Se	{'lectura': 'nānāsavaṃ'}
+Ce	Paṭṭh VI.3	+	1436	nakusalaṃ dhammaṃ paṭicca	Se	{'lectura': 'nānārammaṇaṃ'}
+Ce	Paṭṭh VI.3	+	1548	naasaṅkilesikañceva nano ca	Se	{'lectura': 'nāsaṅkilesikañcevananocakilesaṃ'}
+Ce	Paṭṭh VI.3	+	1549	kilesaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.3	+	1586	kilesavippayuttaṃ	Se	{'lectura': 'nakilesavippayuttaṃ'}
+Ce	Paṭṭh VI.3	+	1587	naasaṅkilesikaṃ	Se	{'lectura': 'nāsaṅkilesikaṃ'}
+Ce	Paṭṭh VI.3	+	1952	naaraṇaṃ	Se	{'lectura': 'nāraṇaṃ'}
+Ce	Paṭṭh VI.3	+	1953	naanidassanasappaṭighaṃ	Se	{'lectura': 'nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.3	+	1961	naaraṇaṃ	Se	{'lectura': 'nāraṇaṃ'}
+Ce	Paṭṭh VI.3	+	1962	naanidassanasappaṭighaṃ	Se	{'lectura': 'nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.3	+	1975	naanidassanasappaṭighañca	Se	{'lectura': 'nasanidassanasappaṭighañca'}
+Ce	Paṭṭh VI.3	+	1977	naaraṇaṃ naanidassanasappaṭighañca	Se	{'lectura': 'nāraṇaṃ nānidassanasappaṭighañca'}
+Ce	Paṭṭh VI.4	-	584	pañca naakusalaṃ naahetukaṃ	Se	{'lectura': 'nākusalaṃ nāhetukaṃ'}
+Ce	Paṭṭh VI.4	-	594	pañca naabyākataṃ naahetukaṃ	Se	{'lectura': 'nābyākataṃ nāhetukaṃ'}
+Ce	Paṭṭh VI.4	-	606	naahetukañca naabyākataṃ naahetukañca	Se	{'lectura': 'nāhetukañca nābyākataṃ nāhetukañca'}
+Ce	Paṭṭh VI.4	-	634	nakusalo naahetuko	Se	{'lectura': 'nākusalo nāhetuko'}
+Ce	Paṭṭh VI.4	-	662	naahetukañceva nanahetuñca	Se	{'lectura': 'nāhetukañcevananahetuñca'}
+Ce	Paṭṭh VI.4	-	771	naanāsavañceva naāsavavippayuttañca	Se	{'lectura': 'nāasavañcevanāasavavippayuttañca'}
+Ce	Paṭṭh VI.4	-	778	naāsavavippayuttañceva nano ca āsavaṃ	Se	{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}
+Ce	Paṭṭh VI.4	-	1093	pañca naabyākataṃ	Se	{'lectura': 'nābyākataṃ'}
+Ce	Paṭṭh VI.4	-	1209	satta saṅkhittaṃ naadukkhamasukhāya vedanāya sampayuttaṃ	Se	{'lectura': 'nādukkhamasukhāyavedanāyasampayuttaṃ'}
+Ce	Paṭṭh VI.4	-	1879	cha naanidassanasappaṭighaṃ	Se	{'lectura': 'nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.4	-	1898	cha naanidassanaappaṭighaṃ	Se	{'lectura': 'nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.4	-	2016	naaraṇañca naanidassanasappaṭighaṃ naaraṇañca	Se	{'lectura': 'nāraṇañca nānidassanasappaṭighaṃ nāraṇañca'}
+Ce	Paṭṭh VI.4	-	2020	naanidassanasappaṭigho naaraṇo	Se	{'lectura': 'nānidassanasappaṭigho nāraṇo'}
+Ce	Paṭṭh VI.4	+	268	hetupaccayā	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.4	+	606	naabyākataṃ naahetukañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.4	+	633	nakusalo	Se	{'lectura': 'nākusalo'}
+Ce	Paṭṭh VI.4	+	634	naahetuko	Se	{'lectura': 'nāhetuko'}
+Ce	Paṭṭh VI.4	+	661	naahetukañceva	Se	{'lectura': 'nāhetukañcevananahetuñca'}
+Ce	Paṭṭh VI.4	+	662	nanahetuñca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.4	+	775	naāsavavippayuttañceva	Se	{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}
+Ce	Paṭṭh VI.4	+	778	nano ca āsavaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.4	+	1093	naabyākataṃ	Se	{'lectura': 'nābyākataṃ'}
+Ce	Paṭṭh VI.4	+	1879	naanidassanasappaṭighaṃ	Se	{'lectura': 'nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.4	+	1898	naanidassanaappaṭighaṃ	Se	{'lectura': 'nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.4	+	2015	naanidassanasappaṭighaṃ	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.4	+	2016	naaraṇañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.4	+	2019	naanidassanasappaṭigho	Se	{'lectura': 'nānidassanasappaṭigho nāraṇo'}
+Ce	Paṭṭh VI.4	+	2020	naaraṇo	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.5	-	402	pañca naakusalaṃ naadukkhamasukhāya vedanāya sampayuttañca naabyākataṃ naadukkhamasukhāya vedanāya sampayuttañca	Se	{'lectura': 'nākusalaṃ nādukkhamasukhāyavedanāyasampayuttañca nābyākataṃ nādukkhamasukhāyavedanāyasampayuttañca'}
+Ce	Paṭṭh VI.5	-	502	pañca naabyākataṃ	Se	{'lectura': 'nābyākataṃ'}
+Ce	Paṭṭh VI.5	-	524	pañca naakusalaṃ	Se	{'lectura': 'nākusalaṃ'}
+Ce	Paṭṭh VI.5	-	1055	pañca naakusalaṃ	Se	{'lectura': 'nākusalaṃ'}
+Ce	Paṭṭh VI.5	-	1262	satta naadukkhamasukhāya vedanāya sampayuttaṃ	Se	{'lectura': 'nādukkhamasukhāyavedanāyasampayuttaṃ'}
+Ce	Paṭṭh VI.5	-	1788	cha naanidassanaappaṭighaṃ	Se	{'lectura': 'nānidassanāppaṭighaṃ'}
+Ce	Paṭṭh VI.5	-	2158	cha naanidassanasappaṭighaṃ	Se	{'lectura': 'nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.5	-	2168	cha naanidassanaappaṭighaṃ	Se	{'lectura': 'nānidassanāppaṭighaṃ'}
+Ce	Paṭṭh VI.5	+	402	naakusalaṃ naadukkhamasukhāya vedanāya sampayuttañca naabyākataṃ naadukkhamasukhāya vedanāya sampayuttañca	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.5	+	502	naabyākataṃ	Se	{'lectura': 'nābyākataṃ'}
+Ce	Paṭṭh VI.5	+	524	naakusalaṃ	Se	{'lectura': 'nākusalaṃ'}
+Ce	Paṭṭh VI.5	+	1055	naakusalaṃ	Se	{'lectura': 'nākusalaṃ'}
+Ce	Paṭṭh VI.5	+	1788	naanidassanaappaṭighaṃ	Se	{'lectura': 'nānidassanāppaṭighaṃ'}
+Ce	Paṭṭh VI.5	+	2158	naanidassanasappaṭighaṃ	Se	{'lectura': 'nānidassanasappaṭighaṃ'}
+Ce	Paṭṭh VI.5	+	2168	naanidassanaappaṭighaṃ	Se	{'lectura': 'nānidassanāppaṭighaṃ'}
+Ce	Paṭṭh VI.6	-	43	naadhipatiyā tīṇi hetuārammaṇapaccayā nanahetu	Se	{'lectura': 'nādhipatiyā nava nahetu'}
+Ce	Paṭṭh VI.6	-	229	nahetuñceva naahetukañca	Se	{'lectura': 'nahetuñcevanāhetukañca'}
+Ce	Paṭṭh VI.6	-	551	nocittasampayuttaṃ	Ms	{'lectura': 'nacittasampayuttaṃ'}
+Ce	Paṭṭh VI.6	-	551	nocittasampayuttaṃ	Se	{'lectura': 'nacittasampayuttaṃ'}
+Ce	Paṭṭh VI.6	-	592	naupādādhammaṃ paṭicca	Se	{'lectura': 'naupādā dhammaṃ'}
+Ce	Paṭṭh VI.6	-	1030	cūḷantaradukānihetudukaṃ naappaccayaṃ	Se	{'lectura': 'cūḷantaradukanahetudukaṃ nāppaccayaṃ'}
+Ce	Paṭṭh VI.6	+	40	naadhipatiyā	Se	{'lectura': 'nādhipatiyā'}
+Ce	Paṭṭh VI.6	+	43	tīṇi hetuārammaṇapaccayā nanahetu	Se	{'lectura': 'nava nahetu'}
+Ce	Paṭṭh VI.6	+	553	nocittasampayuttaṃ dhammaṃ paṭicca	Se	{'lectura': 'nacittasampayuttaṃ'}
+Ce	Paṭṭh VI.6	+	553	nocittasampayuttaṃ dhammaṃ paṭicca	Ms	{'lectura': 'nacittasampayuttaṃ dhammaṃ paṭicca'}
+Ce	Paṭṭh VI.6	+	1029	cūḷantaradukānihetudukaṃ	Se	{'lectura': 'cūḷantaradukanahetudukaṃ'}
+Ce	Paṭṭh VI.6	+	1030	naappaccayaṃ	Se	{'lectura': 'nāppaccayaṃ'}

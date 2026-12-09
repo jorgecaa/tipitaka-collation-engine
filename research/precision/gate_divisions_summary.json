@@ -1,0 +1,7097 @@
+{
+ "units measured": 6255,
+ "errors": [],
+ "mismatch with the gate": [],
+ "moves": [
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "-",
+   "position": 15,
+   "lemma": "ganthaniyameva oghaniyameva yoganiyameva",
+   "readings": "Ce: ganthanīyameva oghanīyameva yoganīyameva"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "-",
+   "position": 50,
+   "lemma": "neva ācayagāmi na apacayagāmimeva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 14,
+   "lemma": "ganthaniyameva oghaniyameva",
+   "readings": "Ce: ganthanīyameva oghanīyameva yoganīyameva"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 15,
+   "lemma": "yoganiyameva",
+   "readings": "Ce: omits"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 47,
+   "lemma": "neva",
+   "readings": "Ke: nevaācayagāminaapacayagāmimeva; Se: omits"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 50,
+   "lemma": "ācayagāmi na apacayagāmimeva",
+   "readings": "Ke: omits; Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 207,
+   "lemma": "naakusalañca naabyākatañca",
+   "readings": "Se: nākusalañca nābyākatañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 427,
+   "lemma": "cha naakusalo",
+   "readings": "Se: nākusalo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 638,
+   "lemma": "satta naadukkhamasukhāya",
+   "readings": "Se: nādukkhamasukhāya"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 793,
+   "lemma": "saṅkhittaṃ ācayagāmittikaṃ paṭiccavārādi naācayagāmiṃ",
+   "readings": "Se: nāacayagāmittikaṃ nāacayagāmiṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 877,
+   "lemma": "saṅkhittaṃ uppannattikaṃ paṭiccavārādi naanuppannaṃ",
+   "readings": "Se: nauppannattikaṃ nānuppannaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 955,
+   "lemma": "saṅkhittaṃ atītattikaṃ paṭiccavārādi naatītaṃ",
+   "readings": "Se: nātītattikaṃ nātītaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 962,
+   "lemma": "saṅkhittaṃ",
+   "readings": "Ms: saṅkhittaṃ hetuyā nava avigate nava"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 963,
+   "lemma": "saṅkhittaṃ naatīto",
+   "readings": "Se: nātīto"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1038,
+   "lemma": "saṅkhittaṃ atītārammaṇattikaṃ paṭiccavārādi naatītārammaṇaṃ",
+   "readings": "Se: nātītārammaṇattikaṃ nātītārammaṇaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1050,
+   "lemma": "saṅkhittaṃ ajjhattattikaṃ paṭiccavārādi naajjhattaṃ",
+   "readings": "Se: nājjhattattikaṃ nājjhattaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1067,
+   "lemma": "saṅkhittaṃ ajjhattārammaṇattikaṃ paṭiccavārādi naajjhattārammaṇaṃ",
+   "readings": "Se: nājjhattārammaṇattikaṃ nājjhattārammaṇaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1736,
+   "lemma": "hetusahetukadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1738,
+   "lemma": "hetusahetukadukaṃ paṭiccavārādi nahetuñceva naahetukañca",
+   "readings": "Se: nahetusahetukadukaṃ nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1772,
+   "lemma": "nahetu ceva naahetuko ca naahetuko ceva na nahetu ca",
+   "readings": "Se: nahetucevanāhetukoca nāhetukocevananahetuca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1791,
+   "lemma": "naahetukañceva na nahetuñca",
+   "readings": "Se: nāhetukañcevananahetuñca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1822,
+   "lemma": "nahetuñceva naahetukañca naahetukañceva na nahetuñca",
+   "readings": "Se: nahetuñcevanāhetukañca nāhetukañcevananahetuñca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2112,
+   "lemma": "satta hetugocchakaṃ niṭṭhitaṃ sappaccayadukaṃ paṭiccavārādi naappaccayaṃ",
+   "readings": "Se: cattāri pañhāvārampi evaṃ vitthāretabbaṃ nasappaccayadukaṃ nāppaccayaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2143,
+   "lemma": "saṅkhatadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2144,
+   "lemma": "saṅkhatadukaṃ paṭiccavārādi naasaṅkhataṃ",
+   "readings": "Se: nasaṅkhatadukaṃ nāsaṅkhataṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2223,
+   "lemma": "uppajjanti hetupaccayā naappaṭighaṃ dhammaṃ paṭicca naappaṭigho dhammo uppajjati hetupaccayā tīṇi nasappaṭighañca naappaṭighañca dhammaṃ paṭicca nasappaṭigho dhammo uppajjati",
+   "readings": "Se: appajjanti"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2277,
+   "lemma": "rūpīdukaṃ paṭiccavārādi",
+   "readings": "Se: pañhāvārampi vitthāretabbaṃ narūpīdukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2430,
+   "lemma": "nanakenaci viññeyyo",
+   "readings": "Se: nakenacinaviññeyyo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2460,
+   "lemma": "nanakenaci viññeyyañca",
+   "readings": "Se: nakenacinaviññeyyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2599,
+   "lemma": "āsavasampayuttadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2600,
+   "lemma": "āsavasampayuttadukaṃ paṭiccavārādi naāsavasampayuttaṃ",
+   "readings": "Se: nāasavasampayuttadukaṃ nāasavasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2685,
+   "lemma": "āsavasāsavadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2687,
+   "lemma": "āsavasāsavadukaṃ paṭiccavārādi naāsavañceva naanāsavañca",
+   "readings": "Se: nāasavasāsavadukaṃ nāasavañcevanānāsavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2693,
+   "lemma": "naāsavo ceva naanāsavo ca",
+   "readings": "Se: nāasavoceva nānāsavoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2698,
+   "lemma": "naāsavañceva naanāsavañca",
+   "readings": "Se: nāasavañcevanānāsavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2710,
+   "lemma": "naāsavañceva naanāsavañca",
+   "readings": "Se: nāasavañcevanānāsavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2721,
+   "lemma": "noāsavo ceva naanāsavo ca naanāsavo ceva nano ca āsavo",
+   "readings": "Se: nānāsavocevanānāsavoca nānāsavocevananocāasavo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2729,
+   "lemma": "naanāsavañceva nano ca āsavaṃ",
+   "readings": "Se: nānāsavañcevananocāasavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2775,
+   "lemma": "naāsavañceva naanāsavañca naanāsavañceva nanoāsavañca",
+   "readings": "Se: nāasavañcevanānāsavañca nānāsavañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2804,
+   "lemma": "naāsavañceva naanāsavañca naanāsavañceva nanoāsavañca",
+   "readings": "Se: nāasavañcevanānāsavañca nānāsavañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2830,
+   "lemma": "āsavaāsavasampayuttadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2832,
+   "lemma": "āsavaāsavasampayuttadukaṃ paṭiccavārādi naāsavañceva naāsavavippayuttañca",
+   "readings": "Se: nāasavāasavasampayuttadukaṃ nāasavañcevanāasavavippayuttañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2870,
+   "lemma": "naāsavavippayuttañceva nanoāsavañca",
+   "readings": "Se: nāasavavippayuttañcevananocāasavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2881,
+   "lemma": "naāsavavippayuttañceva nanoāsavañca",
+   "readings": "Se: nāasavavippayuttañcevananocāasavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2905,
+   "lemma": "paṭicca naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva nano ca āsavo",
+   "readings": "Se: paṭiccanāasavocevanāasavavippayuttoca nāasavavippayuttocevananocāasavo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2913,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nanoāsavañca",
+   "readings": "Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2928,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nano ca āsavañca",
+   "readings": "Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2944,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nano ca āsavañca",
+   "readings": "Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2955,
+   "lemma": "naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva nano ca āsavo",
+   "readings": "Se: nāasavocevanāasavavippayuttoca nāasavavippayuttoceva nanocāasavo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3252,
+   "lemma": "saññojanasaññojaniyadukaṃ",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3254,
+   "lemma": "saññojanasaññojaniyadukaṃ nasaññojanañceva naasaññojaniyañca",
+   "readings": "Se: nasaññojanasaññojaniyadukaṃ nasaññojanañcevanāsaññojaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3265,
+   "lemma": "nasaññojanañceva naasaññojaniyañca",
+   "readings": "Se: nasaññojanañcevanāsaññojaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3276,
+   "lemma": "nasaññojanañceva naasaññojaniyañca",
+   "readings": "Se: nasaññojanañcevanāsaññojaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3310,
+   "lemma": "tīṇi nasaññojanañceva naasaññojaniyañca naasaññojaniyañceva nanosaññojanañca",
+   "readings": "Se: nasaññojanañcevanāsaññojaniyañca nāsaññojaniyañcevananocasaññojanañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3316,
+   "lemma": "naasaññojaniyo ca",
+   "readings": "Se: nāsaññojaniyoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3321,
+   "lemma": "tīṇi saṅkhittaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3717,
+   "lemma": "ganthaganthaniyadukaṃ",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3719,
+   "lemma": "ganthaganthaniyadukaṃ naganthañceva naaganthaniyañca",
+   "readings": "Se: naganthaganthaniyadukaṃ naganthañcevanāganthaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3730,
+   "lemma": "naganthañceva naaganthaniyañca",
+   "readings": "Se: naganthañcevanāganthaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3737,
+   "lemma": "naaganthaniyo ceva nano ca gantho",
+   "readings": "Se: nāganthaniyocevananocagantho"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3742,
+   "lemma": "naganthañceva naaganthaniyañca",
+   "readings": "Se: naganthañcevanāganthaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3753,
+   "lemma": "nagantho ceva naaganthaniyo ca naaganthaniyo ceva nano ca gantho",
+   "readings": "Se: naganthocevanāganthaniyoca nāganthaniyocevananocagantho"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3774,
+   "lemma": "naaganthaniyañceva nano ca ganthaṃ",
+   "readings": "Se: nāganthaniyañcevananocaganthaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3798,
+   "lemma": "nagantho ceva naaganthaniyo ca naaganthaniyo ceva nano ca gantho",
+   "readings": "Se: naganthocevanāganthaniyoca nāganthaniyocevananocagantho"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3808,
+   "lemma": "naganthañceva naaganthaniyañca naaganthaniyañceva nano ca ganthañca",
+   "readings": "Se: naganthañcevanāganthaniyañca nāganthaniyañcevananocaganthañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4126,
+   "lemma": "uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca naaparāmaṭṭho ceva nanoparāmāso ca dhammā uppajjanti hetupaccayā naaparāmaṭṭhañceva nano ca parāmāsaṃ dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca",
+   "readings": "Se: nāparāmaṭṭhocevananocaparāmāso"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4137,
+   "lemma": "uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca naaparāmaṭṭhañceva nano ca parāmāsañca dhammaṃ paṭicca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4172,
+   "lemma": "naaparāmaṭṭho ca dhammo uppajjati hetupaccayā saṅkhittaṃ parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naaparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho ca parāmāsavippayutto naaparāmaṭṭho",
+   "readings": "Se: nāparāmaṭṭhoca nāparāmaṭṭhocevananocaparāmāso"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4326,
+   "lemma": "hetupaccayā nanocittaṃ dhammaṃ paṭicca nacitto dhammo uppajjati hetupaccayā nacittañca nanocittañca dhammaṃ paṭicca nacitto dhammo uppajjati",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4477,
+   "lemma": "hetuyā nava cittānuparivattidukaṃ",
+   "readings": "Se: nacittānuparivattidukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4521,
+   "lemma": "ajjhattikadukaṃ",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4522,
+   "lemma": "ajjhattikadukaṃ naajjhattikaṃ",
+   "readings": "Se: nājjhattikadukaṃ nājjhattikaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4822,
+   "lemma": "kilesasaṅkilesikadukaṃ",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4824,
+   "lemma": "kilesasaṅkilesikadukaṃ nakilesañceva naasaṅkilesikañca",
+   "readings": "Se: nakilesasaṅkilesikadukaṃ nakilesañcevanāsaṅkilesikañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4838,
+   "lemma": "tīṇi naasaṅkilesikañceva nano ca kilesaṃ",
+   "readings": "Se: nāsaṅkilesikañcevananocakilesaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4861,
+   "lemma": "nakileso ceva naasaṅkilesiko ca",
+   "readings": "Se: nakilesocevanāsaṅkilesikoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4885,
+   "lemma": "tīṇi naasaṅkiliṭṭhañceva nano ca kilesaṃ",
+   "readings": "Se: nāsaṅkiliṭṭhañcevananocakilesaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4902,
+   "lemma": "tīṇi nakilesañceva naasaṅkiliṭṭhañca naasaṅkiliṭṭhañceva nano ca kilesañca",
+   "readings": "Se: nakilesañcevanāsaṅkiliṭṭhañca nāsaṅkiliṭṭhañcevananocakilesañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4908,
+   "lemma": "nakileso ceva naasaṅkiliṭṭho ca",
+   "readings": "Se: nāsaṅkiliṭṭhocevananocakileso"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4949,
+   "lemma": "nakilesavippayuttañceva nano ca kilesañca",
+   "readings": "Se: nakilesavippayutatañcevananocakilesañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4960,
+   "lemma": "tīṇi saṅkhittaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5171,
+   "lemma": "tīṇi naavitakkaṃ",
+   "readings": "Se: nāvitakkaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5200,
+   "lemma": "tīṇi naavicāraṃ",
+   "readings": "Se: nāvicāraṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5229,
+   "lemma": "tīṇi naappītikaṃ",
+   "readings": "Se: nāppītikaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5391,
+   "lemma": "tīṇi saṅkhittaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5395,
+   "lemma": "arūpāvacaradukaṃ naarūpāvacaraṃ",
+   "readings": "Se: nārūpāvacaradukaṃ nārūpāvacaraṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5411,
+   "lemma": "tīṇi naarūpāvacarañca nanaarūpāvacarañca",
+   "readings": "Se: nārūpāvacarañca nanārūpāvacarañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5430,
+   "lemma": "tīṇi naapariyāpannaṃ",
+   "readings": "Se: nāpariyāpannaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5511,
+   "lemma": "tīṇi naanuttaraṃ",
+   "readings": "Se: nānuttaraṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 206,
+   "lemma": "naakusalañca",
+   "readings": "Se: nākusalañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 207,
+   "lemma": "naabyākatañca",
+   "readings": "Se: nābyākatañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 426,
+   "lemma": "cha",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 427,
+   "lemma": "naakusalo",
+   "readings": "Se: nākusalo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 637,
+   "lemma": "satta",
+   "readings": "Se: nādukkhamasukhāya"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 638,
+   "lemma": "naadukkhamasukhāya",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 792,
+   "lemma": "saṅkhittaṃ ācayagāmittikaṃ paṭiccavārādi",
+   "readings": "Se: nāacayagāmittikaṃ nāacayagāmiṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 793,
+   "lemma": "naācayagāmiṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 876,
+   "lemma": "saṅkhittaṃ uppannattikaṃ paṭiccavārādi",
+   "readings": "Se: nauppannattikaṃ nānuppannaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 877,
+   "lemma": "naanuppannaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 954,
+   "lemma": "saṅkhittaṃ atītattikaṃ paṭiccavārādi",
+   "readings": "Se: nātītattikaṃ nātītaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 955,
+   "lemma": "naatītaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 962,
+   "lemma": "saṅkhittaṃ",
+   "readings": "Ms: saṅkhittaṃ hetuyā nava avigate nava; Se: nātīto"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 963,
+   "lemma": "naatīto",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1037,
+   "lemma": "saṅkhittaṃ atītārammaṇattikaṃ paṭiccavārādi",
+   "readings": "Se: nātītārammaṇattikaṃ nātītārammaṇaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1038,
+   "lemma": "naatītārammaṇaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1049,
+   "lemma": "saṅkhittaṃ ajjhattattikaṃ paṭiccavārādi",
+   "readings": "Se: nājjhattattikaṃ nājjhattaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1050,
+   "lemma": "naajjhattaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1066,
+   "lemma": "saṅkhittaṃ ajjhattārammaṇattikaṃ paṭiccavārādi",
+   "readings": "Se: nājjhattārammaṇattikaṃ nājjhattārammaṇaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1067,
+   "lemma": "naajjhattārammaṇaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1736,
+   "lemma": "hetusahetukadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits; Se: nahetusahetukadukaṃ nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1737,
+   "lemma": "nahetuñceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1738,
+   "lemma": "naahetukañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1765,
+   "lemma": "nahetu ceva",
+   "readings": "Se: nahetucevanāhetukoca nāhetukocevananahetuca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1767,
+   "lemma": "naahetuko ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1772,
+   "lemma": "naahetuko ceva na nahetu ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1789,
+   "lemma": "naahetukañceva",
+   "readings": "Se: nāhetukañcevananahetuñca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1791,
+   "lemma": "na nahetuñca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1818,
+   "lemma": "nahetuñceva",
+   "readings": "Se: nahetuñcevanāhetukañca nāhetukañcevananahetuñca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1819,
+   "lemma": "naahetukañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1822,
+   "lemma": "naahetukañceva na nahetuñca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1891,
+   "lemma": "nahetuvippayutto ceva",
+   "readings": "Se: nahetuvippayuttocevananahetuca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1894,
+   "lemma": "na nahetu ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2111,
+   "lemma": "satta hetugocchakaṃ niṭṭhitaṃ sappaccayadukaṃ paṭiccavārādi",
+   "readings": "Se: cattāri pañhāvārampi evaṃ vitthāretabbaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2112,
+   "lemma": "naappaccayaṃ",
+   "readings": "Se: nasappaccayadukaṃ nāppaccayaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2143,
+   "lemma": "saṅkhatadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits; Se: nasaṅkhatadukaṃ nāsaṅkhataṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2144,
+   "lemma": "naasaṅkhataṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2207,
+   "lemma": "uppajjanti",
+   "readings": "Se: appajjanti"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2223,
+   "lemma": "hetupaccayā naappaṭighaṃ dhammaṃ paṭicca naappaṭigho dhammo uppajjati hetupaccayā tīṇi nasappaṭighañca naappaṭighañca dhammaṃ paṭicca nasappaṭigho dhammo uppajjati",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2277,
+   "lemma": "rūpīdukaṃ paṭiccavārādi",
+   "readings": "Se: pañhāvārampi"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2429,
+   "lemma": "nanakenaci",
+   "readings": "Se: nakenacinaviññeyyo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2430,
+   "lemma": "viññeyyo",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2459,
+   "lemma": "nanakenaci",
+   "readings": "Se: nakenacinaviññeyyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2460,
+   "lemma": "viññeyyañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2599,
+   "lemma": "āsavasampayuttadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits; Se: nāasavasampayuttadukaṃ nāasavasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2600,
+   "lemma": "naāsavasampayuttaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2685,
+   "lemma": "āsavasāsavadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits; Se: nāasavasāsavadukaṃ nāasavañcevanānāsavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2686,
+   "lemma": "naāsavañceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2687,
+   "lemma": "naanāsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2692,
+   "lemma": "naāsavo ceva naanāsavo",
+   "readings": "Se: nāasavoceva nānāsavoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2693,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2697,
+   "lemma": "naāsavañceva",
+   "readings": "Se: nāasavañcevanānāsavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2698,
+   "lemma": "naanāsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2709,
+   "lemma": "naāsavañceva",
+   "readings": "Se: nāasavañcevanānāsavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2710,
+   "lemma": "naanāsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2718,
+   "lemma": "noāsavo ceva naanāsavo ca naanāsavo ceva",
+   "readings": "Se: nānāsavocevanānāsavoca nānāsavocevananocāasavo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2719,
+   "lemma": "nano",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2721,
+   "lemma": "ca āsavo",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2726,
+   "lemma": "naanāsavañceva",
+   "readings": "Se: nānāsavañcevananocāasavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2729,
+   "lemma": "nano ca āsavaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2774,
+   "lemma": "naāsavañceva naanāsavañca naanāsavañceva",
+   "readings": "Se: nāasavañcevanānāsavañca nānāsavañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2775,
+   "lemma": "nanoāsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2803,
+   "lemma": "naāsavañceva naanāsavañca naanāsavañceva",
+   "readings": "Se: nāasavañcevanānāsavañca nānāsavañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2804,
+   "lemma": "nanoāsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2830,
+   "lemma": "āsavaāsavasampayuttadukaṃ paṭiccavārādi",
+   "readings": "Ms: omits; Se: nāasavāasavasampayuttadukaṃ nāasavañcevanāasavavippayuttañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2832,
+   "lemma": "naāsavañceva naāsavavippayuttañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2869,
+   "lemma": "naāsavavippayuttañceva",
+   "readings": "Se: nāasavavippayuttañcevananocāasavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2870,
+   "lemma": "nanoāsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2880,
+   "lemma": "naāsavavippayuttañceva",
+   "readings": "Se: nāasavavippayuttañcevananocāasavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2881,
+   "lemma": "nanoāsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2902,
+   "lemma": "paṭicca naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva",
+   "readings": "Se: paṭiccanāasavocevanāasavavippayuttoca nāasavavippayuttocevananocāasavo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2905,
+   "lemma": "nano ca āsavo",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2912,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva",
+   "readings": "Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2913,
+   "lemma": "nanoāsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2925,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva",
+   "readings": "Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2926,
+   "lemma": "nano",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2927,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2928,
+   "lemma": "āsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2941,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva",
+   "readings": "Se: nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2942,
+   "lemma": "nano",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2943,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2944,
+   "lemma": "āsavañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2952,
+   "lemma": "naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva",
+   "readings": "Se: nāasavocevanāasavavippayuttoca nāasavavippayuttoceva nanocāasavo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2955,
+   "lemma": "nano ca āsavo",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3252,
+   "lemma": "saññojanasaññojaniyadukaṃ",
+   "readings": "Ms: omits; Se: nasaññojanasaññojaniyadukaṃ nasaññojanañcevanāsaññojaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3254,
+   "lemma": "nasaññojanañceva naasaññojaniyañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3264,
+   "lemma": "nasaññojanañceva",
+   "readings": "Se: nasaññojanañcevanāsaññojaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3265,
+   "lemma": "naasaññojaniyañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3275,
+   "lemma": "nasaññojanañceva",
+   "readings": "Se: nasaññojanañcevanāsaññojaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3276,
+   "lemma": "naasaññojaniyañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3309,
+   "lemma": "tīṇi nasaññojanañceva naasaññojaniyañca naasaññojaniyañceva",
+   "readings": "Se: nasaññojanañcevanāsaññojaniyañca nāsaññojaniyañcevananocasaññojanañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3310,
+   "lemma": "nanosaññojanañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3315,
+   "lemma": "naasaññojaniyo",
+   "readings": "Se: nāsaññojaniyoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3316,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3320,
+   "lemma": "tīṇi",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3321,
+   "lemma": "saṅkhittaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3386,
+   "lemma": "nasaññojanavippayuttañceva nano ca",
+   "readings": "Se: nasaññojanavippayuttañcevananocasaññojanaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3387,
+   "lemma": "saññojanaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3404,
+   "lemma": "nasaññojano ceva",
+   "readings": "Se: nasaññojanocevanasaññojanavippayuttoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3406,
+   "lemma": "nasaññojanavippayutto ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3717,
+   "lemma": "ganthaganthaniyadukaṃ",
+   "readings": "Ms: omits; Se: naganthaganthaniyadukaṃ naganthañcevanāganthaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3718,
+   "lemma": "naganthañceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3719,
+   "lemma": "naaganthaniyañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3729,
+   "lemma": "naganthañceva",
+   "readings": "Se: naganthañcevanāganthaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3730,
+   "lemma": "naaganthaniyañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3734,
+   "lemma": "naaganthaniyo ceva",
+   "readings": "Se: nāganthaniyocevananocagantho"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3735,
+   "lemma": "nano",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3737,
+   "lemma": "ca gantho",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3741,
+   "lemma": "naganthañceva",
+   "readings": "Se: naganthañcevanāganthaniyañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3742,
+   "lemma": "naaganthaniyañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3750,
+   "lemma": "nagantho ceva naaganthaniyo ca naaganthaniyo ceva",
+   "readings": "Se: naganthocevanāganthaniyoca nāganthaniyocevananocagantho"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3753,
+   "lemma": "nano ca gantho",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3771,
+   "lemma": "naaganthaniyañceva",
+   "readings": "Se: nāganthaniyañcevananocaganthaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3774,
+   "lemma": "nano ca ganthaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3795,
+   "lemma": "nagantho ceva naaganthaniyo ca naaganthaniyo ceva",
+   "readings": "Se: naganthocevanāganthaniyoca nāganthaniyocevananocagantho"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3798,
+   "lemma": "nano ca gantho",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3805,
+   "lemma": "naganthañceva naaganthaniyañca naaganthaniyañceva",
+   "readings": "Se: naganthañcevanāganthaniyañca nāganthaniyañcevananocaganthañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3806,
+   "lemma": "nano",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3807,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3808,
+   "lemma": "ganthañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3855,
+   "lemma": "nagantho ceva",
+   "readings": "Se: naganthocevanaganthavippayuttoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3856,
+   "lemma": "naganthavippayutto",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3857,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3914,
+   "lemma": "naganthavippayuttañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3915,
+   "lemma": "naganthavippayuttañceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3916,
+   "lemma": "nano",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3917,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3918,
+   "lemma": "ganthañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3957,
+   "lemma": "nagantho ceva naganthavippayutto ca naganthavippayutto ceva",
+   "readings": "Se: naganthocevanagantha vippayuttoca naganthavippayuttocevananocagantho"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3960,
+   "lemma": "nano ca gantho",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4105,
+   "lemma": "uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca dhammaṃ paṭicca",
+   "readings": "Se: nāparāmaṭṭhocevananocaparāmāso"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4111,
+   "lemma": "naparāmāso ceva naaparāmaṭṭho ca naaparāmaṭṭho ceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4112,
+   "lemma": "nanoparāmāso",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4126,
+   "lemma": "ca dhammā uppajjanti hetupaccayā naaparāmaṭṭhañceva nano ca parāmāsaṃ dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4133,
+   "lemma": "uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca naaparāmaṭṭhañceva nano",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4134,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4137,
+   "lemma": "parāmāsañca dhammaṃ paṭicca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4168,
+   "lemma": "naaparāmaṭṭho ca dhammo uppajjati hetupaccayā saṅkhittaṃ parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naaparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto",
+   "readings": "Se: nāparāmaṭṭhoca nāparāmaṭṭhocevananocaparāmāso"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4169,
+   "lemma": "naparāmaṭṭho",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4172,
+   "lemma": "ca parāmāsavippayutto naaparāmaṭṭho",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4312,
+   "lemma": "hetupaccayā",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4321,
+   "lemma": "nanocittaṃ dhammaṃ paṭicca nacitto dhammo uppajjati hetupaccayā nacittañca nanocittañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4323,
+   "lemma": "dhammaṃ paṭicca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4324,
+   "lemma": "nacitto",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4326,
+   "lemma": "dhammo uppajjati",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4475,
+   "lemma": "hetuyā",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4476,
+   "lemma": "nava",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4477,
+   "lemma": "cittānuparivattidukaṃ",
+   "readings": "Se: nacittānuparivattidukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4521,
+   "lemma": "ajjhattikadukaṃ",
+   "readings": "Ms: omits; Se: nājjhattikadukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4522,
+   "lemma": "naajjhattikaṃ",
+   "readings": "Se: nājjhattikaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4822,
+   "lemma": "kilesasaṅkilesikadukaṃ",
+   "readings": "Ms: omits; Se: nakilesasaṅkilesikadukaṃ nakilesañcevanāsaṅkilesikañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4823,
+   "lemma": "nakilesañceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4824,
+   "lemma": "naasaṅkilesikañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4836,
+   "lemma": "tīṇi naasaṅkilesikañceva nano",
+   "readings": "Se: nāsaṅkilesikañcevananocakilesaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4838,
+   "lemma": "ca kilesaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4858,
+   "lemma": "nakileso",
+   "readings": "Se: nakilesocevanāsaṅkilesikoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4861,
+   "lemma": "ceva naasaṅkilesiko ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4881,
+   "lemma": "tīṇi",
+   "readings": "Se: nāsaṅkiliṭṭhañcevananocakilesaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4885,
+   "lemma": "naasaṅkiliṭṭhañceva nano ca kilesaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4896,
+   "lemma": "tīṇi",
+   "readings": "Se: nakilesañcevanāsaṅkiliṭṭhañca nāsaṅkiliṭṭhañcevananocakilesañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4899,
+   "lemma": "nakilesañceva naasaṅkiliṭṭhañca naasaṅkiliṭṭhañceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4900,
+   "lemma": "nano",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4902,
+   "lemma": "ca kilesañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4905,
+   "lemma": "nakileso",
+   "readings": "Se: nāsaṅkiliṭṭhocevananocakileso"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4906,
+   "lemma": "ceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4907,
+   "lemma": "naasaṅkiliṭṭho",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4908,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4948,
+   "lemma": "nakilesavippayuttañceva nano ca",
+   "readings": "Se: nakilesavippayutatañcevananocakilesañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4949,
+   "lemma": "kilesañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4959,
+   "lemma": "tīṇi",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4960,
+   "lemma": "saṅkhittaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5170,
+   "lemma": "tīṇi",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5171,
+   "lemma": "naavitakkaṃ",
+   "readings": "Se: nāvitakkaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5199,
+   "lemma": "tīṇi",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5200,
+   "lemma": "naavicāraṃ",
+   "readings": "Se: nāvicāraṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5228,
+   "lemma": "tīṇi",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5229,
+   "lemma": "naappītikaṃ",
+   "readings": "Se: nāppītikaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5390,
+   "lemma": "tīṇi",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5391,
+   "lemma": "saṅkhittaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5394,
+   "lemma": "arūpāvacaradukaṃ",
+   "readings": "Se: nārūpāvacaradukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5395,
+   "lemma": "naarūpāvacaraṃ",
+   "readings": "Se: nārūpāvacaraṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5409,
+   "lemma": "tīṇi",
+   "readings": "Se: nārūpāvacarañca nanārūpāvacarañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5411,
+   "lemma": "naarūpāvacarañca nanaarūpāvacarañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5429,
+   "lemma": "tīṇi",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5430,
+   "lemma": "naapariyāpannaṃ",
+   "readings": "Se: nāpariyāpannaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5510,
+   "lemma": "tīṇi",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5511,
+   "lemma": "naanuttaraṃ",
+   "readings": "Se: nānuttaraṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 395,
+   "lemma": "hetudukavedanāttikaṃ",
+   "readings": "Ms: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 399,
+   "lemma": "hetudukavedanāttikaṃ nahetuṃ nasukhāya vedanāya sampayuttaṃ",
+   "readings": "Se: nahetudukanavedanāttikaṃ nahetuṃnasukhāyavedanāyasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1077,
+   "lemma": "tīṇi naahetukaṃ naakusalaṃ",
+   "readings": "Se: nāhetukaṃ nākusalaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1115,
+   "lemma": "naahetuko naabyākato",
+   "readings": "Se: nāhetuko nābyākato"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1137,
+   "lemma": "hetusampayuttadukaṃ sahetukadukasadisaṃ hetusahetukadukādikusalattikaṃ nahetuñceva naahetukañca",
+   "readings": "Se: nahetusampayuttadukaṃ nahetu nasahetukadukasadisaṃ nahetusahetukadukanakusalattikaṃ nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1171,
+   "lemma": "nahetu ceva naahetuko ca",
+   "readings": "Se: nanahetucevanāhetukoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1195,
+   "lemma": "naahetuko ceva nana ca hetu",
+   "readings": "Se: nāhetukocevananacahetu"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1202,
+   "lemma": "tīṇi nahetuñceva naahetukañca",
+   "readings": "Se: nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1214,
+   "lemma": "naahetuko ca",
+   "readings": "Se: nāhetuko"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1305,
+   "lemma": "cūḷantaradukānikusalattikaṃ naapaccayaṃ",
+   "readings": "Se: cūḷantaraduka nakusalattikaṃ nāppaccayaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1311,
+   "lemma": "sabbattha ekaṃ naasaṅkhataṃ",
+   "readings": "Se: nāsaṅkhataṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1354,
+   "lemma": "āsavagocchakakusalattikaṃ naāsavaṃ",
+   "readings": "Se: noāsavagocchakaduka nakusalattikaṃ noāsavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1367,
+   "lemma": "naanāsavaṃ kusalaṃ",
+   "readings": "Se: nānāsavaṃ nakusalaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1408,
+   "lemma": "āsavavippayuttaṃ naanāsavaṃ",
+   "readings": "Se: nāasavavippayuttaṃ nānāsavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1440,
+   "lemma": "nakusalaṃ dhammaṃ paṭicca naanārammaṇaṃ nakusalaṃ dhammaṃ paṭicca",
+   "readings": "Se: nānārammaṇaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1549,
+   "lemma": "naasaṅkilesikañceva nano ca kilesaṃ",
+   "readings": "Se: nāsaṅkilesikañcevananocakilesaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1587,
+   "lemma": "kilesavippayuttaṃ naasaṅkilesikaṃ",
+   "readings": "Se: nakilesavippayuttaṃ nāsaṅkilesikaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1944,
+   "lemma": "naaraṇaṃ naanidassanasappaṭighaṃ",
+   "readings": "Se: nāraṇaṃ nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1953,
+   "lemma": "naaraṇaṃ naanidassanasappaṭighaṃ",
+   "readings": "Se: nāraṇaṃ nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1962,
+   "lemma": "naaraṇaṃ naanidassanasappaṭighaṃ",
+   "readings": "Se: nāraṇaṃ nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1977,
+   "lemma": "naanidassanasappaṭighañca naaraṇaṃ naanidassanasappaṭighañca",
+   "readings": "Se: nasanidassanasappaṭighañca nāraṇaṃ nānidassanasappaṭighañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 395,
+   "lemma": "hetudukavedanāttikaṃ",
+   "readings": "Ms: omits; Se: nahetudukanavedanāttikaṃ nahetuṃnasukhāyavedanāyasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 399,
+   "lemma": "nahetuṃ nasukhāya vedanāya sampayuttaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1075,
+   "lemma": "tīṇi",
+   "readings": "Se: nāhetukaṃ nākusalaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1077,
+   "lemma": "naahetukaṃ naakusalaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1114,
+   "lemma": "naahetuko",
+   "readings": "Se: nāhetuko"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1115,
+   "lemma": "naabyākato",
+   "readings": "Se: nābyākato"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1135,
+   "lemma": "hetusampayuttadukaṃ sahetukadukasadisaṃ hetusahetukadukādikusalattikaṃ",
+   "readings": "Se: nahetusampayuttadukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1170,
+   "lemma": "nahetu ceva naahetuko",
+   "readings": "Se: nanahetucevanāhetukoca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1171,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1191,
+   "lemma": "naahetuko",
+   "readings": "Se: nāhetukocevananacahetu"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1195,
+   "lemma": "ceva nana ca hetu",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1200,
+   "lemma": "tīṇi",
+   "readings": "Se: nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1201,
+   "lemma": "nahetuñceva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1202,
+   "lemma": "naahetukañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1213,
+   "lemma": "naahetuko",
+   "readings": "Se: nāhetuko"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1214,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1257,
+   "lemma": "hetuhetusampayuttadukaṃ hetusahetukadukasadisaṃ nahetusahetukadukakusalattikaṃ",
+   "readings": "Se: nahetu ceva nahetuvippayuttadukaṃ nahetu ceva nahetusampayuttadukasadisaṃ nahetunasahetukadukanakusalattikaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1305,
+   "lemma": "naapaccayaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1310,
+   "lemma": "sabbattha ekaṃ",
+   "readings": "Se: nāsaṅkhataṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1311,
+   "lemma": "naasaṅkhataṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1354,
+   "lemma": "naāsavaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1366,
+   "lemma": "naanāsavaṃ",
+   "readings": "Se: nānāsavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1367,
+   "lemma": "kusalaṃ",
+   "readings": "Se: nakusalaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1407,
+   "lemma": "āsavavippayuttaṃ",
+   "readings": "Se: nāasavavippayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1408,
+   "lemma": "naanāsavaṃ",
+   "readings": "Se: nānāsavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1436,
+   "lemma": "nakusalaṃ dhammaṃ paṭicca",
+   "readings": "Se: nānārammaṇaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1437,
+   "lemma": "naanārammaṇaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1440,
+   "lemma": "nakusalaṃ dhammaṃ paṭicca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1548,
+   "lemma": "naasaṅkilesikañceva nano ca",
+   "readings": "Se: nāsaṅkilesikañcevananocakilesaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1549,
+   "lemma": "kilesaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1586,
+   "lemma": "kilesavippayuttaṃ",
+   "readings": "Se: nakilesavippayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1587,
+   "lemma": "naasaṅkilesikaṃ",
+   "readings": "Se: nāsaṅkilesikaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1943,
+   "lemma": "naaraṇaṃ",
+   "readings": "Se: nāraṇaṃ nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1944,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1952,
+   "lemma": "naaraṇaṃ",
+   "readings": "Se: nāraṇaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1953,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "readings": "Se: nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1961,
+   "lemma": "naaraṇaṃ",
+   "readings": "Se: nāraṇaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1962,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "readings": "Se: nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1975,
+   "lemma": "naanidassanasappaṭighañca",
+   "readings": "Se: nasanidassanasappaṭighañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1977,
+   "lemma": "naaraṇaṃ naanidassanasappaṭighañca",
+   "readings": "Se: nāraṇaṃ nānidassanasappaṭighañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 234,
+   "lemma": "nakusalaṃ nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naabyākato nahetu ca dhammā uppajjanti hetupaccayā nakusalaṃ nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naakusalo nahetu ca dhammā uppajjanti",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 297,
+   "lemma": "hetupaccayā naakusalaṃ nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca naakusalo nahetu ca naabyākato nahetu ca dhammā uppajjanti hetupaccayā naakusalaṃ nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naakusalo nahetu ca dhammā uppajjanti",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 584,
+   "lemma": "pañca naakusalaṃ naahetukaṃ",
+   "readings": "Se: nākusalaṃ nāhetukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 594,
+   "lemma": "pañca naabyākataṃ naahetukaṃ",
+   "readings": "Se: nābyākataṃ nāhetukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 606,
+   "lemma": "naahetukañca naabyākataṃ naahetukañca",
+   "readings": "Se: nāhetukañca nābyākataṃ nāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 634,
+   "lemma": "nakusalo naahetuko",
+   "readings": "Se: nākusalo nāhetuko"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 662,
+   "lemma": "naahetukañceva nanahetuñca",
+   "readings": "Se: nāhetukañcevananahetuñca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 771,
+   "lemma": "naanāsavañceva naāsavavippayuttañca",
+   "readings": "Se: nāasavañcevanāasavavippayuttañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 778,
+   "lemma": "naāsavavippayuttañceva nano ca āsavaṃ",
+   "readings": "Se: nāasavavippayuttañcevananocāasavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 1093,
+   "lemma": "pañca naabyākataṃ",
+   "readings": "Se: nābyākataṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 1209,
+   "lemma": "satta saṅkhittaṃ naadukkhamasukhāya vedanāya sampayuttaṃ",
+   "readings": "Se: nādukkhamasukhāyavedanāyasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 1879,
+   "lemma": "cha naanidassanasappaṭighaṃ",
+   "readings": "Se: nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 1898,
+   "lemma": "cha naanidassanaappaṭighaṃ",
+   "readings": "Se: nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 2016,
+   "lemma": "naaraṇañca naanidassanasappaṭighaṃ naaraṇañca",
+   "readings": "Se: nāraṇañca nānidassanasappaṭighaṃ nāraṇañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 2020,
+   "lemma": "naanidassanasappaṭigho naaraṇo",
+   "readings": "Se: nānidassanasappaṭigho nāraṇo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 206,
+   "lemma": "nakusalaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 216,
+   "lemma": "nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naabyākato nahetu",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 217,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 222,
+   "lemma": "dhammā uppajjanti hetupaccayā nakusalaṃ nahetuñca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 223,
+   "lemma": "naabyākataṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 231,
+   "lemma": "nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naakusalo nahetu",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 232,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 234,
+   "lemma": "dhammā uppajjanti",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 268,
+   "lemma": "hetupaccayā",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 269,
+   "lemma": "naakusalaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 279,
+   "lemma": "nahetuñca naabyākataṃ nahetuñca dhammaṃ paṭicca naakusalo nahetu ca naabyākato nahetu",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 280,
+   "lemma": "ca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 285,
+   "lemma": "dhammā uppajjanti hetupaccayā naakusalaṃ nahetuñca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 286,
+   "lemma": "naabyākataṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 297,
+   "lemma": "nahetuñca dhammaṃ paṭicca nakusalo nahetu ca naakusalo nahetu ca dhammā uppajjanti",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 582,
+   "lemma": "pañca",
+   "readings": "Se: nākusalaṃ nāhetukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 584,
+   "lemma": "naakusalaṃ naahetukaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 592,
+   "lemma": "pañca",
+   "readings": "Se: nābyākataṃ nāhetukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 594,
+   "lemma": "naabyākataṃ naahetukaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 606,
+   "lemma": "naabyākataṃ naahetukañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 633,
+   "lemma": "nakusalo",
+   "readings": "Se: nākusalo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 634,
+   "lemma": "naahetuko",
+   "readings": "Se: nāhetuko"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 661,
+   "lemma": "naahetukañceva",
+   "readings": "Se: nāhetukañcevananahetuñca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 662,
+   "lemma": "nanahetuñca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 770,
+   "lemma": "naanāsavañceva",
+   "readings": "Se: nāasavañcevanāasavavippayuttañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 771,
+   "lemma": "naāsavavippayuttañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 775,
+   "lemma": "naāsavavippayuttañceva",
+   "readings": "Se: nāasavavippayuttañcevananocāasavaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 778,
+   "lemma": "nano ca āsavaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1092,
+   "lemma": "pañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1093,
+   "lemma": "naabyākataṃ",
+   "readings": "Se: nābyākataṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1206,
+   "lemma": "satta saṅkhittaṃ",
+   "readings": "Se: nādukkhamasukhāyavedanāyasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1209,
+   "lemma": "naadukkhamasukhāya vedanāya sampayuttaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1878,
+   "lemma": "cha",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1879,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "readings": "Se: nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1897,
+   "lemma": "cha",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1898,
+   "lemma": "naanidassanaappaṭighaṃ",
+   "readings": "Se: nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 2015,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 2016,
+   "lemma": "naaraṇañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 2019,
+   "lemma": "naanidassanasappaṭigho",
+   "readings": "Se: nānidassanasappaṭigho nāraṇo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 2020,
+   "lemma": "naaraṇo",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 11,
+   "lemma": "nakusalo",
+   "readings": "Se: nakusalo nasukhāya vedanāya sampayutto ca nākusalo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 402,
+   "lemma": "pañca naakusalaṃ naadukkhamasukhāya vedanāya sampayuttañca naabyākataṃ naadukkhamasukhāya vedanāya sampayuttañca",
+   "readings": "Se: nākusalaṃ nādukkhamasukhāyavedanāyasampayuttañca nābyākataṃ nādukkhamasukhāyavedanāyasampayuttañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 502,
+   "lemma": "pañca naabyākataṃ",
+   "readings": "Se: nābyākataṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 524,
+   "lemma": "pañca naakusalaṃ",
+   "readings": "Se: nākusalaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 1055,
+   "lemma": "pañca naakusalaṃ",
+   "readings": "Se: nākusalaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 1262,
+   "lemma": "satta naadukkhamasukhāya vedanāya sampayuttaṃ",
+   "readings": "Se: nādukkhamasukhāyavedanāyasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 1788,
+   "lemma": "cha naanidassanaappaṭighaṃ",
+   "readings": "Se: nānidassanāppaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 2158,
+   "lemma": "cha naanidassanasappaṭighaṃ",
+   "readings": "Se: nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 2168,
+   "lemma": "cha naanidassanaappaṭighaṃ",
+   "readings": "Se: nānidassanāppaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 2202,
+   "lemma": "cha saṅkhittaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 11,
+   "lemma": "dhammaṃ paṭicca nakusalo",
+   "readings": "Se: dhammaṃ paṭicca nakusalo nasukhāya vedanāya sampayutto ca nākusalo"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 402,
+   "lemma": "naakusalaṃ naadukkhamasukhāya vedanāya sampayuttañca naabyākataṃ naadukkhamasukhāya vedanāya sampayuttañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 501,
+   "lemma": "pañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 502,
+   "lemma": "naabyākataṃ",
+   "readings": "Se: nābyākataṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 523,
+   "lemma": "pañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 524,
+   "lemma": "naakusalaṃ",
+   "readings": "Se: nākusalaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 1054,
+   "lemma": "pañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 1055,
+   "lemma": "naakusalaṃ",
+   "readings": "Se: nākusalaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 1259,
+   "lemma": "satta",
+   "readings": "Se: nādukkhamasukhāyavedanāyasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 1262,
+   "lemma": "naadukkhamasukhāya vedanāya sampayuttaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 1787,
+   "lemma": "cha",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 1788,
+   "lemma": "naanidassanaappaṭighaṃ",
+   "readings": "Se: nānidassanāppaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 2157,
+   "lemma": "cha",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 2158,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "readings": "Se: nānidassanasappaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 2167,
+   "lemma": "cha",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 2168,
+   "lemma": "naanidassanaappaṭighaṃ",
+   "readings": "Se: nānidassanāppaṭighaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 2201,
+   "lemma": "cha",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 2202,
+   "lemma": "saṅkhittaṃ",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 40,
+   "lemma": "naadhipatiyā",
+   "readings": "Ms: naadhipatiyā tīṇi nakamme ekaṃ naāhāre naindriye najhāne namagge ekaṃ novigate"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 43,
+   "lemma": "naadhipatiyā tīṇi hetuārammaṇapaccayā nanahetu",
+   "readings": "Se: nādhipatiyā nava nahetu"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 229,
+   "lemma": "nahetuñceva naahetukañca",
+   "readings": "Se: nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 551,
+   "lemma": "nocittasampayuttaṃ",
+   "readings": "Ms: nacittasampayuttaṃ; Se: nacittasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 553,
+   "lemma": "dhammaṃ paṭicca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 592,
+   "lemma": "naupādādhammaṃ paṭicca",
+   "readings": "Se: naupādā dhammaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 1030,
+   "lemma": "cūḷantaradukānihetudukaṃ naappaccayaṃ",
+   "readings": "Se: cūḷantaradukanahetudukaṃ nāppaccayaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 40,
+   "lemma": "naadhipatiyā",
+   "readings": "Ms: naadhipatiyā tīṇi nakamme ekaṃ naāhāre naindriye najhāne namagge ekaṃ novigate; Se: nādhipatiyā"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 43,
+   "lemma": "tīṇi hetuārammaṇapaccayā nanahetu",
+   "readings": "Se: nava nahetu"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 228,
+   "lemma": "nahetuñceva",
+   "readings": "Se: nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 229,
+   "lemma": "naahetukañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 551,
+   "lemma": "nocittasampayuttaṃ",
+   "readings": "Ms: nacittasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 553,
+   "lemma": "nocittasampayuttaṃ dhammaṃ paṭicca",
+   "readings": "Se: nacittasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 592,
+   "lemma": "paṭicca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 1029,
+   "lemma": "cūḷantaradukānihetudukaṃ",
+   "readings": "Se: cūḷantaradukanahetudukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 1030,
+   "lemma": "naappaccayaṃ",
+   "readings": "Se: nāppaccayaṃ"
+  }
+ ],
+ "displaces": [
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "-",
+   "position": 15,
+   "lemma": "ganthaniyameva oghaniyameva yoganiyameva",
+   "witness": "Ce",
+   "claim": "{'lectura': 'ganthanīyameva oghanīyameva yoganīyameva'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "-",
+   "position": 50,
+   "lemma": "neva ācayagāmi na apacayagāmimeva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 14,
+   "lemma": "ganthaniyameva oghaniyameva",
+   "witness": "Ce",
+   "claim": "{'lectura': 'ganthanīyameva oghanīyameva yoganīyameva'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 15,
+   "lemma": "yoganiyameva",
+   "witness": "Ce",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 47,
+   "lemma": "neva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 50,
+   "lemma": "ācayagāmi na apacayagāmimeva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 207,
+   "lemma": "naakusalañca naabyākatañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalañca nābyākatañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 427,
+   "lemma": "cha naakusalo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 638,
+   "lemma": "satta naadukkhamasukhāya",
+   "witness": "Se",
+   "claim": "{'lectura': 'nādukkhamasukhāya'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 793,
+   "lemma": "saṅkhittaṃ ācayagāmittikaṃ paṭiccavārādi naācayagāmiṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāacayagāmittikaṃ nāacayagāmiṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 877,
+   "lemma": "saṅkhittaṃ uppannattikaṃ paṭiccavārādi naanuppannaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nauppannattikaṃ nānuppannaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 955,
+   "lemma": "saṅkhittaṃ atītattikaṃ paṭiccavārādi naatītaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nātītattikaṃ nātītaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 963,
+   "lemma": "saṅkhittaṃ naatīto",
+   "witness": "Se",
+   "claim": "{'lectura': 'nātīto'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1038,
+   "lemma": "saṅkhittaṃ atītārammaṇattikaṃ paṭiccavārādi naatītārammaṇaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nātītārammaṇattikaṃ nātītārammaṇaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1050,
+   "lemma": "saṅkhittaṃ ajjhattattikaṃ paṭiccavārādi naajjhattaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nājjhattattikaṃ nājjhattaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1067,
+   "lemma": "saṅkhittaṃ ajjhattārammaṇattikaṃ paṭiccavārādi naajjhattārammaṇaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nājjhattārammaṇattikaṃ nājjhattārammaṇaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1738,
+   "lemma": "hetusahetukadukaṃ paṭiccavārādi nahetuñceva naahetukañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetusahetukadukaṃ nahetuñcevanāhetukañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1772,
+   "lemma": "nahetu ceva naahetuko ca naahetuko ceva na nahetu ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetucevanāhetukoca nāhetukocevananahetuca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1791,
+   "lemma": "naahetukañceva na nahetuñca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetukañcevananahetuñca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 1822,
+   "lemma": "nahetuñceva naahetukañca naahetukañceva na nahetuñca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetuñcevanāhetukañca nāhetukañcevananahetuñca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2111,
+   "lemma": "sappaccayadukaṃ paṭiccavārādi",
+   "witness": "Ms",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2112,
+   "lemma": "satta hetugocchakaṃ niṭṭhitaṃ sappaccayadukaṃ paṭiccavārādi naappaccayaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'cattāri pañhāvārampi evaṃ vitthāretabbaṃ nasappaccayadukaṃ nāppaccayaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2144,
+   "lemma": "saṅkhatadukaṃ paṭiccavārādi naasaṅkhataṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaṅkhatadukaṃ nāsaṅkhataṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2223,
+   "lemma": "uppajjanti hetupaccayā naappaṭighaṃ dhammaṃ paṭicca naappaṭigho dhammo uppajjati hetupaccayā tīṇi nasappaṭighañca naappaṭighañca dhammaṃ paṭicca nasappaṭigho dhammo uppajjati",
+   "witness": "Se",
+   "claim": "{'lectura': 'appajjanti'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2277,
+   "lemma": "rūpīdukaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'pañhāvārampi vitthāretabbaṃ narūpīdukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2430,
+   "lemma": "nanakenaci viññeyyo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakenacinaviññeyyo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2460,
+   "lemma": "nanakenaci viññeyyañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakenacinaviññeyyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2600,
+   "lemma": "āsavasampayuttadukaṃ paṭiccavārādi naāsavasampayuttaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavasampayuttadukaṃ nāasavasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2687,
+   "lemma": "āsavasāsavadukaṃ paṭiccavārādi naāsavañceva naanāsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavasāsavadukaṃ nāasavañcevanānāsavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2693,
+   "lemma": "naāsavo ceva naanāsavo ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavoceva nānāsavoca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2698,
+   "lemma": "naāsavañceva naanāsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanānāsavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2710,
+   "lemma": "naāsavañceva naanāsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanānāsavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2721,
+   "lemma": "noāsavo ceva naanāsavo ca naanāsavo ceva nano ca āsavo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānāsavocevanānāsavoca nānāsavocevananocāasavo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2729,
+   "lemma": "naanāsavañceva nano ca āsavaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānāsavañcevananocāasavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2775,
+   "lemma": "naāsavañceva naanāsavañca naanāsavañceva nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanānāsavañca nānāsavañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2804,
+   "lemma": "naāsavañceva naanāsavañca naanāsavañceva nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanānāsavañca nānāsavañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2832,
+   "lemma": "āsavaāsavasampayuttadukaṃ paṭiccavārādi naāsavañceva naāsavavippayuttañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavāasavasampayuttadukaṃ nāasavañcevanāasavavippayuttañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2870,
+   "lemma": "naāsavavippayuttañceva nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2881,
+   "lemma": "naāsavavippayuttañceva nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2905,
+   "lemma": "paṭicca naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva nano ca āsavo",
+   "witness": "Se",
+   "claim": "{'lectura': 'paṭiccanāasavocevanāasavavippayuttoca nāasavavippayuttocevananocāasavo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2913,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2928,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nano ca āsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2944,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva nano ca āsavañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 2955,
+   "lemma": "naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva nano ca āsavo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavocevanāasavavippayuttoca nāasavavippayuttoceva nanocāasavo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3254,
+   "lemma": "saññojanasaññojaniyadukaṃ nasaññojanañceva naasaññojaniyañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanasaññojaniyadukaṃ nasaññojanañcevanāsaññojaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3265,
+   "lemma": "nasaññojanañceva naasaññojaniyañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanañcevanāsaññojaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3276,
+   "lemma": "nasaññojanañceva naasaññojaniyañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanañcevanāsaññojaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3310,
+   "lemma": "tīṇi nasaññojanañceva naasaññojaniyañca naasaññojaniyañceva nanosaññojanañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanañcevanāsaññojaniyañca nāsaññojaniyañcevananocasaññojanañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3316,
+   "lemma": "naasaññojaniyo ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaññojaniyoca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3719,
+   "lemma": "ganthaganthaniyadukaṃ naganthañceva naaganthaniyañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthaganthaniyadukaṃ naganthañcevanāganthaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3730,
+   "lemma": "naganthañceva naaganthaniyañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthañcevanāganthaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3737,
+   "lemma": "naaganthaniyo ceva nano ca gantho",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāganthaniyocevananocagantho'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3742,
+   "lemma": "naganthañceva naaganthaniyañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthañcevanāganthaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3753,
+   "lemma": "nagantho ceva naaganthaniyo ca naaganthaniyo ceva nano ca gantho",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthocevanāganthaniyoca nāganthaniyocevananocagantho'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3774,
+   "lemma": "naaganthaniyañceva nano ca ganthaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāganthaniyañcevananocaganthaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3798,
+   "lemma": "nagantho ceva naaganthaniyo ca naaganthaniyo ceva nano ca gantho",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthocevanāganthaniyoca nāganthaniyocevananocagantho'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 3808,
+   "lemma": "naganthañceva naaganthaniyañca naaganthaniyañceva nano ca ganthañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthañcevanāganthaniyañca nāganthaniyañcevananocaganthañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4126,
+   "lemma": "uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca naaparāmaṭṭho ceva nanoparāmāso ca dhammā uppajjanti hetupaccayā naaparāmaṭṭhañceva nano ca parāmāsaṃ dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāparāmaṭṭhocevananocaparāmāso'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4172,
+   "lemma": "naaparāmaṭṭho ca dhammo uppajjati hetupaccayā saṅkhittaṃ parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naaparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho ca parāmāsavippayutto naaparāmaṭṭho",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāparāmaṭṭhoca nāparāmaṭṭhocevananocaparāmāso'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4326,
+   "lemma": "hetupaccayā nanocittaṃ dhammaṃ paṭicca nacitto dhammo uppajjati hetupaccayā nacittañca nanocittañca dhammaṃ paṭicca nacitto dhammo uppajjati",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4477,
+   "lemma": "hetuyā nava cittānuparivattidukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nacittānuparivattidukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4522,
+   "lemma": "ajjhattikadukaṃ naajjhattikaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nājjhattikadukaṃ nājjhattikaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4824,
+   "lemma": "kilesasaṅkilesikadukaṃ nakilesañceva naasaṅkilesikañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakilesasaṅkilesikadukaṃ nakilesañcevanāsaṅkilesikañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4838,
+   "lemma": "tīṇi naasaṅkilesikañceva nano ca kilesaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkilesikañcevananocakilesaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4861,
+   "lemma": "nakileso ceva naasaṅkilesiko ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakilesocevanāsaṅkilesikoca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4885,
+   "lemma": "tīṇi naasaṅkiliṭṭhañceva nano ca kilesaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkiliṭṭhañcevananocakilesaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4902,
+   "lemma": "tīṇi nakilesañceva naasaṅkiliṭṭhañca naasaṅkiliṭṭhañceva nano ca kilesañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakilesañcevanāsaṅkiliṭṭhañca nāsaṅkiliṭṭhañcevananocakilesañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4908,
+   "lemma": "nakileso ceva naasaṅkiliṭṭho ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkiliṭṭhocevananocakileso'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 4949,
+   "lemma": "nakilesavippayuttañceva nano ca kilesañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakilesavippayutatañcevananocakilesañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5171,
+   "lemma": "tīṇi naavitakkaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāvitakkaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5200,
+   "lemma": "tīṇi naavicāraṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāvicāraṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5229,
+   "lemma": "tīṇi naappītikaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāppītikaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5395,
+   "lemma": "arūpāvacaradukaṃ naarūpāvacaraṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nārūpāvacaradukaṃ nārūpāvacaraṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5411,
+   "lemma": "tīṇi naarūpāvacarañca nanaarūpāvacarañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nārūpāvacarañca nanārūpāvacarañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5430,
+   "lemma": "tīṇi naapariyāpannaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāpariyāpannaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "-",
+   "position": 5511,
+   "lemma": "tīṇi naanuttaraṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānuttaraṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 206,
+   "lemma": "naakusalañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 207,
+   "lemma": "naabyākatañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nābyākatañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 426,
+   "lemma": "cha",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 427,
+   "lemma": "naakusalo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 792,
+   "lemma": "saṅkhittaṃ ācayagāmittikaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāacayagāmittikaṃ nāacayagāmiṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 793,
+   "lemma": "naācayagāmiṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 876,
+   "lemma": "saṅkhittaṃ uppannattikaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nauppannattikaṃ nānuppannaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 877,
+   "lemma": "naanuppannaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 954,
+   "lemma": "saṅkhittaṃ atītattikaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nātītattikaṃ nātītaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 955,
+   "lemma": "naatītaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1037,
+   "lemma": "saṅkhittaṃ atītārammaṇattikaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nātītārammaṇattikaṃ nātītārammaṇaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1038,
+   "lemma": "naatītārammaṇaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1049,
+   "lemma": "saṅkhittaṃ ajjhattattikaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nājjhattattikaṃ nājjhattaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1050,
+   "lemma": "naajjhattaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1066,
+   "lemma": "saṅkhittaṃ ajjhattārammaṇattikaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nājjhattārammaṇattikaṃ nājjhattārammaṇaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1067,
+   "lemma": "naajjhattārammaṇaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1736,
+   "lemma": "hetusahetukadukaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetusahetukadukaṃ nahetuñcevanāhetukañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1737,
+   "lemma": "nahetuñceva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1738,
+   "lemma": "naahetukañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1765,
+   "lemma": "nahetu ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetucevanāhetukoca nāhetukocevananahetuca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1767,
+   "lemma": "naahetuko ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1772,
+   "lemma": "naahetuko ceva na nahetu ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1789,
+   "lemma": "naahetukañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetukañcevananahetuñca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1791,
+   "lemma": "na nahetuñca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1818,
+   "lemma": "nahetuñceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetuñcevanāhetukañca nāhetukañcevananahetuñca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1819,
+   "lemma": "naahetukañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1822,
+   "lemma": "naahetukañceva na nahetuñca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1891,
+   "lemma": "nahetuvippayutto ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetuvippayuttocevananahetuca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 1894,
+   "lemma": "na nahetu ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2111,
+   "lemma": "satta hetugocchakaṃ niṭṭhitaṃ sappaccayadukaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'cattāri pañhāvārampi evaṃ vitthāretabbaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2112,
+   "lemma": "naappaccayaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasappaccayadukaṃ nāppaccayaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2143,
+   "lemma": "saṅkhatadukaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaṅkhatadukaṃ nāsaṅkhataṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2144,
+   "lemma": "naasaṅkhataṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2207,
+   "lemma": "uppajjanti",
+   "witness": "Se",
+   "claim": "{'lectura': 'appajjanti'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2223,
+   "lemma": "hetupaccayā naappaṭighaṃ dhammaṃ paṭicca naappaṭigho dhammo uppajjati hetupaccayā tīṇi nasappaṭighañca naappaṭighañca dhammaṃ paṭicca nasappaṭigho dhammo uppajjati",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2277,
+   "lemma": "rūpīdukaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'pañhāvārampi'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2429,
+   "lemma": "nanakenaci",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakenacinaviññeyyo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2430,
+   "lemma": "viññeyyo",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2459,
+   "lemma": "nanakenaci",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakenacinaviññeyyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2460,
+   "lemma": "viññeyyañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2599,
+   "lemma": "āsavasampayuttadukaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavasampayuttadukaṃ nāasavasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2600,
+   "lemma": "naāsavasampayuttaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2685,
+   "lemma": "āsavasāsavadukaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavasāsavadukaṃ nāasavañcevanānāsavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2686,
+   "lemma": "naāsavañceva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2687,
+   "lemma": "naanāsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2692,
+   "lemma": "naāsavo ceva naanāsavo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavoceva nānāsavoca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2693,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2697,
+   "lemma": "naāsavañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanānāsavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2698,
+   "lemma": "naanāsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2709,
+   "lemma": "naāsavañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanānāsavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2710,
+   "lemma": "naanāsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2718,
+   "lemma": "noāsavo ceva naanāsavo ca naanāsavo ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānāsavocevanānāsavoca nānāsavocevananocāasavo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2719,
+   "lemma": "nano",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2721,
+   "lemma": "ca āsavo",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2726,
+   "lemma": "naanāsavañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānāsavañcevananocāasavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2729,
+   "lemma": "nano ca āsavaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2774,
+   "lemma": "naāsavañceva naanāsavañca naanāsavañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanānāsavañca nānāsavañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2775,
+   "lemma": "nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2803,
+   "lemma": "naāsavañceva naanāsavañca naanāsavañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanānāsavañca nānāsavañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2804,
+   "lemma": "nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2830,
+   "lemma": "āsavaāsavasampayuttadukaṃ paṭiccavārādi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavāasavasampayuttadukaṃ nāasavañcevanāasavavippayuttañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2832,
+   "lemma": "naāsavañceva naāsavavippayuttañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2869,
+   "lemma": "naāsavavippayuttañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2870,
+   "lemma": "nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2880,
+   "lemma": "naāsavavippayuttañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2881,
+   "lemma": "nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2902,
+   "lemma": "paṭicca naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'paṭiccanāasavocevanāasavavippayuttoca nāasavavippayuttocevananocāasavo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2905,
+   "lemma": "nano ca āsavo",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2912,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2913,
+   "lemma": "nanoāsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2925,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2926,
+   "lemma": "nano",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2927,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2928,
+   "lemma": "āsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2941,
+   "lemma": "naāsavañceva naāsavavippayuttañca naāsavavippayuttañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanāasavavippayuttañca nāasavavippayuttañcevananocāasavañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2942,
+   "lemma": "nano",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2943,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2944,
+   "lemma": "āsavañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2952,
+   "lemma": "naāsavo ceva naāsavavippayutto ca naāsavavippayutto ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavocevanāasavavippayuttoca nāasavavippayuttoceva nanocāasavo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 2955,
+   "lemma": "nano ca āsavo",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3252,
+   "lemma": "saññojanasaññojaniyadukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanasaññojaniyadukaṃ nasaññojanañcevanāsaññojaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3254,
+   "lemma": "nasaññojanañceva naasaññojaniyañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3264,
+   "lemma": "nasaññojanañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanañcevanāsaññojaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3265,
+   "lemma": "naasaññojaniyañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3275,
+   "lemma": "nasaññojanañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanañcevanāsaññojaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3276,
+   "lemma": "naasaññojaniyañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3309,
+   "lemma": "tīṇi nasaññojanañceva naasaññojaniyañca naasaññojaniyañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanañcevanāsaññojaniyañca nāsaññojaniyañcevananocasaññojanañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3310,
+   "lemma": "nanosaññojanañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3315,
+   "lemma": "naasaññojaniyo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaññojaniyoca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3316,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3386,
+   "lemma": "nasaññojanavippayuttañceva nano ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasaññojanavippayuttañcevananocasaññojanaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3387,
+   "lemma": "saññojanaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3717,
+   "lemma": "ganthaganthaniyadukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthaganthaniyadukaṃ naganthañcevanāganthaniyañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3718,
+   "lemma": "naganthañceva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3719,
+   "lemma": "naaganthaniyañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3734,
+   "lemma": "naaganthaniyo ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāganthaniyocevananocagantho'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3735,
+   "lemma": "nano",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3737,
+   "lemma": "ca gantho",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3750,
+   "lemma": "nagantho ceva naaganthaniyo ca naaganthaniyo ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthocevanāganthaniyoca nāganthaniyocevananocagantho'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3753,
+   "lemma": "nano ca gantho",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3771,
+   "lemma": "naaganthaniyañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāganthaniyañcevananocaganthaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3774,
+   "lemma": "nano ca ganthaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3795,
+   "lemma": "nagantho ceva naaganthaniyo ca naaganthaniyo ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthocevanāganthaniyoca nāganthaniyocevananocagantho'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3798,
+   "lemma": "nano ca gantho",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3805,
+   "lemma": "naganthañceva naaganthaniyañca naaganthaniyañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthañcevanāganthaniyañca nāganthaniyañcevananocaganthañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3806,
+   "lemma": "nano",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3807,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3808,
+   "lemma": "ganthañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3857,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3914,
+   "lemma": "naganthavippayuttañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3915,
+   "lemma": "naganthavippayuttañceva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3916,
+   "lemma": "nano",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3917,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3918,
+   "lemma": "ganthañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3957,
+   "lemma": "nagantho ceva naganthavippayutto ca naganthavippayutto ceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'naganthocevanagantha vippayuttoca naganthavippayuttocevananocagantho'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 3960,
+   "lemma": "nano ca gantho",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4105,
+   "lemma": "uppajjati hetupaccayā naparāmāsañceva naaparāmaṭṭhañca dhammaṃ paṭicca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāparāmaṭṭhocevananocaparāmāso'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4111,
+   "lemma": "naparāmāso ceva naaparāmaṭṭho ca naaparāmaṭṭho ceva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4112,
+   "lemma": "nanoparāmāso",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4126,
+   "lemma": "ca dhammā uppajjanti hetupaccayā naaparāmaṭṭhañceva nano ca parāmāsaṃ dhammaṃ paṭicca naparāmāso ceva naaparāmaṭṭho ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4168,
+   "lemma": "naaparāmaṭṭho ca dhammo uppajjati hetupaccayā saṅkhittaṃ parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto naaparāmaṭṭho dhammo uppajjati hetupaccayā parāmāsavippayuttaṃ naparāmaṭṭhaṃ dhammaṃ paṭicca parāmāsavippayutto",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāparāmaṭṭhoca nāparāmaṭṭhocevananocaparāmāso'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4169,
+   "lemma": "naparāmaṭṭho",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4172,
+   "lemma": "ca parāmāsavippayutto naaparāmaṭṭho",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4312,
+   "lemma": "hetupaccayā",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4321,
+   "lemma": "nanocittaṃ dhammaṃ paṭicca nacitto dhammo uppajjati hetupaccayā nacittañca nanocittañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4323,
+   "lemma": "dhammaṃ paṭicca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4324,
+   "lemma": "nacitto",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4326,
+   "lemma": "dhammo uppajjati",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4477,
+   "lemma": "cittānuparivattidukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nacittānuparivattidukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4521,
+   "lemma": "ajjhattikadukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nājjhattikadukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4522,
+   "lemma": "naajjhattikaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nājjhattikaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4822,
+   "lemma": "kilesasaṅkilesikadukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakilesasaṅkilesikadukaṃ nakilesañcevanāsaṅkilesikañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4823,
+   "lemma": "nakilesañceva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4824,
+   "lemma": "naasaṅkilesikañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4836,
+   "lemma": "tīṇi naasaṅkilesikañceva nano",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkilesikañcevananocakilesaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4838,
+   "lemma": "ca kilesaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4900,
+   "lemma": "nano",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4902,
+   "lemma": "ca kilesañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4905,
+   "lemma": "nakileso",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkiliṭṭhocevananocakileso'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4906,
+   "lemma": "ceva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4907,
+   "lemma": "naasaṅkiliṭṭho",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4908,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4948,
+   "lemma": "nakilesavippayuttañceva nano ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakilesavippayutatañcevananocakilesañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 4949,
+   "lemma": "kilesañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5171,
+   "lemma": "naavitakkaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāvitakkaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5200,
+   "lemma": "naavicāraṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāvicāraṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5229,
+   "lemma": "naappītikaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāppītikaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5394,
+   "lemma": "arūpāvacaradukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nārūpāvacaradukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5395,
+   "lemma": "naarūpāvacaraṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nārūpāvacaraṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5430,
+   "lemma": "naapariyāpannaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāpariyāpannaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.2",
+   "change": "+",
+   "position": 5511,
+   "lemma": "naanuttaraṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānuttaraṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 399,
+   "lemma": "hetudukavedanāttikaṃ nahetuṃ nasukhāya vedanāya sampayuttaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetudukanavedanāttikaṃ nahetuṃnasukhāyavedanāyasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1077,
+   "lemma": "tīṇi naahetukaṃ naakusalaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetukaṃ nākusalaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1115,
+   "lemma": "naahetuko naabyākato",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetuko nābyākato'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1137,
+   "lemma": "hetusampayuttadukaṃ sahetukadukasadisaṃ hetusahetukadukādikusalattikaṃ nahetuñceva naahetukañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetusampayuttadukaṃ nahetu nasahetukadukasadisaṃ nahetusahetukadukanakusalattikaṃ nahetuñcevanāhetukañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1171,
+   "lemma": "nahetu ceva naahetuko ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nanahetucevanāhetukoca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1195,
+   "lemma": "naahetuko ceva nana ca hetu",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetukocevananacahetu'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1202,
+   "lemma": "tīṇi nahetuñceva naahetukañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetuñcevanāhetukañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1214,
+   "lemma": "naahetuko ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetuko'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1257,
+   "lemma": "nahetusahetukadukakusalattikaṃ",
+   "witness": "Ms",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1305,
+   "lemma": "cūḷantaradukānikusalattikaṃ naapaccayaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'cūḷantaraduka nakusalattikaṃ nāppaccayaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1311,
+   "lemma": "sabbattha ekaṃ naasaṅkhataṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkhataṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1354,
+   "lemma": "āsavagocchakakusalattikaṃ naāsavaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'noāsavagocchakaduka nakusalattikaṃ noāsavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1367,
+   "lemma": "naanāsavaṃ kusalaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānāsavaṃ nakusalaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1408,
+   "lemma": "āsavavippayuttaṃ naanāsavaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavavippayuttaṃ nānāsavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1440,
+   "lemma": "nakusalaṃ dhammaṃ paṭicca naanārammaṇaṃ nakusalaṃ dhammaṃ paṭicca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānārammaṇaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1549,
+   "lemma": "naasaṅkilesikañceva nano ca kilesaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkilesikañcevananocakilesaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1587,
+   "lemma": "kilesavippayuttaṃ naasaṅkilesikaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakilesavippayuttaṃ nāsaṅkilesikaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1944,
+   "lemma": "naaraṇaṃ naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāraṇaṃ nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1953,
+   "lemma": "naaraṇaṃ naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāraṇaṃ nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1962,
+   "lemma": "naaraṇaṃ naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāraṇaṃ nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "-",
+   "position": 1977,
+   "lemma": "naanidassanasappaṭighañca naaraṇaṃ naanidassanasappaṭighañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasanidassanasappaṭighañca nāraṇaṃ nānidassanasappaṭighañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1114,
+   "lemma": "naahetuko",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetuko'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1115,
+   "lemma": "naabyākato",
+   "witness": "Se",
+   "claim": "{'lectura': 'nābyākato'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1135,
+   "lemma": "hetusampayuttadukaṃ sahetukadukasadisaṃ hetusahetukadukādikusalattikaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetusampayuttadukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1170,
+   "lemma": "nahetu ceva naahetuko",
+   "witness": "Se",
+   "claim": "{'lectura': 'nanahetucevanāhetukoca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1171,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1200,
+   "lemma": "tīṇi",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetuñcevanāhetukañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1201,
+   "lemma": "nahetuñceva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1202,
+   "lemma": "naahetukañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1213,
+   "lemma": "naahetuko",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetuko'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1214,
+   "lemma": "ca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1305,
+   "lemma": "naapaccayaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1354,
+   "lemma": "naāsavaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1366,
+   "lemma": "naanāsavaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānāsavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1367,
+   "lemma": "kusalaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakusalaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1407,
+   "lemma": "āsavavippayuttaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavavippayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1408,
+   "lemma": "naanāsavaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānāsavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1436,
+   "lemma": "nakusalaṃ dhammaṃ paṭicca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānārammaṇaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1548,
+   "lemma": "naasaṅkilesikañceva nano ca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkilesikañcevananocakilesaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1549,
+   "lemma": "kilesaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1586,
+   "lemma": "kilesavippayuttaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nakilesavippayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1587,
+   "lemma": "naasaṅkilesikaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāsaṅkilesikaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1952,
+   "lemma": "naaraṇaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāraṇaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1953,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1961,
+   "lemma": "naaraṇaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāraṇaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1962,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1975,
+   "lemma": "naanidassanasappaṭighañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nasanidassanasappaṭighañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.3",
+   "change": "+",
+   "position": 1977,
+   "lemma": "naaraṇaṃ naanidassanasappaṭighañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāraṇaṃ nānidassanasappaṭighañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 584,
+   "lemma": "pañca naakusalaṃ naahetukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalaṃ nāhetukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 594,
+   "lemma": "pañca naabyākataṃ naahetukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nābyākataṃ nāhetukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 606,
+   "lemma": "naahetukañca naabyākataṃ naahetukañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetukañca nābyākataṃ nāhetukañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 634,
+   "lemma": "nakusalo naahetuko",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalo nāhetuko'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 662,
+   "lemma": "naahetukañceva nanahetuñca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetukañcevananahetuñca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 771,
+   "lemma": "naanāsavañceva naāsavavippayuttañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavañcevanāasavavippayuttañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 778,
+   "lemma": "naāsavavippayuttañceva nano ca āsavaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 1093,
+   "lemma": "pañca naabyākataṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nābyākataṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 1209,
+   "lemma": "satta saṅkhittaṃ naadukkhamasukhāya vedanāya sampayuttaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nādukkhamasukhāyavedanāyasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 1879,
+   "lemma": "cha naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 1898,
+   "lemma": "cha naanidassanaappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 2016,
+   "lemma": "naaraṇañca naanidassanasappaṭighaṃ naaraṇañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāraṇañca nānidassanasappaṭighaṃ nāraṇañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "-",
+   "position": 2020,
+   "lemma": "naanidassanasappaṭigho naaraṇo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭigho nāraṇo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 268,
+   "lemma": "hetupaccayā",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 606,
+   "lemma": "naabyākataṃ naahetukañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 633,
+   "lemma": "nakusalo",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 634,
+   "lemma": "naahetuko",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetuko'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 661,
+   "lemma": "naahetukañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāhetukañcevananahetuñca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 662,
+   "lemma": "nanahetuñca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 775,
+   "lemma": "naāsavavippayuttañceva",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāasavavippayuttañcevananocāasavaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 778,
+   "lemma": "nano ca āsavaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1093,
+   "lemma": "naabyākataṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nābyākataṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1879,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 1898,
+   "lemma": "naanidassanaappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 2015,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 2016,
+   "lemma": "naaraṇañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 2019,
+   "lemma": "naanidassanasappaṭigho",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭigho nāraṇo'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.4",
+   "change": "+",
+   "position": 2020,
+   "lemma": "naaraṇo",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 402,
+   "lemma": "pañca naakusalaṃ naadukkhamasukhāya vedanāya sampayuttañca naabyākataṃ naadukkhamasukhāya vedanāya sampayuttañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalaṃ nādukkhamasukhāyavedanāyasampayuttañca nābyākataṃ nādukkhamasukhāyavedanāyasampayuttañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 502,
+   "lemma": "pañca naabyākataṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nābyākataṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 524,
+   "lemma": "pañca naakusalaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 1055,
+   "lemma": "pañca naakusalaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 1262,
+   "lemma": "satta naadukkhamasukhāya vedanāya sampayuttaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nādukkhamasukhāyavedanāyasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 1788,
+   "lemma": "cha naanidassanaappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanāppaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 2158,
+   "lemma": "cha naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "-",
+   "position": 2168,
+   "lemma": "cha naanidassanaappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanāppaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 402,
+   "lemma": "naakusalaṃ naadukkhamasukhāya vedanāya sampayuttañca naabyākataṃ naadukkhamasukhāya vedanāya sampayuttañca",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 502,
+   "lemma": "naabyākataṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nābyākataṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 524,
+   "lemma": "naakusalaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 1055,
+   "lemma": "naakusalaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nākusalaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 1788,
+   "lemma": "naanidassanaappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanāppaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 2158,
+   "lemma": "naanidassanasappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanasappaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.5",
+   "change": "+",
+   "position": 2168,
+   "lemma": "naanidassanaappaṭighaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nānidassanāppaṭighaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 43,
+   "lemma": "naadhipatiyā tīṇi hetuārammaṇapaccayā nanahetu",
+   "witness": "Se",
+   "claim": "{'lectura': 'nādhipatiyā nava nahetu'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 229,
+   "lemma": "nahetuñceva naahetukañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetuñcevanāhetukañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 551,
+   "lemma": "nocittasampayuttaṃ",
+   "witness": "Ms",
+   "claim": "{'lectura': 'nacittasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 551,
+   "lemma": "nocittasampayuttaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nacittasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 592,
+   "lemma": "naupādādhammaṃ paṭicca",
+   "witness": "Se",
+   "claim": "{'lectura': 'naupādā dhammaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 1030,
+   "lemma": "cūḷantaradukānihetudukaṃ naappaccayaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'cūḷantaradukanahetudukaṃ nāppaccayaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 40,
+   "lemma": "naadhipatiyā",
+   "witness": "Se",
+   "claim": "{'lectura': 'nādhipatiyā'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 43,
+   "lemma": "tīṇi hetuārammaṇapaccayā nanahetu",
+   "witness": "Se",
+   "claim": "{'lectura': 'nava nahetu'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 553,
+   "lemma": "nocittasampayuttaṃ dhammaṃ paṭicca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nacittasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 553,
+   "lemma": "nocittasampayuttaṃ dhammaṃ paṭicca",
+   "witness": "Ms",
+   "claim": "{'lectura': 'nacittasampayuttaṃ dhammaṃ paṭicca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 1029,
+   "lemma": "cūḷantaradukānihetudukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'cūḷantaradukanahetudukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 1030,
+   "lemma": "naappaccayaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāppaccayaṃ'}"
+  }
+ ],
+ "editions": {
+  "Ce": {
+   "units with its text": 6007,
+   "collated": {
+    "today": 6001,
+    "joined": 6006
+   },
+   "admitted by": {
+    "today": {
+     "as printed": 6001,
+     "discarded": 6
+    },
+    "joined": {
+     "as printed": 6001,
+     "divisions joined": 5,
+     "discarded": 1
+    }
+   },
+   "enters": {
+    "Paṭṭh VI.2": {
+     "overlap": 0.187,
+     "overlap joined": 0.742,
+     "today": false,
+     "joined": true,
+     "by today": "discarded",
+     "by joined": "divisions joined",
+     "readings today": 0,
+     "omissions today": 0,
+     "abbreviations today": 0,
+     "concord today": 0,
+     "entries today": 0,
+     "readings joined": 177,
+     "omissions joined": 181,
+     "abbreviations joined": 88,
+     "concord joined": 496,
+     "entries joined": 972,
+     "unavailable notes today": 441,
+     "other editions' entries moved": {
+      "-": 83,
+      "+": 187
+     },
+     "other editions' claims displaced, composed": {
+      "-": 70,
+      "+": 151
+     },
+     "other editions' sites re-segmented": 69,
+     "other editions' sites left silent": 2
+    },
+    "Paṭṭh VI.3": {
+     "overlap": 0.22,
+     "overlap joined": 0.757,
+     "today": false,
+     "joined": true,
+     "by today": "discarded",
+     "by joined": "divisions joined",
+     "readings today": 0,
+     "omissions today": 0,
+     "abbreviations today": 0,
+     "concord today": 0,
+     "entries today": 0,
+     "readings joined": 53,
+     "omissions joined": 38,
+     "abbreviations joined": 32,
+     "concord joined": 204,
+     "entries joined": 338,
+     "unavailable notes today": 202,
+     "other editions' entries moved": {
+      "-": 21,
+      "+": 40
+     },
+     "other editions' claims displaced, composed": {
+      "-": 21,
+      "+": 27
+     },
+     "other editions' sites re-segmented": 19,
+     "other editions' sites left silent": 2
+    },
+    "Paṭṭh VI.4": {
+     "overlap": 0.152,
+     "overlap joined": 0.818,
+     "today": false,
+     "joined": true,
+     "by today": "discarded",
+     "by joined": "divisions joined",
+     "readings today": 0,
+     "omissions today": 0,
+     "abbreviations today": 0,
+     "concord today": 0,
+     "entries today": 0,
+     "readings joined": 49,
+     "omissions joined": 127,
+     "abbreviations joined": 59,
+     "concord joined": 144,
+     "entries joined": 380,
+     "unavailable notes today": 188,
+     "other editions' entries moved": {
+      "-": 15,
+      "+": 40
+     },
+     "other editions' claims displaced, composed": {
+      "-": 13,
+      "+": 15
+     },
+     "other editions' sites re-segmented": 12,
+     "other editions' sites left silent": 1
+    },
+    "Paṭṭh VI.5": {
+     "overlap": 0.219,
+     "overlap joined": 0.723,
+     "today": false,
+     "joined": true,
+     "by today": "discarded",
+     "by joined": "divisions joined",
+     "readings today": 0,
+     "omissions today": 0,
+     "abbreviations today": 0,
+     "concord today": 0,
+     "entries today": 0,
+     "readings joined": 38,
+     "omissions joined": 24,
+     "abbreviations joined": 47,
+     "concord joined": 172,
+     "entries joined": 338,
+     "unavailable notes today": 199,
+     "other editions' entries moved": {
+      "-": 10,
+      "+": 18
+     },
+     "other editions' claims displaced, composed": {
+      "-": 8,
+      "+": 7
+     },
+     "other editions' sites re-segmented": 7,
+     "other editions' sites left silent": 0
+    },
+    "Paṭṭh VI.6": {
+     "overlap": 0.196,
+     "overlap joined": 0.788,
+     "today": false,
+     "joined": true,
+     "by today": "discarded",
+     "by joined": "divisions joined",
+     "readings today": 0,
+     "omissions today": 0,
+     "abbreviations today": 0,
+     "concord today": 0,
+     "entries today": 0,
+     "readings joined": 48,
+     "omissions joined": 24,
+     "abbreviations joined": 56,
+     "concord joined": 201,
+     "entries joined": 334,
+     "unavailable notes today": 182,
+     "other editions' entries moved": {
+      "-": 7,
+      "+": 9
+     },
+     "other editions' claims displaced, composed": {
+      "-": 6,
+      "+": 6
+     },
+     "other editions' sites re-segmented": 5,
+     "other editions' sites left silent": 1
+    }
+   },
+   "leaves": {},
+   "stays out": {
+    "SN 55.61": [
+     0.278,
+     0.278
+    ]
+   },
+   "not collated (an error, kept)": []
+  },
+  "Ee": {
+   "units with its text": 6190,
+   "collated": {
+    "today": 6176,
+    "joined": 6177
+   },
+   "admitted by": {
+    "today": {
+     "as printed": 6126,
+     "expanded text": 38,
+     "discarded": 14,
+     "Jātaka gate": 11,
+     "PTS_GATE_EXCEPTIONS": 1
+    },
+    "joined": {
+     "as printed": 6126,
+     "expanded text": 38,
+     "discarded": 13,
+     "Jātaka gate": 11,
+     "PTS_GATE_EXCEPTIONS": 1,
+     "divisions joined": 1
+    }
+   },
+   "enters": {
+    "Dhs I.6": {
+     "overlap": 0.19,
+     "overlap joined": 0.845,
+     "today": false,
+     "joined": true,
+     "by today": "discarded",
+     "by joined": "divisions joined",
+     "readings today": 0,
+     "omissions today": 0,
+     "abbreviations today": 0,
+     "concord today": 0,
+     "entries today": 0,
+     "readings joined": 4,
+     "omissions joined": 2,
+     "abbreviations joined": 0,
+     "concord joined": 5,
+     "entries joined": 11,
+     "unavailable notes today": 2,
+     "other editions' entries moved": {
+      "-": 2,
+      "+": 4
+     },
+     "other editions' claims displaced, composed": {
+      "-": 2,
+      "+": 4
+     },
+     "other editions' sites re-segmented": 1,
+     "other editions' sites left silent": 0
+    }
+   },
+   "leaves": {},
+   "stays out": {
+    "Nidd II 23": [
+     0.116,
+     0.135
+    ],
+    "Thig 8.2": [
+     0.227,
+     0.227
+    ],
+    "Vin VI.13": [
+     0.208,
+     0.208
+    ],
+    "Vin VI.23": [
+     0.172,
+     0.172
+    ],
+    "Yam I.1": [
+     0.229,
+     0.268
+    ],
+    "Yam I.2": [
+     0.122,
+     0.189
+    ],
+    "Yam I.3": [
+     0.125,
+     0.193
+    ],
+    "Yam I.5": [
+     0.083,
+     0.134
+    ],
+    "Yam I.6": [
+     0.075,
+     0.139
+    ],
+    "Yam I.7": [
+     0.05,
+     0.05
+    ],
+    "Yam II.1": [
+     0.107,
+     0.107
+    ],
+    "Yam II.3": [
+     0.093,
+     0.119
+    ],
+    "Yam II.5": [
+     0.048,
+     0.048
+    ]
+   },
+   "not collated (an error, kept)": []
+  },
+  "Ke": {
+   "units with its text": 5741,
+   "collated": {
+    "today": 5721,
+    "joined": 5721
+   },
+   "admitted by": {
+    "today": {
+     "as printed": 5721,
+     "discarded": 20
+    },
+    "joined": {
+     "as printed": 5721,
+     "discarded": 20
+    }
+   },
+   "enters": {},
+   "leaves": {},
+   "stays out": {
+    "AN 3.155": [
+     0.133,
+     0.133
+    ],
+    "MN 47": [
+     0.201,
+     0.201
+    ],
+    "Paṭṭh I.2": [
+     0.232,
+     0.232
+    ],
+    "Pv 17": [
+     0.015,
+     0.015
+    ],
+    "Pv 37": [
+     0.009,
+     0.009
+    ],
+    "Pv 39": [
+     0.019,
+     0.019
+    ],
+    "SN 10.4": [
+     0.214,
+     0.214
+    ],
+    "SN 12.49": [
+     0.254,
+     0.254
+    ],
+    "SN 15.2": [
+     0.204,
+     0.204
+    ],
+    "SN 17.23": [
+     0.096,
+     0.096
+    ],
+    "SN 17.8": [
+     0.136,
+     0.136
+    ],
+    "SN 19.21": [
+     0.289,
+     0.289
+    ],
+    "SN 20.6": [
+     0.286,
+     0.286
+    ],
+    "SN 9.12": [
+     0.242,
+     0.242
+    ],
+    "Snp 1.6": [
+     0.178,
+     0.191
+    ],
+    "Vin III.101": [
+     0.294,
+     0.294
+    ],
+    "Vin III.45": [
+     0.27,
+     0.27
+    ],
+    "Vin III.58": [
+     0.244,
+     0.244
+    ],
+    "Vin V.39": [
+     0.257,
+     0.275
+    ],
+    "Vin VII.28": [
+     0.179,
+     0.179
+    ]
+   },
+   "not collated (an error, kept)": []
+  },
+  "Se": {
+   "units with its text": 5950,
+   "collated": {
+    "today": 5946,
+    "joined": 5946
+   },
+   "admitted by": {
+    "today": {
+     "as printed": 5946,
+     "discarded": 4
+    },
+    "joined": {
+     "as printed": 5946,
+     "discarded": 4
+    }
+   },
+   "enters": {},
+   "leaves": {},
+   "stays out": {
+    "AN 3.155": [
+     0.133,
+     0.133
+    ],
+    "Pv 17": [
+     0.015,
+     0.015
+    ],
+    "Pv 37": [
+     0.007,
+     0.007
+    ],
+    "Pv 39": [
+     0.019,
+     0.019
+    ]
+   },
+   "not collated (an error, kept)": []
+  },
+  "Ms": {
+   "units with its text": 6253,
+   "collated": {
+    "today": 6211,
+    "joined": 6211
+   },
+   "admitted by": {
+    "today": {
+     "as printed": 6211,
+     "discarded": 42
+    },
+    "joined": {
+     "as printed": 6211,
+     "discarded": 42
+    }
+   },
+   "enters": {},
+   "leaves": {},
+   "stays out": {
+    "AN 3.100": [
+     0.082,
+     0.082
+    ],
+    "AN 3.103": [
+     0.018,
+     0.018
+    ],
+    "AN 3.113": [
+     0.016,
+     0.016
+    ],
+    "AN 3.123": [
+     0.094,
+     0.094
+    ],
+    "AN 3.133": [
+     0.089,
+     0.089
+    ],
+    "AN 3.146": [
+     0.207,
+     0.207
+    ],
+    "AN 3.51": [
+     0.054,
+     0.054
+    ],
+    "AN 3.61": [
+     0.063,
+     0.063
+    ],
+    "AN 3.71": [
+     0.055,
+     0.055
+    ],
+    "AN 3.81": [
+     0.006,
+     0.006
+    ],
+    "Dhs I.9": [
+     0.226,
+     0.226
+    ],
+    "Kv I.123": [
+     0.169,
+     0.169
+    ],
+    "Kv I.124": [
+     0.18,
+     0.18
+    ],
+    "Kv I.53": [
+     0.286,
+     0.286
+    ],
+    "Kv I.61": [
+     0.265,
+     0.265
+    ],
+    "Kv I.67": [
+     0.167,
+     0.167
+    ],
+    "Kv I.76": [
+     0.261,
+     0.261
+    ],
+    "Kv I.77": [
+     0.138,
+     0.138
+    ],
+    "Kv I.88": [
+     0.188,
+     0.188
+    ],
+    "Paṭṭh I.3": [
+     0.12,
+     0.12
+    ],
+    "Paṭṭh VI.10": [
+     0.102,
+     0.102
+    ],
+    "Paṭṭh VI.11": [
+     0.109,
+     0.109
+    ],
+    "Paṭṭh VI.12": [
+     0.234,
+     0.234
+    ],
+    "Paṭṭh VI.13": [
+     0.163,
+     0.163
+    ],
+    "Paṭṭh VI.16": [
+     0.134,
+     0.134
+    ],
+    "Paṭṭh VI.17": [
+     0.051,
+     0.051
+    ],
+    "Paṭṭh VI.18": [
+     0.074,
+     0.074
+    ],
+    "Paṭṭh VI.19": [
+     0.101,
+     0.101
+    ],
+    "Paṭṭh VI.20": [
+     0.135,
+     0.135
+    ],
+    "Paṭṭh VI.4": [
+     0.134,
+     0.134
+    ],
+    "Paṭṭh VI.9": [
+     0.115,
+     0.115
+    ],
+    "Vin I.16": [
+     0.266,
+     0.27
+    ],
+    "Vin II.1": [
+     0.197,
+     0.202
+    ],
+    "Vin II.123": [
+     0.223,
+     0.223
+    ],
+    "Vin III.125": [
+     0.246,
+     0.246
+    ],
+    "Vin III.5": [
+     0.213,
+     0.213
+    ],
+    "Vin VIII.38": [
+     0.289,
+     0.289
+    ],
+    "Vin VIII.56": [
+     0.045,
+     0.045
+    ],
+    "Yam I.2": [
+     0.116,
+     0.116
+    ],
+    "Yam I.3": [
+     0.125,
+     0.125
+    ],
+    "Yam I.5": [
+     0.065,
+     0.065
+    ],
+    "Yam I.6": [
+     0.128,
+     0.128
+    ]
+   },
+   "not collated (an error, kept)": []
+  }
+ },
+ "Eᵉ's other admissions moved": [],
+ "verdict": {
+  "no witness leaves": true,
+  "Cᵉ enters exactly the Paccanīya units of the Paṭṭhāna": true,
+  "Eᵉ's other admissions do not move": true,
+  "the first pass and the gate agree": true,
+  "no error": true
+ },
+ "date": "2026-12-09 16:32",
+ "seconds": 625,
+ "processes": 3,
+ "units": 6255,
+ "table sha256": "e14e215b707e81d8",
+ "other editions' sites left silent": 6
+}

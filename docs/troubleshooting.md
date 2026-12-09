@@ -164,7 +164,8 @@ reads.
 
 The engine finds no supported Mᵉ difference in that sutta. This is a result, not
 a missing witness. The witness is still declared in the XML and counted in the
-gate table.
+gate table, where `overlap_joined` is empty: it is asked only when `overlap`
+falls below the threshold.
 
 ## A title variant is missing
 
@@ -177,6 +178,26 @@ intentional.
 `seconds` is wall-clock time and varies by machine and load. The counts are the
 stable part. The sample unit `SN 1.20` includes trace and direct-alignment
 overhead.
+
+## A unit gives another number of entries from one run to the next
+
+`regenerate` collates in worker processes, and each process walks sets in an
+order of its own (`PYTHONHASHSEED`). A rule that keeps "the last word a set
+iteration met" gives another answer in each run. It happened in
+`collate._join_divisions` (2026-12-09): the base of DN 27 prints `tesaṃyeva` six
+times and `tesaññeva` twice, the index kept one of the two for Eᵉ `tesaṃ ñeva`,
+and the unit came out with 516 or 519 entries. The index now keeps the most
+frequent spelling, the first read between equals (`FORMS_S_MOST_FREQUENT`), in
+the Python and the compiled preparation. To look for another case:
+
+```bash
+PYTHONHASHSEED=0 python -m foureditions.research.precision.measure_hash_seed --salida a.json --todas
+PYTHONHASHSEED=1 python -m foureditions.research.precision.measure_hash_seed --salida b.json --todas
+python -m foureditions.research.precision.measure_hash_seed --comparar a.json b.json
+```
+
+The last line lists the units whose claims differ. Between two runs only
+timings should differ; counts should not.
 
 ## `--limit` replaced the full volume output
 

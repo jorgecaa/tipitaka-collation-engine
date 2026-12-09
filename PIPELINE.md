@@ -70,7 +70,7 @@ to cite readings. The build publishes the final normalised texts in
 
 | Stage | Function | What it does |
 |---|---|---|
-| Witness gate | `pali_norm.vocabulary_overlap` | discards a witness whose reference does not identify the passage |
+| Witness gate | `collate.gate_score` (`pali_norm.vocabulary_overlap`) | discards a witness whose reference does not identify the passage; below the threshold it is measured again with its word divisions joined to the base's |
 | Collation form | `collate._for_collation` | removes punctuation and unifies the sequence used for comparison |
 | Word division | `collate._join_divisions`, `_by_sandhi` | joins or splits words to match the base; uses the sandhi splitter last |
 | Window | `collate.trim_window` | cuts the page window to the base span |
@@ -121,7 +121,7 @@ their behaviour. It writes `build/05-engine/`:
 
 | Artifact | Stage |
 |---|---|
-| `00-gate.tsv` | overlap score and admission for each witness |
+| `00-gate.tsv` | overlap score for each witness, as printed and with its divisions joined where the first falls short, and its admission |
 | `01-collation-form/` | text after `_for_collation` for each edition |
 | `02-windows.tsv` | words before/after `trim_window` |
 | `03-blocks.tsv` | blocks returned by `blocks()` |

@@ -644,7 +644,9 @@ cdef class BaseIndex:
     (they depend only on it): the base forms, its separated 2- and 3-grams by concatenation,
     the same with junctions neutralised, the three phonological junctions, and the canonical and
     place-neutral forms `_undo_assimilation` asks for. Every container is built in the order the
-    Python builds it (the same set iterated the same way), so ties resolve the same."""
+    Python builds it (the same set iterated the same way), so ties resolve the same, except
+    `forms_s`, which follows `collate.FORMS_S_MOST_FREQUENT`: the order a set is walked in
+    changes with the hash seed."""
     cdef public object base
     cdef public set forms, ngrams, canonical, neutral
     cdef public dict separa, forms_s, split_s, vowel_fusion, nasal_vowel, geminate
@@ -663,7 +665,19 @@ cdef class BaseIndex:
             for j in range(L - n + 1):
                 self.separa.setdefault(''.join(base_p[j:j + n]), ' '.join(base_p[j:j + n]))
                 self.ngrams.add(' '.join(base_p[j:j + n]))
-        self.forms_s = {canon(x): x for x in self.forms}
+        if C.FORMS_S_MOST_FREQUENT:
+            # `collate._forms_by_canonical`: the base's most frequent spelling, the first read
+            # between equals; never the order a set is walked in, which changes with the seed
+            cuenta = {}
+            for x in base_p:
+                cuenta[x] = cuenta.get(x, 0) + 1
+            self.forms_s = {}
+            for x in base_p:
+                k = canon(x)
+                if k not in self.forms_s or cuenta[x] > cuenta[self.forms_s[k]]:
+                    self.forms_s[k] = x
+        else:
+            self.forms_s = {canon(x): x for x in self.forms}
         self.split_s = {canon(k): v for k, v in self.separa.items()}
         self.vowel_fusion, self.nasal_vowel, self.geminate = {}, {}, {}
         for x in self.forms:

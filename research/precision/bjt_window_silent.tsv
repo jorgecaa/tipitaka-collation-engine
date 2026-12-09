@@ -1,0 +1,49 @@
+editions	unit	witness	from	to	lemma	reading	said within 40 words
+Ce	AN 4.277-303	Se	16	17	tiṃsatimaṃ dosaabhiññādisuttāni	{'lectura': 'dosassa'}	False
+Ce	AN 4.277-303	Ee	16	17	tiṃsatimaṃ dosaabhiññādisuttāni	{'lectura': 'dosassa'}	False
+Ce	Paṭṭh II.1	Ms	31689	31689	ārammaṇapaccayo	{'lectura': 'ārammaṇa'}	False
+Ce	Paṭṭh II.1	Ms	31854	31854	adhipatipaccayādi	{'lectura': 'adhipatyādi'}	False
+Ce	Paṭṭh II.1	Ms	41712	41712	adhipatipaccayādi	{'lectura': 'adhipatyādi'}	False
+Ce	Paṭṭh II.1	Ms	41777	41777	kammapaccayādi	{'lectura': 'kammādi'}	True
+Ce	Paṭṭh II.1	Ms	50325	50325	ārammaṇapaccayādi	{'lectura': 'ārammaṇādi'}	True
+Ce	Paṭṭh II.1	Ms	50423	50423	naadhipatipaccayo	{'lectura': 'naadhipati'}	False
+Ce	Paṭṭh II.1	Ms	50471	50471	napurejātapaccayādi	{'lectura': 'napurejātādi'}	False
+Ce	Paṭṭh II.1	Ms	50626	50626	navippayuttapaccayo	{'lectura': 'navippayutta'}	False
+Ce	Paṭṭh II.1	Ms	50672	50673	paccayapaccanīyaṃ saṅkhyāvāro	{'lectura': 'saṅkhyāvāra suddha'}	True
+Ce	Paṭṭh II.1	Ms	60408	60408	ārammaṇapaccayādi	{'lectura': 'ārammaṇādi'}	False
+Ce	Paṭṭh II.1	Ms	68041	68044	pañhāvāro paccayānulomaṃ vibhaṅgavāro hetupaccayo	{'lectura': 'pañhāvāra paccayānuloma vibhaṅgavāra hetu'}	True
+Ce	Paṭṭh II.1	Ms	68894	68894	āhārapaccayo	{'lectura': 'āhāra'}	False
+Ce	Paṭṭh II.1	Se	34295	34297	nevadassanena nabhāvanāya pahātabbahetukassa	{'lectura': 'nevadassanenanabhāvanāyapahātabajabahetukassa'}	False
+Ce	Paṭṭh II.1	Se	45672	45673	uppajjati naāsevanapaccayā	{'lectura': 'nāasevanapaccayā'}	True
+Ce	Paṭṭh II.1	Se	48741	48743	upanissayapaccayena paccayo ārammaṇūpanissayo	{'lectura': 'ārammaṇūpanisyo'}	False
+Ce	Paṭṭh II.1	Se	56505	56506	uppajjanti naāsevanapaccayā	{'lectura': 'nāasevanapaccayā'}	True
+Ce	Paṭṭh IV.1	Se	11094	11095	tīṇi paṭiccavārasadisaṃ	{'lectura': 'paṭiccasadisā'}	True
+Ce	Paṭṭh IV.1	Se	11975	11975	pacchimassa	{'silencio': 'om.'}	True
+Ce	Paṭṭh IV.1	Se	16215	16215	khandhā	{'lectura': 'khandhe'}	True
+Ce	Paṭṭh IV.1	Se	16218	16219	khandhe ca	{'lectura': 'khandhā'}	True
+Ce	Paṭṭh IV.1	Se	27003	27006	āhārapaccayena paccayo upādinno kabaḷīkāro	{'lectura': 'kabaḷiṅkāro'}	True
+Ce	Paṭṭh IV.1	Se	33445	33451	paccayānulomaṃ vibhaṅgavāro hetupaccayo upādāno ceva upādāniyo ca	{'lectura': 'upādānocevaupādāniyoca'}	True
+Ce	Paṭṭh IV.1	Se	33495	33499	ārammaṇapaccayo upādāno ceva upādāniyo ca	{'lectura': 'upādānocevaupādāniyoca'}	True
+Ce	Paṭṭh IV.1	Se	33939	33943	ārammaṇapaccayo upādāno ceva upādānasampayutto ca	{'lectura': 'upādānocevaupādānasampayuttoca'}	True
+Ce	Paṭṭh IV.1	Se	34010	34014	adhipatipaccayo upādāno ceva upādānasampayutto ca	{'lectura': 'upādānocevaupādānasampayuttoca'}	True
+Ce	Paṭṭh IV.1	Se	34047	34051	anantarapaccayo upādāno ceva upādānasampayutto ca	{'lectura': 'upādānocevaupādānasampayuttoca'}	True
+Ce	Paṭṭh IV.1	Se	34154	34159	kammapaccayādi upādānasampayutto ceva no ca upādāno	{'lectura': 'upādānasampayuttocevanocaupādāno'}	True
+Ce	Paṭṭh IV.1	Se	34239	34243	paccanīyuddhāro upādāno ceva upādānasampayutto ca	{'lectura': 'upādānocevaupādānasampayuttoca'}	True
+Ce	Ps 1.1	Ke	20210	20211	cakkhu	{'silencio': 'om.'}	True
+Ce	Ps 1.1	Ee	13663	13663	pañca	{'lectura': 'pañc'}	False
+Ce	Ps 1.1	Ee	13825	13825	pañca	{'lectura': 'pañc'}	True
+Ce	Ps 1.1	Se	20210	20211	cakkhu	{'silencio': 'om.'}	True
+Ce	Ps 1.1	Ms	19787	19801	parikkhitto lokasannivāsoti passantānaṃ mahābandhanabandho lokasannivāso rāgabandhanena dosabandhanena mohabandhanena mānabandhanena diṭṭhibandhanena kilesabandhanena duccaritabandhanena tassa natthañño koci	{'lectura': 'parikkhitto lokasannivāsoti passantānaṃ mahābandhanabaddho lokasannivāso rāgabandhanena dosabandhanena mohabandhanena mānabandhanena diṭṭhibandhanena kilesabandhanena duccaritabandhanena tassa natthañño koci'}	True
+Ce	Ps 1.1	Ms	19992	20008	lokasannivāsoti passantānaṃ catūhi upādānehi upādiyati lokasannivāsoti passantānaṃ pañcagatisamāruḷho lokasannivāsoti passantānaṃ pañcahi kāmaguṇehi rajjati lokasannivāsoti passantānaṃ pañcahi nīvaraṇehi	{'lectura': 'lokasannivāsoti passantānaṃ catūhi upādānehi upādīyati lokasannivāsoti passantānaṃ pañcagatisamāruḷho lokasannivāsoti passantānaṃ pañcahi kāmaguṇehi rajjati lokasannivāsoti passantānaṃ pañcahi nīvaraṇehi'}	True
+Ce	SN 45.181	Ke	143	145	vagguddānaṃ avijjāvaggo paṭhamo	{'lectura': 'samattaṃ'}	True
+Ce	Vin I.38	Ms	1939	1947	paṭhamaaniyatasikkhāpadaṃ ime kho panāyasmanto dve aniyatā dhammā uddesaṃ āgacchanti	{'lectura': 'saṅghādisesakaṇḍaṃ niṭṭhitaṃ'}	False
+Ce	Vin VIII.56	Ee	7312	7314	samatho samatho tassapāpiyasikā	{'lectura': 'tassapāpiyyasikā'}	True
+Ce	Vin VIII.56	Ee	9569	9573	na katamaṃ adhikaraṇaṃ samuṭṭhāpeti apica	{'lectura': 'api ca'}	False
+Ce	Vin VIII.56	Ee	9636	9640	na katamaṃ adhikaraṇaṃ samuṭṭhāpeti apica	{'lectura': 'api ca'}	False
+Ce	Vin VIII.56	Ee	9688	9692	na katamaṃ adhikaraṇaṃ samuṭṭhāpeti apica	{'lectura': 'api ca'}	True
+Ce	Vin VIII.56	Ee	13396	13399	pisuṇā vācā pharusā vācā	{'lectura': 'pisuṇavācā pharusavācā'}	False
+Ce	Vin VIII.56	Ee	14705	14709	momūhattā pattapiṇḍiko hoti pāpiccho icchāpakato	{'lectura': 'momuhattā'}	True
+Ce	Vin VIII.56	Ee	20469	20471	tassapāpiyasikāti vā sammukhāvinayoti	{'lectura': 'sammukhavinayo ti'}	True
+Ce	Vin VIII.56	Ee	39078	39081	apaññatte paññattavaggo pe apaññatte	{'lectura': 'appaññatte'}	True
+Ce	Vin VIII.56	Ke	13396	13399	pisuṇā vācā pharusā vācā	{'lectura': 'pisuṇavācā pharusavācā'}	True
+Ce	Vin VIII.56	Se	13396	13399	pisuṇā vācā pharusā vācā	{'lectura': 'pisuṇavācā pharusavācā'}	True

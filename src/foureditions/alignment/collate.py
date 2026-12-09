@@ -296,8 +296,8 @@ def _layout_bjt(units: list, i: int) -> list:
     if not b.get('file') or b.get('page') is None or end is None:
         return []
     out = []
-    for n in range(b['page'], end + 1, 2):        # BJT page numbers advance by two
-        p = _bjt.page(b['file'], n)
+    for f, n in _bjt_window(units, i, (b['file'], b['page']), end, MAXIMUM_PAGES):
+        p = _bjt.page(f, n)         # BJT page numbers advance by two: the odd ones lack
         if not p:
             continue
         for e in p.entries:
@@ -630,6 +630,29 @@ def limit(edicion: str, words: int) -> int:
 
 #: The PTS window passes over rows in quarantine (`_until_the_next`)
 PTS_WINDOW_SKIPS_QUARANTINE = True
+#: **The BJT window passes over them too** (2026-12-09, Jorge: «Sí, pero que no lo dañe»).
+#: «AN 3.37-38», «AN 8.21-22», «AN 10.115-116» begin on the BJT page of AN 3.37, 8.21,
+#: 10.115 and cut their Cᵉ span to that one page (0.26-0.45 shared, 99 notes
+#: Ce:unavailable). Measured in memory over the whole table: 115 spans change, none
+#: falls below `WITNESS_THRESHOLD`, none ends with fewer Cᵉ words than the base; 3 enter.
+#: AN 3.37 no longer counts among the three: its row points to p. 260 since 2026-12-09
+#: (`bjt:corregida`), and it passes as printed with that one page (0.445); the second page
+#: takes it to 0.873.
+BJT_WINDOW_SKIPS_QUARANTINE = True
+#: **The Cᵉ window crosses into the following files of its book** (2026-12-09). A unit can
+#: run past the end of the file its page is in: Vin VIII.56 opens at `vp-pv-2:264` and ends
+#: in `vp-pv-14`; Paṭṭh IV.1 goes through `ap-pat-2`, `ap-pat-2-47` and `ap-pat-2-83`. The
+#: window read its own file only —10,707 Cᵉ words of a unit of 39,691; 4,824 of 34,470— and
+#: the gate set Cᵉ aside there (0.212 and 0.284). Measured over the 191 rows out of quarantine
+#: whose window reaches the end of their file (`research/precision/measure_bjt_window.py`,
+#: 2026-12-09, 746 s): 142 read other pages, none falls under `WITNESS_THRESHOLD`, none
+#: ends with fewer Cᵉ words, and none loses Cᵉ at the gate. Cᵉ enters in Vin VIII.56
+#: (0.212 → 0.884) and Paṭṭh IV.1 (0.284 → 0.721), and claims differently in 51 units
+#: (readings 13,710 → 22,302; abbreviations 1,015 → 3,139). Its larger text moves the
+#: alignment of the other editions in 14 units: 419 sites are said in another note and 49
+#: stop being said (`bjt_window_silent.tsv`; 27 of them are said again within 40 words, the
+#: rest are Mᵉ compound abbreviations at a heading, sandhi spellings and three omissions).
+BJT_WINDOW_CROSSES_FILES = True
 
 
 def _vri_start(u: dict):
@@ -651,7 +674,8 @@ def in_quarantine(u: dict) -> bool:
 
 
 def _until_the_next(units: list, i: int, pagina,
-                        limit_: int = MAXIMUM_PAGES, same_start_bounds: bool = True) -> Optional[int]:
+                        limit_: int = MAXIMUM_PAGES, same_start_bounds: bool = True,
+                        skip_quarantine: bool = False) -> Optional[int]:
     """End of unit `i`, inferred from the next unit's START.
 
     The table stores only starts, sufficient since one unit ends where the
@@ -686,7 +710,8 @@ def _until_the_next(units: list, i: int, pagina,
         return None
     book, desde = aqui
     for v in units[i + 1:]:
-        if not same_start_bounds and PTS_WINDOW_SKIPS_QUARANTINE and in_quarantine(v):
+        if (skip_quarantine or (not same_start_bounds and PTS_WINDOW_SKIPS_QUARANTINE)) \
+                and in_quarantine(v):
             continue                    # not collated: a duplicate under the PTS's numbering
         if start is not None and _vri_start(v) == start and not (v.get('pts') or {}).get('ref'):
             continue                    # begins where this unit does, paged by the VRI mark only
@@ -700,6 +725,50 @@ def _until_the_next(units: list, i: int, pagina,
             return min(hasta, desde + limit_)
         break                           # next unit goes backwards: does not bound the span
     return desde + limit_
+
+
+def _bjt_next_row(units: list, i: int):
+    """The first later row with a BJT page, over the rows in quarantine as the window
+    passes over them: the row `_until_the_next` stops at for `_bjt_page`. None if none."""
+    for v in units[i + 1:]:
+        if BJT_WINDOW_SKIPS_QUARANTINE and in_quarantine(v):
+            continue
+        if _bjt_page(v) is not None:
+            return v
+    return None
+
+
+def _bjt_window(units: list, i: int, pb: tuple, end_b: int, tope: int) -> list:
+    """`[(file, page)]` of a unit's BJT window, in reading order.
+
+    From the unit's page to `end_b`, in its own file, as always. A unit may run past the
+    end of that file —Vin VIII.56 opens at `vp-pv-2:264` and ends in `vp-pv-14`; Paṭṭh
+    IV.1 goes through three files—: the window then follows on through the book's next
+    files (`bjt.following`), every page under its own file, up to the `tope` page numbers
+    counted in pages. The next unit's file is read up to its page, as its own file would
+    be; a next unit in another book bounds nothing, and the last unit of a book reads on
+    to the budget (`BJT_WINDOW_CROSSES_FILES`). Only asked when the window reaches the
+    end of its file and the next unit is not in it.
+    """
+    step0 = _bjt.step(pb[0])
+    out = [(pb[0], n) for n in range(pb[1], end_b + 1)]
+    aqui = _bjt_page(sig) if (sig := _bjt_next_row(units, i)) else None
+    if not BJT_WINDOW_CROSSES_FILES or end_b < _bjt.book(pb[0]).last_page \
+            or (aqui and aqui[0] == pb[0] and aqui[1] >= pb[1]):
+        return out
+    budget = tope // STEP['bjt']
+    leidas = -(-(min(end_b, _bjt.book(pb[0]).last_page) - pb[1] + 1) // step0)
+    for f in _bjt.following(pb[0]):
+        b = _bjt.book(f)
+        last = min(b.last_page, aqui[1]) if aqui and aqui[0] == f else b.last_page
+        for n in range(b.first_page, last + 1, _bjt.step(f)):   # its pages, not every number
+            out.append((f, n))
+            leidas += 1
+        if aqui and aqui[0] == f:
+            break                       # the next unit opens in this file: no further
+        if leidas >= budget:
+            break
+    return out
 
 
 #: Correct the PTS starting page using VRI marks (`texts`)
@@ -1301,11 +1370,14 @@ def texts(units: list, i: int, report: dict = None,
             pts_window = (pg[0], [n for n, p in ps if p])
 
     pb = _bjt_page(u)
-    end_b = _until_the_next(units, i, _bjt_page, limit('bjt', medida))
+    end_b = _until_the_next(units, i, _bjt_page, limit('bjt', medida),
+                            skip_quarantine=BJT_WINDOW_SKIPS_QUARANTINE)
     if pb and end_b is not None:
-        ps = [(n, _bjt.page(pb[0], n)) for n in range(pb[1], end_b + 1)]
-        pieces['bjt'] = [(f'{pb[0]}:{n}', _bjt.clean(p.text)) for n, p in ps if p]
-        t = ' '.join(_bjt.clean(p.text) for _, p in ps if p)
+        tope = limit('bjt', medida)
+        ps = [(f, n, p) for f, n in _bjt_window(units, i, pb, end_b, tope)
+              if (p := _bjt.page(f, n))]
+        pieces['bjt'] = [(f'{f}:{n}', _bjt.clean(p.text)) for f, n, p in ps]
+        t = ' '.join(_bjt.clean(p.text) for _, _, p in ps)
         if t:
             raw['bjt'] = t
 
@@ -3642,6 +3714,35 @@ _CLEAR_FUSION = {('a', 'ā'): 'ā', ('ā', 'a'): 'ā', ('i', 'ī'): 'ī', ('ī',
 BOTH_DIVISIONS = True
 
 
+#: **One base spelling for each canonical form, chosen without the hash seed** (2026-12-09).
+#: `_join_divisions` replaces the witness's joined words by the base word of the same canonical
+#: form (`forms_s`). Where the base prints two spellings of one form —DN 27: `tesaṃyeva` six
+#: times, `tesaññeva` twice; 21 units: `tamhā` and `taṇhā`, two words—, the word a set iteration
+#: met last won, and a set is walked in an order that changes with `PYTHONHASHSEED`: Eᵉ
+#: `tesaṃ ñeva` came out as either, and DN 27 as 516 or 519 entries from one run of
+#: `regenerate` to the next. The most frequent spelling in the base wins; between equals, the
+#: first read. `prep_fast.BaseIndex` builds the same. Measured over the 6,255 units the
+#: collation reads (`research/precision/measure_hash_seed.py`, 2026-12-09): 43 bases make the
+#: index choose; under three seeds their claims differ in DN 27 only (519, 519, 516), and
+#: with this on they differ in DN 27 only, which now reads 519 under every seed.
+FORMS_S_MOST_FREQUENT = True
+
+
+def _forms_by_canonical(base_p: list) -> dict:
+    """`{canonical form: base word}` for `_join_divisions`: with `FORMS_S_MOST_FREQUENT`, the
+    base's most frequent spelling of the form and, between equals, the first read; without it,
+    the last a set iteration met."""
+    if not FORMS_S_MOST_FREQUENT:
+        return {canonical_sandhi(w): w for w in set(base_p)}
+    cuenta = collections.Counter(base_p)
+    out = {}
+    for w in base_p:                     # reading order
+        k = canonical_sandhi(w)
+        if k not in out or cuenta[w] > cuenta[out[k]]:
+            out[k] = w
+    return out
+
+
 def _join_divisions(base_txt: str, txt_witness: str, report: dict,
                     elisions: frozenset = frozenset(), otras: set = frozenset()) -> str:
     if PREP_IN_C and _prep_fast is not None:
@@ -3685,7 +3786,7 @@ def _join_divisions_py(base_txt: str, txt_witness: str, report: dict,
     # It introduces no new assumptions beyond accepted nasal and space
     # equivalence,
     # requiring no threshold calibration.
-    forms_s = {canonical_sandhi(w): w for w in forms}
+    forms_s = _forms_by_canonical(base_p)
     split_s = {canonical_sandhi(k): v for k, v in separa.items()}
 
     # **Three additional closed junction rules from PLAN-divisiones.md phase 2**,
@@ -4588,6 +4689,23 @@ WITNESS_THRESHOLD = 0.30
 #: (`_BORROWED`): DN 10 0.614, MN 100 0.385, SN 46.17 0.712. Only the admission changes:
 #: what is collated is what the pages print.
 PTS_GATE_EXPANDED = True
+#: **The gate reads a witness with its divisions joined to the base's** (2026-12-09, Jorge:
+#: «Todas las ediciones»). The preparation joins what the base writes as one word right
+#: after the gate admits a witness (`_join_divisions`: Cᵉ `na kusalaṃ` where the VRI prints
+#: `nakusalaṃ`), but the gate measured the unjoined text. In the Paccanīya sections of the
+#: Paṭṭhāna 29–45 % of the base's words begin with that joined `na`: Cᵉ measured 0.15–0.22
+#: there, and 0.72–0.82 once joined. Only the admission changes: what is collated is what
+#: the preparation below yields, as before. Measured over the 6,255 units the collation reads
+#: (`research/precision/measure_gate_divisions.py`, 2026-12-09, 507 s): no witness leaves
+#: in any edition. Cᵉ enters in Paṭṭh VI.2–VI.6 (0.152–0.220 → 0.723–0.818; 1,212 notes
+#: Ce:unavailable) and Eᵉ in Dhs I.6 (0.19 → 0.845); Kᵉ, Sᵉ and Mᵉ enter nowhere, and Eᵉ's
+#: other admissions (38 by its expanded text, 11 by the Jātaka gate, 1 by exception) do not
+#: move. Cᵉ also measured 0.284 → 0.345 in Paṭṭh IV.1 on a window cut at the end of its
+#: file: with `BJT_WINDOW_CROSSES_FILES` it passes as printed (0.721), so the join admits
+#: exactly the five. In the units Cᵉ enters, the other editions stop speaking of 7 sites
+#: (`gate_divisions_silent.tsv`): six are Sᵉ readings that split into two neighbouring
+#: notes and are set aside there as crossed pairs.
+GATE_AFTER_DIVISIONS = True
 
 
 def _expanded_overlap(base: str, pts_text: str, sheets) -> float:
@@ -4600,6 +4718,23 @@ def _expanded_overlap(base: str, pts_text: str, sheets) -> float:
         t = _exp.expand(pts_text, 'pts', avoid).texto
     borrowed = ' '.join(_BORROWED.get(pts_text) or [])
     return pn.vocabulary_overlap(base, t + ' ' + borrowed if borrowed else t)
+
+
+def gate_score(base: str, witness: str) -> tuple:
+    """The gate's measure of a witness: `(overlap, overlap joined or None)`.
+
+    The first is the base's vocabulary share in the witness as its edition prints it.
+    The second is asked only when the first falls below `WITNESS_THRESHOLD` and
+    `GATE_AFTER_DIVISIONS` is on: the same share after `_join_divisions` joins what the
+    base writes as one word. The join counts on a report of its own: the one the headnote
+    reports is the preparation's, for admitted witnesses. No `elisions` and no `otras`
+    here: both are the PTS's printed elisions and depend on the witnesses admitted.
+    """
+    s = pn.vocabulary_overlap(base, witness)
+    if s >= WITNESS_THRESHOLD or not GATE_AFTER_DIVISIONS or not witness:
+        return s, None
+    joined = _join_divisions(_for_collation(base), _for_collation(witness), {})
+    return s, pn.vocabulary_overlap(base, str(joined))
 
 
 def _report_total(report: dict, otro: dict) -> None:
@@ -4866,7 +5001,7 @@ def variantes(txt: dict, report: dict = None,
         if e == 'pts' and JA_GATE in report:
             order.append(e)             # passed in `texts`, against verses (`_pts_ja`)
             continue
-        s = pn.vocabulary_overlap(txt[BASE], txt[e])
+        s, unido = gate_score(txt[BASE], txt[e])
         if s < WITNESS_THRESHOLD and e == 'pts' and PTS_GATE_EXPANDED:
             s2 = _expanded_overlap(txt[BASE], txt[e], sheets)
             if s2 >= WITNESS_THRESHOLD:
@@ -4878,6 +5013,9 @@ def variantes(txt: dict, report: dict = None,
         if s < WITNESS_THRESHOLD and e == 'pts' and PTS_SHORT_GRAMS and txt[e] in _SHORT_ADMITTED:
             report['pts: admitida por fragmentos de letras (unidad corta)'] = round(s, 3)
             s = WITNESS_THRESHOLD
+        if s < WITNESS_THRESHOLD and unido is not None and unido >= WITNESS_THRESHOLD:
+            report[f'{SIGLUM[e]}: admitida con sus divisiones unidas'] = [round(s, 3), round(unido, 3)]
+            s = unido
         if s < WITNESS_THRESHOLD:
             discarded[SIGLUM[e]] = round(s, 3)
         else:
