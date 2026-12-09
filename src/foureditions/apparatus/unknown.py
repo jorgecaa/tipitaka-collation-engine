@@ -44,6 +44,16 @@ _ATTRIBUTE = re.compile(r' unknown(?:-reading)?="[^"]*"')
 READING_ATTRIBUTE = 'unknown-reading'
 _AFTER = (re.compile(r' concord="[^"]*"'), re.compile(r' agree2="[^"]*"'))
 _RDG = re.compile(r'<rdg ([^>]*)/>')
+#: **Unreliable readings in the note** (Jorge, 2026-12-09: «deberían llegar al xml, pero marcarlas
+#: como unreliable»; «1», «si»): where the card would say an edition reads otherwise or omits, and
+#: the collation set that aside, the note carries it as a reading of its own, marked
+#: `unreliable="true"`, and the card says nothing more of that edition. The text is the one the
+#: record kept (set aside, kept without a reading, or read on the page); without a text, what the
+#: record says the edition does there (abbreviates, omits); with neither, the card stays. Only
+#: these editions, and not where they are left out of every measurement (`ee_validators.out_of_scope`).
+UNRELIABLE = ('Ee',)
+UNRELIABLE_RDG = re.compile(r'<rdg [^>]*\bunreliable="true"[^>]*/>')
+_SILENCE_OF = {'om.': 'omits', 'abbr.': 'abbreviates', 'silencio': 'omits'}
 _APP = re.compile(r'<app ([^>]*)>')
 
 
@@ -294,7 +304,7 @@ def spelling_only(lemma: str, text: str) -> bool:
 
 
 def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = '',
-             readings: dict = None) -> tuple:
+             readings: dict = None, texts: dict = None) -> tuple:
     """The card's value and the witnesses it knows nothing of; the form of a witness whose cause is
     one of `FORM_CAUSES` goes into `readings` (siglum → text)."""
     callan, lecturas = entry.get('callan') or {}, entry.get('lecturas') or {}
@@ -326,7 +336,7 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = ''
             text = (entry.get('callan_texto') or {}).get(e) or ''
             cause = 'spelling' if spelling_only(lemma, text) else 'variant'
             like = twin_of(text, cited) if cause == 'spelling' else ''
-            form = text if cause == 'spelling' else ''
+            form = text
         elif e in callan:
             cause, like = CALLAN.get(callan[e], 'variant'), ''
         elif e in (entry.get('concuerda') or {}):
@@ -337,7 +347,47 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = ''
         parts.append(f'{e}:{cause}' + (f'-{LIKE}{like}' if like and cause in ('variant', 'spelling', 'vowel') else ''))
         if readings is not None and cause in FORM_CAUSES and (form or '').strip():
             readings[e] = full_form(lemma, form)
+        if texts is not None and (form or '').strip():
+            texts[e] = form
     return ' '.join(parts), unknown
+
+
+def unreliable_of(e: str, cause: str, entry: dict, text: str, lemma: str = '') -> dict | None:
+    """The `<rdg>` attributes of an unreliable reading (`UNRELIABLE`) for a card cause, or None."""
+    if cause == 'omits':
+        return {'silence': 'omits'}
+    if cause != 'variant':
+        return None
+    if (text or '').strip():
+        # the part the record kept, in its place in the lemma where it fits (`bhikkhunī-`)
+        return {'reading': ' '.join(full_form(lemma, ' '.join(text.split())).split())}
+    que = ((entry.get('apartan') or {}).get(e) or {}).get('que') or {}
+    said = que.get('silencio') or (entry.get('callan') or {}).get(e)
+    return {'silence': _SILENCE_OF[said]} if said in _SILENCE_OF else None
+
+
+def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dict, unit: str,
+                    lemma: str = '') -> tuple:
+    """`(value, rdgs)`: the card's value without the editions that go into the note as unreliable
+    readings, and those readings' `<rdg>` elements."""
+    from foureditions.verification.ee_validators import out_of_scope
+    if not UNRELIABLE:
+        return value, ''
+    attributes = ''.join(f' {k}="{v}"' for k, v in a.items())
+    if out_of_scope(unit, attributes):
+        return value, ''
+    keep, rdgs = [], []
+    for part in value.split():
+        e, _, cause = part.partition(':')
+        got = unreliable_of(e, cause.split('-' + LIKE)[0], entry, texts.get(e) or readings.get(e) or '', lemma) \
+            if e in UNRELIABLE else None
+        if not got:
+            keep.append(part)
+            continue
+        readings.pop(e, None)
+        inner = ' '.join(f'{k}="{html.escape(v, quote=True)}"' for k, v in got.items())
+        rdgs.append(f'<rdg wit="{e}" {inner} unreliable="true"/>')
+    return ' '.join(keep), ''.join(rdgs)
 
 
 #: Table flags saying an edition does not contain the unit at all (`pts:ausente`: the PTS
@@ -456,7 +506,7 @@ def site_of(whole: str) -> tuple:
 def cited_of(whole: str) -> dict:
     from foureditions.apparatus import xml_notes
     out = {}
-    for r in _RDG.finditer(whole):
+    for r in _RDG.finditer(UNRELIABLE_RDG.sub('', whole)):
         a = xml_notes._attributes(r.group(1))
         for s in (a.get('wit') or '').split():
             out.setdefault(s.split('-')[0], html.unescape(a.get('reading') or ''))
@@ -486,19 +536,22 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
                      if e not in cited}
         set_aside = {e: x for e, x in set_aside.items() if x[0] or e in lecturas}
         concord = set((a.get('concord') or '').split())
-        readings = {}
-        value, nothing = value_of(cited, concord, entry, set_aside, lemma, readings)
+        readings, texts = {}, {}
+        value, nothing = value_of(cited, concord, entry, set_aside, lemma, readings, texts)
         value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
         value = with_silence(value, f"{unit}|{a.get('n')}", lemma, cited, told, readings)
+        value, rdgs = with_unreliable(value, readings, texts, entry, a, unit, lemma)
         out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing,
-                          reading_value(readings))
+                          reading_value(readings), rdgs)
         for e in out[m.start()][1]:
             told[f'sin causa: {unit} · {e}'] += 1
     return out
 
 
 # ─────────────────────────────────────────────── write, remove
-def rewrite(raw: str, change) -> str:
+def rewrite(raw: str, change, body=None) -> str:
+    """Each collation note with its opening's attributes `change(attributes, whole, start)`, and,
+    with `body`, the rest of it `body(rest, start)`."""
     from foureditions.apparatus import xml_notes
     out, last = [], 0
     for m in xml_notes._NOTE.finditer(raw):
@@ -508,10 +561,17 @@ def rewrite(raw: str, change) -> str:
         opening = f'<note type="collation"{m.group(2)}>'
         whole = m.group(0)
         assert whole.startswith(opening), whole[:80]
-        out.append(f'<note type="collation"{change(m.group(2), whole, m.start())}>' + whole[len(opening):])
+        rest = whole[len(opening):]
+        out.append(f'<note type="collation"{change(m.group(2), whole, m.start())}>'
+                   + (body(rest, m.start()) if body else rest))
         last = m.end()
     out.append(raw[last:])
     return ''.join(out)
+
+
+def _bare(raw: str) -> str:
+    """The XML without what this module adds: the card's attributes and the unreliable readings."""
+    return UNRELIABLE_RDG.sub('', _ATTRIBUTE.sub('', raw))
 
 
 def count_of(value: str, unknown: list, counts: collections.Counter, by_cause: collections.Counter) -> None:
@@ -542,17 +602,28 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
         def put(attributes, whole, start):
             if start not in values:
                 return _ATTRIBUTE.sub('', attributes)
-            value, unknown, readings = values[start]
+            value, unknown, readings, rdgs = values[start]
             count_of(value, unknown, counts, by_cause)
+            counts['lecturas no fiables en la nota'] += rdgs.count('<rdg ')
             for x in (readings.split('|') if readings else ()):
                 cause = next((p.split(':', 1)[1].split('-' + LIKE)[0] for p in value.split()
                               if p.startswith(x.split(':', 1)[0] + ':')), '')
                 counts['formas en la tarjeta' if cause in FORM_CAUSES else 'textos leídos en la página'] += 1
             return with_unknown(attributes, value, readings)
-        new = rewrite(raw, put)
-        if _ATTRIBUTE.sub('', new) != _ATTRIBUTE.sub('', raw):
+        def body(rest, start):
+            rest = UNRELIABLE_RDG.sub('', rest)
+            rdgs = values[start][3] if start in values else ''
+            if not rdgs:
+                return rest
+            if '</app>' not in rest:
+                told['lecturas no fiables sin <app> donde ponerlas'] += rdgs.count('<rdg ')
+                return rest
+            i = rest.index('</app>')
+            return rest[:i] + rdgs + rest[i:]
+        new = rewrite(raw, put, body)
+        if _bare(new) != _bare(raw):
             raise SystemExit(f'{name}: al marcar `{ATTRIBUTE}` cambiaría algo más que el '
-                             'atributo; no se escribe')
+                             'atributo y las lecturas no fiables; no se escribe')
         if new == raw:
             continue
         _safe_parse_xml(new)
@@ -565,6 +636,7 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
            'ediciones de las que no se sabe nada': counts['ediciones de las que no se sabe nada'],
            'textos leídos en la página': counts['textos leídos en la página'],
            'formas en la tarjeta': counts['formas en la tarjeta'],
+           'lecturas no fiables en la nota': counts['lecturas no fiables en la nota'],
            'por causa': dict(by_cause.most_common())}
     out.update({k: v for k, v in told.items()})
     return out
@@ -587,7 +659,8 @@ def strip(xml_dir: str = None, write: bool = True) -> dict:
         path = _safe_child(base_dir, name)
         with path.open(encoding='utf-16', newline='') as fh:
             raw = fh.read()
-        new = rewrite(raw, lambda attributes, whole, start: _ATTRIBUTE.sub('', attributes))
+        new = rewrite(raw, lambda attributes, whole, start: _ATTRIBUTE.sub('', attributes),
+                      lambda rest, start: UNRELIABLE_RDG.sub('', rest))
         if new == raw:
             continue
         counts['archivos'] += 1

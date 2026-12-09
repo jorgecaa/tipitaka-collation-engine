@@ -795,3 +795,22 @@ def test_printed_page_lets_a_set_aside_reading_in(monkeypatch):
     assert collated._by_page('SN 1.1', note, 'Ee')
     assert not collated._by_page('SN 1.1', note, 'Ce')
     assert not collated._by_page('SN 1.2', note, 'Ee')
+
+
+def test_set_aside_readings_enter_the_note_as_unreliable():
+    """Jorge, 2026-12-09: Eᵉ's set-aside reading or omission goes into the note, `unreliable="true"`;
+    the card no longer names Eᵉ there; without a text, what the record says it does there."""
+    from foureditions.apparatus import unknown as U
+    entry = {'apartan': {'Ee': {'que': {'silencio': 'abbr.'}, 'por': 'puntaje 0.91'}}}
+    readings, texts = {'Ce': 'x'}, {'Ee': 'bhikkhunī-'}
+    a = {'n': '3', 'Ee': '1.2'}
+    value, rdgs = U.with_unreliable('Ce:variant Ee:variant Se:base', readings, texts, entry, a, 'SN 1.1',
+                                    'bhikkhunisaṅghe')
+    assert value == 'Ce:variant Se:base'
+    assert rdgs == '<rdg wit="Ee" reading="bhikkhunīsaṅghe" unreliable="true"/>'
+    value, rdgs = U.with_unreliable('Ee:variant', {}, {}, entry, a, 'SN 1.1')
+    assert rdgs == '<rdg wit="Ee" silence="abbreviates" unreliable="true"/>' and value == ''
+    assert U.with_unreliable('Ee:omits', {}, {}, {}, a, 'SN 1.1')[1] == '<rdg wit="Ee" silence="omits" unreliable="true"/>'
+    assert U.with_unreliable('Ee:omits', {}, {}, {}, {'n': '3'}, 'Yam I.1') == ('Ee:omits', '')
+    assert U.with_unreliable('Ee:variant', {}, {}, {}, a, 'SN 1.1') == ('Ee:variant', '')
+    assert U.cited_of('<app lemma="x"><rdg wit="Ee" reading="y" unreliable="true"/></app>') == {}
