@@ -723,3 +723,22 @@ def test_a_number_range_is_numbering_not_an_abbreviation():
     from foureditions.verification import silence
     assert not silence.is_mark('1-3') and not silence.is_mark('1–6')
     assert silence.is_mark('…pe…') and silence.is_mark('la') and silence.is_mark('yāva°')
+
+
+def test_ee_validator_locates_a_reading_between_its_neighbours():
+    """`ee_validators.locate`: the reading between the VRI's neighbours on word boundaries,
+    spelling-blind; two copies give two places, a broken neighbour none."""
+    from foureditions.verification import ee_validators as V
+    from foureditions.verification import silence as S
+    page = [c for _, c in S.tokens('evaṃ me sutaṃ ekaṃ samayaṃ bhagavā sāvatthiyaṃ viharati jetavane')]
+    c = lambda t: [S.canon(w) for w in t.split()]
+    assert V.locate(page, c('samayaṃ bhagavā'), c('sāvatthiyam'), c('viharati jetavane')) == [6]
+    assert V.locate(page + page, c('samayaṃ bhagavā'), c('sāvatthiyaṃ'), c('viharati jetavane')) == [6, 15]
+    assert V.locate(page, c('samayaṃ bhagavā'), c('sāvatthiyaṃ'), c('vasati jetavane')) == []
+
+
+def test_ee_validator_scope_leaves_out_yamaka_cullaniddesa_and_patthana_without_page():
+    from foureditions.verification import ee_validators as V
+    assert V.out_of_scope('Yam I.1', ' n="1"') and V.out_of_scope('Nidd II 5', ' n="1"')
+    assert V.out_of_scope('Paṭṭh V.1', ' n="1"') and not V.out_of_scope('Paṭṭh I.1', ' Ee="1.2"')
+    assert not V.out_of_scope('SN 12.38', ' n="1"')
