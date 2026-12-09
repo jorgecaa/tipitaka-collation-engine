@@ -715,3 +715,11 @@ def test_nidana_opening_found_on_its_line():
     assert got[1][0] == 'Sāvatthi'
     narrative = [('SN I 77', 'x\nSāvatthiyaṃ piṇḍāya caritvā pacchābhattaṃ\nRūpam bhikkhave')]
     assert collate._nidana_rewrite(narrative, base, 'SN I 77') is None
+
+
+def test_a_number_range_is_numbering_not_an_abbreviation():
+    """«1-3» on a PTS page numbers several suttas (editorial), it is not an abbreviation mark
+    (`silence.RANGE_IS_MARK`); «…pe…», «la» and «°» still are."""
+    from foureditions.verification import silence
+    assert not silence.is_mark('1-3') and not silence.is_mark('1–6')
+    assert silence.is_mark('…pe…') and silence.is_mark('la') and silence.is_mark('yāva°')

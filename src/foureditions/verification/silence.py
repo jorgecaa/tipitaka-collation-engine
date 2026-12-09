@@ -10,7 +10,7 @@ module reads the witness's page at the place and says which of five things is th
     HAS          the lemma, spelling aside (vowel length, nasals, geminates, b/v, retroflexes, a
                  nasal's sandhi at a join, written joined with a neighbour or apart)
     OTHER        other words: a reading, given in `reading`
-    ABBREVIATES  an abbreviation mark (pe, la, °, …, «1-3»), the heading «Sāvatthi(nidānaṃ)» that
+    ABBREVIATES  an abbreviation mark (pe, la, °, …; not a number range, `RANGE_IS_MARK`), the heading «Sāvatthi(nidānaṃ)» that
                  stands for a sutta's opening, or Sᵉ/Kᵉ's list of members cut short with stops
     NOT_FOUND    the place could not be found on the page (no anchors near, or repetitions of a
                  formula that disagree and nothing says which is the place)
@@ -122,10 +122,18 @@ def tokens(text: str) -> list:
     return out
 
 
+#: **A number range is numbering, not an abbreviation** (Jorge, 2026-12-08: «1-3 no es abreviación
+#: en el sentido textual … probablemente hay 3 suttas, es algo editorial, no textual»). The PTS
+#: numbers several suttas at once («Dukkham 1-3 Sāvatthi»). Measured that day: 8 of the 146
+#: ABBREVIATES verdicts of the card's file rested on a range only (1-6 ×5, 1-3 ×2, 1-2), all Eᵉ.
+RANGE_IS_MARK = False
+
+
 def is_mark(t: str) -> bool:
-    """An abbreviation mark: pe/la/pa…, °, …, a range of numbered repetitions such as 1-3."""
+    """An abbreviation mark: pe/la/pa…, °, …; a range such as 1-3 only with `RANGE_IS_MARK`."""
     low = t.lower().strip('.,;:()-–')
-    return ('°' in t or '…' in t or low in _PE_WORDS or bool(re.fullmatch(r'\d+\s*[-–]+\s*\d+', low))
+    return ('°' in t or '…' in t or low in _PE_WORDS
+            or (RANGE_IS_MARK and bool(re.fullmatch(r'\d+\s*[-–]+\s*\d+', low)))
             or bool(re.fullmatch(r'-?…?pe…?-?', low)) or 'peyyāl' in low)
 
 
