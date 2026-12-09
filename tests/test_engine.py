@@ -758,3 +758,15 @@ def test_card_carries_the_form_of_spelling_vowel_and_title():
     assert value == 'Ce:vowel Ee:spelling Ke:heading Se:omits-heading' and not nothing
     assert readings == {'Ee': 'avyākatā', 'Ce': 'sariputtaṃ', 'Ke': 'paṭhamo vaggo'}
     assert U.reading_value(readings) == 'Ce:sariputtaṃ|Ee:avyākatā|Ke:paṭhamo vaggo'
+
+
+def test_card_form_is_the_whole_word_where_the_record_keeps_a_part():
+    """`unknown.full_form`: the part that differs put in its place in the lemma, where one place
+    is nearest; else the part as it is."""
+    from foureditions.apparatus.unknown import full_form as F
+    assert F('surāmerayamajjapamādaṭṭhānā', 'sūrā-') == 'sūrāmerayamajjapamādaṭṭhānā'
+    assert F('abhijjhābyāpādo', '-vyāpādo') == 'abhijjhāvyāpādo'
+    assert F('kusalābyākatā', '-āvy-') == 'kusalāvyākatā'
+    assert F('addhānamaggappaṭippanno', '-ppaṭipanno') == 'addhānamaggappaṭipanno'
+    assert F('taṃpayogappaṭippassaddhattā', '-pa-') == '-pa-'
+    assert F('evaṃ', 'evam') == 'evam'

@@ -221,6 +221,50 @@ def with_silence(value: str, key: str, lemma: str, cited: dict, told: collection
     return ' '.join(parts)
 
 
+_FOLD = str.maketrans('āīūṭḍṇḷṃṁṅñ', 'aiutdnlmmnn')
+
+
+def _fold(text: str) -> str:
+    """Letters with what a spelling or vowel difference changes taken out: marks, `vy`/`by`, a
+    double letter for a single one."""
+    t = re.sub(r'[^a-z]', '', (text or '').lower().translate(_FOLD)).replace('vy', 'by')
+    return re.sub(r'(.)\1', r'\1', t)
+
+
+def full_form(lemma: str, form: str) -> str:
+    """The whole word an edition prints where the record keeps only the part that differs
+    (`sūrā-` on «surāmerayamajjapamādaṭṭhānā»: Jorge, 2026-12-08, «fuera de formato»): the part
+    put in place of the lemma's letters it stands for (`X-` its start, `-X` its end, `-X-` inside).
+    Of the places whose letters fold alike (`_fold`), those nearest the part letter by letter; if
+    they give exactly one word other than the lemma, that word; else `form` as it is
+    (`taṃpayogappaṭippassaddhattā`, `-pa-`: four places alike)."""
+    f = (form or '').strip()
+    core = f.strip('-')
+    if not core or core == f or ' ' in f or '-' in core:
+        return form
+    at_start, at_end = not f.startswith('-'), not f.endswith('-')
+    want, words, found = _fold(core), lemma.split(), {}
+    for k, w in enumerate(words):
+        for i in ([0] if at_start else range(1, len(w))):
+            for j in ([len(w)] if at_end else range(i + 1, len(w))):
+                if _fold(w[i:j]) == want:
+                    word = ' '.join(words[:k] + [w[:i] + core + w[j:]] + words[k + 1:])
+                    found[word] = min(found.get(word, 99), _distance(w[i:j], core))
+    found.pop(lemma, None)
+    best = [x for x, d in found.items() if d == min(found.values(), default=0)]
+    return best[0] if len(best) == 1 else form
+
+
+def _distance(a: str, b: str) -> int:
+    """Levenshtein distance between two short strings."""
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
+    return row[-1]
+
+
 def reading_value(readings: dict) -> str:
     """`READING_ATTRIBUTE`'s value: `siglum:text` in the order of `ORDER`, joined by `|` (a text's
     own `|` and blanks at its ends dropped)."""
@@ -292,7 +336,7 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = ''
             continue
         parts.append(f'{e}:{cause}' + (f'-{LIKE}{like}' if like and cause in ('variant', 'spelling', 'vowel') else ''))
         if readings is not None and cause in FORM_CAUSES and (form or '').strip():
-            readings[e] = form
+            readings[e] = full_form(lemma, form)
     return ' '.join(parts), unknown
 
 
