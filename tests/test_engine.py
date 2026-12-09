@@ -770,3 +770,28 @@ def test_card_form_is_the_whole_word_where_the_record_keeps_a_part():
     assert F('addhānamaggappaṭippanno', '-ppaṭipanno') == 'addhānamaggappaṭipanno'
     assert F('taṃpayogappaṭippassaddhattā', '-pa-') == '-pa-'
     assert F('evaṃ', 'evam') == 'evam'
+
+
+def test_printed_page_is_one_more_route(monkeypatch):
+    """`verify.PRINTED_PAGE`: a reading the page confirmed counts one route more; with one other it
+    passes, alone it is «solo … un camino: página»; another reading or a v.l. does not count."""
+    from foureditions.verification import verify as ve
+    monkeypatch.setattr(ve, 'confirmed_by_page', lambda: {('SN 1.1', 41, 'Ee'): ve.letters('sāvatthiyaṃ')})
+    monkeypatch.setattr(ve, '_note_key', lambda unit, n: {('SN 1.1', 3): 41}.get((unit, n)))
+    p = {'unidad': 'SN 1.1', 'nota': 3, 'edicion': 'Ee', 'clase': 'lectura', 'aparato': False,
+         'lectura': 'sāvatthiyaṃ'}
+    one = {'letras': False, 'orden': True, 'general': False}
+    none = {c: False for c in ve.ROUTES}
+    assert ve._of_the_routes(p, one) == (True, '', 2)
+    assert ve._of_the_routes(p, none)[1] == 'solo la reconstruye un camino: página'
+    assert ve._of_the_routes({**p, 'lectura': 'sāvatthi'}, one)[0] is False
+    assert ve._of_the_routes({**p, 'aparato': True}, one)[0] is False
+
+
+def test_printed_page_lets_a_set_aside_reading_in(monkeypatch):
+    from foureditions.apparatus import collated
+    monkeypatch.setattr(collated, 'confirmed_by_page', lambda: {('SN 1.1', 7, 'Ee'): 'sāvatthiyaṃ'})
+    note = {'_k': 7, 'testigos': {'Ee': {'lectura': 'Sāvatthiyaṃ'}, 'Ce': {'lectura': 'sāvatthiyaṃ'}}}
+    assert collated._by_page('SN 1.1', note, 'Ee')
+    assert not collated._by_page('SN 1.1', note, 'Ce')
+    assert not collated._by_page('SN 1.2', note, 'Ee')

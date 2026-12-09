@@ -1354,15 +1354,72 @@ def put_reviewer(population: list, notas: dict = None) -> None:
                                          'confirmada') if x in mios), '')
 
 
+#: **The printed page, one more route** (Jorge, 2026-12-08: «inicia la etapa 2»): a reading the
+#: edition's printed page has at the note's place, checked deterministically
+#: (`verification/ee_validators.py`, `editorial/cotejo/pagina-confirmada.json`), counts as a
+#: route beside the three: with one of them it stands with `agree2`, with two `agree3`; alone it
+#: is «solo la reconstruye un camino: página». Matched on unit, the collation record's note key
+#: (`k`: the XML's note numbers change between the first pass and the last, 2026-12-09: 201 of 293
+#: lost so) and edition, the reading's letters equal; the edition's own reading only, not an
+#: apparatus v.l.
+PRINTED_PAGE = True
+PAGE_ROUTE = 'página'
+
+
+@functools.lru_cache(maxsize=1)
+def confirmed_by_page() -> dict:
+    """(unit, record note key, edition) → the confirmed reading's letters."""
+    path = project_path('editorial', 'cotejo', 'pagina-confirmada.json')
+    if not os.path.exists(path):
+        return {}
+    import json
+    with open(path, encoding='utf-8') as fh:
+        return {(x['unidad'], int(x['k']), x['testigo']): letters(x['lectura'])
+                for x in json.load(fh)['lecturas']}
+
+
+_NOTE_KEYS = {}
+
+
+def _note_key(unit: str, n) -> int | None:
+    """The collation record's key of the XML note `unit|n` (`NOTES`, reread when it changes)."""
+    import json
+    try:
+        st = os.stat(NOTES)
+    except OSError:
+        return None
+    stamp = (st.st_mtime_ns, st.st_size)
+    if _NOTE_KEYS.get('stamp') != stamp:
+        with open(NOTES, encoding='utf-8') as fh:
+            keys = {key: v.get('k') for key, v in json.load(fh).items() if key.count('|') == 1}
+        _NOTE_KEYS.clear()
+        _NOTE_KEYS.update(stamp=stamp, keys=keys)
+    return _NOTE_KEYS['keys'].get(f'{unit}|{n}')
+
+
+def by_page(p: dict) -> bool:
+    """Whether the printed page confirmed this claim (`PRINTED_PAGE`)."""
+    if not PRINTED_PAGE or p.get('aparato') or p.get('clase') != 'lectura' or p.get('dentro') is not None:
+        return False
+    table = confirmed_by_page()
+    if not table:
+        return False
+    k = _note_key(p.get('unidad'), p.get('nota'))
+    want = table.get((p.get('unidad'), int(k), p.get('edicion'))) if k is not None else None
+    return bool(want) and want == letters(p.get('lectura') or '')
+
+
 def _of_the_routes(p: dict, r, con_revisor: bool = False) -> tuple:
-    """Verdict on a textual claim given its three routes."""
+    """Verdict on a textual claim given its three routes (and the printed page, `by_page`)."""
     if r is None:
         return False, 'no hay página, lema o vecinas con que reconstruirla', 0
+    if by_page(p):
+        r = {**r, PAGE_ROUTE: True}
     cuantos = sum(r.values())
     if cuantos < 2:
         return False, ('ningún camino la reconstruye' if not cuantos else
                        'solo la reconstruye un camino: '
-                       + next(c for c in ROUTES if r[c])), cuantos
+                       + next(c for c in (*ROUTES, PAGE_ROUTE) if r.get(c))), cuantos
     if p.get('_otra_repeticion'):
         return False, ('la forma de la nota está en otra repetición de la página; '
                        'en la suya el testigo lee como la base'), cuantos

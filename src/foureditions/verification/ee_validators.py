@@ -28,10 +28,16 @@ place is within `NEAR` words of where the engine's own alignment of the VRI with
 site (`silence.hint_of`); and on one page the places of a unit's notes go in the order of the
 notes (`order`). A `validada` that fails one of them is `validada-sin-comprobar`, with the reason.
 
-Reads only: nothing here changes what is published. The admission of what it validates is a later
-step (a «página impresa» route of the verification, Jorge 2026-12-08: «acepto»).
+Reads only: nothing here changes what is published. **Stage 2** (Jorge, 2026-12-08: «inicia la
+etapa 2»): `--confirmadas` writes `CONFIRMED`, the `validada` readings the collation set aside for
+their score or because one verification route alone rebuilt them; the collation lets them in
+(`collated.PRINTED_PAGE`), and the verification counts the printed page as one more route
+(`verify.PRINTED_PAGE`): with one other route they stand with `agree2`, as any reading does. Not
+`validada-inicio` (only the reading's start is on the page), not the ones no route rebuilt (the
+page alone is one route), nor the deliberate set-asides (DoP forms, structure, foreign letters).
 
     python -m foureditions.verification.ee_validators [--out PATH] [--sidecar PATH] [--workers N]
+                                                     [--confirmadas]
 """
 from __future__ import annotations
 
@@ -50,6 +56,10 @@ NEAR = 25
 #: VRI words on each side that `locate` requires around the reading
 SIDE = 2
 OUT = ('informes', 'ee-validador-variant.json')
+#: the readings the printed page confirmed, for the collation and the verification (stage 2)
+CONFIRMED = os.path.join('editorial', 'cotejo', 'pagina-confirmada.json')
+#: why the collation set aside a reading that may enter by the page: its score, or one route alone
+_ADMISSIBLE = re.compile(r'^apartada: (puntaje |solo la reconstruye un camino)')
 
 _UNIT = re.compile(r'<note type="collation-unit"[^>]*unit="([^"]+)"'
                    r'|<note type="collation"([^>]*)>(.*?)</note>', re.S)
@@ -267,6 +277,15 @@ def finished(rows: list) -> list:
     return rows
 
 
+def confirmed(rows: list) -> list:
+    """The rows of `CONFIRMED`: `validada`, set aside for their score or one route alone."""
+    return [{'nota': f"{r['unidad']}|{r['n']}", 'unidad': r['unidad'], 'n': r['n'], 'k': r['k'],
+             'testigo': 'Ee', 'lema': r['lema'], 'lectura': r['apartada'], 'pagina_lee': r['pagina_lee'],
+             'ref': r['ref'], 'por': r['origen'][len('apartada: '):]}
+            for r in rows if r['veredicto'] == 'validada' and _ADMISSIBLE.match(r['origen'])
+            and r.get('k') is not None]
+
+
 def _file_job(rows: list) -> list:
     out = []
     for r in rows:
@@ -288,6 +307,8 @@ def main(argv: list = None) -> None:
     ap.add_argument('--sidecar', default=C.XML_NOTES)
     ap.add_argument('--xml', default=output_path('tipitaka-collated'))
     ap.add_argument('--workers', type=int, default=3)
+    ap.add_argument('--confirmadas', action='store_true',
+                    help=f'write {CONFIRMED}: the readings the page confirmed, for the collation')
     a = ap.parse_args(argv)
     with open(a.sidecar, encoding='utf-8') as fh:
         side = json.load(fh)
@@ -309,6 +330,16 @@ def main(argv: list = None) -> None:
                    'la ficha dice Ee:variant. Solo lectura.', 'notas': out}, fh, ensure_ascii=False, indent=1)
     print(a.out, len(out), dict(collections.Counter(r['veredicto'] for r in out).most_common()),
           f'fuera de orden: {broke}')
+    if a.confirmadas:
+        from foureditions.config.runtime import project_path
+        rows = confirmed(out)
+        path = project_path(*CONFIRMED.split(os.sep))
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump({'descripcion': 'Lecturas de Eᵉ que el cotejo apartó (por puntaje o por un solo '
+                       'camino) y que la página PTS trae en su sitio, con comprobación determinista '
+                       '(`ee_validators`). El cotejo las deja entrar y la verificación cuenta la '
+                       'página como un camino más.', 'lecturas': rows}, fh, ensure_ascii=False, indent=1)
+        print(path, len(rows))
 
 
 if __name__ == '__main__':

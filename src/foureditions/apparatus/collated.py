@@ -796,6 +796,32 @@ def _nidana_form(note: dict, s: str) -> bool:
         return True
     return lemma in _NIDANA and bool(_NIDANA_PRINTED.fullmatch(' '.join(raw.split())))
 TWIN = 'calidad|lectura|entra: gemela de otra edición que entró'
+#: **The printed page** (Jorge, 2026-12-08: «inicia la etapa 2», after «acepto» to the plan): a
+#: reading set aside for its score that the edition's printed page has at the note's place, checked
+#: deterministically (`verification/ee_validators.py`, `CONFIRMED_BY_PAGE`: Eᵉ, 540 on
+#: 2026-12-08), enters; the verification then counts the page as one more route
+#: (`verify.PRINTED_PAGE`), so it stands with `agree2` only if one other route rebuilds it too.
+#: Matched on the unit, the record's note and the witness, with the reading's letters equal:
+#: anything else changed leaves it out.
+PRINTED_PAGE = True
+PRINTED = 'calidad|lectura|entra: la página impresa la trae'
+CONFIRMED_BY_PAGE = project_path('editorial', 'cotejo', 'pagina-confirmada.json')
+
+
+@functools.lru_cache(maxsize=1)
+def confirmed_by_page() -> dict:
+    """(unit, record note key, siglum) → the confirmed reading's letters."""
+    if not os.path.exists(CONFIRMED_BY_PAGE):
+        return {}
+    with open(CONFIRMED_BY_PAGE, encoding='utf-8') as fh:
+        return {(x['unidad'], x['k'], x['testigo']): ''.join(letters(x['lectura'].lower().split()))
+                for x in json.load(fh)['lecturas']}
+
+
+def _by_page(uid: str, note: dict, s: str) -> bool:
+    want = confirmed_by_page().get((uid, note['_k'], sigla(s)))
+    raw = ((note.get('testigos') or {}).get(s, {}).get('lectura') or '').lower()
+    return bool(want) and want == ''.join(letters(raw.split()))
 
 
 def _admit_twins(notes: list, excluded: dict, counts: dict) -> None:
@@ -1767,6 +1793,13 @@ def aparato(uid: str, review: bool = None) -> dict:
                 if got and str(got[0]).startswith('puntaje ') and _nidana_form(note, s):
                     del excluded[(note['_k'], s)]
                     counts[NIDANA] = counts.get(NIDANA, 0) + 1
+    if PRINTED_PAGE:
+        for note in record['notas']:
+            for s in list(note.get('testigos') or ()):
+                got = excluded.get((note['_k'], s))
+                if got and str(got[0]).startswith('puntaje ') and _by_page(uid, note, s):
+                    del excluded[(note['_k'], s)]
+                    counts[PRINTED] = counts.get(PRINTED, 0) + 1
 
     # **Truth verification** (second `--todos` pass): set aside claims not rated
     # VERDAD by `verifica.py` in first-pass XML, retaining their reasons.
@@ -4666,7 +4699,7 @@ def _after_collation_files() -> tuple:
     regeneration runs (PLAN-cache-por-unidad.md, phase 0)."""
     from foureditions.sources import ce_errors, ee_errors, se_errors
     return (BLACKLIST, DISCARD_PAIRS, ATTESTATION_JSON, RELIABILITY, ce_errors.PATH, ee_errors.PATH,
-            se_errors.PATH, project_path('data', 'derived', 'dop-errores.json'))
+            se_errors.PATH, project_path('data', 'derived', 'dop-errores.json'), CONFIRMED_BY_PAGE)
 
 
 @functools.lru_cache(maxsize=None)
