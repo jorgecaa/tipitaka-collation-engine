@@ -2273,9 +2273,14 @@ def aparato(uid: str, review: bool = None) -> dict:
             # **What was composed of the witness, and why it is set aside**: kept for the
             # note to tell it (`unknown`, PLAN-ediciones-sin-decir.md). Until 2026-11-26 the
             # witness left no trace in the acta, and the note could say nothing of it.
+            # With the word address the collation has for it on its page, and the page of the
+            # lemma in its edition (2026-12-09): an unreliable reading of Cᵉ cites the address
+            # (`unknown.address_of`), and the validator of Cᵉ reads that page (`verify_ce`).
             note.setdefault('apartan', {})[s] = {
                 'que': note['testigos'].get(s),
-                'por': (excluded.get((note['_k'], s)) or ('',))[0]}
+                'por': (excluded.get((note['_k'], s)) or ('',))[0],
+                'direccion': (note.get('direcciones') or {}).get(s),
+                'pagina': (note.get('paginas') or {}).get(s)}
             note['testigos'].pop(s, None)
         if note['_k'] in trims:
             trim_note(note, *trims[note['_k']])

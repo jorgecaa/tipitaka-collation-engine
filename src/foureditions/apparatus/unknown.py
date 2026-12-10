@@ -50,8 +50,13 @@ _RDG = re.compile(r'<rdg ([^>]*)/>')
 #: `unreliable="true"`, and the card says nothing more of that edition. The text is the one the
 #: record kept (set aside, kept without a reading, or read on the page); without a text, what the
 #: record says the edition does there (abbreviates, omits); with neither, the card stays. Only
-#: these editions, and not where they are left out of every measurement (`ee_validators.out_of_scope`).
-UNRELIABLE = ('Ee',)
+#: these editions: Eᵉ since that day, and Cᵉ since the same day (Jorge: «lo que muestre Ee, debe
+#: mostrar Ce»; «es copiar lógica y procedimiento según sea posible»), by the same procedure.
+#: Each cites its page as it does in its cited readings: Eᵉ takes the page of the note's P mark
+#: (`page_of_unreliable`); Cᵉ has no mark by note, and takes the word address the collation
+#: checked for its reading on its page (`address_of`), or none. Not measured is Eᵉ alone in the
+#: books `ee_validators.out_of_scope` names: there its card stays, and Cᵉ goes on.
+UNRELIABLE = ('Ee', 'Ce')
 UNRELIABLE_RDG = re.compile(r'<rdg [^>]*\bunreliable="true"[^>]*/>')
 _SILENCE_OF = {'om.': 'omits', 'abbr.': 'abbreviates', 'silencio': 'omits'}
 _APP = re.compile(r'<app ([^>]*)>')
@@ -379,27 +384,39 @@ def page_of_unreliable(app: str, nikaya: str) -> str:
     return cl.facsimile_attribute(nikaya, f'{m.group(1)}.{int(m.group(2))}').get('Ee-facs', '')
 
 
+def address_of(entry: dict, e: str) -> dict:
+    """The `at`, `at-check` and `raw` of an unreliable reading of Cᵉ: the word address the
+    collation checked for that reading on its page, kept in `apartan` (`direccion`), written as
+    its cited readings carry it (`collated.word_address_attrs`); `{}` when the collation did not
+    check it."""
+    from foureditions.apparatus import collated as cl
+    d = ((entry.get('apartan') or {}).get(e) or {}).get('direccion')
+    return cl.word_address_attrs({'direcciones': {e: d}}, e) if d else {}
+
+
 def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dict, unit: str,
                     lemma: str = '', facs: str = '') -> tuple:
     """`(value, rdgs)`: the card's value without the editions that go into the note as unreliable
-    readings, and those readings' `<rdg>` elements, with the page they are on (`facs`)."""
+    readings, and those readings' `<rdg>` elements. Eᵉ carries the page of the note's P mark
+    (`facs`); Cᵉ, the word address the collation checked for it (`address_of`)."""
     from foureditions.verification.ee_validators import out_of_scope
     if not UNRELIABLE:
         return value, ''
     attributes = ''.join(f' {k}="{v}"' for k, v in a.items())
-    if out_of_scope(unit, attributes):
-        return value, ''
+    fuera_ee = out_of_scope(unit, attributes)       # the books where Eᵉ is not measured: not Cᵉ's
     keep, rdgs = [], []
     for part in value.split():
         e, _, cause = part.partition(':')
         got = unreliable_of(e, cause.split('-' + LIKE)[0], entry, texts.get(e) or readings.get(e) or '', lemma) \
-            if e in UNRELIABLE else None
+            if e in UNRELIABLE and not (e == 'Ee' and fuera_ee) else None
         if not got:
             keep.append(part)
             continue
         readings.pop(e, None)
-        if facs:
+        if e == 'Ee' and facs:
             got['facs'] = facs
+        elif e == 'Ce' and got.get('reading'):
+            got.update(address_of(entry, e))
         inner = ' '.join(f'{k}="{html.escape(v, quote=True)}"' for k, v in got.items())
         rdgs.append(f'<rdg wit="{e}" {inner} unreliable="true"/>')
     return ' '.join(keep), ''.join(rdgs)
@@ -630,7 +647,7 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
             value, unknown, readings, rdgs = values[start]
             count_of(value, unknown, counts, by_cause)
             counts['lecturas no fiables en la nota'] += rdgs.count('<rdg ')
-            counts['lecturas no fiables con página'] += rdgs.count(' facs="')
+            counts['lecturas no fiables con página'] += rdgs.count(' facs="') + rdgs.count(' at="')
             for x in (readings.split('|') if readings else ()):
                 cause = next((p.split(':', 1)[1].split('-' + LIKE)[0] for p in value.split()
                               if p.startswith(x.split(':', 1)[0] + ':')), '')
@@ -749,6 +766,12 @@ def section(out: dict) -> str:
     if forms:
         t += [f'En {_mil(forms)} `spelling`, `vowel` y `heading` la forma que imprime la edición va en `'
               + READING_ATTRIBUTE + '`.', '']
+    unrel = out.get('lecturas no fiables en la nota')
+    if unrel:
+        t += [f'En {_mil(unrel)} la lectura u omisión que el cotejo apartó de Eᵉ o de Cᵉ va dentro '
+              'de la nota, marcada `unreliable="true"`, y la tarjeta ya no nombra allí a la '
+              f'edición; {_mil(out.get("lecturas no fiables con página", 0))} llevan su página: Eᵉ la '
+              'del rótulo P, Cᵉ la dirección que el cotejo comprobó en su página.', '']
     nothing = out.get('ediciones de las que no se sabe nada')
     if nothing:
         where = sorted(((k[len(NOTHING):], n) for k, n in out.items() if k.startswith(NOTHING)),

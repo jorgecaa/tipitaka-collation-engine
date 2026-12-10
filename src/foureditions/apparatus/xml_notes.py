@@ -294,17 +294,18 @@ def _unit(uid: str) -> dict:
     return _unit.tabla.get(uid) or {}
 
 
-def bjt_page(nikaya: str, ref: str) -> dict:
+def bjt_page(nikaya: str, ref: str, file: str = None) -> dict:
     """`1.136` → page 136 of volume 1 of the BJT of that nikāya, with the end
     of the previous leaf and the start of the next (leaves go two by
-    two) and what its apparatus notes on it."""
+    two) and what its apparatus notes on it. With `file` (`ap-pat-2`), that
+    file's page: one volume can hold several files, each with its own pages."""
     from foureditions.sources import bjt as bjt
     from foureditions.apparatus import collated
     vol, pag = (int(x) for x in ref.split('.'))
     vols = collated.bjt_volumes()
     group = _group(nikaya)
-    files = [a for a, v in vols.items()
-                if collated.bjt_group(a) == group and v == vol]
+    files = [file] if file else [a for a, v in vols.items()
+                                 if collated.bjt_group(a) == group and v == vol]
 
     def sheet(n):
         for a in files:
@@ -476,7 +477,7 @@ def page(pair: dict) -> dict:
         return {'cita': 'la nota no trae página de esta edición', 'falta': True}
     try:
         if pair['edicion'] == 'Ce':
-            t = bjt_page(pair['nikaya'], ref)
+            t = bjt_page(pair['nikaya'], ref, pair.get('cita_ce'))
         elif pair['edicion'] == 'Ms':
             t = ms_page(ref)
         elif pair['edicion'] == 'Ke':

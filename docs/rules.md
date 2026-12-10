@@ -146,7 +146,132 @@ the **last** exact occurrence of that title and cuts there. It does this in the
 comparison text and in the displayed text. Trailing punctuation and numbers such
 as `2.` are also removed from the displayed text.
 
-## 9. Which numbers must be measured again
+## 9. What a note says of a reading that was set aside
+
+The composition of the XML sets claims aside by rules in `apparatus/collated.py`:
+a reliability score under 0.93, a single route to the reading, the truth
+verification, crossed pairs, the abbreviation marks, among others. Four of them are
+the same in every edition:
+
+| Rule | What is set aside |
+|---|---|
+| `DISCARD_BY_FORM` | a one-word reading that differs from the base only by a retroflex for a dental or by a nasal, beyond the first three letters, where the frozen list of pairs (`revision-pts/descarte-pares.json`) does not keep it |
+| `DOUBLE_VYA_SPELLING` | a doubled consonant, or `vya` for `bya` |
+| `UNION` | two words joined, or one split, where only the junction changes |
+| `ELISION` | a word with its vowel elided before the next word (`so agāravo` / `sagāravo`) |
+
+`REVISION-MANUAL.tsv` lists every claim set aside, with its reason.
+
+Two spelling readings are written as readings: the first of each type in a book,
+for each edition (`FIRST_SPELLING`), and one that the other three collated
+editions read alike against the base (`SPELLING_IF_ALL`).
+
+Every other claim stays out of the note, and the note's card (`unknown="…"`,
+`apparatus/unknown.py`) says why. `spelling` and `vowel` carry the form the
+edition prints, in `unknown-reading`.
+
+**Eᵉ and Cᵉ go further** (`UNRELIABLE`, 9 December 2026). Where the card would say
+`variant`, `omits` or `abbreviates`, the note carries the reading as
+`<rdg wit="Ee" … unreliable="true"/>` or `<rdg wit="Ce" … unreliable="true"/>`,
+and the card no longer names the edition there. Eᵉ carries the page of the note's
+P mark (`facs`). Cᵉ has no mark by note: it carries the word address the collation
+checked for its reading on its page (`at`, `at-check`, `raw`), or nothing. An
+omission carries no page. Eᵉ keeps its card in the books where it is not measured
+(the Yamaka, the Cūḷaniddesa, the Paṭṭhāna without a PTS page); there Cᵉ goes on.
+
+Measured on the XML regenerated on 2026-12-09: Eᵉ has 9,966 unreliable readings
+in its notes (5,284 readings, 4,653 omissions, 29 abbreviations) and Cᵉ 6,839
+(3,839 readings, 2,946 omissions, 54 abbreviations). Of the 3,839 readings of
+Cᵉ, 2,254 carry the word address (2,196 literal, 58 of a division). Of the rest,
+943 are Cᵉ's own text where the collation placed no reading of it, 312 have no
+traced address, 310 are texts the marking stage read on the page, with no entry
+in the record, and 20 have an address the collation checked as transformed,
+which is not written.
+
+**The printed page is one more route** (Eᵉ since 8 December 2026; Cᵉ since
+9 December 2026, Jorge: «es copiar lógica y procedimiento según sea posible»,
+«Hazlo»). A reading set aside for its score, or because one route alone rebuilt
+it, that the edition's printed page has at the note's place, enters. A validator
+decides it, one by edition, with the same question and the same verdicts:
+`verification/ee_validators.py` (Eᵉ) and `verification/verify_ce.py` (Cᵉ, which
+takes `locate`, `order` and `finished` from Eᵉ's).
+
+1. **The page.** Eᵉ reads the page of the note's P mark. No note of Cᵉ has a
+   mark: the collation gives the page of the lemma in Cᵉ (`paginas`), and the
+   record beside the XML keeps it with each set-aside reading (`apartan.pagina`,
+   `file:page`). The page is read by file, because one volume of the BJT holds
+   several files; two pages of MN I are in two files each (p. 154: `mn-1` and
+   `mn-1-2`; p. 308: `mn-1-2` and `mn-1-3`).
+2. **What the page reads there** (`silence.classify`): another text, the lemma,
+   an omission, an abbreviation, a title, or nothing found. Eᵉ's validator takes
+   a note by its card (`Ee:variant`); Cᵉ's takes it by its card (`Ce:variant`)
+   or by the unreliable reading the note carries.
+3. **The verdict.** `validada`: the page reads the set-aside reading.
+   `validada-inicio`: its beginning. `grafía`: the page has the lemma, and the
+   reading is the lemma in another spelling. `base-contra`: the page has the
+   lemma, against another reading. `otra`, `omite`, `abrevia`, `título`, `sin
+   sitio`: the page reads a third thing, or the site cannot be had.
+4. **The check** (`locate`). The reading must stand once on the page between the
+   words of the VRI at each side of the lemma, on word boundaries, every part's
+   letters equal (canonical forms: spelling does not count), within 25 page
+   words of the place the engine aligned. With two neighbours that do not stand
+   as printed, one on each side; with a reading that reaches a neighbour, the
+   other side's neighbour alone. A `validada` that fails the check is
+   `validada-sin-comprobar`. On one page, the places go in the order of the
+   notes.
+5. **The confirmations.** With `--confirmadas`, the `validada` readings set
+   aside for their score or for one route alone are written to
+   `editorial/cotejo/pagina-confirmada.json`. The next collation lets them in
+   (`collated.PRINTED_PAGE`), matched on the unit, the record's note key and the
+   witness, the letters of the reading being equal. The verification then counts
+   the page as one more route (`verify.PRINTED_PAGE`): with one other route the
+   reading stands; alone it is «solo la reconstruye un camino: página».
+
+```bash
+PYTHONPATH=src python -m foureditions.verification.ee_validators   # the report of Eᵉ, read only
+PYTHONPATH=src python -m foureditions.verification.verify_ce --confirmadas
+```
+
+Both read the tree `regenerate` wrote: set `FOUREDITIONS_SALIDAS=build/collated`.
+Each writes its report to its `informes/`. The confirmed readings enter at the
+next `regenerate --all`. `verify_ce --confirmadas` rewrites the rows of Cᵉ of
+the file only: those of Eᵉ stay, and so do those of Cᵉ whose note is no longer
+set aside, since without its row the next collation would set the reading aside
+again. `ee_validators --confirmadas` writes the rows of Eᵉ only (see the limit
+below).
+
+**A limit of Eᵉ's validator.** It takes Eᵉ's notes by the card only, and since
+8 December the card no longer names Eᵉ where it has a set-aside reading. On the
+XML of 9 December it finds 31 notes and would confirm none, where the file keeps
+540 rows. Its `--confirmadas` would rewrite the file with none: the readings
+those rows let in would be set aside again at the next collation. Until it reads
+the unreliable readings as `verify_ce` does, it is not run with `--confirmadas`.
+`verify_ce` leaves the rows of Eᵉ as they are.
+
+Three things differ in Cᵉ besides the page. No book is left out (Eᵉ's validator
+leaves out the Yamaka, the Cūḷaniddesa and the Paṭṭhāna without a PTS page). The
+abbreviation «&c» of the PTS is not read as a reading in Eᵉ; Cᵉ has none. A
+record written before 9 December keeps no page: the unit is composed again for
+it.
+
+Measured twice on the XML of 9 December 2026, before and after the
+regeneration of that evening (the same figures), and before any reading of Cᵉ
+entered by its page: Cᵉ has 1,903 readings set aside for their score (957) or
+for one route alone (946) in the notes that exist. The page confirms 374 of
+them (219 and 155) in 278 units. Composed again with those rows in the file,
+the units let 371 in, and set the other three aside once more by the rules of
+union and of elision (`UNION`, `ELISION`), which come later and win. Of the
+1,903, the page has the lemma against the reading in 552, and has the lemma
+where the reading is its spelling in 228; it reads a third thing in 219; 127
+readings are on the page but fail the check; 139 have no site on the page (in
+112 of them no anchor of the engine's site is found beside the lemma, as with a
+sandhi of the base that the page does not print joined, Paṭṭh V.1
+«naārammaṇe»); the rest are titles (100), omissions (75), the beginning of a
+longer reading (50) and abbreviations (39). Eᵉ: 540 on 8 December (247 and 293).
+The 946 of one route are set aside by the verification of each run; the
+regeneration of that evening set aside the same 946.
+
+## 10. Which numbers must be measured again
 
 | Value | For another corpus |
 |---|---|
@@ -157,7 +282,7 @@ as `2.` are also removed from the displayed text.
 | `MINIMUM_KEY` | logical minimum |
 | Other constants on this page | not classified; test before relying on them |
 
-## 10. Diagnostics
+## 11. Diagnostics
 
 `07-diagnostics.json` keeps its Spanish keys. These are the keys found in the
 SN 56.11 and SN 1.20 builds; other units can produce more.

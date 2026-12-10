@@ -975,14 +975,17 @@ def test_printed_page_lets_a_set_aside_reading_in(monkeypatch):
 
 def test_set_aside_readings_enter_the_note_as_unreliable():
     """Jorge, 2026-12-09: Eᵉ's set-aside reading or omission goes into the note, `unreliable="true"`;
-    the card no longer names Eᵉ there; without a text, what the record says it does there."""
+    the card no longer names Eᵉ there; without a text, what the record says it does there. `Ke`
+    stands here for an edition whose set-aside reading stays on the card: since the same day Cᵉ
+    shares Eᵉ's procedure (`test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable`), and
+    could no longer stand for it."""
     from foureditions.apparatus import unknown as U
     entry = {'apartan': {'Ee': {'que': {'silencio': 'abbr.'}, 'por': 'puntaje 0.91'}}}
-    readings, texts = {'Ce': 'x'}, {'Ee': 'bhikkhunī-'}
+    readings, texts = {'Ke': 'x'}, {'Ee': 'bhikkhunī-'}
     a = {'n': '3', 'Ee': '1.2'}
-    value, rdgs = U.with_unreliable('Ce:variant Ee:variant Se:base', readings, texts, entry, a, 'SN 1.1',
+    value, rdgs = U.with_unreliable('Ke:variant Ee:variant Se:base', readings, texts, entry, a, 'SN 1.1',
                                     'bhikkhunisaṅghe')
-    assert value == 'Ce:variant Se:base'
+    assert value == 'Ke:variant Se:base'
     assert rdgs == '<rdg wit="Ee" reading="bhikkhunīsaṅghe" unreliable="true"/>'
     value, rdgs = U.with_unreliable('Ee:variant', {}, {}, entry, a, 'SN 1.1')
     assert rdgs == '<rdg wit="Ee" silence="abbreviates" unreliable="true"/>' and value == ''
@@ -1003,3 +1006,139 @@ def test_unreliable_reading_carries_its_pts_page():
     assert U.page_of_unreliable('<app lemma="x">', 'MN') == ''
     _, rdgs = U.with_unreliable('Ee:omits', {}, {}, {}, {'n': '3'}, 'SN 1.1', facs='pts:SN:I:2')
     assert rdgs == '<rdg wit="Ee" silence="omits" facs="pts:SN:I:2" unreliable="true"/>'
+
+
+def test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable(monkeypatch):
+    """Jorge, 2026-12-09: «lo que muestre Ee, debe mostrar Ce»; «es copiar lógica y procedimiento
+    según sea posible». Cᵉ's set-aside reading and omission go into the note as Eᵉ's do, and the
+    card no longer names Cᵉ there. Its reading carries the word address the collation checked on
+    its page (Dhs I.2: «avyāpādo» at `ap-dhs:26#101`), never the page of a P mark; nothing where
+    the collation checked none, nor for an omission. In the books where Eᵉ is not measured, Eᵉ
+    stays on the card and Cᵉ goes on."""
+    from foureditions.apparatus import unknown as U
+    from foureditions.sources import raw_map
+    assert U.UNRELIABLE == ('Ee', 'Ce')
+    monkeypatch.setattr(raw_map, 'raw_span', lambda siglum, start, end: None)
+    where = {'start': ['ap-dhs:26', 101], 'end': ['ap-dhs:26', 101], 'check': 'literal'}
+    entry = {'apartan': {'Ce': {'que': {'lectura': 'avyāpādo'}, 'por': 'grafía: vya/bya',
+                                 'direccion': where}}}
+    assert U.address_of(entry, 'Ce') == {'at': 'ap-dhs:26#101', 'at-check': 'literal'}
+    assert U.address_of({'apartan': {'Ce': {'direccion': {**where, 'check': 'transformed'}}}}, 'Ce') == {}
+    assert U.address_of({'apartan': {'Ce': {}}}, 'Ce') == {}
+    texts = {'Ce': 'avyāpādo', 'Ee': 'avyāpādo'}
+    value, rdgs = U.with_unreliable('Ce:variant Ee:variant', {}, texts, entry, {'n': '3'}, 'Dhs I.2',
+                                    'abyāpādo', facs='pts:Dhs:0:26')
+    assert value == ''
+    assert rdgs == ('<rdg wit="Ce" reading="avyāpādo" at="ap-dhs:26#101" at-check="literal" '
+                    'unreliable="true"/>'
+                    '<rdg wit="Ee" reading="avyāpādo" facs="pts:Dhs:0:26" unreliable="true"/>')
+    entry = {'apartan': {'Ce': {'que': {'silencio': 'om.'}, 'por': 'puntaje 0.40, bajo el umbral 0.93'}}}
+    assert U.with_unreliable('Ce:omits', {}, {}, entry, {'n': '3'}, 'Dhs I.2', 'abyāpādo',
+                             facs='pts:Dhs:0:26') == ('', '<rdg wit="Ce" silence="omits" unreliable="true"/>')
+    entry = {'apartan': {'Ce': {'que': {'lectura': 'avyāpādo'}, 'por': 'puntaje 0.40, bajo el umbral 0.93'}}}
+    value, rdgs = U.with_unreliable('Ce:variant Ee:variant', {}, texts, entry, {'n': '1'}, 'Yam I.1',
+                                    'abyāpādo')
+    assert value == 'Ee:variant' and rdgs == '<rdg wit="Ce" reading="avyāpādo" unreliable="true"/>'
+
+
+def test_the_page_of_ce_is_read_in_the_file_the_collation_cites():
+    """`xml_notes.bjt_page` with the file: one volume of the BJT holds several files, and two
+    files of MN I share a page number (`mn-1` and `mn-1-2`, p. 154). The validator of Cᵉ reads the
+    page in the file the collation cites (`file:page`); with no file, in the first that has it."""
+    from foureditions.apparatus import xml_notes
+    if not (ROOT / 'data' / 'raw' / 'bjt-roman').is_dir():
+        pytest.skip('BJT source not available')
+    assert xml_notes.bjt_page('mn', '1.154', 'mn-1-2')['cita'].endswith('(mn-1-2:154)')
+    assert xml_notes.bjt_page('mn', '1.154')['cita'].endswith('(mn-1:154)')
+    assert xml_notes.bjt_page('mn', '1.154', 'mn-1-3')['falta']
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_the_page_of_ce_bears_out_a_set_aside_reading(tmp_path, monkeypatch):
+    """Jorge, 2026-12-09 («Hazlo»): the printed page is one more route for Cᵉ as it is for Eᵉ. The
+    record keeps the page of the note beside each set-aside reading of Cᵉ, and the validator of Cᵉ
+    reads that page there. Dhs I.2: «viriyaṃ virindriyaṃ viriyabalaṃ», set aside with 0.69, is once
+    on `ap-dhs:30` between its neighbours, where the engine put it — `validada`, and a row of the
+    confirmations. Another origin than the score or one route alone makes no row."""
+    from foureditions.apparatus import collated, xml_notes
+    from foureditions.verification import silence as S, verify_ce as V
+    data = json.loads((ROOT / 'data' / 'derived' / 'foureditions.json').read_text(encoding='utf-8'))
+    units = data if isinstance(data, list) else (data.get('units') or data.get('unidades')
+                                                 or list(data.values())[0])
+    if 'Dhs I.2' not in {u['id'] for u in units}:
+        pytest.skip('needs the whole units table')
+    xml_dir, sidecar = ROOT / 'build' / 'collated' / 'tipitaka-collated', ROOT / 'build' / 'collated'
+    if not (xml_dir / 'abh01m.mul.xml').is_file() or not (sidecar / 'informes' / 'notas-del-xml.json').is_file():
+        pytest.skip('needs the published XML (run `regenerate`)')
+    monkeypatch.setenv('COLACIONADA_CACHE', str(tmp_path))
+    monkeypatch.setattr(xml_notes, 'XML', str(xml_dir))
+    S._raw.cache_clear()
+
+    # composed as the collation published it: with the reviewer, which alone sets scores aside
+    notas = collated.aparato('Dhs I.2')['acta']['notas']
+    apartadas = [nt['apartan']['Ce'] for nt in notas if (nt.get('apartan') or {}).get('Ce')]
+    assert apartadas and all(x['pagina'] == x['direccion']['start'][0] for x in apartadas
+                             if (x.get('direccion') or {}).get('check') == 'literal')
+
+    def ce(nt):
+        return ((nt.get('testigos') or {}).get('Ce')
+                or (nt.get('apartan') or {}).get('Ce', {}).get('que') or {}).get('lectura')
+
+    lema, lectura = 'vīriyaṃ vīriyindriyaṃ vīriyabalaṃ', 'viriyaṃ virindriyaṃ viriyabalaṃ'
+    nota = next(nt for nt in notas if nt.get('lema') == lema and ce(nt) == lectura)
+    assert nota['paginas']['Ce'] == 'ap-dhs:30'
+    with open(sidecar / 'informes' / 'notas-del-xml.json', encoding='utf-8') as fh:
+        n = next(int(key.split('|')[1]) for key, e in json.load(fh).items()
+                 if key.startswith('Dhs I.2|') and e.get('k') == nota['_k'])
+    row = {'archivo': 'abh01m', 'unidad': 'Dhs I.2', 'n': n, 'k': nota['_k'], 'lema': lema,
+           'apartada': lectura, 'origen': 'apartada: puntaje 0.69, bajo el umbral 0.93',
+           'pagina': nota['paginas']['Ce']}
+    out = V.validate_variant(row)
+    assert (out['veredicto'], out['comprobacion'], out['ref'], out['pagina_lee']) == (
+        'validada', '', 'ap-dhs:30', lectura)
+    assert abs(out['lugar'] - out['motor']) <= V.NEAR
+    assert [x['k'] for x in V.confirmed([out])] == [nota['_k']]
+    assert V.confirmed([{**out, 'origen': 'apartada: escribe en extenso lo que la VRI abrevia'}]) == []
+    S._raw.cache_clear()
+
+
+def test_the_confirmations_keep_the_rows_of_the_other_editions(tmp_path, monkeypatch):
+    """`verify_ce.write_confirmed` rewrites the rows of Cᵉ only: those of Eᵉ stay, and so do those
+    of Cᵉ whose note is no longer set aside (a reading that entered by its row: without it the next
+    collation would set it aside again). The collation then lets the reading of Cᵉ in, matched on
+    the unit, the record's note and its siglum, as it does Eᵉ's."""
+    from foureditions.config import runtime
+    from foureditions.apparatus import collated
+    from foureditions.verification import verify_ce as V
+    (tmp_path / 'editorial' / 'cotejo').mkdir(parents=True)
+    target = tmp_path / 'editorial' / 'cotejo' / 'pagina-confirmada.json'
+    ee = {'unidad': 'SN 1.1', 'n': 3, 'k': 41, 'testigo': 'Ee', 'lectura': 'sāvatthiyaṃ'}
+    entro = {'unidad': 'Dhs I.2', 'n': 5, 'k': 8, 'testigo': 'Ce', 'lectura': 'saddhā'}
+    todavia = {'unidad': 'Dhs I.2', 'n': 9, 'k': 9, 'testigo': 'Ce', 'lectura': 'otra'}
+    antes = {'unidad': 'Dhs I.2', 'n': 17, 'k': 21, 'testigo': 'Ce', 'lectura': 'viriyaṃ'}
+    target.write_text(json.dumps({'descripcion': 'antes', 'lecturas': [ee, entro, todavia, antes]}),
+                      encoding='utf-8')
+    monkeypatch.setattr(runtime, 'project_path', lambda *parts: str(tmp_path.joinpath(*parts)))
+    monkeypatch.setattr(V, 'workspace_root', lambda: str(tmp_path))
+    lectura = 'viriyaṃ virindriyaṃ viriyabalaṃ'
+    hoy = [{'unidad': 'Dhs I.2', 'n': 17, 'k': 21, 'testigo': 'Ce', 'lema': 'vīriyaṃ vīriyindriyaṃ vīriyabalaṃ',
+            'apartada': lectura, 'origen': 'apartada: puntaje 0.69, bajo el umbral 0.93',
+            'veredicto': 'validada', 'pagina_lee': lectura, 'ref': 'ap-dhs:30'},
+           {'unidad': 'Dhs I.2', 'n': 9, 'k': 9, 'testigo': 'Ce', 'lema': 'x', 'apartada': 'otra',
+            'origen': 'apartada: puntaje 0.50, bajo el umbral 0.93', 'veredicto': 'otra',
+            'pagina_lee': '', 'ref': ''}]
+    path, rows, kept = V.write_confirmed(hoy)
+    assert path == target and kept == [ee, entro]
+    with open(target, encoding='utf-8') as fh:
+        assert json.load(fh)['lecturas'] == [ee, entro, rows[0]]
+    assert (rows[0]['testigo'], rows[0]['k'], rows[0]['lectura'], rows[0]['por']) == (
+        'Ce', 21, lectura, 'puntaje 0.69, bajo el umbral 0.93')
+    monkeypatch.setattr(collated, 'CONFIRMED_BY_PAGE', str(target))
+    collated.confirmed_by_page.cache_clear()
+    note = {'_k': 21, 'testigos': {'Ce': {'lectura': lectura}}}
+    assert collated._by_page('Dhs I.2', note, 'Ce')
+    assert collated._by_page('Dhs I.2', {'_k': 8, 'testigos': {'Ce': {'lectura': 'saddhā'}}}, 'Ce')
+    assert not collated._by_page('Dhs I.2', {**note, '_k': 9}, 'Ce')      # the page did not bear it out
+    assert not collated._by_page('Dhs I.2', {**note, 'testigos': {'Ce': {'lectura': 'otra'}}}, 'Ce')
+    collated.confirmed_by_page.cache_clear()

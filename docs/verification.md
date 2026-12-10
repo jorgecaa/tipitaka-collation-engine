@@ -78,14 +78,16 @@ make test
 
 Last result (9 December 2026; Python 3.14, working copy, with the
 builds present, the Cython accelerators compiled and the dictionary available):
-**482 passed, 5 skipped, 1 expected failure**, in 7 minutes 2 seconds. This is the whole
+**486 passed, 5 skipped, 1 expected failure**, in 7 minutes 14 seconds, on the XML
+regenerated that evening. This is the whole
 suite, with the slow test (about 4 minutes). Other Python versions were not tested.
 
-The count was 438 on 4 December. Of the 44 more, 10 are the test functions added in
-the working copy since the last commit: nine in `tests/test_engine.py` and one in
+The count was 438 on 4 December. Of the 48 more, 14 are the test functions added in the
+working copy since the last commit: thirteen in `tests/test_engine.py` and one in
 `tests/test_colacionada.py` (the absent editions, the gate with the divisions joined,
-the Cᵉ window across files, the Paṭṭhāna pages, the hash seed and the DPD's place).
-Where the other 34 come from was not audited here.
+the Cᵉ window across files, the Paṭṭhāna pages, the hash seed, the DPD's place, the
+set-aside readings of Cᵉ and the printed page of Cᵉ). Where the other 34 come from was not
+audited here.
 
 A fresh clone was also tried. Before the Cᵉ update it made all 61 XML files. After it,
 it made SN 56.11 (63 variants) and the SN I tables (4,331 variants).
@@ -125,10 +127,15 @@ share code with the engine, so they are not an independent check.
 | `test_the_bjt_index_numbers_the_patthana_pages_by_ones` | the index's page step per file; `following` |
 | `test_the_ce_window_crosses_into_the_following_files_of_its_book` | Vin VIII.56 reads `vp-pv-5`; Vin II.30 does not cross |
 | `test_the_base_spelling_of_a_canonical_form_does_not_depend_on_the_hash_seed` | two spellings of one canonical form: the most frequent wins, in Python and compiled |
+| `test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable` | a set-aside reading of Cᵉ enters the note as Eᵉ's does, with its page address and without the page of a P mark |
+| `test_the_page_of_ce_is_read_in_the_file_the_collation_cites` | a page of Cᵉ is read in the file the collation cites; two files of MN I share p. 154 |
+| `test_the_page_of_ce_bears_out_a_set_aside_reading` | the record keeps the page of a set-aside reading of Cᵉ, and the page reads the reading once where the engine put it |
+| `test_the_confirmations_keep_the_rows_of_the_other_editions` | `verify_ce --confirmadas` rewrites the rows of Cᵉ only, and the collation lets a reading of Cᵉ in by them |
 
-Five tests depend on build outputs: the XML, the variants table, the gate table,
-the decision log and the volume table. They are skipped, not failed, when those
-files are absent. Run the builds first for the full suite.
+Six tests depend on build outputs: the XML, the variants table, the gate table, the
+decision log, the volume table and, for `test_the_page_of_ce_bears_out_a_set_aside_reading`,
+the published XML of `regenerate` (`build/collated`) with the whole units table. They are
+skipped, not failed, when those files are absent. Run the builds first for the full suite.
 
 ## 4. Fresh-copy test
 
