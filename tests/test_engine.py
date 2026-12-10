@@ -1108,17 +1108,16 @@ def test_an_omission_the_collations_check_contradicts_is_not_published():
 
 def test_set_aside_readings_enter_the_note_as_unreliable():
     """Jorge, 2026-12-09: Eᵉ's set-aside reading or omission goes into the note, `unreliable="true"`;
-    the card no longer names Eᵉ there; without a text, what the record says it does there. `Ke`
-    stands here for an edition whose set-aside reading stays on the card: since the same day Cᵉ
-    shares Eᵉ's procedure (`test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable`), and
-    could no longer stand for it."""
+    the card no longer names Eᵉ there; without a text, what the record says it does there. `Ms`
+    stands here for an edition whose set-aside reading stays on the card: Cᵉ shares Eᵉ's procedure
+    since the same day, Sᵉ and Kᵉ since 2026-12-10, and none of them can stand for it."""
     from foureditions.apparatus import unknown as U
     entry = {'apartan': {'Ee': {'que': {'silencio': 'abbr.'}, 'por': 'puntaje 0.91'}}}
-    readings, texts = {'Ke': 'x'}, {'Ee': 'bhikkhunī-'}
+    readings, texts = {'Ms': 'x'}, {'Ee': 'bhikkhunī-'}
     a = {'n': '3', 'Ee': '1.2'}
-    value, rdgs = U.with_unreliable('Ke:variant Ee:variant Se:base', readings, texts, entry, a, 'SN 1.1',
+    value, rdgs = U.with_unreliable('Ms:variant Ee:variant Se:base', readings, texts, entry, a, 'SN 1.1',
                                     'bhikkhunisaṅghe')
-    assert value == 'Ke:variant Se:base'
+    assert value == 'Ms:variant Se:base'
     assert rdgs == '<rdg wit="Ee" reading="bhikkhunīsaṅghe" unreliable="true"/>'
     value, rdgs = U.with_unreliable('Ee:variant', {}, {}, entry, a, 'SN 1.1')
     assert rdgs == '<rdg wit="Ee" silence="abbreviates" unreliable="true"/>' and value == ''
@@ -1150,7 +1149,7 @@ def test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable(monkeypatch):
     stays on the card and Cᵉ goes on."""
     from foureditions.apparatus import unknown as U
     from foureditions.sources import raw_map
-    assert U.UNRELIABLE == ('Ee', 'Ce')
+    assert U.UNRELIABLE == ('Ee', 'Ce', 'Se', 'Ke')
     monkeypatch.setattr(raw_map, 'raw_span', lambda siglum, start, end: None)
     where = {'start': ['ap-dhs:26', 101], 'end': ['ap-dhs:26', 101], 'check': 'literal'}
     entry = {'apartan': {'Ce': {'que': {'lectura': 'avyāpādo'}, 'por': 'grafía: vya/bya',
