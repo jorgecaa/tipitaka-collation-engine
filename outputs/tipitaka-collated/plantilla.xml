@@ -312,9 +312,11 @@
             un salto de página no se cuenta ahí) y la aparición del propio sitio
             cuenta. No sale del DPD: tablas propias (`tools/frecuencias.sh`,
             `apparatus/frequency.py`). Las omisiones no la llevan.
-    concord-freq  en la nota: para cada edición de `concord`, en su orden, cuántas
+    concord-freq  en la nota: para cada edición de `concord`, en su orden, y luego
+            para cada una que `unknown` da por `base`, cuántas
             veces está el lema en todo su corpus (`concord-freq="Be:30 Ce:29 Ee:32
-            Ms:31"`; 2026-11-27; la de Bᵉ, en el texto de la VRI). Se cuenta como `freq` y, además, con las
+            Ms:31"`; 2026-11-27; la de Bᵉ, en el texto de la VRI). Se escribe
+            después de `unknown` (2026-12-10). Se cuenta como `freq` y, además, con las
             convenciones que el cotejo toma por una sola escritura
             (`canonical_sandhi`: `ññ` = `ṃy`, nasal final o ante consonante =
             `ṃ`, `ṃ` ante vocal = `m`). Da 0 cuando la edición solo trae el lema

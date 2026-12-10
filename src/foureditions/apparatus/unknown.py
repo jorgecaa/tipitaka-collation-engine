@@ -42,7 +42,9 @@ _ATTRIBUTE = re.compile(r' unknown(?:-reading)?="[^"]*"')
 #: (`SILENCE_VERDICTS`, Jorge 2026-12-08: «atributo nuevo»): `Ke:ahitāya dukkhāyāti|Ce:bahukāro`;
 #: and the form it prints where the card says `spelling`, `vowel` or `heading` (`FORM_CAUSES`)
 READING_ATTRIBUTE = 'unknown-reading'
-_AFTER = (re.compile(r' concord="[^"]*"'), re.compile(r' agree2="[^"]*"'))
+#: after `concord-freq` when there is one: `frequency.mark_concord` puts it right after `concord`,
+#: so the card behind it keeps both steps from moving each other on every run (2026-12-10)
+_AFTER = (re.compile(r' concord-freq="[^"]*"'), re.compile(r' concord="[^"]*"'), re.compile(r' agree2="[^"]*"'))
 _RDG = re.compile(r'<rdg ([^>]*)/>')
 #: **Unreliable readings in the note** (Jorge, 2026-12-09: «deberían llegar al xml, pero marcarlas
 #: como unreliable»; «1», «si»): where the card would say an edition reads otherwise or omits, and
@@ -872,6 +874,10 @@ def run() -> dict:
         out['REVISION-base.md'] = write_section(out, str(base))
     ve._index.cache_clear()
     ve._FILE_CLAIMS.clear()
+    # `concord-freq` reads this card (`frequency._like_base`): written after it, never before
+    from foureditions.apparatus import frequency
+    if frequency.have_tables():
+        out['concord-freq'] = frequency.mark_concord(xml_notes.XML)
     return out
 
 

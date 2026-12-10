@@ -178,7 +178,26 @@ def _read(path: Path) -> str:
         return fh.read()
 
 
+def _rewrite(folder: str, files: list, change, stats: collections.Counter, what: str) -> None:
+    """Each file through `change(text)`, written back only if it changed, and only if nothing but
+    `what` changed (`freq`, `concord-freq`)."""
+    for path in files:
+        old = _read(path)
+        new = change(old)
+        if new == old:
+            continue
+        if _CONCORD_FREQ.sub('', _FREQ.sub('', new)) != _CONCORD_FREQ.sub('', _FREQ.sub('', old)):
+            raise RuntimeError(f'{path}: marking {what} changed something else')
+        tmp = _safe_child(folder, path.name + '.freq.tmp')
+        with tmp.open('w', encoding='utf-16', newline='') as fh:
+            fh.write(new)
+        tmp.replace(path)
+        stats[f'archivos reescritos ({what})'] += 1
+
+
 def mark(folder: str = None) -> dict:
+    """`freq` on every reading. `concord-freq` is not marked here: it reads the card (`unknown`),
+    which is marked after this step; `mark_concord` writes it once the card is there."""
     folder = folder or output_path('tipitaka-collated')
     files = _files(folder)
     wanted = collections.defaultdict(set)
@@ -193,6 +212,33 @@ def mark(folder: str = None) -> dict:
     for s, keys in wanted.items():
         for k, n in span_counts(s, keys).items():
             freq[s, k] = n
+    stats = collections.Counter()
+
+    def put(m):
+        tag = m.group(0)
+        a = dict(_ATTR.findall(tag))
+        s, r = a.get('wit'), a.get('reading')
+        if s not in EDITIONS or not r or not _key(r):
+            return tag
+        n = freq[s, _key(r)]
+        stats['lecturas con freq'] += 1
+        stats['freq 0'] += n == 0
+        tag = _FREQ.sub('', tag)
+        return re.sub(r'( reading="[^"]*")', lambda x: f'{x.group(1)} freq="{n}"', tag, count=1)
+
+    _rewrite(folder, files, lambda old: _RDG.sub(put, old), stats, 'freq')
+    return dict(stats)
+
+
+def mark_concord(folder: str = None) -> dict:
+    """`concord-freq` on every note, from its `concord` and its card's `:base` (`_like_base`).
+    Run after the card (`apparatus/unknown.py`): before it, `_like_base` read the card of the
+    previous run, or none, and 9,548 notes of the XML of 2026-12-10 lacked an edition the card
+    reads as the base (Jorge, 2026-12-10: «Hoy su contenido depende del orden en que se calculan
+    las cosas. Resuelve este problema»). Every value is written anew, so running it twice gives
+    the same XML."""
+    folder = folder or output_path('tipitaka-collated')
+    files = _files(folder)
     wanted_c = collections.defaultdict(set)
     for path in files:
         for m in _NOTE.finditer(_read(path)):
@@ -221,30 +267,7 @@ def mark(folder: str = None) -> dict:
                            attrs, count=1)
         return f'<note type="collation" {attrs}>{body}</note>'
 
-    def put(m):
-        tag = m.group(0)
-        a = dict(_ATTR.findall(tag))
-        s, r = a.get('wit'), a.get('reading')
-        if s not in EDITIONS or not r or not _key(r):
-            return tag
-        n = freq[s, _key(r)]
-        stats['lecturas con freq'] += 1
-        stats['freq 0'] += n == 0
-        tag = _FREQ.sub('', tag)
-        return re.sub(r'( reading="[^"]*")', lambda x: f'{x.group(1)} freq="{n}"', tag, count=1)
-
-    for path in files:
-        old = _read(path)
-        new = _NOTE.sub(put_note, _RDG.sub(put, old))
-        if new == old:
-            continue
-        if _CONCORD_FREQ.sub('', _FREQ.sub('', new)) != _CONCORD_FREQ.sub('', _FREQ.sub('', old)):
-            raise RuntimeError(f'{path}: marking freq changed something else')
-        tmp = _safe_child(folder, path.name + '.freq.tmp')
-        with tmp.open('w', encoding='utf-16', newline='') as fh:
-            fh.write(new)
-        tmp.replace(path)
-        stats['archivos reescritos'] += 1
+    _rewrite(folder, files, lambda old: _NOTE.sub(put_note, old), stats, 'concord-freq')
     return dict(stats)
 
 
@@ -259,6 +282,7 @@ def main(argv: list) -> int:
             print(f'missing frequency tables in {FOLDER}', file=sys.stderr)
             return 1
         print(mark(argv[1] if len(argv) > 1 else None), file=sys.stderr)
+        print(mark_concord(argv[1] if len(argv) > 1 else None), file=sys.stderr)
         return 0
     print('usage: --corpus Be|Ce|Ee|Ke|Se|Ms  |  --mark [folder]', file=sys.stderr)
     return 2
