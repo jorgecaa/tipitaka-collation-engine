@@ -56,7 +56,14 @@ _RDG = re.compile(r'<rdg ([^>]*)/>')
 #: (`page_of_unreliable`); Cᵉ has no mark by note, and takes the word address the collation
 #: checked for its reading on its page (`address_of`), or none. Not measured is Eᵉ alone in the
 #: books `ee_validators.out_of_scope` names: there its card stays, and Cᵉ goes on.
-UNRELIABLE = ('Ee', 'Ce')
+#: Sᵉ and Kᵉ since 2026-12-10 (Jorge: «es importante marcar como unreliable cuando sea necesario,
+#: porque la webapp debe recibir información homogenea entre ediciones»), as Cᵉ: each takes the
+#: word address the collation checked for its reading (`address_of`). Unlike Eᵉ and Cᵉ, no page
+#: check has read them afterwards. Measured in memory over the XML of that day: 5,281 of Sᵉ
+#: (3,042 readings, 2,239 silences; 2,303 with an address) and 5,052 of Kᵉ (2,924, 2,128; 2,106).
+UNRELIABLE = ('Ee', 'Ce', 'Se', 'Ke')
+#: the editions whose unreliable reading cites the word address the collation checked
+ADDRESSED = ('Ce', 'Se', 'Ke')
 UNRELIABLE_RDG = re.compile(r'<rdg [^>]*\bunreliable="true"[^>]*/>')
 _SILENCE_OF = {'om.': 'omits', 'abbr.': 'abbreviates', 'silencio': 'omits'}
 _APP = re.compile(r'<app ([^>]*)>')
@@ -385,7 +392,7 @@ def page_of_unreliable(app: str, nikaya: str) -> str:
 
 
 def address_of(entry: dict, e: str) -> dict:
-    """The `at`, `at-check` and `raw` of an unreliable reading of Cᵉ: the word address the
+    """The `at`, `at-check` and `raw` of an unreliable reading of Cᵉ, Sᵉ or Kᵉ: the word address the
     collation checked for that reading on its page, kept in `apartan` (`direccion`), written as
     its cited readings carry it (`collated.word_address_attrs`); `{}` when the collation did not
     check it."""
@@ -398,7 +405,7 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
                     lemma: str = '', facs: str = '') -> tuple:
     """`(value, rdgs)`: the card's value without the editions that go into the note as unreliable
     readings, and those readings' `<rdg>` elements. Eᵉ carries the page of the note's P mark
-    (`facs`); Cᵉ, the word address the collation checked for it (`address_of`)."""
+    (`facs`); Cᵉ, Sᵉ and Kᵉ, the word address the collation checked for it (`address_of`)."""
     from foureditions.verification.ee_validators import out_of_scope
     if not UNRELIABLE:
         return value, ''
@@ -415,7 +422,7 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
         readings.pop(e, None)
         if e == 'Ee' and facs:
             got['facs'] = facs
-        elif e == 'Ce' and got.get('reading'):
+        elif e in ADDRESSED and got.get('reading'):
             got.update(address_of(entry, e))
         inner = ' '.join(f'{k}="{html.escape(v, quote=True)}"' for k, v in got.items())
         rdgs.append(f'<rdg wit="{e}" {inner} unreliable="true"/>')
@@ -778,10 +785,10 @@ def section(out: dict) -> str:
               + READING_ATTRIBUTE + '`.', '']
     unrel = out.get('lecturas no fiables en la nota')
     if unrel:
-        t += [f'En {_mil(unrel)} la lectura u omisión que el cotejo apartó de Eᵉ o de Cᵉ va dentro '
+        t += [f'En {_mil(unrel)} la lectura u omisión que el cotejo apartó de Eᵉ, Cᵉ, Sᵉ o Kᵉ va dentro '
               'de la nota, marcada `unreliable="true"`, y la tarjeta ya no nombra allí a la '
               f'edición; {_mil(out.get("lecturas no fiables con página", 0))} llevan su página: Eᵉ la '
-              'del rótulo P, Cᵉ la dirección que el cotejo comprobó en su página.', '']
+              'del rótulo P, Cᵉ, Sᵉ y Kᵉ la dirección que el cotejo comprobó en su página.', '']
     nothing = out.get('ediciones de las que no se sabe nada')
     if nothing:
         where = sorted(((k[len(NOTHING):], n) for k, n in out.items() if k.startswith(NOTHING)),
