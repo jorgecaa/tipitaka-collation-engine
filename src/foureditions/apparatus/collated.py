@@ -3169,8 +3169,30 @@ def title_against_title(lemma: str, reading: str) -> bool:
     return common >= 4 or (len(n) >= 4 and fuzz.ratio(n, m) >= 75)
 
 
+#: **A quarantined unit inside a collated one gets no unit note** (2026-12-10: «No escribir esa
+#: cabecera»). The table has rows whose VRI text starts where, or inside where, a collated unit's
+#: text is: 20 rows from the PTS numbering alone (`AN 7.22-27` over `AN 7.22`), and others that
+#: point to another unit's paragraph (`SN 35.43` at paragraph 43, inside `SN 35.34`, 43-51). Their
+#: `status="quarantine"` note fell among the collated unit's entries (23 units, 341 entries in the
+#: XML of 2026-12-10), and a reader taking each entry for the unit note before it took them for
+#: a quarantined unit's. Such a unit gets no note; the file's report names it. The table is not
+#: changed. `True`: the note is written, as before.
+OVERLAPPED_QUARANTINE_HEADER = False
+
+#: **The VRI's `<trailer>` is a colophon** (2026-12-10: «Tratar <trailer> como colofón»). Its
+#: closing lines (`Vibhaṅgapakaraṇaṃ niṭṭhitaṃ`) do not stand in a `<p>`: the test below found
+#: the paragraph BEFORE the trailer and took them for body text (35 notes of the XML of
+#: 2026-12-10 inside a `<trailer>`, 32 of them without `part="heading"`).
+TRAILER_IS_TITLE = True
+
+
 def _in_title(raw: str, site: int) -> bool:
-    """Is the VRI `<p>` containing this file position a heading?"""
+    """Is the VRI `<p>` containing this file position a heading, or is the position inside a
+    `<trailer>` (`TRAILER_IS_TITLE`)?"""
+    if TRAILER_IS_TITLE:
+        t = raw.rfind('<trailer', 0, site)
+        if t >= 0 and raw.rfind('</trailer>', 0, site) < t:
+            return True
     i = raw.rfind('<p ', 0, site)
     m = _P_REND.match(raw, i) if i >= 0 else None
     return bool(m) and m.group(1) in TITLES
@@ -3366,6 +3388,12 @@ def readings_of(nota: dict) -> dict:
 #: and identically printed occurrences; otherwise retain the previous form.
 #: `<rdg reading>`, `proved` and verification retain comparison forms.
 PRINTED_FORM = True
+
+#: **An empty reading is an omission** (2026-12-10). A witness whose reading the record keeps
+#: as an empty text prints `omits` in the note, like every omission, but its `<rdg>` said
+#: `reading=""` (3 in the XML of 2026-12-10: DN 23 n 343 Sᵉ, SN 53.45-54 n 5 Mᵉ, Vv 74 n 3 Mᵉ)
+#: where the other 28,746 say `silence="omits"`. `False`: it is written as they are.
+EMPTY_READING_IS_READING = False
 
 #: **Word address and raw form in the XML** (phase B of
 #: PLAN-direccion-por-palabra.md; Jorge, 2026-11-12). `<rdg at="…"
@@ -3687,8 +3715,10 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
         if _of_the_vri(s) or (t.get('silencio') == 'abbr.') != mark:
             continue
         attribute = {'wit': sigla(s)}
-        if 'lectura' in t:
+        if 'lectura' in t and (EMPTY_READING_IS_READING or (t.get('lectura') or '').strip()):
             attribute['reading'] = (t.get('lectura') or '')
+        elif 'lectura' in t:
+            attribute['silence'] = 'omits'
         else:
             attribute['silence'] = {'om.': 'omits', 'abbr.': 'abbreviates'}.get(
                 t.get('silencio'), t.get('silencio', ''))
@@ -3697,7 +3727,7 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
         citation = (nota.get('citas') or {}).get(s)
         if citation:
             attribute['source'] = citation
-        if WORD_ADDRESS and 'lectura' in t:
+        if WORD_ADDRESS and 'reading' in attribute:
             attribute.update(word_address_attrs(nota, s))
         lect.append('<rdg' + ''.join(f' {k}={quoteattr(v)}' for k, v in attribute.items()) + '/>')
     # COMPLETE readings for every witness, including those absent from
@@ -3708,6 +3738,9 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
             continue
         ya = f'wit={quoteattr(sigla(s))}' in ' '.join(lect)
         if ya:
+            continue
+        if not EMPTY_READING_IS_READING and not (t['lectura'] or '').strip():
+            lect.append(f'<rdg wit={quoteattr(sigla(s))} silence="omits"/>')
             continue
         lect.append(f'<rdg wit={quoteattr(sigla(s))} reading={quoteattr(t["lectura"] or "")}/>')
     location = ''.join(f' page-{e}={quoteattr(pags[e])}' for e in 'MVPT' if e in pags)
@@ -4362,6 +4395,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
     insertions, lemmas, report = [], [], {'archivo': file, 'cotejadas': 0, 'cuarentena': 0,
                                         'sin_situar': [], 'entradas': 0}
     desde = 0
+    quarantined, collated_spans = [], []    # `OVERLAPPED_QUARANTINE_HEADER`
 
     def _rows_of(note: dict, k: int) -> list:
         """The rows of `REVISION-MANUAL.tsv` for what was set aside in `note` (placed at flow
@@ -4400,10 +4434,13 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
         start = mapa[0]
         desde = start + 1
         if state != 'collated':
+            if quarantine and not OVERLAPPED_QUARANTINE_HEADER:
+                quarantined.append((len(insertions), flow[start][1], u['id']))
             insertions.append((flow[start][1], unit_note(u, state)))
             report['cuarentena' if quarantine else 'error'] = \
                 report.get('cuarentena' if quarantine else 'error', 0) + 1
             continue
+        collated_spans.append((flow[start][1], flow[max(mapa.values())][2]))
         notes = sorted(ap['acta']['notas'], key=_note_order)
         inside = {}         # (position, lemma) of outer note → inner notes
         cabecera = len(insertions)
@@ -4602,6 +4639,12 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                 report.setdefault('revision', {}).get(k_, 0) + n_
         report['cotejadas'] += 1
         report['entradas'] += placed
+    # a quarantined unit whose text starts inside a collated one's: no unit note
+    for i_, site, uid in quarantined:
+        if any(a <= site <= b for a, b in collated_spans):
+            insertions[i_] = (site, '')
+            report.setdefault('cuarentena sin nota de unidad: su texto es de una cotejada',
+                              []).append(uid)
     # marked lemmas, determining which notes must print the lemma
     marcados = _lemmas_that_fit(lemmas, raw) if MARKED_LEMMA else []
     sub_marcados = []
