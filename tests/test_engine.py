@@ -597,14 +597,127 @@ def test_rows_marked_absent_do_not_locate_the_edition():
                     reason='needs the units table')
 def test_milinda_rows_say_the_bjt_lacks_them():
     """The Sinhalese edition has no Milinda: its 248 rows carry `bjt:ausente`, and no row with
-    the flag has a BJT page. The Nettippakaraṇa and the Peṭakopadesa carry the same three flags
-    as Mil and are not marked: the BJT has them."""
+    the flag has a BJT page. The Nettippakaraṇa and the Peṭakopadesa are not marked: the BJT
+    has them."""
     table = json.loads((ROOT / 'data' / 'units' / 'tipitaka.json').read_text(encoding='utf-8'))
     mil = [u for u in table if u.get('book') == 'Mil']
     assert len(mil) == 248
     assert all('bjt:ausente' in u['flags'] and not u.get('bjt') for u in mil)
     assert not [u['id'] for u in table if 'bjt:ausente' in (u.get('flags') or ())
                 and (u.get('bjt') or {}).get('page') is not None]
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'units' / 'tipitaka.json').is_file(),
+                    reason='needs the units table')
+def test_rows_of_the_books_the_siamese_canon_lacks_say_so():
+    """Jorge, 2026-12-09: «Primero aplica el motivo 1», and on the Milindapañha, which that
+    edition prints outside its canon: «Non-Canonical no entra en este proyecto, porque
+    pertenece a la lectura comentarial y no al canon pali. Milindapanha en Se queda fuera».
+    The Siamese canon, the 45 volumes the engine reads, has no Milindapañha, Nettippakaraṇa
+    or Peṭakopadesa. Their 294 rows carry `se:ausente` and no Siamese locator, so the card
+    says `Se:absent` there, not `Se:unavailable`; and no row out of quarantine is left
+    without a Siamese locator and without the flag."""
+    table = json.loads((ROOT / 'data' / 'units' / 'tipitaka.json').read_text(encoding='utf-8'))
+    for book, many in (('Mil', 248), ('Nett', 37), ('Peṭ', 9)):
+        rows = [u for u in table if u.get('book') == book]
+        assert len(rows) == many
+        assert all('se:ausente' in u['flags'] and not u.get('se') for u in rows), book
+    left = [u['id'] for u in table if not u.get('se') and 'se:ausente' not in (u.get('flags') or ())
+            and 'quarantine' not in (u.get('flags') or ())]
+    assert not left, left[:5]
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'units' / 'tipitaka.json').is_file(),
+                    reason='needs the units table')
+def test_an_3_156_is_the_pubbanhasutta_and_its_own_unit():
+    """Jorge, 2026-12-09: «aborda las primeras 2». The row `AN 3.156` held two suttas: the VRI
+    paragraph, the Sinhalese page, the PTS reference and the SuttaCentral id of the
+    Paṭipadāsutta (VRI §157, SuttaCentral an3.156), and the Siamese and Cambodian spans and
+    the commentary of the Pubbaṇhasutta (VRI §156). It was in quarantine, so the base of
+    AN 3.155 ran through §156 while Sᵉ and Kᵉ held the Vandanāsutta alone, and the gate set
+    both aside (0.133; 8 notes said `Se:unavailable`). The row is now the Pubbaṇhasutta,
+    collated, and the Paṭipadā's locators are in `AN 3.157`, which stays in quarantine and
+    bounds it. Collated alone, AN 3.155 has no notes and AN 3.156 has 15, every edition in."""
+    from foureditions.alignment import collate, pali_norm
+    from foureditions.sources import ke, se
+    table = json.loads((ROOT / 'data' / 'units' / 'tipitaka.json').read_text(encoding='utf-8'))
+    row = {u['id']: u for u in table}
+    a, b, c = row['AN 3.155'], row['AN 3.156'], row['AN 3.157']
+    assert (a['cst']['paragraph'], a['se']['lines'], a['ke']['lines']) == ('155', '9814-9815', '9266-9268')
+    assert (b['title'], b['cst']['paragraph'], b['se']['lines'], b['ke']['lines']) == \
+        ('Pubbaṇhasuttaṃ', '156', '9817-9841', '9269-9307')
+    assert (b['sc']['id'], b['bjt']['file'], b['bjt']['page'], b['pts']['ref']) == ('an3.155', 'an-3-3', 532, 'A i 294')
+    assert 'quarantine' not in b['flags']
+    assert (c['cst']['paragraph'], c['bjt']['page'], c['pts']['ref']) == ('157', 532, 'A i 295,2')
+    assert 'quarantine' in c['flags']
+    units = collate._units()
+    base = collate.texts(units, collate.locate(units, 'AN 3.155'))[collate.BASE]
+    assert base.startswith('tisso imā') and 'pubbaṇhasamaya' not in base
+    txt = collate.texts(units, collate.locate(units, 'AN 3.156'))
+    assert txt[collate.BASE].endswith('paṇṇāsako samatto.') and 'paṭipadā' not in txt[collate.BASE]
+    for edition, reader in (('se', se), ('ke', ke)):
+        loc = b[edition]
+        text = reader._body_of(f"{loc['file']}:{loc['lines']}")
+        assert 'pubbaṇhasamaya' in text and 'paṇṇāsako samatto' in text, edition
+        score, _ = collate.gate_score(txt[collate.BASE], pali_norm.normalize(text, edition))
+        assert score >= collate.WITNESS_THRESHOLD, (edition, score)
+    for edition in ('pts', 'bjt', 'ms'):
+        score, _ = collate.gate_score(txt[collate.BASE], txt[edition])
+        assert score >= collate.WITNESS_THRESHOLD, (edition, score)
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'units' / 'tipitaka.json').is_file(),
+                    reason='needs the units table')
+def test_the_three_petavatthu_stories_refer_se_and_ke_elsewhere():
+    """Jorge, 2026-12-09: «aborda las primeras 2». Sᵉ and Kᵉ print the first verse, «.pe.» and
+    the address of the vimāna in the Vimānavatthu (Pv 17 → Vv 83, Pv 37 → Vv 84, Pv 39 → Vv 52).
+    They are not collated there, as Eᵉ is not, and every entry names them `referred`, so the
+    card says `Se:abbreviated-passage` and `Ke:abbreviated-passage` where 106 notes said
+    `unavailable` of each. The address, the vimāna's text and the gate's measure are the
+    evidence: without any of them the edition stays out as before. Kᵉ prints the Serissaka
+    vimāna (Vv 84) at `55-vv1.txt` 3818–4118: the table used to mark it absent."""
+    from foureditions.alignment import collate, pali_norm
+    from foureditions.apparatus import unknown
+    from foureditions.sources import ke, se
+    units = collate._units()
+    table = {u['id']: u for u in units}
+    assert table['Vv 84']['ke']['lines'] == '3818-4118' and 'ke:ausente' not in table['Vv 84']['flags']
+    address = {'se': 'alaṅkato maṭṭhakuṇḍalī .pe. (vimānavatthusmi\u1e41 sattamassa '
+                     'sunikkhittavaggassa navamavatthusmi\u1e41 da\u1e6d\u1e6dhabba\u1e41) '
+                     'ma\u1e6d\u1e6dhaku\u1e47\u1e0dalipetavatthu pañcama\u1e41.',
+               'ke': 'suṇotha yakkhassa ca vāṇijāna ca .pa. (vimānavatthusmi\u1e41 sattamassa '
+                     'sunikkhittavaggassa dasamavatthusmi\u1e41 da\u1e6d\u1e6dhabba\u1e41)'}
+    own = {'se': 'alaṅkato maṭṭhakuṇḍalī', 'ke': 'suṇotha yakkhassa ca vāṇijāna ca'}
+    other = 'kusalā dhammā akusalā dhammā abyākatā dhammā vedanākkhandho saññākkhandho ' \
+            'saṅkhārakkhandho viññāṇakkhandho'            # Dhs I.1: shares no word with the vimānas
+
+    def referred(unit: str, edition: str, base: str, printed: str) -> bool:
+        report = {}
+        collate._LINE_WHOLE_REFERRAL.clear()
+        collate._line_referral(units, table[unit], {edition: printed},
+                               {collate.BASE: base, edition: own[edition]}, report)
+        return bool(report)
+
+    # Sᵉ of Pv 17 with the vimāna's text as the base: referred; without the address, or for
+    # another text: not. The Siamese text uses U+1E41 for the dot over m, the regex admits three.
+    for unit, edition in (('Pv 17', 'se'), ('Pv 37', 'ke'), ('Pv 39', 'se')):
+        loc = table[collate.PTS_VV_REFERRAL[unit]][edition]
+        vimana = (ke if edition == 'ke' else se)._body_of(f"{loc['file']}:{loc['lines']}")
+        assert referred(unit, edition, vimana, address[edition]), (unit, edition)
+        assert not referred(unit, edition, vimana, own[edition]), (unit, edition)
+        assert pali_norm.vocabulary_overlap(other, vimana) < collate.WITNESS_THRESHOLD, (unit, edition)
+        assert not referred(unit, edition, other, address[edition]), (unit, edition)
+    # the collation of Pv 17: neither edition enters, and every entry names both
+    report, sheets, collated = {}, {}, []
+    txt = collate.texts(units, collate.locate(units, 'Pv 17'), report, sheets)
+    out = collate.variantes(txt, report, sheets, collated=collated)
+    assert 'Se' not in collated and 'Ke' not in collated and 'Ee' in collated
+    assert out and all({'Se', 'Ke', 'Ee'} <= set(v.referred or ()) for v in out)
+    assert report['se: peta remitido al Vimānavatthu'] == 'Vv 83'
+    assert report['ke: peta remitido al Vimānavatthu'] == 'Vv 83'
+    card = unknown.with_unavailable('', {}, set(), {'cotejados': collated,
+                                                    'pasaje_remitido': ['Se', 'Ke']}, 'Pv 17')
+    assert 'Se:abbreviated-passage' in card.split() and 'Ke:abbreviated-passage' in card.split()
 
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
@@ -672,7 +785,8 @@ def test_pts_sutta_nipata_referral_is_whole():
                     reason='needs the derived units table')
 def test_pts_petavatthu_referral_to_vimanavatthu():
     """Pv 39 is not printed in the PTS Pv, which refers to Vimānavatthu no. 52: Eᵉ passes the
-    gate on the referred text and every entry names it referred, with no reading of its own."""
+    gate on the referred text and every entry names it referred, with no reading of its own.
+    Since 2026-12-09 Sᵉ and Kᵉ, which print the same reference, are named with it."""
     from foureditions.alignment import collate
     from foureditions.sources import pts
     if not pts.source_available():
@@ -683,7 +797,7 @@ def test_pts_petavatthu_referral_to_vimanavatthu():
     assert report['pts: peta remitido al Vimānavatthu'] == 'Vv 52'
     v = collate.variantes(t, r2, sheets)
     assert 'Ee' not in (r2.get('testigos descartados') or {})
-    assert v and all(x.referred == ('Ee',) and not x.readings.get('Ee') for x in v)
+    assert v and all(x.referred == ('Ee', 'Se', 'Ke') and not x.readings.get('Ee') for x in v)
 
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),

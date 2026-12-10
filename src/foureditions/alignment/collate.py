@@ -1446,6 +1446,7 @@ def texts(units: list, i: int, report: dict = None,
                       for e, v in pieces.items() if v})
     out = {e: pn.normalize(t, e, libro=pts_book if e == 'pts' else None)
            for e, t in raw.items() if t}
+    _line_referral(units, u, raw, out, report)
     if sheets is not None and pieces.get('ke'):
         # word addresses count the words of the whole Cambodian page, as
         # for the Thai (the pieces above are the unit's lines only)
@@ -2640,6 +2641,22 @@ _SN_REFERRAL = re.compile(r'text\s+of\s+this\s+Sutta\s+is\s+(?:not\s+printed\s+h
 PTS_VV_REFERRAL = {'Pv 17': 'Vv 83', 'Pv 37': 'Vv 84', 'Pv 39': 'Vv 52'}
 _VV_REFERRAL = re.compile(r'\bsee\s+vim[aā]navatthu\s+no\b', re.I)
 
+#: **The same three stories in Sᵉ and Kᵉ** (2026-12-09, as `PTS_JA_REFERRAL`; Jorge: «aborda
+#: las primeras 2»). Both print the first verse, «.pe.», and the address: Pv 17
+#: «(vimānavatthusmiṁ sattamassa sunikkhittavaggassa navamavatthusmiṁ daṭṭhabbaṁ)», the ninth
+#: vatthu of the Sunikkhitta vagga, which is Vv 83; Pv 37 the tenth, Vv 84; Pv 39 the second
+#: of the Mahāratha vagga, Vv 52. The address is printed where the PTS lost the number, and
+#: the table locates each vimāna in both editions. As Eᵉ in these units reads nothing and is
+#: in no concord, the edition is not collated here and every note names it `referred`. The
+#: address, the vimāna's text and the gate's own measure are the evidence: vocabulary of the
+#: base in Sᵉ as printed 0.015, 0.007, 0.019, with the vimāna's text 0.881, 0.823, 0.853; in
+#: Kᵉ 0.015, 0.009, 0.019 and 0.881, 0.821, 0.848. Admitted into the alignment instead, as
+#: Eᵉ is by its expanded text, the fragment read «pa» and the story's title as readings and
+#: split a note of Pv 17 in two. Before: 106 notes Se:unavailable and 106 Ke:unavailable.
+LINE_VV_REFERRAL = ('se', 'ke')
+_VV_ADDRESS = re.compile(r'\(\s*vim[aā]navatthusmi[\u1e01\u1e41\u1e43m]\b.{0,120}?'
+                         r'da[\u1e6c\u1e6d\u1e6f\u1e70][\u1e6c\u1e6d\u1e6f\u1e70]habba', re.S)
+
 
 #: **Suttas the PTS prints only by title or number** (2026-12-07): the referral is not written,
 #: the reader is meant to repeat the text printed before. Each entry: the PTS book and pages of
@@ -2992,6 +3009,42 @@ def _record_borrowed(text: str, borrowed: list) -> None:
     _BORROWED[text] = list(borrowed)
 
 
+#: Sᵉ and Kᵉ texts that send the whole unit to the Vimānavatthu: (edition, its text of the unit).
+_LINE_WHOLE_REFERRAL: set = set()
+
+
+def _line_referral(units: list, u: dict, raw: dict, out: dict, report: dict) -> None:
+    """Say whether a Petavatthu story of `PTS_VV_REFERRAL` sends Sᵉ or Kᵉ to the Vimānavatthu
+    (`LINE_VV_REFERRAL`). Three things must hold: the address is printed in the unit's lines,
+    the table locates the vimāna in that edition, and the base's vocabulary in the edition's
+    text with the vimāna's passes the gate's threshold."""
+    if u.get('id') not in PTS_VV_REFERRAL or not out.get(BASE):
+        return
+    k = locate(units, PTS_VV_REFERRAL[u['id']])
+    if k is None:
+        return
+    from foureditions.sources import ke as _ke, se as _se
+    for e in LINE_VV_REFERRAL:
+        loc = units[k].get(e) or {}
+        if not out.get(e) or not loc.get('lines') or not _VV_ADDRESS.search(raw.get(e, '')):
+            continue
+        try:
+            text = (_ke if e == 'ke' else _se)._body_of(f"{loc['file']}:{loc['lines']}")
+        except (ValueError, OSError, _ke.KEError, _se.SEError):
+            continue                # without the vimāna's text the edition stays out, as before
+        if not text:
+            continue
+        s = pn.vocabulary_overlap(out[BASE], out[e])
+        s2 = pn.vocabulary_overlap(out[BASE], out[e] + ' ' + pn.normalize(text, e))
+        if s2 < WITNESS_THRESHOLD:
+            continue
+        if len(_LINE_WHOLE_REFERRAL) > 256:
+            _LINE_WHOLE_REFERRAL.clear()
+        _LINE_WHOLE_REFERRAL.add((e, out[e]))
+        report[f'{e}: peta remitido al Vimānavatthu'] = PTS_VV_REFERRAL[u['id']]
+        report[f'{e}: vocabulario con el texto al que remite'] = [round(s, 3), round(s2, 3)]
+
+
 #: Shortest run of words shared with the base that counts as the borrowed passage being there,
 #: and the widest gap (base words) between two runs of the same stretch.
 REFERRED_MIN_RUN = 4
@@ -3051,6 +3104,15 @@ def _mark_referred(out: list, base_words: list, pts_text: str, report: dict) -> 
     if drop:
         report['pts: notas que solo eran el texto vecino (sutta remitido)'] = len(drop)
         out = [v for k, v in enumerate(out) if k not in drop]
+    return out
+
+
+def _mark_referred_line(out: list, edition: str, report: dict) -> list:
+    """Name Sᵉ or Kᵉ as `referred` on every entry: its edition sends the whole unit to the
+    Vimānavatthu (`LINE_VV_REFERRAL`) and is not collated in it."""
+    siglum = SIGLUM[edition]
+    out = [dataclasses.replace(v, referred=tuple(v.referred or ()) + (siglum,)) for v in out]
+    report[f'{edition}: notas en pasajes remitidos'] = len(out)
     return out
 _UNIT_CUT: frozenset = frozenset()     # the unit being collated (set by `variantes`)
 _CUT_WORD = re.compile(r"(’?[^\W\d_](?:[^\W\d_]|’|-(?=[^\W\d_]))*’?)([.°]?)")
@@ -5001,6 +5063,8 @@ def variantes(txt: dict, report: dict = None,
         if e == 'pts' and JA_GATE in report:
             order.append(e)             # passed in `texts`, against verses (`_pts_ja`)
             continue
+        if e in LINE_VV_REFERRAL and (e, txt[e]) in _LINE_WHOLE_REFERRAL:
+            continue                    # sends the whole unit to the Vimānavatthu: `referred` below
         s, unido = gate_score(txt[BASE], txt[e])
         if s < WITNESS_THRESHOLD and e == 'pts' and PTS_GATE_EXPANDED:
             s2 = _expanded_overlap(txt[BASE], txt[e], sheets)
@@ -5261,6 +5325,9 @@ def variantes(txt: dict, report: dict = None,
     out = [v for v in out if v.readings]
     if PTS_EXPLICIT_REPEAT and 'pts' in order and txt.get('pts') in _BORROWED:
         out = _mark_referred(out, base_txt.split(), txt['pts'], report)
+    for e in LINE_VV_REFERRAL:         # the whole unit is referred: Petavatthu → Vimānavatthu
+        if (e, txt.get(e)) in _LINE_WHOLE_REFERRAL:
+            out = _mark_referred_line(out, e, report)
     if PTS_JA_REFERRAL and 'pts' not in txt and txt.get(BASE) in _JA_REFERRED:
         ee = SIGLUM['pts']
         out = [dataclasses.replace(v, referred=tuple(v.referred or ()) + (ee,)) for v in out]

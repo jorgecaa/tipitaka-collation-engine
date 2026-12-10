@@ -432,6 +432,13 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
 #: published XML: 21,804 notes in 463 units said `Ke:unavailable`, 52 in 8 `Se:unavailable`.
 #: The 439 notes in 20 units that keep saying it of Kᵉ are in rows without the flag: the gate
 #: set Kᵉ aside there, and that is not the table's to say.
+#: The Siamese canon, the 45 volumes the engine reads, has no Milindapañha, Nettippakaraṇa
+#: or Peṭakopadesa (Jorge, 2026-12-09: «Primero aplica el motivo 1»). That edition prints
+#: the Milindapañha outside its canon, in a file this project does not read (Jorge, the same
+#: day: «Non-Canonical no entra en este proyecto, porque pertenece a la lectura comentarial
+#: y no al canon pali. Milindapanha en Se queda fuera»). None of the 115 files of the source
+#: project prints the Nettippakaraṇa or the Peṭakopadesa. Their 294 rows carry the flag, and
+#: 7,411 notes in 262 units say `Se:absent`.
 ABSENT_FLAGS = {'pts:ausente': 'Ee', 'bjt:ausente': 'Ce', 'ke:ausente': 'Ke', 'se:ausente': 'Se'}
 
 
@@ -732,7 +739,9 @@ MEANS = {
     'omits-heading': 'la nota es sobre un título o colofón de la VRI, y la edición no lo trae',
     'absent': 'la edición no contiene esta unidad: lo marca la tabla, tras comprobarlo Jorge a '
               'mano (la PTS del Therāpadāna acaba en el vagga 55; la cingalesa no trae el '
-              'Milinda; de la camboyana y de la tailandesa hay unidades sin texto suyo)',
+              'Milinda; la tailandesa no trae en su canon el Milinda, el Nettippakaraṇa ni el '
+              'Peṭakopadesa; '
+              'de la camboyana y de la tailandesa hay unidades sin texto suyo)',
     'unavailable': 'la unidad no la coteja: la edición no tiene lugar para ella en la tabla, o su texto '
                    'no entró al cotejo',
 }

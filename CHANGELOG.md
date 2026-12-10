@@ -32,6 +32,39 @@
   edition does not contain the book, and the card prints `Ce:absent`.
 - The card prints `absent`, not `unavailable`, for a row flagged `ke:ausente` or
   `se:ausente`, as it already did for `bjt:ausente` and `pts:ausente`.
+- The Siamese canon has no Milindapañha, Nettippakaraṇa or Peṭakopadesa: the 45
+  volumes the engine reads hold none of the three. Their 294 rows (248, 37 and 9)
+  are flagged `se:ausente`, and the card prints `Se:absent` there. That edition
+  prints the Milindapañha outside its canon; the text does not enter this project
+  (Jorge, 9 December 2026: «Non-Canonical no entra en este proyecto, porque
+  pertenece a la lectura comentarial y no al canon pali»). Measured by the marking
+  stage in a dry run on the XML of 9 December 2026: 7,411 notes move from
+  `Se:unavailable` (7,527 to 116) to `Se:absent` (52 to 7,463).
+- The row `AN 3.156` held two suttas: the VRI paragraph, the Sinhalese page, the
+  PTS reference and the SuttaCentral id of the Paṭipadāsutta (VRI §157), and the
+  Siamese and Cambodian spans and the commentary of the Pubbaṇhasutta (VRI §156).
+  In quarantine, it let the base of AN 3.155 run through §156 while Sᵉ and Kᵉ
+  held the Vandanāsutta alone: the gate set both aside (0.133), and 8 notes said
+  `Se:unavailable`. The row is now the Pubbaṇhasutta, collated (SuttaCentral
+  an3.155, Sinhalese p. 532), and the Paṭipadā's locators are in `AN 3.157`,
+  which stays in quarantine and bounds it. Collated alone, AN 3.155 has no notes
+  and AN 3.156 has 15, every edition collated in it. The collation reads one unit
+  more: 6,256.
+- Sᵉ and Kᵉ are not collated in Pv 17, 37 and 39, where they print a verse and
+  the address of the vimāna in the Vimānavatthu, as Eᵉ is not (`LINE_VV_REFERRAL`,
+  as `PTS_JA_REFERRAL`). Every note names them as referring the passage
+  elsewhere, and the card says `Se:abbreviated-passage` and
+  `Ke:abbreviated-passage` where 106 notes said `unavailable` of each. The address
+  must be printed in the unit's lines, the table must locate the vimāna, and the
+  base's vocabulary in the edition's text with the vimāna's must pass the gate's
+  threshold: Sᵉ 0.015, 0.007, 0.019 → 0.881, 0.823, 0.853; Kᵉ 0.015, 0.009,
+  0.019 → 0.881, 0.821, 0.848. Collated alone, the three units keep every note of
+  9 December (21, 65 and 20).
+- The Cambodian edition prints the Serissaka vimāna (Vv 84, `55-vv1.txt`
+  3818–4118), which the table marked `ke:ausente`: the card said `Ke:absent` on
+  its 111 notes. The row has its Cambodian span and carries `enlace:corregido`.
+  Collated alone, Vv 84 has 128 notes, and Kᵉ reads in them (`paṭidesayiṃsu`,
+  `ālabhantu`, `mahiddhiyā`). The other rows with `ke:ausente` were not checked.
 - Adds two measurements to `research/precision`, `measure_gate_divisions.py` and
   `measure_bjt_window.py`, and lists in `ref` the flags `ke:ausente`,
   `bjt:corregida` and `bjt:pagina-añadida`.

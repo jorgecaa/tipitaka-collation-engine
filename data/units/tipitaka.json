@@ -189058,8 +189058,75 @@
   "id": "AN 3.156",
   "pitaka": "Sutta",
   "book": "AN",
-  "title": "acelakavagga 2",
-  "title_en": "The Chapter on Practices",
+  "title": "Pubbaṇhasuttaṃ",
+  "title_en": null,
+  "cst": {
+   "file": "s0402m2",
+   "paragraph": "156",
+   "pages": {
+    "myanmar": {
+     "volume": 1,
+     "page": 298
+    },
+    "vri": {
+     "volume": 1,
+     "page": 331
+    },
+    "pts": {
+     "volume": 1,
+     "page": 294
+    },
+    "thai": {
+     "volume": 1,
+     "page": 378
+    }
+   }
+  },
+  "pts": {
+   "ref": "A i 294"
+  },
+  "se": {
+   "ref": "(Se) A I 378",
+   "file": "20-Anguttara-1.txt",
+   "lines": "9817-9841"
+  },
+  "ke": {
+   "ref": "(Kh) 41 475",
+   "file": "41-an2.txt",
+   "lines": "9269-9307"
+  },
+  "bjt": {
+   "id": "an 3. 3. 5. 10.",
+   "file": "an-3-3",
+   "page": 532
+  },
+  "sc": {
+   "id": "an3.155",
+   "link": "https://suttacentral.net/an3.155/pli/ms"
+  },
+  "commentary": [
+   {
+    "file": "15-Manorathapurani-2.txt",
+    "lines": "7490-7593",
+    "vannana": "pubbaṇhasuttavaṇṇanā"
+   }
+  ],
+  "sources": [
+   "cst",
+   "sc",
+   "bjt",
+   "se",
+   "pts",
+   "ke"
+  ],
+  "flags": [
+   "bjt:índice"
+  ]
+ },
+ {
+  "id": "AN 3.157",
+  "pitaka": "Sutta",
+  "book": "AN",
   "cst": {
    "file": "s0402m2",
    "paragraph": "157",
@@ -189082,58 +189149,16 @@
     }
    }
   },
-  "pts": {
-   "ref": "A i 295,2"
-  },
-  "se": {
-   "ref": "(Se) A I 378",
-   "file": "20-Anguttara-1.txt",
-   "lines": "9817-9847"
-  },
-  "ke": {
-   "ref": "(Kh) 41 475",
-   "file": "41-an2.txt",
-   "lines": "9269-9311"
-  },
   "bjt": {
    "id": "an 3. 6. 1.",
    "file": "an-3-3",
    "page": 532
   },
-  "sc": {
-   "id": "an3.156",
-   "link": "https://suttacentral.net/an3.156/pli/ms"
-  },
   "dpr": {
    "link": "https://www.digitalpalireader.online/_dprhtml/index.html?loc=a.2.0.0.2.5.0.m"
   },
-  "commentary": [
-   {
-    "file": "15-Manorathapurani-2.txt",
-    "lines": "7490-7593",
-    "vannana": "pubbaṇhasuttavaṇṇanā"
-   }
-  ],
-  "sources": [
-   "cst",
-   "sc",
-   "bjt",
-   "se",
-   "pts",
-   "ke"
-  ],
-  "flags": [
-   "name-differs",
-   "ke:no-confirma",
-   "quarantine"
-  ]
- },
- {
-  "id": "AN 3.157",
-  "pitaka": "Sutta",
-  "book": "AN",
   "pts": {
-   "ref": "A I 296"
+   "ref": "A i 295,2"
   },
   "se": {
    "ref": "(Se) A I 380",
@@ -189146,7 +189171,10 @@
    "lines": "9312-9425"
   },
   "sources": [
+   "cst",
+   "bjt",
    "se",
+   "pts",
    "ke"
   ],
   "flags": [
@@ -300373,6 +300401,11 @@
    "file": "26-Vv-Pv-Th-Thi.txt",
    "lines": "3505-3788"
   },
+  "ke": {
+   "ref": "(Kh) 55 176",
+   "file": "55-vv1.txt",
+   "lines": "3818-4118"
+  },
   "bjt": {
    "file": "kn-vv",
    "page": 202
@@ -300396,10 +300429,11 @@
    "sc",
    "bjt",
    "se",
-   "pts"
+   "pts",
+   "ke"
   ],
   "flags": [
-   "ke:ausente",
+   "enlace:corregido",
    "bjt:índice",
    "bjt:sin-etiqueta"
   ]
@@ -416669,7 +416703,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -416707,7 +416742,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -416745,7 +416781,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -416783,7 +416820,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -416821,7 +416859,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -416859,7 +416898,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -416897,7 +416937,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -416935,7 +416976,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -416973,7 +417015,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417011,7 +417054,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417049,7 +417093,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417087,7 +417132,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417125,7 +417171,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417163,7 +417210,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417201,7 +417249,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417239,7 +417288,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417277,7 +417327,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417315,7 +417366,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417353,7 +417405,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417391,7 +417444,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417429,7 +417483,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417467,7 +417522,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417505,7 +417561,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417543,7 +417600,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417581,7 +417639,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417619,7 +417678,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417657,7 +417717,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417695,7 +417756,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417733,7 +417795,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417771,7 +417834,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417809,7 +417873,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417847,7 +417912,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417885,7 +417951,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417923,7 +417990,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417961,7 +418029,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -417999,7 +418068,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418037,7 +418107,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418075,7 +418146,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418113,7 +418185,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418151,7 +418224,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418189,7 +418263,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418227,7 +418302,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418265,7 +418341,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418303,7 +418380,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418341,7 +418419,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418379,7 +418458,8 @@
   "flags": [
    "pts:not-collated",
    "ke:ausente",
-   "enlace:revisado"
+   "enlace:revisado",
+   "se:ausente"
   ]
  },
  {
@@ -418413,7 +418493,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418447,7 +418528,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418481,7 +418563,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418515,7 +418598,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418549,7 +418633,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418583,7 +418668,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418617,7 +418703,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418651,7 +418738,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418685,7 +418773,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418719,7 +418808,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418753,7 +418843,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418787,7 +418878,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418821,7 +418913,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418855,7 +418948,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418889,7 +418983,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418923,7 +419018,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418957,7 +419053,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -418991,7 +419088,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419025,7 +419123,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419059,7 +419158,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419093,7 +419193,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419127,7 +419228,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419161,7 +419263,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419195,7 +419298,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419229,7 +419333,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419263,7 +419368,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419297,7 +419403,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419331,7 +419438,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419365,7 +419473,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419399,7 +419508,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419433,7 +419543,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419467,7 +419578,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419501,7 +419613,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419535,7 +419648,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419569,7 +419683,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419603,7 +419718,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419637,7 +419753,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419671,7 +419788,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419705,7 +419823,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419739,7 +419858,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419773,7 +419893,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419807,7 +419928,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419841,7 +419963,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419875,7 +419998,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419909,7 +420033,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419943,7 +420068,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -419977,7 +420103,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420011,7 +420138,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420045,7 +420173,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420079,7 +420208,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420113,7 +420243,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420147,7 +420278,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420181,7 +420313,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420215,7 +420348,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420249,7 +420383,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420283,7 +420418,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420317,7 +420453,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420351,7 +420488,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420385,7 +420523,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420419,7 +420558,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420453,7 +420593,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420487,7 +420628,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420521,7 +420663,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420555,7 +420698,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420589,7 +420733,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420623,7 +420768,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420657,7 +420803,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420691,7 +420838,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420725,7 +420873,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420759,7 +420908,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420793,7 +420943,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420827,7 +420978,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420861,7 +421013,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420895,7 +421048,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420929,7 +421083,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420963,7 +421118,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -420997,7 +421153,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421031,7 +421188,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421065,7 +421223,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421099,7 +421258,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421133,7 +421293,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421167,7 +421328,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421201,7 +421363,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421235,7 +421398,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421269,7 +421433,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421303,7 +421468,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421337,7 +421503,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421371,7 +421538,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421405,7 +421573,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421439,7 +421608,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421473,7 +421643,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421507,7 +421678,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421541,7 +421713,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421575,7 +421748,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421609,7 +421783,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421643,7 +421818,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421677,7 +421853,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421711,7 +421888,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421745,7 +421923,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421779,7 +421958,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421813,7 +421993,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421847,7 +422028,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421881,7 +422063,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421915,7 +422098,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421949,7 +422133,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -421983,7 +422168,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422017,7 +422203,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422051,7 +422238,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422085,7 +422273,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422119,7 +422308,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422153,7 +422343,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422187,7 +422378,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422221,7 +422413,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422255,7 +422448,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422289,7 +422483,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422323,7 +422518,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422357,7 +422553,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422391,7 +422588,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422425,7 +422623,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422459,7 +422658,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422493,7 +422693,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422527,7 +422728,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422561,7 +422763,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422595,7 +422798,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422629,7 +422833,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422663,7 +422868,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422697,7 +422903,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422731,7 +422938,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422765,7 +422973,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422799,7 +423008,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422833,7 +423043,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422867,7 +423078,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422901,7 +423113,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422935,7 +423148,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -422969,7 +423183,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423003,7 +423218,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423037,7 +423253,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423071,7 +423288,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423105,7 +423323,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423139,7 +423358,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423173,7 +423393,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423207,7 +423428,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423241,7 +423463,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423275,7 +423498,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423309,7 +423533,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423343,7 +423568,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423377,7 +423603,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423411,7 +423638,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423445,7 +423673,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423479,7 +423708,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423513,7 +423743,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423547,7 +423778,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423581,7 +423813,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423615,7 +423848,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423649,7 +423883,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423683,7 +423918,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423717,7 +423953,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423751,7 +423988,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423785,7 +424023,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423819,7 +424058,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423853,7 +424093,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423887,7 +424128,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423921,7 +424163,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423955,7 +424198,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -423989,7 +424233,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424023,7 +424268,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424057,7 +424303,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424091,7 +424338,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424125,7 +424373,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424159,7 +424408,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424193,7 +424443,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424227,7 +424478,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424261,7 +424513,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424295,7 +424548,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424329,7 +424583,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424363,7 +424618,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424397,7 +424653,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424431,7 +424688,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424465,7 +424723,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424499,7 +424758,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424533,7 +424793,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424567,7 +424828,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424601,7 +424863,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424635,7 +424898,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424669,7 +424933,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424703,7 +424968,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424737,7 +425003,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424771,7 +425038,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424805,7 +425073,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424839,7 +425108,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424873,7 +425143,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424907,7 +425178,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424941,7 +425213,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -424975,7 +425248,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425009,7 +425283,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425043,7 +425318,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425077,7 +425353,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425111,7 +425388,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425145,7 +425423,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425179,7 +425458,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425213,7 +425493,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425247,7 +425528,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425281,7 +425563,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425315,7 +425598,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425349,7 +425633,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425383,7 +425668,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425417,7 +425703,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425451,7 +425738,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425485,7 +425773,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425519,7 +425808,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425553,7 +425843,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425587,7 +425878,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425621,7 +425913,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425655,7 +425948,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425689,7 +425983,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425723,7 +426018,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425757,7 +426053,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425791,7 +426088,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425825,7 +426123,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425859,7 +426158,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425893,7 +426193,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425927,7 +426228,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425961,7 +426263,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -425995,7 +426298,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426029,7 +426333,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426063,7 +426368,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426097,7 +426403,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426131,7 +426438,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426165,7 +426473,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426199,7 +426508,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426233,7 +426543,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426267,7 +426578,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426301,7 +426613,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426335,7 +426648,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426369,7 +426683,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426403,7 +426718,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426437,7 +426753,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426471,7 +426788,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426505,7 +426823,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426539,7 +426858,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426573,7 +426893,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426607,7 +426928,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426641,7 +426963,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426675,7 +426998,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426709,7 +427033,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426743,7 +427068,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426777,7 +427103,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {
@@ -426811,7 +427138,8 @@
    "pts:not-collated",
    "ke:ausente",
    "enlace:revisado",
-   "bjt:ausente"
+   "bjt:ausente",
+   "se:ausente"
   ]
  },
  {

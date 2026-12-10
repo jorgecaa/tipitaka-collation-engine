@@ -78,7 +78,7 @@ builder is not part of this repository.
 | `ke:tramos-unidos` | Cambodian spans joined |
 | `ke:no-confirma` | Cambodian text does not confirm the link |
 | `ke:ausente` | no Cambodian text: the card says `Ke:absent` |
-| `se:ausente` | the unit is not in the Siamese edition: the card says `Se:absent` |
+| `se:ausente` | the unit is not in the Siamese canon: the card says `Se:absent` |
 | `pts:ausente` | the unit is not in the PTS: the card says `Ee:absent` |
 | `bjt:ausente` | the unit is not in the Sinhalese edition: the card says `Ce:absent` |
 | `bjt:corregida` | the page of the BJT was corrected against the text |
@@ -89,6 +89,28 @@ A row marked absent must not carry a locator of that edition: the card would
 print `absent` over a reading. `ke:ausente` never has one; `se:ausente` may name
 a Siamese page without lines. `python -m foureditions.cli.ref` explains the
 flags in Spanish (`FLAGS`).
+
+The Siamese canon, the 45 volumes the engine reads, has no Milindapañha,
+Nettippakaraṇa or Peṭakopadesa. Their 294 rows (248, 37 and 9) carry `se:ausente`
+since 2026-12-09. On the XML of that day the flag moves 7,411 notes in 262 units
+from `Se:unavailable` to `Se:absent`. The edition prints the Milindapañha outside
+its canon, in a file this project does not read: Jorge, 2026-12-09, «Non-Canonical
+no entra en este proyecto, porque pertenece a la lectura comentarial y no al
+canon pali». No row out of quarantine is left without a Siamese locator and
+without the flag.
+
+`ke:ausente` was wrong in Vv 84: the Cambodian edition prints the Serissaka
+vimāna (`55-vv1.txt` 3818–4118), and the card said `Ke:absent` on its 111 notes.
+The row has its Cambodian span since 2026-12-09 and carries `enlace:corregido`.
+The other rows with the flag were not checked against the Cambodian text.
+
+`AN 3.156` is the Pubbaṇhasutta (VRI §156), its own unit since 2026-12-09. The row
+used to mix two suttas: the VRI paragraph, the Sinhalese page, the PTS reference
+and the SuttaCentral id of the Paṭipadāsutta (§157), and the Siamese and Cambodian
+spans and the commentary of the Pubbaṇhasutta. It was in quarantine, so the base
+of AN 3.155 ran through §156. The Paṭipadā's locators are now in `AN 3.157`,
+which stays in quarantine; the rest of the Accelavagga is in quarantine too (the
+VRI prints §§157–163 once, as «157-163»).
 
 Check the source text before trusting an inferred locator. `duplicada:…` does affect
 the engine (`alignment/collate.py`), and `quarantine` affects `regenerate`.

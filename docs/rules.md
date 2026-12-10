@@ -87,6 +87,16 @@ unit; its summary is beside it. Measured on 9 December 2026 over the 6,255 units
 the collation reads: no witness leaves. Cᵉ enters in Paṭṭh VI.2–VI.6 and Eᵉ in
 Dhs I.6 (0.19 → 0.845); Kᵉ, Sᵉ and Mᵉ enter nowhere.
 
+Sᵉ stays out in three units only (`gate_stays_out_by_reason.json`): Pv 17, 37 and
+39, where the Siamese edition prints a verse and refers to the Vimānavatthu
+(0.01–0.02). There it is not collated, as Eᵉ is not, and the card says
+`Se:abbreviated-passage`. Three things are the evidence (`LINE_VV_REFERRAL`): the
+address is printed in the unit's lines, the table locates the vimāna in that
+edition, and the base's vocabulary in the Siamese text with the vimāna's passes
+the threshold (0.82–0.88). Kᵉ prints the same reference and gets the same card.
+AN 3.155 no longer stays out: its row was repaired in the table on 9 December
+2026 (the Pubbaṇhasutta, `AN 3.156`, is its own unit), and Sᵉ and Kᵉ enter both.
+
 ## 4. Preparing a witness
 
 1. **Word division** (`_join_divisions`). Two or three words are joined, or one is

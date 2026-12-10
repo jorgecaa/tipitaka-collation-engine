@@ -56,8 +56,10 @@ FLAGS = {
         'revision-snp/decisiones.json)',
     'se:ausente':
         'la unidad no está en la edición tailandesa: lo comprobó Jorge a mano '
-        '(revision-snp/decisiones.json; en el Thera-apadāna, revision-thap/unidades.json); '
-        'por eso no tiene tramo tailandés',
+        '(revision-snp/decisiones.json; en el Thera-apadāna, revision-thap/unidades.json; '
+        'el Milinda, el Nettippakaraṇa y el Peṭakopadesa enteros, que el canon tailandés no '
+        'trae; el Milinda lo imprime la edición fuera del canon, y ese texto no entra en este '
+        'proyecto, 2026-12-09); por eso no tiene tramo tailandés',
     'bjt:ausente':
         'la unidad no está en la edición cingalesa: lo comprobó Jorge a mano '
         '(revision-thap/unidades.json; el Milinda entero, 2026-12-09); por eso no tiene '

@@ -64,6 +64,6 @@ functions used on the main collation path and points to the rest.
 | Unit base text | 606 VRI words |
 | Volume table | 271 units, 4,331 variants |
 | Volume report | 0 failed units |
-| Test suite | 486 pass, 5 skipped, 1 expected failure; the 63 in `test_engine.py` pass |
+| Test suite | 489 pass, 5 skipped, 1 expected failure; the 66 in `test_engine.py` pass |
 
 Timings vary by machine. Counts do not.

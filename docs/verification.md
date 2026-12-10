@@ -76,18 +76,20 @@ python -m pytest -q
 make test
 ```
 
-Last result (9 December 2026; Python 3.14, working copy, with the
-builds present, the Cython accelerators compiled and the dictionary available):
-**486 passed, 5 skipped, 1 expected failure**, in 7 minutes 14 seconds, on the XML
-regenerated that evening. This is the whole
+Last result (10 December 2026; Python 3.14, working copy, with the
+builds present, the Cython accelerators compiled after the last change to
+`collate.py` and the dictionary available):
+**489 passed, 5 skipped, 1 expected failure**, in 7 minutes 14 seconds, on the XML
+regenerated on the evening of 9 December. This is the whole
 suite, with the slow test (about 4 minutes). Other Python versions were not tested.
 
-The count was 438 on 4 December. Of the 48 more, 14 are the test functions added in the
-working copy since the last commit: thirteen in `tests/test_engine.py` and one in
+The count was 438 on 4 December. Of the 51 more, 17 are the test functions added in the
+working copy since the last commit: sixteen in `tests/test_engine.py` and one in
 `tests/test_colacionada.py` (the absent editions, the gate with the divisions joined,
-the Cᵉ window across files, the Paṭṭhāna pages, the hash seed, the DPD's place, the
-set-aside readings of Cᵉ and the printed page of Cᵉ). Where the other 34 come from was not
-audited here.
+the Cᵉ window across files, the Paṭṭhāna pages, the hash seed, the DPD's place,
+the set-aside readings of Cᵉ and the printed page of Cᵉ, the books the Siamese canon
+lacks, the row of AN 3.156 and the three Petavatthu stories). Where the other 34 come
+from was not audited here.
 
 A fresh clone was also tried. Before the Cᵉ update it made all 61 XML files. After it,
 it made SN 56.11 (63 variants) and the SN I tables (4,331 variants).
@@ -122,6 +124,9 @@ share code with the engine, so they are not an independent check.
 | `test_unknown_says_absent_where_the_table_marks_ke_and_se` | `ke:ausente` and `se:ausente` print `Ke:absent` and `Se:absent` |
 | `test_rows_marked_absent_do_not_locate_the_edition` | no row marked absent carries a locator of that edition |
 | `test_milinda_rows_say_the_bjt_lacks_them` | the 248 Mil rows carry `bjt:ausente` and no page |
+| `test_rows_of_the_books_the_siamese_canon_lacks_say_so` | the 294 Mil, Nett and Peṭ rows carry `se:ausente` and no Siamese locator |
+| `test_an_3_156_is_the_pubbanhasutta_and_its_own_unit` | the row `AN 3.156` is the Pubbaṇhasutta, collated and bounded by `AN 3.157`; every edition passes its gate |
+| `test_the_three_petavatthu_stories_refer_se_and_ke_elsewhere` | in Pv 17, 37 and 39 Sᵉ and Kᵉ stay out and every entry names them `referred`; the address, the vimāna's text and the gate's measure are required |
 | `test_the_gate_reads_a_witness_with_its_divisions_joined` | a divided witness stays out as printed (0.25) and enters joined (1.0) |
 | `test_the_trace_gate_table_measures_as_the_gate_does` | `00-gate.tsv` measures as the gate does |
 | `test_the_bjt_index_numbers_the_patthana_pages_by_ones` | the index's page step per file; `following` |
