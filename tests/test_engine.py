@@ -1087,6 +1087,25 @@ def test_printed_page_lets_a_set_aside_reading_in(monkeypatch):
     assert not collated._by_page('SN 1.2', note, 'Ee')
 
 
+def test_an_omission_the_collations_check_contradicts_is_not_published():
+    """Jorge, 2026-12-10 (option A): an omission set aside by the score of the cell «el testigo la
+    trae» goes on the card as `omits-refuted`, not into the note as an unreliable omission; other
+    set-aside omissions stay `omits`."""
+    import collections
+    from foureditions.apparatus import unknown as U
+    told = collections.Counter()
+    mark = U.refuted_reason()
+    assert mark == 'puntaje 0.37,'
+    entry = {'apartan': {'Ce': {'que': {'silencio': 'om.'}, 'por': mark + ' bajo el umbral 0.93'},
+                         'Ke': {'que': {'silencio': 'om.'}, 'por': 'puntaje 0.44, bajo el umbral 0.93'}}}
+    set_aside = {'Se': ('puntaje 0.37, bajo el umbral 0.93', 'omisión', '')}
+    value = U.with_refuted('Ce:omits Ke:omits Se:omits Ee:base', entry, set_aside, told)
+    assert value == 'Ce:omits-refuted Ke:omits Se:omits-refuted Ee:base'
+    assert told['omisiones que la comprobación del cotejo contradice'] == 2
+    assert U.unreliable_of('Ce', 'omits-refuted', entry, '') is None
+    assert 'omits-refuted' in U.CAUSES and 'omits-refuted' in U.MEANS
+
+
 def test_set_aside_readings_enter_the_note_as_unreliable():
     """Jorge, 2026-12-09: Eᵉ's set-aside reading or omission goes into the note, `unreliable="true"`;
     the card no longer names Eᵉ there; without a text, what the record says it does there. `Ke`

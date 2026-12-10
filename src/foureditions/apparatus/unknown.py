@@ -17,7 +17,7 @@ import re
 import sys
 
 ATTRIBUTE = 'unknown'
-CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits-checked', 'omits', 'variant', 'spelling', 'vowel',
+CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits-checked', 'omits', 'omits-refuted', 'variant', 'spelling', 'vowel',
           'base', 'infull', 'heading', 'omits-heading', 'unavailable', 'absent')
 ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
 LIKE = 'like-'
@@ -240,6 +240,41 @@ def with_silence(value: str, key: str, lemma: str, cited: dict, told: collection
         told[f"omisiones apartadas leídas en la página: {row['veredicto']}"] += 1
         if readings is not None and new.startswith(('variant', 'spelling')) and (row.get('lectura') or '').strip():
             readings[e] = row['lectura']
+    return ' '.join(parts)
+
+
+#: An omission the quality score set aside because the collation's own check of the witness found
+#: the lemma there (`collated.omission_heat` «el testigo la trae», the reliability table's cell
+#: `omisión|silencio|el testigo la trae`, 0.37) is not published as an omission (Jorge, 2026-12-10:
+#: «Este proyecto busca entregar información lo más veraz posible»; option A). Measured that day:
+#: of 1,229 such omissions of Sᵉ and Kᵉ searched in their text (`measure_window_search`), 9
+#: omit; of 358 in the SN of the four editions read on the page (`verification/silence.py`), 13.
+#: Applied after the page verdicts (`with_checked`, `with_silence`): what the page says goes first.
+REFUTED = 'omits-refuted'
+_REFUTED_CELL = ('omisión', 'silencio', 'el testigo la trae')
+
+
+@functools.lru_cache(maxsize=1)
+def refuted_reason() -> str:
+    """The start of the set-aside reason (`por`) of an omission scored in `_REFUTED_CELL`."""
+    from foureditions.apparatus import collated as cl
+    return f'puntaje {cl.puntaje(*_REFUTED_CELL):.2f},'
+
+
+def with_refuted(value: str, entry: dict, set_aside: dict, told: collections.Counter) -> str:
+    """`Ce:omits` → `Ce:omits-refuted` where the omission was set aside by the score of
+    `_REFUTED_CELL`: the collation's check found the lemma in the witness."""
+    if 'omits' not in value:
+        return value
+    mark, parts = refuted_reason(), value.split()
+    for i, part in enumerate(parts):
+        e, _, cause = part.partition(':')
+        if cause != 'omits':
+            continue
+        why = ((entry.get('apartan') or {}).get(e) or {}).get('por') or (set_aside.get(e) or ('',))[0] or ''
+        if why.startswith(mark):
+            parts[i] = f'{e}:{REFUTED}'
+            told['omisiones que la comprobación del cotejo contradice'] += 1
     return ' '.join(parts)
 
 
@@ -594,6 +629,7 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
         value, nothing = value_of(cited, concord, entry, set_aside, lemma, readings, texts)
         value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
         value = with_silence(value, f"{unit}|{a.get('n')}", lemma, cited, told, readings)
+        value = with_refuted(value, entry, set_aside, told)
         app = _APP.search(m.group(0))
         value, rdgs = with_unreliable(value, readings, texts, entry, a, unit, lemma,
                                       page_of_unreliable(app.group(0) if app else '', nikaya))
@@ -736,6 +772,8 @@ MEANS = {
                            '(PTS: «repeat from Vol. I p. 163 … to p. 167»)',
     'omits-checked': 'omite el lema: la omisión se apartó, y la lectura de su página impresa la comprobó',
     'omits': 'omite el lema, y la omisión se apartó',
+    'omits-refuted': 'el cotejo propuso que omite el lema, y su propia comprobación halló el lema en la '
+                     'edición: no se publica como omisión; qué trae ahí no se leyó',
     'variant': 'lee otra cosa, y la lectura se apartó',
     'spelling': 'solo grafía o división de palabras: no crea variante; su forma va en `unknown-reading`',
     'vowel': 'solo vocal larga o breve, o retrofleja, sin atestiguar en su edición: no crea variante; '

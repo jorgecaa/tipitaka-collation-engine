@@ -209,6 +209,9 @@
             referencia a donde está escrito (PTS: «repeat from Vol. I p. 163 …
             to p. 167»);
             `omits` omite el lema, y la omisión se apartó;
+            `omits-refuted` el cotejo propuso que omite el lema, y su propia
+            comprobación halló el lema en la edición: no se publica como
+            omisión; qué trae ahí no se leyó (2026-12-10);
             `omits-checked` omite el lema: la omisión se apartó, y la lectura
             de su página impresa la comprobó;
             `variant` lee otra cosa, y la lectura se apartó (el motivo está en
