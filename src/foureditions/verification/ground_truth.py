@@ -806,7 +806,28 @@ class Output:
                      if v.position == posicion)
 
 
-def passes(libro: Book) -> Output:
+#: **Sheets for the fabricated witnesses** (Jorge, 2026-12-10: «el camino 1, da hojas a los
+#: testigos fabricados»): each witness's text cut into sheets of this many words, cited
+#: `fab-<siglum>:<n>`, so that the collation gives each reading its word address as it does on
+#: the real pages (`collate._addresses`). Only under the address key (`collate.ADDRESS_SHEETS`):
+#: the page citations, the colony and the expansion walk no sheet, as before.
+SHEET_WORDS = 250
+
+
+def sheets_of(libro: Book, size: int = SHEET_WORDS) -> dict:
+    """`{address key: [(ref, text)]}` of every fabricated witness, `size` words a sheet."""
+    from foureditions.alignment import collate as co
+    out = {}
+    for siglum, edition in (('Se', 'se'), ('Ke', 'ke'), ('Ee', 'pts'), ('Ce', 'bjt')):
+        words = (libro.witnesses.get(siglum) or '').split()
+        if words:
+            out[co.ADDRESS_SHEETS + edition] = [
+                (f'fab-{siglum}:{n + 1}', ' '.join(words[i:i + size]))
+                for n, i in enumerate(range(0, len(words), size))]
+    return out
+
+
+def passes(libro: Book, sheets: dict = None) -> Output:
     """Run a fabricated ledger through production and collect the output.
 
     **Reimplement nothing.** Call `collate.variantes` and `tex.prune` with
@@ -820,6 +841,8 @@ def passes(libro: Book) -> Output:
     here; the harness cannot detect composition failures. This is the same
     boundary as decision 1 with `pali_norm`: two distinct checks, which
     should be recognized as such.
+
+    `sheets` (`sheets_of`): the witnesses' sheets, for the word addresses; None, none.
     """
     from foureditions.alignment import collate as co
     from foureditions.rendering import tex as tex
@@ -843,7 +866,7 @@ def passes(libro: Book) -> Output:
 
     co._collate = spy
     try:
-        crudas = co.variantes(txt, report)
+        crudas = co.variantes(txt, report, sheets)
     finally:
         co._collate = original
     impresas, declared = tex.prune(list(crudas), libro.base, txt)

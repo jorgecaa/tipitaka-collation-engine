@@ -213,7 +213,15 @@ def unit(args) -> list:
                                vecinos=verdad._neighboring(U, k), norm=NORM)
         if verdad.review(book):
             return [{'unidad': uid, 'error': 'libro mal formado'}]
-        s = verdad.passes(book)
+        # the witnesses' sheets, for the word addresses (`verdad.sheets_of`) and the signal of
+        # the address (`repetition.address_signal`)
+        from foureditions.verification import repetition as _rep
+        sheets = verdad.sheets_of(book)
+        _rep.FABRICATED_SHEETS.clear()
+        for pages in sheets.values():
+            for ref, text in pages:
+                _rep.FABRICATED_SHEETS[ref] = text.split()
+        s = verdad.passes(book, sheets)
         # **The base is the book's, not the unit's.** With `norma=True` the
         # harness makes the base abbreviate passages and it becomes shorter; the
         # entries' positions count over that one. Reading them over the base
@@ -306,7 +314,10 @@ def unit(args) -> list:
                                     chain[sig], collated.zone_of(
                                         a, v.position, anchored[sig]))),
                     'palabra_entera': word, 'repite': repeat,
-                    'calor': heat})
+                    'calor': heat,
+                    'direccion': (_rep.address_signal(
+                        bw, v.position, length, sig, (v.address or {}).get(sig))
+                        if kind == 'lectura' else 'no aplica')})
         return out
     except Exception as e:                       # it is said, not kept silent
         return [{'unidad': uid, 'semilla': seed,
