@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""juzga_pts — `dpd-db`'s word judge over the PTS volumes that are corrected whole.
+"""juzga_pts — the Pāli word judge over the PTS volumes that are corrected whole.
 
     python3 juzga_pts.py            # writes revision-pts/juez.json (about 10 s)
 
 Jorge, 2026-10-16: "the idea is that you use dpd-db/ and/or errata/. I asked you
 explicitly". For the volumes of `revisa_pts.WITHOUT_COLLATION` (the Theragāthā and the
 Therīgāthā, and the Dhammapada since 2026-10-21) the review tool's suspect list does not come from the method
-of the four nikāyas but from **`../dpd-db/tools/pali_verdict.py`** (made on
-2026-10-16): for each form, whether it is Pāli and why —the dictionary analyses it, a corpus
+of the four nikāyas but from a word judge, first **`../dpd-db/tools/pali_verdict.py`** (made on
+2026-10-16; lost, see below), now **`alignment/pali_verdict.py`**: for each form, whether it is Pāli and why —the dictionary analyses it, a corpus
 carries it, it is another spelling of a known one (`known`, `attested`, `variant`)— or
 not and why —nothing has it, its spelling does not derive, its syllable structure is not
 Pāli (`possible`, `no_word`, `not_pali`)—, and the nearby valid spellings.
@@ -17,9 +17,12 @@ wrong the nasal written `m` or `ñ` (`addakkhim`, `ahitañ`). Measured over the 
 of the volume, in 9.7 s: 8,059 `known`, 569 `attested`, 107 `variant`, 432 `possible`,
 110 `no_word`; 542 «not Pāli», 150 of them with a proposed correction.
 
-**`dpd-db` is not touched**: it is run with its own Python, read only, without leaving
-caches (`PYTHONDONTWRITEBYTECODE`), and the answer is kept here. It is a program,
-not a model: the same input gives the same output.
+The figures above are the original judge's. That file was never in a published copy of
+`dpd-db` and no log keeps its source; on 2026-12-10 it was rebuilt in this repository
+(`pali_verdict.py`, Jorge: «crealos otra vez, pero en este directorio, como parte de este repo»),
+with the same interface and new rules, run in this process. It reads DPD's database
+(`DPD_DB`) read only and writes nothing there. It is a program, not a model: the same input
+gives the same output.
 """
 from __future__ import annotations
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
@@ -28,30 +31,17 @@ import datetime
 import json
 import os
 import re
-import subprocess
 import sys
 import unicodedata
 
+from foureditions.alignment import pali_verdict
+
 ROOT = workspace_root()
-DPD_DB = os.path.join(os.path.dirname(ROOT), 'dpd-db')
+#: DPD's database, read only: `$FOUREDITIONS_DPD`, `/dev/shm/dpd.db`, or this repository's
+#: `data/dpd/dpd.db` (`pali_verdict.dpd_db_path`, the collation's order)
+DPD_DB = pali_verdict.dpd_db_path()
 OUTPUT = project_path('revision-pts', 'juez.json')
 _WORD_PATTERN = re.compile(r"[^\W\d_]+")
-
-_JUDGE = r'''
-import sys, json
-sys.path.insert(0, '.')
-from tools.paths import ProjectPaths
-from tools.pali_verdict import PaliVerdict, sqlite_corpus
-p = ProjectPaths()
-v = PaliVerdict(corpus_reader=sqlite_corpus(p.dpd_db_path),
-                extra_wordlist_path=p.pts_sn4_wordlist_path)
-notacion = sys.argv[1] if len(sys.argv) > 1 else 'pts'
-for w in sys.stdin.read().split():
-    r = v.check(w, with_compound=True, notation=notacion)
-    print(json.dumps({'forma': w, 'es_pali': r.is_pali, 'base': r.basis,
-                      'motivos': [[x.kind, x.detail] for x in r.reasons],
-                      'correcciones': list(r.corrections)}, ensure_ascii=False))
-'''
 
 
 def forms(volume: str) -> set:
@@ -67,16 +57,10 @@ def forms(volume: str) -> set:
 
 
 def judge(ws: list, notation: str = 'pts') -> dict:
-    """The verdict for each form; `notacion` that of `pali_verdict` (`pts`, `vri`, `dpd`)."""
-    py = os.path.join(DPD_DB, '.venv', 'bin', 'python')
-    r = subprocess.run([py, '-c', _JUDGE, notation], cwd=DPD_DB, input='\n'.join(ws), text=True,
-                       capture_output=True, env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'},
-                       check=True)
-    out = {}
-    for line in r.stdout.splitlines():
-        x = json.loads(line)
-        out[x.pop('forma')] = x
-    return out
+    """The verdict for each form; `notation` that of `pali_verdict` (`pts`, `vri`, `dpd`)."""
+    v = pali_verdict.PaliVerdict(DPD_DB)
+    return {w: pali_verdict.as_record(v.check(w, with_compound=True, notation=notation))
+            for w in ws}
 
 
 def main(argv: list) -> int:
@@ -89,7 +73,7 @@ def main(argv: list) -> int:
               'no pāli', file=sys.stderr)
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     with open(OUTPUT, 'w', encoding='utf-8') as fh:
-        json.dump({'que_es': ('Veredictos de `dpd-db/tools/pali_verdict.py` (notación pts) '
+        json.dump({'que_es': ('Veredictos de `alignment/pali_verdict.py` (notación pts) '
                               'sobre cada forma de los volúmenes que se corrigen enteros. '
                               'Hecho por `juzga_pts.py`.'),
                    'hecho': datetime.datetime.now().isoformat(timespec='seconds'),

@@ -5442,7 +5442,8 @@ FINGERPRINT = output_path('tipitaka-collated', 'HUELLA.json')
 _OUTSIDE_FINGERPRINT = ('test_', 'measure_', 'division_census', 'review_', 'visor', 'ocr_pts',
                         'scan.py', 'test_suite', 'build_bjt', 'build_cython', 'build_foureditions',
                         'build_json', 'conftest', 'bjt_link', 'ground_truth', 'arnes', 'gaia',
-                        'locate_with_ai', 'revision_ia', 'calibration')
+                        'locate_with_ai', 'revision_ia', 'calibration',
+                        'judge_pts', 'pali_verdict')
 # Basename prefixes. Fixed with the English module names (2026-11-12): the set of
 # excluded files is the same as with the Spanish names (checked file by file);
 # the four `build_*` scripts are named one by one because `build_` would also
