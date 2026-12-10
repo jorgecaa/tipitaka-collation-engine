@@ -78,6 +78,7 @@
     sc       el id de SuttaCentral, en su propia numeración. Si la fila no lo trae, se
              toma de la única otra fila que apunta al mismo párrafo de la VRI y lo
              tiene (24 unidades, casi todas del SN 35); si son varias, no se pone
+    Ee-facs Ce-facs  la clave del escaneo de esa página (véase más abajo)
     Solo van los que la unidad tiene.
   -->
 
@@ -204,28 +205,49 @@
             que se leyó de ella);
             `abbreviates` abrevia ahí: un silencio que el cotejo nombra así, o
             su marca `…pe…`, que el aparato no escribe a propósito;
+            `abbreviated-passage` abrevia el pasaje entero y remite con una
+            referencia a donde está escrito (PTS: «repeat from Vol. I p. 163 …
+            to p. 167»);
             `omits` omite el lema, y la omisión se apartó;
+            `omits-checked` omite el lema: la omisión se apartó, y la lectura
+            de su página impresa la comprobó;
             `variant` lee otra cosa, y la lectura se apartó (el motivo está en
-            `REVISION-MANUAL.tsv`);
+            `REVISION-MANUAL.tsv`); si su página se leyó, su texto va en
+            `unknown-reading`;
             `spelling` solo grafía o división de palabras, que el aparato no
-            escribe a propósito;
+            escribe a propósito: no crea variante; su forma va en
+            `unknown-reading`;
+            `vowel` solo vocal larga o breve, o retrofleja, sin atestiguar en
+            su edición: no crea variante; su forma va en `unknown-reading`
+            (2026-12-08; antes se decía `variant`);
             `base` el cotejo la lee como la base ahí, y la verificación no la
             confirmó;
             `infull` escribe entero donde la base abrevia: todavía no hay
             ruta que lo demuestre en su sitio;
-            `heading` la nota es sobre un título o colofón de la VRI: que los
-            demás lo omitan no se anota (solo un título contra otro título);
+            `heading` la nota es sobre un título o colofón de la VRI, y la
+            edición trae el suyo: su texto va en `unknown-reading` (que los
+            demás lo omitan no se anota: solo un título contra otro título);
+            `omits-heading` la nota es sobre un título o colofón de la VRI, y
+            la edición no lo trae;
+            `absent` la edición no contiene esta unidad: lo marca la tabla,
+            tras comprobarlo a mano (la PTS del Therāpadāna acaba en el vagga
+            55; la cingalesa no trae el Milinda; la tailandesa no trae en su
+            canon el Milinda, el Nettippakaraṇa ni el Peṭakopadesa; de la
+            camboyana y de la tailandesa hay unidades sin texto suyo);
             `unavailable` la unidad no la coteja: la edición no tiene lugar para
             ella en la tabla (el libro no está en esa edición, o la unidad no
             está enlazada), o su texto no entró al cotejo (lo apartó el control
             de testigos, está excluido por decisión, no hay versos…). No dice
             que la edición omita nada (2026-11-27).
-            Con `-like-X` (`Se:variant-like-Ce`): su lectura es la de X, que
-            la nota cita. Una edición que otra nota cita con el mismo lema en
+            Con `-like-X` (`Se:variant-like-Ce`; solo tras `variant`,
+            `spelling` y `vowel`): su lectura es la de X, que la nota cita.
+            Una edición cuya lectura apartada entra en la nota como
+            `<rdg unreliable="true">` (Eᵉ y Cᵉ, desde el 2026-12-09) ya no se
+            nombra aquí: de ella dice ese <rdg>. Una edición que otra nota cita con el mismo lema en
             la misma palabra no se escribe: de ella se dice allí. Tampoco la de
             la que no se sabe nada, que se cuenta en `REVISION.md` (no debe de
             haber ninguna). Sin nada que decir, no hay atributo. Lo escribe
-            `apparatus/unknown.py` al final de `colacionada.py --todos`, y solo
+            `apparatus/unknown.py` al final de `colacionada.py ‑‑todos`, y solo
             cambia ese atributo. Quitarlo devuelve el XML anterior.
     silencio**Qué significa que un testigo no aparezca en una nota** (Jorge,
             2026-10-16, como declara Jackson en su prefacio en vez de marcarlo
@@ -249,6 +271,29 @@
             de su volumen 5). Ke, igual: la página camboyana de donde se leyó
             la palabra; `Ke-page="inferred"` si la edición no imprime ese número
             (el proyecto de Camboya lo infirió de las páginas vecinas).
+    Ms      la referencia de la Mahāsaṅgīti no es volumen.página: es el
+            segmento de SuttaCentral que da el cotejo (`Ms="sn12.38:1.1"`,
+            `Ms="ds1.1:10.0"`).
+    Ee-facs Ce-facs  la clave del escaneo de la página que cita `Ee` o `Ce`
+            (`Ee-facs="pts:MN:I:1"`, `Ce-facs="bjt:mn-1:2"`), para abrir la
+            imagen de esa página. No se pone si el manifiesto de escaneos no
+            tiene esa página (el libro escaneado es otra edición, o la página
+            falta), ni en la nota de unidad de Snp, Thag y Thig, que la PTS
+            cita por sutta o verso (sus notas de entrada sí lo llevan). Lo
+            llevan las notas de entrada y las de unidad.
+    declared  `declared="Ee Ke"`: las ediciones que entran en la nota por
+            forma, no por concordancia de rutas (2026-12-08): la abreviatura
+            del nidāna que imprime cada edición donde la VRI pone
+            «Sāvatthinidānaṃ» (Eᵉ «Sāvatthi», Sᵉ y Kᵉ «Sāvatthī», Cᵉ
+            «Sāvatthiyaṃ»), las introducciones impresas de la PTS con las
+            palabras de su línea («sāvatthiyaṃ viharati») y Sᵉ/Kᵉ
+            «sāvatthīnidānaṃ». Por eso esas ediciones pueden no figurar en
+            `agree3` ni en `agree2`.
+    unknown-reading  el texto que imprime la edición donde `unknown` dice
+            `spelling`, `vowel` o `heading`, o donde dice `variant` y su
+            página se leyó (2026-12-08). Por su sigla, separadas por `|`:
+            `unknown-reading="Ce:avyāpādo|Ee:avyāpādo"`. Esa edición sigue
+            fuera de las lecturas de la nota.
     lema    de una palabra no se escribe: es la que precede a la nota. De dos, las
             dos; de tres o más, la primera y la última
     siglas  delante de la lectura y en orden alfabético; `Xᵉ ᵛ·ˡ·` = lo que el
@@ -284,5 +329,55 @@
             lo mismo donde no hay <rdg> que lo lleve: tras la palabra de la VRI,
             cuando Cone da por errónea también la base (Bᵉ) o la lectura de la
             edición se apartó del XML. `wit`: las ediciones que Cone nombra.
+  -->
+
+  <!-- 3 · LA MARCA DEL LEMA Y EL BLOQUE DE DATOS DE CADA ENTRADA. ============
+       Desde el 2026-10-15 el lema va marcado en el texto; desde el 2026-10-19
+       cada entrada conserva su <app> (lo que dice el punto 2 de «la entrada
+       mínima» describe el texto visible de la nota, no lo que lleva dentro). -->
+  <seg type="collation" n="16">araññavanapatthāni</seg><note type="collation" n="16" q="0.97" agree3="Ce" agree2="" concord="Be Ke Ms Se" concord-freq="Be:105 Ke:106 Ms:109 Se:108" Be="1.23" Ce="1.40" Ce-facs="bjt:mn-1:40">Cᵉ araññe vanapatthāni<app lemma="araññavanapatthāni" base-position="231" page-M="1.0021" page-V="1.0023" page-P="1.0017" page-T="1.0030"><rdg wit="Ce" reading="araññe vanapatthāni" freq="105" at="mn-1:40#75-76" at-check="literal" raw="araññe vanapatthāni"/><rdg wit="Ee" reading="araññev p s" facs="pts:MN:I:17" unreliable="true"/></app></note>
+  <!-- (MN 4, s0201m.mul.xml, tal cual sale en el XML del 2026-12-10) -->
+  <!--
+    seg     `<seg type="collation" n="N">`: las palabras del lema de la entrada
+            N, en el texto de la VRI, para subrayarlas o colorearlas. Donde
+            envolverlas rompería el XML (cruzaría otra etiqueta o se solaparía
+            en parte con otro lema), no se pone y el lema queda escrito en la
+            nota. La VRI no trae <seg>: quitarlos devuelve el original.
+    app     el bloque de datos de la entrada; los visores no lo muestran.
+      lemma          el lema entero, en la forma del cotejo: el texto de la
+                     VRI normalizado (minúsculas, sin puntuación ni las
+                     notas propias de la VRI, `ṅk` por `ṃk`); la nota visible
+                     puede abreviarlo
+      base-position  la posición, en palabras del cotejo, del lema en el
+                     texto de la VRI
+      page-M page-V page-P page-T  la página de la VRI en ese punto en sus
+                     cuatro paginaciones (impresión birmana, VRI, PTS,
+                     tailandesa), tal como la traen sus <pb>: volumen.página
+                     con cuatro cifras (`1.0023`). Solo las que la VRI marca
+                     en ese libro.
+    rdg     una por edición que lee distinto de la base en ese sitio,
+            también las que el texto visible no nombra.
+      wit        la sigla
+      reading    la lectura ENTERA, en la notación del cotejo
+      silence    en vez de `reading`, cuando la edición no trae texto ahí:
+                 `omits` u `abbreviates`
+      at         dónde está la lectura en la copia digital de esa edición:
+                 archivo o página, `#` y el número de palabra (`mn-1:2#62-63`,
+                 `12:1#38`, `Kh 20:1#30`, `ds1.1:10.0#2..ds1.1:10.1#1`)
+      at-check   cómo comprobó el cotejo esa dirección: `literal` (la copia
+                 tiene las mismas palabras) o `division` (las mismas letras,
+                 divididas de otro modo). Sin comprobar, no hay `at`
+      raw        las palabras tal como están en la copia, sin normalizar
+                 (`paṭhaviṁ` en la tailandesa y la camboyana), solo cuando
+                 cada palabra corresponde a una de la copia
+      unreliable `unreliable="true"`: la lectura de Eᵉ o de Cᵉ que el cotejo
+                 apartó (lee otra cosa u omite) entra en la nota marcada como
+                 no fiable (2026-12-09). No figura en el texto visible ni en
+                 `agree3`/`agree2`, y esa edición ya no va en `unknown`. Lleva
+                 `reading` o `silence`; la de Cᵉ, su `at` si el cotejo
+                 comprobó la dirección.
+      facs       en una lectura no fiable de Eᵉ: la clave del escaneo de la
+                 página de la PTS que marca la VRI en ese punto
+      freq, note como se dice arriba.
   -->
 </plantilla>
