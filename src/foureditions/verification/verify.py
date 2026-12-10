@@ -1409,13 +1409,65 @@ def by_page(p: dict) -> bool:
     return bool(want) and want == letters(p.get('lectura') or '')
 
 
+#: **A reading the collation read and scored enters without the routes** (Jorge, 2026-12-10:
+#: «Las lecturas que vienen con buen puntaje de procedimientos deterministas que en esencia son
+#: fieles, no deberían pasar por el verificador. El verificador debería activarse por puntaje y
+#: por categoría»; «1, las de comprobación literal; umbral 0,93»; «sí, impleméntalo»). A reading
+#: (class `lectura`, not of an apparatus) whose word address the collation checked literally on
+#: the witness's sheet (`at-check="literal"`) and whose reliability score (`collated.puntaje`,
+#: kept in the sidecar as `puntajes`) reaches `collated.THRESHOLD`, passes whatever its routes
+#: say —unless the address method puts it in another repetition of the passage
+#: (`repetition.address_site` says `base`): that one the routes decide, as before. The routes are
+#: still asked, so that the concordance written (`agree2`, `agree3`) is the one they found.
+#: Measured on the fabricated bench (35 units × 2 seeds, readings and additions with the score
+#: at the threshold): enter 1,302 valid more and 53 not valid; precision 99.26 % → 99.03 %. Of
+#: the corpus readings it set aside, 6,585 had a literal address (2026-12-10).
+DETERMINISTIC = True
+
+
+@functools.lru_cache(maxsize=2)
+def _scores(stamp) -> dict:
+    """`{'unit|note': {siglum: score}}` from the sidecar (`stamp`: its modification time)."""
+    try:
+        notes = _notes()
+    except SystemExit:
+        return {}
+    return {k: v.get('puntajes') or {} for k, v in notes.items()}
+
+
+def deterministic(p: dict) -> bool:
+    """Does the claim enter without its routes (`DETERMINISTIC`)?"""
+    if not DETERMINISTIC or p.get('aparato') or p.get('clase') != 'lectura':
+        return False
+    if (p.get('direccion') or {}).get('at-check') != 'literal':
+        return False
+    try:
+        stamp = os.path.getmtime(NOTES)
+    except OSError:
+        return False
+    from foureditions.apparatus.collated import THRESHOLD
+    q = (_scores(stamp).get(f"{p['unidad']}|{p['nota']}") or {}).get(p['edicion'])
+    if q is None or q < THRESHOLD:
+        return False
+    from foureditions.verification import repetition
+    try:
+        return repetition.address_site(p, _span_idx(p)[2]) != 'base'
+    except Exception:          # an address that cannot be read: the routes decide
+        return False
+
+
 def _of_the_routes(p: dict, r, con_revisor: bool = False) -> tuple:
     """Verdict on a textual claim given its three routes (and the printed page, `by_page`)."""
+    det = deterministic(p)
     if r is None:
+        if det:
+            return True, '', 0
         return False, 'no hay página, lema o vecinas con que reconstruirla', 0
     if by_page(p):
         r = {**r, PAGE_ROUTE: True}
     cuantos = sum(r.values())
+    if det:
+        return True, '', cuantos
     if cuantos < 2:
         return False, ('ningún camino la reconstruye' if not cuantos else
                        'solo la reconstruye un camino: '

@@ -4567,6 +4567,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                         'callan_texto': dict(note.get('callan_texto') or {}),
                         'pasaje_remitido': list(note.get('pasaje_remitido') or ()),
                         'apartan': {sigla(s): x for s, x in (note.get('apartan') or {}).items()},
+                        'puntajes': {sigla(s): q for s, q in (note.get('puntajes') or {}).items()},
                         # the editions the unit collates: of each, `unknown` says what became
                         # of it at the note (`apparatus/unknown.py`)
                         'cotejados': list(ap['acta'].get('cotejados') or []),
@@ -4606,6 +4607,10 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     'callan_texto': dict(note.get('callan_texto') or {}),
                     'pasaje_remitido': list(note.get('pasaje_remitido') or ()),
                     'apartan': {sigla(s): x for s, x in (note.get('apartan') or {}).items()},
+                    # each witness's reliability score (`puntaje`): the verification lets a reading
+                    # with a literal address and this score at the threshold in without its routes
+                    # (`verify.DETERMINISTIC`)
+                    'puntajes': {sigla(s): q for s, q in (note.get('puntajes') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),
                     'revisor': note.get('revisor') or {}}
         # inner notes whose outer note was excluded (filter or heading):
@@ -4631,6 +4636,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     'callan_texto': dict(s_['nota'].get('callan_texto') or {}),
                     'pasaje_remitido': list(s_['nota'].get('pasaje_remitido') or ()),
                     'apartan': {sigla(s): x for s, x in (s_['nota'].get('apartan') or {}).items()},
+                    'puntajes': {sigla(s): q for s, q in (s_['nota'].get('puntajes') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),
                     'revisor': s_['nota'].get('revisor') or {}}
         insertions[cabecera] = (flow[start][1], unit_note(u, 'collated', placed))
