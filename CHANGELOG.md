@@ -37,9 +37,10 @@
   are flagged `se:ausente`, and the card prints `Se:absent` there. That edition
   prints the Milindapañha outside its canon; the text does not enter this project
   (Jorge, 9 December 2026: «Non-Canonical no entra en este proyecto, porque
-  pertenece a la lectura comentarial y no al canon pali»). Measured by the marking
-  stage in a dry run on the XML of 9 December 2026: 7,411 notes move from
-  `Se:unavailable` (7,527 to 116) to `Se:absent` (52 to 7,463).
+  pertenece a la lectura comentarial y no al canon pali»). Measured on the XML
+  regenerated on 10 December 2026: 7,411 notes in 262 units say `Se:absent` (52
+  on 9 December), and two keep `Se:unavailable` (7,527), in SN 24.39 and
+  SN 34.35-40, rows in quarantine without a Siamese locator.
 - The row `AN 3.156` held two suttas: the VRI paragraph, the Sinhalese page, the
   PTS reference and the SuttaCentral id of the Paṭipadāsutta (VRI §157), and the
   Siamese and Cambodian spans and the commentary of the Pubbaṇhasutta (VRI §156).
@@ -48,8 +49,9 @@
   `Se:unavailable`. The row is now the Pubbaṇhasutta, collated (SuttaCentral
   an3.155, Sinhalese p. 532), and the Paṭipadā's locators are in `AN 3.157`,
   which stays in quarantine and bounds it. Collated alone, AN 3.155 has no notes
-  and AN 3.156 has 15, every edition collated in it. The collation reads one unit
-  more: 6,256.
+  and AN 3.156 has 15, every edition collated in it; in the full collation
+  AN 3.156 has 13. The XML has one collated unit more, 6,248 (6,247), and
+  190,339 notes (190,320).
 - Sᵉ and Kᵉ are not collated in Pv 17, 37 and 39, where they print a verse and
   the address of the vimāna in the Vimānavatthu, as Eᵉ is not (`LINE_VV_REFERRAL`,
   as `PTS_JA_REFERRAL`). Every note names them as referring the passage
@@ -58,13 +60,15 @@
   must be printed in the unit's lines, the table must locate the vimāna, and the
   base's vocabulary in the edition's text with the vimāna's must pass the gate's
   threshold: Sᵉ 0.015, 0.007, 0.019 → 0.881, 0.823, 0.853; Kᵉ 0.015, 0.009,
-  0.019 → 0.881, 0.821, 0.848. Collated alone, the three units keep every note of
-  9 December (21, 65 and 20).
+  0.019 → 0.881, 0.821, 0.848. In the full collation of 10 December 2026 the
+  three units keep their 21, 65 and 20 notes, each saying
+  `Se:abbreviated-passage` and `Ke:abbreviated-passage`.
 - The Cambodian edition prints the Serissaka vimāna (Vv 84, `55-vv1.txt`
   3818–4118), which the table marked `ke:ausente`: the card said `Ke:absent` on
   its 111 notes. The row has its Cambodian span and carries `enlace:corregido`.
-  Collated alone, Vv 84 has 128 notes, and Kᵉ reads in them (`paṭidesayiṃsu`,
-  `ālabhantu`, `mahiddhiyā`). The other rows with `ke:ausente` were not checked.
+  In the full collation Vv 84 has 125 notes (111), and Kᵉ reads in 82 of them
+  (`paṭidesayiṃsu`, `ālabhantu`, `mahiddhiyā`). The other rows with `ke:ausente`
+  were not checked.
 - Adds two measurements to `research/precision`, `measure_gate_divisions.py` and
   `measure_bjt_window.py`, and lists in `ref` the flags `ke:ausente`,
   `bjt:corregida` and `bjt:pagina-añadida`.
@@ -84,7 +88,9 @@
   checked on its page (`at`), when it checked one. Eᵉ keeps its card in the books
   where it is not measured; there Cᵉ goes on. Measured on the published XML of
   9 December 2026: 6,839 readings of Cᵉ enter the notes that exist (3,839
-  readings, 2,946 omissions, 54 abbreviations), beside the 9,966 of Eᵉ.
+  readings, 2,946 omissions, 54 abbreviations), beside the 9,966 of Eᵉ. On
+  10 December 2026, with 364 of them let in by their page: 6,472 of Cᵉ beside
+  9,970 of Eᵉ.
 - The printed page is one more route for Cᵉ, as it is for Eᵉ
   (`python -m foureditions.verification.verify_ce`, new). A reading of Cᵉ set
   aside for its score or because one route alone rebuilt it, which its page has
@@ -94,8 +100,10 @@
   Measured on the XML of 9 December 2026: of 1,903 such readings in the notes
   that exist, the page confirms 374 in 278 units, and the collation lets 371 of
   them in (three are set aside again by union or elision); Eᵉ had 540 on
-  8 December. The file of confirmations keeps the rows of Eᵉ and those of Cᵉ
-  whose note is no longer set aside.
+  8 December. With those 374 written into the file, the full collation of
+  10 December 2026 lets 364 in: ten stay set aside, in seven of them because the
+  page alone rebuilds the note. The file of confirmations keeps the rows of Eᵉ
+  and those of Cᵉ whose note is no longer set aside.
 - The validator of Eᵉ (`ee_validators`) takes its notes by the card only, and
   the card no longer names Eᵉ where it has a set-aside reading: on the XML of
   9 December it finds 31 notes and confirms none. Its `--confirmadas` is not run

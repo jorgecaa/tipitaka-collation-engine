@@ -92,8 +92,10 @@ flags in Spanish (`FLAGS`).
 
 The Siamese canon, the 45 volumes the engine reads, has no Milindapañha,
 Nettippakaraṇa or Peṭakopadesa. Their 294 rows (248, 37 and 9) carry `se:ausente`
-since 2026-12-09. On the XML of that day the flag moves 7,411 notes in 262 units
-from `Se:unavailable` to `Se:absent`. The edition prints the Milindapañha outside
+since 2026-12-09. On the XML regenerated on 2026-12-10 the flag moves 7,411
+notes in 262 units from `Se:unavailable` to `Se:absent`; two notes keep
+`Se:unavailable`, in SN 24.39 and SN 34.35-40, rows in quarantine without a
+Siamese locator. The edition prints the Milindapañha outside
 its canon, in a file this project does not read: Jorge, 2026-12-09, «Non-Canonical
 no entra en este proyecto, porque pertenece a la lectura comentarial y no al
 canon pali». No row out of quarantine is left without a Siamese locator and

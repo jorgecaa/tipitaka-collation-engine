@@ -430,8 +430,9 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
 #: no row with `ke:ausente` has a Cambodian locator (998 rows, 514 of them read), and the nine
 #: with `se:ausente` that name a Siamese page read no text of Sᵉ there. Measured on the
 #: published XML: 21,804 notes in 463 units said `Ke:unavailable`, 52 in 8 `Se:unavailable`.
-#: The 439 notes in 20 units that keep saying it of Kᵉ are in rows without the flag: the gate
-#: set Kᵉ aside there, and that is not the table's to say.
+#: The 439 notes in 20 units that kept saying it of Kᵉ were in rows without the flag: the gate
+#: set Kᵉ aside there, and that is not the table's to say (325 in 16 on the XML of
+#: 2026-12-10: Pv 17, 37 and 39 are referred now, and AN 3.156 is its own unit).
 #: The Siamese canon, the 45 volumes the engine reads, has no Milindapañha, Nettippakaraṇa
 #: or Peṭakopadesa (Jorge, 2026-12-09: «Primero aplica el motivo 1»). That edition prints
 #: the Milindapañha outside its canon, in a file this project does not read (Jorge, the same

@@ -96,6 +96,9 @@ edition, and the base's vocabulary in the Siamese text with the vimāna's passes
 the threshold (0.82–0.88). Kᵉ prints the same reference and gets the same card.
 AN 3.155 no longer stays out: its row was repaired in the table on 9 December
 2026 (the Pubbaṇhasutta, `AN 3.156`, is its own unit), and Sᵉ and Kᵉ enter both.
+On the XML of 10 December 2026 two notes say `Se:unavailable`, in SN 24.39 and
+SN 34.35-40: rows in quarantine, released for the collation, without a Siamese
+locator.
 
 ## 4. Preparing a witness
 
@@ -280,6 +283,12 @@ sandhi of the base that the page does not print joined, Paṭṭh V.1
 longer reading (50) and abbreviations (39). Eᵉ: 540 on 8 December (247 and 293).
 The 946 of one route are set aside by the verification of each run; the
 regeneration of that evening set aside the same 946.
+
+With the 374 rows in the file of confirmations, the full collation of 10
+December 2026 lets 364 of them in. Ten stay set aside: in seven the page alone
+rebuilds the note (`solo la reconstruye un camino`), in two a union or division
+wins, in one a sandhi of elision. Cᵉ then has 6,472 unreliable readings in its
+notes, beside 9,970 of Eᵉ.
 
 ## 10. Which numbers must be measured again
 

@@ -79,8 +79,8 @@ make test
 Last result (10 December 2026; Python 3.14, working copy, with the
 builds present, the Cython accelerators compiled after the last change to
 `collate.py` and the dictionary available):
-**489 passed, 5 skipped, 1 expected failure**, in 7 minutes 14 seconds, on the XML
-regenerated on the evening of 9 December. This is the whole
+**489 passed, 5 skipped, 1 expected failure**, in 7 minutes 6 seconds, on the XML
+regenerated on 10 December 2026 (190,339 notes, 6,248 collated units). This is the whole
 suite, with the slow test (about 4 minutes). Other Python versions were not tested.
 
 The count was 438 on 4 December. Of the 51 more, 17 are the test functions added in the
