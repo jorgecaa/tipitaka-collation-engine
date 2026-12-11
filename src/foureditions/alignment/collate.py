@@ -1425,7 +1425,15 @@ def texts(units: list, i: int, report: dict = None,
             if siguen:
                 report['ids del Mahāsaṅgīti leídos tras el enlazado'] = len(siguen)
             ids = ids + siguen
-        if ids:
+        # the units named in `MS_BY_PAGES` are read by their Sᵉ pages (`ms.by_pages`), not
+        # by the row's id: where the Mahāsaṅgīti divides otherwise, the id brings another stretch
+        paged = (_ms.by_pages(u, units, i, raw.get('vri', ''))[0]
+                 if MS_PAGES and u.get('id') in MS_BY_PAGES else [])
+        if paged:
+            report['unidad del Mahāsaṅgīti leída por las páginas de Sᵉ'] = 1
+            pieces['ms'] = paged
+            raw['ms'] = ' '.join(x for _, x in paged)
+        elif ids:
             # by segment, attaching each word's source segment (Ms citation,
             # analogous to PTS/BJT pages)
             segs = [(k, x) for i_ in ids for k, x in _ms.segments(i_, con_rotulos=True)]
@@ -1792,6 +1800,47 @@ MS_NO_SPAN = frozenset({
     'Yam I.3',      # lose 3; Mᵉ +103
     'Yam I.5',      # lose 4, gain 1; Mᵉ +110
     'Yam I.6',      # lose 3; Mᵉ +98
+})
+
+#: **Units whose Mahāsaṅgīti is read by the Thai pages** (`ms.by_pages`, 2026-12-10). In
+#: the 32 units the card said of Mᵉ «unavailable» in the Abhidhamma and the Vinaya, the row's
+#: SuttaCentral id brings another stretch than the unit (the Mahāsaṅgīti divides those books
+#: otherwise than the VRI) and the gate kept it out (0.05–0.29). SuttaCentral marks where each
+#: page of the Thai edition of 1927 begins, which is our Sᵉ; the unit's Sᵉ pages give its
+#: stretch, and the gate lets it in in all 32 (0.46–0.97). Measured as `MS_NO_SPAN` was
+#: (composed as the regeneration composes, by the id and by the pages): at first Mᵉ gained
+#: 3,028 claims and the other editions lost 680, as with the window: a note of Mᵉ alone won
+#: the overlaps the composition cannot harmonise. With Mᵉ yielding there (`tex._harmonize`),
+#: Mᵉ gains 2,642 and the others lose 23, in 7 units (Paṭṭh I.3, VI.4, VI.20, Dhs I.9, Yam I.5,
+#: Vin III.125, Vin VIII.38), which stay out. Only the units where nothing of the others is
+#: lost. `FOUREDITIONS_MS_PAGES=0` reads them by the id again.
+MS_PAGES = os.environ.get('FOUREDITIONS_MS_PAGES', '1') != '0'
+MS_BY_PAGES = frozenset({
+    'Kv I.123',    # Mᵉ +2
+    'Kv I.124',    # Mᵉ +2
+    'Kv I.53',     # Mᵉ +2
+    'Kv I.61',     # Mᵉ +2
+    'Kv I.67',     # Mᵉ +1
+    'Kv I.76',     # Mᵉ +1
+    'Kv I.77',     # Mᵉ +0
+    'Kv I.88',     # Mᵉ +0
+    'Paṭṭh VI.10', # Mᵉ +56
+    'Paṭṭh VI.11', # Mᵉ +157
+    'Paṭṭh VI.12', # Mᵉ +60
+    'Paṭṭh VI.13', # Mᵉ +96
+    'Paṭṭh VI.16', # Mᵉ +32
+    'Paṭṭh VI.17', # Mᵉ +213
+    'Paṭṭh VI.18', # Mᵉ +94
+    'Paṭṭh VI.19', # Mᵉ +116
+    'Paṭṭh VI.9',  # Mᵉ +31
+    'Vin I.16',    # Mᵉ +2
+    'Vin II.1',    # Mᵉ +0
+    'Vin II.123',  # Mᵉ +1
+    'Vin III.5',   # Mᵉ +2
+    'Vin VIII.56', # Mᵉ +114
+    'Yam I.2',     # Mᵉ +123
+    'Yam I.3',     # Mᵉ +102
+    'Yam I.6',     # Mᵉ +98
 })
 
 #: **Cambodian text after the locator** (the same phase). The Cambodian is cited by the

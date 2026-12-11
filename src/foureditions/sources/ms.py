@@ -326,3 +326,168 @@ def span(u: dict, units: list, i: int, words: int) -> tuple:
     if more:
         how += f', y {len(more)} ids más hasta la cita de la unidad siguiente'
     return ids + more, how
+
+
+# ── Read by the Thai pages (2026-12-10) ────────────────────────────────────────────────────
+#
+# SuttaCentral marks, segment by segment, where each page of other printed editions begins
+# (`ms-pli/reference/…_reference.json`, the same commit as the text). One of them, `syaV.P`,
+# is the Thai edition of 1927, volume V page P: the pages of our Sᵉ (`Canonical/40-Patthana-1
+# .txt` page 14 begins «siyā kusalaṁ dhammaṁ paṭicca kusalo dhammo uppajjeyya», the segment the
+# Mahāsaṅgīti marks `sya40.14`). Every unit of the table cites the Sᵉ page where it begins, so
+# the Mahāsaṅgīti text of a unit is the run of its Sᵉ pages: from the unit's page to the next
+# unit's. Where the Mahāsaṅgīti divides otherwise than the VRI (its `patthana1.1` holds Paṭṭh
+# I.2 and the first eleven pages of Paṭṭh I.3; Vin I.16 is in its `pli-tv-bu-vb-ss1`, the
+# table's id says `pj4`), the pages do not care. The two border pages are shared with the
+# neighbours: they are cut where the unit's base words first and last meet the page's
+# (`_anchor`). Only for the units `collate.MS_BY_PAGES` names.
+
+REFERENCE = os.path.join(DATA, 'reference')
+_SYA = re.compile(r'\bsya(\d+)\.(\d+)\b')
+#: words that must agree, in a row, for the base and the Mahāsaṅgīti to meet at a border
+ANCHOR = 8
+#: words of the base, at each end, where the border is looked for
+EDGE = 400
+
+
+def _reference(sc: str) -> dict:
+    path = archivos()[sc][0].replace(os.sep + 'root' + os.sep, os.sep + 'reference' + os.sep) \
+                            .replace('_root-pli-ms.json', '_reference.json')
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+@functools.lru_cache(maxsize=1)
+def _flat() -> tuple:
+    """`((id, segment, text))` of the whole copy as the collation reads it, in its order."""
+    return tuple((sc, k, t) for sc in _in_order() for k, t in _segments(sc, False, True))
+
+
+@functools.lru_cache(maxsize=1)
+def _thai_marks() -> tuple:
+    """`({volume: {page: position in _flat}}, {ids with any Thai mark})`: where each Thai
+    page begins in the copy (its first marked segment that is text, or the next one)."""
+    where = {(sc, k): n for n, (sc, k, _) in enumerate(_flat())}
+    starts, marked = {}, set()
+    for sc in _in_order():
+        ref = _reference(sc)
+        if not ref:
+            continue
+        order_ = None
+        for k, v in ref.items():
+            for vol, pg in _SYA.findall(v):
+                marked.add(sc)
+                n = where.get((sc, k))
+                if n is None:                  # a heading or the header: the next text
+                    if order_ is None:
+                        with open(archivos()[sc][0], encoding='utf-8') as fh:
+                            order_ = list(json.load(fh))
+                    after = order_[order_.index(k):] if k in order_ else []
+                    n = next((where[(sc, x)] for x in after if (sc, x) in where), None)
+                if n is None:
+                    continue
+                pages = starts.setdefault(int(vol), {})
+                pages[int(pg)] = min(n, pages.get(int(pg), n))
+    return starts, frozenset(marked)
+
+
+def thai_span(u: dict, units: list, i: int):
+    """`(volume, first page, last page)` of the unit in Sᵉ: its page, and the page where the
+    next unit of the same Sᵉ file begins (`None`: the volume's end). `None` without one."""
+    se = u.get('se') or {}
+    f, m = se.get('file'), re.search(r'(\d+)\s*$', se.get('ref') or '')
+    v = re.match(r'(\d+)', f or '')
+    if not (m and v):
+        return None
+    q = None
+    for w in units[i + 1:]:
+        s = w.get('se') or {}
+        mm = re.search(r'(\d+)\s*$', s.get('ref') or '')
+        if s.get('file') == f and mm:
+            q = int(mm.group(1))
+            break
+    return int(v.group(1)), int(m.group(1)), q
+
+
+def _pages(vol: int, p: int, q) -> list:
+    """Positions in `_flat` of the Thai pages `p`…`q` of `vol`, whole, in the pages' order
+    (not the copy's: its ids run by name, `ay` before `pj`). A page runs to where the next
+    begins: in its id, or into the next one when the ids between carry no Thai mark."""
+    starts, marked = _thai_marks()
+    st = sorted((starts.get(vol) or {}).items())
+    flat, order_ = _flat(), _in_order()
+    pos = {sc: n for n, sc in enumerate(order_)}
+    ends = {}
+    for n, (sc, _, _) in enumerate(flat):
+        ends[sc] = n + 1
+    out, seen = [], set()
+    for j, (pg, n) in enumerate(st):
+        if pg < p or (q is not None and pg > q):
+            continue
+        sc = flat[n][0]
+        end = ends[sc]
+        if j + 1 < len(st):
+            m = st[j + 1][1]
+            sc2 = flat[m][0]
+            if sc2 == sc and m > n:
+                end = m
+            elif sc2 != sc and pos[sc2] > pos[sc] \
+                    and all(x not in marked for x in order_[pos[sc] + 1:pos[sc2]]):
+                end = m
+        for x in range(n, end):
+            if x not in seen:
+                seen.add(x)
+                out.append(x)
+    return out
+
+
+def _folded(w: str) -> str:
+    return re.sub(r'[^\w]', '', w.lower().replace('ṁ', 'ṃ'))
+
+
+def _anchor(mw: list, bw: list, from_end: bool):
+    """Where in `mw` the base `bw` begins (or ends): the first (last) run of `ANCHOR` words
+    they share, moved back (forward) by the base words before (after) it. `None`: no run."""
+    import difflib
+    sm = difflib.SequenceMatcher(None, mw, bw, autojunk=False)
+    runs = [b for b in sm.get_matching_blocks() if b.size >= ANCHOR]
+    if not runs:
+        return None
+    if from_end:
+        b = max(runs, key=lambda b: b.b + b.size)
+        return b.a + b.size + (len(bw) - b.b - b.size)
+    b = min(runs, key=lambda b: b.b)
+    return max(0, b.a - b.b)
+
+
+def by_pages(u: dict, units: list, i: int, base: str) -> tuple:
+    """`([(segment, text)], how)`: the Mahāsaṅgīti of a unit read by its Sᵉ pages, cut at
+    the borders where `base` (the unit's base text) begins and ends. `([], why)` when the unit
+    has no Sᵉ page or the copy no Thai mark of its volume."""
+    span_ = thai_span(u, units, i)
+    if not span_:
+        return [], 'sin página de Sᵉ'
+    vol, p, q = span_
+    idx = _pages(vol, p, q)
+    if not idx:
+        return [], f'sin marca tailandesa del volumen {vol} en la copia'
+    flat = _flat()
+    words = [(n, w) for n in idx for w in flat[n][2].split()]
+    mw = [_folded(w) for _, w in words]
+    bw = [_folded(w) for w in base.split()]
+    s = _anchor(mw[:EDGE * 2], bw[:EDGE], False) or 0
+    tail = len(mw) - min(len(mw), EDGE * 2)
+    e = _anchor(mw[tail:], bw[-EDGE:], True)
+    e = len(mw) if e is None else min(len(mw), tail + e)
+    if e <= s:
+        s, e = 0, len(mw)
+    out = []
+    for n, w in words[s:e]:
+        if out and out[-1][0] == n:
+            out[-1][1].append(w)
+        else:
+            out.append((n, [w]))
+    how = f'páginas {p}–{q if q is not None else "fin"} del volumen {vol} de Sᵉ'
+    return [(flat[n][1], ' '.join(ws)) for n, ws in out], how
