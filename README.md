@@ -205,6 +205,12 @@ The second test, by edition:
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
   both tests of that date.
 - The 99% comes from the first test.
+- Only readings the notes give with confidence count as found. A place whose only reading
+  is marked unreliable (`unreliable="true"`, listed bare after «‖»; 149,080 in the XML of
+  11 December 2026) counts as missing. Counted as found, the share would be at most about
+  93.5% (91.5–95.3%) for all five editions, 93–96% for Sᵉ, Eᵉ, Cᵉ and Kᵉ. This is a
+  ceiling: the places counted include readings the collation set aside without publishing,
+  and how many unreliable readings are right was not measured.
 - The second test was measured on the regeneration of 11 December 2026, the first with
   each unit reading Mᵉ by a one-to-one alignment of its whole VRI book
   (`docs/PLAN-ms-mapeo-1a1.md`). The rise since 3 December is not due to that change alone:
