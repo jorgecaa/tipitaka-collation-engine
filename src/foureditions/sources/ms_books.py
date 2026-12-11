@@ -632,13 +632,26 @@ def unit_runs(vri_file: str, units: list = None) -> tuple:
     return {i: tuple(r) for i, r in runs.items()}, counts, vri_of, pairs
 
 
+#: **The Mahāsaṅgīti's section headings do not reach the collation** (Jorge, 2026-12-11:
+#: «Arregla Ms, para evitar rótulos»). Its headings are SuttaCentral's labels, not text
+#: (`collated.MS_TITLES`): uninflected stems («pañhāvāra paccayānuloma vibhaṅgavāra hetu» for the
+#: VRI's «pañhāvāro paccayānulomaṃ vibhaṅgavāro hetupaccayo») and labels the VRI has not
+#: («upādāduka», «vipākattika»). Of the 1,459 Ms sites the XML of 2026-12-11 left with no
+#: composed note (`measure_uncovered_sites`), 1,235 were words of an Ms heading. The heading
+#: segments still take part in the book's alignment; only the text the unit receives leaves
+#: them out. Closings («Paṭhamaṃ.», «…niṭṭhito»), which the VRI also prints, stay.
+HEADINGS_IN = False
+
+
 def unit_text(vri_file: str, i: int, runs: dict) -> list:
     """`[(segment key, text)]` of unit `i`'s Ms run: what `collate.texts` takes as
     `pieces['ms']`. A segment cut at a border keeps only its words in the run."""
     al = book_alignment(vri_file)
     a, b = runs[i]
     out = []
-    for sc, key, _, raw, _ in al['ms'][a:b]:
+    for sc, key, _, raw, kind in al['ms'][a:b]:
+        if kind == HEADING and not HEADINGS_IN:
+            continue
         if out and out[-1][0] == key:
             out[-1][1].append(raw)
         else:

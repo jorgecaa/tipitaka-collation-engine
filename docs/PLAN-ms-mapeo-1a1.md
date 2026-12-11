@@ -110,6 +110,22 @@ programa.
 5. **Las reglas actuales sobre el tramo de Ms** (`MS_SPAN`, `MS_NO_SPAN`, `MS_BY_PAGES`)
    pasarían a ser innecesarias. Se desactivan detrás de la bandera, no se borran.
 
+### Pendientes tras la regeneración del 2026-12-11
+
+6. **71 afirmaciones menos de las otras ediciones** en `CONCORDANCIA.tsv` de la regeneración
+   del 2026-12-11 (19:31) frente a la anterior: Sᵉ 110.997 → 110.986, Eᵉ 106.444 → 106.425,
+   Kᵉ 100.290 → 100.279, Cᵉ 99.647 → 99.617. La fase 4 había dado −2 netas. Causa no medida:
+   la corrección de las 18 unidades posterior a la fase 4, `MS_CHECKED` (que la fase 4 no
+   aisló) o las etapas de la regeneración después de `aparato`. El XML anterior se
+   sobrescribió. Medida propuesta (opción B): componer, con los tres cambios de Ms apagados y
+   encendidos, solo las unidades donde Ms dice algo en el registro, y comparar las
+   afirmaciones de Cᵉ, Eᵉ, Sᵉ y Kᵉ. Script de la sesión: `compare_old_new.py` (scratchpad);
+   la corrida sobre las 6.246 unidades se paró por su duración (~25 min).
+7. **«ningún camino la reconstruye» en Ms:** de 25 a 342 en la misma regeneración. No medido.
+8. **Serie SN 48.83-114:** qué texto de Ms recibe cada fila. Pendiente de Jorge.
+9. **Notas nuevas de Ms en el Paṭṭhāna** («catukkaṃ» / «catukka», rótulos de sección):
+   711 de las 1.060 bajo el umbral. Pendiente de Jorge.
+
 ## Fase 1: resultado (2026-12-11)
 
 Código: `src/foureditions/sources/ms_books.py` (`table()`, `doubts()`). Tabla:
