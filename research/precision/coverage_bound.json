@@ -1,89 +1,89 @@
 {
- "cache": "/home/jorge/Code/tipitaka-collation-engine/build/collated/cache-cotejo/0e8493f02177aa90",
+ "cache": "/home/jorge/Code/tipitaka-collation-engine/build/collated/cache-cotejo/7b56eafde132d023",
  "n": 60,
  "seed": "foureditions-coverage-bound-2026-11-28",
  "p_min": 0.9346,
- "frame_units": 6245,
- "frame_words": 2599375,
+ "frame_units": 6248,
+ "frame_words": 2599434,
  "all": {
-  "raw": 0.5644166491562884,
-  "raw_low95": 0.5162509371053859,
-  "bound": 0.5275038003014672,
-  "bound_low95": 0.4824881258186937
+  "raw": 0.6919397547533059,
+  "raw_low95": 0.6512187291444256,
+  "bound": 0.6466868947924397,
+  "bound_low95": 0.6086290242583802
  },
  "all_minus_spelling": {
-  "raw": 0.582323102110159,
-  "raw_low95": 0.5316414762357848,
-  "bound": 0.5442391712321546,
-  "bound_low95": 0.49687212368996453
+  "raw": 0.6924651116153508,
+  "raw_low95": 0.6517920845802911,
+  "bound": 0.6471778933157069,
+  "bound_low95": 0.6091648822487401
  },
  "by_witness": {
   "Se": {
-   "raw": 0.6973989583165154,
-   "raw_low95": 0.6553014024457978,
-   "bound": 0.6517890664426154,
-   "bound_low95": 0.6124446907258426,
+   "raw": 0.7823717795193682,
+   "raw_low95": 0.7519644239374065,
+   "bound": 0.7312046651388016,
+   "bound_low95": 0.7027859506119001,
    "units": 60
   },
   "Ee": {
-   "raw": 0.42319139930194666,
-   "raw_low95": 0.366791664468071,
-   "bound": 0.39551468178759935,
-   "bound_low95": 0.34280348961185914,
+   "raw": 0.6202188420776834,
+   "raw_low95": 0.580409527754537,
+   "bound": 0.579656529805803,
+   "bound_low95": 0.5424507446393902,
    "units": 60
   },
   "Ce": {
-   "raw": 0.6325993948179934,
-   "raw_low95": 0.5746609784263098,
-   "bound": 0.5912273943968966,
-   "bound_low95": 0.5370781504372292,
+   "raw": 0.6854064020825887,
+   "raw_low95": 0.6349272003875888,
+   "bound": 0.6405808233863874,
+   "bound_low95": 0.5934029614822405,
    "units": 60
   },
   "Ke": {
-   "raw": 0.7265139009286122,
-   "raw_low95": 0.6833813764549693,
-   "bound": 0.678999891807881,
-   "bound_low95": 0.6386882344348144,
+   "raw": 0.7679326437351094,
+   "raw_low95": 0.7202802618970082,
+   "bound": 0.7177098488348332,
+   "bound_low95": 0.6731739327689439,
    "units": 60
   },
   "Ms": {
-   "raw": 0.2291636189809832,
-   "raw_low95": 0.1445653231656479,
-   "bound": 0.21417631829962688,
-   "bound_low95": 0.13511075103061454,
+   "raw": 0.5111976751454708,
+   "raw_low95": 0.4134846917742391,
+   "bound": 0.477765347190957,
+   "bound_low95": 0.38644279293220385,
    "units": 60
   }
  },
  "by_witness_minus_spelling": {
   "Se": {
-   "raw": 0.7093679025824435,
-   "raw_low95": 0.6666247416878148,
-   "bound": 0.6629752417535517,
-   "bound_low95": 0.6230274835814317
+   "raw": 0.7823717795193682,
+   "raw_low95": 0.7519644239374065,
+   "bound": 0.7312046651388016,
+   "bound_low95": 0.7027859506119001
   },
   "Ee": {
-   "raw": 0.43919267401609674,
-   "raw_low95": 0.3802564982555796,
-   "bound": 0.410469473135444,
-   "bound_low95": 0.3553877232696647
+   "raw": 0.6213789536883425,
+   "raw_low95": 0.5816504500968372,
+   "bound": 0.5807407701171249,
+   "bound_low95": 0.543610510660504
   },
   "Ce": {
-   "raw": 0.6915337641984501,
-   "raw_low95": 0.6435155334738802,
-   "bound": 0.6463074560198715,
-   "bound_low95": 0.6014296175846885
+   "raw": 0.6856064284211093,
+   "raw_low95": 0.6349832131837626,
+   "bound": 0.6407677680023688,
+   "bound_low95": 0.5934553110415445
   },
   "Ke": {
-   "raw": 0.7359773815513078,
-   "raw_low95": 0.6935040992265327,
-   "bound": 0.6878444607978522,
-   "bound_low95": 0.6481489311371175
+   "raw": 0.7680996194351425,
+   "raw_low95": 0.7205025342210604,
+   "bound": 0.7178659043240841,
+   "bound_low95": 0.673381668483003
   },
   "Ms": {
-   "raw": 0.22978917379965966,
-   "raw_low95": 0.14500936291374605,
-   "bound": 0.2147609618331619,
-   "bound_low95": 0.13552575057918706
+   "raw": 0.5111976751454708,
+   "raw_low95": 0.4134846917742391,
+   "bound": 0.477765347190957,
+   "bound_low95": 0.38644279293220385
   }
  },
  "rows": [
@@ -93,27 +93,27 @@
    "witness": {
     "Se": {
      "S": 13,
-     "T": 8,
-     "claims": 10,
-     "spelling_out": 2
+     "T": 12,
+     "claims": 15,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 15,
-     "T": 10,
-     "claims": 13,
-     "spelling_out": 2
+     "T": 14,
+     "claims": 17,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 27,
-     "T": 14,
-     "claims": 14,
-     "spelling_out": 2
+     "T": 20,
+     "claims": 21,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 16,
-     "T": 13,
-     "claims": 15,
-     "spelling_out": 1
+     "T": 15,
+     "claims": 17,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -129,32 +129,32 @@
    "witness": {
     "Se": {
      "S": 602,
-     "T": 295,
-     "claims": 301,
-     "spelling_out": 23
+     "T": 479,
+     "claims": 501,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 633,
-     "T": 328,
-     "claims": 333,
-     "spelling_out": 19
+     "T": 504,
+     "claims": 525,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 757,
-     "T": 346,
-     "claims": 357,
-     "spelling_out": 46
+     "T": 556,
+     "claims": 593,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 395,
-     "T": 175,
-     "claims": 215,
-     "spelling_out": 25
+     "T": 331,
+     "claims": 393,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 227,
-     "T": 19,
-     "claims": 17,
+     "T": 143,
+     "claims": 144,
      "spelling_out": 0
     }
    }
@@ -165,32 +165,32 @@
    "witness": {
     "Se": {
      "S": 91,
-     "T": 77,
-     "claims": 79,
-     "spelling_out": 1
+     "T": 82,
+     "claims": 86,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 96,
-     "T": 84,
-     "claims": 86,
+     "T": 87,
+     "claims": 92,
      "spelling_out": 0
     },
     "Ee": {
      "S": 119,
-     "T": 42,
-     "claims": 43,
-     "spelling_out": 5
+     "T": 73,
+     "claims": 79,
+     "spelling_out": 0
     },
     "Ce": {
-     "S": 91,
-     "T": 82,
-     "claims": 83,
-     "spelling_out": 3
+     "S": 90,
+     "T": 87,
+     "claims": 89,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 8,
-     "T": 3,
-     "claims": 3,
+     "T": 6,
+     "claims": 6,
      "spelling_out": 0
     }
    }
@@ -201,14 +201,20 @@
    "witness": {
     "Se": {
      "S": 1665,
-     "T": 677,
-     "claims": 682,
+     "T": 1283,
+     "claims": 1336,
+     "spelling_out": 0
+    },
+    "Ce": {
+     "S": 4438,
+     "T": 1647,
+     "claims": 1909,
      "spelling_out": 0
     },
     "Ms": {
-     "S": 395,
-     "T": 9,
-     "claims": 9,
+     "S": 484,
+     "T": 317,
+     "claims": 319,
      "spelling_out": 0
     }
    }
@@ -219,32 +225,32 @@
    "witness": {
     "Se": {
      "S": 351,
-     "T": 235,
-     "claims": 244,
-     "spelling_out": 26
+     "T": 304,
+     "claims": 318,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 345,
-     "T": 256,
-     "claims": 264,
-     "spelling_out": 25
+     "T": 300,
+     "claims": 314,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 485,
-     "T": 261,
-     "claims": 272,
-     "spelling_out": 36
+     "T": 375,
+     "claims": 407,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 230,
-     "T": 148,
-     "claims": 150,
-     "spelling_out": 34
+     "T": 215,
+     "claims": 221,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 14,
-     "T": 1,
-     "claims": 1,
+     "T": 12,
+     "claims": 12,
      "spelling_out": 0
     }
    }
@@ -255,27 +261,27 @@
    "witness": {
     "Se": {
      "S": 63,
-     "T": 48,
-     "claims": 51,
-     "spelling_out": 2
+     "T": 52,
+     "claims": 56,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 65,
-     "T": 50,
-     "claims": 54,
-     "spelling_out": 2
+     "T": 54,
+     "claims": 60,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 76,
-     "T": 56,
-     "claims": 62,
+     "T": 62,
+     "claims": 71,
      "spelling_out": 0
     },
     "Ce": {
      "S": 40,
-     "T": 29,
-     "claims": 33,
-     "spelling_out": 2
+     "T": 33,
+     "claims": 38,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 2,
@@ -291,26 +297,26 @@
    "witness": {
     "Se": {
      "S": 51,
-     "T": 30,
-     "claims": 31,
+     "T": 31,
+     "claims": 32,
      "spelling_out": 0
     },
     "Ke": {
      "S": 56,
-     "T": 33,
-     "claims": 34,
-     "spelling_out": 3
+     "T": 37,
+     "claims": 38,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 124,
-     "T": 42,
-     "claims": 43,
-     "spelling_out": 5
+     "T": 53,
+     "claims": 54,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 61,
-     "T": 40,
-     "claims": 40,
+     "T": 46,
+     "claims": 48,
      "spelling_out": 0
     },
     "Ms": {
@@ -333,20 +339,20 @@
     },
     "Ke": {
      "S": 10,
-     "T": 7,
-     "claims": 7,
+     "T": 8,
+     "claims": 9,
      "spelling_out": 0
     },
     "Ee": {
      "S": 19,
-     "T": 9,
-     "claims": 9,
-     "spelling_out": 1
+     "T": 11,
+     "claims": 11,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 11,
-     "T": 7,
-     "claims": 7,
+     "T": 10,
+     "claims": 11,
      "spelling_out": 0
     },
     "Ms": {
@@ -363,8 +369,8 @@
    "witness": {
     "Se": {
      "S": 3,
-     "T": 1,
-     "claims": 1,
+     "T": 2,
+     "claims": 2,
      "spelling_out": 0
     },
     "Ke": {
@@ -375,8 +381,8 @@
     },
     "Ee": {
      "S": 5,
-     "T": 1,
-     "claims": 1,
+     "T": 2,
+     "claims": 2,
      "spelling_out": 0
     },
     "Ce": {
@@ -399,33 +405,33 @@
    "witness": {
     "Se": {
      "S": 244,
-     "T": 125,
-     "claims": 128,
-     "spelling_out": 20
+     "T": 179,
+     "claims": 182,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 262,
-     "T": 153,
-     "claims": 154,
-     "spelling_out": 1
+     "T": 186,
+     "claims": 187,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 522,
-     "T": 192,
-     "claims": 197,
-     "spelling_out": 96
+     "T": 362,
+     "claims": 369,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 307,
-     "T": 214,
-     "claims": 216,
-     "spelling_out": 21
+     "T": 282,
+     "claims": 304,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 21,
-     "T": 6,
-     "claims": 6,
-     "spelling_out": 1
+     "T": 14,
+     "claims": 14,
+     "spelling_out": 0
     }
    }
   },
@@ -435,26 +441,26 @@
    "witness": {
     "Se": {
      "S": 628,
-     "T": 333,
-     "claims": 333,
+     "T": 340,
+     "claims": 341,
      "spelling_out": 0
     },
     "Ke": {
      "S": 521,
-     "T": 259,
-     "claims": 260,
+     "T": 344,
+     "claims": 346,
      "spelling_out": 0
     },
     "Ce": {
-     "S": 78,
-     "T": 48,
-     "claims": 49,
+     "S": 158,
+     "T": 99,
+     "claims": 106,
      "spelling_out": 0
     },
     "Ms": {
      "S": 42,
-     "T": 2,
-     "claims": 2,
+     "T": 5,
+     "claims": 5,
      "spelling_out": 0
     }
    }
@@ -470,15 +476,15 @@
      "spelling_out": 0
     },
     "Ke": {
-     "S": 5,
-     "T": 1,
-     "claims": 1,
+     "S": 6,
+     "T": 3,
+     "claims": 3,
      "spelling_out": 0
     },
     "Ee": {
      "S": 4,
-     "T": 1,
-     "claims": 1,
+     "T": 2,
+     "claims": 2,
      "spelling_out": 0
     },
     "Ce": {
@@ -501,27 +507,27 @@
    "witness": {
     "Se": {
      "S": 27,
-     "T": 20,
-     "claims": 20,
-     "spelling_out": 1
+     "T": 23,
+     "claims": 23,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 27,
-     "T": 22,
-     "claims": 24,
+     "T": 23,
+     "claims": 25,
      "spelling_out": 0
     },
     "Ee": {
      "S": 58,
-     "T": 20,
-     "claims": 20,
-     "spelling_out": 7
+     "T": 29,
+     "claims": 29,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 28,
-     "T": 18,
-     "claims": 19,
-     "spelling_out": 2
+     "T": 23,
+     "claims": 26,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -548,15 +554,15 @@
      "spelling_out": 0
     },
     "Ee": {
-     "S": 11,
-     "T": 1,
-     "claims": 1,
+     "S": 5,
+     "T": 2,
+     "claims": 2,
      "spelling_out": 0
     },
     "Ce": {
      "S": 8,
-     "T": 0,
-     "claims": 0,
+     "T": 1,
+     "claims": 1,
      "spelling_out": 0
     },
     "Ms": {
@@ -585,15 +591,15 @@
     },
     "Ee": {
      "S": 14,
-     "T": 4,
-     "claims": 5,
-     "spelling_out": 3
+     "T": 12,
+     "claims": 13,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 12,
-     "T": 2,
-     "claims": 2,
-     "spelling_out": 6
+     "T": 9,
+     "claims": 9,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -609,9 +615,9 @@
    "witness": {
     "Se": {
      "S": 5281,
-     "T": 2886,
-     "claims": 2983,
-     "spelling_out": 24
+     "T": 3780,
+     "claims": 4000,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 2915,
@@ -627,9 +633,15 @@
     },
     "Ce": {
      "S": 2178,
-     "T": 470,
-     "claims": 477,
-     "spelling_out": 22
+     "T": 1218,
+     "claims": 1277,
+     "spelling_out": 0
+    },
+    "Ms": {
+     "S": 1181,
+     "T": 939,
+     "claims": 957,
+     "spelling_out": 0
     }
    }
   },
@@ -639,9 +651,9 @@
    "witness": {
     "Se": {
      "S": 5281,
-     "T": 2886,
-     "claims": 2983,
-     "spelling_out": 24
+     "T": 3780,
+     "claims": 4000,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 2915,
@@ -657,9 +669,15 @@
     },
     "Ce": {
      "S": 2178,
-     "T": 470,
-     "claims": 477,
-     "spelling_out": 22
+     "T": 1218,
+     "claims": 1277,
+     "spelling_out": 0
+    },
+    "Ms": {
+     "S": 1181,
+     "T": 939,
+     "claims": 957,
+     "spelling_out": 0
     }
    }
   },
@@ -669,20 +687,26 @@
    "witness": {
     "Se": {
      "S": 2323,
-     "T": 925,
-     "claims": 935,
-     "spelling_out": 12
+     "T": 1730,
+     "claims": 1868,
+     "spelling_out": 0
     },
     "Ee": {
-     "S": 5527,
-     "T": 0,
-     "claims": 0,
-     "spelling_out": 6
+     "S": 5537,
+     "T": 1202,
+     "claims": 1493,
+     "spelling_out": 1
+    },
+    "Ce": {
+     "S": 6349,
+     "T": 2403,
+     "claims": 2600,
+     "spelling_out": 0
     },
     "Ms": {
-     "S": 151,
-     "T": 2,
-     "claims": 2,
+     "S": 745,
+     "T": 491,
+     "claims": 497,
      "spelling_out": 0
     }
    }
@@ -711,27 +735,27 @@
    "witness": {
     "Se": {
      "S": 38,
-     "T": 35,
-     "claims": 36,
+     "T": 36,
+     "claims": 37,
      "spelling_out": 0
     },
     "Ke": {
      "S": 44,
-     "T": 41,
-     "claims": 42,
+     "T": 42,
+     "claims": 43,
      "spelling_out": 0
     },
     "Ee": {
      "S": 57,
-     "T": 27,
-     "claims": 29,
-     "spelling_out": 7
+     "T": 34,
+     "claims": 36,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 28,
-     "T": 11,
-     "claims": 12,
-     "spelling_out": 5
+     "T": 20,
+     "claims": 21,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -747,27 +771,27 @@
    "witness": {
     "Se": {
      "S": 54,
-     "T": 43,
-     "claims": 43,
-     "spelling_out": 1
+     "T": 47,
+     "claims": 47,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 58,
-     "T": 45,
-     "claims": 47,
-     "spelling_out": 1
+     "T": 49,
+     "claims": 51,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 88,
-     "T": 42,
-     "claims": 44,
-     "spelling_out": 4
+     "T": 58,
+     "claims": 64,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 67,
-     "T": 45,
-     "claims": 45,
-     "spelling_out": 5
+     "T": 53,
+     "claims": 54,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -789,20 +813,20 @@
     },
     "Ke": {
      "S": 24,
-     "T": 21,
-     "claims": 21,
+     "T": 22,
+     "claims": 23,
      "spelling_out": 0
     },
     "Ee": {
      "S": 48,
-     "T": 11,
-     "claims": 11,
+     "T": 23,
+     "claims": 23,
      "spelling_out": 0
     },
     "Ce": {
      "S": 49,
-     "T": 45,
-     "claims": 45,
+     "T": 46,
+     "claims": 46,
      "spelling_out": 0
     },
     "Ms": {
@@ -819,32 +843,32 @@
    "witness": {
     "Se": {
      "S": 99,
-     "T": 89,
-     "claims": 97,
-     "spelling_out": 1
+     "T": 91,
+     "claims": 105,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 99,
-     "T": 92,
-     "claims": 98,
-     "spelling_out": 1
+     "T": 93,
+     "claims": 108,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 107,
-     "T": 62,
-     "claims": 65,
-     "spelling_out": 4
+     "T": 84,
+     "claims": 90,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 73,
-     "T": 54,
-     "claims": 55,
-     "spelling_out": 8
+     "T": 62,
+     "claims": 63,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 5,
-     "T": 1,
-     "claims": 1,
+     "T": 3,
+     "claims": 3,
      "spelling_out": 0
     }
    }
@@ -855,14 +879,14 @@
    "witness": {
     "Ee": {
      "S": 70,
-     "T": 45,
-     "claims": 45,
-     "spelling_out": 4
+     "T": 54,
+     "claims": 55,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 49,
-     "T": 42,
-     "claims": 42,
+     "T": 43,
+     "claims": 43,
      "spelling_out": 0
     },
     "Ms": {
@@ -879,56 +903,68 @@
    "witness": {
     "Se": {
      "S": 2037,
-     "T": 1489,
-     "claims": 1504,
-     "spelling_out": 62
+     "T": 1698,
+     "claims": 1776,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 1688,
-     "T": 1327,
-     "claims": 1344,
-     "spelling_out": 13
+     "T": 1455,
+     "claims": 1505,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 3153,
-     "T": 746,
-     "claims": 767,
-     "spelling_out": 52
+     "T": 1735,
+     "claims": 1827,
+     "spelling_out": 0
+    },
+    "Ce": {
+     "S": 1727,
+     "T": 1424,
+     "claims": 1497,
+     "spelling_out": 0
+    },
+    "Ms": {
+     "S": 153,
+     "T": 97,
+     "claims": 97,
+     "spelling_out": 0
     }
    }
   },
   {
-   "unit": "Ja 417",
-   "words": 144,
+   "unit": "Thag 3.10",
+   "words": 45,
    "witness": {
     "Se": {
-     "S": 5,
-     "T": 4,
-     "claims": 4,
+     "S": 2,
+     "T": 1,
+     "claims": 1,
      "spelling_out": 0
     },
     "Ke": {
-     "S": 6,
-     "T": 5,
-     "claims": 5,
+     "S": 2,
+     "T": 1,
+     "claims": 1,
      "spelling_out": 0
     },
     "Ee": {
-     "S": 20,
-     "T": 10,
-     "claims": 10,
+     "S": 4,
+     "T": 1,
+     "claims": 1,
      "spelling_out": 0
     },
     "Ce": {
-     "S": 10,
-     "T": 8,
-     "claims": 9,
+     "S": 5,
+     "T": 3,
+     "claims": 3,
      "spelling_out": 0
     },
     "Ms": {
-     "S": 0,
-     "T": 0,
-     "claims": 0,
+     "S": 2,
+     "T": 1,
+     "claims": 1,
      "spelling_out": 0
     }
    }
@@ -939,27 +975,27 @@
    "witness": {
     "Se": {
      "S": 140,
-     "T": 115,
-     "claims": 116,
-     "spelling_out": 12
+     "T": 133,
+     "claims": 134,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 169,
-     "T": 158,
-     "claims": 159,
+     "T": 159,
+     "claims": 160,
      "spelling_out": 0
     },
     "Ee": {
      "S": 369,
-     "T": 194,
-     "claims": 195,
-     "spelling_out": 20
+     "T": 248,
+     "claims": 255,
+     "spelling_out": 1
     },
     "Ce": {
      "S": 254,
-     "T": 187,
-     "claims": 199,
-     "spelling_out": 37
+     "T": 232,
+     "claims": 247,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 3,
@@ -975,14 +1011,14 @@
    "witness": {
     "Se": {
      "S": 51,
-     "T": 38,
-     "claims": 41,
+     "T": 40,
+     "claims": 45,
      "spelling_out": 0
     },
     "Ke": {
      "S": 57,
-     "T": 37,
-     "claims": 42,
+     "T": 40,
+     "claims": 47,
      "spelling_out": 0
     },
     "Ee": {
@@ -994,13 +1030,13 @@
     "Ce": {
      "S": 30,
      "T": 23,
-     "claims": 24,
+     "claims": 25,
      "spelling_out": 0
     },
     "Ms": {
      "S": 4,
      "T": 1,
-     "claims": 1,
+     "claims": 2,
      "spelling_out": 0
     }
    }
@@ -1011,26 +1047,26 @@
    "witness": {
     "Se": {
      "S": 888,
-     "T": 310,
-     "claims": 370,
-     "spelling_out": 2
+     "T": 485,
+     "claims": 603,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 1081,
-     "T": 218,
-     "claims": 315,
-     "spelling_out": 1
+     "T": 635,
+     "claims": 777,
+     "spelling_out": 0
     },
     "Ce": {
-     "S": 327,
-     "T": 88,
-     "claims": 130,
+     "S": 896,
+     "T": 251,
+     "claims": 356,
      "spelling_out": 0
     },
     "Ms": {
      "S": 167,
-     "T": 15,
-     "claims": 15,
+     "T": 28,
+     "claims": 28,
      "spelling_out": 0
     }
    }
@@ -1041,32 +1077,32 @@
    "witness": {
     "Se": {
      "S": 368,
-     "T": 272,
-     "claims": 281,
-     "spelling_out": 8
+     "T": 317,
+     "claims": 332,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 420,
-     "T": 340,
-     "claims": 357,
-     "spelling_out": 4
+     "T": 377,
+     "claims": 400,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 646,
-     "T": 323,
-     "claims": 336,
-     "spelling_out": 40
+     "T": 422,
+     "claims": 447,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 300,
-     "T": 222,
-     "claims": 228,
-     "spelling_out": 18
+     "T": 273,
+     "claims": 281,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 38,
-     "T": 9,
-     "claims": 9,
+     "T": 30,
+     "claims": 30,
      "spelling_out": 0
     }
    }
@@ -1083,14 +1119,14 @@
     },
     "Ke": {
      "S": 18,
-     "T": 15,
-     "claims": 15,
+     "T": 17,
+     "claims": 17,
      "spelling_out": 0
     },
     "Ee": {
      "S": 35,
-     "T": 20,
-     "claims": 20,
+     "T": 21,
+     "claims": 21,
      "spelling_out": 0
     },
     "Ce": {
@@ -1137,8 +1173,8 @@
     },
     "Ms": {
      "S": 2,
-     "T": 1,
-     "claims": 1,
+     "T": 0,
+     "claims": 0,
      "spelling_out": 0
     }
    }
@@ -1149,26 +1185,26 @@
    "witness": {
     "Se": {
      "S": 28,
-     "T": 23,
-     "claims": 23,
-     "spelling_out": 1
+     "T": 24,
+     "claims": 25,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 32,
-     "T": 27,
-     "claims": 27,
-     "spelling_out": 1
+     "T": 28,
+     "claims": 29,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 49,
-     "T": 18,
-     "claims": 18,
-     "spelling_out": 2
+     "T": 33,
+     "claims": 36,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 21,
-     "T": 17,
-     "claims": 17,
+     "T": 18,
+     "claims": 18,
      "spelling_out": 0
     },
     "Ms": {
@@ -1185,21 +1221,21 @@
    "witness": {
     "Se": {
      "S": 4262,
-     "T": 2341,
-     "claims": 2350,
-     "spelling_out": 62
+     "T": 3719,
+     "claims": 4142,
+     "spelling_out": 0
     },
     "Ce": {
-     "S": 1244,
-     "T": 540,
-     "claims": 540,
-     "spelling_out": 2
+     "S": 5622,
+     "T": 3084,
+     "claims": 3588,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 730,
-     "T": 12,
-     "claims": 12,
-     "spelling_out": 1
+     "T": 604,
+     "claims": 607,
+     "spelling_out": 0
     }
    }
   },
@@ -1209,21 +1245,21 @@
    "witness": {
     "Se": {
      "S": 4262,
-     "T": 2341,
-     "claims": 2350,
-     "spelling_out": 62
+     "T": 3719,
+     "claims": 4142,
+     "spelling_out": 0
     },
     "Ce": {
-     "S": 1244,
-     "T": 540,
-     "claims": 540,
-     "spelling_out": 2
+     "S": 5622,
+     "T": 3084,
+     "claims": 3588,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 730,
-     "T": 12,
-     "claims": 12,
-     "spelling_out": 1
+     "T": 604,
+     "claims": 607,
+     "spelling_out": 0
     }
    }
   },
@@ -1233,27 +1269,27 @@
    "witness": {
     "Se": {
      "S": 180,
-     "T": 111,
-     "claims": 112,
-     "spelling_out": 56
+     "T": 171,
+     "claims": 173,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 163,
-     "T": 150,
-     "claims": 152,
+     "T": 151,
+     "claims": 153,
      "spelling_out": 0
     },
     "Ee": {
      "S": 202,
-     "T": 113,
-     "claims": 154,
-     "spelling_out": 9
+     "T": 151,
+     "claims": 201,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 105,
-     "T": 75,
-     "claims": 75,
-     "spelling_out": 8
+     "T": 97,
+     "claims": 98,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -1269,30 +1305,30 @@
    "witness": {
     "Se": {
      "S": 7,
-     "T": 5,
-     "claims": 5,
-     "spelling_out": 0
-    },
-    "Ke": {
-     "S": 12,
-     "T": 10,
-     "claims": 10,
-     "spelling_out": 0
-    },
-    "Ee": {
-     "S": 15,
-     "T": 9,
-     "claims": 9,
-     "spelling_out": 0
-    },
-    "Ce": {
-     "S": 8,
      "T": 6,
      "claims": 6,
      "spelling_out": 0
     },
+    "Ke": {
+     "S": 12,
+     "T": 11,
+     "claims": 11,
+     "spelling_out": 0
+    },
+    "Ee": {
+     "S": 15,
+     "T": 10,
+     "claims": 10,
+     "spelling_out": 0
+    },
+    "Ce": {
+     "S": 8,
+     "T": 7,
+     "claims": 7,
+     "spelling_out": 0
+    },
     "Ms": {
-     "S": 1,
+     "S": 2,
      "T": 0,
      "claims": 0,
      "spelling_out": 0
@@ -1305,33 +1341,33 @@
    "witness": {
     "Se": {
      "S": 41,
-     "T": 37,
-     "claims": 37,
-     "spelling_out": 1
+     "T": 38,
+     "claims": 38,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 34,
-     "T": 30,
-     "claims": 30,
-     "spelling_out": 1
+     "T": 31,
+     "claims": 31,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 44,
-     "T": 23,
-     "claims": 23,
-     "spelling_out": 1
+     "T": 27,
+     "claims": 27,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 32,
-     "T": 22,
-     "claims": 22,
-     "spelling_out": 3
+     "T": 26,
+     "claims": 26,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 3,
-     "T": 1,
-     "claims": 1,
-     "spelling_out": 1
+     "T": 2,
+     "claims": 2,
+     "spelling_out": 0
     }
    }
   },
@@ -1341,27 +1377,27 @@
    "witness": {
     "Se": {
      "S": 340,
-     "T": 248,
-     "claims": 263,
-     "spelling_out": 12
+     "T": 297,
+     "claims": 318,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 349,
-     "T": 259,
-     "claims": 275,
-     "spelling_out": 13
+     "T": 307,
+     "claims": 328,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 361,
-     "T": 207,
-     "claims": 217,
-     "spelling_out": 7
+     "T": 259,
+     "claims": 278,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 199,
-     "T": 142,
-     "claims": 147,
-     "spelling_out": 8
+     "T": 180,
+     "claims": 192,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 3,
@@ -1377,62 +1413,62 @@
    "witness": {
     "Se": {
      "S": 366,
-     "T": 278,
-     "claims": 298,
-     "spelling_out": 3
+     "T": 306,
+     "claims": 334,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 398,
-     "T": 317,
-     "claims": 340,
-     "spelling_out": 1
+     "T": 341,
+     "claims": 374,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 473,
-     "T": 263,
-     "claims": 308,
-     "spelling_out": 3
+     "T": 287,
+     "claims": 334,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 264,
-     "T": 214,
-     "claims": 220,
-     "spelling_out": 11
+     "T": 241,
+     "claims": 253,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 32,
-     "T": 30,
-     "claims": 30,
+     "T": 31,
+     "claims": 31,
      "spelling_out": 0
     }
    }
   },
   {
-   "unit": "SN 4.11",
-   "words": 74,
+   "unit": "AN 9.35",
+   "words": 787,
    "witness": {
     "Se": {
-     "S": 5,
-     "T": 3,
-     "claims": 3,
+     "S": 42,
+     "T": 19,
+     "claims": 19,
      "spelling_out": 0
     },
     "Ke": {
-     "S": 6,
-     "T": 4,
-     "claims": 4,
+     "S": 43,
+     "T": 21,
+     "claims": 21,
      "spelling_out": 0
     },
     "Ee": {
-     "S": 5,
-     "T": 1,
-     "claims": 2,
+     "S": 40,
+     "T": 29,
+     "claims": 29,
      "spelling_out": 0
     },
     "Ce": {
-     "S": 4,
-     "T": 3,
-     "claims": 3,
+     "S": 23,
+     "T": 18,
+     "claims": 19,
      "spelling_out": 0
     },
     "Ms": {
@@ -1449,33 +1485,33 @@
    "witness": {
     "Se": {
      "S": 605,
-     "T": 516,
-     "claims": 535,
-     "spelling_out": 14
+     "T": 549,
+     "claims": 612,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 617,
-     "T": 534,
-     "claims": 556,
-     "spelling_out": 12
+     "T": 562,
+     "claims": 625,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 714,
-     "T": 360,
-     "claims": 375,
-     "spelling_out": 15
+     "T": 459,
+     "claims": 526,
+     "spelling_out": 1
     },
     "Ce": {
      "S": 480,
-     "T": 389,
-     "claims": 397,
-     "spelling_out": 20
+     "T": 428,
+     "claims": 471,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 8,
-     "T": 6,
-     "claims": 6,
-     "spelling_out": 2
+     "T": 8,
+     "claims": 8,
+     "spelling_out": 0
     }
    }
   },
@@ -1485,27 +1521,27 @@
    "witness": {
     "Se": {
      "S": 29,
-     "T": 23,
-     "claims": 23,
+     "T": 27,
+     "claims": 27,
      "spelling_out": 0
     },
     "Ke": {
      "S": 29,
-     "T": 23,
-     "claims": 23,
+     "T": 27,
+     "claims": 27,
      "spelling_out": 0
     },
     "Ee": {
      "S": 22,
-     "T": 5,
-     "claims": 6,
-     "spelling_out": 1
+     "T": 16,
+     "claims": 17,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 14,
-     "T": 10,
-     "claims": 10,
-     "spelling_out": 3
+     "T": 13,
+     "claims": 13,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -1521,9 +1557,9 @@
    "witness": {
     "Se": {
      "S": 10,
-     "T": 5,
-     "claims": 5,
-     "spelling_out": 4
+     "T": 9,
+     "claims": 9,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 13,
@@ -1533,15 +1569,15 @@
     },
     "Ee": {
      "S": 15,
-     "T": 5,
-     "claims": 5,
-     "spelling_out": 4
+     "T": 11,
+     "claims": 11,
+     "spelling_out": 0
     },
     "Ce": {
-     "S": 15,
-     "T": 7,
-     "claims": 8,
-     "spelling_out": 4
+     "S": 14,
+     "T": 11,
+     "claims": 11,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -1557,66 +1593,66 @@
    "witness": {
     "Se": {
      "S": 19,
-     "T": 12,
-     "claims": 12,
+     "T": 16,
+     "claims": 16,
      "spelling_out": 0
     },
     "Ke": {
      "S": 18,
-     "T": 12,
-     "claims": 12,
+     "T": 15,
+     "claims": 15,
      "spelling_out": 0
     },
     "Ee": {
      "S": 22,
-     "T": 6,
-     "claims": 6,
-     "spelling_out": 1
+     "T": 9,
+     "claims": 9,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 25,
-     "T": 15,
-     "claims": 15,
-     "spelling_out": 4
+     "T": 23,
+     "claims": 23,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
-     "T": 0,
-     "claims": 0,
+     "T": 1,
+     "claims": 1,
      "spelling_out": 0
     }
    }
   },
   {
-   "unit": "Vin I.29",
-   "words": 12,
+   "unit": "Thag 14.1",
+   "words": 123,
    "witness": {
     "Se": {
-     "S": 1,
-     "T": 0,
-     "claims": 0,
+     "S": 6,
+     "T": 3,
+     "claims": 3,
      "spelling_out": 0
     },
     "Ke": {
-     "S": 1,
-     "T": 0,
-     "claims": 0,
+     "S": 9,
+     "T": 6,
+     "claims": 6,
      "spelling_out": 0
     },
     "Ee": {
-     "S": 3,
-     "T": 1,
-     "claims": 1,
+     "S": 10,
+     "T": 6,
+     "claims": 6,
      "spelling_out": 0
     },
     "Ce": {
-     "S": 2,
-     "T": 1,
-     "claims": 1,
+     "S": 5,
+     "T": 3,
+     "claims": 3,
      "spelling_out": 0
     },
     "Ms": {
-     "S": 0,
+     "S": 1,
      "T": 0,
      "claims": 0,
      "spelling_out": 0
@@ -1629,15 +1665,15 @@
    "witness": {
     "Se": {
      "S": 33,
-     "T": 27,
-     "claims": 27,
+     "T": 28,
+     "claims": 28,
      "spelling_out": 0
     },
     "Ke": {
      "S": 43,
-     "T": 37,
-     "claims": 37,
-     "spelling_out": 1
+     "T": 39,
+     "claims": 39,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 36,
@@ -1665,14 +1701,20 @@
    "witness": {
     "Se": {
      "S": 1731,
-     "T": 1079,
-     "claims": 1063,
+     "T": 1292,
+     "claims": 1283,
+     "spelling_out": 0
+    },
+    "Ce": {
+     "S": 1453,
+     "T": 992,
+     "claims": 1048,
      "spelling_out": 0
     },
     "Ms": {
      "S": 391,
-     "T": 2,
-     "claims": 2,
+     "T": 85,
+     "claims": 88,
      "spelling_out": 0
     }
    }
@@ -1683,26 +1725,32 @@
    "witness": {
     "Se": {
      "S": 33,
-     "T": 17,
-     "claims": 17,
+     "T": 22,
+     "claims": 22,
      "spelling_out": 0
     },
     "Ke": {
      "S": 33,
-     "T": 18,
-     "claims": 18,
+     "T": 23,
+     "claims": 23,
+     "spelling_out": 0
+    },
+    "Ee": {
+     "S": 27,
+     "T": 7,
+     "claims": 13,
      "spelling_out": 0
     },
     "Ce": {
      "S": 56,
-     "T": 29,
-     "claims": 29,
+     "T": 30,
+     "claims": 30,
      "spelling_out": 0
     },
     "Ms": {
      "S": 9,
-     "T": 6,
-     "claims": 6,
+     "T": 8,
+     "claims": 8,
      "spelling_out": 0
     }
    }
@@ -1713,14 +1761,14 @@
    "witness": {
     "Se": {
      "S": 16,
-     "T": 14,
-     "claims": 16,
+     "T": 15,
+     "claims": 17,
      "spelling_out": 0
     },
     "Ke": {
      "S": 17,
-     "T": 15,
-     "claims": 16,
+     "T": 16,
+     "claims": 17,
      "spelling_out": 0
     },
     "Ee": {
@@ -1731,9 +1779,9 @@
     },
     "Ce": {
      "S": 11,
-     "T": 8,
-     "claims": 8,
-     "spelling_out": 2
+     "T": 11,
+     "claims": 11,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -1749,32 +1797,32 @@
    "witness": {
     "Se": {
      "S": 112,
-     "T": 76,
-     "claims": 76,
-     "spelling_out": 7
+     "T": 91,
+     "claims": 91,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 122,
-     "T": 90,
-     "claims": 90,
-     "spelling_out": 4
+     "T": 100,
+     "claims": 100,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 174,
-     "T": 105,
-     "claims": 106,
-     "spelling_out": 9
+     "T": 122,
+     "claims": 124,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 74,
-     "T": 55,
-     "claims": 56,
-     "spelling_out": 5
+     "T": 67,
+     "claims": 68,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 3,
-     "T": 1,
-     "claims": 1,
+     "T": 2,
+     "claims": 2,
      "spelling_out": 0
     }
    }
@@ -1785,27 +1833,27 @@
    "witness": {
     "Se": {
      "S": 54,
-     "T": 44,
-     "claims": 44,
+     "T": 45,
+     "claims": 45,
      "spelling_out": 0
     },
     "Ke": {
      "S": 58,
-     "T": 48,
-     "claims": 48,
+     "T": 50,
+     "claims": 50,
      "spelling_out": 0
     },
     "Ee": {
      "S": 139,
-     "T": 76,
-     "claims": 93,
-     "spelling_out": 7
+     "T": 95,
+     "claims": 119,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 65,
-     "T": 44,
-     "claims": 44,
-     "spelling_out": 11
+     "T": 59,
+     "claims": 59,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 1,
@@ -1833,9 +1881,9 @@
     },
     "Ee": {
      "S": 66,
-     "T": 31,
-     "claims": 31,
-     "spelling_out": 1
+     "T": 37,
+     "claims": 37,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 42,
@@ -1844,7 +1892,7 @@
      "spelling_out": 0
     },
     "Ms": {
-     "S": 4,
+     "S": 3,
      "T": 2,
      "claims": 2,
      "spelling_out": 0
@@ -1857,20 +1905,20 @@
    "witness": {
     "Se": {
      "S": 9,
-     "T": 6,
-     "claims": 6,
+     "T": 8,
+     "claims": 8,
      "spelling_out": 0
     },
     "Ke": {
      "S": 9,
-     "T": 6,
-     "claims": 6,
+     "T": 7,
+     "claims": 7,
      "spelling_out": 0
     },
     "Ee": {
      "S": 13,
-     "T": 5,
-     "claims": 5,
+     "T": 9,
+     "claims": 9,
      "spelling_out": 0
     },
     "Ce": {
@@ -1893,32 +1941,32 @@
    "witness": {
     "Se": {
      "S": 343,
-     "T": 265,
-     "claims": 275,
+     "T": 281,
+     "claims": 297,
      "spelling_out": 0
     },
     "Ke": {
      "S": 403,
-     "T": 317,
-     "claims": 325,
-     "spelling_out": 4
+     "T": 337,
+     "claims": 356,
+     "spelling_out": 0
     },
     "Ee": {
      "S": 397,
-     "T": 253,
-     "claims": 278,
-     "spelling_out": 2
+     "T": 276,
+     "claims": 309,
+     "spelling_out": 0
     },
     "Ce": {
      "S": 361,
-     "T": 262,
-     "claims": 268,
-     "spelling_out": 26
+     "T": 298,
+     "claims": 312,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 31,
-     "T": 27,
-     "claims": 27,
+     "T": 29,
+     "claims": 29,
      "spelling_out": 0
     }
    }
@@ -1930,19 +1978,19 @@
     "Se": {
      "S": 6,
      "T": 3,
-     "claims": 5,
+     "claims": 8,
      "spelling_out": 0
     },
     "Ke": {
      "S": 7,
      "T": 3,
-     "claims": 6,
+     "claims": 10,
      "spelling_out": 0
     },
     "Ee": {
      "S": 9,
-     "T": 1,
-     "claims": 2,
+     "T": 3,
+     "claims": 6,
      "spelling_out": 0
     },
     "Ce": {
@@ -1953,8 +2001,8 @@
     },
     "Ms": {
      "S": 2,
-     "T": 0,
-     "claims": 0,
+     "T": 2,
+     "claims": 2,
      "spelling_out": 0
     }
    }
@@ -1977,20 +2025,20 @@
     },
     "Ee": {
      "S": 15,
-     "T": 1,
-     "claims": 1,
+     "T": 2,
+     "claims": 3,
      "spelling_out": 0
     },
     "Ce": {
      "S": 6,
-     "T": 2,
-     "claims": 2,
+     "T": 3,
+     "claims": 3,
      "spelling_out": 0
     },
     "Ms": {
      "S": 1,
-     "T": 0,
-     "claims": 0,
+     "T": 1,
+     "claims": 1,
      "spelling_out": 0
     }
    }
@@ -2001,26 +2049,26 @@
    "witness": {
     "Se": {
      "S": 43,
-     "T": 25,
-     "claims": 26,
-     "spelling_out": 1
+     "T": 31,
+     "claims": 32,
+     "spelling_out": 0
     },
     "Ke": {
      "S": 42,
-     "T": 25,
-     "claims": 26,
+     "T": 30,
+     "claims": 31,
      "spelling_out": 0
     },
     "Ee": {
      "S": 50,
-     "T": 32,
-     "claims": 32,
+     "T": 34,
+     "claims": 34,
      "spelling_out": 0
     },
     "Ce": {
      "S": 27,
-     "T": 16,
-     "claims": 16,
+     "T": 19,
+     "claims": 18,
      "spelling_out": 0
     },
     "Ms": {
@@ -2037,32 +2085,32 @@
    "witness": {
     "Se": {
      "S": 104,
-     "T": 87,
-     "claims": 94,
+     "T": 89,
+     "claims": 96,
      "spelling_out": 0
     },
     "Ke": {
      "S": 97,
-     "T": 80,
-     "claims": 91,
+     "T": 82,
+     "claims": 93,
      "spelling_out": 0
     },
     "Ee": {
      "S": 158,
-     "T": 134,
-     "claims": 140,
+     "T": 138,
+     "claims": 145,
      "spelling_out": 0
     },
     "Ce": {
      "S": 113,
-     "T": 106,
-     "claims": 109,
-     "spelling_out": 1
+     "T": 109,
+     "claims": 112,
+     "spelling_out": 0
     },
     "Ms": {
      "S": 5,
-     "T": 3,
-     "claims": 3,
+     "T": 4,
+     "claims": 4,
      "spelling_out": 0
     }
    }
@@ -2073,32 +2121,32 @@
    "witness": {
     "Se": {
      "S": 19,
-     "T": 10,
-     "claims": 11,
+     "T": 12,
+     "claims": 13,
      "spelling_out": 0
     },
     "Ke": {
      "S": 14,
-     "T": 9,
-     "claims": 10,
+     "T": 11,
+     "claims": 13,
      "spelling_out": 0
     },
     "Ee": {
      "S": 12,
-     "T": 8,
-     "claims": 8,
+     "T": 9,
+     "claims": 10,
      "spelling_out": 0
     },
     "Ce": {
      "S": 9,
-     "T": 6,
-     "claims": 6,
+     "T": 7,
+     "claims": 8,
      "spelling_out": 0
     },
     "Ms": {
      "S": 4,
-     "T": 2,
-     "claims": 2,
+     "T": 3,
+     "claims": 3,
      "spelling_out": 0
     }
    }
@@ -2106,8 +2154,8 @@
  ],
  "samples": {
   "Se": {
-   "frame_units": 5938,
-   "frame_words": 2465702,
+   "frame_units": 5945,
+   "frame_words": 2467275,
    "units": [
     "DN 24",
     "Vin II.122",
@@ -2119,17 +2167,17 @@
     "Yam I.3",
     "Yam I.7",
     "Yam I.2",
-    "AN 8.49",
-    "Vin V.32",
+    "Ja 133",
+    "Pv 38",
     "Vin III.7",
     "DN 16",
-    "Ja 485",
+    "Thag 9.1",
     "MN 36",
     "DN 8",
     "Nidd II 23",
     "Vibh I.17",
-    "Tha-ap 394",
-    "AN 10.11",
+    "SN 21.11",
+    "Cp 8",
     "Yam II.5",
     "Yam II.5",
     "Paṭṭh I.3",
@@ -2143,296 +2191,296 @@
     "Paṭṭh V.1",
     "Paṭṭh V.2",
     "MN 75",
-    "Vin VIII.6",
+    "Vin III.52",
     "Paṭṭh IV.1",
     "Paṭṭh III.1",
-    "Dhātuk I.4",
-    "Tha-ap 402",
+    "SN 6.1",
+    "Vin I.2",
     "Nidd I 6",
-    "MN 40",
+    "Snp 3.9",
     "Vin VII.56",
     "Paṭṭh II.1",
-    "SN 2.8",
-    "Vin VII.65",
+    "Dhp 116-128",
+    "Ja 379",
     "Vv 33",
     "Nidd I 16",
-    "Kv I.120",
-    "SN 47.7",
-    "Vibh I.2",
-    "Vin V.9",
-    "Yam II.3",
+    "Vin VII.21",
+    "Ja 203",
+    "Vibh I.13",
+    "SN 47.10",
+    "Vv 53",
     "MN 50",
     "Nidd I 15",
-    "Vin V.50",
+    "Snp 5.5",
     "MN 122",
-    "AN 10.97",
+    "Kv I.34",
     "Vin V.71",
     "Vin II.121",
     "Vin V.126"
    ]
   },
   "Ee": {
-   "frame_units": 6095,
-   "frame_words": 2146448,
+   "frame_units": 6171,
+   "frame_words": 2163976,
    "units": [
-    "Vibh I.8",
-    "Nidd I 5",
-    "SN 55.48",
+    "SN 7.4",
+    "Nidd I 7",
+    "Ud 4.3",
     "Ja 544",
-    "SN 16.13",
-    "Snp 2.13",
+    "DN 1",
+    "Vin IV.17",
     "Vin VII.68",
-    "AN 8.61",
-    "MN 90",
+    "Peṭ 17.8",
+    "Thag 1.54",
     "Vin I.31",
     "DN 34",
     "Vin VIII.56",
-    "SN 37.32",
-    "Vin III.3",
+    "Pv 37",
+    "SN 21.9",
     "Vin VII.72",
-    "MN 93",
-    "Ja 280",
+    "AN 7.4",
+    "Ud 6.1",
     "Nett 37",
-    "SN 30.3",
-    "SN 40.9",
-    "Vin III.60",
+    "SN 56.29",
+    "Vin VI.1",
+    "Dhp 273-289",
     "Dhs I.9",
-    "Vin V.56",
-    "Vin I.9",
-    "Vin V.49",
-    "MN 84",
-    "MN 83",
-    "SN 12.12",
-    "AN 6.45",
+    "Cp 30",
+    "MN 103",
+    "AN 8.49",
+    "SN 22.7",
+    "SN 46.51",
+    "DN 22",
+    "Snp 3.4",
     "Paṭṭh III.1",
     "Paṭṭh III.1",
-    "Vin V.126",
+    "Ja 493",
     "Ps 1.1",
-    "MN 8",
-    "SN 45.62",
-    "Ud 8.6",
+    "SN 22.96",
+    "Tha-ap 394",
+    "Thag 21.1",
     "Ja 535",
-    "Mil 2",
-    "Dhātuk I.20",
-    "SN 3.1",
+    "Tha-ap 23",
+    "AN 3.27",
+    "Vin II.38",
     "DN 16",
     "Paṭṭh I.3",
-    "MN 54",
+    "Pv 27",
     "AN 6.58",
-    "Kv I.4",
+    "Tha-ap 314",
     "Vin VIII.38",
     "Nidd I 14",
     "Vibh I.6",
     "Nett 36",
-    "DN 13",
-    "AN 3.62",
-    "AN 10.116",
-    "Pv 11",
-    "MN 118",
+    "Tha-ap 145",
+    "Vin I.32",
+    "AN 11.16",
+    "MN 35",
+    "Vin VI.49",
     "Nidd I 1",
     "MN 85",
     "DN 30",
-    "Kv I.14",
+    "SN 45.40",
     "Vibh I.4",
     "Ud 4.6"
    ]
   },
   "Ce": {
-   "frame_units": 5938,
-   "frame_words": 2356777,
+   "frame_units": 5999,
+   "frame_words": 2528532,
    "units": [
     "Ps 1.2",
-    "SN 22.59",
-    "AN 5.50",
-    "SN 3.1",
-    "Vin I.15",
-    "Vin VII.38",
-    "Paṭṭh VI.8",
-    "Kv I.11",
-    "Yam II.3",
-    "Nett 15",
-    "AN 5.99",
-    "Ps 1.1",
-    "Dhs I.9",
-    "Kv I.44",
-    "Vin IV.119",
-    "AN 4.70",
+    "Nett 37",
+    "Peṭ 17.8",
+    "Ps 1.4",
+    "Vin V.70",
+    "AN 6.86",
+    "Kv I.16",
+    "Vin IV.66",
+    "Vin VII.72",
+    "Ja 372",
+    "SN 22.57",
+    "Nidd II 5",
+    "Yam II.1",
+    "AN 5.47",
+    "Dhātuk I.2",
     "Yam II.5",
-    "Vin VIII.46",
-    "SN 12.33",
-    "AN 7.67",
+    "Nidd II 8",
+    "Paṭṭh III.1",
+    "Nidd I 13",
+    "SN 12.32",
     "Yam I.7",
-    "AN 10.96",
+    "Vin VII.55",
     "Paṭṭh V.1",
-    "Vin VI.93",
-    "Vin I.7",
-    "MN 104",
-    "AN 7.49",
-    "Vin VII.53",
+    "Vin VIII.6",
+    "AN 3.38",
+    "Vin III.87",
+    "Ps 2.6",
+    "AN 6.34",
     "Paṭṭh I.3",
-    "Paṭṭh I.3",
-    "MN 133",
-    "Vin VI.83",
-    "Ps 1.5",
-    "DN 34",
-    "Dhātuk I.23",
-    "DN 22",
-    "Vin VI.1",
-    "Vin I.4",
-    "Cp 25",
-    "Vibh I.1",
-    "Dhs I.11",
+    "Tha-ap 178",
+    "SN 4.25",
+    "SN 17.25",
+    "Vin III.59",
+    "Paṭṭh IV.1",
+    "Vin VI.29",
+    "MN 28",
+    "SN 12.17",
+    "DN 27",
+    "Bv 15",
+    "Vin VIII.56",
+    "Peṭ 17.1",
+    "Kv I.1",
     "Paṭṭh II.1",
     "Paṭṭh II.1",
-    "Dhs I.3",
-    "Dhātuk I.6",
-    "Ja 498",
-    "Thig 5.1",
-    "Kv I.17",
-    "MN 22",
-    "MN 17",
-    "Vin VI.79",
-    "Vin VI.51",
-    "SN 10.7",
-    "MN 35",
-    "Vibh I.17",
-    "DN 14",
-    "Vin V.100",
-    "AN 3.73",
-    "Dhs I.7",
-    "Ja 524"
+    "MN 152",
+    "Vin VII.7",
+    "SN 46.52",
+    "SN 22.154",
+    "Kv I.77",
+    "Kv I.6",
+    "Ps 1.3",
+    "MN 99",
+    "MN 101",
+    "DN 33",
+    "Vin II.98",
+    "DN 12",
+    "Yam I.6",
+    "Ja 542",
+    "Nidd I 14",
+    "AN 10.28"
    ]
   },
   "Ke": {
-   "frame_units": 5714,
-   "frame_words": 2167024,
+   "frame_units": 5736,
+   "frame_words": 2174058,
    "units": [
     "Vin V.56",
     "Vin II.27",
     "MN 60",
-    "MN 121",
+    "SN 36.31",
     "Vibh I.16",
     "Ps 1.1",
     "Ps 1.2",
-    "SN 45.30",
+    "Vin III.30",
     "Nidd I 9",
     "Ps 1.5",
     "Yam I.7",
-    "AN 3.88",
-    "Bv 25",
-    "SN 55.2",
-    "Vin VI.15",
-    "Kv I.76",
-    "Ps 3.10",
-    "DN 33",
-    "Nidd II 22",
-    "SN 56.52",
-    "MN 109",
-    "Nidd I 8",
+    "Iti 74",
+    "Kv I.25",
+    "Tha-ap 546",
+    "Ud 5.5",
+    "Nidd II 18",
+    "SN 40.10",
+    "AN 4.77",
+    "AN 4.204",
+    "MN 62",
+    "SN 22.137",
+    "Ud 8.7",
     "Vibh I.6",
-    "Bv 2",
-    "SN 47.10",
-    "MN 84",
-    "AN 3.29",
-    "Vin VIII.32",
-    "MN 14",
-    "Dhp 129-145",
-    "AN 4.196",
-    "Vin IV.99",
-    "MN 101",
-    "AN 6.69",
-    "Snp 3.10",
-    "AN 7.55",
+    "DN 13",
+    "SN 16.8",
+    "AN 11.13",
+    "Ja 505",
+    "SN 44.7",
+    "AN 5.3",
+    "MN 100",
+    "AN 7.70",
+    "MN 91",
+    "Vin VI.93",
+    "Yam I.3",
+    "Kv I.17",
+    "Vin VIII.19",
     "Paṭṭh I.3",
     "Paṭṭh I.3",
-    "Vin VIII.23",
+    "DN 22",
     "Kv I.6",
     "Yam II.3",
-    "AN 6.47",
+    "Vin I.2",
     "Vin VIII.56",
-    "Vin II.48",
+    "Vin IV.130",
     "DN 16",
-    "AN 4.50",
-    "Vin III.14",
-    "Yam II.1",
-    "Vin V.74",
-    "Vibh I.11",
+    "Vin VIII.55",
+    "Ja 540",
+    "Iti 101",
+    "AN 4.172",
+    "Nidd I 3",
     "Vibh I.17",
-    "Vin V.66",
+    "Ja 523",
     "MN 92",
-    "Ja 464",
-    "SN 3.4",
-    "Vin IV.67",
-    "AN 3.67",
+    "SN 55.41",
+    "DN 9",
+    "Ud 3.3",
+    "Vibh I.5",
     "Yam II.5",
     "Vin V.122",
     "MN 76"
    ]
   },
   "Ms": {
-   "frame_units": 6201,
-   "frame_words": 2379214,
+   "frame_units": 6247,
+   "frame_words": 2599342,
    "units": [
     "Vin I.33",
-    "Nidd I 15",
-    "MN 26",
-    "Vin V.124",
+    "SN 22.59",
+    "Nidd I 7",
+    "SN 3.19",
     "Dhātuk I.2",
-    "Vin V.49",
-    "MN 8",
-    "AN 10.21",
-    "MN 7",
-    "Nett 21",
-    "MN 126",
-    "Dhs I.3",
-    "Nett 12",
-    "SN 42.12",
-    "Ps 1.1",
+    "Ps 2.2",
+    "Vin VIII.56",
+    "Vin V.47",
+    "Tha-ap 490",
+    "Tha-ap 540",
+    "AN 5.178",
+    "MN 122",
+    "Nidd I 16",
+    "DN 5",
+    "AN 3.141",
     "Paṭṭh III.1",
-    "Mil 7.1",
-    "Vin V.91",
-    "AN 6.62",
-    "AN 7.95",
-    "SN 12.24",
-    "MN 138",
-    "Ps 2.1",
-    "Ps 2.10",
-    "Mil 2",
-    "Mil 3.3.7",
-    "Vin VII.36",
-    "Ja 540",
+    "SN 15.3",
+    "DN 2",
+    "AN 9.4",
+    "Vin VII.70",
+    "DN 26",
+    "MN 35",
+    "Paṭṭh I.3",
+    "Paṭṭh I.3",
+    "DN 29",
+    "MN 47",
+    "Ja 545",
+    "DN 1",
+    "Nidd II 8",
     "Yam I.7",
-    "MN 36",
+    "Peṭ 17.8",
     "Paṭṭh II.1",
     "Paṭṭh II.1",
     "Vibh I.1",
     "Vibh I.17",
-    "Nidd II 14",
+    "Nett 37",
     "Paṭṭh IV.1",
-    "Nidd II 7",
-    "Snp 2.9",
+    "Kv I.12",
+    "Yam II.3",
     "Paṭṭh V.1",
-    "Pv 10",
-    "DN 34",
-    "Tha-ap 536",
+    "Mil 6.3.2",
+    "AN 4.2",
     "Yam II.5",
-    "Ja 547",
-    "Dhs I.5",
-    "MN 131",
-    "AN 5.156",
-    "Tha-ap 112",
-    "AN 4.197",
-    "SN 55.5",
-    "MN 133",
-    "Paṭṭh V.2",
-    "Snp 3.5",
-    "Vin II.66",
-    "Ja 448",
-    "Ps 1.3",
-    "Tha-ap 411",
-    "SN 12.33",
-    "Nidd I 9",
-    "MN 139"
+    "Vin I.39",
+    "AN 10.99",
+    "SN 22.5",
+    "AN 5.78",
+    "Yam I.5",
+    "Vibh I.16",
+    "MN 135",
+    "Vin I.13",
+    "Peṭ 17.1",
+    "SN 56.46",
+    "Mil 7.8.4",
+    "AN 10.106",
+    "Iti 84",
+    "MN 10",
+    "SN 12.70",
+    "Tha-ap 457",
+    "Mil 5.1.1"
    ]
   }
  }
