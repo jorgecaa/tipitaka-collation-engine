@@ -678,6 +678,61 @@ def _kind(nota: dict, s: str) -> str:
 
 
 _EDITION = {'Ce': 'bjt', 'Ee': 'pts', 'Se': 'se', 'Ke': 'ke'}
+#: **The Mahāsaṅgīti's claims are checked in its text** (Jorge, 2026-12-11: «1»). Its text is
+#: in `co.texts` (`ms`), but it was not in `_EDITION`: no literal check ran for it, and its
+#: score was its class's mean, with «no aplica: lo declara el aparato de la edición». On the
+#: 2026-12-11 record, 1,715 Ms claims fell below the threshold that way (1,199 additions at
+#: 0.92, 516 omissions at 0.81), and its 5,982 readings in the XML entered at 0.931 unchecked.
+MS_CHECKED = True
+if MS_CHECKED:
+    _EDITION['Ms'] = 'ms'
+#: **…but its section headings are not text** (Jorge, 2026-12-11: «1»). Checked, the
+#: Mahāsaṅgīti's headings and closings, which its text carries (`ms.segments(…, con_rotulos=True)`),
+#: passed as additions: Dhs I.11, «abyākatā» → «abyākatā vedanāttika», 20 of the 26 Ms claims
+#: that entered. As `MS_TITLES` (2026-10-15) says, they are editorial labels. An Ms claim whose
+#: words beyond the lemma are exactly one to three consecutive heading segments of its file is
+#: set aside, with `MS_HEADING` as its reason.
+MS_HEADINGS_OUT = True
+MS_HEADING = 'rótulo de sección del Mahāsaṅgīti, no texto'
+
+
+@functools.lru_cache(maxsize=512)
+def _ms_headings(sc: str) -> tuple:
+    """The heading and closing segments of a Mahāsaṅgīti file, in order, in contiguous letters:
+    those its text carries only with `con_rotulos`."""
+    from foureditions.sources import ms as _ms
+    try:
+        body = {k for k, _ in _ms.segments(sc)}
+        allx = _ms.segments(sc, con_rotulos=True)
+    except _ms.MSError:
+        return ()
+    return tuple(''.join(letters(x.split())) for k, x in allx if k not in body)
+
+
+def _ms_heading_runs(sc: str) -> frozenset:
+    h = [x for x in _ms_headings(sc) if x]
+    return frozenset(''.join(h[i:i + n]) for n in (1, 2, 3) for i in range(len(h) - n + 1))
+
+
+def _set_aside_ms_headings(notes: list, excluded: dict, counts: dict):
+    """Set aside the Ms claims that add only a heading of the Mahāsaṅgīti (`MS_HEADINGS_OUT`)."""
+    def files(note):
+        a = (note.get('direcciones') or {}).get('Ms') or {}
+        return {str(p[0]).split(':')[0] for p in (a.get('start'), a.get('end')) if p}
+    every = set().union(*(files(n) for n in notes)) if notes else set()
+    for note in notes:
+        t = (note.get('testigos') or {}).get('Ms')
+        if t is None or (note['_k'], 'Ms') in excluded:
+            continue
+        L_, R_ = note['lema'].split(), (t.get('lectura') or '').split()
+        if len(R_) <= len(L_):
+            continue
+        added = ''.join(letters(R_[len(L_):]))
+        if added and any(added in _ms_heading_runs(f) for f in (files(note) or every)):
+            excluded[(note['_k'], 'Ms')] = (MS_HEADING, '', (note.get('puntajes') or {}).get('Ms'),
+                                            _form(note['lema'], t.get('lectura') or ''))
+            k = f"calidad|{_kind(note, 'Ms')}|{MS_HEADING}"
+            counts[k] = counts.get(k, 0) + 1
 
 
 _INDICES = {}
@@ -1800,6 +1855,8 @@ def aparato(uid: str, review: bool = None) -> dict:
                 if got and str(got[0]).startswith('puntaje ') and _by_page(uid, note, s):
                     del excluded[(note['_k'], s)]
                     counts[PRINTED] = counts.get(PRINTED, 0) + 1
+    if MS_CHECKED and MS_HEADINGS_OUT:
+        _set_aside_ms_headings(record['notas'], excluded, counts)
 
     # **Truth verification** (second `--todos` pass): set aside claims not rated
     # VERDAD by `verifica.py` in first-pass XML, retaining their reasons.
