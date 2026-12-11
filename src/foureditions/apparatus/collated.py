@@ -2155,6 +2155,21 @@ def aparato(uid: str, review: bool = None) -> dict:
                 disputed.pop((key, s_), None)
                 counts[f'errores DoP {s_}|afirmaciones apartadas'] = \
                     counts.get(f'errores DoP {s_}|afirmaciones apartadas', 0) + 1
+    # **A reading set aside only by an editorial rule is a reading like any other** (Jorge,
+    # 2026-12-11: «que sean lecturas como cualquier otra, solo indicar si son unreliables en el
+    # tag. es la única limitación»): one the rules above set aside for its kind (spelling, juncture,
+    # elision, abbreviation, structure, the DoP's lists), with its score at the threshold or none,
+    # comes back to the note and goes through verification like the rest. The score, the
+    # verification and the alphabet still set aside; what they set aside goes in as `unreliable`.
+    if CRITERION_AS_READINGS:
+        for k_, x in list(excluded.items()):
+            why_ = x[0] if isinstance(x, tuple) and x and isinstance(x[0], str) else ''
+            q_ = x[2] if isinstance(x, tuple) and len(x) > 2 else None
+            if why_.startswith(CRITERION_REASONS) and (q_ is None or q_ >= THRESHOLD):
+                del excluded[k_]
+                (grafia.get(k_[0]) or {}).pop(k_[1], None)
+                counts['apartadas por criterio que vuelven a ser lecturas|afirmaciones'] = \
+                    counts.get('apartadas por criterio que vuelven a ser lecturas|afirmaciones', 0) + 1
     # **Split variant** (Jorge, 2026-11-22: «apartar ambas»; PLAN-consulta-informe, phase 5):
     # the collation splits one variant of a witness in two entries, a reading on a word that is
     # the word plus something (`pānena] Sᵉ pānenapi`) and an omission of the next word (`ca]
@@ -2899,6 +2914,27 @@ PART_TITLE = 'heading'
 #: against a title is annotated (`REVISION.md`)
 TITULO = 'título o colofón de la VRI: solo se anota un título contra otro título'
 APART_TITLES = True      # switch permits generation under previous behavior
+#: see `aparato`: readings set aside only by an editorial rule are readings (2026-12-11)
+CRITERION_AS_READINGS = True
+TITLES_AS_READINGS = True
+CRITERION_REASONS = ('grafía', 'variante de vocal', 'diferencia de forma', 'unión o división',
+                     'sandhi de elisión', 'abreviación del testigo', 'diferencia estructural',
+                     'forma errónea')
+
+#: **Every reading goes into the XML** (Jorge, 2026-12-11: «es por transparencia, todas deben ir,
+#: todas llevan su referencia para encontrar su scan»). A note whose every edition reading was set
+#: aside —by the reviewer, the score, the routes, or the title rule— is no longer dropped: it is
+#: written with no reading of its own and an empty text, and `unknown` puts each set-aside reading
+#: in it as `<rdg … unreliable="true">`, as in the notes that keep some. Before (XML of
+#: 2026-12-11): 82,647 notes dropped whole and 13,798 on a title. A note that only repeated the
+#: VRI's own apparatus, with no edition set aside, is still not written. Such a note keeps no inner
+#: note: those stand alone, as when the outer note was dropped. `False`: as before.
+ALL_READINGS = True
+
+
+def set_aside_editions(note: dict) -> list:
+    """The editions (not the VRI's apparatus) whose reading the note set aside (`apartan`)."""
+    return [s for s in (note.get('apartan') or {}) if not _of_the_vri(s)]
 
 # **Crossed pairs** (Jorge, 2026-10-11: "set them aside"; `informe.md`, §34).
 # Collation sometimes divides one variant between crossed adjacent notes for
@@ -3783,7 +3819,8 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
             where_[k_] = {}
             for x in [s_['nota'] for s_ in inside] + [nota]:
                 where_[k_].update(x.get(k_) or {})
-    return (f'<note type="collation" n="{n}"{reliability}{de}{referencia(where_, pags, mark, nikaya)}>'
+    return (f'<note type="collation" n="{n}"{reliability}{de}'
+            f'{with_six(referencia(where_, pags, mark, nikaya), nota, nikaya)}>'
             f'{escape(MS_XML_SIGLUM.sub("Mᵉ", text))}<app {where}{location}>' + ''.join(lect)
             + '</app></note>')
 
@@ -4029,6 +4066,131 @@ def referencia(nota: dict, pags: dict, mark: bool = False, nikaya: str = '') -> 
                    for k, v in facsimile_attribute(nikaya, vals.get('Ee', ''),
                                         vals.get('Ce', '')).items())
     return out
+
+
+#: **The six editions in every note, each with its page** (Jorge, 2026-12-11: «debe haber 6 en
+#: cada tag, y esas 6 deben llevar su referencia para encontrar el scan»; «si el texto no está, no
+#: puedes ponerlo. se pone, pero como ausente»). `referencia` writes the page of the editions the
+#: note cites; the others are added after them, each from the first of:
+#:   page     its page at this very note: the VRI's marks (Bᵉ, Eᵉ, Sᵉ), or the page the collation
+#:            gave it here (agreeing with the base, set aside, or silent with a page);
+#:   nearest  the page of the nearest note of the same unit that has one (only an edition the
+#:            unit collates);
+#:   unit     the page where the unit starts in that edition, from the unit table;
+#:   absent   the edition does not contain the text (the table's `…:ausente`), or no page is known.
+#: `ref-from` names each added edition with where its page came from: `Ce:nearest Ms:unit`. What
+#: reads a note's pages to verify a claim (`xml_notes`, `dop_marks`) skips those: the verification
+#: sees the pages it saw before. Eᵉ and Cᵉ take their scan key (`Ee-facs`, `Ce-facs`) as always.
+#: Mᵉ has no printed scan: its reference is its SuttaCentral segment, or the sutta's id. `False`:
+#: as before.
+SIX_REFERENCES = True
+SIX = ('Be', 'Ce', 'Ee', 'Ke', 'Ms', 'Se')
+_TABLE_KEY = {'Ee': 'pts', 'Se': 'se', 'Ke': 'ke', 'Ce': 'bjt', 'Ms': 'sc'}
+_ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7}
+
+
+def table_reference(u: dict, e: str) -> str:
+    """Where unit `u` starts in edition `e`, as the note writes that edition's page (`1.136`, a
+    SuttaCentral id for Mᵉ); `absent` when the table says the edition lacks it; '' unknown."""
+    key = _TABLE_KEY[e]
+    if f'{key}:ausente' in (u.get('flags') or []):
+        return 'absent'
+    x = u.get(key) or {}
+    if e == 'Ms':
+        return x.get('id') or ''
+    if e == 'Ce':
+        return bjt_page(f"{x.get('file')}:{x.get('page')}") if x.get('file') and x.get('page') else ''
+    ref = x.get('ref') or ''
+    if e == 'Ke':
+        m = re.search(r'\(Kh\)\s*(\d+)\s+(\d+)', ref)
+        return f'{int(m.group(1))}.{int(m.group(2))}' if m else ''
+    m = re.search(r'\b([ivxIVX]+)\s+(\d+)', ref)
+    if m and m.group(1).lower() in _ROMAN:
+        return f'{_ROMAN[m.group(1).lower()]}.{int(m.group(2))}'
+    m = re.search(r'\b(\d+)\b', ref) if e == 'Ee' else None
+    return f'0.{int(m.group(1))}' if m else ''
+
+
+def own_references(note: dict, pags: dict, nikaya: str) -> dict:
+    """The page each edition has at this note itself (`SIX_REFERENCES`: «page»)."""
+    out = {}
+    for e, mark_ in (('Be', 'V'), ('Ee', 'P'), ('Se', 'T')):
+        if e == 'Ee' and nikaya in EE_FROM_COLLATION:
+            continue
+        v = _vp(pags.get(mark_) or '')
+        if v:
+            out[e] = v
+    pages = {}
+    for s, x in (note.get('apartan') or {}).items():
+        d = (x or {}).get('direccion') or {}
+        if d.get('start') and not _of_the_vri(s):
+            pages[s] = d['start'][0]
+    for key in ('paginas_concuerda', 'paginas'):
+        pages.update({s: v for s, v in (note.get(key) or {}).items() if v and not _of_the_vri(s)})
+    if pages:
+        fake = {'testigos': {s: {'lectura': '-'} for s in pages}, 'paginas': pages, 'citas': {}}
+        got = dict(re.findall(r' (\w+)="([^"]*)"', referencia(fake, pags, False, nikaya)))
+        for e in ('Ce', 'Ke', 'Ms', 'Ee'):
+            if got.get(e) and e not in out:
+                out[e] = got[e]
+    return out
+
+
+def six_references(u: dict, ap: dict, notes: list, mapa: dict, flow: list, nikaya: str) -> dict:
+    """`{note key: ({edition: page}, {edition: where from})}` of a unit's notes
+    (`SIX_REFERENCES`)."""
+    import bisect
+    collated_here = {sigla(s).split('-')[0] for s in ap['acta'].get('cotejados') or []}
+    own = []
+    for note in notes:
+        k = mapa.get(note['posicion'] - 1)
+        if k is not None:
+            own.append((note['posicion'], note['_k'], own_references(note, flow[k][3], nikaya)))
+    by_ed = {}
+    for pos, _, refs in own:
+        for e, v in refs.items():
+            by_ed.setdefault(e, []).append((pos, v))
+    for e in by_ed:
+        by_ed[e].sort(key=lambda x: x[0])
+    table = {e: table_reference(u, e) for e in SIX if e != 'Be'}
+    out = {}
+    for pos, key, refs in own:
+        vals, src = dict(refs), {}
+        for e in SIX:
+            if e in vals:
+                continue
+            got = None
+            if e in collated_here and e in by_ed:
+                xs = by_ed[e]
+                i = bisect.bisect_left([x[0] for x in xs], pos)
+                cand = [xs[j] for j in (i - 1, i) if 0 <= j < len(xs)]
+                if cand:
+                    got = min(cand, key=lambda x: abs(x[0] - pos))[1]
+            if got:
+                vals[e], src[e] = got, 'nearest'
+            elif table.get(e) and table[e] != 'absent':
+                vals[e], src[e] = table[e], 'unit'
+            else:
+                vals[e], src[e] = 'absent', 'absent'
+        out[key] = (vals, src)
+    return out
+
+
+def with_six(refs: str, nota: dict, nikaya: str) -> str:
+    """`referencia`'s attributes with the editions it did not write (`SIX_REFERENCES`)."""
+    six = nota.get('_seis')
+    if not SIX_REFERENCES or not six:
+        return refs
+    vals, src = six
+    have = set(re.findall(r' (\w+)="', refs))
+    added = {e: vals[e] for e in SIX if e not in have and vals.get(e)}
+    if not added:
+        return refs
+    out = refs + ''.join(f' {e}={quoteattr(v)}' for e, v in added.items())
+    facs = facsimile_attribute(nikaya, added.get('Ee', '') if added.get('Ee') != 'absent' else '',
+                               added.get('Ce', '') if added.get('Ce') != 'absent' else '')
+    out += ''.join(f' {k}={quoteattr(v)}' for k, v in facs.items() if f' {k}="' not in refs)
+    return out + ' ref-from="' + ' '.join(f'{e}:{src.get(e, "page")}' for e in added) + '"'
 
 
 def sc_by_paragraph(u: dict) -> str:
@@ -4433,6 +4595,13 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
             continue
         start = mapa[0]
         desde = start + 1
+        # the first word's FINAL fragment: `place` maps word 0 to its first one (the unit
+        # starts there), but a note follows the whole word (`<hi>Hetupaccayo</hi>ti`,
+        # Paṭṭh I.2, 2026-12-11: a note on it fell before `ti` and failed `verifica`)
+        end0 = start
+        while raw and end0 + 1 < len(flow) and flow[end0 + 1][1] != flow[end0][1] \
+                and _LABELS_ONLY.fullmatch(raw[flow[end0][2]:flow[end0 + 1][1]] or ''):
+            end0 += 1
         if state != 'collated':
             if quarantine and not OVERLAPPED_QUARANTINE_HEADER:
                 quarantined.append((len(insertions), flow[start][1], u['id']))
@@ -4442,12 +4611,17 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
             continue
         collated_spans.append((flow[start][1], flow[max(mapa.values())][2]))
         notes = sorted(ap['acta']['notas'], key=_note_order)
+        six = six_references(u, ap, notes, mapa, flow, nikaya) if SIX_REFERENCES else {}
+        if six:
+            notes = [{**x, '_seis': six[x['_k']]} if x['_k'] in six else x for x in notes]
         inside = {}         # (position, lemma) of outer note → inner notes
         cabecera = len(insertions)
         insertions.append(None)
         placed = 0
         for note in notes:
             k = mapa.get(note['posicion'] - 1)
+            if note['posicion'] == 1:
+                k = end0
             if k is None:
                 report['notas sin palabra en el XML'] = \
                     report.get('notas sin palabra en el XML', 0) + 1
@@ -4483,6 +4657,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
             # Lemma falls in a VRI heading or colophon, not body text.
             # Include only heading-against-heading claims, marked accordingly.
             parte_de_que = ''
+            only_unreliable = False
             de_cierre = APART_TITLES and closing_ordinal(raw, flow[k][2],
                                                            note['lema'])
             if APART_TITLES and (de_cierre or _in_title(raw, flow[k][2])):
@@ -4500,7 +4675,12 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     tit = None
                     report['títulos|lema que empieza en el cuerpo y acaba en un título'] = \
                         report.get('títulos|lema que empieza en el cuerpo y acaba en un título', 0) + 1
-                pe, rest = None, (tit[0] if tit else None)
+                if TITLES_AS_READINGS:
+                    # a reading on a title is a reading like any other (2026-12-11): the note
+                    # keeps every witness as composed, and says where it falls (`part`)
+                    tit, parte_de_que = None, PART_TITLE
+                else:
+                    pe, rest = None, (tit[0] if tit else None)
                 if tit:
                     kept = {s: note['testigos'][s] for s in tit[1] if s in note['testigos']}
                     # what the other witnesses had there is kept with the reason it is not
@@ -4523,6 +4703,10 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                                     'título contra cuerpo)', before - remaining)):
                     report.setdefault('titulos', {})[key_] = \
                         report.setdefault('titulos', {}).get(key_, 0) + n_
+                if rest is None and ALL_READINGS and set_aside_editions(note):
+                    rest, only_unreliable = '', True
+                    report['notas sobre un título, solo con lecturas no fiables'] = \
+                        report.get('notas sobre un título, solo con lecturas no fiables', 0) + 1
                 if rest is None:
                     report['notas sobre un título que no entran'] = \
                         report.get('notas sobre un título que no entran', 0) + 1
@@ -4534,6 +4718,10 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
             # reviewer contradictions for this note, including original locations
             class_rows = _rows_of(note, k)
             report.setdefault('apartadas', []).extend(class_rows)
+            if pe is None and rest is None and ALL_READINGS and set_aside_editions(note):
+                rest, only_unreliable = '', True
+                report['notas solo con lecturas no fiables'] = \
+                    report.get('notas solo con lecturas no fiables', 0) + 1
             if pe is None and rest is None:
                 # either duplicated VRI note or entirely excluded by the reviewer
                 reason = 'apartadas enteras por el revisor' \
@@ -4572,7 +4760,8 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                         # of it at the note (`apparatus/unknown.py`)
                         'cotejados': list(ap['acta'].get('cotejados') or []),
                         'revisor': note.get('revisor') or {}}
-            if rest is not None and note.get('dentro_de') and not parte_de_que:
+            if rest is not None and note.get('dentro_de') and not parte_de_que \
+                    and not only_unreliable:
                 # belongs within the following outer note (ending later or at the same
                 # word): retain until that note is reached
                 excluded_ = note['dentro_de']
@@ -4589,7 +4778,8 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                         x['nota'] = placed
                 c, _, end, pags = flow[k]
                 ki = mapa.get(note['posicion'] - len(note['lema'].split()))
-                unchosen = inside.pop((note['posicion'], note['lema']), [])
+                unchosen = [] if only_unreliable else \
+                    inside.pop((note['posicion'], note['lema']), [])
                 for s_ in unchosen:
                     for x in s_['mias']:
                         if x['estado'] == 'se queda' and not x['pe']:

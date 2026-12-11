@@ -218,7 +218,8 @@ def population_of(name: str, raw: str) -> list:
             if attribute.get('status') == 'collated':
                 unit = html.unescape(attribute.get('unit', ''))
             continue
-        text = lemmas.get(m.start(), '') + html.unescape(m.group(3))
+        # what follows `‖` is what `unknown` shows of the readings it does not cite: not a claim
+        text = lemmas.get(m.start(), '') + html.unescape(re.split(r' ?‖', m.group(3), 1)[0])
         # the WHOLE reading of each `<rdg>`: the note's text carries the
         # elided one for the viewer, and the check compares the whole one. The `<rdg>`
         # keeps it with the attribute's siglum (`Ce`, `Ee-vl`), not the text's
@@ -231,6 +232,8 @@ def population_of(name: str, raw: str) -> list:
         completas, direcciones = {}, {}
         for r_ in re.finditer(r'<rdg ([^>]*)/>', m.group(0)):
             a_ = _attributes(r_.group(1))
+            if a_.get('unreliable') == 'true' or 'set-aside' in a_:
+                continue        # set aside (`unknown`): not a reading the note cites
             if a_.get('reading') is not None:
                 completas.setdefault(html.unescape(a_.get('wit') or ''),
                                      html.unescape(a_['reading']))
@@ -263,8 +266,10 @@ def population_of(name: str, raw: str) -> list:
                                    or completas.get(siglum_)
                                    or (completas.get(ed + ('-vl' if vl else ''))
                                        if _kind(clause, vl) == 'lectura' else None),
+                        # without the pages `collated.SIX_REFERENCES` adds (`ref-from`): the
+                        # verification reads the pages it read before
                         'referencias': {k: attribute[k] for k in ('Be', 'Ce', 'Ee', 'Se', 'Ms', 'Ke')
-                                        if k in attribute},
+                                        if k in attribute and k not in added_refs(attribute)},
                         'direccion': (direcciones.get(siglum_.split(' ᵛ·ˡ·')[0])
                                       or direcciones.get(siglum_)
                                       or direcciones.get(ed + ('-vl' if vl else '')) or {}),
@@ -279,6 +284,11 @@ def population_of(name: str, raw: str) -> list:
                     'texto': ((' '.join(ws) if len(ws) == 2 else f'{ws[0]} … {ws[-1]}')
                               + '] ' if len(ws) >= 2 else '') + clause})
     return out
+
+
+def added_refs(attribute: dict) -> set:
+    """The editions whose page `collated.SIX_REFERENCES` added to a note (`ref-from`)."""
+    return {x.split(':', 1)[0] for x in (attribute.get('ref-from') or '').split()}
 
 
 # ─────────────────────────────────────────────── the witness's page

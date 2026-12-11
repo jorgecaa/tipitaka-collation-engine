@@ -60,10 +60,18 @@ def lemma_key(lemma: str) -> str:
     return co.canonical_sandhi(html.unescape(lemma))
 
 
+def _prefix_hashes(strings: set) -> set:
+    """The hashes of every proper prefix of `strings`. Only whether a run of words can still grow
+    into one of them is asked: a collision lengthens the run, never changes a count (that asks
+    `in strings`, exactly). The prefixes themselves took ~39 GB once the Mahāsaṅgīti's unreliable
+    readings (up to 95,648 characters) were in the XML (2026-12-11)."""
+    return {hash(r[:i]) for r in strings for i in range(1, len(r))}
+
+
 def concord_counts(siglum: str, keys: set) -> dict:
     if siglum not in EDITIONS and siglum not in BASE:
         raise ValueError(f'unknown siglum {siglum}')
-    prefixes = {r[:i] for r in keys for i in range(1, len(r))}
+    prefixes = _prefix_hashes(keys)
     out = collections.Counter()
     with _safe_child(FOLDER, f'{siglum}.txt').open(encoding='utf-8') as fh:
         for line in fh:
@@ -75,7 +83,8 @@ def concord_counts(siglum: str, keys: set) -> dict:
                 while True:
                     if acc in keys:
                         out[acc] += 1
-                    if acc not in prefixes and not (acc.endswith('ṃ') and acc[:-1] + 'm' in prefixes):
+                    if hash(acc) not in prefixes and not (acc.endswith('ṃ')
+                                                          and hash(acc[:-1] + 'm') in prefixes):
                         break
                     j += 1
                     if j == n:
@@ -144,7 +153,7 @@ def have_tables() -> bool:
 def span_counts(siglum: str, readings: set) -> dict:
     if siglum not in EDITIONS and siglum not in BASE:
         raise ValueError(f'unknown siglum {siglum}')
-    prefixes = {r[:i] for r in readings for i in range(1, len(r))}
+    prefixes = _prefix_hashes(readings)
     out = collections.Counter()
     with _safe_child(FOLDER, f'{siglum}.txt').open(encoding='utf-8') as fh:
         for line in fh:
@@ -156,7 +165,7 @@ def span_counts(siglum: str, readings: set) -> dict:
                 while True:
                     if acc in readings:
                         out[acc] += 1
-                    if acc not in prefixes:
+                    if hash(acc) not in prefixes:
                         break
                     j += 1
                     if j == n:

@@ -207,7 +207,7 @@ def mark(folder: str = None, blacklist: str = None) -> dict:
                 head = dict(_ATTR.findall(nm.group(0)[:nm.group(0).index('>')]))
                 app = re.search(r'<app [^>]*>', nm.group(0))
                 p = None
-                if head.get('Ee', '').count('.') == 1:
+                if head.get('Ee', '').count('.') == 1 and 'Ee:' not in head.get('ref-from', ''):
                     v, pg = head['Ee'].split('.')
                     p = (int(v), int(pg))
                 elif app:

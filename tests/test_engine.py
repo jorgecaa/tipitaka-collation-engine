@@ -1102,7 +1102,8 @@ def test_an_omission_the_collations_check_contradicts_is_not_published():
     value = U.with_refuted('Ce:omits Ke:omits Se:omits Ee:base', entry, set_aside, told)
     assert value == 'Ce:omits-refuted Ke:omits Se:omits-refuted Ee:base'
     assert told['omisiones que la comprobación del cotejo contradice'] == 2
-    assert U.unreliable_of('Ce', 'omits-refuted', entry, '') is None
+    # since 2026-12-11 (Jorge: «todas deben ir») it goes into the note too, as an unreliable omission
+    assert U.unreliable_of('Ce', 'omits-refuted', entry, '') == {'silence': 'omits'}
     assert 'omits-refuted' in U.CAUSES and 'omits-refuted' in U.MEANS
 
 
@@ -1117,12 +1118,16 @@ def test_set_aside_readings_enter_the_note_as_unreliable():
     a = {'n': '3', 'Ee': '1.2'}
     value, rdgs = U.with_unreliable('Ms:variant Ee:variant Se:base', readings, texts, entry, a, 'SN 1.1',
                                     'bhikkhunisaṅghe')
-    assert value == 'Ms:variant Se:base'
-    assert rdgs == '<rdg wit="Ee" reading="bhikkhunīsaṅghe" unreliable="true"/>'
+    # since 2026-12-11 (Jorge: «todas deben ir») Mᵉ's goes into the note too
+    assert value == 'Se:base'
+    assert rdgs == ('<rdg wit="Ms" reading="x" unreliable="true"/>'
+                    '<rdg wit="Ee" reading="bhikkhunīsaṅghe" unreliable="true"/>')
     value, rdgs = U.with_unreliable('Ee:variant', {}, {}, entry, a, 'SN 1.1')
     assert rdgs == '<rdg wit="Ee" silence="abbreviates" unreliable="true"/>' and value == ''
     assert U.with_unreliable('Ee:omits', {}, {}, {}, a, 'SN 1.1')[1] == '<rdg wit="Ee" silence="omits" unreliable="true"/>'
-    assert U.with_unreliable('Ee:omits', {}, {}, {}, {'n': '3'}, 'Yam I.1') == ('Ee:omits', '')
+    # where Eᵉ is not measured, since 2026-12-11 its omission goes into the note too
+    assert U.with_unreliable('Ee:omits', {}, {}, {}, {'n': '3'}, 'Yam I.1') == \
+        ('', '<rdg wit="Ee" silence="omits" unreliable="true"/>')
     assert U.with_unreliable('Ee:variant', {}, {}, {}, a, 'SN 1.1') == ('Ee:variant', '')
     assert U.cited_of('<app lemma="x"><rdg wit="Ee" reading="y" unreliable="true"/></app>') == {}
 
@@ -1149,7 +1154,7 @@ def test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable(monkeypatch):
     stays on the card and Cᵉ goes on."""
     from foureditions.apparatus import unknown as U
     from foureditions.sources import raw_map
-    assert U.UNRELIABLE == ('Ee', 'Ce', 'Se', 'Ke')
+    assert U.UNRELIABLE == ('Ee', 'Ce', 'Se', 'Ke', 'Ms')     # Mᵉ since 2026-12-11
     monkeypatch.setattr(raw_map, 'raw_span', lambda siglum, start, end: None)
     where = {'start': ['ap-dhs:26', 101], 'end': ['ap-dhs:26', 101], 'check': 'literal'}
     entry = {'apartan': {'Ce': {'que': {'lectura': 'avyāpādo'}, 'por': 'grafía: vya/bya',
@@ -1161,6 +1166,9 @@ def test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable(monkeypatch):
     value, rdgs = U.with_unreliable('Ce:variant Ee:variant', {}, texts, entry, {'n': '3'}, 'Dhs I.2',
                                     'abyāpādo', facs='pts:Dhs:0:26')
     assert value == ''
+    # no `set-aside` since 2026-12-11 («el atributo set-aside está en contra de la política de
+    # transparencia»): a rule's reading is a reading again (`collated.CRITERION_AS_READINGS`), so
+    # what reaches this module is unreliable
     assert rdgs == ('<rdg wit="Ce" reading="avyāpādo" at="ap-dhs:26#101" at-check="literal" '
                     'unreliable="true"/>'
                     '<rdg wit="Ee" reading="avyāpādo" facs="pts:Dhs:0:26" unreliable="true"/>')
@@ -1170,7 +1178,9 @@ def test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable(monkeypatch):
     entry = {'apartan': {'Ce': {'que': {'lectura': 'avyāpādo'}, 'por': 'puntaje 0.40, bajo el umbral 0.93'}}}
     value, rdgs = U.with_unreliable('Ce:variant Ee:variant', {}, texts, entry, {'n': '1'}, 'Yam I.1',
                                     'abyāpādo')
-    assert value == 'Ee:variant' and rdgs == '<rdg wit="Ce" reading="avyāpādo" unreliable="true"/>'
+    # where Eᵉ is not measured, since 2026-12-11 Eᵉ goes into the note too
+    assert value == '' and rdgs == ('<rdg wit="Ce" reading="avyāpādo" unreliable="true"/>'
+                                    '<rdg wit="Ee" reading="avyāpādo" unreliable="true"/>')
 
 
 def test_the_page_of_ce_is_read_in_the_file_the_collation_cites():
@@ -1274,3 +1284,20 @@ def test_the_confirmations_keep_the_rows_of_the_other_editions(tmp_path, monkeyp
     assert not collated._by_page('Dhs I.2', {**note, '_k': 9}, 'Ce')      # the page did not bear it out
     assert not collated._by_page('Dhs I.2', {**note, 'testigos': {'Ce': {'lectura': 'otra'}}}, 'Ce')
     collated.confirmed_by_page.cache_clear()
+
+
+def test_readings_not_cited_are_shown_after_the_mark():
+    """Jorge, 2026-12-11: «de qué sirve mostrar todo si escondes su contenido?». The readings
+    `unknown` puts in the note are also in its visible text, after `‖`, bare («la lectura va a
+    secas, sin ningún comentario»); `xml_notes` reads only the text before the mark, so they are not claims."""
+    from foureditions.apparatus import unknown as U
+    rdgs = ('<rdg wit="Se" reading="apaharite" set-aside="spelling"/>'
+            '<rdg wit="Ce" silence="omits" unreliable="true"/>'
+            '<rdg wit="Ee" silence="omits" facs="pts:MN:I:4" unreliable="true"/>')
+    assert U.visible_of(rdgs) == 'Sᵉ apaharite; Cᵉ Eᵉ omits'
+    rest = 'Kᵉ apaharite<app lemma="appaharite">' + rdgs + '</app></note>'
+    once = U.with_visible(rest, rdgs)
+    assert once.startswith('Kᵉ apaharite ‖ Sᵉ apaharite; Cᵉ Eᵉ omits<app')
+    assert U.with_visible(once, rdgs) == once
+    assert U.with_visible('<app lemma="x">' + rdgs + '</app>', rdgs).startswith('‖ Sᵉ')
+    assert U._bare(once) == U._bare(rest)

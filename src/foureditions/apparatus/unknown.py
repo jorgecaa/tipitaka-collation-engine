@@ -69,10 +69,48 @@ _RDG = re.compile(r'<rdg ([^>]*)/>')
 #: word address the collation checked for its reading (`address_of`). Unlike Eᵉ and Cᵉ, no page
 #: check has read them afterwards. Measured in memory over the XML of that day: 5,281 of Sᵉ
 #: (3,042 readings, 2,239 silences; 2,303 with an address) and 5,052 of Kᵉ (2,924, 2,128; 2,106).
-UNRELIABLE = ('Ee', 'Ce', 'Se', 'Ke')
+#: **Every set-aside reading, of every edition** (Jorge, 2026-12-11: «es por transparencia, todas
+#: deben ir, todas llevan su referencia para encontrar su scan»): Mᵉ too, and Eᵉ also in the books
+#: where it is not measured (`ee_validators.out_of_scope`); and not only `variant` and `omits`:
+#: an abbreviation (`abbreviates`), a text written in full (`infull`, with `full="true"`), and the
+#: omissions the card names otherwise (`omits-refuted`, `omits-checked`, `omits-heading`) go in as
+#: unreliable readings too. The spelling forms (`FORM_CAUSES`) keep going in `unknown-reading`.
+#: `False` (`ALL_SET_ASIDE`): as before.
+ALL_SET_ASIDE = True
+UNRELIABLE = ('Ee', 'Ce', 'Se', 'Ke', 'Ms') if ALL_SET_ASIDE else ('Ee', 'Ce', 'Se', 'Ke')
 #: the editions whose unreliable reading cites the word address the collation checked
-ADDRESSED = ('Ce', 'Se', 'Ke')
-UNRELIABLE_RDG = re.compile(r'<rdg [^>]*\bunreliable="true"[^>]*/>')
+ADDRESSED = ('Ce', 'Se', 'Ke', 'Ms')
+VISIBLE_ALL = True
+CRITERION_MARK = False
+UNRELIABLE_RDG = re.compile(r'<rdg [^>]*\b(?:unreliable="true"|set-aside="[^"]*")[^>]*/>')
+#: **Set aside by criterion is not unreliable** (Jorge, 2026-12-11: «las que son correctas y han
+#: pasado los filtros, pero que solo han sido dejadas de lado por criterio, no pueden ser
+#: consideradas unreliable»). A reading the project leaves out of the apparatus by one of its rules
+#: (the reason's start, as `collated` writes it), with a score at the threshold or none, goes into
+#: the note as `<rdg … set-aside="KIND"/>`, without `unreliable`; one the score or the verification
+#: set aside, or under the threshold, as `unreliable="true"`. The spelling forms (`FORM_CAUSES`) go
+#: in the same way, as a reading with its address.
+CRITERION = (('grafía', 'spelling'), ('variante de vocal', 'spelling'),
+             ('diferencia de forma', 'spelling'), ('unión o división', 'division'),
+             ('sandhi de elisión', 'division'), ('título o colofón', 'heading'),
+             ('abreviación del testigo', 'abbreviation'), ('diferencia estructural', 'structure'),
+             ('forma errónea', 'dop-error'))
+_CRITERION_OF_CAUSE = {'spelling': 'spelling', 'vowel': 'spelling', 'heading': 'heading',
+                       'omits-heading': 'heading', 'abbreviates': 'abbreviation'}
+
+
+def criterion_of(entry: dict, e: str, cause: str) -> str:
+    """The rule a set-aside reading of `e` was left out by (`CRITERION`), or '' if the score or the
+    verification set it aside."""
+    from foureditions.apparatus.collated import THRESHOLD
+    q = (entry.get('puntajes') or {}).get(e)
+    if q is not None and q < THRESHOLD:
+        return ''
+    why = ((entry.get('apartan') or {}).get(e) or {}).get('por') or ''
+    for start, kind in CRITERION:
+        if why.startswith(start):
+            return kind
+    return '' if why else _CRITERION_OF_CAUSE.get(cause, '')
 _SILENCE_OF = {'om.': 'omits', 'abbr.': 'abbreviates', 'silencio': 'omits'}
 _APP = re.compile(r'<app ([^>]*)>')
 
@@ -409,8 +447,16 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = ''
 
 def unreliable_of(e: str, cause: str, entry: dict, text: str, lemma: str = '') -> dict | None:
     """The `<rdg>` attributes of an unreliable reading (`UNRELIABLE`) for a card cause, or None."""
-    if cause == 'omits':
+    if cause == 'omits' or (ALL_SET_ASIDE and cause in ('omits-refuted', 'omits-checked',
+                                                         'omits-heading')):
         return {'silence': 'omits'}
+    if ALL_SET_ASIDE and cause == 'abbreviates':
+        return {'silence': 'abbreviates'}
+    if ALL_SET_ASIDE and cause == 'infull':
+        got = unreliable_of(e, 'variant', entry, text, lemma)
+        return {**got, 'full': 'true'} if got and 'reading' in got else got
+    if ALL_SET_ASIDE and cause in FORM_CAUSES:
+        cause = 'variant'
     if cause != 'variant':
         return None
     if (text or '').strip():
@@ -453,7 +499,7 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
     if not UNRELIABLE:
         return value, ''
     attributes = ''.join(f' {k}="{v}"' for k, v in a.items())
-    fuera_ee = out_of_scope(unit, attributes)       # the books where Eᵉ is not measured: not Cᵉ's
+    fuera_ee = out_of_scope(unit, attributes) and not ALL_SET_ASIDE   # where Eᵉ is not measured
     keep, rdgs = [], []
     for part in value.split():
         e, _, cause = part.partition(':')
@@ -468,7 +514,12 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
         elif e in ADDRESSED and got.get('reading'):
             got.update(address_of(entry, e))
         inner = ' '.join(f'{k}="{html.escape(v, quote=True)}"' for k, v in got.items())
-        rdgs.append(f'<rdg wit="{e}" {inner} unreliable="true"/>')
+        # no `set-aside` since 2026-12-11 (Jorge: «el atributo set-aside está en contra de la
+        # política de transparencia»): what a rule set aside is a reading again (`collated.
+        # CRITERION_AS_READINGS`); what is still here the score or the verification set aside
+        kind = criterion_of(entry, e, cause.split('-' + LIKE)[0]) if CRITERION_MARK else ''
+        rdgs.append(f'<rdg wit="{e}" {inner} set-aside="{kind}"/>' if kind
+                    else f'<rdg wit="{e}" {inner} unreliable="true"/>')
     return ' '.join(keep), ''.join(rdgs)
 
 
@@ -669,9 +720,48 @@ def rewrite(raw: str, change, body=None) -> str:
     return ''.join(out)
 
 
+#: **What the note shows, it shows of every edition** (Jorge, 2026-12-11: «de qué sirve mostrar
+#: todo si escondes su contenido?»). The readings this module puts in the note (`unreliable`,
+#: `set-aside`) are also written in its visible text, after `VISIBLE_MARK`, the reading bare, with
+#: no comment (Jorge, 2026-12-11: «la lectura va a secas, sin ningún comentario»; why it is not
+#: cited stays in the `<rdg>`'s attributes): `‖ Sᵉ apaharite; Cᵉ omits`. What follows the mark is not a
+#: claim: `xml_notes` reads the text before it, so verification sees what it saw before.
+VISIBLE_MARK = '‖'
+_VISIBLE = re.compile(r' ?' + VISIBLE_MARK + r' [^<]*(?=<app\b)')
+_SHOWN = {'Ce': 'Cᵉ', 'Ee': 'Eᵉ', 'Se': 'Sᵉ', 'Ke': 'Kᵉ', 'Ms': 'Mᵉ', 'Be': 'Bᵉ'}
+
+
+def visible_of(rdgs: str) -> str:
+    """The visible clauses of the readings `with_unreliable` wrote, bare: editions with the same
+    reading together, in their order."""
+    from foureditions.apparatus import xml_notes
+    groups = {}
+    for r_ in _RDG.finditer(rdgs):
+        a = xml_notes._attributes(r_.group(1))
+        what = html.unescape(a.get('reading') or a.get('silence') or '')
+        if not what:
+            continue
+        if a.get('full') == 'true':
+            what += ' in full'
+        groups.setdefault(what, []).append(_SHOWN.get(a.get('wit'), a.get('wit') or ''))
+    return '; '.join(f"{' '.join(eds)} {what}" for what, eds in groups.items())
+
+
+def with_visible(rest: str, rdgs: str) -> str:
+    """`rest` (the note after its opening) with `visible_of(rdgs)` after `VISIBLE_MARK`."""
+    rest = _VISIBLE.sub('', rest)
+    shown = visible_of(rdgs)
+    i = rest.find('<app')
+    if not shown or i < 0:
+        return rest
+    text = rest[:i]
+    return text + (' ' if text else '') + f'{VISIBLE_MARK} {html.escape(shown, quote=False)}' + rest[i:]
+
+
 def _bare(raw: str) -> str:
-    """The XML without what this module adds: the card's attributes and the unreliable readings."""
-    return UNRELIABLE_RDG.sub('', _ATTRIBUTE.sub('', raw))
+    """The XML without what this module adds: the card's attributes, the unreliable readings and
+    their visible text."""
+    return UNRELIABLE_RDG.sub('', _VISIBLE.sub('', _ATTRIBUTE.sub('', raw)))
 
 
 def count_of(value: str, unknown: list, counts: collections.Counter, by_cause: collections.Counter) -> None:
@@ -705,7 +795,8 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
                 return _ATTRIBUTE.sub('', attributes)
             value, unknown, readings, rdgs = values[start]
             count_of(value, unknown, counts, by_cause)
-            counts['lecturas no fiables en la nota'] += rdgs.count('<rdg ')
+            counts['lecturas no fiables en la nota'] += rdgs.count('unreliable="true"')
+            counts['lecturas apartadas por criterio en la nota'] += rdgs.count(' set-aside="')
             counts['lecturas no fiables con página'] += rdgs.count(' facs="') + rdgs.count(' at="')
             for x in (readings.split('|') if readings else ()):
                 cause = next((p.split(':', 1)[1].split('-' + LIKE)[0] for p in value.split()
@@ -713,7 +804,7 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
                 counts['formas en la tarjeta' if cause in FORM_CAUSES else 'textos leídos en la página'] += 1
             return with_unknown(attributes, value, readings)
         def body(rest, start):
-            rest = UNRELIABLE_RDG.sub('', rest)
+            rest = UNRELIABLE_RDG.sub('', _VISIBLE.sub('', rest))
             rdgs = values[start][3] if start in values else ''
             if not rdgs:
                 return rest
@@ -721,7 +812,12 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
                 told['lecturas no fiables sin <app> donde ponerlas'] += rdgs.count('<rdg ')
                 return rest
             i = rest.index('</app>')
-            return rest[:i] + rdgs + rest[i:]
+            rest = rest[:i] + rdgs + rest[i:]
+            if VISIBLE_ALL:
+                new_ = with_visible(rest, rdgs)
+                told['notas que muestran lecturas no citadas'] += new_ != rest
+                rest = new_
+            return rest
         new = rewrite(raw, put, body)
         if _bare(new) != _bare(raw):
             raise SystemExit(f'{name}: al marcar `{ATTRIBUTE}` cambiaría algo más que el '
@@ -739,6 +835,8 @@ def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bo
            'textos leídos en la página': counts['textos leídos en la página'],
            'formas en la tarjeta': counts['formas en la tarjeta'],
            'lecturas no fiables en la nota': counts['lecturas no fiables en la nota'],
+           'lecturas apartadas por criterio en la nota':
+               counts['lecturas apartadas por criterio en la nota'],
            'lecturas no fiables con página': counts['lecturas no fiables con página'],
            'por causa': dict(by_cause.most_common())}
     out.update({k: v for k, v in told.items()})
@@ -763,7 +861,7 @@ def strip(xml_dir: str = None, write: bool = True) -> dict:
         with path.open(encoding='utf-16', newline='') as fh:
             raw = fh.read()
         new = rewrite(raw, lambda attributes, whole, start: _ATTRIBUTE.sub('', attributes),
-                      lambda rest, start: UNRELIABLE_RDG.sub('', rest))
+                      lambda rest, start: UNRELIABLE_RDG.sub('', _VISIBLE.sub('', rest)))
         if new == raw:
             continue
         counts['archivos'] += 1
@@ -884,6 +982,10 @@ def run() -> dict:
     from foureditions.apparatus import frequency
     if frequency.have_tables():
         out['concord-freq'] = frequency.mark_concord(xml_notes.XML)
+        # `freq` on the readings this module puts in the note (`unreliable`, `set-aside`): the
+        # frequency step runs before it and never saw them (Jorge, 2026-12-11: «los xml deben
+        # indicar frecuencia»). Every reading is marked anew; twice gives the same XML.
+        out['freq'] = frequency.mark(xml_notes.XML)
     return out
 
 

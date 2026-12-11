@@ -794,7 +794,11 @@ def test_lo_del_aparato_de_la_vri_va_tambien_por_su_sigla():
 def test_ninguna_nota_de_titulo_empieza_en_el_cuerpo():
     """Notes inside VRI heading paragraphs must not have written lemmas
     starting outside headings (DN 2 "pakkamiṃ makkhaligosālavādo] C¹ Kᵉ
-    pakkāmiṃ" incorrectly used a body-word reading; 2026-10-28)."""
+    pakkāmiṃ" incorrectly used a body-word reading; 2026-10-28). Since 2026-12-11 a reading on
+    a title is a reading like any other (`collated.TITLES_AS_READINGS`, Jorge: «que sean lecturas
+    como cualquier otra»): such a note goes in, and this holds only under the old rule."""
+    if col.TITLES_AS_READINGS:
+        pytest.skip('títulos como lecturas (2026-12-11): la nota que empieza en el cuerpo entra')
     import glob
     import re
     bad = []

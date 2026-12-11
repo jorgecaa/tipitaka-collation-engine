@@ -14,6 +14,14 @@ the **same** claims, so their correlation is in the figure:
   …pe…` is counted as entering when its score passes (its own routes, `pe_routes`, read marks
   in real pages).
 
+  **Today's rule** (`today`; Jorge, 2026-12-11: «sí»): a reading (class `lectura`) read
+  literally at its word address and scored at the threshold enters whatever its routes say,
+  unless `repetition.address_site` puts it in another repetition (`verify.deterministic`).
+  The books go through `ground_truth.passes` with their sheets (`ground_truth.sheets_of`), so
+  the collation addresses each reading as on real pages.  `both` keeps the 28 November filter,
+  for comparison.  What `verify.SAME_NOTE` changes (a verdict kept between rounds) is not run:
+  the bench has one round.
+
   R0 = planted alterations that print (`ground_truth.judge`); recall = R0 × valid entering /
   valid printed.  95 % intervals by a bootstrap over units.
 
@@ -22,6 +30,7 @@ occurrences, the XML's rules that set aside headings, unions and elisions (those
 fabricated as readings).
 
     python -m foureditions.research.precision.measure_final_recall [--workers 2]
+        [--units-file UNITS.json] [--out OUT.json]
 """
 from __future__ import annotations
 
@@ -46,6 +55,7 @@ def run(uid):
     from foureditions.research.precision import measure_truth as mt
     from foureditions.verification import calibration as cal
     from foureditions.verification import ground_truth as gt
+    from foureditions.verification import repetition as rep
     rows = cal.unit((uid, SEED))
     if any('error' in r for r in rows):
         return {'unit': uid, 'error': rows[0].get('error')}
@@ -53,7 +63,13 @@ def run(uid):
     k = co.locate(U, uid)
     base = co._for_collation(co.aparato(U, k)[0] or '')
     book = gt.fabricate(uid, base, seed=SEED, vecinos=gt._neighboring(U, k), norm=cal.NORM)
-    s = gt.passes(book)
+    sheets = gt.sheets_of(book)
+    rep.FABRICATED_SHEETS.clear()
+    for pages in sheets.values():
+        for ref, text in pages:
+            rep.FABRICATED_SHEETS[ref] = text.split()
+    s = gt.passes(book, sheets)
+    aw = co._for_collation(book.base).split()
     v_ = gt.judge(book, s)
     ok = sum(1 for a in v_.is_ok if a.expected_ok != 'nada')
     bad = sum(1 for a, _ in v_.wrong if a.expected_ok != 'nada')
@@ -88,8 +104,28 @@ def run(uid):
         else:
             concord = True
         claims.append({'valid': bool(r['valida']), 'kind': kind, 'score': score,
-                       'routes': routes, 'concord': concord})
+                       'routes': routes, 'concord': concord,
+                       'rule': kind == 'lectura' and score >= THRESHOLD
+                       and _rule(rep, aw, v, sig, uid)})
     return {'unit': uid, 'k': ok + bad, 'd': ok, 'mismatch': mismatch, 'claims': claims}
+
+
+def _rule(rep, W, v, sig, uid) -> bool:
+    """`verify.deterministic` on a bench reading: literal word address, and the address not
+    in another repetition (the score is asked by the caller)."""
+    from foureditions.apparatus.collated import address_text
+    d = (v.address or {}).get(sig)
+    if not d or d.get('check') != 'literal':
+        return False
+    p = {'clase': 'lectura', 'edicion': sig, '_W': W, '_wi': v.position, 'unidad': uid,
+         'direccion': {'at': address_text(tuple(d['start']), tuple(d['end'])),
+                       'at-check': 'literal'}}
+    rep.LAST.clear()
+    try:
+        said = rep.address_site(p, len(v.base.split()))
+    except Exception:
+        return False
+    return said != 'base' and not said.startswith('error')
 
 
 def tally(units):
@@ -99,9 +135,10 @@ def tally(units):
     valid = [c for c in cs if c['valid']]
     def enter(c, which):
         return {'score': c['score'] >= THRESHOLD, 'concord': c['concord'],
-                'both': c['score'] >= THRESHOLD and c['concord']}[which]
+                'both': c['score'] >= THRESHOLD and c['concord'],
+                'today': c['score'] >= THRESHOLD and (c['concord'] or c.get('rule', False))}[which]
     out = {'R0': D / K if K else 0.0, 'claims': len(cs), 'valid': len(valid)}
-    for which in ('score', 'concord', 'both'):
+    for which in ('score', 'concord', 'both', 'today'):
         e = [c for c in cs if enter(c, which)]
         ve = sum(c['valid'] for c in e)
         out[which] = {'enter': len(e), 'precision': ve / len(e) if e else None,
@@ -111,7 +148,9 @@ def tally(units):
     for kind in sorted({c['kind'] for c in cs}):
         v = [c for c in valid if c['kind'] == kind]
         e = [c for c in v if enter(c, 'both')]
-        by[kind] = {'valid': len(v), 'retained_both': len(e) / len(v) if v else None}
+        e2 = [c for c in v if enter(c, 'today')]
+        by[kind] = {'valid': len(v), 'retained_both': len(e) / len(v) if v else None,
+                    'retained_today': len(e2) / len(v) if v else None}
     out['by_kind'] = by
     return out
 
@@ -119,9 +158,14 @@ def tally(units):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--workers', type=int, default=2)
+    ap.add_argument('--units-file', default=None,
+                    help='a JSON list of units (default: those of threshold_curve.json)')
+    ap.add_argument('--out', default=OUT)
     a = ap.parse_args()
-    thr = json.load(open(os.path.join(os.path.dirname(OUT), 'threshold_curve.json')))
-    sample = thr['units']
+    if a.units_file:
+        sample = json.load(open(a.units_file))
+    else:
+        sample = json.load(open(os.path.join(os.path.dirname(OUT), 'threshold_curve.json')))['units']
     with mp.get_context('fork').Pool(a.workers) as pool:
         res = []
         for r in pool.imap_unordered(run, sample):
@@ -132,7 +176,7 @@ def main():
     point = tally(good)
     rnd = random.Random(SEED)
     bs = [tally([rnd.choice(good) for _ in good]) for _ in range(2000)]
-    for which in ('score', 'concord', 'both'):
+    for which in ('score', 'concord', 'both', 'today'):
         rec = sorted(x[which]['recall'] for x in bs)
         prec = sorted(x[which]['precision'] or 0 for x in bs)
         point[which]['recall_95'] = [rec[49], rec[1949]]
@@ -140,7 +184,7 @@ def main():
     out = {'seed': SEED, 'units': [r['unit'] for r in good],
            'errors': [r for r in res if 'error' in r],
            'mismatches': sum(r['mismatch'] for r in good), 'result': point}
-    json.dump(out | {'rows': good}, open(OUT, 'w'), ensure_ascii=False, indent=1)
+    json.dump(out | {'rows': good}, open(a.out, 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
