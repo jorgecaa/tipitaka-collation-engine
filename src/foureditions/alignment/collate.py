@@ -1190,6 +1190,50 @@ def _gretil_transcribed() -> tuple:
     return _g.TRANSCRIBED
 
 
+def ms_pieces(units: list, i: int, vri_raw: str, report: dict) -> list:
+    """`[(segment key, text)]` of the Mahāsaṅgīti that unit `i` is collated with: by the book
+    mapping (`MS_BOOKS`), by its Sᵉ pages (`MS_BY_PAGES`), or by the row's id and the ids
+    `ms.span` reads after it. `None`: the unit has none of these (its document's own Ms, if
+    any, is kept); `[]`: the book mapping gives it no Ms."""
+    u = units[i]
+    if MS_BOOKS:
+        # the Ms words the whole-book alignment pairs with the unit's VRI words
+        # (`ms_books`, docs/PLAN-ms-mapeo-1a1.md), instead of the row's id and its windows
+        from foureditions.sources import ms_books as _mb
+        booked = _mb.unit_pieces(units, i)
+        if booked is not None:
+            report['unidad del Mahāsaṅgīti leída por el mapeo del libro'] = 1
+            return booked
+    from foureditions.sources import ms as _ms
+    ids, _ = _ms.link(u, units)
+    if ids and MS_SPAN and u.get('id') not in MS_NO_SPAN:
+        # read to where the unit ends, not to the end of the row's id (`ms.span`). The
+        # unit is measured by its base words, which is what the Mahāsaṅgīti is read
+        # against: `medida` takes the Thai's lines when they are longer, and they often
+        # cover more than the unit (804 units more seemed short by it: 914 for 110)
+        # `get`: a unit without text in the VRI (SN 12.83, in quarantine) has none, and
+        # the assembling of its file reads this unit's texts all the same
+        siguen = [x for x in _ms.span(u, units, i, len(vri_raw.split()))[0]
+                  if x not in ids]
+        if siguen:
+            report['ids del Mahāsaṅgīti leídos tras el enlazado'] = len(siguen)
+        ids = ids + siguen
+    # the units named in `MS_BY_PAGES` are read by their Sᵉ pages (`ms.by_pages`), not
+    # by the row's id: where the Mahāsaṅgīti divides otherwise, the id brings another stretch
+    paged = (_ms.by_pages(u, units, i, vri_raw)[0]
+             if MS_PAGES and u.get('id') in MS_BY_PAGES else [])
+    if paged:
+        report['unidad del Mahāsaṅgīti leída por las páginas de Sᵉ'] = 1
+        return paged
+    if ids:
+        # by segment, attaching each word's source segment (Ms citation,
+        # analogous to PTS/BJT pages)
+        segs = [(k, x) for i_ in ids for k, x in _ms.segments(i_, con_rotulos=True)]
+        if segs:
+            return segs
+    return None
+
+
 def texts(units: list, i: int, report: dict = None,
            sheets: dict = None) -> dict:
     """A unit's four texts, normalized to base notation.
@@ -1411,35 +1455,13 @@ def texts(units: list, i: int, report: dict = None,
         pieces['ke'] = _ke_pieces(hojas_ke) or [(k.get('ref', 'Ke'), raw['ke'])]
 
     if MS_WITNESS:
-        from foureditions.sources import ms as _ms
-        ids, _ = _ms.link(u, units)
-        if ids and MS_SPAN and u.get('id') not in MS_NO_SPAN:
-            # read to where the unit ends, not to the end of the row's id (`ms.span`). The
-            # unit is measured by its base words, which is what the Mahāsaṅgīti is read
-            # against: `medida` takes the Thai's lines when they are longer, and they often
-            # cover more than the unit (804 units more seemed short by it: 914 for 110)
-            # `get`: a unit without text in the VRI (SN 12.83, in quarantine) has none, and
-            # the assembling of its file reads this unit's texts all the same
-            siguen = [x for x in _ms.span(u, units, i, len(raw.get('vri', '').split()))[0]
-                      if x not in ids]
-            if siguen:
-                report['ids del Mahāsaṅgīti leídos tras el enlazado'] = len(siguen)
-            ids = ids + siguen
-        # the units named in `MS_BY_PAGES` are read by their Sᵉ pages (`ms.by_pages`), not
-        # by the row's id: where the Mahāsaṅgīti divides otherwise, the id brings another stretch
-        paged = (_ms.by_pages(u, units, i, raw.get('vri', ''))[0]
-                 if MS_PAGES and u.get('id') in MS_BY_PAGES else [])
-        if paged:
-            report['unidad del Mahāsaṅgīti leída por las páginas de Sᵉ'] = 1
-            pieces['ms'] = paged
-            raw['ms'] = ' '.join(x for _, x in paged)
-        elif ids:
-            # by segment, attaching each word's source segment (Ms citation,
-            # analogous to PTS/BJT pages)
-            segs = [(k, x) for i_ in ids for k, x in _ms.segments(i_, con_rotulos=True)]
-            if segs:
-                pieces['ms'] = segs
-                raw['ms'] = ' '.join(x for _, x in segs)
+        got = ms_pieces(units, i, raw.get('vri', ''), report)
+        if got is not None:
+            if got:
+                pieces['ms'] = got
+                raw['ms'] = ' '.join(x for _, x in got)
+            else:
+                raw.pop('ms', None)
 
     # Pass PTS volume to normalization: notation is PER VOLUME, not edition.
     # `pa` marks abbreviation in Feer's Saṃyutta but is absent from the other
@@ -1815,6 +1837,14 @@ MS_NO_SPAN = frozenset({
 #: Vin III.125, Vin VIII.38), which stay out. Only the units where nothing of the others is
 #: lost. `FOUREDITIONS_MS_PAGES=0` reads them by the id again.
 MS_PAGES = os.environ.get('FOUREDITIONS_MS_PAGES', '1') != '0'
+
+#: **Mᵉ by the book mapping** (docs/PLAN-ms-mapeo-1a1.md, phase 4, 2026-12-11): each unit reads
+#: the Ms words the alignment of its whole VRI book pairs with its own VRI words
+#: (`ms_books.unit_pieces`), in place of `ms.link`, `MS_SPAN`, `MS_NO_SPAN` and `MS_BY_PAGES`.
+#: A unit the mapping does not place keeps the row's id. On by Jorge's decision, before phase
+#: 4 ended (2026-12-11: «esto yo lo pondría de todas maneras junto a los 4, sin importar el
+#: resultado. Lo vamos corrigiendo en el camino»); `FOUREDITIONS_MS_BOOKS=0` turns it off.
+MS_BOOKS = os.environ.get('FOUREDITIONS_MS_BOOKS', '1') != '0'
 MS_BY_PAGES = frozenset({
     'Kv I.123',    # Mᵉ +2
     'Kv I.124',    # Mᵉ +2

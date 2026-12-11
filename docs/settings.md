@@ -15,6 +15,7 @@ it belongs to a tool outside the main builds.
 | `FOUREDITIONS_COLLATE_PY` | `1` ignores the compiled `collate` module |
 | `FOUREDITIONS_MS`, `FOUREDITIONS_KE` | set to `1` by the CLI; `0` turns off Mᵉ or Kᵉ |
 | `FOUREDITIONS_MS_SPAN`, `FOUREDITIONS_KE_SPAN` | `0` turns off the longer Mᵉ or Kᵉ window |
+| `FOUREDITIONS_MS_BOOKS` | `0` reads Mᵉ by the row's id and its windows instead of the whole-book mapping (`sources/ms_books.py`) |
 | `FOUREDITIONS_PTS` | PTS source; default `gretil` |
 | `FOUREDITIONS_PTS_LIMPIO` | `0` does not use the cleaned PTS files |
 | `FOUREDITIONS_CACHE_LEXICO_PTS` | `0` does not keep the hyphen counts on disk |

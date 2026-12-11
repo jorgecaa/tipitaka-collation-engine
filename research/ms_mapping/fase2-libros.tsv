@@ -1,0 +1,62 @@
+Libro de la VRI	Palabras VRI (archivo)	Emparejadas (archivo)	Idénticas (archivo)	Unidades	Palabras VRI en unidades	Emparejadas en su tramo	Idénticas en unidades (mapeo)	Idénticas en unidades (id)	Unidades ≥95 % (mapeo)	Unidades ≥95 % (id)	Fronteras y avisos
+vin01m	71704	71305	0.9944	70	72142	71741	0.9944	0.9537	70	40	tramos que se cruzan: 9
+vin02m1	79310	78787	0.9934	229	79309	78787	0.9934	0.9209	227	216	
+vin02m2	99219	98383	0.9916	272	99219	98383	0.9916	0.6521	263	0	
+vin02m3	93687	93208	0.9949	184	93687	93208	0.9949	0.7665	183	1	
+vin02m4	63039	62577	0.9927	56	60709	60256	0.9925	0.2252	50	0	
+s0101m	44201	43909	0.9934	13	44201	43909	0.9934	0.9934	13	13	unidad anclada por su id: 13
+s0102m	52488	52145	0.9935	10	52488	52145	0.9935	0.9935	10	10	unidad anclada por su id: 10
+s0103m	44407	44070	0.9924	11	44407	44070	0.9924	0.9924	11	11	unidad anclada por su id: 11
+s0201m	82087	80195	0.9770	50	82087	80195	0.9770	0.9770	49	49	unidad anclada por su id: 50
+s0202m	90105	89797	0.9966	50	90105	89797	0.9966	0.9966	50	50	frontera cortada por los ids de las unidades: 1; unidad anclada por su id: 50
+s0203m	70723	70345	0.9947	52	70723	70345	0.9947	0.9947	52	52	frontera cortada por los ids de las unidades: 1; unidad anclada por su id: 52
+s0301m	36645	36253	0.9893	271	36645	36253	0.9893	0.9893	259	259	frontera cortada por los ids de las unidades: 2; unidad anclada por su id: 271
+s0302m	42218	41585	0.9850	255	44630	43961	0.9850	0.9269	223	213	frontera cortada por los ids de las unidades: 2; tramos que se cruzan: 9; unidad anclada por su id: 255
+s0303m	45349	44733	0.9864	340	46093	45460	0.9863	0.9742	309	303	tramos que se cruzan: 8; unidad anclada por su id: 335; unidad hallada antes que la anterior: 2; unidad sin ancla: comparte texto de la VRI con otra: 2
+s0304m	66724	65851	0.9869	362	69484	68578	0.9870	0.9760	307	305	tramos que se cruzan: 19; unidad anclada por su id: 343; unidad hallada antes que la anterior: 2; unidad sin ancla: comparte texto de la VRI con otra: 15
+s0305m	70746	69683	0.9850	606	71061	69988	0.9849	0.9764	489	476	ancla rechazada: el id de la tabla empareja menos que el libro: 2; frontera cortada por los ids de las unidades: 4; hueco con ids de Ms de otra unidad: no va a las vecinas: 3; tramos que se cruzan: 8; unidad anclada por su id: 599; unidad hallada antes que la anterior: 2
+s0401m	7587	7542	0.9941	36	8174	8107	0.9918	0.8673	34	28	ancla rechazada: tomaría palabras de otra unidad sin id propio: 1; hueco con ids de Ms de otra unidad: no va a las vecinas: 1; palabra de borde: va con el texto de la VRI que empareja: 21; tramos que se cruzan: 4; unidad anclada por su id: 31; unidad sin ancla: comparte texto de la VRI con otra: 1
+s0402m1	9292	8935	0.9616	39	12532	12176	0.9716	0.7528	36	18	hueco con ids de Ms de otra unidad: no va a las vecinas: 8; tramos que se cruzan: 12; unidad anclada por su id: 23; unidad hallada antes que la anterior: 1; unidad sin ancla: comparte texto de la VRI con otra: 3
+s0402m2	37608	37320	0.9923	165	38655	38366	0.9925	0.9536	160	151	tramos que se cruzan: 6; unidad anclada por su id: 162
+s0402m3	48210	47841	0.9923	280	48882	48516	0.9925	0.9787	257	251	frontera cortada por los ids de las unidades: 1; hueco con ids de Ms de otra unidad: no va a las vecinas: 1; tramos que se cruzan: 3; unidad anclada por su id: 280
+s0403m1	43284	42927	0.9918	284	44627	44260	0.9918	0.9568	270	251	hueco con ids de Ms de otra unidad: no va a las vecinas: 1; tramos que se cruzan: 18; unidad anclada por su id: 283
+s0403m2	26920	26710	0.9922	125	26920	26710	0.9922	0.9922	119	119	unidad anclada por su id: 125
+s0403m3	21811	21652	0.9927	99	22737	22575	0.9929	0.9353	85	81	frontera cortada por los ids de las unidades: 5; hueco con ids de Ms de otra unidad: no va a las vecinas: 1; tramos que se cruzan: 3; unidad anclada por su id: 99
+s0404m1	30187	30009	0.9941	100	30909	30734	0.9943	0.9721	99	94	tramos que se cruzan: 4; unidad anclada por su id: 100
+s0404m2	17245	17114	0.9924	89	17385	17252	0.9923	0.9841	69	67	frontera cortada por los ids de las unidades: 1; tramos que se cruzan: 8; unidad anclada por su id: 89
+s0404m3	47253	46947	0.9935	208	49200	48877	0.9934	0.9549	207	202	hueco con ids de Ms de otra unidad: no va a las vecinas: 1; tramos que se cruzan: 4; unidad anclada por su id: 207
+s0404m4	8258	8228	0.9964	32	9436	9411	0.9974	0.8407	32	21	hueco con ids de Ms de otra unidad: no va a las vecinas: 1; tramos que se cruzan: 8; unidad anclada por su id: 31
+s0501m	1098	1067	0.9718	9	1098	1067	0.9718	0.9718	7	6	unidad anclada por su id: 9
+s0502m	5182	5124	0.9888	26	5182	5124	0.9888	0.9888	26	26	unidad anclada por su id: 26
+s0503m	19549	19372	0.9909	80	19549	19372	0.9909	0.9909	79	79	unidad anclada por su id: 80
+s0504m	11426	11224	0.9823	112	11426	11224	0.9823	0.9823	109	109	frontera cortada por los ids de las unidades: 2; unidad anclada por su id: 112
+s0505m	20127	19810	0.9843	73	20127	19810	0.9843	0.9843	71	71	unidad anclada por su id: 73
+s0506m	12617	12410	0.9836	85	12617	12410	0.9836	0.9835	81	81	frontera cortada por los ids de las unidades: 2; palabra de borde: va con el texto de la VRI que empareja: 1; unidad anclada por su id: 85
+s0507m	10423	10296	0.9878	51	10423	10296	0.9878	0.9878	47	47	unidad anclada por su id: 51
+s0508m	16257	15865	0.9759	264	16257	15865	0.9759	0.9759	153	151	frontera cortada por los ids de las unidades: 3; unidad anclada por su id: 264
+s0509m	6240	6130	0.9824	79	7477	7357	0.9840	0.9840	62	61	tramos que se cruzan: 6; unidad anclada por su id: 77; unidad hallada antes que la anterior: 1
+s0510m1	46127	45527	0.9870	422	46127	45527	0.9870	0.9869	415	415	frontera cortada por los ids de las unidades: 3; palabra de borde: va con el texto de la VRI que empareja: 6; unidad anclada por su id: 422
+s0510m2	33974	33631	0.9899	181	33974	33631	0.9899	0.9898	181	180	frontera cortada por los ids de las unidades: 2; palabra de borde: va con el texto de la VRI que empareja: 5; unidad anclada por su id: 181
+s0511m	10318	10261	0.9945	29	10318	10261	0.9945	0.9945	29	29	unidad anclada por su id: 29
+s0512m	4106	4049	0.9861	35	4106	4049	0.9861	0.9861	33	33	unidad anclada por su id: 35
+s0513m	41248	40317	0.9774	520	41248	40317	0.9774	0.9774	330	329	frontera cortada por los ids de las unidades: 7; unidad anclada por su id: 520
+s0514m	46328	45865	0.9900	27	46328	45865	0.9900	0.9900	27	27	unidad anclada por su id: 27
+s0515m	78434	77885	0.9930	16	78434	77885	0.9930	0.9930	16	16	frontera cortada por los ids de las unidades: 15; unidad anclada por su id: 16
+s0516m	52397	49683	0.9482	23	61752	61455	0.9952	0.8059	23	19	tramos que se cruzan: 4; unidad anclada por su id: 23; unidad hallada antes que la anterior: 1
+s0517m	74897	74185	0.9905	31	74897	74185	0.9905	0.9905	30	30	frontera cortada por los ids de las unidades: 2; palabra de borde: va con el texto de la VRI que empareja: 1; unidad anclada por su id: 31
+s0519m	27497	27349	0.9946	37	27497	27349	0.9946	0.9946	35	35	unidad anclada por su id: 37
+s0520m	32812	32700	0.9966	9	32812	32700	0.9966	0.9966	9	9	unidad anclada por su id: 9
+s0518m	71095	69956	0.9840	248	71095	69956	0.9840	0.9839	234	234	palabra de borde: va con el texto de la VRI que empareja: 3; unidad anclada por su id: 248
+abh01m	51470	50199	0.9753	9	51470	50199	0.9753	0.3189	7	0	
+abh02m	76787	76078	0.9908	18	76787	76078	0.9908	0.9907	18	18	
+abh03m1	17606	17538	0.9961	15	17606	17538	0.9961	0.9912	14	12	
+abh03m2	14240	14208	0.9978	10	14240	14208	0.9978	0.8492	10	9	
+abh03m3	79341	78686	0.9917	154	79341	78686	0.9917	0.7748	151	115	
+abh03m4	47788	47059	0.9847	5	47788	47059	0.9847	0.0372	4	0	
+abh03m5	59676	59387	0.9952	3	59676	59387	0.9952	0.0377	3	0	
+abh03m6	68116	67627	0.9928	2	68116	67627	0.9928	0.0284	2	0	
+abh03m7	66475	64052	0.9636	3	66475	64052	0.9636	0.0373	3	0	
+abh03m8	75581	74437	0.9849	1	75581	74437	0.9849	0.2352	1	0	
+abh03m9	91022	88840	0.9760	2	91022	88840	0.9760	0.4631	2	0	
+abh03m10	88241	80329	0.9103	2	56410	54642	0.9687	0.0464	2	0	frontera repartida en proporción: 1
+abh03m11	59183	52811	0.8923	18	54779	52811	0.9641	0.1547	14	0	
