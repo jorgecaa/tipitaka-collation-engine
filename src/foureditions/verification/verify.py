@@ -1436,24 +1436,52 @@ def _scores(stamp) -> dict:
 
 
 def deterministic(p: dict) -> bool:
-    """Does the claim enter without its routes (`DETERMINISTIC`)?"""
-    if not DETERMINISTIC or p.get('aparato') or p.get('clase') != 'lectura':
+    """Does the claim enter without its routes (`DETERMINISTIC`)? Which of the rule's four
+    conditions stopped a claim is kept too (`DECISIONS`, `previa: …`): the log writes it for
+    the claims set aside."""
+    if not DETERMINISTIC:
+        return False
+    if p.get('aparato') or p.get('clase') != 'lectura':
+        DECISIONS[id(p)] = ('previa: no es lectura de la edición', None, None)
         return False
     if (p.get('direccion') or {}).get('at-check') != 'literal':
+        DECISIONS[id(p)] = (f"previa: dirección {(p.get('direccion') or {}).get('at-check')}",
+                            None, None)
         return False
     try:
         stamp = os.path.getmtime(NOTES)
     except OSError:
+        DECISIONS[id(p)] = ('previa: sin registro de notas', None, None)
         return False
     from foureditions.apparatus.collated import THRESHOLD
     q = (_scores(stamp).get(f"{p['unidad']}|{p['nota']}") or {}).get(p['edicion'])
     if q is None or q < THRESHOLD:
+        DECISIONS[id(p)] = ('previa: sin puntaje' if q is None else 'previa: puntaje bajo el umbral',
+                            None, q)
         return False
     from foureditions.verification import repetition
+    repetition.LAST.clear()
     try:
-        return repetition.address_site(p, _span_idx(p)[2]) != 'base'
-    except Exception:          # an address that cannot be read: the routes decide
-        return False
+        said = repetition.address_site(p, _span_idx(p)[2])
+    except Exception as e:     # an address that cannot be read: the routes decide
+        said = f'error: {type(e).__name__}'
+    DECISIONS[id(p)] = (said, repetition.LAST.get('here'), q)
+    return said not in ('base',) and not said.startswith('error')
+
+
+#: **The rule's decisions, round by round** (Jorge, 2026-12-10: «sí, añade el registro por
+#: ronda»): of every claim the rule weighed (literal address, score at the threshold), what the
+#: address method said, its context score, the reading's score and the verdict, written by
+#: `write_not_demonstrated` to `DECISIONS_LOG`, one JSON line per claim, with the round. Measured
+#: after the regeneration of 2026-12-10: 98 readings it would let in at the end were set aside in
+#: a round, cause unknown. A file whose verdicts a round reuses (`memoized_verdicts`) is not
+#: weighed again and adds no line that round.
+DECISIONS: dict = {}
+#: the decisions of each file's verdicts, under the same key as `_FILE_VERDICTS`: a file
+#: unchanged since the last round is not verified again, and its decisions are those it had
+_FILE_DECISIONS: dict = {}
+DECISIONS_LOG = output_path('informes', 'regla-determinista.jsonl')
+_ROUND = [0]
 
 
 def _of_the_routes(p: dict, r, con_revisor: bool = False) -> tuple:
@@ -1793,6 +1821,13 @@ def memoized_verdicts(population: list, con_revisor: bool = False) -> list:
         known = {} if (NEIGHBORING or not SKIP_VERIFIED) else {
             i: _CLAIM_STATE[k] for i, k in enumerate(map(_claim_key, pa))
             if _CLAIM_STATE.get(k, (False,))[0]}
+        if SKIP_VERIFIED and not NEIGHBORING and SAME_NOTE:
+            for i, q in enumerate(pa):
+                if i in known or 'throughout' in q['clausula']:
+                    continue
+                got = _NOTE_STATE.get(_same_note_key(q))
+                if got and got[0]:
+                    known[i] = got
         _TASKS[a] = (pa, con_revisor, known)
     try:
         cores = min(len(falta), os.cpu_count() or 1, CORES or _env_cores() or (os.cpu_count() or 1))
@@ -1812,20 +1847,30 @@ def memoized_verdicts(population: list, con_revisor: bool = False) -> list:
                     bins = _bins(falta, {a: len(por_archivo[a]) for a in falta}, cores) \
                         if BY_BOOK else [[a] for a in falta]
                     for done in pool.map(_verdicts_of_bin, bins):
-                        for file, vs in done:
+                        for file, vs, decided in done:
                             _FILE_VERDICTS[keys[file]] = vs
+                            _FILE_DECISIONS[keys[file]] = decided
             finally:
                 gc.unfreeze()
         else:
             for file in falta:
-                _FILE_VERDICTS[keys[file]] = _verdicts_of(file)[1]
+                _, vs, decided = _verdicts_of(file)
+                _FILE_VERDICTS[keys[file]] = vs
+                _FILE_DECISIONS[keys[file]] = decided
     finally:
         _TASKS = {}
     for file, ns in por_archivo.items():
+        for n, d in zip(ns, _FILE_DECISIONS.get(keys[file]) or ()):
+            if d is not None:
+                DECISIONS[id(population[n])] = d
         for n, v in zip(ns, _FILE_VERDICTS[keys[file]]):
             out[n] = v
             if SKIP_VERIFIED and v[0] and 'throughout' not in population[n]['clausula']:
                 _CLAIM_STATE[_claim_key(population[n])] = v      # VERIFIED
+                if SAME_NOTE:
+                    k = _same_note_key(population[n])
+                    if k is not None:
+                        _NOTE_STATE[k] = v
     return out
 
 
@@ -1840,6 +1885,44 @@ SKIP_VERIFIED = True
 _CLAIM_STATE: dict = {}
 #: positional or derived fields that change between rounds without changing the claim
 _VOLATILE = frozenset({'nota', '_ini', '_fin', '_W', '_antes', '_despues', 'q'})
+
+
+#: **A claim VERIFIED keeps its verdict while its note and edition are the same** (Jorge,
+#: 2026-12-11: «aplica el arreglo»). Between rounds the collation does not change; only other
+#: witnesses leave, and then the composer trims the note's lemma to what the remaining ones
+#: need (`collated.trim_note`): the claim's reading and word address are narrowed, or the
+#: address is dropped when it does not map word for word (`trim_address`). The claim changed,
+#: so `_claim_key` verified it again, now without an address: the rule did not apply and the
+#: routes found nothing. Measured on abh03m9, s0201m and vin02m3 (2026-12-11): 7 readings the
+#: rule let in in round 1 were set aside in round 2 so. Same note: the unit, the collation
+#: record's note key and `inserts …pe…` (as `NOT_DEMONSTRATED` keys them), the edition, whether
+#: it is apparatus, and the claim's class.
+SAME_NOTE = True
+_NOTE_STATE: dict = {}
+
+
+@functools.lru_cache(maxsize=2)
+def _same_note_keys(stamp) -> dict:
+    """`{'unit|note[|°inner|siglum]': (record key, inserts …pe…?)}` from the sidecar."""
+    try:
+        notes = _notes()
+    except SystemExit:
+        return {}
+    return {k: (v.get('k'), bool(v.get('pe'))) for k, v in notes.items()}
+
+
+def _same_note_key(p: dict):
+    """What `SAME_NOTE` identifies a claim by, or `None` without the sidecar's note."""
+    try:
+        stamp = os.path.getmtime(NOTES)
+    except OSError:
+        return None
+    got = _same_note_keys(stamp).get(
+        f"{p['unidad']}|{p['nota']}|°{p['dentro']}|{p['edicion']}"
+        if p.get('dentro') is not None else f"{p['unidad']}|{p['nota']}")
+    if got is None or got[0] is None:
+        return None
+    return (p['unidad'], got[0], got[1], p['edicion'], bool(p['aparato']), p['clase'])
 
 
 def _claim_key(p: dict) -> str:
@@ -1928,7 +2011,13 @@ def _verdicts_of(file: str) -> tuple:
     """Verdicts for one file in a child process (inherited through `fork`:
     the population is not copied; only the result is returned)."""
     population, con_revisor, known = _TASKS[file]
-    return file, verdicts(population, con_revisor, known)
+    # the rule's decisions are taken here, in the child: they go back with the verdicts, by
+    # the claim's place in the file (the parent's `DECISIONS` is another dict)
+    DECISIONS.clear()
+    vs = verdicts(population, con_revisor, known)
+    decided = [DECISIONS.get(id(p)) for p in population]
+    DECISIONS.clear()
+    return file, vs, decided
 
 
 def write_not_demonstrated(accumulate: bool = False) -> int:
@@ -1955,7 +2044,32 @@ def write_not_demonstrated(accumulate: bool = False) -> int:
             excluded = json.load(fh)
     # exactly the same rule as `VERDAD.tsv` (Jorge, 2026-10-11)
     from foureditions.apparatus import collated
-    for p, (si, reason, *_) in zip(population, memoized_verdicts(population)):
+    _ROUND[0] = _ROUND[0] + 1 if accumulate else 1
+    DECISIONS.clear()
+    vs = memoized_verdicts(population)
+    os.makedirs(os.path.dirname(DECISIONS_LOG), exist_ok=True)
+    with open(DECISIONS_LOG, 'a' if accumulate else 'w', encoding='utf-8') as fh:
+        for p, (si, reason, *_) in zip(population, vs):
+            got = DECISIONS.get(id(p))
+            # every claim the rule weighed, and every claim set aside: of these, also the
+            # ones the rule never weighed, with the condition that stopped them (2026-12-10)
+            weighed = got is not None and not got[0].startswith('previa')
+            if not (weighed or not si):
+                continue
+            got = got or ('sin pasar por la regla', None, None)
+            d = p.get('direccion') or {}
+            note = notes.get(f"{p['unidad']}|{p['nota']}|°{p['dentro']}|{p['edicion']}"
+                             if p.get('dentro') is not None else f"{p['unidad']}|{p['nota']}") or {}
+            fh.write(json.dumps({
+                'vuelta': _ROUND[0], 'unidad': p['unidad'], 'nota': p['nota'],
+                'k': note.get('k'), 'pe': note.get('pe'), 'edicion': p['edicion'],
+                'aparato': bool(p['aparato']), 'clase': p['clase'],
+                'lectura': p.get('lectura') or _reading(p['clausula']),
+                'at': d.get('at'), 'at-check': d.get('at-check'), 'puntaje': got[2],
+                'metodo': got[0], 'contexto': got[1], 'pasa': bool(si), 'motivo': reason},
+                ensure_ascii=False) + '\n')
+    DECISIONS.clear()
+    for p, (si, reason, *_) in zip(population, vs):
         if si:
             continue
         # the VRI apparatus always enters (`colacionada.VRI_VL_ALWAYS`): do not
