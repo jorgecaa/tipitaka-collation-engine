@@ -71,3 +71,15 @@ texto y maqueta. Traídos en el trabajo autónomo del Abhidhamma (Jorge, 2026-11
 misma labor autónoma que hiciste con el vinaya, pero con el Abhidhamma»), como quinto testigo,
 igual que el Vinaya. No se copian las notas de variantes (`variant/pli/ms`), por la misma razón
 que en los otros libros.
+
+## Las referencias del Abhidhamma y el Vinaya (2026-12-10)
+
+`reference/abh` y `reference/vin` son `reference/pli/ms/abhidhamma` y `reference/pli/ms/vinaya` de
+la misma copia de `bilara-data` y el mismo commit (`632772577cb7e13abd078f59a94b5f7eec1b24f6`),
+copiados byte a byte (`diff -r` sin diferencias, comprobado el 2026-12-11): **1.102 archivos** del
+Abhidhamma y **419** del Vinaya. Cada archivo da, por segmento, las referencias de otras ediciones
+impresas; de ellas se lee solo `syaV.P`, la página P del volumen V de la edición tailandesa de 1927,
+que es nuestro Sᵉ. Jorge (2026-12-10): «sugiero alinear usando el número de página alterado»;
+`ms.by_pages` toma el Mᵉ de las 25 unidades de `MS_BY_PAGES` (en `alignment/collate.py`) desde la
+página de Sᵉ donde empieza la unidad hasta aquella donde empieza la siguiente. Las referencias del
+Sutta (`reference/pli/ms/sutta`) no se copiaron.
