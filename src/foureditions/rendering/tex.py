@@ -460,6 +460,11 @@ def _merge(group: list, tokens: list):
         run=False, citations=None, complete=(), mark=(), page=page or None)
 
 
+def _ms_only(v) -> bool:
+    """A note where only the Mahāsaṅgīti says something."""
+    return bool(v.readings) and set(v.readings) == {'Ms'}
+
+
 def _harmonize(candidatas: list, bare: list, cross: set, count: dict) -> list:
     """`_match` with `HARMONIZE`: the notes that share a word, in one."""
     tokens = [t for d in bare for t in d.split()]
@@ -475,6 +480,22 @@ def _harmonize(candidatas: list, bare: list, cross: set, count: dict) -> list:
             out.append(g[0])
             continue
         reason = _not_harmonized(g, cross)
+        # **The Mahāsaṅgīti yields where the group cannot be harmonised** (2026-12-10). Here
+        # the first wins and the rest are lost; a note of Mᵉ alone (its titles, which it keeps
+        # in the header and so reads as omitted, cross the block's start: «dasamavaggo
+        # nirodhakathā» in Kv I.76) won and took the notes of Cᵉ and Eᵉ inside it with it. Its
+        # collation goes apart, and what is said of the others does not change because there
+        # is a fifth witness (as `_cede` before `HARMONIZE`): its notes leave the group, and the
+        # others are grouped again as they would be without it. Measured over the 32 units
+        # read by the Thai pages (`collate.MS_BY_PAGES`).
+        if reason:
+            rest = [c for c in g if not _ms_only(c[2])]
+            if rest and len(rest) < len(g):
+                count['del Ms, se pisa sin armonizar con una nota de los demás'] = \
+                    count.get('del Ms, se pisa sin armonizar con una nota de los demás', 0) \
+                    + len(g) - len(rest)
+                out.extend(_harmonize(rest, bare, cross, count))
+                continue
         if reason:                          # as before: the first wins
             count[f'se pisa, sin armonizar: {reason}'] = \
                 count.get(f'se pisa, sin armonizar: {reason}', 0) + len(g) - 1
