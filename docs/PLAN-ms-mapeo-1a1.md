@@ -126,6 +126,18 @@ programa.
 9. **Notas nuevas de Ms en el Paṭṭhāna** («catukkaṃ» / «catukka», rótulos de sección):
    711 de las 1.060 bajo el umbral. Pendiente de Jorge.
 
+### Ideas (no decididas)
+
+10. **Umbral o puntaje por edición.** Hoy hay un único umbral, 0,93 (`collated.THRESHOLD`),
+    y el puntaje se calibra por clase de afirmación sobre testigos fabricados, no por edición.
+    En el XML del 2026-12-11 la parte bajo el umbral varía por edición: Cᵉ 27 %, Eᵉ 24 %,
+    Sᵉ 18 %, Kᵉ 17 %, Mᵉ 17 %. No está medido si eso es texto más difícil o calibración peor.
+    Lo decidiría una muestra de unas 300 lecturas (30 por edición en las franjas 0,85–0,93 y
+    ≥ 0,93) juzgadas por Jorge. Se dejó como idea (Jorge, 2026-12-11): es caro, y desde que
+    las lecturas bajo el umbral se publican como no fiables el umbral solo cambia la
+    etiqueta, no qué lecturas aparecen. Retomarla si aparece una diferencia de calidad entre
+    ediciones.
+
 ## Fase 1: resultado (2026-12-11)
 
 Código: `src/foureditions/sources/ms_books.py` (`table()`, `doubts()`). Tabla:
