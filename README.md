@@ -180,46 +180,51 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 
 ## How much it finds
 
-The notes are estimated to record **about 76% (71–81%)** of what a perfect
-collation under the same rules would record. Use this figure for Eᵉ, Cᵉ, Sᵉ and Kᵉ,
-not for Mᵉ (see below). About 99% of the notes tested were correct.
+In a sample of the real texts, the notes record **about 88% (84–91%)** of what a
+perfect collation under the same rules would record: between 84% and 90% depending
+on the edition. About 99% of the notes tested were correct.
 
 It was measured in two main ways:
 
 | Test | Date | Share found | 95% interval |
 |---|---|---|---|
-| Texts with changes added on purpose (20 text units) | 28 November 2026 | 73.9% | 68.6–76.8% |
-| A sample of the real texts (60 text units), without Mᵉ | 3 December 2026, with the updated Cᵉ | 83.1% | 78.5–87.0% |
+| Texts with changes added on purpose (20 text units), without Mᵉ | 28 November 2026 | 73.9% | 68.6–76.8% |
+| A sample of the real texts (60 text units per edition), all five editions | 11 December 2026 | 87.7% | 83.8–91.1% |
 
 The second test, by edition:
 
-| Edition | Share found | 95% interval |
-|---|---|---|
-| Kᵉ | 85.6% | 79.4–90.5% |
-| Cᵉ | 85.1% | 79.3–90.1% |
-| Sᵉ | 83.3% | 78.9–87.3% |
-| Eᵉ | 78.8% | 71.1–85.3% |
+| Edition | Share found | 95% interval | On 3 December |
+|---|---|---|---|
+| Sᵉ | 89.5% | 87.0–91.6% | 83.3% |
+| Eᵉ | 87.4% | 83.9–90.3% | 78.8% |
+| Kᵉ | 86.1% | 79.8–90.9% | 85.6% |
+| Cᵉ | 84.4% | 80.0–88.3% | 85.1% |
+| Mᵉ | 65.1% | 51.6–77.3% | — |
 
-- The 76% and its ±5 points are a rounded summary, not a calculated interval.
+- The 88% is the second test, rounded. The first test was not repeated after
+  28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
+  both tests of that date.
 - The 99% comes from the first test.
+- The second test was measured on the regeneration of 11 December 2026, the first with
+  each unit reading Mᵉ by a one-to-one alignment of its whole VRI book
+  (`docs/PLAN-ms-mapeo-1a1.md`). The rise since 3 December is not due to that change alone:
+  every edition was measured again, and the cause of each rise was not measured. Eᵉ rose
+  the most.
 - In the second test a program sorts the missing places by fixed rules, and sorts some
   wrongly. On 28 November, reading 45 of them by hand lowered the estimate then (79.6%,
   with Mᵉ) to about 77%. The new result was not corrected in that way.
+- For Mᵉ, 1,227 of its 1,459 missing places are words of a section heading of the
+  Mahāsaṅgīti, which the notes leave out by rule but the sorting program does not
+  recognise. Counted as headings, Mᵉ would be about 74% (62–84%) and all five together
+  87.9%. Since then the headings of Mᵉ are no longer collated (not yet regenerated).
+- Mᵉ starts from the VRI text (Bᵉ) and differs little from it, nearly always in spelling,
+  so it adds few notes; with so few differences its percentage is less certain.
 - A third check, against the Cᵉ and Bᵉ differences published by tipitaka.lk (nikāyas
-  only), gave 66.9% on 28 November. It is a lower limit, because its list also holds differences that
-  do not belong in the notes.
-- No percentage is given for Mᵉ. Its text starts from the VRI text (Bᵉ) and differs
-  little from it: about 600–700 readings in the 841,441 words of the four nikāyas,
-  nearly all of them spelling. **So Mᵉ adds almost nothing to the notes:** it has a
-  reading in 2,823 of the 186,792 (1.5%), and is the only one that differs in 840 (0.4%).
-  With so few differences, a percentage says little.
-- The first test never included Mᵉ. The second one did on 28 November, and gave 79.6%
-  (74.7–84.0%), or 82.6% without Mᵉ. The 76% comes from the 28 November results and was
-  left as it was.
-- Only the second test was repeated after the Cᵉ update. All four editions rose a little,
-  so the rise is not due to Cᵉ alone; the cause was not measured.
-- The programs are in `src/foureditions/research/precision/` (`measure_*.py`). Their
-  result files are not included.
+  only), gave 66.9% on 28 November. It is a lower limit, because its list also holds
+  differences that do not belong in the notes.
+- The programs are in `src/foureditions/research/precision/` (`measure_*.py`); the
+  results of the second test are in `research/precision/coverage_bound.json` and
+  `uncovered_sites.json`.
 
 ## What was not checked
 
