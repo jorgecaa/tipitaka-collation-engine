@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """unknown — of every edition the unit collates, what a note does not say of it, and why.
 
     python -m foureditions.apparatus.unknown            # counts only
@@ -5,6 +6,11 @@
     python -m foureditions.apparatus.unknown --strip    # restores XML without the attribute
 """
 from __future__ import annotations
+# Runs compiled by Cython when its compiled copy is sealed to this very source
+# (`PLAN-cython-colacion.md`, phase 8; `accelerators/pure.py`; Jorge, 2026-12-10: «compila
+# unknow si es posible»).
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.unknown')
 
 import collections
 import functools
@@ -891,5 +897,9 @@ def main(argv=None) -> int:
     return 0
 
 
-if __name__ == '__main__':
+def _run_as_main():
     sys.exit(main())
+
+
+if __name__ == '__main__':
+    _run_as_main()

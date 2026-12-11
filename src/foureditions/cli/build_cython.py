@@ -51,7 +51,8 @@ PURE = [('foureditions.alignment.collate', str((_PKG / 'alignment' / 'collate.py
         ('foureditions.apparatus.xml_notes', str((_PKG / 'apparatus' / 'xml_notes.py').resolve())),
         ('foureditions.verification.verify', str((_PKG / 'verification' / 'verify.py').resolve())),
         ('foureditions.apparatus.revision', str((_PKG / 'apparatus' / 'revision.py').resolve())),
-        ('foureditions.verification.ground_truth', str((_PKG / 'verification' / 'ground_truth.py').resolve()))]
+        ('foureditions.verification.ground_truth', str((_PKG / 'verification' / 'ground_truth.py').resolve())),
+        ('foureditions.apparatus.unknown', str((_PKG / 'apparatus' / 'unknown.py').resolve()))]
 
 
 def _safe_pkg_path(path: Path) -> Path:
