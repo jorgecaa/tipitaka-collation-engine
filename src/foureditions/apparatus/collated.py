@@ -1145,21 +1145,31 @@ def double_part(lemma: list, reading: list) -> tuple:
     n, m = len(lemma), len(reading)
     if not 0 < n < m:
         return None
-    # ordered alignment maximizing total similarity
-    best = {}
-
-    def casa(i, j):
-        if i == n:
-            return 0, ()
-        if m - j < n - i:
-            return -1e9, ()
-        if (i, j) not in best:
+    # ordered alignment maximizing total similarity, computed from the end without recursion
+    # (2026-12-12: a 3,003-word Cᵉ reading in Paṭṭh I.3 exceeded Python's recursion depth and
+    # aborted the whole publication); same values and the same tie rule (take on a tie)
+    NEG = -1e9
+    val = [[0.0] * (m + 1) for _ in range(n + 1)]
+    take = [[False] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        row, nxt = val[i], val[i + 1]
+        for j in range(m, -1, -1):
+            if m - j < n - i:
+                row[j] = NEG
+                continue
             p = fuzz.ratio(lemma[i], reading[j])
-            a, ca = casa(i + 1, j + 1)
-            b, cb = casa(i, j + 1)
-            best[(i, j)] = (p + a, (j,) + ca) if p + a >= b else (b, cb)
-        return best[(i, j)]
-    _, parejas = casa(0, 0)
+            a, b = p + nxt[j + 1], row[j + 1]
+            if a >= b:
+                row[j], take[i][j] = a, True
+            else:
+                row[j] = b
+    pares, i, j = [], 0, 0
+    while i < n and j < m:
+        if take[i][j]:
+            pares.append(j)
+            i += 1
+        j += 1
+    parejas = tuple(pares)
     if len(parejas) != n or any(fuzz.ratio(lemma[i], reading[j]) < SIMILARITY
                                 for i, j in enumerate(parejas)):
         return None
@@ -5410,6 +5420,10 @@ def run_all(names: list) -> list:
                         errors[uid] = err
                     if err:
                         _progress(f'error en {uid}: {err}')
+                        if os.environ.get('COLACIONADA_PARAR_EN_ERROR') == '1':
+                            # one unit that fails aborts the publication anyway: stop now, not
+                            # an hour later (2026-12-12, Paṭṭh I.3); `finally` closes the workers
+                            raise RuntimeError(f'error en {uid}: {err} (COLACIONADA_PARAR_EN_ERROR)')
                     for f in files_of[uid]:
                         pending_in[f] -= 1
                         if not pending_in[f]:

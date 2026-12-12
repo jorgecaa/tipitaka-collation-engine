@@ -5380,6 +5380,7 @@ def variantes(txt: dict, report: dict = None,
         out = _junta_ms(vs, ms_variants)
         if MS_ONLY_REFERRED:
             out = _referred_ms_only(out, vs, txt)
+        out = _reading_exceptions(out, sheets)
         return _with_concord(out, agree, quiet, collated) if own and CONCORD else out
     from collatex import Collation, collate
     # C aligner, when compiled AND requested (`FOUREDITIONS_ALINEADOR=c`):
@@ -5689,7 +5690,27 @@ def variantes(txt: dict, report: dict = None,
             (agree.get(p) or {}).pop(ee, None)
             quiet.setdefault(p, {})[ee] = 'abbr.'
         report['pts: la PTS abrevia toda la unidad'] = n
+    out = _reading_exceptions(out, sheets)
     return _with_concord(out, agree, quiet, collated) if own_agree and CONCORD else out
+
+
+#: **Readings left out by hand** (2026-12-12; Jorge: «arregla los empeoramientos, de manera
+#: individual y excepcional en el código, aunque sea hardcoded»): `unit → {(siglum, lemma)}`.
+#: Paṭṭh I.3: with Cᵉ's titles in its text (`CE_TITLES_IN`), CollateX set 3,003 words of the
+#: avigata section, which the BJT writes in full and the VRI abridges, against the VRI's one word
+#: «avigatasabhāgaṃ»; the publication of 2026-12-07 had no note there.
+READING_EXCEPTIONS = {
+    'Paṭṭh I.3': {('Ce', 'avigatasabhāgaṃ')},
+}
+
+
+def _reading_exceptions(out: list, sheets: dict) -> list:
+    drop = READING_EXCEPTIONS.get((sheets or {}).get(UNIT_ID))
+    if not drop:
+        return out
+    out = [dataclasses.replace(v, readings={k: x for k, x in v.readings.items()
+                                             if (k, v.base) not in drop}) for v in out]
+    return [v for v in out if v.readings]
 
 
 _LONG = str.maketrans({'ā': 'a', 'ī': 'i', 'ū': 'u', 'Ā': 'A', 'Ī': 'I',
