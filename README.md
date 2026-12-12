@@ -180,35 +180,37 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 
 ## How much it finds
 
-In a sample of the real texts, the notes record with confidence **about 84% (79–88%)**
-of what a perfect collation under the same rules would record: between 80% and 87%
+In a sample of the real texts, the notes record with confidence **about 84% (81–87%)**
+of what a perfect collation under the same rules would record: between 79% and 85%
 depending on the edition. Counting also the readings marked unreliable that are right,
-the share is about 88–96% depending on the edition (see below: that count rests on a
-weak check). About 99% of the notes tested were correct.
+the share was about 88–96% depending on the edition on 11 December (see below: that count
+rests on a weak check, and was not repeated). About 99% of the notes tested were correct.
 
 It was measured in two main ways:
 
 | Test | Date | Share found | 95% interval |
 |---|---|---|---|
 | Texts with changes added on purpose (20 text units), without Mᵉ | 28 November 2026 | 73.9% | 68.6–76.8% |
-| A sample of the real texts (60 text units per edition), all five editions | 11 December 2026 | 83.7% | 79.3–87.5% |
+| A sample of the real texts (60 text units per edition), all five editions | 12 December 2026 | 84.1% | 80.6–87.2% |
 
 The second test, by edition:
 
-| Edition | Found with confidence | 95% interval | Counting the unreliable readings that are right |
-|---|---|---|---|
-| Sᵉ | 86.9% | 84.3–89.3% | about 95–96% |
-| Kᵉ | 84.0% | 77.9–88.7% | about 91–92% |
-| Eᵉ | 80.9% | 77.1–84.5% | about 88–89% |
-| Cᵉ | 79.6% | 74.7–84.1% | about 89–91% |
-| Mᵉ | 64.5% | 51.2–76.7% | about 70–72% |
+| Edition | Found with confidence | 95% interval | On 11 December | Counting the unreliable readings that are right (11 December) |
+|---|---|---|---|---|
+| Sᵉ | 85.0% | 82.1–87.8% | 86.9% | about 95–96% |
+| Kᵉ | 83.9% | 77.9–88.5% | 84.0% | about 91–92% |
+| Eᵉ | 81.7% | 77.3–85.5% | 80.9% | about 88–89% |
+| Mᵉ | 79.3% | 69.9–87.8% | 64.5% | about 70–72% |
+| Cᵉ | 79.0% | 74.1–83.3% | 79.6% | about 89–91% |
 
 - The 84% is the second test, rounded. The first test was not repeated after
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
   both tests of that date. The 99% comes from the first test.
-- The second test was measured on the regeneration of the evening of 11 December 2026:
-  each unit reads Mᵉ by a one-to-one alignment of its whole VRI book
-  (`docs/PLAN-ms-mapeo-1a1.md`), and the section headings of Mᵉ are not collated.
+- The second test was measured on the regeneration of 12 December 2026, with the same
+  sorting rules as on 11 December; the samples share 54 to 58 of their 58–59 units per
+  edition (a few units changed their number of base words). Only Mᵉ moved beyond the
+  intervals: 64.5% → 79.3% on the same 58 units; the cause was not measured. Each unit reads
+  Mᵉ by a one-to-one alignment of its whole VRI book (`docs/PLAN-ms-mapeo-1a1.md`).
 - In the second test a program sorts the places the notes miss by fixed rules: some
   should not be in the notes (headings, spellings declared identical, word division,
   abbreviations of the edition…), the rest are losses. Reading 45 places of Eᵉ it had
@@ -218,8 +220,8 @@ The second test, by edition:
   (Eᵉ from 87.4% to 80.9%, as the 45 places predicted). The other editions were not read
   in that way, so other errors of the sorting may remain.
 - **Unreliable readings.** A place whose only reading is marked unreliable
-  (`unreliable="true"`, listed bare after «‖»; 149,389 readings, 26% of the XML's) counts
-  as missing in the first column. For the last column 40 such places per edition were
+  (`unreliable="true"`, listed bare after «‖»; 144,092 readings, 25% of the XML's) counts
+  as missing in the first column. For the last column, on 11 December, 40 such places per edition were
   judged by an AI model, comparing the reading with what the edition prints there in an
   automatic alignment of its text, not with its pages. Right (half for partly right):
   Sᵉ 94%, Kᵉ 89%, Cᵉ 78%, Eᵉ 65%. The range takes as wrong also the doubtful ones and the
