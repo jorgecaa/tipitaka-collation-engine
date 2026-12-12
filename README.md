@@ -121,7 +121,7 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# c83c1c603c1054ed24a80063348ed86b60128538773d224c3692ea5fcd37afa3
+# 49f0ca5bd0f49d0998f11ff80c6cad13cd83b21a7aa1fa25188c8ec5ddca9091
 ```
 
 `sn1-full` is an older command that needs a separate, larger workspace that is
@@ -180,57 +180,60 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 
 ## How much it finds
 
-In a sample of the real texts, the notes record **about 88% (84–91%)** of what a
-perfect collation under the same rules would record: between 84% and 90% depending
-on the edition. About 99% of the notes tested were correct.
+In a sample of the real texts, the notes record with confidence **about 84% (79–88%)**
+of what a perfect collation under the same rules would record: between 80% and 87%
+depending on the edition. Counting also the readings marked unreliable that are right,
+the share is about 88–96% depending on the edition (see below: that count rests on a
+weak check). About 99% of the notes tested were correct.
 
 It was measured in two main ways:
 
 | Test | Date | Share found | 95% interval |
 |---|---|---|---|
 | Texts with changes added on purpose (20 text units), without Mᵉ | 28 November 2026 | 73.9% | 68.6–76.8% |
-| A sample of the real texts (60 text units per edition), all five editions | 11 December 2026 | 87.7% | 83.8–91.1% |
+| A sample of the real texts (60 text units per edition), all five editions | 11 December 2026 | 83.7% | 79.3–87.5% |
 
 The second test, by edition:
 
-| Edition | Share found | 95% interval | On 3 December |
+| Edition | Found with confidence | 95% interval | Counting the unreliable readings that are right |
 |---|---|---|---|
-| Sᵉ | 89.5% | 87.0–91.6% | 83.3% |
-| Eᵉ | 87.4% | 83.9–90.3% | 78.8% |
-| Kᵉ | 86.1% | 79.8–90.9% | 85.6% |
-| Cᵉ | 84.4% | 80.0–88.3% | 85.1% |
-| Mᵉ | 65.1% | 51.6–77.3% | — |
+| Sᵉ | 86.9% | 84.3–89.3% | about 95–96% |
+| Kᵉ | 84.0% | 77.9–88.7% | about 91–92% |
+| Eᵉ | 80.9% | 77.1–84.5% | about 88–89% |
+| Cᵉ | 79.6% | 74.7–84.1% | about 89–91% |
+| Mᵉ | 64.5% | 51.2–76.7% | about 70–72% |
 
-- The 88% is the second test, rounded. The first test was not repeated after
+- The 84% is the second test, rounded. The first test was not repeated after
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
-  both tests of that date.
-- The 99% comes from the first test.
-- Only readings the notes give with confidence count as found. A place whose only reading
-  is marked unreliable (`unreliable="true"`, listed bare after «‖»; 149,080 in the XML of
-  11 December 2026) counts as missing. Counted as found, the share would be at most about
-  93.5% (91.5–95.3%) for all five editions, 93–96% for Sᵉ, Eᵉ, Cᵉ and Kᵉ. This is a
-  ceiling: the places counted include readings the collation set aside without publishing,
-  and how many unreliable readings are right was not measured.
-- The second test was measured on the regeneration of 11 December 2026, the first with
-  each unit reading Mᵉ by a one-to-one alignment of its whole VRI book
-  (`docs/PLAN-ms-mapeo-1a1.md`). The rise since 3 December is not due to that change alone:
-  every edition was measured again, and the cause of each rise was not measured. Eᵉ rose
-  the most.
-- In the second test a program sorts the missing places by fixed rules, and sorts some
-  wrongly. On 28 November, reading 45 of them by hand lowered the estimate then (79.6%,
-  with Mᵉ) to about 77%. The new result was not corrected in that way.
-- For Mᵉ, 1,227 of its 1,459 missing places are words of a section heading of the
-  Mahāsaṅgīti, which the notes leave out by rule but the sorting program does not
-  recognise. Counted as headings, Mᵉ would be about 74% (62–84%) and all five together
-  87.9%. Since then the headings of Mᵉ are no longer collated (not yet regenerated).
+  both tests of that date. The 99% comes from the first test.
+- The second test was measured on the regeneration of the evening of 11 December 2026:
+  each unit reads Mᵉ by a one-to-one alignment of its whole VRI book
+  (`docs/PLAN-ms-mapeo-1a1.md`), and the section headings of Mᵉ are not collated.
+- In the second test a program sorts the places the notes miss by fixed rules: some
+  should not be in the notes (headings, spellings declared identical, word division,
+  abbreviations of the edition…), the rest are losses. Reading 45 places of Eᵉ it had
+  declared not due showed 9 losses (20%), 8 of them readings the collation had set aside
+  on that very place, taken by the program for a neighbouring note, a heading or the
+  edge of the text. The program was corrected for that, which lowered every edition
+  (Eᵉ from 87.4% to 80.9%, as the 45 places predicted). The other editions were not read
+  in that way, so other errors of the sorting may remain.
+- **Unreliable readings.** A place whose only reading is marked unreliable
+  (`unreliable="true"`, listed bare after «‖»; 149,389 readings, 26% of the XML's) counts
+  as missing in the first column. For the last column 40 such places per edition were
+  judged by an AI model, comparing the reading with what the edition prints there in an
+  automatic alignment of its text, not with its pages. Right (half for partly right):
+  Sᵉ 94%, Kᵉ 89%, Cᵉ 78%, Eᵉ 65%. The range takes as wrong also the doubtful ones and the
+  omissions whose words do appear in the edition's text of the unit. That check is weak:
+  for many omissions the alignment and the note agree only because both come from the
+  same text; for Mᵉ (40 of 40 right, but 11 of its omitted words found in its text) it
+  says little.
 - Mᵉ starts from the VRI text (Bᵉ) and differs little from it, nearly always in spelling,
   so it adds few notes; with so few differences its percentage is less certain.
 - A third check, against the Cᵉ and Bᵉ differences published by tipitaka.lk (nikāyas
   only), gave 66.9% on 28 November. It is a lower limit, because its list also holds
   differences that do not belong in the notes.
 - The programs are in `src/foureditions/research/precision/` (`measure_*.py`); the
-  results of the second test are in `research/precision/coverage_bound.json` and
-  `uncovered_sites.json`.
+  results of the second test are in `research/precision/uncovered_sites.json`.
 
 ## What was not checked
 
