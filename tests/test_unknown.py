@@ -1,0 +1,92 @@
+"""`unknown`: an edition that omits a lemma is not shown again omitting the addition beside it
+(`OMITS_ADDITION_TWICE`, Jorge 2026-12-11)."""
+import collections
+
+from foureditions.apparatus import unknown
+
+UNIT = '<note type="collation-unit" status="collated" unit="MN 15"/>'
+
+
+def note(n: int, text: str, lemma: str, position: int, rdgs: str) -> str:
+    return (f'<note type="collation" n="{n}">{text}<app lemma="{lemma}" base-position="{position}">'
+            f'{rdgs}</app></note>')
+
+
+OMIT = '<rdg wit="{w}" silence="omits" unreliable="true"/>'
+
+
+def run(raw: str, added: dict) -> dict:
+    """`added`: per note number, the unreliable `<rdg>`s `with_unreliable` gave it."""
+    getattr(unknown.notes_of, "cache_clear", lambda: None)()
+    mine = unknown.notes_of(raw)
+    sites = [unknown.site_of(m.group(0)) for m, _, _ in mine]
+    out = {m.start(): ('', [], '', added.get(int(a['n']), '')) for m, a, _ in mine}
+    told = collections.Counter()
+    unknown._no_second_omission(mine, sites, out, told)
+    return {int(a['n']): out[m.start()][3] for m, a, _ in mine}, told
+
+
+def test_the_addition_beside_an_omitted_lemma_does_not_omit_it_again():
+    """MN 15: Eᵉ omits «codito», and the addition on «codakena» right after it («Sᵉ inserts
+    codakassa») would say again that Eᵉ omits."""
+    raw = UNIT + note(50, 'Cᵉ Kᵉ Sᵉ cudito', 'codito', 591,
+                      '<rdg wit="Ce" reading="cudito"/>') \
+        + note(51, 'Sᵉ inserts codakassa', 'codakena', 592,
+               '<rdg wit="Se" reading="codakena codakassa"/>')
+    got, told = run(raw, {50: OMIT.format(w='Ee'), 51: OMIT.format(w='Ee') + OMIT.format(w='Ke')})
+    assert 'wit="Ee"' in got[50]
+    assert 'wit="Ee"' not in got[51]
+    assert 'wit="Ke"' in got[51]          # Kᵉ does not omit the lemma beside: it stays
+    assert told['omisiones del añadido que la edición ya omite en la nota vecina'] == 1
+
+
+def test_a_cited_omission_beside_counts_too():
+    raw = UNIT + note(1, 'Eᵉ omits', 'me', 10, '<rdg wit="Ee" silence="omits"/>') \
+        + note(2, 'Cᵉ inserts bhante', 'bhante', 11, '<rdg wit="Ce" reading="me bhante"/>')
+    got, _ = run(raw, {2: OMIT.format(w='Ee')})
+    assert 'wit="Ee"' not in got[2]
+
+
+def test_a_note_after_a_mark_beside_an_omitted_lemma_does_not_omit_it_again():
+    """Dhs: Kᵉ omits «abyākatā», and «Eᵉ inserts …pe…» right after it said again «Kᵉ omits»."""
+    raw = UNIT + note(1, 'Cᵉ Eᵉ avyākatā', 'abyākatā', 17514, '<rdg wit="Ce" reading="avyākatā"/>') \
+        + ('<note type="collation" n="2">Eᵉ inserts …pe…<app after="abyākatā" base-position="17514">'
+           '<rdg wit="Ee" silence="abbreviates"/></app></note>')
+    got, _ = run(raw, {1: OMIT.format(w='Ke'), 2: OMIT.format(w='Ke') + OMIT.format(w='Se')})
+    assert 'wit="Ke"' not in got[2]
+    assert 'wit="Se"' in got[2]
+
+
+def test_notes_apart_or_two_additions_keep_their_omissions():
+    raw = UNIT + note(1, 'Eᵉ omits', 'iti', 10, '<rdg wit="Ee" silence="omits"/>') \
+        + note(2, 'Cᵉ inserts bhante', 'me', 13, '<rdg wit="Ce" reading="me bhante"/>') \
+        + note(3, 'Sᵉ inserts pi', 'so', 14, '<rdg wit="Se" reading="so pi"/>')
+    got, _ = run(raw, {2: OMIT.format(w='Ee') + OMIT.format(w='Ke'), 3: OMIT.format(w='Ke')})
+    assert 'wit="Ee"' in got[2]           # two words between: not beside
+    assert 'wit="Ke"' in got[2] and 'wit="Ke"' in got[3]   # additions do not take from each other
+
+
+def test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml():
+    """Over the published XML, when there is one: no unreliable omission of an addition whose
+    edition already omits the lemma of the note beside it."""
+    import glob, os, re
+    from foureditions.apparatus import xml_notes
+    files = sorted(glob.glob(os.path.join(xml_notes.XML, '*.mul.xml')))
+    if not files:
+        import pytest
+        pytest.skip('no published XML')
+    twice = []
+    for f in files:
+        raw = open(f, 'rb').read()
+        raw = raw.decode('utf-16' if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else 'utf-8')
+        getattr(unknown.notes_of, "cache_clear", lambda: None)()
+        mine = unknown.notes_of(raw)
+        sites = [unknown.site_of(m.group(0)) for m, _, _ in mine]
+        out = {m.start(): ('', [], '', ''.join(unknown.UNRELIABLE_RDG.findall(m.group(0))))
+               for m, _, _ in mine}
+        told = collections.Counter()
+        unknown._no_second_omission(mine, sites, out, told)
+        n = told['omisiones del añadido que la edición ya omite en la nota vecina']
+        if n:
+            twice.append((os.path.basename(f), n))
+    assert not twice, twice

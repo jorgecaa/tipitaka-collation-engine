@@ -696,7 +696,75 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
                           reading_value(readings), rdgs)
         for e in out[m.start()][1]:
             told[f'sin causa: {unit} · {e}'] += 1
+    if not OMITS_ADDITION_TWICE:
+        _no_second_omission(mine, sites, out, told)
     return out
+
+
+#: **An edition that omits the lemma does not omit again the addition beside it** (Jorge,
+#: 2026-12-11: «Ojo, que una edición que omite el lema no aparezca otra vez omitiendo el añadido
+#: que va justo al lado»). Where a note with an addition («Sᵉ inserts codakassa», on the word
+#: before it, or after a mark: «Eᵉ inserts …pe…», with no lemma) stands right beside a note whose
+#: lemma an edition omits, the omission this module
+#: would add to the addition's note for that edition is left out: the edition already appears as
+#: omitting there. Beside means the two lemmas touch or overlap in the base (`_span`), in the same
+#: unit; the note it omits in must not be an addition itself, so two additions side by side do
+#: not take each other's omission away. Only the unreliable omissions this module writes; an
+#: omission the collation cites stays. Counted on the XML of the evening of 2026-12-11: 1,230
+#: unreliable omissions of an addition beside a lemma the edition omits, 1,047 of them in a note
+#: after a mark. `True`: as before.
+OMITS_ADDITION_TWICE = False
+_OMITS_RDG = re.compile(r'<rdg wit="([^"]+)"[^>]*\bsilence="omits"[^>]*/>')
+
+
+def _span(lemma: str, position) -> tuple | None:
+    """The base words `[start, end)` a note's lemma covers; a note after a mark (no lemma), the
+    point where it stands, `(p, p)`; None without a position."""
+    if position is None:
+        return None
+    end = int(position)
+    return (end - len(lemma.split()), end) if lemma else (end, end)
+
+
+def _no_second_omission(mine: list, sites: list, out: dict, told: collections.Counter) -> None:
+    """`OMITS_ADDITION_TWICE`: takes out of `out` the unreliable omissions of the addition notes
+    whose edition omits the lemma of the note beside them."""
+    info = []
+    for (m, a, unit), (lemma, position) in zip(mine, sites):
+        whole = m.group(0)
+        shown = whole[:whole.find('<app')] if '<app' in whole else whole
+        cited_part = shown.split(VISIBLE_MARK)[0]
+        omits = {w for w in _OMITS_RDG.findall(UNRELIABLE_RDG.sub('', whole)) for w in w.split()}
+        rdgs = out.get(m.start(), (None, None, None, ''))[3]
+        omits |= set(_OMITS_RDG.findall(rdgs))
+        # an addition: a reading that inserts words, or a note after a mark, which has no lemma
+        # of its own to omit («Eᵉ inserts …pe…»)
+        info.append((m.start(), unit, _span(lemma, position), 'inserts' in cited_part or not lemma,
+                     omits))
+    for k, (start, unit, span, addition, _) in enumerate(info):
+        if not addition or span is None or start not in out:
+            continue
+        rdgs = out[start][3]
+        beside = set()
+        for j in (k - 1, k + 1):
+            if not 0 <= j < len(info):
+                continue
+            _, unit_, span_, addition_, omits_ = info[j]
+            if unit_ != unit or span_ is None or addition_:
+                continue
+            if span[0] <= span_[1] and span_[0] <= span[1]:
+                beside |= omits_
+        if not beside:
+            continue
+        kept = []
+        for r in re.findall(r'<rdg [^>]*/>', rdgs):
+            w = (re.search(r'wit="([^"]+)"', r) or [None, ''])[1]
+            if w in beside and 'silence="omits"' in r and 'unreliable="true"' in r:
+                told['omisiones del añadido que la edición ya omite en la nota vecina'] += 1
+                continue
+            kept.append(r)
+        value, unknown, readings, _ = out[start]
+        out[start] = (value, unknown, readings, ''.join(kept))
 
 
 # ─────────────────────────────────────────────── write, remove

@@ -121,7 +121,7 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# 49f0ca5bd0f49d0998f11ff80c6cad13cd83b21a7aa1fa25188c8ec5ddca9091
+# 7525a315e67c88d3d773690d3c88ba9346789e8f156f305f38b66e7c3dfab5fa
 ```
 
 `sn1-full` is an older command that needs a separate, larger workspace that is
