@@ -17,7 +17,10 @@ def test_volumes_and_citation():
 
 def test_body_filters_layout_and_headers():
     text = ke.at('14-dn1.txt:9-904;955-1971')
-    assert text.startswith('evamme suta')
+    # the sutta's own title stays, marked (`ke.TITLES_IN`, docs/PLAN-titulos.md)
+    assert text.startswith('brahmajālasuttaṃ paṭhamaṃ evamme suta')
+    # and the next sutta's title, after the last body line, is not this one's
+    assert text.endswith('brahmajālasuttaṃ paṭhamaṃ niṭṭhitaṃ .')
     assert 'page number:' not in text
     assert 'footnote:' not in text
     # volume running header detected in the Canonical corpus
@@ -118,7 +121,10 @@ def test_a_page_whose_number_the_edition_does_not_print_says_so():
 def test_the_word_address_reads_the_whole_cambodian_page():
     from foureditions.sources import raw_map
     words, raw, _ = raw_map.sheet('Ke', 'Kh 15:221')
-    assert raw[:3] == ['[153]', 'evamme', 'sutaṁ']
+    # the page opens with the sutta's title, now in the sheet and marked as one
+    assert raw[:4] == ['lohiccasuttaṁ', 'dvādasamaṁ', '[153]', 'evamme']
+    from foureditions.sources import layout_kinds as lk
+    assert lk.kinds('Ke', 'Kh 15:221')[:3] == (lk.TITLE, lk.TITLE, lk.BODY)
     assert ke.page_text('Kh 15:221').split() == raw
 
 

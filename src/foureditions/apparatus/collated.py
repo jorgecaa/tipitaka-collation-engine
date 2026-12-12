@@ -2244,6 +2244,7 @@ def aparato(uid: str, review: bool = None) -> dict:
     tex.EXCEPT_IN_NOTE = False
     exceptions = {}
     entries, apartadas, como_titulo, con_grafia = {}, {}, {}, {}
+    titulo_capa = {}
     por_k = {note['_k']: note for note in record['notas']}
     trims = {}          # key → (front, back): `TRIM_LEMMA`, applied to the record below
     for key, (v, record_key, n, first) in variants.items():
@@ -2300,6 +2301,26 @@ def aparato(uid: str, review: bool = None) -> dict:
                      and (MS_TITLES or s != 'Ms')
                      and title_against_title(v.base, v.readings[s])]
         como_titulo[key] = (part(de_titulo), de_titulo) if de_titulo else None
+        if TITLES_BY_LAYOUT:
+            # …and the alternative by the witnesses' layout (`title_claim`), used by the file
+            # assembly when the lemma proves to be a VRI title
+            nk = por_k.get(key) or {}
+            libro_ = _book_by_unit().get(record['unidad'])
+            capa_ = {}
+            for site_ in ('title', 'colophon'):
+                fuera_ = {}
+                for s_ in vivas:
+                    if s_ in pe:
+                        continue
+                    t_ = {'lectura': v.readings[s_]} if v.readings[s_] else \
+                        {'silencio': v.silent(s_) or 'om.'}
+                    why = title_claim(nk, s_, t_, libro_, v.base, site_)
+                    if why:
+                        fuera_[s_] = why
+                quedan_ = [s_ for s_ in vivas if s_ not in pe and s_ not in fuera_]
+                if fuera_:
+                    capa_[site_] = (part(quedan_), quedan_, fuera_)
+            titulo_capa[key] = capa_ or None
         for s in v.readings:
             if (key, s) in sin_siglas:
                 # VRI apparatus reports supported only by `pī.`, `syā.` or other
@@ -2363,6 +2384,7 @@ def aparato(uid: str, review: bool = None) -> dict:
         if key in por_clave:
             por_clave[key].setdefault('revisor', {})[sigla(s)] = verdict
     return {'acta': record, 'entradas': entries, 'como_titulo': como_titulo,
+            'titulo_capa': titulo_capa,
             'grafia': {k: {sigla(s): (s, tp) for s, tp in d.items()} for k, d in grafia.items()},
             'con_grafia': con_grafia,
             'revision': {'cuentas': counts, 'apartadas': apartadas,
@@ -2987,6 +3009,97 @@ CRITERION_REASONS = ('grafía', 'variante de vocal', 'diferencia de forma', 'uni
 #: VRI's own apparatus, with no edition set aside, is still not written. Such a note keeps no inner
 #: note: those stand alone, as when the outer note was dropped. `False`: as before.
 ALL_READINGS = True
+
+
+#: **On a VRI title, only a title of the edition** (docs/PLAN-titulos.md, phase 2c; 2026-12-12).
+#: Each witness word knows what it is in its edition's layout (`sources.layout_kinds`): a reading
+#: on a VRI title enters only if its words are a title of the edition; body text or a colophon
+#: there is set aside (`TITULO`). Where the address is unknown, `title_against_title` decides, as
+#: before 2026-12-11. An omission enters («Eᵉ omits», D1), save in the books where the edition
+#: prints no sutta title (`NO_SUTTA_TITLES`; D1, Jorge 2026-12-12: «no recibe omits, porque son
+#: ediciones diferentes, prácticas editoriales diferentes y nombres válidamente diferentes»).
+#: Two titles with different names are a reading. VRI colophons and closing ordinals are not
+#: touched (their collation is not decided). `False`: every witness stays, as on 2026-12-11.
+TITLES_BY_LAYOUT = True
+NO_TITLE_PRINTED = 'la edición no imprime títulos de sutta en este libro'
+#: **On a VRI colophon, only a colophon of the edition** (2026-12-12; D3: colophons are another
+#: category): where a window runs past the colophon, the next sutta's title of the edition fell
+#: on the VRI's closing word (MN 13 n 142: «niṭṭhitaṃ» against «Cᵉ cūḷadukkhakkhandhasuttaṃ»;
+#: AN 4.141 «paṭhamaṃ» against «Cᵉ pabhāsuttaṃ», where the BJT prints no closing ordinal), and
+#: body text too (AN 4.148 «aṭṭhamaṃ» against «Cᵉ Eᵉ cattārimāni»). On a colophon or a closing
+#: ordinal of the VRI, a reading that is all title or all body text of the edition is set aside; a
+#: colophon of the edition, an omission, or a reading without address stay as before. How
+#: colophons are collated otherwise is not decided.
+TITLE_ON_COLOPHON = 'título de la edición sobre un colofón'
+#: the ends of the reasons `title_claim` gives: what they set aside is not published by
+#: `unknown` either (the edition has no title or colophon of its own there)
+LAYOUT_REASONS = ('cuerpo de texto', 'colofón', TITLE_ON_COLOPHON, NO_TITLE_PRINTED)
+#: books whose sutta titles an edition does not print, by siglum (D4 measure, 2026-12-12): the
+#: PTS opens a sutta with its number alone (MN, AN), with number and reference (Iti), or with
+#: nothing (Ud), and closes it with a colophon at most (MN, Nidd I, Thag, Thig, Tha-ap, Thī-ap,
+#: Vin). The Mahāsaṅgīti's sutta title is collated since 2026-12-12 (`ms.SUTTA_TITLE_IN`), so it
+#: is not in this list.
+NO_SUTTA_TITLES = {
+    'Ee': ('MN', 'AN', 'Iti', 'Ud', 'Nidd I', 'Thag', 'Thig', 'Tha-ap', 'Thī-ap', 'Vin'),
+}
+
+
+def vri_kind(raw: str, site: int) -> str:
+    """What the VRI position is: `title` (a heading `<p>`), `colophon` (`centre`, `<trailer>`)
+    or `body`."""
+    if TRAILER_IS_TITLE:
+        t = raw.rfind('<trailer', 0, site)
+        if t >= 0 and raw.rfind('</trailer>', 0, site) < t:
+            return 'colophon'
+    i = raw.rfind('<p ', 0, site)
+    m = _P_REND.match(raw, i) if i >= 0 else None
+    if not m or m.group(1) not in TITLES:
+        return 'body'
+    return 'colophon' if m.group(1) == 'centre' else 'title'
+
+
+def title_claim(note: dict, s: str, t: dict, book: str, lemma: str = None,
+                site: str = 'title'):
+    """Why witness `s`'s claim `t` on a VRI title (`site` 'title') or colophon ('colophon') is
+    set aside, or None when it enters."""
+    if _of_the_vri(s) or '-vl' in s or not isinstance(t, dict):
+        return None
+    if site == 'colophon':
+        d = (note.get('direcciones') or {}).get(s)
+        if t.get('silencio') or not t.get('lectura') or not (d and d.get('start') and d.get('end')):
+            return None
+        from foureditions.sources import layout_kinds
+        try:
+            kind = layout_kinds.reading_kind(sigla(s), tuple(d['start']), tuple(d['end']))
+        except Exception:          # an unreadable sheet: the reading stays
+            return None
+        if kind == 'title':
+            return f'{TITULO}: {TITLE_ON_COLOPHON}'
+        return f'{TITULO}: cuerpo de texto' if kind == 'body' else None
+    if site != 'title':
+        return None
+    if t.get('silencio'):
+        if t.get('silencio') == 'abbr.':
+            return None
+        books = NO_SUTTA_TITLES.get(sigla(s), ())
+        return f'{TITULO}: {NO_TITLE_PRINTED}' if books == '*' or book in books else None
+    reading = t.get('lectura') or ''
+    if not reading:
+        return None
+    d = (note.get('direcciones') or {}).get(s)
+    kind = None
+    if d and d.get('start') and d.get('end'):
+        from foureditions.sources import layout_kinds
+        try:
+            kind = layout_kinds.reading_kind(sigla(s), tuple(d['start']), tuple(d['end']))
+        except Exception:          # an unreadable sheet: decide by the words, never guess
+            kind = None
+    if kind is None:
+        return None if title_against_title(lemma or note.get('lema') or '', reading) \
+            else f'{TITULO}: cuerpo de texto'
+    if kind == 'title':
+        return None
+    return f'{TITULO}: {"colofón" if kind == "colophon" else "cuerpo de texto"}'
 
 
 def set_aside_editions(note: dict) -> list:
@@ -4736,6 +4849,22 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     # a reading on a title is a reading like any other (2026-12-11): the note
                     # keeps every witness as composed, and says where it falls (`part`)
                     tit, parte_de_que = None, PART_TITLE
+                    capa = ((ap.get('titulo_capa') or {}).get(note['_k']) or {}).get(
+                        'colophon' if de_cierre else vri_kind(raw, flow[k][2]))
+                    if TITLES_BY_LAYOUT and capa is not None:
+                        texto_, quedan_, fuera_ = capa
+                        if fuera_:
+                            note = {**note, 'testigos': {s_: t_ for s_, t_ in note['testigos'].items()
+                                                         if s_ in quedan_ or _of_the_vri(s_)},
+                                    'apartan': {**(note.get('apartan') or {}),
+                                                **{s_: {'que': note['testigos'][s_], 'por': why}
+                                                   for s_, why in fuera_.items()
+                                                   if s_ in note['testigos']}}}
+                            for why in fuera_.values():
+                                key_ = f'títulos|apartada: {why.rsplit(": ", 1)[-1]}'
+                                report.setdefault('titulos', {})[key_] = \
+                                    report.setdefault('titulos', {}).get(key_, 0) + 1
+                            pe, rest = (None, texto_)
                 else:
                     pe, rest = None, (tit[0] if tit else None)
                 if tit:

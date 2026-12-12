@@ -269,6 +269,15 @@ def _units():
     return _TABLE
 
 
+#: **Cᵉ's titles and colophons reach the collation, marked** (docs/PLAN-titulos.md, phase 2a;
+#: 2026-12-12). The BJT page's `text` leaves out its `heading` and `centered` entries, so a VRI
+#: title had nothing of the Cᵉ to stand against and took whatever followed (MN 13 n 145: «Cᵉ
+#: evaṃ me sutaṃ…» on «cūḷadukkhakkhandhasuttaṃ»). Each sheet is now its entries in order, each
+#: normalised and cleaned on its own (`layout_kinds.bjt_sheet`, the same body words), and each
+#: word knows what it is (`layout_kinds.kinds`). `False`: the body only, as before.
+CE_TITLES_IN = True
+
+
 def layout_base(units: list, i: int) -> list:
     """Layout of the BASE edition's span, whichever edition it is.
 
@@ -430,6 +439,20 @@ def _before_paragraphless(units: list, i: int, tr: list) -> list:
 #: final verse's paragraph after its colophon; each nipāta's first jātaka lacks a title
 #: and starts at its first verse.
 CUT_BY_TITLE = ('Dhp', 'Snp', 'Thag', 'Thig', 'Cp', 'Ja', 'Vin')
+#: **Every book is bounded by its titles** (docs/PLAN-titulos.md, phase 2b; 2026-12-12). In
+#: 5,050 units the VRI prints the title before the unit's paragraph number, so the window cut by
+#: paragraph left it at the end of the previous unit, where no witness has it (MN 13 n 145:
+#: «cūḷadukkhakkhandhasuttaṃ» against «Kᵉ niṭṭhitaṃ», «Cᵉ Eᵉ evaṃ me sutaṃ…»). The rule of
+#: `CUT_BY_TITLE` now holds for all books, and a title is found in any of the VRI's title blocks
+#: (`TITLE_KINDS`), not only `subhead`. `False`: only the books of `CUT_BY_TITLE`, as before.
+CUT_BY_TITLE_ALL = True
+TITLE_KINDS = ('subhead', 'chapter', 'title')
+#: the title taken from the preceding paragraph carries the pages of the unit's own paragraph,
+#: not those where that paragraph began: the start of the span keeps the page mark it had
+#: before 2b, which the PTS start rules read (AN 3.112: the title in §111 carried P 262, and
+#: the PTS window moved from 263 to 262; 2026-12-12). Not in the books of `CUT_BY_TITLE`, which
+#: were cut so before and keep the pages they had (Vin VII.52: the PTS window moved otherwise)
+TITLE_PIECE_PAGES = True
 
 
 def _title_plain(s: str) -> str:
@@ -443,7 +466,8 @@ def _title_in(pair, title: str):
     """Index of the `subhead` block in `par` matching `titulo`, or None."""
     t = _title_plain(title)
     for j, (k, b) in enumerate(zip(pair.kinds or (), pair.blocks or ())):
-        if k == 'subhead' and t and _title_plain(b) == t:
+        if (k in TITLE_KINDS if CUT_BY_TITLE_ALL else k == 'subhead') and t \
+                and _title_plain(b) == t:
             return j
     return None
 
@@ -466,7 +490,7 @@ def _by_title(u: dict, siguiente, passages: list, desde: int, hasta: int) -> lis
     """`pasajes[desde:hasta]`, bounded by this unit's title and the next
     title in books covered by `CUT_BY_TITLE`."""
     tr = list(passages[desde:hasta])
-    if u.get('book') not in CUT_BY_TITLE or not tr:
+    if (u.get('book') not in CUT_BY_TITLE and not CUT_BY_TITLE_ALL) or not tr:
         return tr
     title = u.get('title')
     # start: in its paragraph after other text, or in the preceding paragraph
@@ -476,7 +500,10 @@ def _by_title(u: dict, siguiente, passages: list, desde: int, hasta: int) -> lis
     elif j is None and desde > 0:
         j = _title_in(passages[desde - 1], title)
         if j is not None:
-            tr.insert(0, _cut(passages[desde - 1], desde=j))
+            piece = _cut(passages[desde - 1], desde=j)
+            if TITLE_PIECE_PAGES and CUT_BY_TITLE_ALL and u.get('book') not in CUT_BY_TITLE:
+                piece = dataclasses.replace(piece, pages=tr[0].pages)
+            tr.insert(0, piece)
     # end: next title, in the last passage or the following one
     if siguiente is not None:
         ts = siguiente.get('title')
@@ -1420,8 +1447,14 @@ def texts(units: list, i: int, report: dict = None,
         tope = limit('bjt', medida)
         ps = [(f, n, p) for f, n in _bjt_window(units, i, pb, end_b, tope)
               if (p := _bjt.page(f, n))]
-        pieces['bjt'] = [(f'{f}:{n}', _bjt.clean(p.text)) for f, n, p in ps]
-        t = ' '.join(_bjt.clean(p.text) for _, _, p in ps)
+        if CE_TITLES_IN:
+            from foureditions.sources import layout_kinds as _lk
+            for _, _, p in ps:
+                p.text                      # declares its corrections, as before
+            pieces['bjt'] = [(f'{f}:{n}', _lk.bjt_text(f, n, True)) for f, n, p in ps]
+        else:
+            pieces['bjt'] = [(f'{f}:{n}', _bjt.clean(p.text)) for f, n, p in ps]
+        t = ' '.join(x for _, x in pieces['bjt'])
         if t:
             raw['bjt'] = t
 
@@ -4197,6 +4230,195 @@ def trim_window(base_txt: str, txt_witness: str) -> str:
     return trim_window_py(base_txt, txt_witness)
 
 
+#: **Automatic bounds** (docs/PLAN-alineador-de-limites.md; Jorge, 2026-12-12: «la tabla no
+#: siempre apunta al lugar exacto del texto para alinear… el alineador automático arregla esto en
+#: vivo, sabiendo donde apuntar, dando exactitud»). In place of the fixed `ANCHOR_MARGIN`, each
+#: edge of the witness text is where the base's first (last) words align best by letters around
+#: the anchors (`alignment.bounds`, in C in `accelerators.bounds_fast`), moved by the edition's
+#: own titles and colophons (`AUTO_BOUNDS_LAYOUT`); a rejected alignment keeps today's edge.
+#: Phase 0 (2026-12-12, 626 units): 0 of 613 Eᵉ texts and 0 of 601 Cᵉ texts had both edges exact.
+#: `False`: `trim_window`, as before.
+AUTO_BOUNDS = False
+#: the editions cited by page, whose window holds the neighbouring units; Sᵉ and Kᵉ come by the
+#: table's lines, already bounded: trimmed inwards they only lose their own words (SN 11.2, Kᵉ:
+#: «dutiyaṃ susimasuttaṃ ekaṃ samayaṃ bhagavā», where the VRI abbreviates the opening)
+AUTO_BOUNDS_FOR = ('pts', 'bjt')
+AUTO_BOUNDS_LAYOUT = True
+
+
+@functools.lru_cache(maxsize=64)
+def _neighbour_words(uid: str, step: int) -> tuple:
+    """The base words (`_for_collation`) of the unit `step` places from `uid` in the table, or
+    `()`: the neighbour whose text the automatic bounds look for in the witness."""
+    if not uid:
+        return ()
+    units = _units()
+    try:
+        i = locate(units, uid) + step
+    except Exception:
+        return ()
+    if not 0 <= i < len(units):
+        return ()
+    try:
+        t = complete_vri_text(units, i)
+    except Exception:
+        return ()
+    return tuple(_for_collation(t or '').split())
+
+
+#: **The next unit's heading at the end of today's recorte** (2026-12-12, Jorge: «implementa las
+#: dos como regla general»): with `AUTO_BOUNDS` off the window still ends on the heading of the
+#: rule after (Vin III.34, Eᵉ: «…ādikammikāyā ti. PĀCITTIYA, IX.»), read against the VRI's
+#: closing «aṭṭhamasikkhāpadaṃ»: «Eᵉ pācittiya». After the first anchor on the base's last
+#: `bounds.EDGE_WORDS` words, the first word the edition lays out as a title ends the recorte,
+#: unless it is the base's own title or, by letters (within `OWN_CLOSING_RATE`, alone or with the next
+#: word), one of the base's last words: the edition's own closing in another form.
+TRIM_TRAILING_TITLES = True
+#: **Where the cut is not made** (Jorge, 2026-12-12: «arregla los empeoramientos, de manera
+#: individual y excepcional en el código, aunque sea hardcoded»): units and editions where cutting
+#: the recorte at a title, right in itself, moves CollateX's alignment of another edition for the
+#: worse. Each was measured against the collation before the cut.
+TRAILING_TITLE_EXCEPTIONS = {
+    # cutting Cᵉ's next nipāta joins «kāpilānī] Eᵉ kapilānī» (published) and «therī] Eᵉ om.» into
+    # one reading set aside by its score
+    ('Thig 4.1', 'Ce'),
+    # cutting Sᵉ's «dasamasaṅghādisesaṃ…» sets Sᵉ, Kᵉ, Cᵉ «khittacittānaṃ» against the VRI's
+    # closing «ādikammikānanti navamasaṅghādisesasikkhāpadaṃ»
+    ('Vin III.13', 'Se'),
+}
+#: edits per letter under which a title is the base's closing in another form: «pañcamo vaggo»
+#: (0.08), «cullakuṇālavaggo» (0.06); not the next rule's, «navamasikkhāpadaṃ» against
+#: «aṭṭhamasikkhāpadaṃ» (0.22)
+OWN_CLOSING_RATE = 0.15
+
+
+def _next_title(word, title: str) -> bool:
+    """Whether the edition's `word`, ending as a title does, is the next unit's `title` in another
+    form: the one whole inside the other, at least 8 letters and 60 % of the longer (SN 54.6, Cᵉ:
+    «kappinasuttaṃ» for «mahākappinasuttaṃ»), or the same beginning over 80 % of the shorter."""
+    from foureditions.alignment import bounds as _bounds
+    from foureditions.sources.layout_kinds import _HEADING_WORD
+    if not _HEADING_WORD.search(str(word)):
+        return False                    # not a title's ending (Vin VII.50, Sᵉ: «saddhivihārikena»)
+    a, b = _bounds.letters(word), _bounds.letters(title)
+    short, long_ = sorted((a, b), key=len)
+    if not short:
+        return False
+    if short in long_ and len(short) >= 8 and len(short) >= .6 * len(long_):
+        return True                     # «kappinasuttaṃ» in «mahākappinasuttaṃ»; not «sikkhāpadaṃ»
+    n = 0
+    while n < len(short) and a[n] == b[n]:
+        n += 1
+    return n >= .8 * len(short)         # not «kammantikathā» / «kammakathā», «padumavaggo» / «padumajātakaṃ»
+
+
+def _trailing_titles(base_txt: str, t: str, e: str, uid: str = None) -> str:
+    from foureditions.alignment import bounds as _bounds
+    from foureditions.sources.layout_kinds import TITLE
+    if (uid, SIGLUM[e]) in TRAILING_TITLE_EXCEPTIONS:
+        return t
+    base, test = base_txt.split(), t.split()
+    if not base or not test:
+        return t
+    tail = [_bounds.letters(x) for x in base[-_bounds.EDGE_WORDS:]]
+    own = _bounds.letters(base[0])
+    moorings = anchors(base, test)
+    if len(moorings) < 2:
+        return t
+    # the next unit's own title, printed by the edition after the unit has begun, ends it, with
+    # or without anchors at the end (SN 54.6, Cᵉ: the BJT abridges the close, then
+    # «kappinasuttaṃ»)
+    nxt = _neighbour_words(uid, 1) if uid else ()
+    cut = len(test)
+    if nxt:
+        w0 = moorings[0][1]
+        for c in range(w0 + 1, len(test)):
+            if _bounds.kind_of(test[c], SIGLUM[e]) == TITLE and _next_title(test[c], nxt[0]):
+                cut = c
+                break
+    # from the first anchor on the base's last words: a later one may lie in the next unit, on a
+    # formula it repeats (SN 54.6, Cᵉ: «pallaṅkaṃ ābhujitvā ujuṃ kāyaṃ» of the Kappinasutta)
+    near_end = [w for bb, w in moorings if bb >= len(base) - _bounds.EDGE_WORDS]
+    if not near_end:                    # no anchor at the unit's end (AN 10.130, Cᵉ)
+        return Text(test[:cut]) if cut < len(test) else t
+    last_b = max(bb for bb, _ in moorings if bb >= len(base) - _bounds.EDGE_WORDS)
+    w1 = min(w for bb, w in moorings if bb == last_b)     # the base's latest word (Vin V.47, Cᵉ)
+
+    def near(a):
+        return a and any(_bounds.distance(a, x) <= OWN_CLOSING_RATE * max(len(a), len(x))
+                         for x in tail)
+
+    def theirs(c):
+        # the edition's own closing in another form, or split in two words (Kv I.38, Cᵉ:
+        # «pañcamo vaggo» for «pañcamavaggo»; Ja 340, Sᵉ: «cullakuṇālavaggo»)
+        a = _bounds.letters(test[c])
+        two = a + (_bounds.letters(test[c + 1]) if c + 1 < len(test) else '')
+        # ...or its second half (Kv I.125, Cᵉ: «aṭṭhārasamo vaggo»; Vv 37: «visālakkhī vimānaṃ»)
+        half = (_bounds.letters(test[c - 1]) if c > 0 else '') + a
+        return not (near(a) or near(two) or near(half) or a == own)
+    for c in range(w1 + 1, cut):
+        if _bounds.kind_of(test[c], SIGLUM[e]) == TITLE and theirs(c):
+            cut = c                     # the earlier of the two cuts
+            break
+    return Text(test[:cut]) if cut < len(test) else t
+
+
+def bounded(base_txt: str, t: str, e: str, report: dict = None, uid: str = None) -> str:
+    """`trim_window` with the edges found by `alignment.bounds`."""
+    from foureditions.alignment import bounds as _bounds
+    base, test = base_txt.split(), t.split()
+    moorings = anchors(base, test)
+    if len(moorings) < 2:
+        return t
+    (b0, w0), (b1, w1) = moorings[0], moorings[-1]
+    desde = max(0, w0 - b0 - ANCHOR_MARGIN)
+    hasta = min(len(test), w1 + (len(base) - b1) + ANCHOR_MARGIN)
+    s, how_s = _bounds.start_of(base, test, b0, w0, list(_neighbour_words(uid, -1)))
+    f, how_f = _bounds.end_of(base, test, b1, w1, list(_neighbour_words(uid, 1)))
+    if report is not None:
+        for edge, how in (('comienzo', how_s), ('final', how_f)):
+            key = f'límites automáticos|{SIGLUM[e]}|{edge}|{how}'
+            report[key] = report.get(key, 0) + 1
+    if s is None:
+        # an opening the edition abbreviates: its own title, printed before the first anchor,
+        # is where it starts; else only a mark of its layout moves the edge
+        own = _bounds.own_title_at(test, desde, w0, SIGLUM[e], base[0] if base else '')
+        s = own if own is not None else _bounds.layout_edge(test, w0, desde, SIGLUM[e])
+    elif how_s != 'tras la unidad anterior' and s > desde:
+        # without the neighbour's text, only a mark of the edition's layout moves an edge
+        s = _bounds.layout_edge(test, s, desde, SIGLUM[e])
+    f = hasta if f is None else f
+    if how_f != 'tras la unidad anterior' and f < hasta:
+        f = _bounds.layout_end(test, f, hasta, SIGLUM[e])
+    # an anchor in a neighbouring unit stretches the unit over it: the neighbour inside
+    s0 = _bounds.inner_start(base, test, s, f, list(_neighbour_words(uid, -1)))
+    if s0 is not None:
+        s = s0
+        how_s = 'unidad anterior dentro'
+    f0 = _bounds.inner_end(base, test, s, f, list(_neighbour_words(uid, 1)), SIGLUM[e])
+    if f0 is not None:
+        f = f0
+        how_f = 'unidad siguiente dentro'
+    if report is not None:
+        for edge, how in (('comienzo', how_s), ('final', how_f)):
+            if how.endswith('dentro'):
+                key = f'límites automáticos|{SIGLUM[e]}|{edge}|{how}'
+                report[key] = report.get(key, 0) + 1
+    if AUTO_BOUNDS_LAYOUT:
+        s, f = _bounds.by_layout(test, s, f, SIGLUM[e], max(w0, s), min(w1, f - 1),
+                                 base[0] if base else '',
+                                 base[:_bounds.EDGE_WORDS], base[-_bounds.EDGE_WORDS:],
+                                 before=list(_neighbour_words(uid, -1)),
+                                 after=list(_neighbour_words(uid, 1)))
+    s, f, how_x = _bounds.by_exception(test, s, f, uid, SIGLUM[e])
+    if how_x and report is not None:
+        key = f'límites: excepción {how_x}|{uid}|{SIGLUM[e]}'
+        report[key] = report.get(key, 0) + 1
+    if f <= s:
+        return Text(test[desde:hasta])
+    return Text(test[s:f])
+
+
 def trim_window_py(base_txt: str, txt_witness: str) -> str:
     """Retain only the witness span corresponding to the base.
 
@@ -5058,6 +5280,38 @@ def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=()) -> li
     return out
 
 
+#: **A note of the Mahāsaṅgīti alone is referred too** (2026-12-12): the notes the Mᵉ alone
+#: makes are joined after the other editions are marked as referred (`_mark_referred`,
+#: `_mark_referred_line`, `PTS_JA_REFERRAL`), and kept no mark. Since the sutta title of the
+#: Mᵉ is collated (`ms.SUTTA_TITLE_IN`), MN 92 «selasuttaṃ» was a note in which Eᵉ, referred
+#: whole to the Sutta Nipāta, was not named as referred. Each such note now takes the marks
+#: of the other editions' collation, by the same rules.
+MS_ONLY_REFERRED = True
+
+
+def _referred_ms_only(out: list, vs: list, txt: dict) -> list:
+    """The referral marks (`Variant.referred`) of the four editions' collation, on the notes
+    only the Mᵉ made."""
+    own = {(v.position, v.base) for v in vs}
+    alone = [v for v in out if (v.position, v.base) not in own]
+    if not alone:
+        return out
+    scratch = {}
+    marked = list(alone)
+    if PTS_EXPLICIT_REPEAT and txt.get('pts') in _BORROWED:
+        marked = _mark_referred(marked, (txt.get(BASE) or '').split(), txt['pts'], scratch)
+    for e in LINE_VV_REFERRAL:
+        if (e, txt.get(e)) in _LINE_WHOLE_REFERRAL:
+            marked = _mark_referred_line(marked, e, scratch)
+    if PTS_JA_REFERRAL and 'pts' not in txt and txt.get(BASE) in _JA_REFERRED:
+        ee = SIGLUM['pts']
+        marked = [dataclasses.replace(v, referred=tuple(v.referred or ()) + (ee,))
+                  for v in marked]
+    by = {(v.position, v.base): v for v in marked}
+    return [by.get((v.position, v.base), v) if (v.position, v.base) not in own else v
+            for v in out]
+
+
 def _junta_ms(vs: list, ms_variants: list) -> list:
     """Place Ms readings in other witnesses' notes sharing base position
     and lemma, or in their own note. **One note per lemma**: composition
@@ -5124,6 +5378,8 @@ def variantes(txt: dict, report: dict = None,
             quiet.setdefault(p, {}).update(ss)
         collated.extend(su_puesto)           # `Ms` when the gate let the Mahāsaṅgīti in
         out = _junta_ms(vs, ms_variants)
+        if MS_ONLY_REFERRED:
+            out = _referred_ms_only(out, vs, txt)
         return _with_concord(out, agree, quiet, collated) if own and CONCORD else out
     from collatex import Collation, collate
     # C aligner, when compiled AND requested (`FOUREDITIONS_ALINEADOR=c`):
@@ -5189,7 +5445,11 @@ def variantes(txt: dict, report: dict = None,
         t = _join_divisions(base_txt, _for_collation_words(t), report, elision, other)
         trimmed = _window_exception(t, sheets, e, report)
         if trimmed is None:
-            trimmed = trim_window(base_txt, t)
+            trimmed = bounded(base_txt, t, e, report, (sheets or {}).get(UNIT_ID)) \
+                if AUTO_BOUNDS and e in AUTO_BOUNDS_FOR else trim_window(base_txt, t)
+            if TRIM_TRAILING_TITLES:
+                # also after the aligner: an end it rejected keeps the next rule (Vin I.24, Eᵉ)
+                trimmed = _trailing_titles(base_txt, trimmed, e, (sheets or {}).get(UNIT_ID))
         sobra = len(t.split()) - len(trimmed.split())
         if sobra:
             report['palabras de ventana recortadas'] = \
@@ -5876,6 +6136,36 @@ def _window_surplus(base: str, reading: str, i: int, lo: int, hi: int,
     return nl > 10 and nl > EDGE_SURPLUS * nb
 
 
+#: **The reading before the surplus** (2026-12-12): CollateX sets the excess after the base's last
+#: word in that word's cell, and the whole reading went as surplus, the witness's own word with
+#: it: AN 4.69, Eᵉ «pāpuṇāti yasmiṃ bhikkhave samaye…» for «pāpuṇeti», once Cᵉ no longer carried
+#: the next sutta to align that excess with. When the reading's first words (its last, at the
+#: start) are as many as the base's and within `UNCROSS_RATE` edits per letter of them, they are
+#: kept as the reading and only the rest is surplus.
+SURPLUS_KEEPS_READING = True
+
+
+def _surplus_reading(base: str, reading: str, at_end: bool):
+    """The witness's own words at the edge of a surplus reading, or None (see above)."""
+    if not SURPLUS_KEEPS_READING:
+        return None
+    from foureditions.alignment.bounds import distance, letters
+    b, w = base.split(), reading.split()
+    x = ''.join(letters(z) for z in b)
+    best = None
+    # as many words as the base, or a few more: the edition may write it divided (Vv 37, Cᵉ:
+    # «visālakkhī vimānaṃ pāricchattaka…» for «visālakkhivimānaṃ»)
+    for n in range(max(1, len(b) - 1), len(b) + 3):
+        part = w[:n] if at_end else w[-n:]
+        y = ''.join(letters(z) for z in part)
+        if not x or not y or len(part) >= len(w):
+            continue
+        r = distance(x, y) / max(len(x), len(y))
+        if r <= UNCROSS_RATE and (best is None or r < best[0]):
+            best = (r, part)
+    return Text(best[1]) if best else None
+
+
 #: PLAN-divisiones.md, phase 3. Same `censo_divisiones.py` threshold distinguishing
 #: division-truncated readings from added-word truncation, measured against
 #: harness `division_variante` (fabricated and actual MN 22 §234), where joining
@@ -6036,6 +6326,108 @@ def _a_correspondences(rows: list, jb: int, witnesses: list, marcas, marcas_t, r
     for a, b in reversed(joined):
         row = [_tjoin(rows[x][c] for x in range(a, b + 1)) for c in range(len(witnesses))]
         rows[a:b + 1] = [row]
+
+#: **A witness that opens without the unit's title** (docs/PLAN-alineador-de-limites.md): with
+#: the unit's bounds exact, nothing of the unit before is left to fill the title's row, and the
+#: aligner pairs the witness's first word with the title, leaving the next base word silent:
+#: Ud 3.2, Eᵉ «evam me sutaṃ», read as «Eᵉ evam» for «nandasuttaṃ» and «Eᵉ omits evaṃ»; Ja 15,
+#: «aṭṭhakhuraṃ» for «kharādiyajātakaṃ». When a witness's first word stands in a row with one
+#: base word, the next base row is silent for it, and that word is by letters (without
+#: diacritics) within `UNCROSS_RATE` edits per letter of that next base word and nearer it than
+#: the first, the word goes to that row. The same, mirrored, at the witness's last word.
+#: Likewise when the witness's first text stands in a row without base just before the table's
+#: first base row, silent for it: the aligner set its title in another form beside the
+#: neighbour's ordinal that Sᵉ/Kᵉ carry (SN 8.9, Eᵉ «koṇḍañño», next to «navamaṃ»; SN 1.17
+#: «dukkaraṃ or kummo»; SN 2.16 «sudatto»). It goes to that row when the witness's text begins
+#: with a run of at least `UNCROSS_COMMON` letters found in the base word, at least half the
+#: shorter of the two, and is not a vagga's or nipāta's heading; or, before the title's row, when
+#: the edition lays all of it out as a title (`_laid_out_as_title`: Vin III.34, Eᵉ «PĀCITTIYA,
+#: VIII.» for «aṭṭhamasikkhāpadaṃ»).
+UNCROSS_AT_EDGES = True
+UNCROSS_RATE = 0.25
+UNCROSS_COMMON = 5
+
+
+def _common_start_run(a: str, b: str) -> int:
+    """Length of the longest run of letters that begins `a` and is found anywhere in `b`: the
+    witness's title begins with it (SN 2.16, «sudatto» in «vāsudattasuttaṃ»), not a run inside
+    it (Vin I.6, «sāvatthiyaṃ» and «vinītavatthu» share «avatth»)."""
+    n = 0
+    while n < len(a) and a[:n + 1] in b:
+        n += 1
+    return n
+
+
+def _laid_out_as_title(cell, siglum: str) -> bool:
+    """Whether every word of a witness's cell is laid out as a title in that edition
+    (`layout_kinds`): the edition's own heading for the unit, whatever its words (Vin III.34,
+    Eᵉ: «PĀCITTIYA, VIII.» for «aṭṭhamasikkhāpadaṃ»)."""
+    from foureditions.alignment.bounds import kind_of
+    from foureditions.sources.layout_kinds import TITLE
+    words = cell.split()
+    return bool(words) and all(kind_of(w, siglum) == TITLE for w in words)
+
+
+#: endings of a vagga's or nipāta's heading, which is not the sutta's title (SN 35.134, Kᵉ:
+#: «devadahavaggo» for «devadahasuttaṃ»)
+_DIVISION_ENDINGS = ('vaggo', 'vagga', 'vaggā', 'nipāto', 'nipāta')
+
+
+def _division_heading(cell: str) -> bool:
+    from foureditions.alignment.bounds import letters
+    last = cell.split()[-1] if cell.split() else ''
+    return any(letters(last).endswith(letters(x)) for x in _DIVISION_ENDINGS)
+
+
+def _uncross_at_edges(rows: list, jb: int, witnesses: list, report: dict = None) -> None:
+    from foureditions.alignment.bounds import distance, letters
+
+    def rate(a, b):
+        a, b = letters(a), letters(b)
+        return distance(a, b) / max(len(a), len(b), 1)
+    n = len(rows)
+    for j, t in enumerate(witnesses):
+        if j == jb:
+            continue
+        seen = [i for i in range(n) if rows[i][j]]
+        if not seen:
+            continue
+        for r, step in ((seen[0], 1), (seen[-1], -1)):
+            w, b1 = rows[r][j], rows[r][jb]
+            if not b1 or len(w.split()) != 1 or len(b1.split()) != 1 or w == b1:
+                continue
+            r2 = r + step
+            while 0 <= r2 < n and not rows[r2][jb] and not rows[r2][j]:
+                r2 += step
+            if not (0 <= r2 < n) or rows[r2][j] or len(rows[r2][jb].split()) != 1:
+                continue
+            near, far = rate(w, rows[r2][jb]), rate(w, b1)
+            if near <= UNCROSS_RATE and near < far:
+                rows[r2][j], rows[r][j] = w, ''
+                if report is not None:
+                    key = f'palabra del borde a su fila|{t}'
+                    report[key] = report.get(key, 0) + 1
+        based = [i for i in range(n) if rows[i][jb]]
+        if not based:
+            continue
+        for r2, step in ((based[0], -1), (based[-1], 1)):
+            if rows[r2][j]:
+                continue
+            r = r2 + step
+            if not (0 <= r < n) or rows[r][jb] or not rows[r][j] \
+                    or any(rows[i][j] for i in (range(r) if step < 0 else range(r + 1, n))):
+                continue
+            a, b2 = letters(rows[r][j]), letters(rows[r2][jb])
+            c = _common_start_run(a, b2)
+            if (c >= UNCROSS_COMMON and 2 * c >= min(len(a), len(b2))
+                    and not _division_heading(rows[r][j])) \
+                    or (step < 0 and _laid_out_as_title(rows[r][j], t)
+                        and not _division_heading(rows[r][j])):
+                rows[r2][j], rows[r][j] = rows[r][j], ''
+                if report is not None:
+                    key = f'título del borde a su fila|{t}'
+                    report[key] = report.get(key, 0) + 1
+
 
 def _merge_orphans(rows: list, jb: int, witnesses: list) -> None:
     """Merge an orphan row —without base reading— WITHIN a witness cell
@@ -6940,6 +7332,106 @@ def _uncross_at_mark(rows: list, jb: int, anotadas: list, untouchable: set,
             report.get('omisión ante la marca, descruzada', 0) + 1
 
 
+#: **A keyword between two marks resumes the text where its word is** (2026-12-12,
+#: docs/PLAN-alineador-de-limites.md). The PTS abridges the Apadāna's refrain to the first word
+#: of each stanza: «kilesā …pe… sāgataṃ …pe… paṭisambhidā …pe…» (Tha-ap 439). The aligner set
+#: «sāgataṃ» in the first silent row after «kilesā …pe…», «jhāpitā mayhaṃ», and the rows of
+#: «svāgataṃ vata me āsi» stayed silent: «jhāpitā mayhaṃ] Eᵉ sāgataṃ». When a witness's single
+#: word stands between its marks, in a row of several base words or of one it does not resemble,
+#: and that row or one of the next `_RESUME_ROWS` rows, all silent for it, has a base word within
+#: `UNCROSS_RATE` edits per letter of it (without diacritics), that row is split around that word
+#: (`_part_before`) and the witness's word, with its mark, goes there (Tha-ap 399: the VRI writes
+#: more of the refrain, «jhāpitā mayhaṃ … svāgataṃ vata me āsi», in one row). Nothing else is
+#: moved.
+RESUME_AFTER_MARK = True
+_RESUME_ROWS = 8
+
+
+def _part_before(rows: list, jb: int, fa: list, k: int, marcas: list):
+    """`_part` for a row that may carry additions at its end (`_additions`: `Y X`): every cell
+    with text begins with the row's base words, the first `k` go to a new row before it, and the
+    row keeps the rest with its additions and its identity. `None` when a cell does not begin
+    with the base words."""
+    base = fa[jb].split()
+    if not 0 < k < len(base):
+        return None
+    for c in fa:
+        if c and [str(x) for x in c.split()[:len(base)]] != [str(x) for x in base]:
+            return None
+    ahead = [Text(c.split()[:k]) if c else Text([]) for c in fa]
+    for q in range(len(fa)):
+        if fa[q]:
+            fa[q] = Text(fa[q].split()[k:])
+    rows.insert(next(i for i, g in enumerate(rows) if g is fa), ahead)
+    for e in marcas:
+        if e[2] is fa and ahead[e[1]]:
+            if e[3] <= k:
+                e[2] = ahead
+            else:
+                e[3] -= k
+    return ahead
+
+
+def _resume_after_mark(rows: list, jb: int, anotadas: list, own_additions: set,
+                       report: dict) -> None:
+    """`own_additions`: `(id(row), siglum)` of the rows where that witness has an addition or
+    text in full (`_additions`): its word is not moved out of them; the other witnesses'
+    additions stay at the end of their row (`_part_before`)."""
+    from foureditions.alignment.bounds import distance, letters
+
+    def rate(a, b):
+        a, b = letters(a), letters(b)
+        return distance(a, b) / max(len(a), len(b), 1)
+
+    def at(g):
+        return next(i for i, x in enumerate(rows) if x is g)
+    for e in list(anotadas):
+        t, j, f, q = e
+        if f is None or not f[j] or q != len(f[j].split()):
+            continue                    # a mark that closes its cell
+        s = at(f)
+        r = next((i for i in range(s + 1, len(rows)) if rows[i][j]), None)
+        if r is None or not rows[r][jb] or (id(rows[r]), t) in own_additions:
+            continue
+        w = rows[r][j]
+        if len(w.split()) != 1 or not any(o[1] == j and o[2] is rows[r] and o[3] == 1
+                                          for o in anotadas):
+            continue                    # one word, closed by its own mark
+        here = rows[r][jb].split()
+        k = next((i for i, b in enumerate(here) if rate(w, b) <= UNCROSS_RATE), None)
+        if k is not None and len(here) == 1:
+            continue                    # it is where its word is
+        found = (r, k) if k is not None else None
+        for x in range(r + 1, min(len(rows), r + 1 + _RESUME_ROWS)) if found is None else ():
+            if rows[x][j]:
+                break
+            words = rows[x][jb].split()
+            k = next((i for i, b in enumerate(words) if rate(w, b) <= UNCROSS_RATE), None)
+            if k is not None:
+                found = (x, k)
+                break
+        if found is None:
+            continue
+        x, k = found
+        old, target = rows[r], rows[x]
+        old[j] = Text([])               # the witness's word leaves its row before any split
+        if k > 0 and _part_before(rows, jb, target, k, anotadas) is None:
+            old[j] = w
+            continue
+        if len(target[jb].split()) > 1:
+            head = _part_before(rows, jb, target, 1, anotadas)
+            if head is None:
+                old[j] = w
+                continue
+            target = head
+        target[j] = w
+        for o in anotadas:
+            if o[1] == j and o[2] is old:
+                o[2] = target
+        report['palabra tras la marca, a su fila'] = \
+            report.get('palabra tras la marca, a su fila', 0) + 1
+
+
 #: **A mark that closes a shorter reading splits the row** (2026-11-24,
 #: docs/planes/PLAN-marca-en-lectura.md). Witness `apaṃ …pe…`, base `āpaṃ
 #: āpato saññatvā`: the aligner puts `apaṃ` in one row with the three base
@@ -7127,6 +7619,8 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
     before = {t: [w for f in rows for w in f[j].split()] for j, t in enumerate(witnesses)
               if (marcas_t or {}).get(t)}
     _merge_orphans(rows, jb, witnesses)
+    if UNCROSS_AT_EDGES:
+        _uncross_at_edges(rows, jb, witnesses, report)
     _a_correspondences(rows, jb, witnesses, marcas, marcas_t, report)
     # PLAN-collate-norma.md, phase 3: after fusion —division is not addition—
     # and before `coverage`, for the same reason as fusion.
@@ -7206,6 +7700,8 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
         _split_at_mark(rows, jb, anotadas, untouchable, report, shift, marcas)
     if UNCROSS_AT_MARK:
         _uncross_at_mark(rows, jb, anotadas, untouchable, report)
+    if RESUME_AFTER_MARK:
+        _resume_after_mark(rows, jb, anotadas, añadidas | completas, report)
     number = {id(f): i for i, f in enumerate(rows)}
     for t, j, f, q in anotadas:
         if f is not None and q == len(f[j].split()):
@@ -7326,9 +7822,15 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
             if not (lo <= i <= hi):                   # outside its window
                 continue
             if _window_surplus(base, v, i, *together[t], primero, postrero):
+                kept = _surplus_reading(base, v, i == together[t][1] and postrero)
                 report['palabras de sobra en el borde'] = \
-                    report.get('palabras de sobra en el borde', 0) + len(v.split())
-                continue
+                    report.get('palabras de sobra en el borde', 0) + len(v.split()) - \
+                    (len(kept.split()) if kept else 0)
+                if kept is None:
+                    continue
+                v = kept
+                report['lectura conservada ante la sobra del borde'] = \
+                    report.get('lectura conservada ante la sobra del borde', 0) + 1
             if sandhi_only(base, v):
                 report['sandhi externo'] = report.get('sandhi externo', 0) + 1
                 continue                      # same sequence, different junction

@@ -77,6 +77,16 @@ _PE_SPLIT = re.compile(r'^\s*pe\b\s*…?')
 _EXCLUDED = ('<header', '<li', '<h1', '<h2', '<h3', '<h4', '<h5', '<h6', 'uddana')
 
 
+#: **The sutta's title reaches the collation** (docs/PLAN-titulos.md; Jorge, 2026-12-12: «Añade
+#: detección de títulos para Me»). SuttaCentral prints each sutta's title in its header
+#: (`<h1 class='sutta-title'>`: 7,275 files; `range-title`: 92), which was always left out, so
+#: the VRI title had nothing of the Mᵉ against it. With `con_rotulos` it now goes in, as a heading
+#: (`ms_books.segment_kind`: a title for `layout_kinds`). The header's other lines (collection,
+#: vagga, division) are still left out: they repeat on every sutta. `False`: as before.
+SUTTA_TITLE_IN = True
+SUTTA_TITLE_TEMPLATES = ("class='sutta-title'", "class='range-title'")
+
+
 def is_text(clave: str, template: str, con_rotulos: bool = False) -> bool:
     """Is this segment text, according to its key and the layout? With `con_rotulos`,
     also the section headings and closings: it is what the VRI collates, which carries its
@@ -84,7 +94,11 @@ def is_text(clave: str, template: str, con_rotulos: bool = False) -> bool:
     if ':0.' in clave or clave.endswith(':0'):
         # `dhp2:0` is the title of the story of each Dhammapada verse (`Maṭṭhakuṇḍalīvatthu`):
         # the VRI does not carry it in its text
-        return False
+        # …but the sutta's own title (`<h1 class='sutta-title'>`, `mn14:0.2`
+        # «Cūḷadukkhakkhandhasutta») is collated with `con_rotulos`, marked as a title
+        # (`SUTTA_TITLE_IN`); the rest of the header (collection, vagga) is not
+        return (con_rotulos and SUTTA_TITLE_IN and not clave.endswith(':0')
+                and any(x in (template or '') for x in SUTTA_TITLE_TEMPLATES))
     if con_rotulos:
         return True
     p = (template or '').split('{')[0]

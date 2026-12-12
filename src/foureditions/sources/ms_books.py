@@ -640,7 +640,9 @@ def unit_runs(vri_file: str, units: list = None) -> tuple:
 #: composed note (`measure_uncovered_sites`), 1,235 were words of an Ms heading. The heading
 #: segments still take part in the book's alignment; only the text the unit receives leaves
 #: them out. Closings («Paṭhamaṃ.», «…niṭṭhito»), which the VRI also prints, stay.
-HEADINGS_IN = False
+#: **Back in, marked** (docs/PLAN-titulos.md, D2; Jorge, 2026-12-12: «D2 sí»): each heading word
+#: is known to be a title (`layout_kinds.kinds`), and a title is annotated only against a title.
+HEADINGS_IN = True
 
 
 def unit_text(vri_file: str, i: int, runs: dict) -> list:

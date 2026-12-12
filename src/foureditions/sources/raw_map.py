@@ -74,13 +74,20 @@ def sheet(sig: str, ref: str):
             words = pn.normalize(p.text, 'pts', libro=libro).split()
             return words, raw.split(), _align(raw, words, 'pts', libro=libro)
         if sig == 'Ce':
-            from foureditions.sources import bjt
+            from foureditions.sources import bjt, layout_kinds
             f, n = ref.rsplit(':', 1)
             p = bjt.page(f, int(n))
             if p is None:
                 return None
-            raw = bjt.clean(p.crudo)
-            words = pn.normalize(bjt.clean(p.text), 'bjt').split()
+            from foureditions.alignment import collate as co
+            if co.CE_TITLES_IN:
+                # titles and colophons are in the sheet (`layout_kinds.bjt_sheet`)
+                raw = bjt.clean('\n'.join(e.text for e in p.entries))
+                words = pn.normalize(' '.join(layout_kinds.bjt_sheet(f, int(n), True)[0]),
+                                     'bjt').split()
+            else:
+                raw = bjt.clean(p.crudo)
+                words = pn.normalize(bjt.clean(p.text), 'bjt').split()
             return words, raw.split(), _align(raw, words, 'bjt')
         if sig == 'Se':
             from foureditions.sources import se

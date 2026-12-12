@@ -125,8 +125,34 @@ def _page_headers(filename: str) -> frozenset:
         if s.startswith(('footnote:', 'page number:')) or re.search(r'\[\d+\]', s) \
                 or ' .' in s or s.endswith('.') or s.endswith('-'):
             continue
+        if TITLES_IN and j + 1 in _unit_starts(filename) and _HEADING_RE.match(s):
+            # a unit's own title at the top of its page («catutthaṁ cūḷadukkhakkhandhasuttaṁ»
+            # above «[209] evamme sutaṁ», MN 14), not the running head
+            continue
         out.add(j)
     return frozenset(out)
+
+
+@lru_cache(maxsize=None)
+def _all_unit_starts() -> dict:
+    """`{file: frozenset of 0-based line indices}` where a unit's Kᵉ locator starts."""
+    from foureditions.config.runtime import project_path as _pp
+    out = {}
+    path = os.path.join(os.path.dirname(_pp('khmer')), '..', 'units', 'tipitaka.json')
+    path = os.path.normpath(path)
+    if not os.path.exists(path):
+        return {}
+    for u in json.load(open(path, encoding='utf-8')):
+        k = u.get('ke') or {}
+        if k.get('file') and k.get('lines'):
+            first = str(k['lines']).split(';')[0].split('-')[0]
+            if first.isdigit():
+                out.setdefault(k['file'], set()).add(int(first) - 1)
+    return {f: frozenset(v) for f, v in out.items()}
+
+
+def _unit_starts(filename: str) -> frozenset:
+    return _all_unit_starts().get(filename, frozenset())
 
 
 @lru_cache(maxsize=64)
@@ -191,10 +217,29 @@ def _line_pages(filename: str) -> tuple:
     return tuple(out)
 
 
-def _body_lines(location: str) -> list:
+#: **Kᵉ's headings reach the collation, marked** (docs/PLAN-titulos.md, phase 2a; 2026-12-12).
+#: The lines `_heading_lines` finds were left out of the body, so a VRI title had nothing of the
+#: Kᵉ to stand against (MN 13 n 145: «Kᵉ niṭṭhitaṃ» on «cūḷadukkhakkhandhasuttaṃ»). They now
+#: stay, also before the first passage marker of a span, and `line_kinds` says what each body line
+#: is: a title, a colophon (`layout_kinds.is_colophon`) or body. `False`: left out, as before.
+TITLES_IN = True
+
+
+def line_kind(filename: str, k: int, line: str) -> str:
+    """What line `k` of `filename` is: `title`, `colophon` or `body` (`layout_kinds`)."""
+    from foureditions.sources import layout_kinds as lk
+    if k in _heading_lines(filename):
+        # «brahmajālasuttaṁ paṭhamaṁ» opens DN 1: an ordinal after the name is the Kᵉ title's
+        # own form; only `niṭṭhita…`/`samatta…` make a heading line a colophon
+        return lk.COLOPHON if re.search(r'niṭṭhit|samatt', line) else lk.TITLE
+    return lk.COLOPHON if lk.is_colophon(line) and len(line.split()) <= 6 else lk.BODY
+
+
+def _body_lines(location: str, with_kinds: bool = False) -> list:
     """`(page, line)` of the body of a file:lines locator, without
     pagination or apparatus; a word broken at a line end is joined and kept
-    on the page where it starts."""
+    on the page where it starts. `with_kinds`: `(page, line, kind)`, the kind of the
+    line where the joined line starts (`line_kind`)."""
     filename, _, spec = location.partition(':')
     if not spec:
         raise KEError(f'localizador sin líneas: {location!r}')
@@ -207,26 +252,49 @@ def _body_lines(location: str) -> list:
     for piece in spec.split(';'):
         low, _, high = piece.partition('-')
         first = int(low) - 1
-        span = [(pages[k], line.strip()) for k, line in enumerate(raw[first:int(high or low)], first)
+        # the unit's own title stands just above the line its locator starts on
+        # («catutthaṁ cūḷadukkhakkhandhasuttaṁ» above «[209] evamme sutaṁ»): with `TITLES_IN` the
+        # span takes the heading lines right above it, over blank and pagination lines
+        j = first - 1
+        while TITLES_IN and j >= 0:
+            x = raw[j].strip()
+            if not x or x.startswith(('footnote:', 'page number:')) or j in page_headers \
+                    or x in running:
+                j -= 1
+                continue
+            if j in headings:
+                first = j
+                j -= 1
+                continue
+            break
+        span = [(pages[k], line.strip(), k) for k, line in enumerate(raw[first:int(high or low)], first)
                 if not line.startswith(('footnote:', 'page number:'))
                 and line.strip() and not _SEPARATOR_RE.match(line.strip())
                 and line.strip() not in running
                 and k not in page_headers
-                and k not in headings]
+                and (TITLES_IN or k not in headings)]
         # Titles and section headings before the first passage marker belong to the
-        # volume's front matter, not to the unit's Pali.
-        for index, (_, line) in enumerate(span[:12]):
+        # volume's front matter, not to the unit's Pali. With `TITLES_IN`, the headings
+        # just before the marker stay: they are the unit's own title.
+        for index, (_, line, _k) in enumerate(span[:12]):
             if re.search(r'\[\d+\]', line):
-                span = span[index:]
+                start = index
+                while TITLES_IN and start > 0 and span[start - 1][2] in headings:
+                    start -= 1
+                span = span[start:]
                 break
+        # a heading after the span's last body line is the next unit's title, not this one's
+        while TITLES_IN and span and span[-1][2] in headings \
+                and not re.search(r'niṭṭhit|samatt', span[-1][1]):
+            span = span[:-1]
         joined = []
-        for page, line in span:
+        for page, line, k in span:
             if joined and _BROKEN_RE.search(joined[-1][1]):
-                joined[-1] = (joined[-1][0], joined[-1][1][:-1] + line)
+                joined[-1] = (joined[-1][0], joined[-1][1][:-1] + line, joined[-1][2])
             else:
-                joined.append((page, line))
+                joined.append((page, line, line_kind(filename, k, line)))
         body.extend(joined)
-    return body
+    return body if with_kinds else [(p_, l_) for p_, l_, _ in body]
 
 
 def _body_of(location: str) -> str:
@@ -269,6 +337,26 @@ def _file_of_volume(vol: int) -> str:
                 and int(name.split('-', 1)[0]) == vol:
             return name
     raise KEError(f'no hay volumen {vol}')
+
+
+@lru_cache(maxsize=16)
+def _page_kinds(filename: str) -> dict:
+    """`{page: kind of each raw token}` of a whole file, parallel to `_page_bodies`."""
+    out = {}
+    for page, line, kind in _body_lines(f'{filename}:1-{len(_raw(filename))}', with_kinds=True):
+        out.setdefault(page, []).extend([kind] * len(line.split()))
+    return {k: tuple(v) for k, v in out.items()}
+
+
+def page_token_kinds(ref: str):
+    """The kind of each raw token of `page_text(ref)`, or None."""
+    vol, _, page = ref.removeprefix('Kh ').partition(':')
+    if not (vol.isdigit() and page.isdigit()):
+        return None
+    for k, v in _page_kinds(_file_of_volume(int(vol))).items():
+        if k.isdigit() and int(k) == int(page):
+            return v
+    return None
 
 
 def page_text(ref: str):

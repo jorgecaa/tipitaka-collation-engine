@@ -365,7 +365,12 @@ def test_vin_printed_opening_then_abbreviation():
     assert 'pts: pasajes del Vinaya remitidos por capítulo' not in report
     v = collate.variantes(t, r2, sheets)
     assert v and not any(x.readings.get('Ee') for x in v)
-    assert all((x.quiet or {}).get('Ee') == 'abbr.' for x in v)
+    # the VRI title is in the unit since 2026-12-12 (docs/PLAN-titulos.md, 2b); the PTS prints
+    # no title in the Vinaya, and its text starts after it: there Eᵉ is out of reach
+    title, rest = v[0], v[1:]
+    assert (title.position, title.base) == (1, 'ācariyavattakathā')
+    assert (title.quiet or {}).get('Ee') in (None, collate.BEYOND) and 'Ee' not in title.readings
+    assert all((x.quiet or {}).get('Ee') == 'abbr.' for x in rest)
 
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
@@ -652,7 +657,8 @@ def test_an_3_156_is_the_pubbanhasutta_and_its_own_unit():
     assert 'quarantine' in c['flags']
     units = collate._units()
     base = collate.texts(units, collate.locate(units, 'AN 3.155'))[collate.BASE]
-    assert base.startswith('tisso imā') and 'pubbaṇhasamaya' not in base
+    # the unit opens with its own title since 2026-12-12 (docs/PLAN-titulos.md, 2b)
+    assert base.startswith('9. vandanāsuttaṃ tisso imā') and 'pubbaṇhasamaya' not in base
     txt = collate.texts(units, collate.locate(units, 'AN 3.156'))
     assert txt[collate.BASE].endswith('paṇṇāsako samatto.') and 'paṭipadā' not in txt[collate.BASE]
     for edition, reader in (('se', se), ('ke', ke)):

@@ -24,7 +24,7 @@ import sys
 
 ATTRIBUTE = 'unknown'
 CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits-checked', 'omits', 'omits-refuted', 'variant', 'spelling', 'vowel',
-          'base', 'infull', 'heading', 'omits-heading', 'unavailable', 'absent')
+          'base', 'infull', 'heading', 'omits-heading', 'no-heading', 'no-title-printed', 'unavailable', 'absent')
 ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
 LIKE = 'like-'
 CALLAN = {'fuera': 'unreached', 'abbr.': 'abbreviates', 'om.': 'omits', 'igual': 'base',
@@ -146,6 +146,14 @@ def _safe_parse_xml(raw: str) -> None:
 def cause_of(why: str, clase: str) -> str:
     w = why or ''
     if w.startswith('título o colofón'):
+        from foureditions.apparatus.collated import LAYOUT_REASONS, NO_TITLE_PRINTED
+        end = w.rsplit(': ', 1)[-1]
+        if TITLES_BY_LAYOUT and end == NO_TITLE_PRINTED:
+            # D1, Jorge 2026-12-12: «no recibe omits» where the edition prints no sutta title
+            return 'no-title-printed'
+        if TITLES_BY_LAYOUT and end in LAYOUT_REASONS:
+            # what the edition has there is not its title, nor its colophon (`title_claim`)
+            return 'no-heading'
         # the edition has no title there: «omite el título» (Jorge, 2026-12-08)
         return 'omits-heading' if clase in ('silencio', 'omisión') else 'heading'
     if w.startswith(SPELLING):
@@ -397,7 +405,7 @@ def spelling_only(lemma: str, text: str) -> bool:
 
 
 def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = '',
-             readings: dict = None, texts: dict = None) -> tuple:
+             readings: dict = None, texts: dict = None, heading: bool = False) -> tuple:
     """The card's value and the witnesses it knows nothing of; the form of a witness whose cause is
     one of `FORM_CAUSES` goes into `readings` (siglum → text)."""
     callan, lecturas = entry.get('callan') or {}, entry.get('lecturas') or {}
@@ -422,6 +430,10 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = ''
             form = que.get('lectura', '')
             cause, like = cause_of(entry['apartan'][e].get('por') or '', _class_of(que)), \
                 twin_of(form, cited)
+        elif e in callan and callan[e] == 'otro' and heading and TITLES_BY_LAYOUT:
+            # on a VRI title, the text the edition has there is not its title (`collated.
+            # TITLES_BY_LAYOUT`, docs/PLAN-titulos.md 2c): nothing to publish
+            cause, like = 'no-heading', ''
         elif e in callan and callan[e] == 'otro':
             # text of its own not made a reading (Jorge, 2026-12-08): «spelling only» when its text,
             # kept by the collation (`callan_texto`), differs from the lemma only so; else a
@@ -685,7 +697,8 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
         set_aside = {e: x for e, x in set_aside.items() if x[0] or e in lecturas}
         concord = set((a.get('concord') or '').split())
         readings, texts = {}, {}
-        value, nothing = value_of(cited, concord, entry, set_aside, lemma, readings, texts)
+        value, nothing = value_of(cited, concord, entry, set_aside, lemma, readings, texts,
+                                  heading=a.get('part') == 'heading')
         value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
         value = with_silence(value, f"{unit}|{a.get('n')}", lemma, cited, told, readings)
         value = with_refuted(value, entry, set_aside, told)
@@ -714,6 +727,8 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
 #: unreliable omissions of an addition beside a lemma the edition omits, 1,047 of them in a note
 #: after a mark. `True`: as before.
 OMITS_ADDITION_TWICE = False
+#: see `value_of`: on a VRI title, an edition's text that is not its title is not published
+TITLES_BY_LAYOUT = True
 _OMITS_RDG = re.compile(r'<rdg wit="([^"]+)"[^>]*\bsilence="omits"[^>]*/>')
 
 
@@ -957,6 +972,10 @@ MEANS = {
     'heading': 'la nota es sobre un título o colofón de la VRI, y la edición trae el suyo: su texto va en '
                '`unknown-reading`',
     'omits-heading': 'la nota es sobre un título o colofón de la VRI, y la edición no lo trae',
+    'no-heading': 'la nota es sobre un título o colofón de la VRI, y la edición trae ahí texto de '
+                  'otra clase (cuerpo de texto, colofón o título): no se publica',
+    'no-title-printed': 'la nota es sobre un título de la VRI, y la edición no imprime títulos de '
+                        'sutta en este libro: no se publica como omisión',
     'absent': 'la edición no contiene esta unidad: lo marca la tabla, tras comprobarlo Jorge a '
               'mano (la PTS del Therāpadāna acaba en el vagga 55; la cingalesa no trae el '
               'Milinda; la tailandesa no trae en su canon el Milinda, el Nettippakaraṇa ni el '
