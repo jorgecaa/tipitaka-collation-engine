@@ -31,7 +31,10 @@ site of the same 60-unit PPS sample, mechanically, in this order (first that app
                           record) and the XML's filters set it aside: a real loss of the filter
   sin nota compuesta      nothing above: the collation composed nothing of that witness there
 
-The first nine are not losses of the XML under its rules; the last two are.  Weighted as the
+The first nine are not losses of the XML under its rules; the last two are.  They are tried in
+this order except that `elisión` and `unión` come before `in full`, and `apartada por el
+filtro` before `rótulo o colofón`, `borde de ventana` and `nota vecina` (2026-12-11): a note composed on the site and set aside is a loss
+whatever stands near it.  Weighted as the
 coverage estimate (each site 1/words of its unit), 95 % intervals by a bootstrap over units.
 Writes `var/investigacion/uncovered-sites.tsv` (every site, with its context) and
 `research/precision/uncovered_sites.json`.  Named `measure_`: outside the collation
@@ -151,23 +154,26 @@ def classify(uid: str, folder: str, notes: dict) -> tuple:
                 cls = 'idéntica (lista)'
             elif lem and rd and co.canonical_sandhi(rd) == co.canonical_sandhi(lem):
                 cls = 'sandhi (canónica del cotejo)'
-            elif any(HEADING.search(x) for x in base[i1:i2] + ww[j1:j2]) and \
-                    (not rd or not lem or i2 - i1 <= 3 or j2 - j1 <= 3):
-                cls = 'rótulo o colofón'
-            elif (j2 - j1) - (i2 - i1) >= 2 and any(abs(i1 - m) <= 3 or abs(i2 - m) <= 3 for m in bmarks):
-                cls = 'in full'
-            elif (i2 - i1) - (j2 - j1) >= 1 and any(j1 - 1 <= m <= j2 + 1 for m in wmarks):
-                cls = 'abreviación del testigo'
-            elif (i1 < 10 or i2 > n - 10) and (j2 - j1) > (i2 - i1):
-                cls = 'borde de ventana'
             elif lem and rd and collated.is_elision(lem, rd):
                 cls = 'elisión'
             elif lem and rd and collated.only_juncture(lem, rd):
                 cls = 'unión'
-            elif near(pub, i1, i2, 3):
-                cls = 'nota vecina'
+            elif (j2 - j1) - (i2 - i1) >= 2 and any(abs(i1 - m) <= 3 or abs(i2 - m) <= 3 for m in bmarks):
+                cls = 'in full'
+            elif (i2 - i1) - (j2 - j1) >= 1 and any(j1 - 1 <= m <= j2 + 1 for m in wmarks):
+                cls = 'abreviación del testigo'
+            # a note composed on the site itself and set aside is a loss before any rule by
+            # position (Jorge, 2026-12-11): in 45 Eᵉ sites judged by hand, 8 of the 9 losses
+            # had been taken for a neighbouring note, a heading or the window's edge
             elif near(comp, i1, i2, 0) or (i1 == i2 and near(comp, i1, i1 + 1, 0)):
                 cls = 'apartada por el filtro'
+            elif any(HEADING.search(x) for x in base[i1:i2] + ww[j1:j2]) and \
+                    (not rd or not lem or i2 - i1 <= 3 or j2 - j1 <= 3):
+                cls = 'rótulo o colofón'
+            elif (i1 < 10 or i2 > n - 10) and (j2 - j1) > (i2 - i1):
+                cls = 'borde de ventana'
+            elif near(pub, i1, i2, 3):
+                cls = 'nota vecina'
             else:
                 cls = 'sin nota compuesta'
             ctx = ' '.join(base[max(0, i1 - 4):i1]) + ' [' + lem + '] ' + ' '.join(base[i2:i2 + 4])
@@ -195,13 +201,39 @@ def summarize(units: dict, sample: list) -> dict:
         recall = T / (T + (1 - p) * Uw) if T + Uw else 0.0
         return T, Uw, cls, p, recall
     T, Uw, cls, p, recall = tally(sample)
+    a = cls.get('apartada por el filtro', 0.0)
     rnd = random.Random(cb.SEED)
     bs = sorted(tally([rnd.choice(sample) for _ in sample])[3:] for _ in range(2000))
     ps = sorted(x[0] for x in bs)
     rs = sorted(x[1] for x in bs)
     return {'p_noise': p, 'p_noise_95': [ps[49], ps[1949]],
             'recall': recall, 'recall_95': [rs[49], rs[1949]],
+            # of the sample's sites with a reading of the witness, the share whose only one
+            # was set aside: to set beside `xml_unreliable` (see `xml_readings`)
+            'unreliable_site_share': a / (T + a) if T + a else 0.0,
             'shares': {k: v / Uw for k, v in sorted(cls.items(), key=lambda x: -x[1])}}
+
+
+def xml_readings() -> dict:
+    """Per witness, the published XML's readings: `{'reliable': n, 'unreliable': n}`.
+
+    A check of the classification, not a part of the estimate (Jorge, 2026-12-11): if the
+    sample's share of sites read only by an unreliable reading (`unreliable_site_share`)
+    is far below the XML's share of unreliable readings, the classes by position may be
+    hiding set-aside notes, as they did before 2026-12-11. Readings are not sites (a note
+    may cover several sites, and an unreliable reading may stand where no note was due),
+    so the two shares need not be equal."""
+    rx = re.compile(r'<rdg wit="([^"]+)"([^>]*)>')
+    out = {}
+    for f in glob.glob(os.path.join(cb.PUBLISHED, 'tipitaka-collated', '*.mul.xml')):
+        raw = open(f, 'rb').read()
+        text = raw.decode('utf-16' if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else 'utf-8')
+        for wits, rest in rx.findall(text):
+            kind = 'unreliable' if 'unreliable="true"' in rest else 'reliable'
+            for w in wits.split():
+                d = out.setdefault(w, {'reliable': 0, 'unreliable': 0})
+                d[kind] += 1
+    return out
 
 
 def main():
@@ -235,6 +267,15 @@ def main():
         sub = {u: {'words': d['words'], 'counts': {w: d['counts'][w]} if w in d['counts'] else {},
                    'rows': [r for r in d['rows'] if r['witness'] == w]} for u, d in units.items()}
         res['by_witness'][w] = summarize(sub, samples[w])
+    xml = xml_readings()
+    for w, d in res['by_witness'].items():
+        x = xml.get(w) or {}
+        n = x.get('reliable', 0) + x.get('unreliable', 0)
+        d['xml_readings'] = x
+        d['xml_unreliable'] = x.get('unreliable', 0) / n if n else 0.0
+    tot = {k: sum(x.get(k, 0) for x in xml.values()) for k in ('reliable', 'unreliable')}
+    res['all']['xml_readings'] = tot
+    res['all']['xml_unreliable'] = tot['unreliable'] / max(1, sum(tot.values()))
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     json.dump(res, open(OUT_JSON, 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: res[k] for k in ('units_without_base_marks', 'all', 'by_witness')},
