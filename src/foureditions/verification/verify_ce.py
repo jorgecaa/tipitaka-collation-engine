@@ -148,7 +148,7 @@ def site(row: dict) -> dict:
     if not (file and pag.isdigit() and ref):
         return no('sin página de Cᵉ')
     q = ve.Claim(dict(p))
-    q.update(sigla=SIGLUM, edicion=EDITION, clausula=f'{SIGLUM} omits', texto=f'{SIGLUM} omits',
+    q.update(sigla=SIGLUM, edicion=EDITION, clausula=f'{SIGLUM} absent', texto=f'{SIGLUM} absent',
              clase='omisión', lectura=None, aparato=False, direccion={},
              referencias={**p['referencias'], EDITION: ref})
     t = xml_notes.page({'edicion': EDITION, 'nikaya': q['nikaya'], 'unidad': q['unidad'],

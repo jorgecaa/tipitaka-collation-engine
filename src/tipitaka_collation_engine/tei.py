@@ -2,7 +2,7 @@
 
 The base text is the normalised VRI, the same text that was aligned. Each
 variant is inserted as `<app>` where its lemma stands; readings keep the
-edition siglum and omissions use `<gap reason="omitted"/>`.
+edition siglum and a reading that is not there uses `<gap reason="absent"/>`.
 """
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ def _unit_content(parent: ET.Element, result: collation.Result) -> dict:
                 reading = variant.readings[siglum]
                 rdg = ET.SubElement(app, q('rdg'), {'wit': f'#{siglum}'})
                 if reading == '':
-                    ET.SubElement(rdg, q('gap'), {'reason': 'omitted'})
+                    ET.SubElement(rdg, q('gap'), {'reason': 'absent'})
                 else:
                     rdg.text = reading
             current = app

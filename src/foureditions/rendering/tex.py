@@ -1811,7 +1811,9 @@ def _entry(partes) -> str:
 #
 # The key is still the internal label (`om.`/`abbr.`), which is the one the acta
 # keeps and the reviewer reads: what changes is only how it is printed.
-_SILENCE = {'om.': ('omits', 'omit'), 'abbr.': ('inserts', 'insert')}
+#: Since 2026-12-12 the silence is said `absent`, singular and plural alike (Jorge: «omit implica
+#: juicio filológico […] absent solo debe decir una cosa: la lectura no está»).
+_SILENCE = {'om.': ('absent', 'absent'), 'abbr.': ('inserts', 'insert')}
 
 
 #: **THE AIR BETWEEN PARAGRAPHS AND AROUND THE TITLES** (Jorge, 2026-10-06:
@@ -3094,7 +3096,7 @@ def document(unit: dict, base, vars_: list, txt: dict, report: dict = None,
             'a witness that does not repeat a formula already given, and marks it '
             'itself, is recorded where its mark stands, as \\emph{inserts} …pe…, '
             'without claiming how far it abbreviates, and kept apart from '
-            'omission (\\emph{omits}): '
+            'a reading that is not there (\\emph{absent}): '
             + lista(f'{sigla(s)} in {plural(n, "place", "places")}'
                     for s, n in sorted(s_.items())))
     if excluded.get('abreviatura'):

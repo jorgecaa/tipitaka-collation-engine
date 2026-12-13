@@ -15,7 +15,7 @@ def _note(n, lemma, clause):
 
 
 def test_the_lemma_is_the_whole_app_lemma_located_before_the_note(monkeypatch):
-    note = _note(7, 'dhammo uppajjati hetupaccayā', 'dhammo … hetupaccayā] Sᵉ omits')
+    note = _note(7, 'dhammo uppajjati hetupaccayā', 'dhammo … hetupaccayā] Sᵉ absent')
     raw = ('<p>Naajjhattikañca <pb ed="T" n="6.0377" /> dhammaṃ paṭicca dhammo uppajjati '
            'hetupaccayā' + note + ' tīṇi. Hetuyā nava.</p><p><note>vl odāte</note>x</p>')
     _fake_file(monkeypatch, raw)
@@ -26,7 +26,7 @@ def test_the_lemma_is_the_whole_app_lemma_located_before_the_note(monkeypatch):
 
 
 def test_the_base_passes_through_the_module_notation(monkeypatch):
-    note = _note(1, 'tīṇi saṅkhittaṃ', 'Cᵉ Sᵉ omit')
+    note = _note(1, 'tīṇi saṅkhittaṃ', 'Cᵉ Sᵉ absent')
     raw = '<p>hetupaccayā… tīṇi (saṃkhittaṃ' + note + ' Hetuyā nava.</p>'
     _fake_file(monkeypatch, raw)
     c = {'archivo': 'sfake', '_ini': raw.index('<note'), '_fin': raw.index('</note>') + 7}
@@ -36,7 +36,7 @@ def test_the_base_passes_through_the_module_notation(monkeypatch):
 
 
 def test_an_unlocated_lemma_gives_no_lemma(monkeypatch):
-    note = _note(1, 'something else', 'Sᵉ omits')
+    note = _note(1, 'something else', 'Sᵉ absent')
     raw = '<p>evaṃ me sutaṃ' + note + ' ekaṃ samayaṃ</p>'
     _fake_file(monkeypatch, raw)
     c = {'archivo': 'sfake', '_ini': raw.index('<note'), '_fin': raw.index('</note>') + 7}
@@ -46,7 +46,7 @@ def test_an_unlocated_lemma_gives_no_lemma(monkeypatch):
 def test_content_by_category():
     c = {'clausula': 'Eᵉ Sᵉ insert ca', 'lectura': None}
     assert cc.content(c, m.ADDITION) == ('ca', '')
-    assert cc.content({'clausula': 'Cᵉ omits'}, m.OMISSION) == ('', '')
+    assert cc.content({'clausula': 'Cᵉ absent'}, m.OMISSION) == ('', '')
     assert cc.content({'clausula': 'Eᵉ -vaṇṇaka-', 'lectura': None}, m.READING) == \
         (None, 'incomplete reading')
     assert cc.content({'clausula': 'Eᵉ -vaṇṇaka-', 'lectura': 'dantavaṇṇakapārutā'},

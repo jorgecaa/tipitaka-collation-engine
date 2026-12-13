@@ -181,7 +181,7 @@ def _kind(clause: str, vl: bool) -> str:
         return 'inserts …pe…'
     if re.search(r'\bin full\b', clause):
         return 'in full'
-    if re.search(r'\bomits?\b', clause):
+    if re.search(r'\b(?:omits?|absent)\b', clause):
         return 'omisión'
     if re.search(r'\binserts? ', clause):
         return 'adición (inserts X)'

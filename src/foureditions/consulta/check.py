@@ -194,7 +194,7 @@ def witness_context(note: dict, witness: str, neighbours: list):
             inside = [i for i, (p, _) in enumerate(out) if f <= p <= l]
             if not inside:
                 continue
-            new = '' if verb == 'omits' else rd
+            new = '' if verb in ('absent', 'omits') else rd
             if f >= poss[0] and l <= poss[-1]:
                 k = inside[0]
                 out[k:inside[-1] + 1] = [(f, new)]
@@ -224,8 +224,8 @@ def _edge(want: str, got: str) -> bool:
 def check_claim(note: dict, witness: str, reading: str, verb: str, key: str,
                 neighbours: list = ()) -> dict:
     loc = C.locate(witness, key)
-    want = '' if verb == 'omits' else C.letters(reading)[0]
-    added = None if verb == 'omits' else addition_of(note, witness)
+    want = '' if verb in ('absent', 'omits') else C.letters(reading)[0]
+    added = None if verb in ('absent', 'omits') else addition_of(note, witness)
     if added is not None:
         # an addition claims what is added, not the lemma (which the card gives in the base's
         # spelling): the copy must carry the added letters right before the context after
@@ -243,7 +243,7 @@ def check_claim(note: dict, witness: str, reading: str, verb: str, key: str,
     if not hits:
         ctx, hits = _sites(loc, before, after)
     row = {k: note.get(k) for k in ('file', 'line', 'word', 'n')}
-    row.update(witness=witness, kind='omision' if verb == 'omits' else
+    row.update(witness=witness, kind='omision' if verb in ('absent', 'omits') else
                'adicion' if added else 'lectura', key=key, ctx=ctx, places=len(hits), card=want)
     if not hits:
         # an addition by one side: what is added before the context after; failing that, the

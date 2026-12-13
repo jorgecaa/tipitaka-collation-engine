@@ -239,7 +239,7 @@ def _report(result: collation.Result, provenance: dict, stats: dict,
     lines.append('The TEI XML is in [`sn56.11.xml`](sn56.11.xml). Each `<app>` carries '
                  'the word number (`@n`), the lemma (`<lem>`) and one `<rdg>` per '
                  'witness with a difference. Omissions are written as '
-                 '`<gap reason="omitted"/>`.')
+                 '`<gap reason="absent"/>`.')
     lines.append('')
     if tei_info.get('display_map_failures'):
         lines.append('Warning: some variants could not be anchored in the punctuated '

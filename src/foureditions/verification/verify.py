@@ -319,8 +319,8 @@ def _reading(clause: str) -> str:
     """The text that the clause attributes to the witness."""
     c = _TAIL.sub('', _SIGLUM.sub('', clause.strip() + ' ').strip())
     # a subsegment encloses its reading in degree signs (`°x°`, `omits °lema°`)
-    c = elementary.remove(re.sub(r'^(omits?) °.*°$', r'\1', c), '°')
-    if re.fullmatch(r'omits?|in full|inserts? …pe…', c):
+    c = elementary.remove(re.sub(r'^(omits?|absent) °.*°$', r'\1', c), '°')
+    if re.fullmatch(r'omits?|absent|in full|inserts? …pe…', c):
         return ''
     return re.sub(r'^inserts?\s+', '', c)
 

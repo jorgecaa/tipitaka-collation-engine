@@ -129,7 +129,7 @@ def _unreliable_cases(xml_dir: str) -> list:
                 silent = ra.get('silence')
                 out.append({'population': 'unreliable', 'file': name[:-len('.mul.xml')],
                             'unit': units[i][1], 'n': int(a.get('n', 0)), 'ed': ra['wit'],
-                            'kind': 'omisión' if silent == 'omits' else
+                            'kind': 'omisión' if silent in ('absent', 'omits') else
                                     ('abbreviates' if silent else 'lectura'),
                             'reading': html.unescape(ra.get('reading', '')), 'lemma': lemma,
                             'why': 'unreliable' + (' with address' if ra.get('at') else ''),

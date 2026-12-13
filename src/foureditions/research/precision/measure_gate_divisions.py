@@ -343,7 +343,7 @@ def _move(editions: str, uid: str, change: str, entry: tuple) -> dict:
     came (`+`) with the join."""
     position, base, otros, *_ = entry
     return {'editions': editions, 'unit': uid, 'change': change, 'position': position,
-            'lemma': base, 'readings': '; '.join(f'{s}: {r or "omits"}' for s, r in otros)}
+            'lemma': base, 'readings': '; '.join(f'{s}: {r or "absent"}' for s, r in otros)}
 
 
 def _displace(editions: str, uid: str, change: str, claim: tuple) -> dict:

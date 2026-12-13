@@ -95,7 +95,7 @@ def test_xml_has_six_witnesses_and_apparatus():
     apps = root.findall(f'.//{{{TEI}}}app')
     assert {w.get('{http://www.w3.org/XML/1998/namespace}id') for w in witnesses} == {
         'Be', 'Se', 'Ke', 'Ee', 'Ce', 'Ms'}
-    assert len(apps) == 63
+    assert len(apps) == 64   # rebuilt 2026-12-12 with the engine of that day
     for app in apps:
         assert app.get('n')
         assert app.find(f'{{{TEI}}}lem') is not None
@@ -1051,7 +1051,7 @@ def test_card_carries_the_form_of_spelling_vowel_and_title():
         'Ke': {'que': {'lectura': 'paṭhamo vaggo'}, 'por': 'título o colofón de la VRI: solo se anota un título contra otro título'}}}
     readings = {}
     value, nothing = U.value_of({}, set(), entry, {}, 'abyākatā', readings)
-    assert value == 'Ce:vowel Ee:spelling Ke:heading Se:omits-heading' and not nothing
+    assert value == 'Ce:vowel Ee:spelling Ke:heading Se:absent-heading' and not nothing
     assert readings == {'Ee': 'avyākatā', 'Ce': 'sariputtaṃ', 'Ke': 'paṭhamo vaggo'}
     assert U.reading_value(readings) == 'Ce:sariputtaṃ|Ee:avyākatā|Ke:paṭhamo vaggo'
 
@@ -1095,8 +1095,8 @@ def test_printed_page_lets_a_set_aside_reading_in(monkeypatch):
 
 def test_an_omission_the_collations_check_contradicts_is_not_published():
     """Jorge, 2026-12-10 (option A): an omission set aside by the score of the cell «el testigo la
-    trae» goes on the card as `omits-refuted`, not into the note as an unreliable omission; other
-    set-aside omissions stay `omits`."""
+    trae» goes on the card as `absent-refuted`, not into the note as an unreliable absence; other
+    set-aside absences stay `absent`."""
     import collections
     from foureditions.apparatus import unknown as U
     told = collections.Counter()
@@ -1105,12 +1105,12 @@ def test_an_omission_the_collations_check_contradicts_is_not_published():
     entry = {'apartan': {'Ce': {'que': {'silencio': 'om.'}, 'por': mark + ' bajo el umbral 0.93'},
                          'Ke': {'que': {'silencio': 'om.'}, 'por': 'puntaje 0.44, bajo el umbral 0.93'}}}
     set_aside = {'Se': ('puntaje 0.37, bajo el umbral 0.93', 'omisión', '')}
-    value = U.with_refuted('Ce:omits Ke:omits Se:omits Ee:base', entry, set_aside, told)
-    assert value == 'Ce:omits-refuted Ke:omits Se:omits-refuted Ee:base'
+    value = U.with_refuted('Ce:absent Ke:absent Se:absent Ee:base', entry, set_aside, told)
+    assert value == 'Ce:absent-refuted Ke:absent Se:absent-refuted Ee:base'
     assert told['omisiones que la comprobación del cotejo contradice'] == 2
     # since 2026-12-11 (Jorge: «todas deben ir») it goes into the note too, as an unreliable omission
-    assert U.unreliable_of('Ce', 'omits-refuted', entry, '') == {'silence': 'omits'}
-    assert 'omits-refuted' in U.CAUSES and 'omits-refuted' in U.MEANS
+    assert U.unreliable_of('Ce', 'absent-refuted', entry, '') == {'silence': 'absent'}
+    assert 'absent-refuted' in U.CAUSES and 'absent-refuted' in U.MEANS
 
 
 def test_set_aside_readings_enter_the_note_as_unreliable():
@@ -1130,10 +1130,10 @@ def test_set_aside_readings_enter_the_note_as_unreliable():
                     '<rdg wit="Ee" reading="bhikkhunīsaṅghe" unreliable="true"/>')
     value, rdgs = U.with_unreliable('Ee:variant', {}, {}, entry, a, 'SN 1.1')
     assert rdgs == '<rdg wit="Ee" silence="abbreviates" unreliable="true"/>' and value == ''
-    assert U.with_unreliable('Ee:omits', {}, {}, {}, a, 'SN 1.1')[1] == '<rdg wit="Ee" silence="omits" unreliable="true"/>'
+    assert U.with_unreliable('Ee:absent', {}, {}, {}, a, 'SN 1.1')[1] == '<rdg wit="Ee" silence="absent" unreliable="true"/>'
     # where Eᵉ is not measured, since 2026-12-11 its omission goes into the note too
-    assert U.with_unreliable('Ee:omits', {}, {}, {}, {'n': '3'}, 'Yam I.1') == \
-        ('', '<rdg wit="Ee" silence="omits" unreliable="true"/>')
+    assert U.with_unreliable('Ee:absent', {}, {}, {}, {'n': '3'}, 'Yam I.1') == \
+        ('', '<rdg wit="Ee" silence="absent" unreliable="true"/>')
     assert U.with_unreliable('Ee:variant', {}, {}, {}, a, 'SN 1.1') == ('Ee:variant', '')
     assert U.cited_of('<app lemma="x"><rdg wit="Ee" reading="y" unreliable="true"/></app>') == {}
 
@@ -1147,8 +1147,8 @@ def test_unreliable_reading_carries_its_pts_page():
     assert key == facsimile.citation_pts_key('MN', '1.12') or key == ''
     assert U.page_of_unreliable('<app lemma="x" page-P="4.0123">', 'Ja') == ''
     assert U.page_of_unreliable('<app lemma="x">', 'MN') == ''
-    _, rdgs = U.with_unreliable('Ee:omits', {}, {}, {}, {'n': '3'}, 'SN 1.1', facs='pts:SN:I:2')
-    assert rdgs == '<rdg wit="Ee" silence="omits" facs="pts:SN:I:2" unreliable="true"/>'
+    _, rdgs = U.with_unreliable('Ee:absent', {}, {}, {}, {'n': '3'}, 'SN 1.1', facs='pts:SN:I:2')
+    assert rdgs == '<rdg wit="Ee" silence="absent" facs="pts:SN:I:2" unreliable="true"/>'
 
 
 def test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable(monkeypatch):
@@ -1179,8 +1179,8 @@ def test_the_set_aside_readings_of_ce_enter_the_note_as_unreliable(monkeypatch):
                     'unreliable="true"/>'
                     '<rdg wit="Ee" reading="avyāpādo" facs="pts:Dhs:0:26" unreliable="true"/>')
     entry = {'apartan': {'Ce': {'que': {'silencio': 'om.'}, 'por': 'puntaje 0.40, bajo el umbral 0.93'}}}
-    assert U.with_unreliable('Ce:omits', {}, {}, entry, {'n': '3'}, 'Dhs I.2', 'abyāpādo',
-                             facs='pts:Dhs:0:26') == ('', '<rdg wit="Ce" silence="omits" unreliable="true"/>')
+    assert U.with_unreliable('Ce:absent', {}, {}, entry, {'n': '3'}, 'Dhs I.2', 'abyāpādo',
+                             facs='pts:Dhs:0:26') == ('', '<rdg wit="Ce" silence="absent" unreliable="true"/>')
     entry = {'apartan': {'Ce': {'que': {'lectura': 'avyāpādo'}, 'por': 'puntaje 0.40, bajo el umbral 0.93'}}}
     value, rdgs = U.with_unreliable('Ce:variant Ee:variant', {}, texts, entry, {'n': '1'}, 'Yam I.1',
                                     'abyāpādo')
@@ -1298,12 +1298,12 @@ def test_readings_not_cited_are_shown_after_the_mark():
     secas, sin ningún comentario»); `xml_notes` reads only the text before the mark, so they are not claims."""
     from foureditions.apparatus import unknown as U
     rdgs = ('<rdg wit="Se" reading="apaharite" set-aside="spelling"/>'
-            '<rdg wit="Ce" silence="omits" unreliable="true"/>'
-            '<rdg wit="Ee" silence="omits" facs="pts:MN:I:4" unreliable="true"/>')
-    assert U.visible_of(rdgs) == 'Sᵉ apaharite; Cᵉ Eᵉ omits'
+            '<rdg wit="Ce" silence="absent" unreliable="true"/>'
+            '<rdg wit="Ee" silence="absent" facs="pts:MN:I:4" unreliable="true"/>')
+    assert U.visible_of(rdgs) == 'Sᵉ apaharite; Cᵉ Eᵉ absent'
     rest = 'Kᵉ apaharite<app lemma="appaharite">' + rdgs + '</app></note>'
     once = U.with_visible(rest, rdgs)
-    assert once.startswith('Kᵉ apaharite ‖ Sᵉ apaharite; Cᵉ Eᵉ omits<app')
+    assert once.startswith('Kᵉ apaharite ‖ Sᵉ apaharite; Cᵉ Eᵉ absent<app')
     assert U.with_visible(once, rdgs) == once
     assert U.with_visible('<app lemma="x">' + rdgs + '</app>', rdgs).startswith('‖ Sᵉ')
     assert U._bare(once) == U._bare(rest)

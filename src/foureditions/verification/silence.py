@@ -705,8 +705,8 @@ def verdict_of(unit: str, n: int, witness: str, k, acta: dict) -> dict:
         return {**row, 'veredicto': NOT_FOUND, 'lectura': '', 'por': 'sin página del testigo'}
     sig = _SIGLUM[witness]
     p = ve.Claim(dict(base))
-    p.update(sigla=sig, edicion=witness, clausula=f'{sig} omits',
-             texto=f"{(lema + '] ') if len(lw) > 1 else ''}{sig} omits",
+    p.update(sigla=sig, edicion=witness, clausula=f'{sig} absent',
+             texto=f"{(lema + '] ') if len(lw) > 1 else ''}{sig} absent",
              clase='omisión', lectura=None, aparato=False, direccion={},
              referencias={**base['referencias'], witness: ref})
     r = of_claim(p)

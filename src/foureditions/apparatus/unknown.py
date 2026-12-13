@@ -23,11 +23,14 @@ import re
 import sys
 
 ATTRIBUTE = 'unknown'
-CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'omits-checked', 'omits', 'omits-refuted', 'variant', 'spelling', 'vowel',
-          'base', 'infull', 'heading', 'omits-heading', 'no-heading', 'no-title-printed', 'unavailable', 'absent')
+# «absent» says one thing only, the reading is not there (Jorge, 2026-12-12: «Se fusionan los dos.
+# absent solo debe decir una cosa "la lectura no está". period.»): an omission set aside and an
+# edition without the unit alike; «omits» is no longer said.
+CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'absent-checked', 'absent', 'absent-refuted', 'variant', 'spelling', 'vowel',
+          'base', 'infull', 'heading', 'absent-heading', 'no-heading', 'no-title-printed', 'unavailable')
 ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
 LIKE = 'like-'
-CALLAN = {'fuera': 'unreached', 'abbr.': 'abbreviates', 'om.': 'omits', 'igual': 'base',
+CALLAN = {'fuera': 'unreached', 'abbr.': 'abbreviates', 'om.': 'absent', 'igual': 'base',
           'otro': 'spelling'}
 SPELLING = ('grafía', 'unión o división', 'sandhi de elisión', 'diferencia de forma')
 #: a long or short vowel (or a retroflex) not attested in the witness's edition: not a reading set
@@ -96,7 +99,7 @@ CRITERION = (('grafía', 'spelling'), ('variante de vocal', 'spelling'),
              ('abreviación del testigo', 'abbreviation'), ('diferencia estructural', 'structure'),
              ('forma errónea', 'dop-error'))
 _CRITERION_OF_CAUSE = {'spelling': 'spelling', 'vowel': 'spelling', 'heading': 'heading',
-                       'omits-heading': 'heading', 'abbreviates': 'abbreviation'}
+                       'absent-heading': 'heading', 'abbreviates': 'abbreviation'}
 
 
 def criterion_of(entry: dict, e: str, cause: str) -> str:
@@ -111,7 +114,7 @@ def criterion_of(entry: dict, e: str, cause: str) -> str:
         if why.startswith(start):
             return kind
     return '' if why else _CRITERION_OF_CAUSE.get(cause, '')
-_SILENCE_OF = {'om.': 'omits', 'abbr.': 'abbreviates', 'silencio': 'omits'}
+_SILENCE_OF = {'om.': 'absent', 'abbr.': 'abbreviates', 'silencio': 'absent'}
 _APP = re.compile(r'<app ([^>]*)>')
 
 
@@ -155,7 +158,7 @@ def cause_of(why: str, clase: str) -> str:
             # what the edition has there is not its title, nor its colophon (`title_claim`)
             return 'no-heading'
         # the edition has no title there: «omite el título» (Jorge, 2026-12-08)
-        return 'omits-heading' if clase in ('silencio', 'omisión') else 'heading'
+        return 'absent-heading' if clase in ('silencio', 'omisión') else 'heading'
     if w.startswith(SPELLING):
         return 'spelling'
     if w.startswith(VOWEL):
@@ -163,7 +166,7 @@ def cause_of(why: str, clase: str) -> str:
     if w.startswith('abreviación'):
         return 'abbreviates'
     if clase in ('silencio', 'omisión'):
-        return 'omits'
+        return 'absent'
     if clase == 'in full' or w.startswith('no hay método'):
         return 'infull'
     return 'variant'
@@ -220,13 +223,13 @@ def with_checked(value: str, key: str, lemma: str, told: collections.Counter) ->
     parts = value.split()
     for i, part in enumerate(parts):
         e, _, cause = part.partition(':')
-        if cause != 'omits' or (key, e) not in checked:
+        if cause != 'absent' or (key, e) not in checked:
             continue
         ours, theirs = letters(lemma), letters(checked[(key, e)])
         if not ours or not theirs or not (ours.endswith(theirs) or theirs.endswith(ours)):
             told['omisión comprobada cuyo lema ya no casa con la nota'] += 1
             continue
-        parts[i] = f'{e}:omits-checked'
+        parts[i] = f'{e}:absent-checked'
         told['omisiones comprobadas en la página'] += 1
     return ' '.join(parts)
 
@@ -237,7 +240,7 @@ def with_checked(value: str, key: str, lemma: str, told: collections.Counter) ->
 #: An OTHER's text goes in `READING_ATTRIBUTE`: the classifier's only, no model in the chain
 #: (Jorge 2026-12-08).
 SILENCE_VERDICTS = os.path.join('editorial', 'cotejo', 'silencio-veredictos.json')
-_SILENCE_CAUSE = {'OMITS': 'omits-checked', 'ABBREVIATES': 'abbreviates', 'TITLE': 'heading'}
+_SILENCE_CAUSE = {'OMITS': 'absent-checked', 'ABBREVIATES': 'abbreviates', 'TITLE': 'heading'}
 
 
 @functools.lru_cache(maxsize=1)
@@ -280,7 +283,7 @@ def with_silence(value: str, key: str, lemma: str, cited: dict, told: collection
     for i, part in enumerate(parts):
         e, _, cause = part.partition(':')
         row = verdicts.get((key, e))
-        if cause != 'omits' or not row:
+        if cause != 'absent' or not row:
             continue
         ours, theirs = letters(lemma), letters(row.get('lema') or '')
         if not ours or not theirs or not (ours.endswith(theirs) or theirs.endswith(ours)):
@@ -304,7 +307,7 @@ def with_silence(value: str, key: str, lemma: str, cited: dict, told: collection
 #: of 1,229 such omissions of Sᵉ and Kᵉ searched in their text (`measure_window_search`), 9
 #: omit; of 358 in the SN of the four editions read on the page (`verification/silence.py`), 13.
 #: Applied after the page verdicts (`with_checked`, `with_silence`): what the page says goes first.
-REFUTED = 'omits-refuted'
+REFUTED = 'absent-refuted'
 _REFUTED_CELL = ('omisión', 'silencio', 'el testigo la trae')
 
 
@@ -318,12 +321,12 @@ def refuted_reason() -> str:
 def with_refuted(value: str, entry: dict, set_aside: dict, told: collections.Counter) -> str:
     """`Ce:omits` → `Ce:omits-refuted` where the omission was set aside by the score of
     `_REFUTED_CELL`: the collation's check found the lemma in the witness."""
-    if 'omits' not in value:
+    if 'absent' not in value:
         return value
     mark, parts = refuted_reason(), value.split()
     for i, part in enumerate(parts):
         e, _, cause = part.partition(':')
-        if cause != 'omits':
+        if cause != 'absent':
             continue
         why = ((entry.get('apartan') or {}).get(e) or {}).get('por') or (set_aside.get(e) or ('',))[0] or ''
         if why.startswith(mark):
@@ -459,9 +462,9 @@ def value_of(cited: dict, concord: set, entry: dict, rows: dict, lemma: str = ''
 
 def unreliable_of(e: str, cause: str, entry: dict, text: str, lemma: str = '') -> dict | None:
     """The `<rdg>` attributes of an unreliable reading (`UNRELIABLE`) for a card cause, or None."""
-    if cause == 'omits' or (ALL_SET_ASIDE and cause in ('omits-refuted', 'omits-checked',
-                                                         'omits-heading')):
-        return {'silence': 'omits'}
+    if cause == 'absent' or (ALL_SET_ASIDE and cause in ('absent-refuted', 'absent-checked',
+                                                          'absent-heading')):
+        return {'silence': 'absent'}
     if ALL_SET_ASIDE and cause == 'abbreviates':
         return {'silence': 'abbreviates'}
     if ALL_SET_ASIDE and cause == 'infull':
@@ -711,7 +714,18 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
             told[f'sin causa: {unit} · {e}'] += 1
     if not OMITS_ADDITION_TWICE:
         _no_second_omission(mine, sites, out, told)
-    return out
+    return {k: _as_printed(*v) for k, v in out.items()}
+
+
+def _as_printed(value: str, unknown: list, readings: str, rdgs: str) -> tuple:
+    """What is written: an abbreviation is said `absent`, as an omission is (Jorge, 2026-12-12,
+    option 1: «pueden no ser reales abreviaciones»; «absent solo debe decir una cosa: la lectura
+    no está»). Only the written word: inside, the cause stays `abbreviates`, after every rule
+    that tells the two apart has run; `abbreviated-passage` (a passage referred elsewhere, as
+    the PTS prints it) is not touched, nor the note `inserts …pe…`, which says the edition prints
+    its mark."""
+    return (re.sub(r':abbreviates\b(?!-)', ':absent', value), unknown, readings,
+            rdgs.replace('silence="abbreviates"', 'silence="absent"'))
 
 
 #: **An edition that omits the lemma does not omit again the addition beside it** (Jorge,
@@ -729,7 +743,7 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
 OMITS_ADDITION_TWICE = False
 #: see `value_of`: on a VRI title, an edition's text that is not its title is not published
 TITLES_BY_LAYOUT = True
-_OMITS_RDG = re.compile(r'<rdg wit="([^"]+)"[^>]*\bsilence="omits"[^>]*/>')
+_OMITS_RDG = re.compile(r'<rdg wit="([^"]+)"[^>]*\bsilence="(?:absent|omits)"[^>]*/>')
 
 
 def _span(lemma: str, position) -> tuple | None:
@@ -774,7 +788,7 @@ def _no_second_omission(mine: list, sites: list, out: dict, told: collections.Co
         kept = []
         for r in re.findall(r'<rdg [^>]*/>', rdgs):
             w = (re.search(r'wit="([^"]+)"', r) or [None, ''])[1]
-            if w in beside and 'silence="omits"' in r and 'unreliable="true"' in r:
+            if w in beside and 'silence="absent"' in r and 'unreliable="true"' in r:
                 told['omisiones del añadido que la edición ya omite en la nota vecina'] += 1
                 continue
             kept.append(r)
@@ -956,13 +970,12 @@ def strip(xml_dir: str = None, write: bool = True) -> dict:
 
 MEANS = {
     'unreached': 'su texto no llega a ese sitio',
-    'abbreviates': 'abrevia ahí',
+    'abbreviates': 'abrevia ahí (se escribe `absent`: la lectura no está)',
     'abbreviated-passage': 'abrevia el pasaje entero y remite con una referencia a donde está escrito '
                            '(PTS: «repeat from Vol. I p. 163 … to p. 167»)',
-    'omits-checked': 'omite el lema: la omisión se apartó, y la lectura de su página impresa la comprobó',
-    'omits': 'omite el lema, y la omisión se apartó',
-    'omits-refuted': 'el cotejo propuso que omite el lema, y su propia comprobación halló el lema en la '
-                     'edición: no se publica como omisión; qué trae ahí no se leyó',
+    'absent-checked': 'la lectura no está: la nota se apartó, y la lectura de su página impresa lo comprobó',
+    'absent-refuted': 'el cotejo propuso que la lectura no está, y su propia comprobación halló el lema en la '
+                      'edición: no se publica como ausente; qué trae ahí no se leyó',
     'variant': 'lee otra cosa, y la lectura se apartó',
     'spelling': 'solo grafía o división de palabras: no crea variante; su forma va en `unknown-reading`',
     'vowel': 'solo vocal larga o breve, o retrofleja, sin atestiguar en su edición: no crea variante; '
@@ -971,12 +984,13 @@ MEANS = {
     'infull': 'escribe entero donde la base abrevia: aún no hay ruta que lo demuestre en su sitio',
     'heading': 'la nota es sobre un título o colofón de la VRI, y la edición trae el suyo: su texto va en '
                '`unknown-reading`',
-    'omits-heading': 'la nota es sobre un título o colofón de la VRI, y la edición no lo trae',
+    'absent-heading': 'la nota es sobre un título o colofón de la VRI, y la edición no lo trae',
     'no-heading': 'la nota es sobre un título o colofón de la VRI, y la edición trae ahí texto de '
                   'otra clase (cuerpo de texto, colofón o título): no se publica',
     'no-title-printed': 'la nota es sobre un título de la VRI, y la edición no imprime títulos de '
                         'sutta en este libro: no se publica como omisión',
-    'absent': 'la edición no contiene esta unidad: lo marca la tabla, tras comprobarlo Jorge a '
+    'absent': 'la lectura no está: la edición no trae ahí el lema, y la nota se apartó; o no contiene '
+              'esta unidad: lo marca la tabla, tras comprobarlo Jorge a '
               'mano (la PTS del Therāpadāna acaba en el vagga 55; la cingalesa no trae el '
               'Milinda; la tailandesa no trae en su canon el Milinda, el Nettippakaraṇa ni el '
               'Peṭakopadesa; '

@@ -12,7 +12,7 @@ def note(n: int, text: str, lemma: str, position: int, rdgs: str) -> str:
             f'{rdgs}</app></note>')
 
 
-OMIT = '<rdg wit="{w}" silence="omits" unreliable="true"/>'
+OMIT = '<rdg wit="{w}" silence="absent" unreliable="true"/>'
 
 
 def run(raw: str, added: dict) -> dict:
@@ -41,7 +41,7 @@ def test_the_addition_beside_an_omitted_lemma_does_not_omit_it_again():
 
 
 def test_a_cited_omission_beside_counts_too():
-    raw = UNIT + note(1, 'Eᵉ omits', 'me', 10, '<rdg wit="Ee" silence="omits"/>') \
+    raw = UNIT + note(1, 'Eᵉ absent', 'me', 10, '<rdg wit="Ee" silence="absent"/>') \
         + note(2, 'Cᵉ inserts bhante', 'bhante', 11, '<rdg wit="Ce" reading="me bhante"/>')
     got, _ = run(raw, {2: OMIT.format(w='Ee')})
     assert 'wit="Ee"' not in got[2]
@@ -58,7 +58,7 @@ def test_a_note_after_a_mark_beside_an_omitted_lemma_does_not_omit_it_again():
 
 
 def test_notes_apart_or_two_additions_keep_their_omissions():
-    raw = UNIT + note(1, 'Eᵉ omits', 'iti', 10, '<rdg wit="Ee" silence="omits"/>') \
+    raw = UNIT + note(1, 'Eᵉ absent', 'iti', 10, '<rdg wit="Ee" silence="absent"/>') \
         + note(2, 'Cᵉ inserts bhante', 'me', 13, '<rdg wit="Ce" reading="me bhante"/>') \
         + note(3, 'Sᵉ inserts pi', 'so', 14, '<rdg wit="Se" reading="so pi"/>')
     got, _ = run(raw, {2: OMIT.format(w='Ee') + OMIT.format(w='Ke'), 3: OMIT.format(w='Ke')})

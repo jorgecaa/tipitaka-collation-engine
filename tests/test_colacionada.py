@@ -47,7 +47,7 @@ def test_el_parrafo_de_titulo_se_reconoce_por_su_clase():
 
 
 def test_la_pareja_cruzada_se_reconoce_por_el_parecido():
-    """`pana mayaṃ`: "Eᵉ mayam" attached to `pana`, "Eᵉ omits" at `mayaṃ`."""
+    """`pana mayaṃ`: "Eᵉ mayam" attached to `pana`, "Eᵉ absent" at `mayaṃ`."""
     import foureditions.apparatus.collated as c
     assert c.crossed('mayam', 'pana', 'mayaṃ')
     assert c.crossed('neva', 'na', 'ceva')
@@ -310,7 +310,8 @@ def test_la_nota_de_dentro_lleva_su_lectura_entre_grados():
     """Jorge, 2026-10-16: "at the end, within the same number… °word°"."""
     assert col.with_degrees('Ms vigatacchandassa throughout', 'vigatachandassa') == \
         'Ms °vigatacchandassa° throughout'
-    assert col.with_degrees('Ms omits', 'vigatachandassa') == 'Ms omits °vigatachandassa°'
+    assert col.with_degrees('Ms absent', 'vigatachandassa') == 'Ms absent °vigatachandassa°'
+    assert col.with_degrees('Ms omits', 'vigatachandassa') == 'Ms omits °vigatachandassa°'  # older XML
     assert col.with_degrees('Cᵉ Eᵉ inserts ca; Sᵉ x', 'w') == 'Cᵉ Eᵉ inserts °ca°; Sᵉ °x°'
 
 
@@ -823,9 +824,9 @@ def test_el_mahasangiti_se_escribe_me_solo_en_el_texto_de_la_nota():
     import foureditions.apparatus.xml_notes as notas_xml
     note = {'testigos': {'Ms': {'lectura': 'sato'}}, 'lema': 'satova', 'posicion': 3,
             'citas': {'Ms': 'dn1:1.1'}}
-    x = col.entry_note(1, note, 'Cᵉ Ms sato; Ms omits', {})
+    x = col.entry_note(1, note, 'Cᵉ Ms sato; Ms absent', {})
     text = x.split('>', 1)[1].split('<app', 1)[0]
-    assert text == 'Cᵉ Mᵉ sato; Mᵉ omits'
+    assert text == 'Cᵉ Mᵉ sato; Mᵉ absent'
     assert 'wit="Ms"' in x and 'Mᵉ' not in x.split('<app', 1)[1]
     assert [e for e, *_ in notas_xml.clauses_with_siglum(text)] == ['Ce', 'Ms', 'Ms']
 
@@ -851,7 +852,7 @@ def test_la_lectura_de_la_pts_se_escribe_como_esta_impresa():
     assert C.pts_printed_form('nadaexistente', 'MN II 8') is None
     note = {'testigos': {'Ee': {'lectura': 'panudāyi'}, 'Ce': {'lectura': 'panudāyi'}},
             'paginas': {'Ee': 'MN II 8'}}
-    assert C.with_printed_form('Eᵉ panudāyi; Sᵉ omits', note) == 'Eᵉ pan’ udāyi; Sᵉ omits'
+    assert C.with_printed_form('Eᵉ panudāyi; Sᵉ absent', note) == 'Eᵉ pan’ udāyi; Sᵉ absent'
     # mixed-edition clauses unchanged: Cᵉ prints no apostrophe
     assert C.with_printed_form('Cᵉ Eᵉ panudāyi', note) == 'Cᵉ Eᵉ panudāyi'
 

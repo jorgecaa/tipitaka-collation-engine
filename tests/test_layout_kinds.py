@@ -117,7 +117,7 @@ def test_what_the_layout_sets_aside_on_a_title_is_not_published():
     assert un.unreliable_of('Ce', 'no-heading', {}, 'evaṃ me sutaṃ') is None
     assert un.unreliable_of('Ee', 'no-title-printed', {}, '') is None
     # a title the edition has, set aside on the old rule, keeps its cause
-    assert un.cause_of(cd.TITULO, 'silencio') == 'omits-heading'
+    assert un.cause_of(cd.TITULO, 'silencio') == 'absent-heading'
     assert 'no-title-printed' in un.CAUSES and 'no-title-printed' in un.MEANS
 
 

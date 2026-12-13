@@ -214,7 +214,7 @@ def _move(edition: str, uid: str, way: str, entry: tuple) -> dict:
     (`+`) with the switch on."""
     position, base, otros, *_ = entry
     return {'edition': edition, 'unit': uid, 'way': way, 'position': position, 'lemma': base,
-            'readings': '; '.join(f'{s}: {r or "omits"}' for s, r in otros)}
+            'readings': '; '.join(f'{s}: {r or "absent"}' for s, r in otros)}
 
 
 def summarize(rows: list) -> dict:

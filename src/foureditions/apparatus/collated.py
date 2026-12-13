@@ -28,7 +28,7 @@ own apparatus; viewers display them in braces. The added format is fixed in
 
 - `<note type="collation" n="…" q="…">`, one per apparatus entry, **attached
   to the last word of its lemma**. Minimal entry text: a bracketed lemma if
-  longer than one word (`ayañhi … aññamaññassa] Eᵉ omits`), sigla and reading,
+  longer than one word (`ayañhi … aññamaññassa] Eᵉ absent`), sigla and reading,
   with the COMPLETE word (not intended for print). `q` is the reliability
   score; attributes cite each edition's page (`Be="1.72" Ce="1.136" Ee="1.56"`).
   `inserts …pe…` has its own note, without lemma, after the word preceding
@@ -877,6 +877,130 @@ def _by_page(uid: str, note: dict, s: str) -> bool:
     want = confirmed_by_page().get((uid, note['_k'], sigla(s)))
     raw = ((note.get('testigos') or {}).get(s, {}).get('lectura') or '').lower()
     return bool(want) and want == ''.join(letters(raw.split()))
+
+
+#: **Second chance** (Jorge, 2026-12-12: «un sistema de second_chance, donde la lectura que no
+#: alcanza el puntaje se somete a un proceso con un switch, donde la lectura recibe ciertas
+#: reparaciones para ser reingresada a la evaluación otra vez»; «empieza por la 1 y la 4»). A
+#: reading set aside for its score only is repaired and scored again, with the witness check
+#: redone on the repaired reading; it enters only at `THRESHOLD` or above.
+#:
+#: * `división` (4): the reading has another number of words than the lemma but nearly the same
+#:   letters without spaces (≤ `SECOND_CHANCE_RATE` edits per letter): its form is the one it has
+#:   divided as the lemma is; the reading published is the edition's, as printed.
+#: * `recorte` (1): the reading is longer than the lemma and what it has over, at its end or its
+#:   start, is letter for letter the base's next (previous) words: CollateX joined the
+#:   neighbouring words to it. The rest is scored and published. Not done when that witness has
+#:   an omission claimed on those very words next door (the words belong there: counted apart).
+SECOND_CHANCE = True
+SECOND_CHANCE_RATE = 0.25
+SECOND_CHANCE_IN = 'segunda oportunidad|{}|entra'
+SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
+
+
+def _edits(a: str, b: str) -> int:
+    from rapidfuzz.distance import Levenshtein
+    return Levenshtein.distance(a, b)
+
+
+def _divided_as(lemma: list, reading: list) -> list:
+    """The reading's letters cut where the lemma's words end, through an alignment of the two
+    letter strings: as many pieces as the lemma has words."""
+    import difflib
+    L, R = ''.join(letters(lemma)), ''.join(letters(reading))
+    ends, k = [], 0
+    for w in letters(lemma)[:-1]:
+        k += len(w)
+        ends.append(k)
+    m = difflib.SequenceMatcher(None, L, R, autojunk=False)
+    cut = []
+    for e in ends:
+        for tag, i1, i2, j1, j2 in m.get_opcodes():
+            if i1 <= e <= i2:
+                cut.append(j1 + (round((e - i1) * (j2 - j1) / (i2 - i1)) if i2 > i1 else 0))
+                break
+    pieces, prev = [], 0
+    for c in cut + [len(R)]:
+        c = max(prev, min(c, len(R)))
+        pieces.append(R[prev:c])
+        prev = c
+    return pieces
+
+
+def _second_chance_repair(lemma: list, reading: list, base: list, position: int):
+    """`(how, reading to publish, form to score, words given back)` or None."""
+    def near(a, b):
+        x, y = ''.join(letters(a)), ''.join(letters(b))
+        return bool(x and y) and _edits(x, y) <= SECOND_CHANCE_RATE * max(len(x), len(y))
+    L, R = lemma, reading
+    if not R:
+        return None
+    if len(R) != len(L) and near(L, R):
+        from foureditions.alignment import sandhi as _sandhi
+        if (len(R) < len(L) and _sandhi.phrase_sandhi(L, R)) or \
+                (len(L) < len(R) and _sandhi.phrase_sandhi(R, L)):
+            return None                  # phrase sandhi: a convention, not a variant to rescue
+        pieces = _divided_as(L, R)
+        return 'división', ' '.join(R), _form(' '.join(letters(L)), ' '.join(pieces)), None
+    if len(R) > len(L):
+        first = position - len(L)          # 0-based index of the lemma's first word
+        for t in range(1, len(R)):
+            tail, core = R[-t:], R[:-t]
+            if letters(tail) == letters(base[position:position + t]) and near(L, core):
+                form = _form(' '.join(letters(L)), ' '.join(letters(core)))
+                if len(core) != len(L):
+                    form = _form(' '.join(letters(L)), ' '.join(_divided_as(L, core)))
+                return 'recorte', ' '.join(core), form, ('después', t)
+            head, core = R[:t], R[t:]
+            if first - t >= 0 and letters(head) == letters(base[first - t:first]) and near(L, core):
+                form = _form(' '.join(letters(L)), ' '.join(letters(core)))
+                if len(core) != len(L):
+                    form = _form(' '.join(letters(L)), ' '.join(_divided_as(L, core)))
+                return 'recorte', ' '.join(core), form, ('antes', t)
+    return None
+
+
+def _second_chance(record: dict, excluded: dict, counts: dict, table: dict, txt: dict,
+                   heat_of) -> None:
+    base = record['lema_base']
+    base = base.split() if isinstance(base, str) else [str(w) for w in base]
+    by_place = {}
+    for note in record['notas']:
+        by_place.setdefault(note['posicion'], []).append(note)
+    for note in record['notas']:
+        for s in list(note.get('testigos') or ()):
+            got = excluded.get((note['_k'], s))
+            if not got or not str(got[0]).startswith('puntaje ') or _of_the_vri(s):
+                continue
+            kind, ed = _kind(note, s), sigla(s)
+            if kind != 'lectura' or ed not in _EDITION or _EDITION[ed] not in txt:
+                continue
+            reading = note['testigos'][s].get('lectura') or ''
+            L = note['lema'].split()
+            fix = _second_chance_repair(L, reading.split(), base, note['posicion'])
+            if fix is None:
+                continue
+            how, new_reading, form, given = fix
+            if given:
+                side, t = given
+                at = note['posicion'] + t if side == 'después' else note['posicion'] - len(L)
+                if any((other.get('testigos') or {}).get(s, {}).get('silencio')
+                       for other in by_place.get(at, ()) if other is not note):
+                    k = f'segunda oportunidad|{how}|la sobra es una omisión de al lado'
+                    counts[k] = counts.get(k, 0) + 1
+                    continue
+            como = heat_of(note, ed, new_reading)
+            q = puntaje(kind, form, como, table)
+            if q < THRESHOLD:
+                k = SECOND_CHANCE_OUT.format(how)
+                counts[k] = counts.get(k, 0) + 1
+                continue
+            del excluded[(note['_k'], s)]
+            note.setdefault('puntajes', {})[s] = round(q, 3)
+            if new_reading != reading:
+                note['testigos'][s]['lectura'] = new_reading
+            k = SECOND_CHANCE_IN.format(how)
+            counts[k] = counts.get(k, 0) + 1
 
 
 def _admit_twins(notes: list, excluded: dict, counts: dict) -> None:
@@ -1865,6 +1989,15 @@ def aparato(uid: str, review: bool = None) -> dict:
                 if got and str(got[0]).startswith('puntaje ') and _by_page(uid, note, s):
                     del excluded[(note['_k'], s)]
                     counts[PRINTED] = counts.get(PRINTED, 0) + 1
+    if SECOND_CHANCE:
+        def heat_of(note, ed, reading):
+            L_ = note['lema'].split()
+            a_ = note['posicion'] - len(L_)
+            anchor_chain, am = en_letras(ed)
+            return reading_heat(a_, note['posicion'], base_letters,
+                                ''.join(letters(reading.split())), anchor_chain,
+                                zone_of(a_, note['posicion'], am))
+        _second_chance(record, excluded, counts, table, txt, heat_of)
     if MS_CHECKED and MS_HEADINGS_OUT:
         _set_aside_ms_headings(record['notas'], excluded, counts)
 
@@ -3068,6 +3201,10 @@ def vri_kind(raw: str, site: int) -> str:
     return 'colophon' if m.group(1) == 'centre' else 'title'
 
 
+_ORDINAL_ONLY = re.compile(r'^(paṭham|dutiy|tatiy|catutth|pañcam|chaṭṭh|sattam|aṭṭham|navam|dasam|'
+                           r'ekādasam|dvādasam|terasam|cuddasam|pannarasam|paṇṇarasam|soḷasam)(o|ā|aṃ)$')
+
+
 def title_claim(note: dict, s: str, t: dict, book: str, lemma: str = None,
                 site: str = 'title'):
     """Why witness `s`'s claim `t` on a VRI title (`site` 'title') or colophon ('colophon') is
@@ -3108,6 +3245,13 @@ def title_claim(note: dict, s: str, t: dict, book: str, lemma: str = None,
         return None if title_against_title(lemma or note.get('lema') or '', reading) \
             else f'{TITULO}: cuerpo de texto'
     if kind == 'title':
+        # a vagga's heading or its number is not the unit's title (SN 56.11, Kᵉ «dhammacakka-
+        # ppavattanavaggo dutiyo» on «dhammacakkappavattanasuttaṃ»: «Kᵉ dutiyo»)
+        words = reading.split()
+        if words and (all(_ORDINAL_ONLY.match(w) for w in words)
+                      or (words[-1].endswith(('vaggo', 'vaggā', 'vagga'))
+                          and not (lemma or note.get('lema') or '').endswith(('vaggo', 'vagga')))):
+            return f'{TITULO}: {TITLE_ON_COLOPHON}'
         return None
     return f'{TITULO}: {"colofón" if kind == "colophon" else "cuerpo de texto"}'
 
@@ -3483,7 +3627,7 @@ _ALWAYS_TAIL = re.compile(r'(\s+(?:similarly\s+)?throughout(?:,\s*except as note
 def with_degrees(text: str, lemma: str) -> str:
     """Inner-note clauses with readings enclosed in `°` (Jorge, 2026-10-16):
     `Ms vigatacchandassa` → `Ms °vigatacchandassa°`; omissions include omitted
-    words, `Ms omits °vigatachandassa°`; additions include added words,
+    words, `Ms absent °vigatachandassa°`; additions include added words,
     `Sᵉ inserts °ca°`. Keep `throughout` outside the degree signs."""
     out = []
     for cl in text.split('; '):
@@ -3495,7 +3639,7 @@ def with_degrees(text: str, lemma: str) -> str:
         mc = _ALWAYS_TAIL.search(rest)
         tail = mc.group(1) if mc else ''
         core = rest[:len(rest) - len(tail)]
-        mo = re.fullmatch(r'(omits?)', core)
+        mo = re.fullmatch(r'(omits?|absent)', core)
         mi = re.fullmatch(r'(inserts?) (.+)', core)
         if mo:
             core = f'{mo.group(1)} °{lemma}°'
@@ -3934,9 +4078,9 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
         if 'lectura' in t and (EMPTY_READING_IS_READING or (t.get('lectura') or '').strip()):
             attribute['reading'] = (t.get('lectura') or '')
         elif 'lectura' in t:
-            attribute['silence'] = 'omits'
+            attribute['silence'] = 'absent'
         else:
-            attribute['silence'] = {'om.': 'omits', 'abbr.': 'abbreviates'}.get(
+            attribute['silence'] = {'om.': 'absent', 'abbr.': 'absent'}.get(
                 t.get('silencio'), t.get('silencio', ''))
         if t.get('completa'):
             attribute['full'] = 'true'
@@ -3956,7 +4100,7 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
         if ya:
             continue
         if not EMPTY_READING_IS_READING and not (t['lectura'] or '').strip():
-            lect.append(f'<rdg wit={quoteattr(sigla(s))} silence="omits"/>')
+            lect.append(f'<rdg wit={quoteattr(sigla(s))} silence="absent"/>')
             continue
         lect.append(f'<rdg wit={quoteattr(sigla(s))} reading={quoteattr(t["lectura"] or "")}/>')
     location = ''.join(f' page-{e}={quoteattr(pags[e])}' for e in 'MVPT' if e in pags)

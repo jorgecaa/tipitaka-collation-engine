@@ -173,7 +173,7 @@ def site(row: dict) -> dict:
     vol, pg = m.group(1).split('.', 1)
     ref = f'{vol}.{int(pg)}'
     q = ve.Claim(dict(p))
-    q.update(sigla='Eᵉ', edicion='Ee', clausula='Eᵉ omits', texto='Eᵉ omits', clase='omisión',
+    q.update(sigla='Eᵉ', edicion='Ee', clausula='Eᵉ absent', texto='Eᵉ absent', clase='omisión',
              lectura=None, aparato=False, direccion={}, referencias={**p['referencias'], 'Ee': ref})
     page = S.page_text('Ee', q['nikaya'], q['unidad'], ref)
     if not page:
