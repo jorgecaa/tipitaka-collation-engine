@@ -90,7 +90,9 @@ def test_el_libro_expresa_todos_los_tipos_que_se_escriben_a_mano():
     lib = handmade_book()
     assert ({a.tipo for a in lib.alterations}
             == set(v.TYPES) - {'sobrante', 'everywhere', 'ajeno', 'adicion',
-                               'completa', 'partida', 'sobrante_pegado'})
+                               'completa', 'partida', 'sobrante_pegado',
+                               # derived by Geiger's rules from the base, not handwritten
+                               'sandhi_geiger'})
     assert lib.expected_items('nada'), 'la ausencia esperada tiene que poder decirse'
     assert len(lib.de('Ce')) == 4
     assert [a.desde for a in lib.de('Ee')] == [3, 6, 8, 9], 'de() no ordena'

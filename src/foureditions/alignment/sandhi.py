@@ -78,7 +78,12 @@ def joins(x: str, y: str) -> set:
             out.add(s[:-1] + LONG[s[-1]] + 'm' + y)  # § 71.2b: passatām-iva
     elif a in VOWELS and b in VOWELS:
         s, t = x[:-1], y[1:]
-        out |= {s + y, x + t, s + LONG[b] + t, s + LONG[a] + t}
+        out |= {x + t, s + LONG[b] + t, s + LONG[a] + t}
+        # the final vowel elided (§ 69-70); a final e/o only so before a closed syllable
+        # (y' assa from ye assa): before an open one the next vowel is lengthened (§ 71.1b:
+        # y' āham from ye aham; sac' āham), which `s + LONG[b] + t` already gives
+        if a not in 'eo' or (len(y) > 2 and y[1] not in VOWELS and y[2] not in VOWELS):
+            out.add(s + y)
         if a in 'aā' and b in 'iī':
             out.add(s + 'e' + t)
         if a in 'aā' and b in 'uū':
@@ -120,8 +125,14 @@ def dpd_word(w: str) -> bool:
     c = _dpd()
     if c is None:
         return False
-    r = c.execute('SELECT length(headwords) FROM lookup WHERE lookup_key = ?', (w,)).fetchone()
-    return bool(r and r[0] and r[0] > 2)
+    r = c.execute('SELECT headwords FROM lookup WHERE lookup_key = ?', (w,)).fetchone()
+    if not (r and r[0] and len(r[0]) > 2):
+        return False
+    # a DPD headword of part of speech `sandhi` (sacāhaṃ = sace ahaṃ) is the phrase joined,
+    # not a compound (2026-12-13)
+    ids = [int(x) for x in re.findall(r'\d+', r[0])]
+    q = 'SELECT 1 FROM dpd_headwords WHERE pos != ? AND id IN (%s) LIMIT 1' % ','.join('?' * len(ids))
+    return c.execute(q, ('sandhi', *ids)).fetchone() is not None
 
 
 def _alts(w: str) -> tuple:

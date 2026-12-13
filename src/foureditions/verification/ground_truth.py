@@ -236,18 +236,18 @@ def of_json(text: str) -> Book:
 # rate observed in real text.
 RATES = {
     'Se': {'respelling': .046, 'omision': .008, 'abreviacion': .004,
-           'division': .030, 'sandhi': .023, 'sandhi_geiger': .010, 'iniciales': .000},
+           'division': .030, 'sandhi': .023, 'iniciales': .000},
     'Ee': {'respelling': .055, 'omision': .008, 'abreviacion': .013,
-           'division': .030, 'sandhi': .023, 'sandhi_geiger': .010, 'iniciales': .001},
+           'division': .030, 'sandhi': .023, 'iniciales': .001},
     'Ce': {'respelling': .039, 'omision': .008, 'abreviacion': .007,
-           'division': .030, 'sandhi': .023, 'sandhi_geiger': .010, 'iniciales': .000},
+           'division': .030, 'sandhi': .023, 'iniciales': .000},
     # Kᵉ, the Cambodian edition (Jorge, 2026-11-20): Sᵉ's rates. Measured on
     # 24 catalog units (`PLAN-khmer-fase3.md` §8.3), Kᵉ's output per base word
     # on single-span loci is Sᵉ's (reading 4.77 vs 4.52 %, om. 0.58 vs 0.52 %,
     # abbr. 0.16 vs 0.14 %); its higher omission elsewhere came from gaps in
     # multi-span locators, not from the edition.
     'Ke': {'respelling': .046, 'omision': .008, 'abreviacion': .004,
-           'division': .030, 'sandhi': .023, 'sandhi_geiger': .010, 'iniciales': .000},
+           'division': .030, 'sandhi': .023, 'iniciales': .000},
 }
 
 # Eᵉ and Cᵉ are cited BY PAGE, including neighboring units' text on both sides;
@@ -342,6 +342,10 @@ def _sandhi(span: list):
     return None if nasal is None else a[:-1] + nasal + b
 
 
+#: words with Geiger's phrase sandhi per witness (2026-12-13): an assumption, not measured
+GEIGER_RATE = .010
+
+
 def _geiger_sandhi(span: list, rng):
     """The pair joined by one of Geiger's phrase-sandhi rules (§§ 69-74) that the engine prints
     (not the same reading by Jorge's list): elision of a vowel, contraction, the niggahīta
@@ -356,7 +360,10 @@ def _geiger_sandhi(span: list, rng):
     V, LONG = 'aāiīuūeo', {'a': 'ā', 'i': 'ī', 'u': 'ū'}
     out = []
     if a[-1] in V and b[0] in V:
-        out.append(a[:-1] + b)                               # § 69-70: the final vowel elided
+        if a[-1] not in 'eo' or (len(b) > 2 and b[1] not in V and b[2] not in V):
+            out.append(a[:-1] + b)                           # § 69-70: the final vowel elided
+        else:                                                # § 71.1b: y' āham from ye aham
+            out.append(a[:-1] + LONG.get(b[0], b[0]) + b[1:])
         if a[-1] in 'aā' and b[0] in 'iī':
             out.append(a[:-1] + 'e' + b[1:])                 # § 70.1a: a + i → e
         if a[-1] in 'aā' and b[0] in 'uū':
@@ -769,6 +776,25 @@ def fabricate(unit: str, base: str, seed: int = 0,
                 alterations.append(Alteration(siglum, tipo, i, i + 2,
                                                ' '.join(w[0] for w in span), 'nada',
                                                declare=(('abreviatura', 1),)))
+
+    # ── Geiger's phrase sandhi (2026-12-13), from a random stream of its own and after every
+    # other alteration: added to the plan, it reshuffled the whole book, and MN 1 seed 3 lost an
+    # addition the collation then paired badly (`test_las_adiciones_fabricadas_salen`). Its rate,
+    # GEIGER_RATE, is an assumption, not measured on the corpus.
+    g_rng = random.Random(f'{seed}|sandhi_geiger')
+    for _ in range(int(n * GEIGER_RATE * len(siglas) / split)):
+        i = coge(2)
+        if i is None:
+            break
+        span = pal[i:i + 2]
+        common, together = None, g_rng.random() < READ_THE_SAME
+        for siglum in g_rng.sample(siglas, min(_how_many(g_rng), len(siglas))):
+            if common is None or not together:
+                common = _geiger_sandhi(span, g_rng)
+            if common is None:                # this pair admits none
+                continue
+            alterations.append(Alteration(siglum, 'sandhi_geiger', i, i + 2, common, 'entrada',
+                                           declare=(('sandhi externo', 1),)))
 
     # Now construct each witness's text, replacing its spans in order.
     witnesses = {}

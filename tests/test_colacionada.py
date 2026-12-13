@@ -695,8 +695,11 @@ def test_el_dpd_se_busca_dentro_del_proyecto(monkeypatch):
         monkeypatch.setattr(compounds.LEXICON, '_seen', False)
         monkeypatch.setattr(compounds.LEXICON, '_known', {})
         assert compounds.LEXICON.known('cittassa')
-        assert [row[2] for row in compounds.LEXICON._db().execute('PRAGMA database_list')] \
-            == [os.path.abspath(usables[0])]
+        # resolved paths: data/dpd/dpd.db may be a link to another copy (Jorge, 2026-12-13:
+        # «en vez de copiar dpd.db, crea un enlace al otro dpd.db»), and SQLite names its target
+        assert [os.path.realpath(row[2]) for row in
+                compounds.LEXICON._db().execute('PRAGMA database_list')] \
+            == [os.path.realpath(usables[0])]
 
 
 def test_la_regeneracion_trabaja_aparte_y_publica_solo_al_terminar(tmp_path, monkeypatch):
