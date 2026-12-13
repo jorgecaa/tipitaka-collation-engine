@@ -24,6 +24,26 @@ NASAL = {'k': 'ṅ', 'g': 'ṅ', 'c': 'ñ', 'j': 'ñ', 'ṭ': 'ṇ', 'ḍ': 'ṇ
          'n': 'n', 'p': 'm', 'b': 'm', 'm': 'm'}
 #: consonants that fill a hiatus (Geiger § 73)
 HIATUS = 'myrdvth'
+#: § 73.6: n too (vehāsā-n-upasaṃkamiṃ); apart, to switch it off in a measurement
+HIATUS_N = 'n'
+#: words that restore their original final `d` before a vowel (Geiger § 72.1: etad-avoca,
+#: yad-idaṃ, sakid eva, ahud eva; § 73.4: puna-d-eva, bahu-d-eva)
+RESTORED_D = {'yaṃ': 'yad', 'taṃ': 'tad', 'etaṃ': 'etad', 'kiṃ': 'kid', 'sakiṃ': 'sakid',
+              'ahu': 'ahud', 'puna': 'punad', 'bahu': 'bahud', 'samma': 'sammad',
+              'cha': 'chaḷ', 'puthu': 'puthag', 'pa': 'pag'}     # § 72.1: chaḷ ete, puthag eva
+#: second words whose original initial consonant group comes back after a vowel (Geiger § 74.1:
+#: muni ppakāsayī, na ppajahanti from pra-; tatra ssu from svid)
+REGROUPED = ('pa', 'pā', 'su', 'ssu')
+#: words one edition writes for the other (Jorge, 2026-12-13: «muchas veces etaṃ se escribe taṃ.
+#: son sinónimos y a veces se intercambian»): «evañhi taṃ» / «evañhetaṃ» is «evañhi etaṃ» joined
+SAME_WORD = {'taṃ': ('etaṃ',), 'etaṃ': ('taṃ',)}
+#: § 66.1: side-forms that became independent words (eva/yeva/va, iva/viya/va, api/pi,
+#: idāni/dāni); an equivalence like SAME_WORD, used only with the rule 'sideforms' (not approved)
+SIDE_FORMS = [('eva', 'yeva', 'va', 'ñeva'), ('iva', 'viya', 'va'), ('api', 'pi'), ('idāni', 'dāni')]
+#: the rules beyond the first version, by group of the junction table (2026-12-13); a
+#: measurement may turn one off to see what it resolves
+RULES = {'elision', 'restored', 'prothesis', 'regroup', 'nasal_vowel', 'icceva', 'hiatus_short',
+         'as_before_s', 'nh'}
 
 
 def letters(w: str) -> str:
@@ -41,10 +61,21 @@ def joins(x: str, y: str) -> set:
         out |= {s + y, s + 'm' + y}
         if b in NASAL:
             out.add(s + NASAL[b] + y)
+        if b == 'h' and 'nh' in RULES:
+            out.add(s + 'ñ' + y)                     # § 74.3: cittañ hi
         if b in 'yl':
             out.add(s + ('ññ' if b == 'y' else 'll') + y[1:])
         if b not in VOWELS:
             out.add(s + b + y)                       # assimilation: ṃ + C → CC
+        elif 'elision' in RULES:                     # § 69-71: the initial vowel elided
+            out |= {s + y[1:], s + 'm' + y[1:]}
+        if b in VOWELS and 'restored' in RULES and x in RESTORED_D:
+            out.add(RESTORED_D[x] + y)               # § 72.1: yaṃ eko → yadeko
+        if b in VOWELS and 'prothesis' in RULES:     # § 72.2: y before i/e, v before u/o
+            out.add(x + ('y' if b in 'iīeaā' else 'v') + y)
+        if b in VOWELS and 'nasal_vowel' in RULES and s and s[-1] in VOWELS:
+            out |= joins(s, y)                       # § 71.2a: the vowel sandhi without the ṃ
+            out.add(s[:-1] + LONG[s[-1]] + 'm' + y)  # § 71.2b: passatām-iva
     elif a in VOWELS and b in VOWELS:
         s, t = x[:-1], y[1:]
         out |= {s + y, x + t, s + LONG[b] + t, s + LONG[a] + t}
@@ -57,8 +88,21 @@ def joins(x: str, y: str) -> set:
         if a in 'uūo':
             out |= {s + 'v' + y, s + 'v' + LONG[b] + t}
         out |= {x + h + y for h in HIATUS}
+        if 'hiatus_short' in RULES:
+            out |= {s + SHORT.get(a, a) + h + y for h in HIATUS}              # § 73.2: hitva-m-aññaṃ
+        if 'hiatus_n' in RULES:          # off: the n makes another ending (suttake/suttakena ahaṃ)
+            out |= {x + h + y for h in HIATUS_N} | {s + SHORT.get(a, a) + h + y for h in HIATUS_N}
+        if 'icceva' in RULES and x.endswith('ti'):
+            out.add(x[:-2] + 'cc' + y)               # § 70.2a: icc eva
+        if 'restored' in RULES and x in RESTORED_D:
+            out.add(RESTORED_D[x] + y)
     elif a in VOWELS:
         out |= {x[:-1] + LONG.get(a, a) + y, x[:-1] + SHORT.get(a, a) + y, x + b + y}
+        if 'as_before_s' in RULES and a == 'o' and b == 's':
+            out.add(x[:-1] + 'as' + y)               # § 74.2: tayas su
+        if 'regroup' in RULES and y.startswith(REGROUPED):
+            g = y[1:] if y.startswith('ssu') else y  # § 74.1: muni ppakāsayī, tatra ssu
+            out |= {x + g[0] + g, x[:-1] + SHORT.get(a, a) + g[0] + g}
     return out
 
 
@@ -80,6 +124,13 @@ def dpd_word(w: str) -> bool:
     return bool(r and r[0] and r[0] > 2)
 
 
+def _alts(w: str) -> tuple:
+    out = (w, *SAME_WORD.get(w, ()))
+    if 'sideforms' in RULES:
+        out += tuple(f for group in SIDE_FORMS if w in group for f in group if f != w)
+    return out
+
+
 def phrase_sandhi(split: list, joined: list) -> bool:
     """Whether the words of `joined` are those of `split` run together by external sandhi only,
     with at least one junction changed, and no joined form a word the DPD knows (a compound)."""
@@ -90,10 +141,11 @@ def phrase_sandhi(split: list, joined: list) -> bool:
     for target in j:
         if i >= len(s):
             return False
-        forms, k = {s[i]}, i + 1
+        forms, k = set(_alts(s[i])), i + 1
         while target not in forms and k < len(s):
             # every form so far is the whole run joined: only those that begin the target stay
-            forms = {f2 for f in forms for f2 in joins(f, s[k]) if target.startswith(f2)}
+            forms = {f2 for f in forms for y in _alts(s[k])
+                     for f2 in joins(f, y) if target.startswith(f2)}
             if not forms or len(forms) > 64:
                 return False
             k += 1
