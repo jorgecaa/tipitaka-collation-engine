@@ -146,8 +146,14 @@ def _safe_parse_xml(raw: str) -> None:
 
 
 # ─────────────────────────────────────────────── one note
+#: the start of `collated.PRESENT` (2026-12-13)
+FALSE_ABSENCE = 'la edición trae las palabras en su sitio'
+
+
 def cause_of(why: str, clase: str) -> str:
     w = why or ''
+    if w.startswith(FALSE_ABSENCE):
+        return 'base'                   # the silence was false: the edition reads the lemma
     if w.startswith('título o colofón'):
         from foureditions.apparatus.collated import LAYOUT_REASONS, NO_TITLE_PRINTED
         end = w.rsplit(': ', 1)[-1]

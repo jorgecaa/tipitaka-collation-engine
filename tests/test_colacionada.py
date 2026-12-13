@@ -593,18 +593,36 @@ def test_en_el_xml_dos_letras_no_se_eliden(monkeypatch):
     assert tex.elide('chasvevābhijātīsu', 'chassevābhijātisu') == '-ssevābhijātisu'
 
 
-def test_la_clase_inserts_pe_puntua_con_la_clave_de_la_tabla():
-    """Visible class `inserts …pe…` maps to calibrated `inserts pe`.
-
-    Without mapping, `puntaje` misses the combination and uses mean 0.921,
-    **excluding every abbreviation from XML**.
-    """
+def test_las_clases_del_aparato_estan_calibradas_en_la_tabla():
+    """The reliability table names its classes as `_kind` does. A class missing from
+    `table['clases']` takes the branch of the uncalibrated apparatus reports and is set aside
+    without a score: on 2026-12-13 the rebuilt table said `inserts …pe…`, the code still looked
+    up `inserts pe`, and nearly every abbreviation left the XML."""
     import foureditions.apparatus.collated as c
-    assert c.table_class('inserts …pe…') == 'inserts pe'
-    assert c.table_class('lectura') == 'lectura'
+    table = c._reliability_table()
+    witness = {'lectura': {'lectura': 'x'}, 'omisión': {'silencio': 'om.'},
+               'inserts …pe…': {'silencio': 'abbr.'}}
+    for expected, t in witness.items():
+        kind = c._kind({'lema': 'y', 'testigos': {'Se': t}}, 'Se')
+        assert kind == expected
+        assert kind in table['clases']
+    assert {'adición (inserts X)', 'in full'} <= set(table['clases'])
+    assert {k.split('|')[0] for k in table['celdas']} == set(table['clases'])
     assert c.puntaje('inserts …pe…', 'silencio', 'apoyada') >= c.THRESHOLD
-    assert c.puntaje('inserts …pe…', 'silencio', 'apoyada') == \
-        c.puntaje('inserts pe', 'silencio', 'apoyada')
+
+
+def test_una_adicion_sin_confirmar_no_cruza_el_umbral_con_las_confirmadas():
+    """2026-12-13: with few fabricated cases of its own, an unconfirmed addition took the score
+    of the whole class, where the confirmed ones rule, and 4,040 entered as reliable."""
+    import foureditions.apparatus.collated as c
+    k = 'adición (inserts X)'
+    for form in ('otro número de palabras (±1)', 'lectura dos o más palabras más larga que el lema'):
+        assert c.puntaje(k, form, c.CHECKED) >= c.THRESHOLD
+        for literal in ('empate caliente', 'ni una ni otra', 'el testigo trae lo de la base',
+                        'sin contexto', 'never fabricated'):
+            assert c.puntaje(k, form, literal) < c.THRESHOLD
+    # the other classes keep the fallback to the whole class
+    assert c.puntaje('in full', 'otro número de palabras (±1)', 'sin contexto') >= c.THRESHOLD
 
 
 def test_la_nota_con_app_se_reconoce_entera():
@@ -973,3 +991,30 @@ def test_remaining_time_counts_words_not_units():
     assert col._remaining_seconds(100, 50, 100) == 100
     assert col._remaining_seconds(100, 100, 100) == 0
     assert col._remaining_seconds(1, 0, 0) is None
+
+
+def test_una_ausencia_falsa_no_se_publica():
+    """The edition's text has the lemma between its neighbours: the silence is set aside with
+    `PRESENT`, the note is not written for it, and the card says the edition reads the base."""
+    import foureditions.apparatus.collated as c
+    from foureditions.apparatus import unknown
+    base = ('vutte bhagavantaṃ upasaṅkamitvā bhagavatā saddhiṃ sammodi sammodanīyaṃ kathaṃ '
+            'sāraṇīyaṃ vītisāretvā ekamantaṃ nisīdi ekamantaṃ nisinnaṃ').split()
+    note = lambda k, lemma, at, s, kind='om.': {
+        '_k': k, 'lema': lemma, 'posicion': at, 'testigos': {s: {'silencio': kind}}}
+    record = {'lema_base': base, 'notas': [
+        note(0, 'sammodi', 6, 'Ee'), note(1, 'sammodi', 6, 'Se'), note(2, 'sammodi', 6, 'Ce')]}
+    whole = ' '.join(base).replace('sammodanīyaṃ', 'sammodaniyaṃ').replace('ṃ', 'ṁ')
+    txt = {'pts': ' '.join(base).replace('saddhiṃ', 'saddhim'), 'se': ' '.join(base).replace('sammodi ', ''),
+           'bjt': whole.replace('sammodi ', 'sammodi …pe… ')}
+    excluded = {(0, 'Ee'): ('puntaje 0.59, bajo el umbral 0.93', c.REFUTED_OMISSION, .59, 'silencio')}
+    disputed, counts = {(0, 'Ee'): ()}, {}
+    c._set_aside_false_absences(record, txt, excluded, disputed, counts)
+    assert excluded[(0, 'Ee')][0] == c.PRESENT and not disputed
+    assert (1, 'Se') not in excluded             # truly absent: untouched
+    assert (2, 'Ce') not in excluded             # one side only, and nothing had refuted it
+    assert c.set_aside_editions({'apartan': {'Ee': {'por': c.PRESENT}}}) == []
+    assert c.set_aside_editions({'apartan': {'Ee': {'por': 'puntaje 0.59'}}}) == ['Ee']
+    assert c.PRESENT.startswith(unknown.FALSE_ABSENCE)
+    assert unknown.cause_of(c.PRESENT, 'omisión') == 'base'
+    assert unknown.unreliable_of('Ee', 'base', {}, '') is None

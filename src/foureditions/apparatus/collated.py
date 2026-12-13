@@ -850,7 +850,7 @@ def _nidana_form(note: dict, s: str) -> bool:
     if reading in _NIDANA.get(lemma, ()):
         return True
     return lemma in _NIDANA and bool(_NIDANA_PRINTED.fullmatch(' '.join(raw.split())))
-TWIN = 'calidad|lectura|entra: gemela de otra edición que entró'
+TWIN = 'calidad|{}|entra: atestiguada por otra edición que entró'
 #: **The printed page** (Jorge, 2026-12-08: «inicia la etapa 2», after «acepto» to the plan): a
 #: reading set aside for its score that the edition's printed page has at the note's place, checked
 #: deterministically (`verification/ee_validators.py`, `CONFIRMED_BY_PAGE`: Eᵉ, 540 on
@@ -1003,25 +1003,172 @@ def _second_chance(record: dict, excluded: dict, counts: dict, table: dict, txt:
             counts[k] = counts.get(k, 0) + 1
 
 
-def _admit_twins(notes: list, excluded: dict, counts: dict) -> None:
-    """Take out of `excluded` the score-only set-asides whose reading is that of a witness that
-    entered in the same note (`TWIN_READINGS`)."""
+#: **Attestation by the parallel editions** (Jorge, 2026-12-13: «nuevo criterio de puntaje: para
+#: segunda y tercera ronda: Si una posible lectura X aparece igual en otra edición paralela Y en
+#: el mismo contexto, entonces gana puntaje x atestiguamiento x cada edición paralela donde
+#: aparece aprobada»). A reading set aside only for its score gains by each other edition that
+#: has the same letters in the same note and entered: each one divides what is left of doubt by
+#: `ATTESTED_BY`, always from the reading's own first score. Round 2 counts the editions that
+#: entered by their own score; round 3, after the second chance, also those entered in round 2.
+#: It replaces the twin rule of 2026-12-07 (entry outright). Fabricated readings below the
+#: threshold: 14 of 14 valid with an approved edition beside them, 35 % without.
+#: **Silences never gain** (Jorge, 2026-12-13: «las lecturas que señalan supresión, no deben ser
+#: bonificadas con puntaje y deben cruzar el umbral de 0.93 y las rondas»): an omission or an
+#: abbreviation enters by its own score or not at all. Nor does a reading that is a piece of the
+#: lemma (it may be the same misalignment).
+ATTESTED_BY = 10
+
+
+def attested(q: float, editions: int) -> float:
+    """The score `q` once `editions` approved parallel editions have the same reading."""
+    return 1 - (1 - q) / ATTESTED_BY ** editions
+
+
+def _attest(notes: list, excluded: dict, counts: dict) -> None:
+    """One round of attestation (`ATTESTED_BY`): what it admits counts from the next round on."""
     for note in notes:
-        key, wits = note['_k'], note.get('testigos') or {}
-        kept = {''.join(letters((wits[s].get('lectura') or '').split()))
-                for s in wits if (key, s) not in excluded and (wits[s].get('lectura') or '').strip()}
-        kept.discard('')
-        if not kept:
+        key = note['_k']
+        mine = {s: ''.join(letters((t.get('lectura') or '').split()))     # '' for a silence
+                for s, t in (note.get('testigos') or {}).items()
+                if not t.get('silencio') and not _of_the_vri(s) and '-vl' not in s}
+        approved = {s for s in mine if mine[s] and (key, s) not in excluded}
+        if not approved:
             continue
-        for s in list(wits):
+        for s, said in mine.items():
             got = excluded.get((key, s))
-            if not got or not str(got[0]).startswith('puntaje ') \
+            if not said or not got or not str(got[0]).startswith('puntaje ') or got[2] is None \
                     or got[3] == 'la lectura es un trozo del lema':
                 continue
-            ours = ''.join(letters((wits[s].get('lectura') or '').split()))
-            if ours and ours in kept:
+            editions = sum(mine[x] == said for x in approved)
+            q = attested(got[2], editions)
+            if editions and q >= THRESHOLD:
                 del excluded[(key, s)]
-                counts[TWIN] = counts.get(TWIN, 0) + 1
+                note.setdefault('puntajes', {})[s] = round(q, 3)
+                k = TWIN.format(_kind(note, s))
+                counts[k] = counts.get(k, 0) + 1
+
+
+#: **False absences** (Jorge, 2026-12-13: «hay ausentes que están presentes», «veo muchos absent
+#: falsos»; «Sí» to the rule). A silence (omission or abbreviation) is not published when the
+#: edition's own text has the lemma at the place: the edition counts as reading the base (the
+#: card's `base`), and the claim stays in the manual review with this reason. The test ignores
+#: spelling (nasals, `b`/`v`, `ḷ`/`l`, double consonants) and word division:
+#:
+#: * `sides`: the lemma between two to seven base words on each side, the stretch being the only
+#:   one in the base or, repeated seven words wide, no rarer in the edition than in the base;
+#: * `one side`: the lemma with three to eight base words on one side, the only such stretch:
+#:   taken only where the collation's own check had found the lemma (`REFUTED_OMISSION`);
+#: * neither where the edition also has the three words of each side together without the lemma.
+#:
+#: Fabricated: `sides` found the lemma in 49 of 7,673 true omissions (0.6 %) and in 71 % of the
+#: words present. Corpus, XML of 2026-12-13, before the largest Paṭṭhāna units: 1,682 by `sides`.
+FALSE_ABSENCES_OUT = True
+PRESENT = 'la edición trae las palabras en su sitio'
+REFUTED_OMISSION = 'el testigo la trae'
+_PRESENCE_NASAL = re.compile('[ṃṁŋṅñṇnm]')
+_PRESENCE_DOUBLE = re.compile(r'([^aāiīuūeo])\1+')
+
+
+def _presence_word(w: str) -> str:
+    w = _PRESENCE_NASAL.sub('n', re.sub(r'[\W\d_]+', '', w.lower()))
+    return _PRESENCE_DOUBLE.sub(r'\1', w.replace('b', 'v').replace('ḷ', 'l'))
+
+
+def _presence_join(words) -> str:
+    return _PRESENCE_DOUBLE.sub(r'\1', ''.join(words))
+
+
+class _Presence:
+    """Where a text has the base's words, for `FALSE_ABSENCES_OUT`."""
+
+    def __init__(self, base: list):
+        self.words = [_presence_word(w) for w in base]
+        self.base = _presence_join(self.words)
+        self.texts, self.seen = {}, {}
+
+    def add(self, ed: str, text: str) -> None:
+        self.texts[ed] = _presence_join(_presence_word(w) for w in text.split())
+
+    def _count(self, where: str, x: str) -> int:
+        """0, 1 or 2 (several) occurrences of `x` in the base (`''`) or an edition's text."""
+        got = self.seen.get((where, x))
+        if got is None:
+            t = self.texts[where] if where else self.base
+            i = t.find(x)
+            got = 0 if i < 0 else 1 if t.find(x, i + 1) < 0 else 2
+            self.seen[(where, x)] = got
+        return got
+
+    def _times(self, where: str, x: str) -> int:
+        got = self.seen.get((where, x, 'all'))
+        if got is None:
+            got = (self.texts[where] if where else self.base).count(x)
+            self.seen[(where, x, 'all')] = got
+        return got
+
+    def find(self, ed: str, start: int, end: int) -> str:
+        """`'sides'`, `'one side'` or `''` for the base words `[start, end)` in `ed`."""
+        B = self.words
+        lemma = B[start:end]
+        if not _presence_join(lemma):
+            return ''
+        before, after = B[max(0, start - 3):start], B[end:end + 3]
+        if before and after and self._count(ed, _presence_join(before + after)):
+            return ''
+        for k in range(2, 8):
+            before, after = B[max(0, start - k):start], B[end:end + k]
+            if not before or not after:
+                break
+            x = _presence_join(before + lemma + after)
+            if not self._count(ed, x):
+                break                   # nor is a longer stretch
+            n = self._count('', x)
+            if not n:
+                break
+            if n == 1 or (k == 7 and self._times(ed, x) >= self._times('', x)):
+                return 'sides'
+        for side in (0, 1):
+            for k in range(3, 9):
+                x = _presence_join(B[max(0, start - k):start] + lemma if side == 0
+                                   else lemma + B[end:end + k])
+                if len(x) < 14:
+                    continue
+                if not self._count(ed, x):
+                    break
+                if self._count('', x) == 1:
+                    return 'one side'
+        return ''
+
+
+def _set_aside_false_absences(record: dict, txt: dict, excluded: dict, disputed: dict,
+                              counts: dict) -> None:
+    """Set aside with the reason `PRESENT` the silences of `FALSE_ABSENCES_OUT`."""
+    base = record['lema_base']
+    base = base.split() if isinstance(base, str) else [str(w) for w in base]
+    where = None
+    for note in record['notas']:
+        lemma = note['lema'].split()
+        end = note['posicion']
+        start = end - len(lemma)
+        for s, t in (note.get('testigos') or {}).items():
+            key, ed = (note['_k'], s), _EDITION.get(sigla(s))
+            if not t.get('silencio') or _of_the_vri(s) or not isinstance(txt.get(ed), str) \
+                    or not txt[ed] or start < 0 or base[start:end] != lemma:
+                continue
+            got = excluded.get(key)
+            if got and not str(got[0]).startswith('puntaje '):
+                continue
+            if where is None:
+                where = _Presence(base)
+            if ed not in where.texts:
+                where.add(ed, txt[ed])
+            how = where.find(ed, start, end)
+            if how == 'sides' or (how == 'one side' and got and got[1] == REFUTED_OMISSION):
+                excluded[key] = (PRESENT, got[1] if got else '', (note.get('puntajes') or {}).get(s),
+                                 got[3] if got else 'silencio')
+                disputed.pop(key, None)
+                k = f"ausencia falsa|{_kind(note, s)}|{'dos lados' if how == 'sides' else 'un lado'}"
+                counts[k] = counts.get(k, 0) + 1
 
 
 def recovered(kind: str, forma: str, como: str) -> bool:
@@ -1045,14 +1192,12 @@ def _reliability_table() -> dict:
 
 
 FEW = 30      # fewer fabricated cases: a combination cannot decide alone
-
-
-#: **Lookup class for the reliability table.** Calibration used `inserts pe`
-#: without ellipses, while XML writes `inserts …pe…`. Without this mapping,
-#: `puntaje` misses the combination, falls back to the mean (0.921),
-#: and **every abbreviation is excluded from XML**. Keep the visible class unchanged.
-def table_class(kind: str) -> str:
-    return 'inserts pe' if kind == 'inserts …pe…' else kind
+#: **An addition the literal check does not confirm is not scored with those it confirms**
+#: (Jorge, 2026-12-13). Its own combinations have few fabricated cases, and the fallback to the
+#: whole class gave it the score of the confirmed ones (111 of 140): 0.924 with the table of
+#: 2026-10-10, 0.964 with the one of 2026-12-13, so 4,040 of them crossed the threshold.
+#: Fabricated, 24 of the 29 unconfirmed were valid (83 %).
+CONFIRMED_APART = ('adición (inserts X)',)
 
 
 def puntaje(kind: str, forma: str, literal: str, table: dict = None) -> float:
@@ -1067,21 +1212,26 @@ def puntaje(kind: str, forma: str, literal: str, table: dict = None) -> float:
     none, although 97 % of `in full` claims were valid. An entirely unfabricated
     class retains the mean: unmeasured cases are not accepted by default."""
     table = table or _reliability_table()
-    kind = table_class(kind)
     if '_respaldo' not in table:
         r = {}
         for k_, (n_, v_) in table['celdas'].items():
             cl, _fo, li = k_.split('|')
-            for level in (f'{cl}||{li}', f'{cl}||'):
+            for level in (f'{cl}||{li}', f'{cl}||') + (
+                    (f'{cl}||*',) if li != CHECKED else ()):     # `*`: not confirmed
                 a_, b_ = r.get(level, (0, 0))
                 r[level] = (a_ + n_, b_ + v_)
         table['_respaldo'] = r
     k = table['suavizado']
-    for n, valid in (table['celdas'].get(f'{kind}|{forma}|{literal}', (0, 0)),
-                       table['_respaldo'].get(f'{kind}||{literal}', (0, 0)),
-                       table['_respaldo'].get(f'{kind}||', (0, 0))):
+    for level, (n, valid) in (
+            ('cell', table['celdas'].get(f'{kind}|{forma}|{literal}', (0, 0))),
+            ('check', table['_respaldo'].get(f'{kind}||{literal}', (0, 0))),
+            ('class', table['_respaldo'].get(f'{kind}||', (0, 0)))):
         if n >= FEW:
             return (valid + k * table['media']) / (n + k)
+        if level == 'check' and kind in CONFIRMED_APART and literal != CHECKED:
+            # however few, its own cases and not the confirmed ones decide
+            n, valid = table['_respaldo'].get(f'{kind}||*', (0, 0))
+            return (valid + k * table['media']) / (n + k) if n else 0.0
     return table['media']
 
 
@@ -1892,7 +2042,7 @@ def aparato(uid: str, review: bool = None) -> dict:
                             'de sus dos mitades)', como, q, form)
                     elif verdict == 'desmentida':
                         disputed[(key, s)] = (detail, como, q, form)
-                elif table_class(kind) in table['clases']:
+                elif kind in table['clases']:
                     q = puntaje(kind, form, como, table)
                     note.setdefault('puntajes', {})[s] = round(q, 3)
                     enters = q >= THRESHOLD or recovered(kind, form, como)
@@ -1980,7 +2130,7 @@ def aparato(uid: str, review: bool = None) -> dict:
                         excluded[(key, s)] = (reason, como, q, form)
 
     if TWIN_READINGS:
-        _admit_twins(record['notas'], excluded, counts)
+        _attest(record['notas'], excluded, counts)              # round 2
     if NIDANA_FORMS:
         for note in record['notas']:
             for s in list(note.get('testigos') or ()):
@@ -2004,8 +2154,12 @@ def aparato(uid: str, review: bool = None) -> dict:
                                 ''.join(letters(reading.split())), anchor_chain,
                                 zone_of(a_, note['posicion'], am))
         _second_chance(record, excluded, counts, table, txt, heat_of)
+    if TWIN_READINGS:
+        _attest(record['notas'], excluded, counts)              # round 3
     if MS_CHECKED and MS_HEADINGS_OUT:
         _set_aside_ms_headings(record['notas'], excluded, counts)
+    if FALSE_ABSENCES_OUT and review:
+        _set_aside_false_absences(record, txt, excluded, disputed, counts)
 
     # **Truth verification** (second `--todos` pass): set aside claims not rated
     # VERDAD by `verifica.py` in first-pass XML, retaining their reasons.
@@ -3263,8 +3417,10 @@ def title_claim(note: dict, s: str, t: dict, book: str, lemma: str = None,
 
 
 def set_aside_editions(note: dict) -> list:
-    """The editions (not the VRI's apparatus) whose reading the note set aside (`apartan`)."""
-    return [s for s in (note.get('apartan') or {}) if not _of_the_vri(s)]
+    """The editions (not the VRI's apparatus) whose reading the note set aside (`apartan`); not
+    those that read the base there (`PRESENT`): there is nothing of theirs to publish."""
+    return [s for s, x in (note.get('apartan') or {}).items()
+            if not _of_the_vri(s) and (x or {}).get('por') != PRESENT]
 
 # **Crossed pairs** (Jorge, 2026-10-11: "set them aside"; `informe.md`, §34).
 # Collation sometimes divides one variant between crossed adjacent notes for

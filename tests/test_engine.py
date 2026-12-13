@@ -928,23 +928,43 @@ def test_vv_expansion_and_thag_implicit_referral():
         assert refd and (len(refd) == len(v)) == whole, uid
 
 
-def test_twin_reading_enters_with_the_edition_that_entered():
-    """SN 24.5: Sᵉ and Kᵉ «parammaraṇā», set aside at 0.74, enter beside Eᵉ «param maraṇā»;
-    a piece of the lemma («cāti» → «ti») and a non-score set-aside stay out."""
+def test_an_approved_parallel_edition_raises_the_score_of_the_same_reading():
+    """Each edition with the same reading in the same note that entered divides by
+    `ATTESTED_BY` the doubt left; a silence never gains (Jorge, 2026-12-13)."""
     from foureditions.apparatus import collated
-    notes = [{'_k': 1, 'testigos': {'Ee': {'lectura': 'param maraṇā'},
-                                    'Se': {'lectura': 'parammaraṇā'},
-                                    'Ke': {'lectura': 'parammaraṇā'},
-                                    'Ce': {'lectura': 'param maraṇā'}}},
-             {'_k': 2, 'testigos': {'Ee': {'lectura': 'ti'}, 'Ce': {'lectura': 'ti'}}}]
-    excluded = {(1, 'Se'): ('puntaje 0.74, bajo el umbral 0.93', '', 0.74, 'otro número de palabras (±1)'),
-                (1, 'Ke'): ('puntaje 0.74, bajo el umbral 0.93', '', 0.74, 'otro número de palabras (±1)'),
-                (1, 'Ce'): ('grafía: consonante doblada', '', None, ''),
-                (2, 'Ce'): ('puntaje 0.69, bajo el umbral 0.93', '', 0.69, 'la lectura es un trozo del lema')}
+    low = lambda q, como='ni una ni otra', form='otro número de palabras (±1)': (
+        f'puntaje {q:.2f}, bajo el umbral 0.93', como, q, form)
+    notes = [
+        {'_k': 0, 'lema': 'paraṃ maraṇā', 'testigos': {
+            'Ee': {'lectura': 'param maraṇā'}, 'Se': {'lectura': 'parammaraṇā'},
+            'Ke': {'lectura': 'parammaraṇā'}, 'Ce': {'lectura': 'parama'}}},
+        # silences: not raised, whoever else is silent there
+        {'_k': 1, 'lema': 'kho', 'testigos': {
+            'Ee': {'silencio': 'om.'}, 'Se': {'silencio': 'om.'}, 'Ke': {'silencio': 'abbr.'}}},
+        # nobody approved: nothing attests
+        {'_k': 2, 'lema': 'kho', 'testigos': {'Se': {'lectura': 'ca'}, 'Ke': {'lectura': 'ca'}}},
+        # a piece of the lemma; a set-aside that is not for the score
+        {'_k': 3, 'lema': 'cāti', 'testigos': {
+            'Ee': {'lectura': 'ti'}, 'Ce': {'lectura': 'ti'}, 'Se': {'lectura': 'ti'}}},
+        # too low for one edition, enough for two
+        {'_k': 4, 'lema': 'a b', 'testigos': {
+            'Ee': {'lectura': 'c'}, 'Se': {'lectura': 'c'}, 'Ce': {'lectura': 'c'}}}]
+    excluded = {(0, 'Se'): low(.74), (0, 'Ke'): low(.74), (0, 'Ce'): low(.74),
+                (1, 'Se'): low(.37), (1, 'Ke'): low(.92, 'contradicha', 'silencio'),
+                (2, 'Se'): low(.37), (2, 'Ke'): low(.37),
+                (3, 'Ce'): low(.3, form='la lectura es un trozo del lema'),
+                (3, 'Se'): ('grafía', '', .99, ''),
+                (4, 'Se'): low(.29), (4, 'Ce'): low(.5)}
     counts = {}
-    collated._admit_twins(notes, excluded, counts)
-    assert set(excluded) == {(1, 'Ce'), (2, 'Ce')}
-    assert counts[collated.TWIN] == 2
+    collated._attest(notes, excluded, counts)
+    assert set(excluded) == {(0, 'Ce'), (1, 'Se'), (1, 'Ke'), (2, 'Se'), (2, 'Ke'), (3, 'Ce'), (3, 'Se'),
+                             (4, 'Se')}
+    assert notes[0]['puntajes'] == {'Se': .974, 'Ke': .974}
+    assert 'puntajes' not in notes[1]
+    assert sum(counts.values()) == 3
+    collated._attest(notes, excluded, counts)       # next round: `Ce` entered, so `Se` has two
+    assert (4, 'Se') not in excluded and notes[4]['puntajes']['Se'] == .993
+    assert set(excluded) == {(0, 'Ce'), (1, 'Se'), (1, 'Ke'), (2, 'Se'), (2, 'Ke'), (3, 'Ce'), (3, 'Se')}
 
 
 def test_nidana_abbreviated_forms_enter_by_form():
@@ -1101,10 +1121,12 @@ def test_an_omission_the_collations_check_contradicts_is_not_published():
     from foureditions.apparatus import unknown as U
     told = collections.Counter()
     mark = U.refuted_reason()
-    assert mark == 'puntaje 0.37,'
+    # the score of the cell «el testigo la trae», whatever the reliability table in force says
+    from foureditions.apparatus import collated
+    assert mark == f"puntaje {collated.puntaje('omisión', 'silencio', collated.REFUTED_OMISSION):.2f},"
     entry = {'apartan': {'Ce': {'que': {'silencio': 'om.'}, 'por': mark + ' bajo el umbral 0.93'},
                          'Ke': {'que': {'silencio': 'om.'}, 'por': 'puntaje 0.44, bajo el umbral 0.93'}}}
-    set_aside = {'Se': ('puntaje 0.37, bajo el umbral 0.93', 'omisión', '')}
+    set_aside = {'Se': (mark + ' bajo el umbral 0.93', 'omisión', '')}
     value = U.with_refuted('Ce:absent Ke:absent Se:absent Ee:base', entry, set_aside, told)
     assert value == 'Ce:absent-refuted Ke:absent Se:absent-refuted Ee:base'
     assert told['omisiones que la comprobación del cotejo contradice'] == 2
@@ -1223,7 +1245,9 @@ def test_the_page_of_ce_bears_out_a_set_aside_reading(tmp_path, monkeypatch):
     monkeypatch.setattr(xml_notes, 'XML', str(xml_dir))
     S._raw.cache_clear()
 
-    # composed as the collation published it: with the reviewer, which alone sets scores aside
+    # composed as the collation published it: with the reviewer, which alone sets scores aside. With
+    # a threshold no score reaches: since the table of 2026-12-13 no reading of Cᵉ falls here
+    monkeypatch.setattr(collated, 'THRESHOLD', 1.01)
     notas = collated.aparato('Dhs I.2')['acta']['notas']
     apartadas = [nt['apartan']['Ce'] for nt in notas if (nt.get('apartan') or {}).get('Ce')]
     assert apartadas and all(x['pagina'] == x['direccion']['start'][0] for x in apartadas
