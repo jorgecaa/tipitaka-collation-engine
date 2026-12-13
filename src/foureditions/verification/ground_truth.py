@@ -43,7 +43,9 @@ TYPES = (
     'omision',         # witness lacks a block → `om.`
     'abreviacion',     # witness substitutes `…pe…` for the block → `abbr.`
     'division',        # split or join words → NOTHING, unified beforehand
-    'sandhi',          # `evaṃ cāhaṃ` / `evañcāhaṃ` → NOTHING, a language rule
+    'sandhi',          # `evaṃ cāhaṃ` / `evañcāhaṃ` → NOTHING when Jorge's list counts it the same
+                       # reading (`collate.same_reading`); otherwise (`imaṃ lokaṃ` / `imallokaṃ`)
+                       # an entry (Jorge, 2026-12-13: «hoy entra todo por razones de transparencia»)
     'iniciales',       # `c u` for `cittassa upakkileso` → NOTHING, a printing convention
     'transposicion',   # same list in a different order → NOTHING, pruned
     'insercion',       # witness-only text → NOTHING attributed to the base
@@ -309,8 +311,11 @@ def _how_many(rng) -> int:
     return 1
 
 
+#: `y` and `v` are not here (2026-12-13): `ṃ` + `y` gives `ññ` replacing the `y` (`evaññeva`,
+#: in `_sandhi`), not `ñy`; before `v` the niggahīta does not assimilate (`idaṃ vatthu`), and
+#: `mv` was a form absent from Pāli
 _ASSIMILATE = {'k': 'ṅ', 'g': 'ṅ', 'c': 'ñ', 'j': 'ñ', 't': 'n', 'd': 'n',
-            'p': 'm', 'b': 'm', 'm': 'm', 'y': 'ñ', 'l': 'l', 'v': 'm'}
+            'p': 'm', 'b': 'm', 'm': 'm', 'l': 'l'}
 
 
 def _sandhi(span: list):
@@ -329,6 +334,8 @@ def _sandhi(span: list):
     a, b = span
     if not a.endswith('ṃ') or not b:
         return None
+    if b[0] == 'y':
+        return a[:-1] + 'ññ' + b[1:]      # ṃ + y → ññ: evaṃ yeva → evaññeva
     nasal = _ASSIMILATE.get(b[0])
     return None if nasal is None else a[:-1] + nasal + b
 
@@ -709,8 +716,10 @@ def fabricate(unit: str, base: str, seed: int = 0,
                 joined = _sandhi(span)
                 if joined is None:            # this pair does not permit external sandhi
                     continue
+                from foureditions.alignment import collate as _co
+                expected = 'nada' if _co.same_reading(joined, ' '.join(span)) else 'entrada'
                 alterations.append(Alteration(siglum, tipo, i, i + 2,
-                                               joined, 'nada',
+                                               joined, expected,
                                                declare=(('sandhi externo', 1),)))
             elif tipo == 'iniciales':
                 alterations.append(Alteration(siglum, tipo, i, i + 2,

@@ -1100,6 +1100,12 @@ def _form(lemma: str, reading: str) -> str:
         return 'la lectura es un trozo del lema'
     if co.canonical_sandhi(''.join(L)) == co.canonical_sandhi(''.join(R)):
         return 'solo cambia la juntura'
+    # the engine's sandhi enriched with Geiger's (Jorge, 2026-12-13: «el sandhi actualizado
+    # debería enriquecer el sandhi del motor»): the same words joined by phrase sandhi
+    from foureditions.alignment import sandhi as _sandhi
+    if (len(R) < len(L) and _sandhi.phrase_sandhi(L, R)) or \
+            (len(L) < len(R) and _sandhi.phrase_sandhi(R, L)):
+        return 'solo cambia la juntura'
     if len(R) - len(L) >= 2:
         return 'lectura dos o más palabras más larga que el lema'
     if len(L) - len(R) >= 2:
