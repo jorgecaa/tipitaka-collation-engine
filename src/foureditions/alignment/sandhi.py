@@ -88,10 +88,14 @@ def phrase_sandhi(split: list, joined: list) -> bool:
         return False
     i, changed = 0, False
     for target in j:
+        if i >= len(s):
+            return False
         forms, k = {s[i]}, i + 1
         while target not in forms and k < len(s):
-            forms = {f2 for f in forms for f2 in joins(f, s[k]) if target.startswith(f2[:len(f)])
-                     or len(f2) <= len(target) + 2}
+            # every form so far is the whole run joined: only those that begin the target stay
+            forms = {f2 for f in forms for f2 in joins(f, s[k]) if target.startswith(f2)}
+            if not forms or len(forms) > 64:
+                return False
             k += 1
         if target not in forms:
             return False
