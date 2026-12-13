@@ -6394,6 +6394,9 @@ def main(argv: list) -> int:
             return 0
         if anterior is not None and '--force' not in argv:
             print('Changed: ' + ', '.join(_what_changed(fingerprint, anterior)), file=sys.stderr, flush=True)
+    if '--all' in argv or any(not a.startswith('-') for a in argv):
+        from foureditions.cli import build_cython
+        build_cython.require_compiled()         # no regeneration in pure Python (2026-12-13)
     if '--no-cache' in argv:
         os.environ['COLACIONADA_SIN_CACHE'] = '1'
     propia = None

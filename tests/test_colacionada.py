@@ -167,6 +167,8 @@ def test_la_huella_regenera_se_detiene_y_se_puede_sellar(tmp_path, monkeypatch):
     # otherwise `main` cleans the REAL `.cache-cotejo/`, deleting directories
     # outside the current fingerprint (lost XML records on 2026-10-24)
     monkeypatch.setenv('COLACIONADA_SIN_CACHE', '1')
+    from foureditions.cli import build_cython
+    monkeypatch.setattr(build_cython, 'not_compiled', lambda: [])
     calls = []
     monkeypatch.setattr(c, '_main', lambda argv: (calls.append(list(argv)) or 0))
 

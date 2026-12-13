@@ -1,0 +1,93 @@
+"""The notes cut to the new style (`apparatus/xml_notes_new_style.py`)."""
+import collections
+import os
+
+import pytest
+
+from foureditions.apparatus import xml_notes_new_style as J
+from foureditions.config.runtime import project_path
+
+needs_dpd = pytest.mark.skipif(not os.path.exists(project_path('data', 'dpd', 'dpd.db')),
+                               reason='needs the DPD')
+
+
+def _note(n, visible, rdgs, lemma='', more=''):
+    return (f'<note type="collation" n="{n}" q="0.99" agree3="Ce Ee" agree2="" concord="Be"{more}>{visible}'
+            f'<app lemma="{lemma}" base-position="1">{rdgs}</app></note>')
+
+
+def _rdg(wit, reading=None, more=''):
+    return f'<rdg wit="{wit}" ' + (f'reading="{reading}"' if reading else 'silence="absent"') + f'{more}/>'
+
+
+@needs_dpd
+def test_kinds():
+    assert J.kind_of('saṅkhāraṃ', 'saṃkhāraṃ') == J.NASAL
+    assert J.kind_of('kathinaṃ', 'kaṭhinaṃ') == J.SPELLING
+    assert J.kind_of('sūriyo', 'suriyo') == J.SPELLING
+    assert J.kind_of('upekkhā', 'upekhā') == J.SPELLING
+    assert J.kind_of('abyākatā', 'avyākatā') == J.SPELLING
+    assert J.kind_of('mālā', 'malā') == J.SUBSTANTIVE            # two words of the DPD
+    assert J.kind_of('cakkhuṃ', 'cakkhu') == J.SUBSTANTIVE       # grammatical form: collated in full
+    assert J.kind_of('sammodi', 'sammodiṃsu') == J.SUBSTANTIVE
+    assert J.kind_of('ca udāyi', 'cudāyi') == J.JOINING
+    # compound against phrase is a variant
+    assert J.kind_of('paṭhamaṃ jhānaṃ', 'paṭhamajjhānaṃ') == J.SUBSTANTIVE
+
+
+@needs_dpd
+def test_the_file_is_cut_and_the_base_stays():
+    raw = ('<p><note type="collation-unit" status="collated" unit="SN 1.1">SN 1.1: 4 entries</note>evaṃ '
+           '<seg type="collation" n="1">sūriyo</seg>' + _note(1, 'Eᵉ suriyo', _rdg('Ee', 'suriyo'), 'sūriyo')
+           + ' ca <seg type="collation" n="2">sūriyo</seg>'
+           + _note(2, 'Eᵉ suriyo', _rdg('Ee', 'suriyo'), 'sūriyo')
+           + ' <hi rend="bold"><seg type="collation" n="3">gacchati</seg></hi>'
+           + _note(3, 'Cᵉ Sᵉ insert kho ‖ Eᵉ absent', _rdg('Ce', 'gacchati kho') + _rdg('Se', 'gacchati kho')
+                   + _rdg('Ee', None, ' unreliable="true"'), 'gacchati')
+           + ' <seg type="collation" n="4">vadati</seg>'
+           + _note(4, '‖ Eᵉ absent', _rdg('Ee', None, ' unreliable="true"'), 'vadati') + '</p>')
+    told = collections.Counter()
+    new = J.cut(raw, lambda unit, n: ('Ce', 'Ee', 'Se'), told)
+    assert J.base_text(new) == J.base_text(raw)
+    assert ' n="1"' in new and '>Eᵉ suriyo<' in new              # first occurrence
+    assert ' n="2"' not in new and ' n="4"' not in new           # later; unverified alone
+    assert '>Cᵉ Sᵉ insert kho<app' in new and 'unreliable' not in new and '‖' not in new
+    assert 'agree3="Ce"' in new and 'unknown="Ee:absent"' in new
+    assert 'SN 1.1: 2 entries' in new
+    assert new.count('<seg ') == new.count('</seg>') == 2
+
+
+@needs_dpd
+def test_spelling_beside_a_variant_and_against_the_base():
+    seen, told = {('Ee', 'ū→u'), ('Se', 'ū→u'), ('Ce', 'ū→u')}, collections.Counter()
+    beside = _note(1, 'Cᵉ candimā; Eᵉ suriyo', _rdg('Ce', 'candimā') + _rdg('Ee', 'suriyo'), 'sūriyo')
+    assert 'Cᵉ candimā; Eᵉ suriyo' in J.cut_note(beside, {'Ce', 'Ee', 'Se'}, seen, told)
+    every = _note(2, 'Cᵉ Eᵉ Sᵉ suriyo', ''.join(_rdg(e, 'suriyo') for e in ('Ce', 'Ee', 'Se')), 'sūriyo')
+    assert J.cut_note(every, {'Ce', 'Ee', 'Se'}, seen, told)
+    assert J.cut_note(every, {'Ce', 'Ee', 'Se', 'Ke'}, seen, told) == ''
+
+
+def test_the_verb_agrees_with_the_editions_left():
+    assert J.shown_text('Cᵉ Sᵉ insert kho; Eᵉ absent ‖ Kᵉ x', {'Ce', 'Ee'}) == 'Sᵉ inserts kho'
+    assert J.shown_text('a … b] Eᵉ c', {'Ee'}) == ''
+
+
+def test_nothing_is_written_in_pure_python(monkeypatch, tmp_path):
+    """Jorge, 2026-12-13: regenerating in pure Python is forbidden in this repository."""
+    from foureditions.apparatus import collated
+    from foureditions.cli import build_cython
+    monkeypatch.setattr(build_cython, 'not_compiled', lambda: ['foureditions.apparatus.unknown'])
+    monkeypatch.setattr(collated, '_main', lambda argv: pytest.fail('it regenerated'))
+    monkeypatch.setattr(collated, 'FINGERPRINT', str(tmp_path / 'HUELLA.json'))
+    monkeypatch.setenv('COLACIONADA_SIN_CACHE', '1')
+    for regenerate in (lambda: J.run(write=True, source=str(tmp_path), target=str(tmp_path / 'out')),
+                       lambda: collated.main(['--all', '--force']), lambda: collated.main(['s0301m'])):
+        with pytest.raises(SystemExit, match='unknown'):
+            regenerate()
+    assert not list(tmp_path.iterdir())
+
+
+def test_what_runs_in_pure_python_is_told(monkeypatch):
+    from foureditions.cli import build_cython
+    monkeypatch.setenv('FOUREDITIONS_PURE_PY', '1')
+    assert 'foureditions.apparatus.collated' in build_cython.not_compiled()

@@ -53,7 +53,9 @@ PURE = [('foureditions.alignment.collate', str((_PKG / 'alignment' / 'collate.py
         ('foureditions.verification.verify', str((_PKG / 'verification' / 'verify.py').resolve())),
         ('foureditions.apparatus.revision', str((_PKG / 'apparatus' / 'revision.py').resolve())),
         ('foureditions.verification.ground_truth', str((_PKG / 'verification' / 'ground_truth.py').resolve())),
-        ('foureditions.apparatus.unknown', str((_PKG / 'apparatus' / 'unknown.py').resolve()))]
+        ('foureditions.apparatus.unknown', str((_PKG / 'apparatus' / 'unknown.py').resolve())),
+        ('foureditions.apparatus.xml_notes_new_style',
+         str((_PKG / 'apparatus' / 'xml_notes_new_style.py').resolve()))]
 
 
 def _safe_pkg_path(path: Path) -> Path:
@@ -83,6 +85,29 @@ def compiled() -> list:
     for _name, src in PURE:
         found.extend(glob.glob(_compiled_path(src, '.cpython-*.so')))
     return found
+
+
+def not_compiled() -> list:
+    """What would run in pure Python: the modules of `PURE` without a compiled copy sealed to their
+    source, or switched off, and the accelerators without their `.so`."""
+    from foureditions.accelerators import pure
+    out = []
+    for name, src in PURE:
+        so, seal = pure.paths(src)
+        ok = so and os.path.exists(seal) and not pure._disabled(name) and \
+            Path(seal).read_text().strip() == hashlib.sha256(Path(src).read_bytes()).hexdigest()
+        if not ok:
+            out.append(name)
+    return out + [m for m in MODULES if not glob.glob(str(ROOT_PATH / f'{m}*.so'))]
+
+
+def require_compiled() -> None:
+    """Refuse to regenerate in pure Python (Jorge, 2026-12-13: «el uso de python en regeneración
+    queda prohibido en este repo»). A stale seal falls back to it without a word."""
+    left = not_compiled()
+    if left:
+        raise SystemExit(f'No se regenera en Python puro. Sin compilar: {", ".join(left)}. '
+                         'Antes: python3 -m foureditions.cli.build_cython')
 
 
 def main(argv: list) -> int:

@@ -1,0 +1,337 @@
+"""The published notes cut to the kinds of data a printed critical apparatus shows: the new style
+(branch `new_style`; Jorge, 2026-12-13). «Absent» is a fixed criterion.
+
+    python3 -m foureditions.apparatus.xml_notes_new_style            # what it would do, no files
+    python3 -m foureditions.apparatus.xml_notes_new_style --write    # build/collated/tipitaka-new_style
+
+Model: «Introduction to the revised edition», Saṃyutta-nikāya IV, Pali Text Society, pp. x-xii. It
+reads the published XML and writes another folder: neither the collation nor the published XML
+changes.
+
+| Kind | The model | Here |
+|---|---|---|
+| another word, grammatical form, words added | collated | shown |
+| words missing | «omits» | shown, as `absent` (fixed criterion) |
+| abbreviation | «inserts pe» | shown as the published XML has it |
+| spelling, sandhi, word division | «sporadically» | shown where `SPORADIC` says |
+| nasals | «not collated at all» | not shown |
+| readings the engine did not verify | no such class | not shown |
+
+What is not shown leaves the note's text and its `<rdg>`; the card (`unknown`) keeps the cause, so
+that silence about an edition is not taken for agreement with the base.
+"""
+# With its compiled copy present and sealed to this source, Python runs that one
+# (`PLAN-cython-colacion.md`, phase 7; `accelerators/pure.py`).
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.xml_notes_new_style')
+
+import collections
+import functools
+import html
+import json
+import os
+import re
+import sqlite3
+import sys
+
+from foureditions.alignment import sandhi, sequences
+from foureditions.apparatus import unknown as un
+from foureditions.apparatus import xml_notes
+from foureditions.cli import build_cython
+from foureditions.config.runtime import project_path
+
+TARGET = 'tipitaka-new_style'
+#: The model, p. xi: spellings «are mentioned sporadically, particularly at first occurrence, where
+#: there is a note anyway, or when Be Ce Se agree against Ee. Similarly … sandhi, punctuation and
+#: word division». First occurrence: the first change of those letters in that edition and that
+#: file. «Agree against»: every other collated edition (Mᵉ aside, it shares the base's origin)
+#: has the same reading, against the base.
+SPORADIC = ('first', 'note anyway', 'all against')
+SUBSTANTIVE, SPELLING, JOINING, NASAL = 'substantive', 'spelling', 'sandhi or division', 'nasals'
+ABSENT, PE, UNVERIFIED = 'absent', 'inserts pe', 'unverified'
+
+_SHORT = str.maketrans('āīū', 'aiu')
+_FLAT = str.maketrans('ṭḍṇḷ', 'tdnl')
+_DOUBLE = re.compile(r'([^aāiīuūeo])\1+')
+_LAST = re.compile(r'(.*?)([^aāiīuūeo]*[aāiīuūeo]ṃ?)$')
+
+
+def _nasal(w: str) -> str:
+    """`w` with every way of writing one nasal before a consonant, or at the end, alike."""
+    w = re.sub('ṃy|ññ|ñy', 'ññ', re.sub('[ṁŋ]', 'ṃ', w))
+    w = re.sub(r'[ṅñṇnm](?=[kgcjṭḍtdpbhvyrls])', 'ṃ', w)
+    return re.sub('[mnñṅ]$', 'ṃ', w.replace('ṃm', 'mm').replace('ṃn', 'nn'))
+
+
+def _consonants(w: str) -> str:
+    """`v`/`b`, retroflex/dental and double/single consonants alike."""
+    return _DOUBLE.sub(r'\1', w.replace('v', 'b').translate(_FLAT))
+
+
+def _inner_vowels(w: str) -> str:
+    """Long and short vowels alike, except in the last syllable: there it can be a case or number."""
+    m = _LAST.match(w)
+    return m.group(1).translate(_SHORT) + m.group(2) if m else w
+
+
+#: words of the DPD's meanings that say nothing of the sense
+_NO_MEANING = frozenset('the and for with from that this who which one has have had having was were been '
+                        'being are not name etc person something someone very into upon about made'.split())
+
+
+@functools.lru_cache(maxsize=1)
+def _dpd():
+    return sqlite3.connect(f"file:{project_path('data', 'dpd', 'dpd.db')}?mode=ro", uri=True)
+
+
+@functools.lru_cache(maxsize=None)
+def _senses(word: str) -> frozenset:
+    """The words of the DPD's meanings of a form in its two fields: it gives
+    `sūriya` and `suriya` two headwords and one meaning, and does not mark them as variants; the
+    second spelling often has its meaning in `meaning_2` alone (`upekhā`, `avyākata`)."""
+    row = _dpd().execute('select headwords from lookup where lookup_key = ?', (word,)).fetchone()
+    out = set()
+    for i in json.loads(row[0]) if row and row[0] else ():
+        got = _dpd().execute('select meaning_1, meaning_2 from dpd_headwords where id = ?', (i,)).fetchone()
+        meaning = re.sub(r'\([^)]*\)', '', '; '.join(x or '' for x in got)).lower() if got else ''
+        out.update(w for w in re.findall('[^\\W\\d_]{3,}', meaning) if w not in _NO_MEANING)
+    return frozenset(out)
+
+
+def two_words(a: str, b: str) -> bool:
+    """Whether the DPD gives both forms a meaning and the two share none (`mālā`/`malā`): another
+    word, not a spelling."""
+    x, y = _senses(a), _senses(b)
+    return a != b and bool(x) and bool(y) and not x & y
+
+
+@functools.lru_cache(maxsize=None)
+def kind_of(lemma: str, reading: str) -> str:
+    """The kind of a reading against its lemma, for `SPORADIC` and the table above."""
+    a, b = lemma.lower().split(), reading.lower().split()
+    if ''.join(a) == ''.join(b):
+        return JOINING
+    if len(a) == len(b):
+        x, y = [_nasal(w) for w in a], [_nasal(w) for w in b]
+        if x == y:
+            return NASAL
+        x, y = [_inner_vowels(_consonants(w)) for w in x], [_inner_vowels(_consonants(w)) for w in y]
+        if x == y:
+            return SUBSTANTIVE if any(two_words(*p) for p in zip(a, b)) else SPELLING
+        return SUBSTANTIVE
+    if len(b) < len(a) and sandhi.phrase_sandhi(a, b) or len(a) < len(b) and sandhi.phrase_sandhi(b, a):
+        return JOINING
+    if _consonants(_nasal(''.join(a))) == _consonants(_nasal(''.join(b))):
+        return JOINING
+    return SUBSTANTIVE
+
+
+def changes(lemma: str, reading: str) -> set:
+    """The letters a reading changes (`ṭ→t`), and the division of words if it changes."""
+    a, b = lemma.lower().split(), reading.lower().split()
+    out = {f'{"".join(a)[i:j] or "∅"}→{"".join(b)[k:l] or "∅"}'
+           for op, i, j, k, l in sequences.opcodes(''.join(a), ''.join(b)) if op != 'equal'}
+    return out | ({'division'} if len(a) != len(b) else set())
+
+
+_NOTE = re.compile(r'<note type="collation" ([^>]*)>(.*?)</note>', re.S)
+_PIECE = re.compile(r'<seg type="collation" n="(\d+)">|<seg [^>]*>|</seg>|(<note type="collation" [^>]*>.*?</note>)'
+                    r'|<note type="collation-unit"[^>]*>[^<]*</note>', re.S)
+_LEMMA = re.compile(r'<app [^>]*?\blemma="([^"]*)"')
+_READING = re.compile(r'<rdg ([^>]*)/>')
+_CLAUSE = re.compile(r'((?:[CESKM]ᵉ )+)(.*)$', re.S)
+_SIGLUM = {v: k for k, v in un._SHOWN.items()}
+_OPTIONAL = (SPELLING, JOINING)
+
+
+def shown_text(text: str, dropped: set) -> str | None:
+    """The note's visible text without the clauses of `dropped` and what follows «‖»; None if it
+    cannot be read clause by clause."""
+    text = text.split(un.VISIBLE_MARK)[0].strip()
+    head, mark, rest = text.rpartition('] ')
+    out = []
+    for clause in rest.split('; ') if rest else ():
+        m = _CLAUSE.match(clause)
+        if not m:
+            return None
+        had = m.group(1).split()
+        left = [s for s in had if _SIGLUM[s] not in dropped]
+        if left:
+            what = m.group(2)
+            if len(had) > 1 and len(left) == 1:
+                what = re.sub(r'^insert ', 'inserts ', what)
+            out.append(f"{' '.join(left)} {what}")
+    return head + mark + '; '.join(out) if out else ''
+
+
+def _card(attributes: str, causes: dict, forms: dict) -> str:
+    """The note's attributes with the dropped editions on the card, out of `agree3`/`agree2`, and
+    without `alone`."""
+    if not causes:
+        return attributes
+    a = xml_notes._attributes(attributes)
+    card = dict(p.split(':', 1) for p in (a.get(un.ATTRIBUTE) or '').split())
+    texts = dict(p.split(':', 1) for p in html.unescape(a.get(un.READING_ATTRIBUTE) or '').split('|') if p)
+    card.update(causes)
+    texts.update(forms)
+    for name in ('agree3', 'agree2'):
+        attributes = re.sub(rf'( {name}=")([^"]*)"', lambda m: m.group(1) + ' '.join(
+            s for s in m.group(2).split() if s not in causes) + '"', attributes)
+    attributes = re.sub(r' alone="[^"]*"', '', attributes)
+    value = ' '.join(f'{e}:{card[e]}' for e in un.ORDER if e in card)
+    return un.with_unknown(un._ATTRIBUTE.sub('', attributes), value, un.reading_value(texts))
+
+
+def cut_note(whole: str, others: set, seen: set, told: collections.Counter) -> str:
+    """The note in the new style, or '' if nothing of it is shown. `seen` holds the
+    (edition, change) pairs already shown in the file."""
+    m = _NOTE.match(whole)
+    attributes, body = ' ' + m.group(1), m.group(2)
+    lemma = _LEMMA.search(body)
+    lemma = html.unescape(lemma.group(1)) if lemma else None
+    visible = body[:body.find('<app')]
+    in_text = {_SIGLUM[s] for s in re.findall('[CESKM]ᵉ', visible.split(un.VISIBLE_MARK)[0])}
+    readings = []
+    for r in _READING.finditer(body):
+        a = xml_notes._attributes(r.group(1))
+        text = html.unescape(a.get('reading') or '')
+        kind = UNVERIFIED if 'unreliable' in a else PE if lemma is None and 'silence' in a \
+            else ABSENT if 'silence' in a else 'not in the text' if a['wit'] not in in_text \
+            else SUBSTANTIVE if lemma is None else kind_of(lemma, text)
+        readings.append((a['wit'], kind, text, r.group(0)))
+    anyway = any(k in (SUBSTANTIVE, ABSENT, PE) for _, k, _, _ in readings)
+    agree = {t.lower() for w, k, t, _ in readings if k in _OPTIONAL}
+    against = others and len(agree) == 1 and others <= {w for w, k, _, _ in readings if k in _OPTIONAL}
+    keep, causes, forms = [], {}, {}
+    for wit, kind, text, raw in readings:
+        shown = kind in (SUBSTANTIVE, ABSENT, PE)
+        if kind in _OPTIONAL:
+            new = {(wit, c) for c in changes(lemma, text)} - seen
+            why = 'note anyway' if anyway else 'all against' if against else 'first' if new else ''
+            shown = why in SPORADIC
+            told[f'{kind} | {why if shown else "not shown"}'] += 1
+            if shown:
+                seen |= new
+        else:
+            told[f'{kind} | {"shown" if shown else "not shown"}'] += 1
+        if shown:
+            keep.append((wit, raw))
+        else:
+            causes[wit] = 'spelling' if kind in _OPTIONAL + (NASAL,) else \
+                'variant' if text else 'absent'
+            if causes[wit] == 'spelling':
+                forms[wit] = text
+    for wit in {w for w, _ in keep}:       # an edition cited twice, once shown: nothing on the card
+        causes.pop(wit, None), forms.pop(wit, None)
+    if not keep:
+        told['notes | removed'] += 1
+        return ''
+    text = shown_text(visible, set(causes) | {w for w, k, _, _ in readings} - {w for w, _ in keep})
+    if not text:
+        raise ValueError(f'the text of the note does not follow its readings: {whole[:400]}')
+    told['notes | kept'] += 1
+    app = body[body.find('<app'):]
+    stay = {r for _, r in keep}
+    app = _READING.sub(lambda r: r.group(0) if r.group(0) in stay else '', app)
+    return f'<note type="collation"{_card(attributes, causes, forms)}>{text}{app}</note>'
+
+
+def cut(raw: str, editions_of, told: collections.Counter) -> str:
+    """A file's XML in the new style. `editions_of(unit, n)`: the editions the unit collates."""
+    unit, seen, pieces = '', set(), []
+    for m in _PIECE.finditer(raw):
+        s = m.group(0)
+        if s.startswith('<note type="collation-unit"'):
+            unit = html.unescape(xml_notes._attributes(s).get('unit', ''))
+            pieces.append([m.start(), m.end(), 'unit', None, s])
+        elif m.group(2):
+            n = re.search(r' n="(\d+)"', s).group(1)
+            others = {e for e in editions_of(unit, n) if e in ('Ce', 'Ee', 'Se', 'Ke')}
+            pieces.append([m.start(), m.end(), 'note', n, cut_note(s, others, seen, told)])
+        else:
+            pieces.append([m.start(), m.end(), 'close' if s == '</seg>' else 'open', m.group(1), s])
+    # the lemma marks of a removed note go with it: each `<seg n>` belongs to the next note `n`
+    pending, stack = {}, []
+    for i, (_, _, what, n, s) in enumerate(pieces):
+        if what == 'open':
+            stack.append((i, n))
+        elif what == 'close' and stack:
+            j, k = stack.pop()
+            if k is not None:
+                pending.setdefault(k, []).append((j, i))
+        elif what == 'note':
+            for pair in pending.pop(n, ()) if not s else ():
+                for j in pair:
+                    pieces[j][4] = ''
+            pending.pop(n, None)
+    left, at = 0, None
+    for i, p in enumerate(pieces):
+        if p[2] == 'unit' or i == len(pieces) - 1:
+            left += p[2] == 'note' and bool(p[4])
+            if at is not None:
+                pieces[at][4] = re.sub(r': \d+ entr(?:y|ies)</note>',
+                                       f': {left} entr{"y" if left == 1 else "ies"}</note>', pieces[at][4])
+            left, at = 0, i if p[2] == 'unit' else None
+        elif p[2] == 'note':
+            left += bool(p[4])
+    out, last = [], 0
+    for a, b, _, _, s in pieces:
+        out += [raw[last:a], s]
+        last = b
+    return ''.join(out) + raw[last:]
+
+
+def base_text(raw: str) -> str:
+    """The base's text and marks: the XML without collation notes and lemma marks."""
+    raw = re.sub(r'<note type="collation(?:-unit)?"[^>]*>.*?</note>', '', raw, flags=re.S)
+    return re.sub(r'<seg type="collation" n="\d+">|</seg>', '', raw)
+
+
+def run(write: bool = False, source: str = None, target: str = None) -> dict:
+    # Jorge, 2026-12-13: «el uso de python en regeneración queda prohibido en este repo»
+    if write:
+        build_cython.require_compiled()
+    from lxml import etree
+    source = source or xml_notes.XML
+    # `outputs/tipitaka-collated` links file by file to the published folder; the record of the
+    # notes is beside that one
+    source = os.path.dirname(os.path.realpath(os.path.join(source, un._files(source)[0])))
+    beside = os.path.dirname(source)
+    target = target or os.path.join(beside, TARGET)
+    with open(os.path.join(beside, 'informes', 'notas-del-xml.json'), encoding='utf-8') as fh:
+        notes = json.load(fh)
+    told = collections.Counter()
+
+    def editions_of(unit, n):
+        return (notes.get(f'{unit}|{n}') or {}).get('cotejados') or ()
+    for name in un._files(source):
+        with open(os.path.join(source, name), encoding='utf-16', newline='') as fh:
+            raw = fh.read()
+        new = cut(raw, editions_of, told)
+        if base_text(new) != base_text(raw):
+            raise SystemExit(f'{name}: the base text would change; nothing is written')
+        etree.fromstring(new.encode('utf-16'), etree.XMLParser(resolve_entities=False, no_network=True))
+        told['files'] += 1
+        if write:
+            os.makedirs(target, exist_ok=True)
+            with open(os.path.join(target, name), 'w', encoding='utf-16', newline='') as fh:
+                fh.write(new)
+    out = {'target': target if write else None, 'counts': dict(sorted(told.items()))}
+    if write:
+        with open(os.path.join(target, 'NEW_STYLE.json'), 'w', encoding='utf-8') as fh:
+            json.dump(out, fh, ensure_ascii=False, indent=1)
+    return out
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    print(json.dumps(run(write='--write' in argv), ensure_ascii=False, indent=1))
+    return 0
+
+
+def _run_as_main():
+    sys.exit(main())
+
+
+if __name__ == '__main__':
+    _run_as_main()
