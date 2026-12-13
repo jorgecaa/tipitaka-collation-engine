@@ -46,6 +46,8 @@ TYPES = (
     'sandhi',          # `evaṃ cāhaṃ` / `evañcāhaṃ` → NOTHING when Jorge's list counts it the same
                        # reading (`collate.same_reading`); otherwise (`imaṃ lokaṃ` / `imallokaṃ`)
                        # an entry (Jorge, 2026-12-13: «hoy entra todo por razones de transparencia»)
+    'sandhi_geiger',   # Geiger's phrase sandhi (§§ 69-74): `tamenaṃ aññataro` / `tamenaññataro`,
+                       # `muni pakāsayi` / `munippakāsayi` → entry (2026-12-13; `_geiger_sandhi`)
     'iniciales',       # `c u` for `cittassa upakkileso` → NOTHING, a printing convention
     'transposicion',   # same list in a different order → NOTHING, pruned
     'insercion',       # witness-only text → NOTHING attributed to the base
@@ -234,18 +236,18 @@ def of_json(text: str) -> Book:
 # rate observed in real text.
 RATES = {
     'Se': {'respelling': .046, 'omision': .008, 'abreviacion': .004,
-           'division': .030, 'sandhi': .023, 'iniciales': .000},
+           'division': .030, 'sandhi': .023, 'sandhi_geiger': .010, 'iniciales': .000},
     'Ee': {'respelling': .055, 'omision': .008, 'abreviacion': .013,
-           'division': .030, 'sandhi': .023, 'iniciales': .001},
+           'division': .030, 'sandhi': .023, 'sandhi_geiger': .010, 'iniciales': .001},
     'Ce': {'respelling': .039, 'omision': .008, 'abreviacion': .007,
-           'division': .030, 'sandhi': .023, 'iniciales': .000},
+           'division': .030, 'sandhi': .023, 'sandhi_geiger': .010, 'iniciales': .000},
     # Kᵉ, the Cambodian edition (Jorge, 2026-11-20): Sᵉ's rates. Measured on
     # 24 catalog units (`PLAN-khmer-fase3.md` §8.3), Kᵉ's output per base word
     # on single-span loci is Sᵉ's (reading 4.77 vs 4.52 %, om. 0.58 vs 0.52 %,
     # abbr. 0.16 vs 0.14 %); its higher omission elsewhere came from gaps in
     # multi-span locators, not from the edition.
     'Ke': {'respelling': .046, 'omision': .008, 'abreviacion': .004,
-           'division': .030, 'sandhi': .023, 'iniciales': .000},
+           'division': .030, 'sandhi': .023, 'sandhi_geiger': .010, 'iniciales': .000},
 }
 
 # Eᵉ and Cᵉ are cited BY PAGE, including neighboring units' text on both sides;
@@ -338,6 +340,41 @@ def _sandhi(span: list):
         return a[:-1] + 'ññ' + b[1:]      # ṃ + y → ññ: evaṃ yeva → evaññeva
     nasal = _ASSIMILATE.get(b[0])
     return None if nasal is None else a[:-1] + nasal + b
+
+
+def _geiger_sandhi(span: list, rng):
+    """The pair joined by one of Geiger's phrase-sandhi rules (§§ 69-74) that the engine prints
+    (not the same reading by Jorge's list): elision of a vowel, contraction, the niggahīta
+    before a vowel, the regained initial group before `pa-`. **The rate is an assumption**
+    (2026-12-13, `RATES`): 1 % of the words, not measured on the corpus.
+
+    Only forms that `alignment/sandhi.py` derives: what is fabricated is what the rules say is
+    phrase sandhi. None when the pair admits none."""
+    a, b = span
+    if not a or not b:
+        return None
+    V, LONG = 'aāiīuūeo', {'a': 'ā', 'i': 'ī', 'u': 'ū'}
+    out = []
+    if a[-1] in V and b[0] in V:
+        out.append(a[:-1] + b)                               # § 69-70: the final vowel elided
+        if a[-1] in 'aā' and b[0] in 'iī':
+            out.append(a[:-1] + 'e' + b[1:])                 # § 70.1a: a + i → e
+        if a[-1] in 'aā' and b[0] in 'uū':
+            out.append(a[:-1] + 'o' + b[1:])                 # § 70.1a: a + u → o
+        if a[-1] in 'aā' and b[0] in 'aā':
+            out.append(a[:-1] + 'ā' + b[1:])                 # § 69: a + a → ā
+        if a[-1] in 'eo':
+            out.append(a + b[1:])                            # § 71.1a: the initial vowel elided
+    elif a.endswith('ṃ') and b[0] in V and len(b) > 2 and b[1] not in V:
+        out.append(a[:-1] + b[1:])                           # § 71.2: tamenaṃ aññataro
+    elif a[-1] in V and b.startswith('pa') and len(b) > 3 and b != 'pana':
+        # § 74.1: muni ppakāsayī, the long vowel shortened before the double consonant; not
+        # `pana`, whose `p` is no old group (pra-)
+        out.append(a[:-1] + {'ā': 'a', 'ī': 'i', 'ū': 'u'}.get(a[-1], a[-1]) + 'p' + b)
+    from foureditions.alignment import collate as _co, sandhi as _sandhi
+    out = [j for j in dict.fromkeys(out) if not _co.same_reading(j, a + ' ' + b)
+           and _sandhi.phrase_sandhi([a, b], [j])]
+    return rng.choice(out) if out else None
 
 
 # Romanized Pāli vowels — the same alphabet used by `collate.py` to
@@ -681,7 +718,7 @@ def fabricate(unit: str, base: str, seed: int = 0,
 
     for tipo in plan:
         length = {'omision': rng.randint(1, 4), 'abreviacion': rng.randint(2, 6),
-                 'iniciales': 2, 'sandhi': 2, 'division': 1,
+                 'iniciales': 2, 'sandhi': 2, 'sandhi_geiger': 2, 'division': 1,
                  'respelling': 1}[tipo]
         i = coge(length)
         if i is None:
@@ -720,6 +757,13 @@ def fabricate(unit: str, base: str, seed: int = 0,
                 expected = 'nada' if _co.same_reading(joined, ' '.join(span)) else 'entrada'
                 alterations.append(Alteration(siglum, tipo, i, i + 2,
                                                joined, expected,
+                                               declare=(('sandhi externo', 1),)))
+            elif tipo == 'sandhi_geiger':
+                if common is None or not together:
+                    common = _geiger_sandhi(span, rng)
+                if common is None:            # this pair admits none
+                    continue
+                alterations.append(Alteration(siglum, tipo, i, i + 2, common, 'entrada',
                                                declare=(('sandhi externo', 1),)))
             elif tipo == 'iniciales':
                 alterations.append(Alteration(siglum, tipo, i, i + 2,
