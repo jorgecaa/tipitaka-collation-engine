@@ -91,3 +91,12 @@ def test_what_runs_in_pure_python_is_told(monkeypatch):
     from foureditions.cli import build_cython
     monkeypatch.setenv('FOUREDITIONS_PURE_PY', '1')
     assert 'foureditions.apparatus.collated' in build_cython.not_compiled()
+
+
+@needs_dpd
+def test_the_coverage_leaves_out_what_the_style_does_not_owe():
+    """Jorge, 2026-12-13: «también bajaría el universo de las lecturas»."""
+    from foureditions.research.precision import measure_uncovered_sites as m
+    assert m.outside('sūriyo', 'suriyo') and m.outside('ca udāyi', 'cudāyi')
+    assert not m.outside('sammodi', 'sammodiṃsu')
+    assert not m.outside('sammodi', '') and not m.outside('', 'kho')      # absences and additions stay

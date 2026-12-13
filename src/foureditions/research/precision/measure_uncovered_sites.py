@@ -41,6 +41,15 @@ Writes `var/investigacion/uncovered-sites.tsv` (every site, with its context) an
 fingerprint.  Recollates nothing.
 
     python -m foureditions.research.precision.measure_uncovered_sites
+    python -m foureditions.research.precision.measure_uncovered_sites --new-style
+
+`--new-style` measures `build/collated/tipitaka-new_style` (`apparatus.xml_notes_new_style`) on its
+own universe (Jorge, 2026-12-13: «también bajaría el universo de las lecturas»): a site whose two
+sides differ only in what that style does not owe (`OUTSIDE`: spelling, sandhi, word division,
+nasals; `kind_of`, the style's own rule) is no site, **covered or not**. Covered are the sites a
+reading kept in that XML touches. A reading set aside as unverified stays a loss. It writes
+`uncovered_sites.new_style.json` and `uncovered-sites.new_style.tsv`; its figure and the other are
+shares of different universes.
 """
 from __future__ import annotations
 
@@ -63,6 +72,7 @@ OUT_JSON = os.path.join(ROOT, 'research', 'precision', 'uncovered_sites.json')
 NOISE = ('idéntica (lista)', 'sandhi (canónica del cotejo)', 'rótulo o colofón', 'in full', 'abreviación del testigo',
          'borde de ventana', 'elisión', 'unión', 'nota vecina')
 LOSS = ('apartada por el filtro', 'sin nota compuesta')
+NEW_STYLE = 'tipitaka-new_style'
 HEADING = re.compile(
     r'(niṭṭhit|suttaṃ$|suttanta[ṃ]?$|vaggo$|vaggassa|vaggaṃ$|uddān|pāḷi$|pāli$|^namo$|^tassa$'
     r'|sikkhāpad|kaṇḍaṃ$|kaṇḍo$|kathā$|nipāto$|paṇṇāsakaṃ$|saṃyuttaṃ$|pāḷiyā$|^bhagavato$|^arahato$'
@@ -100,7 +110,25 @@ def near(spans, i1, i2, reach) -> bool:
     return any(a < i2 + reach and b > i1 - reach for a, b in spans)
 
 
-def classify(uid: str, folder: str, notes: dict) -> tuple:
+def outside(lemma: str, reading: str) -> bool:
+    """Whether the new style owes nothing for this site (`--new-style`)."""
+    from foureditions.apparatus import xml_notes_new_style as ns
+    return bool(lemma and reading) and ns.kind_of(lemma, reading) in (ns.SPELLING, ns.JOINING, ns.NASAL)
+
+
+def kept_notes(notes: dict, xml_dir: str) -> dict:
+    """`notes` with the readings the XML of `xml_dir` keeps, and no others."""
+    from foureditions.apparatus import unknown
+    kept = {}
+    for f in glob.glob(os.path.join(xml_dir, '*.mul.xml')):
+        with open(f, encoding='utf-16', newline='') as fh:
+            for m, a, unit in unknown.notes_of(fh.read()):
+                kept[f"{unit}|{a.get('n')}"] = set(re.findall(r'<rdg wit="([^"]+)"', m.group(0)))
+    return {k: {**e, 'lecturas': {w: x for w, x in e['lecturas'].items() if w in kept[k]}}
+            for k, e in notes.items() if k in kept}
+
+
+def classify(uid: str, folder: str, notes: dict, new_style: bool = False) -> tuple:
     from foureditions.alignment import collate as co
     from foureditions.apparatus import collated
     _, acta = pickle.load(open(os.path.join(folder, re.sub(r'\W', '_', uid) + '.pkl'), 'rb'))
@@ -139,6 +167,9 @@ def classify(uid: str, folder: str, notes: dict) -> tuple:
     rows, counts = [], {}
     for w, (ww, wmarks, bl) in found.items():
         pub, comp = published.get(w, []), composed.get(w, [])
+        if new_style:
+            bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
+                  if not outside(' '.join(base[i1:i2]), ' '.join(ww[j1:j2]))]
         counts[w] = {'S': len(bl), 'T': 0}
         for i1, i2, j1, j2 in bl:
             if cb.covered((i1, i2), pub):
@@ -214,7 +245,7 @@ def summarize(units: dict, sample: list) -> dict:
             'shares': {k: v / Uw for k, v in sorted(cls.items(), key=lambda x: -x[1])}}
 
 
-def xml_readings() -> dict:
+def xml_readings(xml: str = 'tipitaka-collated') -> dict:
     """Per witness, the published XML's readings: `{'reliable': n, 'unreliable': n}`.
 
     A check of the classification, not a part of the estimate (Jorge, 2026-12-11): if the
@@ -225,7 +256,7 @@ def xml_readings() -> dict:
     so the two shares need not be equal."""
     rx = re.compile(r'<rdg wit="([^"]+)"([^>]*)>')
     out = {}
-    for f in glob.glob(os.path.join(cb.PUBLISHED, 'tipitaka-collated', '*.mul.xml')):
+    for f in glob.glob(os.path.join(cb.PUBLISHED, xml, '*.mul.xml')):
         raw = open(f, 'rb').read()
         text = raw.decode('utf-16' if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else 'utf-8')
         for wits, rest in rx.findall(text):
@@ -236,7 +267,18 @@ def xml_readings() -> dict:
     return out
 
 
-def main():
+def _one(task: tuple) -> tuple:
+    uid, folder, notes, new_style = task
+    return uid, classify(uid, folder, notes, new_style)
+
+
+def main(argv=None):
+    import multiprocessing
+    argv = sys.argv[1:] if argv is None else argv
+    new_style = '--new-style' in argv
+    workers = int(argv[argv.index('--workers') + 1]) if '--workers' in argv else 1
+    tag = '.new_style' if new_style else ''
+    out_tsv, out_json = (re.sub(r'(\.\w+)$', tag + r'\1', x) for x in (OUT_TSV, OUT_JSON))
     folder, sidecar = cb.published()
     print(f'caché: {folder}\nnotas: {sidecar}', file=sys.stderr, flush=True)
     sizes = cb.frame(folder)
@@ -245,15 +287,23 @@ def main():
     samples = {w: cb.pps(cb.witness_frame(folder, w), 60, cb.witness_seed(cb.SEED, w))
                for w in cb.KEY}
     notes = json.load(open(sidecar))
-    units = {}
-    for u in dict.fromkeys(sample + [u for s_ in samples.values() for u in s_]):
-        if u in units:
-            continue
-        print(u, file=sys.stderr, flush=True)
-        rows, counts, marks_ok = classify(u, folder, notes)
-        units[u] = {'words': sizes[u], 'rows': rows, 'counts': counts, 'marks_ok': marks_ok}
-    os.makedirs(os.path.dirname(OUT_TSV), exist_ok=True)
-    with open(OUT_TSV, 'w', newline='', encoding='utf-8') as fh:
+    if new_style:
+        notes = kept_notes(notes, os.path.join(cb.PUBLISHED, NEW_STYLE))
+    by_unit = {}
+    for k, e in notes.items():
+        by_unit.setdefault(k.rsplit('|', 1)[0], {})[k] = e
+    wanted = list(dict.fromkeys(sample + [u for s_ in samples.values() for u in s_]))
+    # the largest first: one left for the end would keep a single worker busy
+    tasks = [(u, folder, by_unit.get(u, {}), new_style) for u in sorted(wanted, key=lambda u: -sizes[u])]
+    got = {}
+    with multiprocessing.get_context('fork').Pool(workers) as pool:
+        for u, found in pool.imap_unordered(_one, tasks):
+            got[u] = found
+            print(f'{len(got)}/{len(tasks)} {u}', file=sys.stderr, flush=True)
+    units = {u: {'words': sizes[u], 'rows': got[u][0], 'counts': got[u][1], 'marks_ok': got[u][2]}
+             for u in wanted}
+    os.makedirs(os.path.dirname(out_tsv), exist_ok=True)
+    with open(out_tsv, 'w', newline='', encoding='utf-8') as fh:
         wr = csv.DictWriter(fh, COLUMNS, delimiter='\t')
         wr.writeheader()
         for u in units.values():
@@ -267,7 +317,7 @@ def main():
         sub = {u: {'words': d['words'], 'counts': {w: d['counts'][w]} if w in d['counts'] else {},
                    'rows': [r for r in d['rows'] if r['witness'] == w]} for u, d in units.items()}
         res['by_witness'][w] = summarize(sub, samples[w])
-    xml = xml_readings()
+    xml = xml_readings(NEW_STYLE if new_style else 'tipitaka-collated')
     for w, d in res['by_witness'].items():
         x = xml.get(w) or {}
         n = x.get('reliable', 0) + x.get('unreliable', 0)
@@ -276,8 +326,8 @@ def main():
     tot = {k: sum(x.get(k, 0) for x in xml.values()) for k in ('reliable', 'unreliable')}
     res['all']['xml_readings'] = tot
     res['all']['xml_unreliable'] = tot['unreliable'] / max(1, sum(tot.values()))
-    os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
-    json.dump(res, open(OUT_JSON, 'w'), ensure_ascii=False, indent=1)
+    os.makedirs(os.path.dirname(out_json), exist_ok=True)
+    json.dump(res, open(out_json, 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: res[k] for k in ('units_without_base_marks', 'all', 'by_witness')},
                      ensure_ascii=False, indent=1))
 
