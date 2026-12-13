@@ -290,6 +290,19 @@ rebuilds the note (`solo la reconstruye un camino`), in two a union or division
 wins, in one a sandhi of elision. Cᵉ then has 6,472 unreliable readings in its
 notes, beside 9,970 of Eᵉ.
 
+**Since 13 December 2026:**
+
+- **Readings other editions support** (`_attest`, rounds 2 and 3). When approved parallel
+  editions have the same reading at the same place, its score rises: what it lacks to 1 is
+  divided by 10 for each of them (`ATTESTED_BY`; the 10 is a choice, not a measured value).
+  Omissions and abbreviations never get this: they must reach 0.93 alone.
+- **False absences** (`FALSE_ABSENCES_OUT`). An absence is not published when the edition's own
+  text has the words between the same neighbours on both sides; or on one side only, if the
+  collation's own check had already found them. The card says `base`, and the claim stays in the
+  manual review. 3,824 were taken out of the corpus. 1,667 more, found on one side only and not
+  supported by that check, are still published as `absent`.
+- **Additions not confirmed** by the check no longer use the score of the confirmed ones.
+
 ## 10. Which numbers must be measured again
 
 | Value | For another corpus |
@@ -301,7 +314,25 @@ notes, beside 9,970 of Eᵉ.
 | `MINIMUM_KEY` | logical minimum |
 | Other constants on this page | not classified; test before relying on them |
 
-## 11. Diagnostics
+## 11. The new style
+
+`apparatus/xml_notes_new_style.py` reads the published XML and cuts its notes. It decides
+each reading by its kind (`kind_of`):
+
+| Kind | When | Shown |
+|---|---|---|
+| nasals | the two differ only in how a nasal is written | never |
+| sandhi or division | the same words joined or divided | by the three conditions |
+| spelling | `v`/`b`, retroflex or dental, double or single consonant, or a long or short vowel outside the last syllable | by the three conditions |
+| substantive | all the rest; also two forms the DPD gives different meanings, and a compound against a phrase | always |
+
+The three conditions (`SPORADIC`): the first time that edition makes that change in that file;
+beside a reading of another kind in the same note; or when every other collated edition, Mᵉ
+aside, has the same reading against the base. `absent` and «inserts …pe…» are always shown,
+unreliable readings never. In a note that stays, the card keeps the cause of what is not shown;
+a note with nothing left is removed.
+
+## 12. Diagnostics
 
 `07-diagnostics.json` keeps its Spanish keys. These are the keys found in the
 SN 56.11 and SN 1.20 builds; other units can produce more.

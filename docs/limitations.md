@@ -63,7 +63,7 @@ window.
 
 The CLI requests the compiled path by default
 (`FOUREDITIONS_ALINEADOR=c`). It runs only if the accelerators have been built
-with `make cython`; otherwise the engine uses pure Python. This is intended to
+with `make cython`; otherwise `all` and `sn1` use pure Python, and `regenerate` stops. This is intended to
 change performance, not the rules; see
 [pipeline.md](pipeline.md#5-per-block-collation).
 

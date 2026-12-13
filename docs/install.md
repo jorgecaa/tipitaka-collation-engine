@@ -6,7 +6,9 @@
 - A C compiler and the Python development headers (`python3-devel` on Fedora,
   `python3-dev` on Debian), to compile the bundled sandhi splitter during `pip install`
   (or `make sandhi`, which also needs Cython). The other accelerators are
-  optional: without them the rest runs in pure Python. `make cython` builds them (Cython 3 and a C compiler needed); the
+  optional for `all` and `sn1`, which run without them in pure Python. `regenerate` and the new
+  style need them, and stop if one is missing or older than its source (since 13 December 2026).
+  `make cython` builds them (Cython 3, a C compiler and `nasm` needed); the
   CLI uses them by default once built. See
   [pipeline.md](pipeline.md#5-per-block-collation).
 - PyPI dependencies: `rapidfuzz`, `networkx`, `prettytable`,
@@ -31,8 +33,7 @@ python3 -m venv .venv
 python -m pip install -e .
 ```
 
-To compile the optional accelerators, which make the full collation faster, install
-their packages first:
+To compile the accelerators, which `regenerate` requires, install their packages first:
 
 ```bash
 python -m pip install -e '.[accelerators]'
@@ -159,4 +160,4 @@ The editable install exposes:
 
 `regenerate` and `sn1-full` need the DPD dictionary `dpd.db` (171 MB download, 2.3 GB
 unpacked) and print how to get it. The `all` and `sn1` builds do not need it. The
-sandhi splitter is bundled in `src/sandhi_engine/` and is required. Compiled accelerators are optional; build them with `make cython`. See [limitations.md](limitations.md).
+sandhi splitter is bundled in `src/sandhi_engine/` and is required. Compiled accelerators are required by `regenerate` only; build them with `make cython`. See [limitations.md](limitations.md).

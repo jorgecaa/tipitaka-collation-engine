@@ -253,6 +253,14 @@ build/sn1-full/
 This is the full VRI file with the current apparatus (TEI.2, UTF-16). Its `<app>` and `<rdg>` counts follow the
 editorial layers of the full workspace and are not fixed to the standalone counts.
 
+## New style output
+
+`python -m foureditions.apparatus.xml_notes_new_style --write` writes
+`build/collated/tipitaka-new_style/`: the 61 files of the published XML with fewer notes
+([rules.md](rules.md#11-the-new-style)), and `NEW_STYLE.json`, the count of what was shown and
+what was not, by kind. The notes keep their numbers (`n`), so numbers are missing where a note
+was removed, and the unit's «N entries» counts those left.
+
 ## Build summaries
 
 `python -m tipitaka_collation_engine build` prints JSON with:

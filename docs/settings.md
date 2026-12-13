@@ -11,7 +11,7 @@ it belongs to a tool outside the main builds.
 | `FOUREDITIONS_CONFIG` | TOML file with paths and resources |
 | `FOUREDITIONS_ALINEADOR` | `c` (set by the CLI) asks for the compiled aligner |
 | `FOUREDITIONS_COLMENA` | `c` (set by the CLI) asks for the compiled abbreviation walk |
-| `FOUREDITIONS_PURE_PY` | `1` ignores all compiled Python modules |
+| `FOUREDITIONS_PURE_PY` | `1` ignores all compiled Python modules; `regenerate` then refuses to run |
 | `FOUREDITIONS_COLLATE_PY` | `1` ignores the compiled `collate` module |
 | `FOUREDITIONS_MS`, `FOUREDITIONS_KE` | set to `1` by the CLI; `0` turns off Mᵉ or Kᵉ |
 | `FOUREDITIONS_MS_SPAN`, `FOUREDITIONS_KE_SPAN` | `0` turns off the longer Mᵉ or Kᵉ window |

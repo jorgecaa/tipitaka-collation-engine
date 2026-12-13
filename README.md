@@ -3,8 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 186,792 notes
-with the readings of the other editions.
+The result is 61 XML files. They hold the Burmese (VRI) text and 298,538 notes
+with the readings of the other editions (13 December 2026). A shorter version, the
+*new style*, keeps 185,894 notes: the kinds of data a printed critical apparatus shows.
 
 The source texts are included. The notes are made by a program, and they were
 not all checked by hand. Use them as a guide to the editions, not as proof of
@@ -18,6 +19,7 @@ what an edition prints.
 | Tables for the whole of SN I | `sn1` | 20 seconds to 3 minutes | no |
 | The XML of one volume | `regenerate --all --files s0301m` | minutes | yes |
 | All 61 XML files | `regenerate --all` | about 1 hour | yes |
+| The new style, from those 61 files | see [The new style](#the-new-style) | half a minute | yes |
 
 The times come from one computer with 4 processor cores and 31 GB of memory. The
 compiled accelerators were on.
@@ -67,7 +69,9 @@ python3.14 -m venv .venv
 python -m pip install -e .
 ```
 
-Recommended: compile the optional parts. They make the collation faster.
+Compile the engine. `all` and `sn1` work without this step; `regenerate` and the new
+style **refuse to run in pure Python**, and stop with the names of what is not compiled.
+Compile again after any change to the code. It takes about 6 minutes and needs `nasm`.
 
 ```bash
 python -m pip install -e '.[accelerators]'
@@ -121,11 +125,41 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# 7525a315e67c88d3d773690d3c88ba9346789e8f156f305f38b66e7c3dfab5fa
+# fefe8065f289487018dbfe93dfdc4a52b8aceb3d404958b933a67ea39dc6661b
 ```
+
+That is the file made on 13 December 2026 on the development computer. It was not checked
+that a new copy of the project, with the dictionary version above, gives the same file.
 
 `sn1-full` is an older command that needs a separate, larger workspace that is
 not included. Most people should use `regenerate`.
+
+## The new style
+
+```bash
+python -m foureditions.apparatus.xml_notes_new_style --write
+```
+
+It reads the 61 published files and writes `build/collated/tipitaka-new_style/`. The
+published files do not change, and neither does the Bᵉ text. What a note shows follows the
+editor's introduction to the revised *Saṃyutta-nikāya IV* (Pali Text Society), pp. x–xii:
+
+| Kind of data | In the new style |
+|---|---|
+| Another word, another grammatical form, added words | shown |
+| Missing words | shown, as `absent` |
+| An abbreviation where Bᵉ writes in full | shown, as «inserts …pe…» |
+| Spelling (single or double consonants too), sandhi, word division | shown at its first occurrence in the file, beside another variant, or where all the other editions agree against Bᵉ |
+| Nasals (`ṃ`, `ṅ`, `ñ`…) | not shown |
+| Readings marked unreliable | not shown |
+
+In a note that stays, the `unknown` field says why an edition is not shown. A note with nothing
+left to show is removed, and nothing marks its place: a word without a note does not prove
+that the editions agree there. The published files keep everything.
+
+Two limits. 5,815 readings are always shown because the dictionary gives the two forms
+different meanings; some of them are only spellings (`kathinuddhāro` / `kaṭhinuddhāro`).
+And no note says «in full»: those 895 readings are still marked unreliable.
 
 ## What a note looks like
 
@@ -167,8 +201,8 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - They were made again on 4 December 2026, without errors, after a fix to the Mᵉ reader:
   it no longer counts bold marks as words. 50 files came out the same, byte for byte. The
   other 11 changed a little: 186,817 notes in all, 25 more. The changed readings were not
-  checked one by one. The 186,792 notes named in this page, and those on the reader's
-  site, were made before the fix.
+  checked one by one. The 186,792 notes of 3 December, which were those on the
+  reader's site, were made before the fix.
 - No word of the Bᵉ text changed when Cᵉ was updated.
 - SN I was made twice and came out the same, byte for byte.
 - A fresh clone made all 61 files without the network. This was done with the
@@ -177,8 +211,36 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   notes with none lost.
 - The complete test suite was run on 4 December 2026: 438 passed, 5 were skipped, 1
   failed as expected.
+- All 61 files were made again on 13 December 2026 with the compiled engine, without
+  errors: 298,538 notes. The complete suite was not run on that version; three of its test
+  files were (147 passed, 1 skipped).
 
 ## How much it finds
+
+There are two figures, because the published notes and the new style do not owe the same
+things.
+
+**The new style: 84.5% (81.0–87.7%)**, measured on 13 December 2026. What it leaves out on
+purpose (spelling, sandhi, word division, nasals) does not count, either as found or as
+missing. Readings left out because they are unreliable do count as missing.
+
+| Edition | Found | 95% interval |
+|---|---|---|
+| All | 84.5% | 81.0–87.7% |
+| Sᵉ | 84.3% | 80.2–87.8% |
+| Kᵉ | 83.2% | 78.2–87.4% |
+| Cᵉ | 79.9% | 75.4–84.1% |
+| Mᵉ | 79.8% | 70.0–88.6% |
+| Eᵉ | 78.2% | 72.8–83.2% |
+
+Of what is missing, 61% are readings the collation found and the checks set aside; for the
+other 39% it made no note. The sample and the sorting rules are those of the second test
+below, with the same limits.
+
+**The published notes**, all of them, were last measured on 12 December, before the changes
+of 13 December (false absences taken out, readings supported by other editions, a rebuilt
+reliability table). The rest of this section is about them, and the two figures should not
+be compared as better or worse.
 
 In a sample of the real texts, the notes record with confidence **about 86% (82–89%)**
 of what a perfect collation under the same rules would record: between 80% and 86%
@@ -224,7 +286,8 @@ The second test, by edition:
   (Eᵉ from 87.4% to 80.9%, as the 45 places predicted). The other editions were not read
   in that way, so other errors of the sorting may remain.
 - **Unreliable readings.** A place whose only reading is marked unreliable
-  (`unreliable="true"`, listed bare after «‖»; 134,110 readings, 23% of the XML's) counts
+  (`unreliable="true"`, listed bare after «‖»; 134,110 readings on 12 December, 23% of the XML's;
+  111,241 on 13 December, 20%) counts
   as missing in the first column. For the last column, on 11 December, 40 such places per edition were
   judged by an AI model, comparing the reading with what the edition prints there in an
   automatic alignment of its text, not with its pages. Right (half for partly right):
@@ -239,7 +302,8 @@ The second test, by edition:
   only), gave 66.9% on 28 November. It is a lower limit, because its list also holds
   differences that do not belong in the notes.
 - The programs are in `src/foureditions/research/precision/` (`measure_*.py`); the
-  results of the second test are in `research/precision/uncovered_sites.json`.
+  results of the second test are in `research/precision/uncovered_sites.json`, and those of
+  the new style in `research/precision/uncovered_sites.new_style.json`.
 
 ## What was not checked
 

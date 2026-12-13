@@ -145,9 +145,12 @@ python -m tipitaka_collation_engine regenerate --all --files s0301m
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
 ```
 
-Expected result with DPD v0.4.20261124, with or without the compiled
-accelerators (Python 3.14):
-`57daeac3a4d449c8ec7265bc03c2cfff8ea302712a1dca5c191635a43767ef42`
+Result of 13 December 2026 on the development computer (Python 3.14, compiled):
+`fefe8065f289487018dbfe93dfdc4a52b8aceb3d404958b933a67ea39dc6661b`. It was not checked from a
+new copy of the project with DPD v0.4.20261124.
+
+It does not run in pure Python (since 13 December 2026): if a module is not compiled, or was
+compiled from an older source, it stops and names it. Run `make cython` first.
 
 It also needs the dictionary `dpd.db`. Without it the command stops (exit status 2)
 and prints how to download it. `sn1-full` does the same.
@@ -215,7 +218,7 @@ It keeps everything else, including `build/collated/`, `build/sn1-full/`, `data/
 | `make check` | `python -m tipitaka_collation_engine check` |
 | `make sn1` | `python -m tipitaka_collation_engine sn1` |
 | `make sandhi` | compile the sandhi splitter (needs Cython) |
-| `make cython` | compile the optional accelerators (needs Cython) |
+| `make cython` | compile the accelerators; needed by `regenerate` (needs Cython and `nasm`) |
 | `make clean-cython` | remove the compiled accelerators |
 | `make test` | `PYTHONPATH=src python -m pytest -q` |
 | `make install` | `python -m pip install -e .` |
