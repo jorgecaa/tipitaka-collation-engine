@@ -100,3 +100,27 @@ def test_the_coverage_leaves_out_what_the_style_does_not_owe():
     assert m.outside('sūriyo', 'suriyo') and m.outside('ca udāyi', 'cudāyi')
     assert not m.outside('sammodi', 'sammodiṃsu')
     assert not m.outside('sammodi', '') and not m.outside('', 'kho')      # absences and additions stay
+
+
+def test_a_complete_regeneration_ends_with_the_new_style(tmp_path, monkeypatch):
+    """Jorge, 2026-12-14: «siempre debe generar xml de nuevo estilo». Not after a failure, nor
+    without the review or the marking it reads."""
+    from foureditions.apparatus import collated
+    from tipitaka_collation_engine import cli, dpd, resources, workspace
+    for name in ('FOUREDITIONS_HOME', 'FOUREDITIONS_SALIDAS', 'FOUREDITIONS_ALINEADOR',
+                 'FOUREDITIONS_COLMENA', 'PYTHONDONTWRITEBYTECODE'):
+        monkeypatch.setenv(name, '')
+    monkeypatch.setattr(dpd, 'require', lambda home: True)
+    monkeypatch.setattr(resources, 'disk_message', lambda path: '')
+    monkeypatch.setattr(resources, 'apply', lambda: {'cores': 1, 'free_cores': 1, 'workers': 1})
+    monkeypatch.setattr(workspace, 'prepare_full', lambda: None)
+    status, made = [0], []
+    monkeypatch.setattr(collated, 'main', lambda argv: status[0])
+    monkeypatch.setattr(J, 'run', lambda write, source, target: made.append((write, source, target))
+                        or {'target': target, 'counts': {'files': 61}})
+    run = lambda *more: cli.main(['regenerate', '--output', str(tmp_path), *more])
+    assert run('--all') == 0
+    assert made == [(True, str(tmp_path / 'tipitaka-collated'), str(tmp_path / 'tipitaka-new_style'))]
+    assert run('--all', '--no-mark') == 0 and run('--all', '--no-review') == 0 and run('s0301m') == 0
+    status[0] = 3
+    assert run('--all') == 3 and len(made) == 1

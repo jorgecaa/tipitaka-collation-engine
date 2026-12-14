@@ -158,6 +158,10 @@ and prints how to download it. `sn1-full` does the same.
 Output goes to `build/collated`. With `--all`, review and verification rounds run
 by default and can take a long time.
 
+With `--all`, the last step writes the new-style XML to `tipitaka-new_style/` in the same
+folder, from the XML just made (since 14 December 2026). It is skipped with `--no-review` or
+`--no-mark`, which leave out data it reads.
+
 | Option | Meaning |
 |---|---|
 | volume names | VRI file names without extension, such as `s0103m` |

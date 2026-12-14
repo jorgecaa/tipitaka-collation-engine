@@ -136,6 +136,8 @@ not included. Most people should use `regenerate`.
 
 ## The new style
 
+`regenerate --all` makes it as its last step. To make it alone, from the published files:
+
 ```bash
 python -m foureditions.apparatus.xml_notes_new_style --write
 ```

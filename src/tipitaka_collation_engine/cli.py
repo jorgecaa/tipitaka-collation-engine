@@ -317,7 +317,22 @@ def _do_regenerate(args) -> int:
     if args.no_cache:
         collated_argv.append('--no-cache')
     collated_argv.extend(args.volumes)
-    return int(collated.main(collated_argv) or 0)
+    status = int(collated.main(collated_argv) or 0)
+    if status or not args.all or args.no_review or args.no_mark:
+        return status
+    return _new_style(out_path)
+
+
+def _new_style(out_path: Path) -> int:
+    """The last step of every complete regeneration: the new-style XML, cut from the one just
+    written (Jorge, 2026-12-14: «siempre debe generar xml de nuevo estilo»). A run without review
+    or final marking lacks the record and the cards it reads, so it makes none."""
+    from foureditions.apparatus import xml_notes_new_style
+    done = xml_notes_new_style.run(write=True, source=str(out_path / 'tipitaka-collated'),
+                                   target=str(out_path / xml_notes_new_style.TARGET))
+    print(f"new style: {done['counts'].get('files', 0)} files in {done['target']}",
+          file=sys.stderr, flush=True)
+    return 0
 
 
 def _base_text(element: ET.Element) -> str:

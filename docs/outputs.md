@@ -255,6 +255,7 @@ editorial layers of the full workspace and are not fixed to the standalone count
 
 ## New style output
 
+`regenerate --all` ends by writing it; to make it alone,
 `python -m foureditions.apparatus.xml_notes_new_style --write` writes
 `build/collated/tipitaka-new_style/`: the 61 files of the published XML with fewer notes
 ([rules.md](rules.md#11-the-new-style)), and `NEW_STYLE.json`, the count of what was shown and
