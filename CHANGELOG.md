@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.2.0 — unreleased
+
 ## 0.1.0 — 2026-12-14
 
 - Builds SN 56.11 (63 variants) and SN I (4,331 variants, tables only).
