@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 298,538 notes
-with the readings of the other editions (13 December 2026). A shorter version, the
-*new style*, keeps 185,894 notes: the kinds of data a printed critical apparatus shows.
+The result is 61 XML files. They hold the Burmese (VRI) text and 298,468 notes
+with the readings of the other editions (14 December 2026). A shorter version, the
+*new style*, keeps 169,310 notes: the kinds of data a printed critical apparatus shows.
 
 The source texts are included. The notes are made by a program, and they were
 not all checked by hand. Use them as a guide to the editions, not as proof of
@@ -125,10 +125,10 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# fefe8065f289487018dbfe93dfdc4a52b8aceb3d404958b933a67ea39dc6661b
+# dc34906fb548803963ed9a4df5a91e5e1bd7a87db9fe8d103b63ad3e8cf1d330
 ```
 
-That is the file made on 13 December 2026 on the development computer. It was not checked
+That is the file made on the night of 13 to 14 December 2026 on the development computer. It was not checked
 that a new copy of the project, with the dictionary version above, gives the same file.
 
 `sn1-full` is an older command that needs a separate, larger workspace that is
@@ -159,7 +159,7 @@ In a note that stays, the `unknown` field says why an edition is not shown. A no
 left to show is removed, and nothing marks its place: a word without a note does not prove
 that the editions agree there. The published files keep everything.
 
-Two limits. 5,815 readings are always shown because the dictionary gives the two forms
+Two limits. 5,611 readings are always shown because the dictionary gives the two forms
 different meanings; some of them are only spellings (`kathinuddhāro` / `kaṭhinuddhāro`).
 And no note says «in full»: those 895 readings are still marked unreliable.
 
@@ -213,40 +213,44 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   notes with none lost.
 - The complete test suite was run on 4 December 2026: 438 passed, 5 were skipped, 1
   failed as expected.
-- All 61 files were made again on 13 December 2026 with the compiled engine, without
-  errors: 298,538 notes. The complete suite was not run on that version; three of its test
-  files were (147 passed, 1 skipped).
+- All 61 files were made again on the night of 13 to 14 December 2026 with the compiled
+  engine, without errors: 298,468 notes. The complete suite was not run on that version; four
+  of its test files were (177 passed, 1 skipped, 1 failed as expected).
 
 ## How much it finds
 
 There are two figures, because the published notes and the new style do not owe the same
 things.
 
-**The new style: 84.5% (81.0–87.7%)**, measured on 13 December 2026. What it leaves out on
-purpose (spelling, sandhi, word division, nasals) does not count, either as found or as
-missing. Readings left out because they are unreliable do count as missing.
+Both were measured on 14 December 2026, on the XML made that night. Since then a reading
+counts as reliable only by its own score and the verification rounds: the other ways in
+(support of other editions, second chance, printed page, literal address…) are off
+([rules.md](docs/rules.md)). About 33,000 readings went from reliable to unreliable, and both
+figures fell. That does not mean those readings are wrong.
 
-| Edition | Found | 95% interval |
-|---|---|---|
-| All | 84.5% | 81.0–87.7% |
-| Sᵉ | 84.3% | 80.2–87.8% |
-| Kᵉ | 83.2% | 78.2–87.4% |
-| Cᵉ | 79.9% | 75.4–84.1% |
-| Mᵉ | 79.8% | 70.0–88.6% |
-| Eᵉ | 78.2% | 72.8–83.2% |
+**The new style: 78.2% (73.1–82.5%)**. What it leaves out on purpose (spelling, sandhi, word
+division, nasals) does not count, either as found or as missing. Readings left out because
+they are unreliable do count as missing.
 
-Of what is missing, 61% are readings the collation found and the checks set aside; for the
-other 39% it made no note. The sample and the sorting rules are those of the second test
+| Edition | Found | 95% interval | On 13 December |
+|---|---|---|---|
+| All | 78.2% | 73.1–82.5% | 84.5% |
+| Sᵉ | 81.3% | 77.0–85.1% | 84.3% |
+| Kᵉ | 78.2% | 72.6–83.1% | 83.2% |
+| Cᵉ | 73.9% | 68.2–79.6% | 79.9% |
+| Eᵉ | 69.9% | 62.3–76.4% | 78.2% |
+| Mᵉ | 49.9% | 37.0–61.2% | 79.8% |
+
+Of what is missing, 71% are readings the collation found and the checks set aside; for the
+other 29% it made no note. The sample and the sorting rules are those of the second test
 below, with the same limits.
 
-**The published notes**, all of them, were last measured on 12 December, before the changes
-of 13 December (false absences taken out, readings supported by other editions, a rebuilt
-reliability table). The rest of this section is about them, and the two figures should not
-be compared as better or worse.
+**The published notes**, all of them, are the subject of the rest of this section. The two
+figures should not be compared as better or worse.
 
-In a sample of the real texts, the notes record with confidence **about 86% (82–89%)**
-of what a perfect collation under the same rules would record: between 80% and 86%
-depending on the edition. Counting also the readings marked unreliable that are right,
+In a sample of the real texts, the notes record with confidence **about 83% (79–87%)**
+of what a perfect collation under the same rules would record: between 78% and 86%
+depending on the edition, and 56% for Mᵉ. Counting also the readings marked unreliable that are right,
 the share was about 88–96% depending on the edition on 11 December (see below: that count
 rests on a weak check, and was not repeated). About 99% of the notes tested were correct.
 
@@ -255,30 +259,26 @@ It was measured in two main ways:
 | Test | Date | Share found | 95% interval |
 |---|---|---|---|
 | Texts with changes added on purpose (20 text units), without Mᵉ | 28 November 2026 | 73.9% | 68.6–76.8% |
-| A sample of the real texts (60 text units per edition), all five editions | 12 December 2026 | 85.6% | 82.1–88.7% |
+| A sample of the real texts (60 text units per edition), all five editions | 14 December 2026 | 83.3% | 78.8–87.1% |
 
 The second test, by edition:
 
-| Edition | Found with confidence | 95% interval | On 11 December | Counting the unreliable readings that are right (11 December) |
+| Edition | Found with confidence | 95% interval | On 12 December | Counting the unreliable readings that are right (11 December) |
 |---|---|---|---|---|
-| Kᵉ | 86.4% | 80.5–90.8% | 84.0% | about 91–92% |
-| Sᵉ | 86.2% | 83.2–89.0% | 86.9% | about 95–96% |
-| Eᵉ | 83.2% | 78.8–86.9% | 80.9% | about 88–89% |
-| Cᵉ | 80.4% | 75.5–84.7% | 79.6% | about 89–91% |
-| Mᵉ | 79.5% | 70.2–87.9% | 64.5% | about 70–72% |
+| Sᵉ | 86.2% | 82.8–89.1% | 86.2% | about 95–96% |
+| Kᵉ | 85.2% | 79.5–89.7% | 86.4% | about 91–92% |
+| Cᵉ | 80.2% | 75.3–84.6% | 80.4% | about 89–91% |
+| Eᵉ | 78.0% | 71.8–83.1% | 83.2% | about 88–89% |
+| Mᵉ | 56.0% | 43.9–67.1% | 79.5% | about 70–72% |
 
-- The 86% is the second test, rounded. The first test was not repeated after
+- The 83% is the second test, rounded. The first test was not repeated after
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
   both tests of that date. The 99% comes from the first test.
-- The second test was measured on the regeneration of the evening of 12 December 2026
-  (84.1% that afternoon; the difference is mostly the second chance: about 10,000 readings
-  set aside for their score, divided otherwise than the lemma, were scored again and entered,
-  phrase sandhi excluded; 94.7% of those were valid in fabricated tests, against 99.2% for the
-  rest), with the same
-  sorting rules as on 11 December; the samples share 54 to 58 of their 58–59 units per
-  edition (a few units changed their number of base words). Only Mᵉ moved beyond the
-  intervals: 64.5% → 79.3% on the same 58 units; the cause was not measured. Each unit reads
-  Mᵉ by a one-to-one alignment of its whole VRI book (`docs/PLAN-ms-mapeo-1a1.md`).
+- On 12 December the second test gave 85.6% (82.1–88.7%). The difference holds the changes
+  of 13 December too (false absences taken out, a rebuilt reliability table), so it may not be all
+  due to the ways in that were turned off. Only Mᵉ moved beyond the intervals; the cause was
+  not measured. Each unit reads Mᵉ by a one-to-one alignment of its whole VRI book
+  (`docs/PLAN-ms-mapeo-1a1.md`).
 - In the second test a program sorts the places the notes miss by fixed rules: some
   should not be in the notes (headings, spellings declared identical, word division,
   abbreviations of the edition…), the rest are losses. Reading 45 places of Eᵉ it had
@@ -289,7 +289,7 @@ The second test, by edition:
   in that way, so other errors of the sorting may remain.
 - **Unreliable readings.** A place whose only reading is marked unreliable
   (`unreliable="true"`, listed bare after «‖»; 134,110 readings on 12 December, 23% of the XML's;
-  111,241 on 13 December, 20%) counts
+  111,241 on 13 December, 20%; 147,192 on 14 December, 26%) counts
   as missing in the first column. For the last column, on 11 December, 40 such places per edition were
   judged by an AI model, comparing the reading with what the edition prints there in an
   automatic alignment of its text, not with its pages. Right (half for partly right):
