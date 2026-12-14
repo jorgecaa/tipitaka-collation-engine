@@ -6,6 +6,7 @@ authors:
   - given-names: "Jorge"
     family-names: "Contreras"
 version: 0.1.0
+date-released: "2026-12-14"
 abstract: "Word-by-word collation of six editions of the Tipiṭaka, written as 61 XML files."
 repository-code: "https://github.com/jorgecaa/tipitaka-collation-engine"
 license: GPL-3.0-only

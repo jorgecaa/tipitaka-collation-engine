@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2026-12-14
 
 - Builds SN 56.11 (63 variants) and SN I (4,331 variants, tables only).
 - Bundles the sandhi splitter. A missing splitter is now an error.
@@ -108,3 +108,12 @@
   the card no longer names Eᵉ where it has a set-aside reading: on the XML of
   9 December it finds 31 notes and confirms none. Its `--confirmadas` is not run
   until it reads those readings; `verify_ce` leaves the rows of Eᵉ as they are.
+- Adds the new style (`tipitaka-new_style`): the same 61 files with only the notes a
+  printed critical apparatus shows, and no unreliable readings. A complete regeneration
+  ends by writing it. On 14 December 2026 it keeps 169,310 of 298,468 notes.
+- No shortcuts in the score: a reading is reliable only by its own score and the
+  verification rounds. The literal search, the printed page (for Eᵉ and Cᵉ) and the other
+  indirect routes described above are off. In the regeneration of 13-14 December 2026,
+  377,842 readings are reliable (411,068 before); coverage is 83.3% in the full XML and
+  78.2% in the new style.
+- A regeneration runs only with the compiled (Cython) modules.
