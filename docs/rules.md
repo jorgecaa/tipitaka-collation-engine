@@ -292,6 +292,13 @@ notes, beside 9,970 of Eᵉ.
 
 **Since 13 December 2026:**
 
+- **No shortcuts.** From the next regeneration on, a reading counts as reliable only by its own
+  score (0.93 or more) and by passing the verification rounds. These are switched off: the entry
+  below 0.93 of readings found in the witness (`RECOVER_CHECKED`), the support of other editions
+  (`TWIN_READINGS`), the forms of the nidāna (`NIDANA_FORMS`, `verify.NIDANA_ROUTE`), the printed
+  page (`PRINTED_PAGE`, in the collation and in the verification), the second chance
+  (`SECOND_CHANCE`), and the pass without routes of a reading with a literal address
+  (`verify.DETERMINISTIC`). What this page says of them describes the earlier regenerations.
 - **Readings other editions support** (`_attest`, rounds 2 and 3). When approved parallel
   editions have the same reading at the same place, its score rises: what it lacks to 1 is
   divided by 10 for each of them (`ATTESTED_BY`; the 10 is a choice, not a measured value).

@@ -74,8 +74,18 @@ def test_el_ordinal_que_cierra_el_sutta_se_reconoce_por_el_sitio():
     assert not c.closing_ordinal(raw, len('abhinandunti'), 'abhinandunti')
 
 
-def test_que_lecturas_entran_bajo_el_umbral():
+def test_no_shortcut_lets_a_reading_in():
+    """Jorge, 2026-12-13: «solo deja la regeneración normal + las rondas»."""
     import foureditions.apparatus.collated as c
+    from foureditions.verification import verify as v
+    assert not any((c.RECOVER_CHECKED, c.TWIN_READINGS, c.NIDANA_FORMS, c.PRINTED_PAGE, c.SECOND_CHANCE,
+                    v.DETERMINISTIC, v.PRINTED_PAGE, v.NIDANA_ROUTE))
+    assert not c.recovered('lectura', 'palabra por palabra', c.CHECKED)
+
+
+def test_que_lecturas_entran_bajo_el_umbral(monkeypatch):
+    import foureditions.apparatus.collated as c
+    monkeypatch.setattr(c, 'RECOVER_CHECKED', True)     # off since 2026-12-13
     ok = c.CHECKED
     assert c.recovered('lectura', 'palabra por palabra', ok)
     assert c.recovered('lectura', 'nota doble (una palabra varía y otra se añade)', ok)

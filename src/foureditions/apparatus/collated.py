@@ -809,6 +809,13 @@ THRESHOLD = 0.93
 # **Do not alter scores**: notes retain their own scores below 0.93,
 # visible in `q`. "Different word count (±1)" remains excluded:
 # agreement is 73 %.
+#: **No shortcuts: a reading enters by its own score and the verification rounds, nothing else**
+#: (Jorge, 2026-12-13: «desactiva la búsqueda literal como ganar puntos y todos los medios
+#: indirectos para ganar puntos. solo deja la regeneración normal + las rondas»). Off, here:
+#: `RECOVER_CHECKED`, `TWIN_READINGS` (attestation), `NIDANA_FORMS`, `PRINTED_PAGE`,
+#: `SECOND_CHANCE`; in `verify`: `DETERMINISTIC`, `PRINTED_PAGE`, `NIDANA_ROUTE`. What they let
+#: in is published as `unreliable`. The score itself (`puntaje`) is unchanged.
+RECOVER_CHECKED = False
 RECOVERED = ('palabra por palabra',
                'nota doble (una palabra varía y otra se añade)')
 CHECKED = 'el testigo trae la lectura'
@@ -824,7 +831,8 @@ RECOVER = 'calidad|lectura|entra bajo el umbral, por comprobada en el testigo'
 #: the review record, 1,221 distinct cases. Not when the reading is a piece of the lemma (Vibh I.3,
 #: «cāti» → Cᵉ «ti»: the twin may be the same misalignment), nor for silences or deliberate
 #: set-asides (spelling, form, verification paths).
-TWIN_READINGS = True
+#: **Off since 2026-12-13** (see `RECOVER_CHECKED`).
+TWIN_READINGS = False
 #: **The nidāna's abbreviated forms** (2026-12-07, Jorge: «Sí, aplica la regla de forma»). The VRI
 #: abbreviates the opening as «Sāvatthinidānaṃ»; each edition prints its own short form: Eᵉ
 #: «Sāvatthi», Sᵉ and Kᵉ «Sāvatthī», Cᵉ «Sāvatthiyaṃ». At a unit's opening the truth verification
@@ -834,7 +842,8 @@ TWIN_READINGS = True
 #: PTS's printed introductions with the words of their line («sāvatthiyaṃ viharati», «sāvatthi
 #: jetavane»), and Sᵉ/Kᵉ «sāvatthīnidānaṃ» (`_NIDANA_PRINTED`). The note says which editions entered so:
 #: `declared="Ee Ke"` (`entry_note`; Jorge, 2026-12-08: «variantes comunes, pre-declaradas»).
-NIDANA_FORMS = True
+#: **Off since 2026-12-13** (see `RECOVER_CHECKED`).
+NIDANA_FORMS = False
 NIDANA = 'lectura|entra por forma: abreviatura del nidāna'
 _NIDANA = {'sāvatthinidānaṃ': {'sāvatthi', 'sāvatthī', 'sāvatthiyaṃ'}}
 #: the PTS Saṃyutta's printed introductions (`collate.NIDANA_OPENING`, Jorge 2026-12-07: «(b)»):
@@ -858,7 +867,8 @@ TWIN = 'calidad|{}|entra: atestiguada por otra edición que entró'
 #: (`verify.PRINTED_PAGE`), so it stands with `agree2` only if one other route rebuilds it too.
 #: Matched on the unit, the record's note and the witness, with the reading's letters equal:
 #: anything else changed leaves it out.
-PRINTED_PAGE = True
+#: **Off since 2026-12-13** (see `RECOVER_CHECKED`).
+PRINTED_PAGE = False
 PRINTED = 'calidad|lectura|entra: la página impresa la trae'
 CONFIRMED_BY_PAGE = project_path('editorial', 'cotejo', 'pagina-confirmada.json')
 
@@ -892,7 +902,8 @@ def _by_page(uid: str, note: dict, s: str) -> bool:
 #:   start, is letter for letter the base's next (previous) words: CollateX joined the
 #:   neighbouring words to it. The rest is scored and published. Not done when that witness has
 #:   an omission claimed on those very words next door (the words belong there: counted apart).
-SECOND_CHANCE = True
+#: **Off since 2026-12-13** (see `RECOVER_CHECKED`).
+SECOND_CHANCE = False
 SECOND_CHANCE_RATE = 0.25
 SECOND_CHANCE_IN = 'segunda oportunidad|{}|entra'
 SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
@@ -1172,7 +1183,7 @@ def _set_aside_false_absences(record: dict, txt: dict, excluded: dict, disputed:
 
 
 def recovered(kind: str, forma: str, como: str) -> bool:
-    return kind == 'lectura' and forma in RECOVERED and como == CHECKED
+    return RECOVER_CHECKED and kind == 'lectura' and forma in RECOVERED and como == CHECKED
 RELIABILITY = project_path('fiabilidad.json')
 _RELIABILITY_TABLE = None
 

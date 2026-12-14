@@ -1362,7 +1362,8 @@ def put_reviewer(population: list, notas: dict = None) -> None:
 #: (`k`: the XML's note numbers change between the first pass and the last, 2026-12-09: 201 of 293
 #: lost so) and edition, the reading's letters equal; the edition's own reading only, not an
 #: apparatus v.l.
-PRINTED_PAGE = True
+#: **Off since 2026-12-13** (see `collated.RECOVER_CHECKED`).
+PRINTED_PAGE = False
 PAGE_ROUTE = 'página'
 
 
@@ -1422,7 +1423,8 @@ def by_page(p: dict) -> bool:
 #: Measured on the fabricated bench (35 units × 2 seeds, readings and additions with the score
 #: at the threshold): enter 1,302 valid more and 53 not valid; precision 99.26 % → 99.03 %. Of
 #: the corpus readings it set aside, 6,585 had a literal address (2026-12-10).
-DETERMINISTIC = True
+#: **Off since 2026-12-13** (see `collated.RECOVER_CHECKED`).
+DETERMINISTIC = False
 
 
 @functools.lru_cache(maxsize=2)
@@ -1519,7 +1521,8 @@ def _of_the_routes(p: dict, r, con_revisor: bool = False) -> tuple:
 #: what the note says. **Limitation**: (2) is the rule that made the reading, so it is not
 #: independent of the collation in the sense of the other routes. Only for Eᵉ readings, in
 #: the SN, on the base's «sāvatthinidānaṃ».
-NIDANA_ROUTE = True
+#: **Off since 2026-12-13** (see `collated.RECOVER_CHECKED`).
+NIDANA_ROUTE = False
 
 
 def _nidana_route(p: dict) -> bool:

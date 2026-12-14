@@ -977,10 +977,11 @@ def test_nidana_abbreviated_forms_enter_by_form():
     assert [collated._nidana_form(note, s) for s in ('Ee', 'Se', 'Ce', 'Ke')] == [True, True, True, False]
 
 
-def test_nidana_forms_are_declared_on_the_note():
+def test_nidana_forms_are_declared_on_the_note(monkeypatch):
     """The editions whose reading entered by its form are named in the note's `declared`, so a
     reader knows why they stand without `agree2`/`agree3`; another reading is not."""
     from foureditions.apparatus import collated
+    monkeypatch.setattr(collated, 'NIDANA_FORMS', True)     # off since 2026-12-13
     note = {'lema': 'sāvatthinidānaṃ', 'posicion': 1, 'testigos': {
         'Ee': {'lectura': 'sāvatthi'}, 'Ke': {'lectura': 'sāvatthiyaṃ'},
         'Se': {'lectura': 'rūpa sāvatthi'}}}
@@ -1092,6 +1093,7 @@ def test_printed_page_is_one_more_route(monkeypatch):
     """`verify.PRINTED_PAGE`: a reading the page confirmed counts one route more; with one other it
     passes, alone it is «solo … un camino: página»; another reading or a v.l. does not count."""
     from foureditions.verification import verify as ve
+    monkeypatch.setattr(ve, 'PRINTED_PAGE', True)     # off since 2026-12-13
     monkeypatch.setattr(ve, 'confirmed_by_page', lambda: {('SN 1.1', 41, 'Ee'): ve.letters('sāvatthiyaṃ')})
     monkeypatch.setattr(ve, '_note_key', lambda unit, n: {('SN 1.1', 3): 41}.get((unit, n)))
     p = {'unidad': 'SN 1.1', 'nota': 3, 'edicion': 'Ee', 'clase': 'lectura', 'aparato': False,
