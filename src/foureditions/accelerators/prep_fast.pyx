@@ -706,20 +706,22 @@ def base_index(base_txt, C):
     return ix
 
 
-cdef object _unique(list candidatas, Py_ssize_t j, tuple valid):
+cdef object _unique(list candidatas, Py_ssize_t j, tuple valid, results=None):
     if len(candidatas) == 1:
-        return candidatas[0]
+        return candidatas[0] if results is None or candidatas[0][j] in results else None
     good = [w for w in candidatas if w[j] in valid]
     return good[0] if len(good) == 1 else None
 
 
-cdef object _join_phonological(BaseIndex ix, str a, str b, bint keep_fusion, dict clear):
+cdef object _join_phonological(BaseIndex ix, str a, str b, bint keep_fusion, dict clear,
+                               dict results):
     cdef Py_UCS4 la, fb
     if not a or not b:
         return None
     la, fb = a[len(a) - 1], b[0]
     if la in u'aāiīuūeo' and fb in u'aāiīuūeo':
-        eq = _unique(ix.vowel_fusion.get((a[:len(a) - 1], b[1:]), []), len(a) - 1, (a[len(a) - 1], b[0]))
+        eq = _unique(ix.vowel_fusion.get((a[:len(a) - 1], b[1:]), []), len(a) - 1, (a[len(a) - 1], b[0]),
+                     results[a[len(a) - 1], b[0]])
         if eq:
             if keep_fusion and clear.get((a[len(a) - 1], b[0])) == eq[len(a) - 1]:
                 return None
@@ -814,7 +816,7 @@ def join_divisions(C, base_txt, txt_witness, dict report, elisions=frozenset(), 
     canon = C.canonical_sandhi
     wjoin, wsplit, by_sandhi = C._wjoin, C._wsplit, C._by_sandhi
     cdef bint keep_fusion = C.KEEP_FUSION, both = C.BOTH_DIVISIONS
-    cdef dict clear = C._CLEAR_FUSION
+    cdef dict clear = C._CLEAR_FUSION, results = C.JUNCTURE_RESULTS
     cdef set forms = ix.forms, ngrams = ix.ngrams
     cdef dict separa = ix.separa, forms_s = ix.forms_s, split_s = ix.split_s
     cdef list words = txt_witness.split(), out = []
@@ -845,7 +847,7 @@ def join_divisions(C, base_txt, txt_witness, dict report, elisions=frozenset(), 
                 unido = eq
                 break
             if n == 2:
-                eq = _join_phonological(ix, str(words[i]), str(words[i + 1]), keep_fusion, clear)
+                eq = _join_phonological(ix, str(words[i]), str(words[i + 1]), keep_fusion, clear, results)
                 if eq:
                     unido = eq
                     break

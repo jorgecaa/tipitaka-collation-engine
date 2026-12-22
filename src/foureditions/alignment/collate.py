@@ -2469,6 +2469,24 @@ _JUNCTURE_VOWELS = 'aāiīuūeo'
 _NIGGAHITA_JUNCTURE = 'ṃṁm'
 
 
+def _juncture_results() -> dict:
+    """`{(final vowel, initial vowel): vowels their junction may leave}`: either of the two
+    (the other elided), either of them lengthened, and `a`/`ā` + `i`/`ī` → `e`, `a`/`ā` +
+    `u`/`ū` → `o` (Geiger §§ 69–71)."""
+    long = {'a': 'ā', 'i': 'ī', 'u': 'ū'}
+    guna = {'i': 'e', 'ī': 'e', 'u': 'o', 'ū': 'o'}
+    return {(x, y): frozenset(z for z in (x, y, long.get(x), long.get(y),
+                                          guna.get(y) if x in 'aā' else None) if z)
+            for x in _JUNCTURE_VOWELS for y in _JUNCTURE_VOWELS}
+
+
+#: **A vowel junction joins only into a vowel it can leave** (2026-12-21). `_join_divisions`
+#: took a sole base candidate without looking at its vowel: `bhagavā iti` became `bhagavati`,
+#: `samaṇo iti` became `samaṇāti`, another word, and the variant vanished before the collation.
+#: Read by `prep_fast` too. Over 354 units: of 298 such joins, only `samaṇo iti` falls.
+JUNCTURE_RESULTS = _juncture_results()
+
+
 _LOOSE = {'base': None, 'r': {}}   # see `_join_divisions`
 #: Attach `Variant.concord` (PLAN-concordancia-con-la-base.md, phase 1).
 CONCORD = True
@@ -3993,7 +4011,7 @@ def _join_divisions_py(base_txt: str, txt_witness: str, report: dict,
                     and w[j - 1] in _JUNCTURE_VOWELS:
                 geminate[(w[:j], w[j + 1:])] = w
 
-    def _unique(candidatas: list, j: int, valid: tuple) -> Optional[str]:
+    def _unique(candidatas: list, j: int, valid: tuple, results=None) -> Optional[str]:
         """The base word reconstructing the junction, or none.
 
         A `(prefix, suffix)` key removes position `j`'s letter, so base words
@@ -4005,9 +4023,12 @@ def _join_divisions_py(base_txt: str, txt_witness: str, report: dict,
         With multiple candidates, accept only the one whose position has
         a witness letter (`validas`), reconstructing letter by letter.
         Without ONE unique candidate, do not join: retaining division is
-        the worst outcome, independent of random seeds."""
+        the worst outcome, independent of random seeds.
+
+        A sole candidate must have at that position a vowel the junction can
+        leave (`results`, `JUNCTURE_RESULTS`); a nasal junction gives none."""
         if len(candidatas) == 1:
-            return candidatas[0]
+            return candidatas[0] if results is None or candidatas[0][j] in results else None
         good = [w for w in candidatas if w[j] in valid]
         return good[0] if len(good) == 1 else None
 
@@ -4020,7 +4041,8 @@ def _join_divisions_py(base_txt: str, txt_witness: str, report: dict,
         if not a or not b:
             return None
         if a[-1] in _JUNCTURE_VOWELS and b[0] in _JUNCTURE_VOWELS:
-            eq = _unique(vowel_fusion.get((a[:-1], b[1:]), []), len(a) - 1, (a[-1], b[0]))
+            eq = _unique(vowel_fusion.get((a[:-1], b[1:]), []), len(a) - 1, (a[-1], b[0]),
+                         JUNCTURE_RESULTS[a[-1], b[0]])
             if eq:
                 if KEEP_FUSION and _CLEAR_FUSION.get((a[-1], b[0])) == eq[len(a) - 1]:
                     return None             # division clarifies fusion: retain the witness form
@@ -5209,8 +5231,10 @@ def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
             code = 'abbr.'
         elif not coverage[t][0] <= i <= coverage[t][1]:
             code = BEYOND
-        elif (id(row), t) in split_order.get(id(row), ()) \
-                or (id(row), t) in class_b.get(id(row), ()):
+        elif t in split_order.get(id(row), ()) or t in class_b.get(id(row), ()):
+            # both map a row to the SIGLA set aside on it, as the row loop reads them
+            # (until 2026-12-21 a `(row, siglum)` pair was looked for here and never found:
+            # every such silence was written `om.`)
             code = OTHER
         else:
             code = 'om.'
@@ -6019,12 +6043,17 @@ def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = 
         report = {}
     saltar, changes = set(), {}
 
-    # (b) excess reading followed by an entry reporting that word omitted
+    # (b) excess reading followed by an entry reporting that word omitted.
+    #     EVERY witness of the pair, each read from the entries as already repaired
+    #     (2026-12-21): stopping at the first left the others' false omission, and reading
+    #     the original list undid the repair of the pair before.
     for i in range(len(vs) - 1):
         v, w = vs[i], vs[i + 1]
         if len(v.base.split()) != 1 or len(w.base.split()) != 1:
             continue
-        for t, reading in (v.readings or {}).items():
+        for t in (v.readings or {}):
+            v, w = changes.get(i, vs[i]), changes.get(i + 1, vs[i + 1])
+            reading = v.readings[t]
             if not reading:
                 continue
             nxt = (w.readings or {}).get(t)
@@ -6049,7 +6078,6 @@ def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = 
             changes[i + 1] = dataclasses.replace(w, readings=read_w)
             report['coherencia: lectura repartida'] = \
                 report.get('coherencia: lectura repartida', 0) + 1
-            break
 
     # (a) fusion: two base words contained in one witness word.
     #     Drop phonological distance (`lectura=None`): `abugida` measures
