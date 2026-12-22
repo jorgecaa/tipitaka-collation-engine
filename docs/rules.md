@@ -100,6 +100,42 @@ On the XML of 10 December 2026 two notes say `Se:unavailable`, in SN 24.39 and
 SN 34.35-40: rows in quarantine, released for the collation, without a Siamese
 locator.
 
+### Where Eᵉ is out of scope
+
+**Read this before measuring, scanning or changing anything that touches Eᵉ.** By the
+project owner's decision (16 November and 7 December 2026), three works are left out of
+everything that is done with Eᵉ. The other editions are collated there as usual.
+
+| Work | Units left out (those in the XML) | Why |
+|---|---|---|
+| Yamaka | all: Yam I.1–I.7, II.1, II.3, II.5 | the PTS abbreviates too much |
+| Paṭṭhāna | all: Paṭṭh I.1–I.3, II.1, III.1, IV.1, V.1–V.3, VI.2–VI.6, VI.8–VI.13, VI.15–VI.20 | too many repetitions, which the PTS abridges; no note has a PTS page |
+| Cūḷaniddesa | all: Nidd II 5–23 | the PTS source has only pp. 1–73, the root verses without the commentary |
+
+«The Paṭṭhāna without a PTS page», as other pages and comments say, means all of it: in the XML each of their notes has `Ee="absent"`. The Mahāniddesa (Nidd I) and
+the other Abhidhamma books are **not** left out.
+
+What follows from it:
+
+- No measurement, sample, count or test of Eᵉ includes these units. Remove `Yam`, `Paṭṭh`
+  and `Nidd II` from the list of units first.
+- A silence of Eᵉ there is not an omission. The PTS abridges the passage, or the
+  source does not have it.
+- If a change to the engine makes readings or omissions of Eᵉ appear there, the change is
+  wrong. It is not a gain. On 21 December 2026, collating each edition alone gave Eᵉ
+  11,554 readings in Paṭṭh I.3, where the published XML has none: 9,991 of them were
+  silences told as omissions. `_tables_apart` (`alignment/collate.py`) now keeps out the edition
+  that the common table sets aside, and Eᵉ no longer enters there at all.
+
+The code enforces it since 22 December 2026, with one definition: `EE_OUT_OF_SCOPE` and
+`ee_out_of_scope(unit)` in `alignment/collate.py`. `texts` gives no PTS text for these
+units, so Eᵉ is in no table, and `out_of_scope` in `verification/ee_validators.py` asks the
+same function. Two tests in `tests/test_engine.py` check it. Write no second list: use
+that function.
+
+Before, Eᵉ entered in Yam I.4 and Paṭṭh I.1, I.2 and III.1. An XML made before that date
+still has its readings there; do not count them.
+
 ## 4. Preparing a witness
 
 1. **Word division** (`_join_divisions`). Two or three words are joined, or one is
@@ -190,7 +226,8 @@ and the card no longer names the edition there. Eᵉ carries the page of the not
 P mark (`facs`). Cᵉ has no mark by note: it carries the word address the collation
 checked for its reading on its page (`at`, `at-check`, `raw`), or nothing. An
 omission carries no page. Eᵉ keeps its card in the books where it is not measured
-(the Yamaka, the Cūḷaniddesa, the Paṭṭhāna without a PTS page); there Cᵉ goes on.
+(the Yamaka, the Cūḷaniddesa and the Paṭṭhāna: see
+[Where Eᵉ is out of scope](#where-eᵉ-is-out-of-scope)); there Cᵉ goes on.
 
 Measured on the XML regenerated on 2026-12-09: Eᵉ has 9,966 unreliable readings
 in its notes (5,284 readings, 4,653 omissions, 29 abbreviations) and Cᵉ 6,839
@@ -262,7 +299,7 @@ the unreliable readings as `verify_ce` does, it is not run with `--confirmadas`.
 `verify_ce` leaves the rows of Eᵉ as they are.
 
 Three things differ in Cᵉ besides the page. No book is left out (Eᵉ's validator
-leaves out the Yamaka, the Cūḷaniddesa and the Paṭṭhāna without a PTS page). The
+leaves out the [works out of scope](#where-eᵉ-is-out-of-scope)). The
 abbreviation «&c» of the PTS is not read as a reading in Eᵉ; Cᵉ has none. A
 record written before 9 December keeps no page: the unit is composed again for
 it.

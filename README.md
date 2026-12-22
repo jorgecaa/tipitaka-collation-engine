@@ -318,6 +318,9 @@ The second test, by edition:
 
 - The approved corrections to the Eᵉ text are applied. They are in
   [`editorial/`](editorial/).
+- Eᵉ is out of scope in the Yamaka, the Paṭṭhāna and the Cūḷaniddesa. Read
+  [Where Eᵉ is out of scope](docs/rules.md#where-eᵉ-is-out-of-scope) before you measure
+  or change anything about Eᵉ.
 - The page scans are not included.
 - The XML files made here may differ slightly from the notes shown on the
   [Collated Tipiṭaka](https://collated-tipitaka.net) site, because the two may have been

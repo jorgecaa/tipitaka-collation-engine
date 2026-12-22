@@ -906,6 +906,17 @@ ABHIDHAMMA =('Dhs', 'Vibh', 'Dhātuk', 'Kv', 'Yam', 'Paṭṭh')
 #: is banned for its excess of abbreviations): no PTS witness, the other editions
 #: are collated as always.
 PTS_BANNED = ('Yam',)
+#: **Eᵉ is out of scope in ALL the Yamaka, ALL the Paṭṭhāna and ALL the Cūḷaniddesa** (Jorge,
+#: 2026-11-16, 2026-12-07 and 2026-12-22): `texts` gives no PTS text there, and no measurement
+#: of Eᵉ counts them. Read `docs/rules.md`, «Where Eᵉ is out of scope», before changing
+#: anything that touches Eᵉ.
+EE_OUT_OF_SCOPE = PTS_BANNED + ('Paṭṭh', 'Nidd II')
+
+
+def ee_out_of_scope(unit: str) -> bool:
+    """Does the unit (`Paṭṭh I.3`) belong to a work where Eᵉ is out of scope? The only
+    definition: `ee_validators.out_of_scope` asks here too."""
+    return any(unit == b or unit.startswith(b + ' ') for b in EE_OUT_OF_SCOPE)
 _ABH_BOOK_PTS = {'abh01m': 'Dhs', 'abh02m': 'Vibh', 'abh03m1': 'Dhātuk', 'abh03m2': 'Pp',
                   'abh03m3': 'Kv'}
 
@@ -1376,6 +1387,10 @@ def texts(units: list, i: int, report: dict = None,
         # `document` read the table's unit citation (`Nidd II 5`) as a page through
         # `parse_ref`: without its own page, PTS has no span here.
         raw.pop('pts', None)
+    if ee_out_of_scope(u.get('id') or ''):
+        raw.pop('pts', None)
+        pg = None
+        report['pts: obra fuera del alcance'] = u['id']
     end = None if pg is None else _until_the_next(units, i, _pts_page, limit('pts', medida),
                                                   same_start_bounds=False)
     if shifted and end is not None:
@@ -4656,6 +4671,26 @@ def _without_blocker_py(base_segment: str, segs: dict, n: int, aparte: bool = Fa
         f'{BLOCK_LIMIT} como mucho, ni apartando testigos')
 
 
+def _tables_apart(base_txt: str, prepared: dict) -> list:
+    """`[((siglum,), blocks)]`, one table per witness (`WITNESSES_APART`).
+
+    In a unit over `BLOCK_LIMIT` where `blocks` sets a witness aside, or refuses the unit, that
+    decision holds: each witness is collated alone in the spans of the common table, and
+    nothing is said of the one set aside. Collated by its own anchors, Eᵉ was said to omit
+    some 10,000 places of Paṭṭh I.3, which it abridges and where it is out of scope
+    (`docs/rules.md`, «Where Eᵉ is out of scope»)."""
+    common = blocks(base_txt, prepared) if len(base_txt.split()) > BLOCK_LIMIT else None
+    if common is None or not any(isinstance(t, _Uncollated)
+                                 for _, segs in common for t in segs.values()):
+        try:
+            return [((s,), blocks(base_txt, {s: t})) for s, t in prepared.items()]
+        except TooBigBlock:
+            if common is None:
+                raise
+    return [((s,), [(b, {s: segs[s]} if s in segs else {}) for b, segs in common])
+            for s in prepared]
+
+
 #: n-gram length of each witness's own anchors with the base, for spans that
 #: share no anchor among all witnesses (Jorge, 2026-11-14: «doy luz verde a la
 #: propuesta»). Measured on Yam II.3, I.7, II.5: with 5 the PTS keeps more cuts
@@ -5409,7 +5444,7 @@ def _join_apart(parts: dict, base_words: list, report: dict) -> list:
         if b - a < LONG_LEMMA or not reading \
                 or 2 * len(_spelled_pairs(base_words[a - 1:b], reading)) >= b - a + 1:
             continue
-        edges = [c for x, y, o, u in entries if u != t and o.readings[u] and x <= b and a <= y
+        edges = [c for x, y, o, u in entries + whole if u != t and o.readings[u] and x <= b and a <= y
                  for c in (x, y + 1) if a < c <= b]
         if edges:
             c = min(edges)
@@ -5421,6 +5456,15 @@ def _join_apart(parts: dict, base_words: list, report: dict) -> list:
                 address=None), t))
             report['lectura larga sobre notas de otros, a su principio'] = \
                 report.get('lectura larga sobre notas de otros, a su principio', 0) + 1
+    for e in list(whole):
+        # inside another witness's lemma: a reading of that note (Paṭṭh I.3), for of two notes
+        # that share a word, one of them marked, the XML keeps only the first
+        if any(o.readings[u] and x <= e[1] and e[0] <= y and (x, y) != e[:2]
+               for x, y, o, u in entries):
+            whole.remove(e)
+            entries.append(e)
+            report['escrito entero dentro del lema de otro, como lectura'] = \
+                report.get('escrito entero dentro del lema de otro, como lectura', 0) + 1
     spans = []                              # the union of the readings' lemmas
     for a, b in sorted((a, b) for a, b, v, t in entries if v.readings[t]):
         if spans and a <= spans[-1][1]:
@@ -5745,8 +5789,8 @@ def variantes(txt: dict, report: dict = None,
     # preventing split variants.
     # …one table per witness (`WITNESSES_APART`), or one for all.
     apart = WITNESSES_APART and not aparte
-    tables = [(ts, blocks(base_txt, {s: prepared[s] for s in ts}, aparte=aparte))
-              for ts in ([(s,) for s in prepared] if apart else [tuple(prepared)])]
+    tables = _tables_apart(base_txt, prepared) if apart \
+        else [(tuple(prepared), blocks(base_txt, prepared, aparte=aparte))]
     if max(len(chunks) for _, chunks in tables) > 1:
         report['bloques cotejados'] = max(len(chunks) for _, chunks in tables)
     # Carry `topes` between blocks like `ultimo`: a span bounded in one block
@@ -7117,14 +7161,54 @@ def _free_omissions(rows: list, jb: int, witnesses: list, report: dict) -> None:
     rows[:] = out
 
 
-def _divided_lemma(base: str, words: list) -> bool:
-    """Is the reading one base word written in several, with at most one word more at an end
-    (`evam eva kho` for `evamevaṃ`, AN 8.54, Eᵉ)? Not a misaligned reading."""
-    if len(base.split()) != 1:
+#: A reading with this many words more than its lemma, or fewer, is kept if the lemma is in it.
+LEMMA_INSIDE_EXTRA = 4
+
+
+def _lemma_inside(base: str, words: list) -> bool:
+    """Is the lemma in the reading, whole or at one end of it, spelled alike? Then the row is
+    not misaligned, though the reading has two words or more over its lemma: one word written
+    in several (`evam eva kho`, AN 8.54, Eᵉ; `gāmakuṭako cāti dutiyo vaggo`, SN 19.10, Eᵉ), or
+    words added beside it (`supaṇṇavaggo paṭhamo tatruddānaṃ suddhakaṃ`, SN 30.17-46, Cᵉ)."""
+    n, lemma = len(base.split()), _spelling(base)
+    if len(lemma) < 6:                      # `vā`, `taṃ`: found anywhere
         return False
-    lemma = _spelling(base)
-    return any(sequences.ratio(_spelling(''.join(ws)), lemma) >= _ORPHAN_FUSION_THRESHOLD
-               for ws in (words, words[:-1], words[1:]) if len(ws) > 1)
+    for m in range(max(1, n - 1), min(len(words), 2 * n + 2) + 1):
+        if len(words) - max(m, n) > LEMMA_INSIDE_EXTRA:
+            continue
+        if any(sequences.ratio(_spelling(''.join(ws)), lemma) >= _ORPHAN_FUSION_THRESHOLD
+               for ws in (words[:m], words[-m:])):
+            return True
+    return False
+
+
+def _free_edge(rows: list, jb: int, witnesses: list) -> None:
+    """At the end of the unit the base closes with its number (`nirodhadhammāti navamaṃ`, SN
+    36.9) and the witness goes on into the next sutta (`nirodhadhammā phassamūlakasuttaṃ …`):
+    `_surplus_reading` compared the whole lemma, and the witness's last word was lost with the
+    surplus. The row is cut after the base words the witness has."""
+    if len(witnesses) != 2:
+        return
+    j = 1 - jb
+    r = next((x for x in range(len(rows) - 1, -1, -1) if rows[x][jb] and rows[x][j]), None)
+    if r is None:
+        return
+    base, words = rows[r][jb].split(), rows[r][j].split()
+    if len(base) < 2 or len(words) <= 10 or len(words) <= EDGE_SURPLUS * len(base) \
+            or _surplus_reading(rows[r][jb], rows[r][j], True):
+        return
+    for n in range(len(base) - 1, 0, -1):
+        # as many words as the base first: `jigucchitabbaṃ tīhi`, with the next sutta's first
+        # word, is nearer in letters to `jigucchitabbanti` (AN 3.18)
+        part = _surplus_reading(Text(base[:n]), Text(words[:n + 1]), True) \
+            or _surplus_reading(Text(base[:n]), rows[r][j], True)
+        if part:
+            m = len(part.split())
+            two = [['', ''], ['', '']]
+            two[0][jb], two[0][j] = Text(base[:n]), Text(words[:m])
+            two[1][jb], two[1][j] = Text(base[n:]), Text(words[m:])
+            rows[r:r + 1] = two
+            return
 
 
 def _free_moved_words(rows: list, jb: int, witnesses: list, report: dict) -> None:
@@ -8080,6 +8164,8 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
     if free and FREE_OMISSIONS:
         _free_omissions(rows, jb, witnesses, report)
         _free_moved_words(rows, jb, witnesses, report)
+        if postrero:
+            _free_edge(rows, jb, witnesses)
     split_order = _split_order(rows, jb, witnesses) if SPLIT_ORDER else {}
     class_b = _class_b(rows, jb, witnesses, split_order, primero, postrero, report)
     añadidas, completas = _additions(rows, jb, witnesses, shift,
@@ -8457,7 +8543,7 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
                 # not misalignment, the sole exemption from this filter.
                 if v and len(v.split()) - len(base.split()) >= 2 \
                         and (id(row), t) not in añadidas \
-                        and not (free and _divided_lemma(str(base), str(v).split())) \
+                        and not (free and _lemma_inside(str(base), str(v).split())) \
                         and not (MISALIGNED_EXEMPT and _ce_exempt(
                             base, v, position, t, report,
                             sum(len(str(dict(zip(witnesses, r_)).get(t, '')).split()) for r_ in rows[:i]))):

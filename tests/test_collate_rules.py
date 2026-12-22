@@ -221,6 +221,66 @@ def test_a_word_cut_before_its_enclitic_is_paired_whole():
     assert c._rejoined('param maraṇā'.split(), 'paraṃ maraṇā'.split()) == [['param'], ['maraṇā']]
 
 
+def test_a_longer_reading_with_its_lemma_inside_is_not_misaligned():
+    from foureditions.alignment import collate as c
+    inside = lambda b, w: c._lemma_inside(b, w.split())
+    assert inside('gāmakūṭakoti dutiyavaggo', 'gāmakuṭako cāti dutiyo vaggo')      # SN 19.10, Eᵉ
+    assert inside('paccācikkhāmi', 'paccakkhāmi dhammaṃ paccakkhāmi saṅghaṃ paccakkhāmi')
+    assert not inside('sappurisataroti pañcamaṃ',                                   # AN 4.205, Eᵉ
+                      'sappurisatarañca taṃ suṇātha katamo ca bhikkhave asappuriso')
+    assert not inside('dasā teti', 'surāmerayamajjapamādaṭṭhāyī hoti parañ ca')
+    assert not inside('vā', 'vā pana so')
+
+
+def test_the_last_word_before_the_next_sutta_is_kept():
+    """SN 36.9 and AN 3.18, Cᵉ."""
+    from foureditions.alignment import collate as c
+    for lemma, word, after in (('nirodhadhammāti', 'nirodhadhammā', 'phassamūlakasuttaṃ tisso'),
+                               ('jigucchitabbanti', 'jigucchitabbaṃ', 'tīhi bhikkhave')):
+        rows = [[f'{lemma} navamaṃ', f'{word} {after} ' + ' '.join(f'x{k}' for k in range(30))]]
+        c._free_edge(rows, 0, ['Be', 'Ce'])
+        assert [r[0] for r in rows] == [lemma, 'navamaṃ'] and rows[0][1] == word
+
+
+def test_a_long_foreign_reading_leaves_a_passage_in_full_alone():
+    """Vin I.16: the overlap left one of the two notes out of the XML."""
+    from foureditions.alignment import collate as c
+    base = [f'w{k}' for k in range(1, 21)]
+    out = c._join_apart({
+        'Ee': [c.Variant(20, ' '.join(base), {'Ee': 'x y'}, {})],
+        'Ce': [c.Variant(9, 'w9', {'Ce': 'w9 a b'}, {}, complete=('Ce',))]}, base, {})
+    spans = sorted((v.position - len(v.base.split()) + 1, v.position) for v in out)
+    assert all(a[1] < b[0] for a, b in zip(spans, spans[1:]))
+    assert any(v.complete == ('Ce',) and v.readings['Ce'] == 'w9 a b' for v in out)
+
+
+def test_the_witness_the_common_table_sets_aside_is_not_collated_alone(monkeypatch):
+    """Paṭṭh I.3: Eᵉ, set aside before, was said to omit some 10,000 places it abridges."""
+    import pytest
+    from foureditions.alignment import collate as c
+    monkeypatch.setattr(c, 'BLOCK_LIMIT', 200)
+    base = ' '.join(f'pada{k}' for k in range(900))
+    none = ' '.join(['ca'] * 900)
+    tables = dict(c._tables_apart(base, {'Se': base, 'Ce': none}))
+    assert max(len(b.split()) for b, _ in tables[('Se',)]) <= 200
+    assert ' '.join(segs['Se'] for _, segs in tables[('Se',)]) == base
+    assert all(not segs.get('Ce') for _, segs in tables[('Ce',)])
+    assert sum(segs['Ce'].skipped for _, segs in tables[('Ce',)] if 'Ce' in segs) == 900
+    with pytest.raises(c.TooBigBlock):
+        c._tables_apart(base, {'Ce': none})
+
+
+def test_a_passage_in_full_inside_the_lemma_of_another_is_a_reading_there():
+    """Paṭṭh I.3: Eᵉ `sj` for four words, and Cᵉ `ekaṃ saṅkhittaṃ` on the second."""
+    from foureditions.alignment import collate as c
+    base = 'sahajāte ekaṃ avigate ekaṃ'.split()
+    out = c._join_apart({
+        'Ee': [c.Variant(4, ' '.join(base), {'Ee': 'sj'}, {})],
+        'Ce': [c.Variant(2, 'ekaṃ', {'Ce': 'ekaṃ saṅkhittaṃ'}, {}, complete=('Ce',))]}, base, {})
+    assert [(v.position, v.base, v.readings) for v in out] == [
+        (4, ' '.join(base), {'Ee': 'sj', 'Ce': 'sahajāte ekaṃ saṅkhittaṃ avigate ekaṃ'})]
+
+
 def test_two_witnesses_in_full_on_one_lemma_make_one_note():
     """AN 9.29, Sᵉ and Kᵉ: with two notes on one word the XML keeps only one of them."""
     from foureditions.alignment import collate as c

@@ -1054,11 +1054,34 @@ def test_ee_validator_locates_a_reading_between_its_neighbours():
     assert V.locate(page, c('samayaṃ bhagavā'), c('sāvatthiyaṃ'), c('vasati jetavane')) == []
 
 
-def test_ee_validator_scope_leaves_out_yamaka_cullaniddesa_and_patthana_without_page():
+def test_ee_validator_scope_leaves_out_yamaka_cullaniddesa_and_patthana():
     from foureditions.verification import ee_validators as V
     assert V.out_of_scope('Yam I.1', ' n="1"') and V.out_of_scope('Nidd II 5', ' n="1"')
-    assert V.out_of_scope('Paṭṭh V.1', ' n="1"') and not V.out_of_scope('Paṭṭh I.1', ' Ee="1.2"')
-    assert not V.out_of_scope('SN 12.38', ' n="1"')
+    # all the Paṭṭhāna, whatever the note says: with `Ee="absent"` it was let in (2026-12-21)
+    for a in (' n="1"', ' Ee="absent"', ' Ee="1.2"'):
+        assert V.out_of_scope('Paṭṭh V.1', a) and V.out_of_scope('Paṭṭh I.3', a)
+    assert not V.out_of_scope('SN 12.38', ' n="1"') and not V.out_of_scope('Nidd I 1', ' n="1"')
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+def test_the_engine_reads_no_pts_text_where_ee_is_out_of_scope():
+    """`docs/rules.md`, «Where Eᵉ is out of scope». Eᵉ entered in Yam I.4, Paṭṭh I.1, I.2 and
+    III.1, and once in Paṭṭh I.3 with some 10,000 false omissions (2026-12-21)."""
+    from foureditions.alignment import collate
+    units = collate._units()
+    out = [i for i, u in enumerate(units) if u['id'].split()[0] in ('Yam', 'Paṭṭh')
+           or u['id'].startswith('Nidd II ')]
+    if not out:
+        pytest.skip('needs the whole units table')
+    assert all(collate.ee_out_of_scope(units[i]['id']) for i in out)
+    assert sum(collate.ee_out_of_scope(u['id']) for u in units) == len(out)
+    by_id = {u['id']: i for i, u in enumerate(units)}
+    for unit in ('Yam I.1', 'Yam I.4', 'Paṭṭh I.1', 'Paṭṭh I.2', 'Nidd II 5', 'Nidd II 23'):
+        sheets = {}
+        got = collate.texts(units, by_id[unit], {}, sheets=sheets)
+        assert got.get('vri') and 'pts' not in got and 'pts' not in sheets, unit
+    assert collate.texts(units, by_id['Nidd I 1'], {}).get('pts')
 
 
 def test_card_carries_the_form_of_spelling_vowel_and_title():

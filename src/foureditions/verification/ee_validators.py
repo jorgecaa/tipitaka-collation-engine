@@ -65,11 +65,13 @@ _UNIT = re.compile(r'<note type="collation-unit"[^>]*unit="([^"]+)"'
                    r'|<note type="collation"([^>]*)>(.*?)</note>', re.S)
 
 
-def out_of_scope(unit: str, attributes: str) -> bool:
-    """The books left out of every Eᵉ measurement (Jorge, 2026-12-07): the Yamaka, the Cūḷaniddesa,
-    and the Paṭṭhāna where the note has no PTS page."""
-    col = unit.split()[0] if unit else ''
-    return col == 'Yam' or unit.startswith('Nidd II') or (col == 'Paṭṭh' and ' Ee="' not in attributes)
+def out_of_scope(unit: str, attributes: str = '') -> bool:
+    """The works left out of every Eᵉ measurement (Jorge, 2026-12-07): all the Yamaka, all the
+    Paṭṭhāna and all the Cūḷaniddesa (`collate.EE_OUT_OF_SCOPE`; `docs/rules.md`, «Where Eᵉ is
+    out of scope»). `attributes` is not read: the test was once that the note had no `Ee`, and
+    it let the whole Paṭṭhāna in when the notes began to carry `Ee="absent"`."""
+    from foureditions.alignment.collate import ee_out_of_scope
+    return ee_out_of_scope(unit or '')
 
 
 def _attribute(attributes: str, name: str) -> str:
