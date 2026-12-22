@@ -239,7 +239,8 @@ def test_the_edition_s_own_title_place_and_closing_stay(uid, e, first, last):
 
 @pytest.mark.parametrize('uid, e, first, last', [
     ('SN 12.41', 'pts', 'pañcaverabhayā sāvatthiyaṃ', None),           # not «pañcamo», the vagga's
-    ('Tha-ap 103', 'bjt', 'bhikkhādāyīvaggo', None),                    # nor the colophon before it
+    # nor the colophon before it, nor the vagga's title, which the VRI does not print (phase 3b)
+    ('Tha-ap 103', 'bjt', 'bhikkhādāyakattherāpadānaṃ', None),
     ('AN 5.95', 'bjt', None, 'akuppaṃ paṭivijjhatīti'),                 # nor «dutiyaakuppasuttaṃ»
     ('SN 27.10', 'bjt', None, 'kilesa saṃyuttaṃ niṭṭhitaṃ'),
     ('Vin VI.103', 'bjt', None, 'adhikaraṇañceva kiccañca'),

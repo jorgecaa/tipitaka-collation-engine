@@ -4554,6 +4554,33 @@ def bounded(base_txt: str, t: str, e: str, report: dict = None, uid: str = None)
     return Text(test[s:f])
 
 
+#: **The edges looked at again** (`alignment.bounds_settle`; Jorge, 2026-12-22: «si», to the
+#: corrections of the review of the notes that change, research/precision/
+#: auto_bounds_revision_filologica.md): the unit from its own title to the next one where the
+#: edition heads every sutta, nothing of the unit before ahead of the text, nothing after the
+#: unit's own «samattaṃ» in the Apadāna. `False`: the edges as `bounded` and the titles leave them.
+AUTO_BOUNDS_SETTLE = True
+
+
+def _settled(base_txt: str, t: str, trimmed: str, siglum: str, uid: str, report: dict = None) -> str:
+    """`trimmed`, a stretch of the window `t`, with its edges after `bounds_settle.settle`."""
+    from foureditions.alignment import bounds_settle as _settle
+    test, kept = t.split(), trimmed.split()
+    if not kept or not uid:
+        return trimmed
+    s = next((i for i in range(len(test) - len(kept) + 1)
+              if test[i] is kept[0] and test[i + len(kept) - 1] is kept[-1]), None)
+    if s is None:                       # not a stretch of the window: nothing to look at
+        return trimmed
+    a, z, said = _settle.settle(base_txt.split(), test, s, s + len(kept), siglum, uid,
+                                lambda k: _neighbour_words(uid, k))
+    if report is not None:
+        for rule in said:
+            key = f'límites automáticos|{siglum}|repaso|{rule}'
+            report[key] = report.get(key, 0) + 1
+    return Text(test[a:z]) if said else trimmed
+
+
 def _opens_next(word, siglum: str, after) -> bool:
     """Whether the edition prints `word` as the title of the next unit (`after`, its base words):
     what follows is that unit's, whatever it repeats (SN 24.10, Cᵉ)."""
@@ -5941,6 +5968,9 @@ def variantes(txt: dict, report: dict = None,
                     if _title_takes_own(base_txt, trimmed, titled, SIGLUM[e], uid, report):
                         titled = trimmed
                 trimmed = titled
+            if AUTO_BOUNDS and AUTO_BOUNDS_SETTLE and e in AUTO_BOUNDS_FOR:
+                trimmed = _settled(base_txt, t, trimmed, SIGLUM[e],
+                                   (sheets or {}).get(UNIT_ID), report)
         sobra = len(t.split()) - len(trimmed.split())
         if sobra:
             report['palabras de ventana recortadas'] = \

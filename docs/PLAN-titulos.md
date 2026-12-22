@@ -93,6 +93,8 @@ Snp, Thag, Thig y Vin, extendida a todos los libros.
   diferentes, prácticas editoriales diferentes y nombres válidamente diferentes»).
   La excepción vale solo ante la falta de título: dos títulos con nombres distintos
   («Nimokkho» en Eᵉ, «Nimokkhasuttaṃ» en Bᵉ) se anotan como lectura (Jorge, 2026-12-12).
+  **Sustituida en parte (Jorge, 2026-12-22):** lo que solo difiere en títulos o cierres se aparta, no se
+  publica como variante (`HEADINGS_NOT_VARIANTS`; `PLAN-localizacion.md`, fase 3b).
 - **D2.** Mᵉ: sus rótulos vuelven al cotejo, marcados (revierte `HEADINGS_IN = False`).
 - **D3.** Los colofones («…niṭṭhitaṃ tatiyaṃ») son otra categoría, distinta de título y de
   cuerpo: cada lector los marca aparte. El cierre de la PTS («…suttam catutthaṃ.») es colofón.

@@ -2634,6 +2634,23 @@ def aparato(uid: str, review: bool = None) -> dict:
                 quedan_ = [s_ for s_ in vivas if s_ not in pe and s_ not in fuera_]
                 if fuera_:
                     capa_[site_] = (part(quedan_), quedan_, fuera_)
+            if HEADINGS_NOT_VARIANTS and nk:
+                # …and what each claim needs of the lemma to differ in headings alone, with the
+                # texts of what would stay: which words are the VRI's headings is known there
+                need_ = {s_: x for s_ in vivas if s_ not in pe
+                         and (x := heading_need(nk, s_, v.readings[s_], v.base)) is not None}
+                if need_:
+                    n_ = len(v.base.split())
+                    texts_ = {}
+                    for site_ in (None, 'title', 'colophon'):
+                        off_ = set((capa_.get(site_) or (None, None, {}))[2])
+                        for a_ in {i for i, _ in need_.values()} | {0}:
+                            for z_ in {j for _, j in need_.values()} | {n_}:
+                                stay_ = tuple(s_ for s_ in vivas if s_ not in pe and s_ not in off_
+                                              and not (s_ in need_ and need_[s_][0] <= a_ and need_[s_][1] >= z_))
+                                if stay_ not in texts_:
+                                    texts_[stay_] = part(list(stay_))
+                    capa_['heading'] = (need_, texts_)
             titulo_capa[key] = capa_ or None
         for s in v.readings:
             if (key, s) in sin_siglas:
@@ -3348,6 +3365,20 @@ TITLE_ON_COLOPHON = 'título de la edición sobre un colofón'
 #: the ends of the reasons `title_claim` gives: what they set aside is not published by
 #: `unknown` either (the edition has no title or colophon of its own there)
 LAYOUT_REASONS = ('cuerpo de texto', 'colofón', TITLE_ON_COLOPHON, NO_TITLE_PRINTED)
+#: **Titles, labels and closings are not variants** (Jorge, 2026-12-22: «si», to «no publicar como
+#: variante los títulos, rótulos y fórmulas de cierre», after the review of 704 places in
+#: research/precision/auto_bounds_revision_filologica.md): what an edition names, heads or closes
+#: a unit with is its own practice. A claim is set aside when, the headings of both sides taken
+#: away (the VRI's titles, colophons and closing ordinals; the edition's by its layout), what is
+#: left reads the same: «kāṇamātusikkhāpadaṃ» against «pācittiya», «paṭhamaṃ» against «samattaṃ»,
+#: a title one of the two does not print. A claim with a difference in the text besides stays
+#: whole. What is set aside keeps its place in the note, marked, with the form the edition prints
+#: (`unknown`: `heading`, `absent-heading`). It replaces, for what is published as a variant, the
+#: second half of D1 («dos títulos con nombres distintos se anotan como lectura», 2026-12-12) and
+#: `TITLES_AS_READINGS` on titles. `False`: as before.
+HEADINGS_NOT_VARIANTS = True
+#: the end of the reason given (not in `LAYOUT_REASONS`: the card says `heading`)
+HEADING_ONLY = 'solo difieren los títulos, rótulos o cierres'
 #: books whose sutta titles an edition does not print, by siglum (D4 measure, 2026-12-12): the
 #: PTS opens a sutta with its number alone (MN, AN), with number and reference (Iti), or with
 #: nothing (Ud), and closes it with a colophon at most (MN, Nidd I, Thag, Thig, Tha-ap, Thī-ap,
@@ -3425,6 +3456,76 @@ def title_claim(note: dict, s: str, t: dict, book: str, lemma: str = None,
             return f'{TITULO}: {TITLE_ON_COLOPHON}'
         return None
     return f'{TITULO}: {"colofón" if kind == "colophon" else "cuerpo de texto"}'
+
+
+#: the endings of the words that name, number or close a text, for a reading whose place on the
+#: sheet is not known («paṃsukūlasaññakattherassāpadānaṃ samattaṃ», Tha-ap 483, Eᵉ)
+_NAMING = re.compile(r'(?:sutt(?:aṃ|a|āni)|vagg[oa]|jātaka(?:ṃ|)|sikkhāpada(?:ṃ|)|[aā]padān(?:aṃ|a)|vimān(?:aṃ|a)|'
+                     r'(?:kath|gāth)ā|vatthu|bhāṇavār(?:o|aṃ)|samatt(?:aṃ|o|ā)|niṭṭhit(?:aṃ|o|ā))$')
+
+
+def _names(word: str) -> bool:
+    """Whether a word, by its ending or for being an ordinal, names, numbers or closes a text."""
+    w = letters([word])[0].replace('ṁ', 'ṃ')
+    return w in _LOOSE_ORDINAL or bool(_NAMING.search(w))
+
+
+def _heading_words(note: dict, s: str, words: list) -> list:
+    """Per word of the reading of `s`, whether the edition lays it out as a title or a colophon;
+    by the word itself (`_names`) where its address or its sheet is not known word by word. That
+    is no risk for the text: the lemma's words it stands for must be headings of the VRI's."""
+    d = (note.get('direcciones') or {}).get(s)
+    none = [_names(w) for w in words]
+    for i in range(len(words) - 2, -1, -1):
+        # «sakacittaniyattherassa apadānaṃ samattaṃ» (Tha-ap 63, Sᵉ, Kᵉ)
+        none[i] = none[i] or none[i + 1] and bool(re.search(r'ther(?:assa|iyā)$', letters([words[i]])[0]))
+    if not (d and d.get('start') and d.get('end')):
+        return none
+    from foureditions.sources import layout_kinds
+    (r1, o1), (r2, o2) = tuple(d['start']), tuple(d['end'])
+    got = []
+    try:
+        for ref, a, b in ([(r1, o1, o2)] if r1 == r2 else [(r1, o1, None), (r2, 1, o2)]):
+            ks = layout_kinds.kinds(sigla(s), ref)
+            if ks is None or not 1 <= a <= (b or len(ks)) <= len(ks):
+                return none
+            got += ks[a - 1:b]
+    except Exception:              # an unreadable sheet: nothing is known of its words
+        return none
+    if len(set(got)) == 1:
+        return [got[0] in ('title', 'colophon')] * len(words)
+    return [k in ('title', 'colophon') for k in got] if len(got) == len(words) else none
+
+
+def heading_need(note: dict, s: str, reading: str, lemma: str):
+    """`(i, j)`: the claim of `s` differs from the lemma only in headings if the lemma's words
+    outside `i:j` are headings of the VRI; None when it differs in the text too. An omission or a
+    reading that is all heading needs the whole lemma to be one: `(n, n)`."""
+    # letter by letter, but for the closing nasal: a spelling of the text's («…parāyaṇoti
+    # dutiyaṃ», «…parāyanoti dutiyaṃ», SN 48.2) is no difference of headings
+    form = lambda ws: ''.join(re.sub(r'm$', 'ṃ', w.replace('ṁ', 'ṃ')) for w in letters(ws))
+    base, words = lemma.split(), (reading or '').split()
+    rest = [w for w, h in zip(words, _heading_words(note, s, words)) if not h]
+    if not form(rest):
+        return len(base), len(base)
+    want = form(rest)
+    for size in range(len(base), 0, -1):
+        for i in range(0, len(base) - size + 1):
+            if form(base[i:i + size]) == want:
+                # the same words with no heading on either side: another rule's difference
+                return None if size == len(base) and len(rest) == len(words) else (i, i + size)
+    return None
+
+
+def _claimed(texts: dict) -> tuple:
+    """Every witness of the texts composed for `heading_need`, in their order: the longest."""
+    return max(texts, key=len, default=())
+
+
+def heading_claims(needs: dict, flags: list) -> list:
+    """The witnesses of `needs` (`heading_need`) whose lemma words outside theirs are all headings
+    (`flags`, one per word of the lemma)."""
+    return [s for s, (i, j) in needs.items() if all(flags[:i]) and all(flags[j:])]
 
 
 def set_aside_editions(note: dict) -> list:
@@ -5228,6 +5329,30 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     # was left before its rows were written: ~15,000 claims with no row)
                     report.setdefault('apartadas', []).extend(_rows_of(note, k))
                     continue
+            need = ((ap.get('titulo_capa') or {}).get(note['_k']) or {}).get('heading') \
+                if HEADINGS_NOT_VARIANTS and not enters_g else None
+            if need:
+                n_ = len(note['lema'].split())
+                at_ = [mapa.get(x) for x in range(note['posicion'] - n_, note['posicion'])]
+                heads_ = [x is not None and _in_title(raw, flow[x][2]) for x in at_]
+                if at_ and at_[-1] is not None and closing_ordinal(raw, flow[at_[-1]][2], note['lema'].split()[-1]):
+                    heads_[-1] = True
+                gone_ = [s_ for s_ in heading_claims(need[0], heads_) if s_ in note['testigos']]
+                if gone_:
+                    stay_ = tuple(s_ for s_ in _claimed(need[1]) if s_ in note['testigos'] and s_ not in gone_)
+                    if stay_ in need[1]:
+                        rest = need[1][stay_]
+                        note = {**note,
+                                'testigos': {s_: t_ for s_, t_ in note['testigos'].items() if s_ not in gone_},
+                                'apartan': {**(note.get('apartan') or {}),
+                                            **{s_: {'que': note['testigos'][s_], 'por': f'{TITULO}: {HEADING_ONLY}'}
+                                               for s_ in gone_}}}
+                        parte_de_que = parte_de_que or (PART_TITLE if all(heads_) else '')
+                        report.setdefault('titulos', {})[f'títulos|apartada: {HEADING_ONLY}'] = \
+                            report.setdefault('titulos', {}).get(f'títulos|apartada: {HEADING_ONLY}', 0) + len(gone_)
+                    else:
+                        report['títulos|sin texto compuesto para lo que queda'] = \
+                            report.get('títulos|sin texto compuesto para lo que queda', 0) + 1
             # reviewer contradictions for this note, including original locations
             class_rows = _rows_of(note, k)
             report.setdefault('apartadas', []).extend(class_rows)

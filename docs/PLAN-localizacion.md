@@ -2,7 +2,7 @@
 
 Estado: fases 0, 1 y 2 hechas, con los interruptores apagados; fase 3 corregida y medida en todo el
 corpus: cumple el criterio de los bordes y, en lo leído, el de texto propio; alineador encendido en el
-código (Jorge, 2026-12-22), sin regenerar; notas de la muestra pendientes de su revisión; 4–6 en diseño. Origen: auditoría de la localización del mismo día.
+código (Jorge, 2026-12-22), sin regenerar; notas de la muestra revisadas y corregidas (fase 3b); 4–6 en diseño. Origen: auditoría de la localización del mismo día.
 Pedido de Jorge: «Crea un plan para implementar las 10 sugerencias».
 
 ## Objetivo
@@ -408,6 +408,65 @@ es 10 %. En el grupo de 60 unidades que menos tarda es un 17 %.
 
 **Pruebas:** 10 nuevas en `tests/test_bounds.py`. Suite completa, apagado y encendido: 656 pasan, 6 se omiten, 1
 falla como se espera y 2 fallan, las mismas que en `a3085997`.
+
+## Fase 3b: correcciones de la revisión filológica (2026-12-22)
+
+Aprobado por Jorge («si») tras la revisión de los 704 lugares
+(`research/precision/auto_bounds_revision_filologica.md`): recuperar el texto propio perdido; quitar los
+títulos y colofones vecinos; no publicar como variante títulos, rótulos ni fórmulas de cierre. Sin
+regenerar el XML.
+
+**Rectificación.** La revisión y las medidas anteriores contaban las notas antes de montar el XML. El
+montaje ya apartaba parte de ellas, así que sus cifras no son las de lo publicado. Aquí se cuenta
+lo publicado: `make_file` en una carpeta temporal.
+
+**1 y 2. Los bordes** (`alignment/bounds_settle.py`, interruptor `collate.AUTO_BOUNDS_SETTLE`):
+- donde la edición titula cada sutta (SN en Eᵉ; SN y AN en Cᵉ), la unidad va de su título al siguiente;
+- delante del texto no queda el final, el nombre ni el colofón de la unidad anterior;
+- en los Apadāna, nada sigue al «samattaṃ» propio;
+- frenos: no se mueve si se pierden demasiadas palabras de la base, ni si se va la última palabra que solo
+  tiene esa unidad (SN 56.89, SN 29.8).
+
+Cambian 1.430 textos de 12.123, sin errores.
+
+| Borde a ±3 palabras (6.256 unidades) | Apagado | Antes de 3b | Ahora |
+|---|---|---|---|
+| Comienzo de Eᵉ | 21,3 % | 86,1 % | 91,5 % |
+| Comienzo de Cᵉ | 35,2 % | 87,0 % | 92,0 % |
+| Final de Eᵉ | 36,3 % | 81,6 % | 83,7 % |
+| Final de Cᵉ | 59,9 % | 83,7 % | 87,4 % |
+
+Bordes con más de 10 palabras de sobra: comienzo, Eᵉ 658 → 364 y Cᵉ 451 → 204; final, Eᵉ 605 → 471 y
+Cᵉ 521 → 286. Textos con tres o más parejas perdidas: Eᵉ 16 → 41, Cᵉ 10 → 28. Los leídos son suttas abreviados
+cuyas palabras de más eran del vecino; no se han leído todos. Pérdida propia vista: SN 35.35, Cᵉ (14 palabras
+del índice de títulos final).
+
+**3. Los títulos** (`collated.HEADINGS_NOT_VARIANTS`): una lectura se aparta cuando, quitados los títulos y
+cierres de los dos lados, el resto es igual letra por letra. Sigue en la nota como apartada por criterio
+(`set-aside="heading"`), con la forma que imprime la edición. Si además difiere el texto, queda entera.
+Vale para todas las ediciones. Sustituye en parte a D1 de `PLAN-titulos.md` y a `TITLES_AS_READINGS`.
+
+**Resultado en lo publicado** (292 unidades con cambios, de las 618 de la muestra):
+
+| Veredicto de la revisión (notas nuevas) | Publicadas antes de 3b | Publicadas ahora |
+|---|---|---|
+| Variante real | 53 | 53 |
+| Convención | 373 | 209 |
+| Nota falsa | 75 | 38 |
+| Sin decidir | 14 | 14 |
+
+- La regla de los títulos aparta además 674 lecturas que hoy se publican en esas unidades: Ms 215, Sᵉ 139,
+  Kᵉ 120, Cᵉ 113, Eᵉ 87.
+- De las 209 de convención, 76 llevan un título o cierre junto a otra diferencia, casi siempre la fórmula
+  de lugar («sāvatthinidānaṃ» frente a «sāvatthiyaṃ»).
+- Las 38 falsas están en seis unidades: Vin VIII.13 (10), SN 35.34 (9), Vin VI.45 (4), SN 55.19 (3) y SN 34.15
+  (2, en Eᵉ y Cᵉ), y AN 9.26, Cᵉ (10). En AN 9.26 el fallo es del emparejamiento, no del corte.
+- 148 notas publicadas son nuevas respecto a la revisión, en 43 unidades: no se han revisado.
+
+**Pruebas:** 19 nuevas (`tests/test_bounds_settle.py`, `tests/test_layout_kinds.py`) y una expectativa cambiada
+(Tha-ap 103, Cᵉ: ya no conserva el título del vagga). Suite completa: 674 pasan, 6 se omiten, 1 falla como se
+espera y 3 fallan. Dos son las de siempre; la tercera pide el módulo compilado, atrasado desde `a5b535da`.
+Tiempo de cotejo: no medido.
 
 ## Fase 4: cortes de bloque (sugerencia 7)
 

@@ -145,3 +145,46 @@ def test_a_rule_heading_of_the_pts_suttavibhanga_is_a_title():
     assert got['                          PĀCITTIYA, VIII.'] == TITLE
     assert got[' PĀCITTIYA, IX.'] == TITLE
     assert got['vā chaḍḍāpeyya vā, pācittiyan ti. ║1║'] != TITLE
+
+
+def test_a_claim_that_differs_only_in_headings_is_not_a_variant(monkeypatch):
+    """`HEADINGS_NOT_VARIANTS` (Jorge, 2026-12-22): the headings of both sides taken away, what is
+    left reads the same."""
+    from foureditions.apparatus import collated as cd, unknown as un
+    laid = {'Ee': [], 'Ce': []}
+    monkeypatch.setattr(cd, '_heading_words', lambda note, s, words: laid[s][:len(words)])
+    # «kāṇamātusikkhāpadaṃ» against the PTS's «pācittiya», a title
+    laid['Ee'] = [True]
+    assert cd.heading_need({}, 'Ee', 'pācittiya', 'kāṇamātusikkhāpadaṃ') == (1, 1)
+    # the same word as text of the edition's is a reading
+    laid['Ee'] = [False]
+    assert cd.heading_need({}, 'Ee', 'pācittiya', 'kāṇamātusikkhāpadaṃ') is None
+    # an omission needs the whole lemma to be a heading
+    assert cd.heading_need({}, 'Ee', '', 'vihārasuttaṃ evaṃ') == (2, 2)
+    # a title before the same text, and before another text
+    laid['Ce'] = [True, False, False]
+    assert cd.heading_need({}, 'Ce', 'x evaṃ me', 'vihārasuttaṃ evaṃ me') == (1, 3)
+    assert cd.heading_need({}, 'Ce', 'x evaṃ te', 'vihārasuttaṃ evaṃ me') is None
+    # the lemma's words outside those must all be headings of the VRI's
+    needs = {'Ee': (1, 1), 'Ce': (1, 3)}
+    assert cd.heading_claims(needs, [True, False, False]) == ['Ce']
+    assert cd.heading_claims(needs, [False, False, False]) == []
+    assert cd.heading_claims({'Ee': (1, 1)}, [True]) == ['Ee']
+    # what it sets aside keeps the form the edition prints
+    reason = f'{cd.TITULO}: {cd.HEADING_ONLY}'
+    assert un.cause_of(reason, 'lectura') == 'heading' and 'heading' in un.FORM_CAUSES
+    assert un.cause_of(reason, 'silencio') == 'absent-heading'
+
+
+def test_a_title_whose_place_is_not_known_is_known_by_its_words():
+    from foureditions.apparatus import collated as cd
+    # Tha-ap 483, Sᵉ; Ja 59, Kᵉ; Tha-ap 63, Sᵉ: no address for the reading
+    assert cd.heading_need({}, 'Se', 'paṃsukūlasaññakattherassāpadānaṃ samattaṃ',
+                           'paṃsukūlasaññakattherassāpadānaṃ paṭhamaṃ') == (2, 2)
+    assert cd.heading_need({}, 'Ke', 'bherivādajātakaṃ navamaṃ', 'bherivādakajātakaṃ navamaṃ') == (2, 2)
+    assert cd.heading_need({}, 'Se', 'gāthāyo abhāsitthāti sakacittaniyattherassa apadānaṃ samattaṃ',
+                           'gāthāyo abhāsitthāti sakacintaniyattherassāpadānaṃ paṭhamaṃ') == (0, 2)
+    # a spelling of the text's beside a title is not a difference of titles (SN 48.2, Snp 2.2)
+    assert cd.heading_need({}, 'Se', 'sambodhiparāyanoti dutiyaṃ', 'sambodhiparāyaṇoti dutiyaṃ') is None
+    # text of the edition's is not one
+    assert cd.heading_need({}, 'Se', 'dukkhaṃ', 'aniccaṃ') is None
