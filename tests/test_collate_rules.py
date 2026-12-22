@@ -130,3 +130,164 @@ def test_a_vowel_the_junction_cannot_leave_does_not_join(join, base, witness):
 ])
 def test_a_vowel_the_junction_leaves_joins_as_before(join, base, witness):
     assert join(base, witness) == base
+
+
+# ------------------------------------------- each edition collated apart (2026-12-21)
+def _notes(base: str, **witnesses) -> list:
+    from foureditions.alignment import collate as c
+    texts = {e: BEFORE + t + AFTER for e, t in witnesses.items()}
+    return [(v.base, v.readings) for v in c.variantes({'vri': BEFORE + base + AFTER, **texts}, {})]
+
+
+def _apart(entries: dict, base: str) -> list:
+    """`_join_apart` over `siglum → [(first, last, reading)]` on the words of `base`."""
+    from foureditions.alignment import collate as c
+    words = base.split()
+    parts = {t: [c.Variant(b, ' '.join(words[a - 1:b]), {t: x}, {}) for a, b, x in es]
+             for t, es in entries.items()}
+    return [(v.position, v.base, v.readings) for v in c._join_apart(parts, words, {})]
+
+
+def test_an_edition_reads_the_same_whether_or_not_others_are_collated():
+    """What is said of an edition does not depend on which others are there."""
+    base = 'yo so sāriputta bhikkhu satthari sagāravo dhammepi so sagāravo'
+    se = 'yo so sārīputta satthari sagāravo dhammepi so sagāravo'
+    ce = 'yo kho so sāriputta satthari dhammepi so agāravo'
+    alone = _notes(base, se=se)
+    both = _notes(base, se=se, bjt=ce)
+    assert [(b, r['Se']) for b, r in both if 'Se' in r] == [(b, r['Se']) for b, r in alone]
+
+
+def test_an_omission_inside_a_substitution_is_told():
+    """AN 7.70, Sᵉ: `sārīputta` for `sāriputta bhikkhu`."""
+    assert _notes('yo so sāriputta bhikkhu satthari', se='yo so sārīputta satthari') == \
+        [('sāriputta', {'Se': 'sārīputta'}), ('bhikkhu', {'Se': ''})]
+
+
+@pytest.mark.parametrize('base, witness', [
+    ('tatiyaṃ jhānaṃ', 'tatiyajjhānaṃ'), ('jaḷogiṃ pātuṃ', 'jalogipātuṃ'),
+    ('satta sambodhigāmino', 'pattasambodhigāmino'), ('kathaṃ naṃ', 'kathantaṃ')])
+def test_two_words_in_one_are_not_an_omission(base, witness):
+    assert all('' not in r.values() for _, r in _notes(base, se=witness))
+
+
+def _rows(*rows) -> list:
+    from foureditions.alignment import collate as c
+    table = [[c.Text(b.split()) if b else '', c.Text(w.split()) if w else ''] for b, w in rows]
+    c._free_omissions(table, 0, ['Be', 'Se'], {})
+    c._free_moved_words(table, 0, ['Be', 'Se'], {})
+    return [tuple(map(str, r)) for r in table]
+
+
+def test_a_row_is_split_at_the_words_the_witness_only_spells_otherwise():
+    assert _rows(('atthapaccatthike assāsetuṃ', 'atthappaccatthike')) == \
+        [('atthapaccatthike', 'atthappaccatthike'), ('assāsetuṃ', '')]
+    # Vin VIII.43, Eᵉ: the abbreviated formula does not take `kaṭhinake` with it
+    assert _rows(('samuṭṭhānehi samuṭṭhāti kathinake', 's s kaṭhinake')) == \
+        [('samuṭṭhānehi samuṭṭhāti', 's s'), ('kathinake', 'kaṭhinake')]
+    assert _rows(('kvacani katthaci', 'kvacini kismiñci')) == [('kvacani katthaci', 'kvacini kismiñci')]
+
+
+def test_no_reading_is_lost_when_the_split_would_misalign_it():
+    row = ('gacchati bhikkhu eko', 'gacchatī aññataro bhikkhunī eko')
+    assert ' '.join(w for _, w in _rows(row) if w) == row[1]
+    row = ('atha kho bhikkhu', 'athā bhikkhū ca bhikkhuniyo')
+    assert _rows(row) == [row]
+
+
+def test_a_word_divided_in_several_is_not_a_misaligned_reading():
+    """AN 8.54, Eᵉ."""
+    assert _notes('evamevaṃ byagghapajja', pts='evam eva kho byagghapajja') == \
+        [('evamevaṃ', {'Ee': 'evam eva kho'})]
+
+
+def test_a_note_keeps_only_the_words_that_differ():
+    from foureditions.alignment import collate as c
+    agree, quiet = {}, {p: {'Se': 'otro'} for p in (3, 4, 5)}
+    v = c.Variant(5, 'atthaṃ caratīti ca', {'Se': 'atthaṃ caratīti āghātaṃ ca'}, {},
+                  address={'Se': {'start': ('9:1', 7), 'end': ('9:1', 10), 'check': 'literal'}})
+    out = c._trim_apart(v, 'Se', agree, quiet)
+    assert (out.position, out.base, out.readings) == (4, 'caratīti', {'Se': 'caratīti āghātaṃ'})
+    assert out.address['Se'] == {'start': ('9:1', 8), 'end': ('9:1', 9), 'check': 'literal'}
+    assert sorted(agree) == [3, 5] and quiet[4] == {'Se': 'otro'} and not quiet[3]
+
+
+def test_a_word_cut_before_its_enclitic_is_paired_whole():
+    """AN 2.65-77, Eᵉ: four words for two were dropped as a misaligned reading."""
+    assert _rows(('gihisukhañca pabbajitasukhañca', 'gihīsukhañ ca pabbajjāsukhañ ca')) == \
+        [('gihisukhañca', 'gihīsukhañ ca'), ('pabbajitasukhañca', 'pabbajjāsukhañ ca')]
+    from foureditions.alignment import collate as c
+    # `param` is Eᵉ's `paraṃ`, a word of its own in the base
+    assert c._rejoined('param maraṇā'.split(), 'paraṃ maraṇā'.split()) == [['param'], ['maraṇā']]
+
+
+def test_two_witnesses_in_full_on_one_lemma_make_one_note():
+    """AN 9.29, Sᵉ and Kᵉ: with two notes on one word the XML keeps only one of them."""
+    from foureditions.alignment import collate as c
+    parts = {t: [c.Variant(2, 'caratīti', {t: 'caratīti āghātaṃ bandhati'}, {}, complete=(t,))]
+             for t in ('Se', 'Ke')}
+    out = c._join_apart(parts, 'anatthaṃ caratīti'.split(), {})
+    assert [(v.position, sorted(v.readings), sorted(v.complete)) for v in out] == \
+        [(2, ['Ke', 'Se'], ['Ke', 'Se'])]
+
+
+def test_a_long_foreign_reading_does_not_swallow_the_other_notes():
+    base = ' '.join(f'w{k}' for k in range(1, 21))
+    assert _apart({'Ee': [(1, 20, 'x y z')], 'Ce': [(9, 9, 'C')]}, base) == [
+        (8, ' '.join(base.split()[:8]), {'Ee': 'x y z'}), (9, 'w9', {'Ee': '', 'Ce': 'C'}),
+        (20, ' '.join(base.split()[9:]), {'Ee': ''})]
+
+
+def test_a_word_printed_further_on_is_a_reordering():
+    """SN 6.6, Sᵉ: `santikā` stands before the verb, not after `bhagavato`."""
+    rows = _rows(('bhagavato', 'bhagavato'), ('santikā', ''), ('arahato', 'arahato'),
+                 ('gaccheyyāsi', 'santikā gacchasi'))
+    assert rows[-2:] == [('', 'santikā'), ('gaccheyyāsi', 'gacchasi')]
+
+
+def test_an_abbreviated_word_is_not_told_as_an_omission():
+    """What `…pe…` covers inside a substitution stays an abbreviation."""
+    from foureditions.alignment import collate as c
+    base = 'taṃ kho panidaṃ pahātabbanti me bhikkhave pubbe ananussutesu dhammesu pahīnanti me'
+    witness = 'taṃ kho panidaṃ pahātabbanti me bhikkhave …pe… pahīṇanti me'
+    out = c.variantes({'vri': BEFORE + base + AFTER, 'se': BEFORE + witness + AFTER}, {})
+    assert all('Se' in v.abbreviate for v in out if v.readings.get('Se') == '')
+
+
+def test_a_long_omission_is_cut_at_the_lemma_of_another_edition():
+    assert _apart({'Ke': [(1, 5, '')], 'Se': [(3, 3, 'X')]}, 'a b c d e') == \
+        [(2, 'a b', {'Ke': ''}), (3, 'c', {'Ke': '', 'Se': 'X'}), (5, 'd e', {'Ke': ''})]
+
+
+def test_readings_that_overlap_go_in_one_note():
+    assert _apart({'Ke': [(1, 2, 'K')], 'Se': [(2, 3, 'S')], 'Ce': [(3, 3, '')]}, 'a b c') == \
+        [(3, 'a b c', {'Ke': 'K c', 'Se': 'a S', 'Ce': 'a b'})]
+
+
+def test_notes_never_share_a_word():
+    import random
+    rnd = random.Random(3)
+    words = [f'w{k}' for k in range(30)]
+    for _ in range(300):
+        entries = {}
+        for t in ('Se', 'Ke', 'Ee', 'Ce'):
+            k, es = 1, []
+            while k <= 30:
+                n = rnd.randint(1, 6)
+                if k + n - 1 <= 30 and rnd.random() < .4:
+                    es.append((k, k + n - 1, rnd.choice(['', 'x', 'y z'])))
+                k += n
+            entries[t] = es
+        out = _apart(entries, ' '.join(words))
+        taken = [p for pos, b, _ in out for p in range(pos - len(b.split()) + 1, pos + 1)]
+        assert len(taken) == len(set(taken))
+        for t, es in entries.items():           # each edition's text can be read back whole
+            expected, got, k, g = [], [], 1, 1
+            for a, b, x in es:
+                expected += words[k - 1:a - 1] + x.split()
+                k = b + 1
+            for pos, b, r in out:
+                if t in r:
+                    got += words[g - 1:pos - len(b.split())] + r[t].split()
+                    g = pos + 1
+            assert got + words[g - 1:] == expected + words[k - 1:]

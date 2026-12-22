@@ -38,6 +38,7 @@ _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.collat
 
 from .anchors import _increasing, anchors, _ngram_anchors, _walk, align
 import collections
+import bisect
 import dataclasses
 import difflib
 import functools
@@ -5336,6 +5337,159 @@ def _referred_ms_only(out: list, vs: list, txt: dict) -> list:
             for v in out]
 
 
+#: **Each edition is collated apart with the base** (2026-12-21), as the Mahāsaṅgīti already was.
+#: Aligned together, a word of one edition moved where the others' words fell, and an edition was
+#: said to omit words it prints: of 40 such omissions read one by one, 33 were false
+#: (`research/precision/omisiones-cotejo-conjunto-2026-12-21.md`). The witnesses are still
+#: PREPARED together (gate, joined divisions, abbreviation spans). `False`: one table for all.
+WITNESSES_APART = True
+
+
+def _trim_apart(v, t: str, agree: dict, quiet: dict):
+    """The note of witness `t` without the words its reading shares with the lemma at both ends
+    (`TRIM_LEMMA`'s rule, for one witness): there it reads the base, and `agree` says so. An
+    insertion keeps the word before it; a silence is left as it is."""
+    base, words = v.base.split(), v.readings[t].split()
+    front = back = 0
+    while front < min(len(base), len(words)) and base[front] == words[front]:
+        front += 1
+    while back < min(len(base), len(words)) - front and base[-1 - back] == words[-1 - back]:
+        back += 1
+    if front + back == len(base):                   # an insertion
+        front, back = (front - 1, back) if front else (front, back - 1)
+    if words and front + back == len(words):        # a silence the rows did not see: not told
+        front, back = (front - 1, back) if front else (front, back - 1)
+    if not words or front + back <= 0:
+        return v
+    first, last = v.position - len(base) + 1, v.position
+    where = (v.address or {}).get(t)
+    if where:
+        (r1, a), (r2, b) = where['start'], where['end']
+        where = {**where, 'start': (r1, a + front), 'end': (r2, b - back)} \
+            if r1 == r2 and b - a + 1 == len(words) else None
+    page = (v.page or {}).get(t)
+    for p in (*range(first, first + front), *range(last - back + 1, last + 1)):
+        (quiet.get(p) or {}).pop(t, None)
+        agree.setdefault(p, {})[t] = page
+    lemma, reading = base[front:len(base) - back], words[front:len(words) - back]
+    _OTHER_TEXT.pop((last, t), None)
+    _OTHER_TEXT[(last - back, t)] = (len(lemma), ' '.join(reading))
+    return dataclasses.replace(
+        v, position=last - back, base=' '.join(lemma), readings={t: ' '.join(reading)},
+        lectura={t: _measure(' '.join(lemma), ' '.join(reading))},
+        address={t: where} if where else None)
+
+
+#: A reading over more base words than these, with less than half of them its own in any
+#: spelling, does not widen the notes of the others: it stands on its first words, up to the next
+#: note, and the witness is silent on the rest (Vin VI.10: the Eᵉ text of another passage over
+#: 169 words made one note of them all). It is how the common table laid such text out.
+LONG_LEMMA = 10
+
+
+def _join_apart(parts: dict, base_words: list, report: dict) -> list:
+    """The notes of the witnesses collated apart (`siglum → variants`), as one list in which no
+    two notes share a word (Jorge, 2026-10-28: «notes should not overlap»).
+
+    - A silence is cut where another witness's lemma begins or ends: it says the same of each
+      piece, and a long omission does not swallow the others' readings.
+    - Readings whose lemmas share a word go into one note over the union of those lemmas, each
+      witness with all it has there: its own readings, its silences, and the base's words where
+      it has no note.
+    - A passage given `in full` hangs from one marked word and cannot be widened: it only joins
+      a note on that same lemma."""
+    entries, whole = [], []
+    for t, vs in parts.items():
+        for v in vs:
+            if t in v.readings:
+                entry = (v.position - len(v.base.split()) + 1, v.position, v, t)
+                (whole if t in v.complete else entries).append(entry)
+    for n, (a, b, v, t) in enumerate(list(entries)):
+        reading = v.readings[t].split()
+        if b - a < LONG_LEMMA or not reading \
+                or 2 * len(_spelled_pairs(base_words[a - 1:b], reading)) >= b - a + 1:
+            continue
+        edges = [c for x, y, o, u in entries if u != t and o.readings[u] and x <= b and a <= y
+                 for c in (x, y + 1) if a < c <= b]
+        if edges:
+            c = min(edges)
+            lemma = ' '.join(base_words[a - 1:c - 1])
+            entries[n] = (a, c - 1, dataclasses.replace(
+                v, position=c - 1, base=lemma, lectura={t: _measure(lemma, v.readings[t])}), t)
+            entries.append((c, b, dataclasses.replace(
+                v, base=' '.join(base_words[c - 1:b]), readings={t: ''}, lectura=None,
+                address=None), t))
+            report['lectura larga sobre notas de otros, a su principio'] = \
+                report.get('lectura larga sobre notas de otros, a su principio', 0) + 1
+    spans = []                              # the union of the readings' lemmas
+    for a, b in sorted((a, b) for a, b, v, t in entries if v.readings[t]):
+        if spans and a <= spans[-1][1]:
+            spans[-1][1] = max(b, spans[-1][1])
+        else:
+            spans.append([a, b])
+    cuts = set()                            # first word after each cut
+    for a, b in [(a, b) for a, b, v, t in entries if not v.readings[t]] \
+            + [(a, b) for a, b, _, _ in whole] + [tuple(x) for x in spans]:
+        cuts |= {a, b + 1}
+    cuts = sorted(cuts)
+    starts = [a for a, _ in spans]
+    groups = {}                             # (first, last) → siglum → [(first, last, variant)]
+    for a, b, v, t in entries:
+        pieces = [(a, b)]
+        if not v.readings[t]:
+            inner = cuts[bisect.bisect_right(cuts, a):bisect.bisect_right(cuts, b)]
+            pieces = list(zip([a] + inner, [c - 1 for c in inner] + [b]))
+        for x, y in pieces:
+            k = bisect.bisect_right(starts, x) - 1
+            key = tuple(spans[k]) if k >= 0 and x <= spans[k][1] else (x, y)
+            groups.setdefault(key, {}).setdefault(t, []).append((x, y, v))
+    out = []
+    for (a, b), by_witness in groups.items():
+        lemma = ' '.join(base_words[a - 1:b])
+        readings, measure, page, address, abbreviate, mark = {}, {}, {}, {}, [], []
+        for t, pieces in by_witness.items():
+            pieces.sort(key=lambda e: e[:2])
+            words, k = [], a
+            for x, y, v in pieces:
+                words += base_words[k - 1:x - 1]
+                words += v.readings[t].split()
+                k = y + 1
+            words += base_words[k - 1:b]
+            reading = ' '.join(words)
+            if reading == lemma:
+                continue
+            readings[t] = reading
+            only = pieces[0][2] if len(pieces) == 1 and pieces[0][:2] == (a, b) else None
+            measure[t] = ((only.lectura or {}).get(t) if only is not None else None) \
+                or _measure(lemma, reading)
+            if all(t in v.abbreviate for _, _, v in pieces) and not reading:
+                abbreviate.append(t)
+            # the mark stands before the FIRST word of the silence, not before each piece
+            x, _, v = pieces[0]
+            if t in v.mark and x == a == v.position - len(v.base.split()) + 1 and not reading:
+                mark.append(t)
+            for _, _, v in pieces:
+                if (v.page or {}).get(t):
+                    page.setdefault(t, v.page[t])
+            # an address only for a reading made of the witness's own words, in a row
+            printed = [(v.address or {}).get(t) for _, _, v in pieces if v.readings[t]]
+            covered = sum(y - x + 1 for x, y, _ in pieces) == b - a + 1
+            if printed and all(printed) and covered:
+                where = printed[0]
+                for nxt in printed[1:]:
+                    where = _contiguous(where, nxt)
+                if where:
+                    address[t] = where
+        if not readings:
+            continue
+        if len({e[:2] for es in by_witness.values() for e in es}) > 1:
+            report['notas que se pisaban, en una'] = report.get('notas que se pisaban, en una', 0) + 1
+        out.append(Variant(b, lemma, readings, measure, tuple(abbreviate), mark=tuple(mark),
+                           page=page or None, address=address or None))
+    out.sort(key=lambda v: (v.position, -len(v.base.split())))
+    return _junta_ms(out, [v for _, _, v, _ in whole]) if whole else out
+
+
 def _junta_ms(vs: list, ms_variants: list) -> list:
     """Place Ms readings in other witnesses' notes sharing base position
     and lemma, or in their own note. **One note per lemma**: composition
@@ -5350,6 +5504,7 @@ def _junta_ms(vs: list, ms_variants: list) -> list:
     for m in ms_variants:
         k = por.get((m.position, m.base))
         if k is None:
+            por[(m.position, m.base)] = len(out)    # two witnesses, one lemma: one note
             out.append(m)
             continue
         v = out[k]
@@ -5588,9 +5743,12 @@ def variantes(txt: dict, report: dict = None,
     # Whole collation costs quadratically; block collation nearly sums its
     # parts' costs. Anchor cuts occur where all four agree,
     # preventing split variants.
-    chunks = blocks(base_txt, prepared, aparte=aparte)
-    if len(chunks) > 1:
-        report['bloques cotejados'] = len(chunks)
+    # …one table per witness (`WITNESSES_APART`), or one for all.
+    apart = WITNESSES_APART and not aparte
+    tables = [(ts, blocks(base_txt, {s: prepared[s] for s in ts}, aparte=aparte))
+              for ts in ([(s,) for s in prepared] if apart else [tuple(prepared)])]
+    if max(len(chunks) for _, chunks in tables) > 1:
+        report['bloques cotejados'] = max(len(chunks) for _, chunks in tables)
     # Carry `topes` between blocks like `ultimo`: a span bounded in one block
     # must not return complete in the next,
     # where excess formerly accumulated.
@@ -5616,77 +5774,100 @@ def variantes(txt: dict, report: dict = None,
                                       (sheets or {}).get(WITHOUT_BRACES), t)
                 for s, t in prepared.items()
                 if _por_sigla[s] == 'pts' and not BRACES_ARE_READING}
-    out, shift, last, limits = [], 0, {}, {}
+    limits, parts = {}, {}
     if not aparte:                  # the Mahāsaṅgīti's pass adds to the unit's, does not clear it
         _OTHER_TEXT.clear()
     if FUSION_KEEPS_CELLS:
         _CF_CELL_TEXT.clear()
-    block_starts = set()     # CF: first base position of each block
     global _CE_UNIT
     _CE_UNIT = {'base': base_txt.split(), 'wit': {s: t.split() for s, t in prepared.items()},
                 'marks': {s: set(m) for s, m in todas_las_marcas.items()}} if MISALIGNED_EXEMPT else None
     leidas = {s: 0 for s in prepared}
-    for k, (base_segment, segs) in enumerate(chunks):
-        block_starts.add(shift)
-        if _CE_UNIT is not None:
-            _CE_UNIT['offset'] = dict(leidas)   # CE: witness words before this block
-        marks_t = {}
-        pages = {s: (l, leidas[s]) for s, l in pages_t.items() if l}
-        braces = {s: (l, leidas[s]) for s, l in braces_t.items() if any(l)}
-        for s, segment in segs.items():
-            n = len(segment.split())
-            marks_t[s] = [m - leidas[s] for m in todas_las_marcas.get(s, ())
-                           if leidas[s] < m <= leidas[s] + n]
-            leidas[s] += n
-            if isinstance(segment, _Uncollated):
-                # witness left uncollated in this span (`blocks`): report and
-                # skip its words to preserve subsequent positions
-                leidas[s] += segment.skipped
-                if segment.skipped:
-                    report.setdefault('testigo sin cotejar en un tramo', {})[s] = \
-                        report.get('testigo sin cotejar en un tramo', {}).get(s, 0) \
-                        + segment.skipped
-        # **Do not collate empty witnesses within a block** (2026-10-29): PTS Jātaka has only
-        # verses, while VRI Kuṇāla (Ja 536) contains intervening prose absent from that PTS.
-        # CollateX rejects empty witnesses. Make no claims about them there.
-        vacios = [s for s, segment in segs.items() if not segment.split()]
-        if vacios:
-            report['bloques sin el testigo'] = report.get('bloques sin el testigo', 0) + len(vacios)
-            segs = {s: segment for s, segment in segs.items() if segment.split()}
-            if not segs:
-                shift += len(base_segment.split())
-                continue
-        vs, last = _collate(base_segment, segs, report, tras, last, shift,
-                             primero=(k == 0), postrero=(k == len(chunks) - 1),
-                             tramos=spans, topes=limits, paradas=stops,
-                             marcas=marks, con_marcas=con_marcas,
-                             marcas_t=marks_t, paginas=pages, llaves=braces,
-                             sheet_words=sheet_words, agree=agree, quiet=quiet)
-        out.extend(vs)
-        shift += len(base_segment.split())
+    for ts, chunks in tables:
+        out, shift, last = [], 0, {}
+        block_starts = set()     # CF: first base position of each block
+        # a witness apart fills maps of its own: the repairs of `_coherence` read them, and must
+        # not find there what another edition has
+        agree_t, quiet_t = ({}, {}) if apart else (agree, quiet)
+        for k, (base_segment, segs) in enumerate(chunks):
+            block_starts.add(shift)
+            if _CE_UNIT is not None:
+                _CE_UNIT['offset'] = dict(leidas)   # CE: witness words before this block
+            marks_t = {}
+            pages = {s: (l, leidas[s]) for s, l in pages_t.items() if l}
+            braces = {s: (l, leidas[s]) for s, l in braces_t.items() if any(l)}
+            for s, segment in segs.items():
+                n = len(segment.split())
+                marks_t[s] = [m - leidas[s] for m in todas_las_marcas.get(s, ())
+                               if leidas[s] < m <= leidas[s] + n]
+                leidas[s] += n
+                if isinstance(segment, _Uncollated):
+                    # witness left uncollated in this span (`blocks`): report and
+                    # skip its words to preserve subsequent positions
+                    leidas[s] += segment.skipped
+                    if segment.skipped:
+                        report.setdefault('testigo sin cotejar en un tramo', {})[s] = \
+                            report.get('testigo sin cotejar en un tramo', {}).get(s, 0) \
+                            + segment.skipped
+            # **Do not collate empty witnesses within a block** (2026-10-29): PTS Jātaka has only
+            # verses, while VRI Kuṇāla (Ja 536) contains intervening prose absent from that PTS.
+            # CollateX rejects empty witnesses. Make no claims about them there.
+            vacios = [s for s, segment in segs.items() if not segment.split()]
+            if vacios:
+                report['bloques sin el testigo'] = report.get('bloques sin el testigo', 0) + len(vacios)
+                segs = {s: segment for s, segment in segs.items() if segment.split()}
+                if not segs:
+                    shift += len(base_segment.split())
+                    continue
+            vs, last = _collate(base_segment, segs, report, tras, last, shift,
+                                 primero=(k == 0), postrero=(k == len(chunks) - 1),
+                                 tramos=spans, topes=limits, paradas=stops,
+                                 marcas=marks, con_marcas=con_marcas,
+                                 marcas_t=marks_t, paginas=pages, llaves=braces,
+                                 sheet_words=sheet_words, agree=agree_t, quiet=quiet_t, free=apart)
+            out.extend(vs)
+            shift += len(base_segment.split())
 
-    # Transposition is not multiple substitutions. Prune and declare it like
-    # abbreviation: "Eᵉ reads *uttarāya* where base has *pacchimāya*"
-    # is false when an identical list is reordered.
-    # Rare —one three-entry span among 8,526 locations in 48 units—, but false
-    # in all three entries, justifying treatment.
-    for s, spans in transposed(out).items():
-        n = 0
-        for a, b in spans:
-            for k in range(a, b + 1):
-                if s not in out[k].readings:
-                    continue        # unrelated to permutation: leave unchanged and uncounted
-                l = dict(out[k].readings)
-                l.pop(s)
-                out[k] = dataclasses.replace(out[k], readings=l)
-                n += 1
-        report.setdefault('transpone', {})[s] = \
-            report.get('transpone', {}).get(s, 0) + n
-    out = _note_exceptions(out, base_txt.split(), (sheets or {}).get(UNIT_ID), report)
-    out = _coherence(out, report, agree, quiet, block_starts) if FUSION_KEEPS_CELLS else _coherence(out, report)
-    if TRUNCATED_OUT:
-        out = _withdraw_truncated(out, report)
-    out = [v for v in out if v.readings]
+        # Transposition is not multiple substitutions. Prune and declare it like
+        # abbreviation: "Eᵉ reads *uttarāya* where base has *pacchimāya*"
+        # is false when an identical list is reordered.
+        # Rare —one three-entry span among 8,526 locations in 48 units—, but false
+        # in all three entries, justifying treatment.
+        for s, moved in transposed(out).items():
+            n = 0
+            for a, b in moved:
+                for k in range(a, b + 1):
+                    if s not in out[k].readings:
+                        continue        # unrelated to permutation: leave unchanged and uncounted
+                    l = dict(out[k].readings)
+                    l.pop(s)
+                    out[k] = dataclasses.replace(out[k], readings=l)
+                    n += 1
+            report.setdefault('transpone', {})[s] = \
+                report.get('transpone', {}).get(s, 0) + n
+        parts[ts] = (out, agree_t, quiet_t, block_starts)
+    # once for all the witnesses, so that an exception is counted once; with the witnesses apart,
+    # once their notes are joined: only then does a note end where the exception names it
+    together = [v for p in parts.values() for v in p[0]]
+    if not apart:
+        together = _note_exceptions(together, base_txt.split(), (sheets or {}).get(UNIT_ID), report)
+    for ts, (vs, agree_t, quiet_t, block_starts) in parts.items():
+        out, together = together[:len(vs)], together[len(vs):]
+        out = _coherence(out, report, agree_t, quiet_t, block_starts) if FUSION_KEEPS_CELLS \
+            else _coherence(out, report)
+        if TRUNCATED_OUT:
+            out = _withdraw_truncated(out, report)
+        parts[ts] = [v for v in out if v.readings]
+        if apart:
+            parts[ts] = [_trim_apart(v, ts[0], agree_t, quiet_t) for v in parts[ts]]
+            for whole, own in ((agree, agree_t), (quiet, quiet_t)):
+                for p, by_witness in own.items():
+                    whole.setdefault(p, {}).update(by_witness)
+    out = _join_apart({ts[0]: vs for ts, vs in parts.items()}, base_txt.split(), report) \
+        if apart else parts[tuple(prepared)]
+    if apart:
+        out = [v for v in _note_exceptions(out, base_txt.split(), (sheets or {}).get(UNIT_ID),
+                                           report) if v.readings]
     if PTS_EXPLICIT_REPEAT and 'pts' in order and txt.get('pts') in _BORROWED:
         out = _mark_referred(out, base_txt.split(), txt['pts'], report)
     for e in LINE_VV_REFERRAL:         # the whole unit is referred: Petavatthu → Vimānavatthu
@@ -6800,6 +6981,186 @@ def _occurrence_by_context(rows: list, jb: int, j: int, k: int, b: int,
     return witness[end:], witness[max(0, end - SIDE_AT_SITE):end]
 
 
+#: **An omission shut inside a substitution** (2026-12-21): with one witness per table, CollateX
+#: gives «sāriputta bhikkhu → sārīputta» (AN 7.70, Sᵉ), and the note did not say that `bhikkhu`
+#: is missing. Where a word of the witness is a word of the base but for its spelling
+#: (`_spelling`), the two are paired and the base words left alone become a silence, which the
+#: marks, the abbreviation spans and `_split_order` then judge as any other. Only spelling: with
+#: words merely alike (similarity ≥ 0.75), 4 false omissions came back out of 40.
+FREE_OMISSIONS = True
+FREE_OMISSIONS_MAX = 250_000            # base words × witness words in one row
+
+
+def _spelling(word: str) -> str:
+    """The word without what the editions write in different ways: vowel length, retroflex dots,
+    nasals, `v`/`b`, single or double consonant. Only to pair words, never to call them equal."""
+    w = _skeleton(word).replace('v', 'b')
+    w = re.sub(r'm(?=[kgcjtdnylhs])', 'n', w)
+    w = re.sub(r'n(?=[pbm])', 'm', w)
+    return re.sub(r'(.)\1+', r'\1', w)
+
+
+def _spelled_pairs(base: list, witness: list) -> list:
+    """Longest series, in order, of (base word, witness word) with the same `_spelling`."""
+    m, n = len(base), len(witness)
+    x, y = [_spelling(w) for w in base], [_spelling(w) for w in witness]
+    best = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m - 1, -1, -1):
+        for j in range(n - 1, -1, -1):
+            best[i][j] = best[i + 1][j + 1] + 1 if x[i] == y[j] \
+                else max(best[i + 1][j], best[i][j + 1])
+    pairs, i, j = [], 0, 0
+    while i < m and j < n:
+        if x[i] == y[j]:
+            pairs.append((i, j))
+            i, j = i + 1, j + 1
+        elif best[i + 1][j] >= best[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return pairs
+
+
+def _rejoined(words: list, base: list) -> list:
+    """The witness's words as lists, where a word cut before an enclitic (`gihīsukhañ ca`, Eᵉ)
+    makes one item with it: if it ends in a consonant and both together spell a base word, or
+    always before `ca` when it ends in `ñ`, which ends no word."""
+    known, out, k = {_spelling(w) for w in base}, [], 0
+    while k < len(words):
+        w = words[k]
+        n = 1
+        if k + 1 < len(words) and w[-1:] in ('ñ', 'n', 'm', 'd', 't', 'r', 'v', 'y') \
+                and ((w[-1:] == 'ñ' and words[k + 1] == 'ca')
+                     or _spelling(w + words[k + 1]) in known):
+            n = 2
+        out.append(words[k:k + n])
+        k += n
+    return out
+
+
+def _spelled_parts(base: list, words: list, pairs: list) -> list:
+    """The row cut at every pair: each pair, and what stands between two pairs, is a part
+    `(base words, items of `_rejoined`)`. Witness words with no base words beside them stay with the
+    pair before them (the one after, at the start). Pairs of equal words run together."""
+    parts, i0, j0, ahead = [], 0, 0, []
+    for i, w in pairs + [(len(base), len(words))]:
+        gap, extra = base[i0:i], words[j0:w]
+        if gap:
+            parts.append((gap, extra))
+        elif extra and parts:
+            parts[-1] = (parts[-1][0], parts[-1][1] + extra)
+        elif extra:
+            ahead = extra
+        if i < len(base):
+            bs, ws = base[i:i + 1], ahead + words[w:w + 1]
+            ahead = []
+            if [[b] for b in bs] == ws and parts \
+                    and [[b] for b in parts[-1][0]] == parts[-1][1]:
+                parts[-1] = (parts[-1][0] + bs, parts[-1][1] + ws)
+            else:
+                parts.append((bs, ws))
+        i0, j0 = i + 1, w + 1
+    return parts
+
+
+def _omission_parts(base: list, words: list, pairs: list) -> list:
+    """The row cut only where the witness has nothing between two pairs: what stands before and
+    after each omission stays together."""
+    parts, a, k, i0, j0 = [], 0, 0, 0, 0           # `a`, `k`: start of the part being gathered
+    for i, w in pairs + [(len(base), len(words))]:
+        if i > i0 and w == j0:
+            if i0 > a or w > k:
+                parts.append((base[a:i0], words[k:w]))
+            parts.append((base[i0:i], []))
+            a, k = i, w
+        i0, j0 = i + 1, w + 1
+    if a < len(base) or k < len(words):
+        parts.append((base[a:], words[k:]))
+    return parts
+
+
+def _free_omissions(rows: list, jb: int, witnesses: list, report: dict) -> None:
+    """`FREE_OMISSIONS`: split, in a table of ONE witness, the rows where it has words of the
+    base in its own spelling (`_spelled_parts`). No word of the witness is lost or moved. A
+    split is refused when a part would have two words more than its base words and the row did
+    not (the rows' loop would drop that reading as misaligned): then only the omissions leave
+    the row (`_omission_parts`), or nothing does."""
+    if len(witnesses) != 2:
+        return
+    j = 1 - jb
+    out = []
+    for row in rows:
+        base, words = row[jb].split() if row[jb] else [], row[j].split() if row[j] else []
+        parts = []
+        if len(base) > 1 and words and row[jb] != row[j] \
+                and len(base) * len(words) <= FREE_OMISSIONS_MAX \
+                and _spelling(''.join(base)) != _spelling(''.join(words)):
+            items = _rejoined(words, base)
+            pairs = _spelled_pairs(base, [''.join(ws) for ws in items])
+            for cut in (_spelled_parts, _omission_parts) if pairs else ():
+                parts = [(bs, [w for ws in part for w in ws])
+                         for bs, part in cut(base, items, pairs)]
+                if len(words) - len(base) >= 2 or all(len(ws) - len(bs) < 2 for bs, ws in parts):
+                    break
+                parts = []
+        if len(parts) < 2 or not all(bs for bs, _ in parts):
+            out.append(row)
+            continue
+        freed = sum(not ws for _, ws in parts)
+        if freed:
+            report['omisión liberada de una sustitución'] = \
+                report.get('omisión liberada de una sustitución', 0) + freed
+        for bs, ws in parts:
+            new = ['', '']
+            new[jb], new[j] = Text(bs), Text(ws) if ws else ''
+            out.append(new)
+    rows[:] = out
+
+
+def _divided_lemma(base: str, words: list) -> bool:
+    """Is the reading one base word written in several, with at most one word more at an end
+    (`evam eva kho` for `evamevaṃ`, AN 8.54, Eᵉ)? Not a misaligned reading."""
+    if len(base.split()) != 1:
+        return False
+    lemma = _spelling(base)
+    return any(sequences.ratio(_spelling(''.join(ws)), lemma) >= _ORPHAN_FUSION_THRESHOLD
+               for ws in (words, words[:-1], words[1:]) if len(ws) > 1)
+
+
+def _free_moved_words(rows: list, jb: int, witnesses: list, report: dict) -> None:
+    """`FREE_OMISSIONS`: the words the witness is silent on and prints a few words away, stuck to
+    another reading, get a row of their own, where `_split_order` recognises them (SN 6.6: base
+    `bhagavato santikā … gaccheyyāsi`, Sᵉ `bhagavato … santikā gacchasi`). The very same words
+    only, at an end of a reading longer than its lemma, within `SPLIT_ORDER_WORDS`."""
+    if len(witnesses) != 2:
+        return
+    j = 1 - jb
+    for silent in [f for f in rows if f[jb] and not f[j]]:
+        lemma = silent[jb].split()
+        n, found = len(lemma), None
+        r = next(i for i, f in enumerate(rows) if f is silent)
+        for step in (1, -1):
+            x, away = r + step, 0
+            while 0 <= x < len(rows) and away <= SPLIT_ORDER_WORDS:
+                base, words = rows[x][jb].split() if rows[x][jb] else [], \
+                    rows[x][j].split() if rows[x][j] else []
+                if base and len(words) > max(len(base), n) and lemma[0] not in base:
+                    side = 'start' if words[:n] == lemma else 'end' if words[-n:] == lemma else None
+                    if side and (found is None or away < found[0]):
+                        found = (away, x, side, words)
+                away += max(len(base), len(words))
+                x += step
+        if found is None:
+            continue
+        _, x, side, words = found
+        alone = ['', '']
+        alone[j] = Text(words[:n] if side == 'start' else words[-n:])
+        rows[x][j] = Text(words[n:] if side == 'start' else words[:-n])
+        rows.insert(x if side == 'start' else x + 1, alone)
+        report['palabra movida, separada de otra lectura'] = \
+            report.get('palabra movida, separada de otra lectura', 0) + 1
+
+
 def _split_order(rows: list, jb: int, witnesses: list) -> dict:
     """Silences forming half a reordering: `{id(row): {siglum}}`.
 
@@ -6935,7 +7296,7 @@ def _class_b(rows: list, jb: int, witnesses: list, split_order: dict, primero: b
 
 def _additions(rows: list, jb: int, witnesses: list, shift: int,
                primero: bool, postrero: bool, marcas: set, report: dict,
-               con_marcas=None) -> tuple:
+               con_marcas=None, apart: bool = False) -> tuple:
     """Attach witness additions to the preceding base row as `Y X` (N18),
     returning addition cells: `{(id(row), siglum)}`.
 
@@ -6963,6 +7324,10 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
 
     Identify rows by object, not index: splitting shifts later indices;
     `_collate` traverses the already split rows.
+
+    `apart`: a table of one witness has longer rows, so «a few rows away» is measured in words
+    (`SPLIT_ORDER_WORDS`), and a passage does not take with it the text before its marked word
+    when it does not need it (AN 9.29: each of two marks in a row has its own passage).
     """
     sb = SIGLUM[BASE]
     añadidas, completas = set(), set()
@@ -7023,6 +7388,10 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
             for r in (*range(max(0, a - 1 - TRANSPOSED_NEIGHBORHOOD), a),
                       *range(b + 1, min(len(rows), b + 2 + TRANSPOSED_NEIGHBORHOOD))):
                 if rows[r][jb] and not rows[r][j]:
+                    if apart and sum(max(len(rows[x][jb].split()), len(rows[x][j].split()))
+                                     for x in (range(r + 1, a) if r < a else range(b + 1, r))) \
+                            > SPLIT_ORDER_WORDS:
+                        continue
                     calladas |= {canonical_sandhi(w) for w in rows[r][jb].split()}
             if not en_marca and calladas & {canonical_sandhi(w) for w in text.split()}:
                 report['añadido que el testigo calla al lado'] = \
@@ -7050,6 +7419,7 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
                     r -= 1
                 previas = [x for x in range(r + 1, p) if rows[x][j]]
                 before = _tjoin(rows[x][j] for x in previas)
+                after = text.split()
                 ahead = rows[r][j].split()[-1:] if r >= 0 and rows[r][j] else []
                 followed = ahead + before.split() + rows[p][j].split()
                 base_words = rows[p][jb].split()
@@ -7096,6 +7466,8 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
                                for w in rows[x][j].split()]
                               + (rows[r][j].split()[:-1] if r >= 0 else [])
                               + followed[:where[0] + n_a])
+                if apart and text.split() == after:
+                    previas, sobra = [], 0          # the text before is another matter
                 if sobra > 0:
                     report['texto delante de un in full, sin imprimir'] = \
                         report.get('texto delante de un in full, sin imprimir',
@@ -7640,9 +8012,11 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
             paradas: dict = None, marcas: set = None,
             con_marcas=None, marcas_t: dict = None,
             paginas: dict = None, llaves: dict = None,
-            sheet_words: dict = None, agree: dict = None, quiet: dict = None) -> tuple:
+            sheet_words: dict = None, agree: dict = None, quiet: dict = None,
+            free: bool = False) -> tuple:
     """Collate ONE block, returning (variants, each witness's last read word).
 
+    `free`: set free the omissions shut inside substitutions (`FREE_OMISSIONS`).
     `agree` receives, per base word, the witnesses that read the base by Jorge's list
     there; `quiet`, those that do not and what they have (`_hush`).
 
@@ -7703,11 +8077,14 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
     # Before `_additions`, on the measured post-fusion table. Identify rows
     # by object; later splitting at a mark loses their identity,
     # restoring previous silence behavior.
+    if free and FREE_OMISSIONS:
+        _free_omissions(rows, jb, witnesses, report)
+        _free_moved_words(rows, jb, witnesses, report)
     split_order = _split_order(rows, jb, witnesses) if SPLIT_ORDER else {}
     class_b = _class_b(rows, jb, witnesses, split_order, primero, postrero, report)
     añadidas, completas = _additions(rows, jb, witnesses, shift,
                                      primero, postrero, marcas or set(), report,
-                                     con_marcas)
+                                     con_marcas, apart=free)
 
     # **Row after which each witness places its mark** (2026-10-10). Word `m-1`
     # immediately precedes it; that word's row locates the mark in base text.
@@ -8080,6 +8457,7 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
                 # not misalignment, the sole exemption from this filter.
                 if v and len(v.split()) - len(base.split()) >= 2 \
                         and (id(row), t) not in añadidas \
+                        and not (free and _divided_lemma(str(base), str(v).split())) \
                         and not (MISALIGNED_EXEMPT and _ce_exempt(
                             base, v, position, t, report,
                             sum(len(str(dict(zip(witnesses, r_)).get(t, '')).split()) for r_ in rows[:i]))):
