@@ -6011,6 +6011,26 @@ def _other_location(vs, i, t, reading, cell):
     return (u.readings or {}).get(t) == '' and _merge(str(vs[i + 1].base).strip(), str(u.base).strip(), reading)
 
 
+def _hush_shared(entry, t: str, text: str, agree, quiet) -> None:
+    """What `_hush` wrote of witness `t` on this one-word entry, written again for the part of
+    the absorbed reading it now carries (`_coherence`, rule b): the base by Jorge's list, or
+    text of its own. Without it the word after kept the `om.` of the silence just refuted, and
+    the word before the text of both."""
+    if agree is None or quiet is None:
+        return
+    p = entry.position
+    if same_reading(text, str(entry.base), t):
+        (quiet.get(p) or {}).pop(t, None)
+        agree.setdefault(p, {})[t] = (entry.page or {}).get(t)
+        _OTHER_TEXT.pop((p, t), None)
+        _CF_CELL_TEXT.pop((p, t), None)
+    else:
+        quiet.setdefault(p, {})[t] = OTHER
+        _OTHER_TEXT[(p, t)] = (1, text)
+        if FUSION_KEEPS_CELLS:
+            _CF_CELL_TEXT[(p, t)] = text
+
+
 def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = None,
                block_starts: set = None) -> list:
     """Two apparatus SELF-consistency checks (2026-10-06).
@@ -6076,6 +6096,8 @@ def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = 
             read_w[t] = sobra
             changes[i] = dataclasses.replace(v, readings=read_v)
             changes[i + 1] = dataclasses.replace(w, readings=read_w)
+            _hush_shared(v, t, read_v[t], agree, quiet)
+            _hush_shared(w, t, sobra, agree, quiet)
             report['coherencia: lectura repartida'] = \
                 report.get('coherencia: lectura repartida', 0) + 1
 

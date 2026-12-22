@@ -62,6 +62,26 @@ def test_an_absorbed_reading_does_not_undo_the_one_before():
                    ('gacchati', {'Ce': 'gacchati'})]
 
 
+def test_the_shared_out_words_are_no_longer_told_as_an_omission():
+    """The map of silences follows the repair: were the reading taken away later, the note must
+    not say that the edition omits a word it prints."""
+    from foureditions.alignment import collate as c
+    v = c.Variant(1, 'vādantu', {'Ce': 'vadatu dundubhi', 'Ee': 'vadatu dundubhī'}, {})
+    w = c.Variant(2, 'dundubhī', {'Ce': '', 'Ee': ''}, {}, page={'Ee': 'Ja VI 580'})
+    agree = {}
+    quiet = {1: {'Ce': 'otro', 'Ee': 'otro'}, 2: {'Ce': 'om.', 'Ee': 'om.'}}
+    c._OTHER_TEXT.clear()
+    c._OTHER_TEXT[1, 'Ce'] = (1, 'vadatu dundubhi')
+    out = c._with_concord(c._coherence([v, w], {}, agree, quiet, set()),
+                          agree, quiet, ['Ce', 'Ee'])
+    c._OTHER_TEXT.clear()
+    assert [x.readings for x in out] == [{'Ce': 'vadatu', 'Ee': 'vadatu'},
+                                         {'Ce': 'dundubhi', 'Ee': 'dundubhī'}]
+    assert [x.quiet for x in out] == [{'Ce': 'otro', 'Ee': 'otro'}, {'Ce': 'otro', 'Ee': 'igual'}]
+    assert out[0].other['Ce'] == 'vadatu' and out[1].other == {'Ce': 'dundubhi'}
+    assert agree == {2: {'Ee': 'Ja VI 580'}}
+
+
 @pytest.fixture(params=['c', 'python'])
 def join(request):
     """`_join_divisions` by each of its two implementations."""
