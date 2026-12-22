@@ -813,6 +813,30 @@ PTS_START_EXCEPTIONS = {'AN 2.231-246': 100}
 #: Jayawickrama). These marks do not locate the window start; Cp never triggered the
 #: adjustment (its mark is later), Bv did (Bv 3, 4…).
 PTS_OTHER_PAGINATION = ('Cp', 'Bv')
+#: **Likewise Dhp, Vv, Pv and Khp** (2026-12-22, docs/PLAN-localizacion.md, phase 1). `_pts_page`
+#: already reads their page from GRETIL's own labels because the VRI marks another edition
+#: (matches measured there: 2/60, 27/84, 12/50), but `texts` still moved the start 2–20 pages back
+#: by those marks: Dhp 129-145 opened 18 pages early, on a page with 1 % of its opening, the
+#: table's page holding all of it. `False`: only `PTS_OTHER_PAGINATION`, as before.
+PTS_START_FOREIGN_OUT = False
+PTS_FOREIGN_MARKS = ('Dhp', 'Vv', 'Pv', 'Khp')
+#: **The mark of the unit's own paragraph** (2026-12-22). The span opens with the title, cut from
+#: the end of the paragraph BEFORE, and in the books of `CUT_BY_TITLE` that piece keeps the page
+#: where that paragraph began: the start moved back to it (62 units of the Vinaya, 2–20 pages;
+#: Vin IV.17 kept 1,692 Eᵉ words for 952 of the base). The piece keeps its pages, which are also
+#: the base's addresses (`base_directions`); only the PTS start reads the unit's own paragraph.
+#: `False`: the mark of the span's first piece, as before.
+PTS_START_OWN_MARK = False
+#: **A move of 2–20 pages needs evidence** (2026-12-22), as one page and more than 20 already do:
+#: where the table's page and the next hold more of the unit's opening than the VRI's and the next
+#: by `PTS_OPENING_MARGIN`, the table's stays (SN 47.1). Two pages read together: an opening at a
+#: page's foot runs into the next, and the sutta after may repeat it whole (AN 3.88: 0.49 and 0.66
+#: on its own pages 232 and 233, 0.93 on the next sutta's). Compared, not asked for a minimum, which
+#: SN 45.84 would not reach on its own page. Without a clear difference it moves as
+#: before —missing text would turn into omissions— and the report says so. `False`: always moves.
+PTS_START_EVIDENCE = False
+#: the three, for `research/precision/measure_pts_start.py`
+PTS_START_SWITCHES = ('PTS_START_FOREIGN_OUT', 'PTS_START_OWN_MARK', 'PTS_START_EVIDENCE')
 
 
 #: **Sutta Nipāta uses the VRI mark** (Jorge, 2026-10-16). The table cites PTS
@@ -1202,18 +1226,98 @@ def _letters(t: str) -> str:
     return re.sub(r'[^a-z]', '', ''.join(_plain(t)))
 
 
-def _opening_share(vri_span, libro, page: int) -> float:
-    """Share (0–1) of the unit opening's letter 6-grams that occur on PTS page `page`."""
+def _opening_share(vri_span, libro, page: int, last: int = None) -> float:
+    """Share (0–1) of the unit opening's letter 6-grams that occur on PTS page `page`, or on
+    the pages `page` to `last` read together."""
     words = _plain(' '.join(x.text for x in vri_span))[:PTS_OPENING_WORDS]
     if len(words) < 12:
         return 0.0
     s = re.sub(r'[^a-z]', '', ''.join(words))
     grams = {s[k:k + 6] for k in range(len(s) - 5)}
     try:
-        on = _letters(_pts.text(libro, page, page))
+        on = _letters(_pts.text(libro, page, last or page))
     except Exception:
         return 0.0
     return sum(g in on for g in grams) / len(grams) if grams and on else 0.0
+
+
+def _p_mark(pair) -> Optional[int]:
+    """The PTS page the VRI marks for a passage, or None."""
+    try:
+        return int((pair.pages or {})['P'].split('.')[1])
+    except (KeyError, ValueError, IndexError):
+        return None
+
+
+def _own_mark(u: dict) -> Optional[int]:
+    """The PTS page the VRI marks for the unit's own paragraph, not for the title taken from the
+    paragraph before (`_by_title`), or None."""
+    from foureditions.sources import vri as _vri
+    c = u.get('cst') or {}
+    pair = _vri.paragraph(c['file'], c['paragraph'], page=_hint(c), rango=True)
+    return _p_mark(pair) if pair else None
+
+
+def _pts_start(u: dict, vri_span: list, pg: Optional[tuple], report: dict) -> tuple:
+    """`((book, page), shifted)`: where the unit's PTS window starts, from the table's page `pg`
+    and the VRI's mark; `shifted`, the pages moved when more than 20 (see `texts`)."""
+    # **Correct the PTS starting page through VRI** (Jorge, 2026-10-16).
+    # VRI marks PTS page locations (`<pb ed="P">`); at a sutta opening,
+    # the mark is direct evidence. In 38 units, table pages lag by two or more
+    # (AN 3.58–65, SN 45.49–83, SN 35.71 by 17), omitting sutta openings.
+    # If VRI's page is 2–20 pages earlier, start there.
+    # **Leave one-page differences unchanged** (405 units): ambiguous
+    # because the mark identifies the paragraph start. Adjusting introduced
+    # preceding-sutta endings (MN 116 counted two MN 115 abbreviation marks).
+    # Collation trims excess. Beyond 20 pages, do not adjust: it may identify
+    # the preceding volume's last page
+    # (MN 77: VRI retains M I 524 while the sutta opens at M II 1).
+    # **Unless the page shows the opening** (2026-12-07): beyond 20 pages, move when the
+    # VRI page (or the next) holds ≥ PTS_OPENING_SHARE of the opening (SN 35.74–127 lag
+    # 20–25 pages); one page, also when the VRI page holds it and the table page clearly
+    # less (AN 3.112: 1.00 vs 0.28), since repeated formulas defeat `_start_only_in`.
+    shifted = 0
+    if not (VRI_PTS_PAGE and pg and vri_span) or u.get('book') in PTS_OTHER_PAGINATION \
+            or (PTS_START_FOREIGN_OUT and u.get('book') in PTS_FOREIGN_MARKS):
+        return pg, shifted
+    vp = _p_mark(vri_span[0])
+    # a window set by hand stays as it was read: the gate judges the whole pages before the cut,
+    # and Vin VII.52's own page (II 231) is nearly all uddāna, so the PTS would leave the unit
+    if PTS_START_OWN_MARK and vp and (u.get('id'), 'pts') not in WINDOW_EXCEPTIONS:
+        own = _own_mark(u)
+        # the title may stand at the foot of the page before the paragraph's: where the mark is
+        # on that very page and the paragraph's agrees with the table, it is asked below, as
+        # every one-page difference
+        if own and (own != pg[1] or own - vp > 1):
+            vp = own
+    if vp and 2 <= pg[1] - vp <= 20:
+        if PTS_START_EVIDENCE:
+            there = _opening_share(vri_span, pg[0], vp, vp + 1)
+            here = _opening_share(vri_span, pg[0], pg[1], pg[1] + 1)
+            if here - there >= PTS_OPENING_MARGIN:
+                report['pts: página de la tabla mantenida por el texto'] = pg[1] - vp
+                return pg, shifted
+            if there - here < PTS_OPENING_MARGIN:
+                report['pts: página de inicio tomada de la VRI sin prueba en el texto'] = pg[1] - vp
+        report['pts: página de inicio tomada de la VRI'] = pg[1] - vp
+        pg = (pg[0], vp)
+    elif vp and pg[1] - vp > 20 and max(_opening_share(vri_span, pg[0], vp),
+                                        _opening_share(vri_span, pg[0], vp + 1)) \
+            >= PTS_OPENING_SHARE:
+        report['pts: página de inicio tomada de la VRI (más de 20)'] = pg[1] - vp
+        shifted = pg[1] - vp
+        pg = (pg[0], vp)
+    elif vp and pg[1] - vp == 1 and PTS_ONE_PAGE:
+        if _start_only_in(vri_span, pg[0], vp, pg[1]):
+            report['pts: página de inicio tomada de la VRI'] = 1
+            pg = (pg[0], vp)
+        else:
+            antes = _opening_share(vri_span, pg[0], vp)
+            if antes >= PTS_OPENING_SHARE and \
+                    antes - _opening_share(vri_span, pg[0], pg[1]) >= PTS_OPENING_MARGIN:
+                report['pts: página de inicio tomada de la VRI (por el texto)'] = 1
+                pg = (pg[0], vp)
+    return pg, shifted
 
 
 def _bjt_page(u):
@@ -1327,47 +1431,7 @@ def texts(units: list, i: int, report: dict = None,
         or len(raw.get(BASE, '').split())
 
     pg = _pts_page(u)
-    # **Correct the PTS starting page through VRI** (Jorge, 2026-10-16).
-    # VRI marks PTS page locations (`<pb ed="P">`); at a sutta opening,
-    # the mark is direct evidence. In 38 units, table pages lag by two or more
-    # (AN 3.58–65, SN 45.49–83, SN 35.71 by 17), omitting sutta openings.
-    # If VRI's page is 2–20 pages earlier, start there.
-    # **Leave one-page differences unchanged** (405 units): ambiguous
-    # because the mark identifies the paragraph start. Adjusting introduced
-    # preceding-sutta endings (MN 116 counted two MN 115 abbreviation marks).
-    # Collation trims excess. Beyond 20 pages, do not adjust: it may identify
-    # the preceding volume's last page
-    # (MN 77: VRI retains M I 524 while the sutta opens at M II 1).
-    # **Unless the page shows the opening** (2026-12-07): beyond 20 pages, move when the
-    # VRI page (or the next) holds ≥ PTS_OPENING_SHARE of the opening (SN 35.74–127 lag
-    # 20–25 pages); one page, also when the VRI page holds it and the table page clearly
-    # less (AN 3.112: 1.00 vs 0.28), since repeated formulas defeat `_start_only_in`.
-    shifted = 0
-    if VRI_PTS_PAGE and pg and vri_span and (vri_span[0].pages or {}).get('P') \
-            and u.get('book') not in PTS_OTHER_PAGINATION:
-        try:
-            vp = int(vri_span[0].pages['P'].split('.')[1])
-        except (ValueError, IndexError):
-            vp = None
-        if vp and 2 <= pg[1] - vp <= 20:
-            report['pts: página de inicio tomada de la VRI'] = pg[1] - vp
-            pg = (pg[0], vp)
-        elif vp and pg[1] - vp > 20 and max(_opening_share(vri_span, pg[0], vp),
-                                            _opening_share(vri_span, pg[0], vp + 1)) \
-                >= PTS_OPENING_SHARE:
-            report['pts: página de inicio tomada de la VRI (más de 20)'] = pg[1] - vp
-            shifted = pg[1] - vp
-            pg = (pg[0], vp)
-        elif vp and pg[1] - vp == 1 and PTS_ONE_PAGE:
-            if _start_only_in(vri_span, pg[0], vp, pg[1]):
-                report['pts: página de inicio tomada de la VRI'] = 1
-                pg = (pg[0], vp)
-            else:
-                antes = _opening_share(vri_span, pg[0], vp)
-                if antes >= PTS_OPENING_SHARE and \
-                        antes - _opening_share(vri_span, pg[0], pg[1]) >= PTS_OPENING_MARGIN:
-                    report['pts: página de inicio tomada de la VRI (por el texto)'] = 1
-                    pg = (pg[0], vp)
+    pg, shifted = _pts_start(u, vri_span, pg, report)
     if pg and u.get('id') in PTS_START_EXCEPTIONS:
         report['pts: página de inicio por excepción'] = [pg[1], PTS_START_EXCEPTIONS[u['id']]]
         pg = (pg[0], PTS_START_EXCEPTIONS[u['id']])
@@ -4275,8 +4339,11 @@ def trim_window(base_txt: str, txt_witness: str) -> str:
 #: the anchors (`alignment.bounds`, in C in `accelerators.bounds_fast`), moved by the edition's
 #: own titles and colophons (`AUTO_BOUNDS_LAYOUT`); a rejected alignment keeps today's edge.
 #: Phase 0 (2026-12-12, 626 units): 0 of 613 Eᵉ texts and 0 of 601 Cᵉ texts had both edges exact.
+#: On since 2026-12-22 (Jorge: «si»), measured on the whole corpus (docs/PLAN-localizacion.md,
+#: phase 3): edges within three words, start 86.8 % (Eᵉ) and 87.7 % (Cᵉ), end 82.6 % and 84.3 %,
+#: from 21.3, 35.2, 36.6 and 60.5 %. The published XML is of before.
 #: `False`: `trim_window`, as before.
-AUTO_BOUNDS = False
+AUTO_BOUNDS = True
 #: the editions cited by page, whose window holds the neighbouring units; Sᵉ and Kᵉ come by the
 #: table's lines, already bounded: trimmed inwards they only lose their own words (SN 11.2, Kᵉ:
 #: «dutiyaṃ susimasuttaṃ ekaṃ samayaṃ bhagavā», where the VRI abbreviates the opening)
@@ -4411,8 +4478,14 @@ def bounded(base_txt: str, t: str, e: str, report: dict = None, uid: str = None)
     (b0, w0), (b1, w1) = moorings[0], moorings[-1]
     desde = max(0, w0 - b0 - ANCHOR_MARGIN)
     hasta = min(len(test), w1 + (len(base) - b1) + ANCHOR_MARGIN)
-    s, how_s = _bounds.start_of(base, test, b0, w0, list(_neighbour_words(uid, -1)))
-    f, how_f = _bounds.end_of(base, test, b1, w1, list(_neighbour_words(uid, 1)))
+    known = {}
+
+    def neighbour(step: int) -> list:
+        if step not in known:
+            known[step] = list(_neighbour_words(uid, step))
+        return known[step]
+    s, how_s = _bounds.start_of(base, test, b0, w0, neighbour(-1))
+    f, how_f = _bounds.end_of(base, test, b1, w1, neighbour(1))
     if report is not None:
         for edge, how in (('comienzo', how_s), ('final', how_f)):
             key = f'límites automáticos|{SIGLUM[e]}|{edge}|{how}'
@@ -4428,12 +4501,32 @@ def bounded(base_txt: str, t: str, e: str, report: dict = None, uid: str = None)
     f = hasta if f is None else f
     if how_f != 'tras la unidad anterior' and f < hasta:
         f = _bounds.layout_end(test, f, hasta, SIGLUM[e])
+    # no edge takes text of the unit's own away: there today's recorte stays (`bounds.takes_own`)
+    s = _bounds.opening_back(base, test, s)
+    held = []
+    if desde < s < f and _bounds.takes_own(base, test[desde:s], test[s:f], neighbour, -1):
+        s = desde
+        held.append('comienzo')
+    if s < f < hasta and not _opens_next(test[f], SIGLUM[e], neighbour(1)) \
+            and _bounds.takes_own(base, test[f:hasta], test[s:f], neighbour, 1):
+        f = hasta
+        held.append('final')
     # an anchor in a neighbouring unit stretches the unit over it: the neighbour inside
-    s0 = _bounds.inner_start(base, test, s, f, list(_neighbour_words(uid, -1)))
+    s0 = _bounds.inner_start(base, test, s, f, neighbour(-1))
+    if s0 is not None and _bounds.takes_own(base, test[s:s0], test[s0:f], neighbour, -1):
+        s0 = None
+        held.append('comienzo, unidad anterior dentro')
     if s0 is not None:
         s = s0
         how_s = 'unidad anterior dentro'
-    f0 = _bounds.inner_end(base, test, s, f, list(_neighbour_words(uid, 1)), SIGLUM[e])
+    f0 = _bounds.inner_end(base, test, s, f, neighbour(1), SIGLUM[e])
+    if f0 is not None and _bounds.takes_own(base, test[f0:f], test[s:f0], neighbour, 1):
+        f0 = None
+        held.append('final, unidad siguiente dentro')
+    if report is not None:
+        for what in held:
+            key = f'límites automáticos|{SIGLUM[e]}|{what}|texto propio, no se corta'
+            report[key] = report.get(key, 0) + 1
     if f0 is not None:
         f = f0
         how_f = 'unidad siguiente dentro'
@@ -4446,15 +4539,66 @@ def bounded(base_txt: str, t: str, e: str, report: dict = None, uid: str = None)
         s, f = _bounds.by_layout(test, s, f, SIGLUM[e], max(w0, s), min(w1, f - 1),
                                  base[0] if base else '',
                                  base[:_bounds.EDGE_WORDS], base[-_bounds.EDGE_WORDS:],
-                                 before=list(_neighbour_words(uid, -1)),
-                                 after=list(_neighbour_words(uid, 1)))
+                                 before=neighbour(-1),
+                                 after=neighbour(1))
+        s = _bounds.own_title_start(test, s, w0, SIGLUM[e], base[0] if base else '', base[1:])
+        s = _bounds.past_vagga(test, s, max(w0, s), SIGLUM[e], base[0] if base else '', neighbour(-1))
     s, f, how_x = _bounds.by_exception(test, s, f, uid, SIGLUM[e])
     if how_x and report is not None:
         key = f'límites: excepción {how_x}|{uid}|{SIGLUM[e]}'
         report[key] = report.get(key, 0) + 1
+    if AUTO_BOUNDS_LAYOUT:
+        f = _bounds.before_next(test, s, f, w1, base, neighbour(1), SIGLUM[e])
     if f <= s:
         return Text(test[desde:hasta])
     return Text(test[s:f])
+
+
+def _opens_next(word, siglum: str, after) -> bool:
+    """Whether the edition prints `word` as the title of the next unit (`after`, its base words):
+    what follows is that unit's, whatever it repeats (SN 24.10, Cᵉ)."""
+    from foureditions.alignment import bounds as _bounds
+    from foureditions.sources.layout_kinds import TITLE
+    return bool(after) and _bounds.kind_of(word, siglum) == TITLE and _next_title(word, after[0])
+
+
+def _titled_past_own(base_txt: str, whole: str, titled: str, siglum: str, uid: str) -> str:
+    """`titled`, or as much more of `whole` as the titles it was cut at are the unit's own, not the
+    next one's (Thag 1.68, Eᵉ: «ekuddāniyo thero»), up to the first that is not."""
+    from foureditions.alignment import bounds as _bounds
+    from foureditions.sources.layout_kinds import TITLE
+    test, base, after = whole.split(), base_txt.split(), _neighbour_words(uid, 1)
+    n = cut = len(titled.split())
+    while base and n < len(test):
+        past = _bounds.own_closing(test, n, siglum, base[-_bounds.EDGE_WORDS:], after) \
+            or _bounds.own_title_run(test, n, siglum, base[0], after)
+        if past is None:
+            break
+        n = cut = past
+        # the next unit's first words, where the edition prints it no title (Vv 39, Cᵉ)
+        if n < len(test) and any(_bounds.like_title(test[n], x) for x in after[:3]):
+            break
+        while n < len(test) and _bounds.kind_of(test[n], siglum) != TITLE:
+            n += 1
+        cut = n
+    return Text(test[:cut]) if cut > len(titled.split()) else titled
+
+
+def _title_takes_own(base_txt: str, whole: str, titled: str, siglum: str, uid: str,
+                     report: dict = None) -> bool:
+    """Whether the cut at a title (`_trailing_titles`) takes the unit's own text from what
+    `bounded` left: in a window of like suttas the anchors, and the title after them, can be
+    those of one before (SN 45.69, Eᵉ: cut at the heading of SN 45.68)."""
+    from foureditions.alignment import bounds as _bounds
+    test, n = whole.split(), len(titled.split())
+    if n >= len(test) or _opens_next(test[n], siglum, _neighbour_words(uid, 1)) \
+            or not _bounds.takes_own(base_txt.split(), test[n:], test[:n],
+                                     lambda k: _neighbour_words(uid, k), 1):
+        return False
+    if report is not None:
+        key = f'límites automáticos|{siglum}|título al final|texto propio, no se corta'
+        report[key] = report.get(key, 0) + 1
+    return True
 
 
 def trim_window_py(base_txt: str, txt_witness: str) -> str:
@@ -4484,6 +4628,120 @@ def trim_window_py(base_txt: str, txt_witness: str) -> str:
     desde = max(0, w0 - b0 - ANCHOR_MARGIN)
     hasta = min(len(test), w1 + (len(base) - b1) + ANCHOR_MARGIN)
     return Text(test[desde:hasta])
+
+
+#: **A window with fewer than two anchors** (docs/PLAN-localizacion.md, phase 2): `trim_window`
+#: leaves it whole, neighbouring units included (Vin IV.103, Vin V.41, Eᵉ: three units for one).
+#: It is cut where the base's first and last words are found by letters in the whole window
+#: (`_first_by_letters`), `UNANCHORED_MARGIN` kept on each side; with one edge not found, or less
+#: than `UNANCHORED_SPAN` of the unit between them, it stays whole. And an edge is cut only where
+#: the neighbour is found beside it (`_begins_at`): an ending the edition words otherwise is
+#: taken for a like one before it (SN 22.147, Cᵉ; SN 22.148, Eᵉ). Nor where three
+#: words of the base are only in what would go (`_only_there`): Vin VI.88, Cᵉ, and Vin V.43, Eᵉ,
+#: open as the neighbour does, and their own text was after the cut. It gives up some 30 good cuts.
+#: Unique word pairs (`_ngram_anchors`) were tried first and lost the unit's own text: with so
+#: few, two together in a neighbour carry the cut there (SN 24.3, Cᵉ; SN 22.134, SN 34.11, Eᵉ).
+#: `False`: the window whole, as before.
+TRIM_UNANCHORED = False
+#: the editions cited by page; Sᵉ and Kᵉ come by lines, already bounded
+TRIM_UNANCHORED_FOR = ('pts', 'bjt')
+#: edits per letter under which the base's edge words are taken as found in the window: 93 % of
+#: the units' own edges, 0.6 % of another book's, nearly all openings the books share
+UNANCHORED_COST = 0.25
+#: least share of the base's words between the two edges found: below it the closing formula was
+#: found inside a unit the edition abridges (SN 51.9, Vin IV.140, Eᵉ)
+UNANCHORED_SPAN = 0.6
+#: words kept on each side of the edges found. Not `ANCHOR_MARGIN`: with 20 the neighbour's words
+#: left in the unit's last row fall short of `EDGE_SURPLUS` times a three-word lemma, are not taken
+#: as surplus, and the edition's own last word goes with them (AN 3.19, SN 46.18, Eᵉ; AN 6.79, Cᵉ)
+UNANCHORED_MARGIN = 40
+
+
+def _by_letters(words, test: list, lo: int, hi: int, guess: int) -> tuple:
+    """`(rate, word)`: where the first words of `words`, up to `bounds.SKIP` of them left out,
+    align best in `test[lo:hi]`; `(1.0, None)` with nothing to align."""
+    from foureditions.alignment import bounds as _bounds
+    k = min(_bounds.EDGE_WORDS, max(1, len(words) // 2))
+    tries = []
+    for skip in range(0, min(_bounds.SKIP, k - 3) + 1) if k > 3 else (0,):
+        rate, first, _ = _bounds._match(list(words[skip:k]), test, lo, hi, guess)
+        if first is not None:
+            tries.append((rate, skip, first))
+    if not tries:
+        return 1.0, None
+    rate, _, first = _bounds.fewest(tries)
+    return rate, first
+
+
+def _first_by_letters(words: list, test: list) -> Optional[int]:
+    """The first witness word where the base's first words (`words`) may begin, or None.
+
+    The earliest of the places that match, not the best: a window with few unique words holds
+    units nearly alike, and the best match can be the neighbour's (AN 4.17, Cᵉ: 4.19 repeats it
+    whole). What lies before the earliest is in no case the unit's."""
+    hi, found = len(test), None
+    while hi > 0:
+        rate, first = _by_letters(words, test, 0, hi, 0)
+        if first is None or rate > UNANCHORED_COST:
+            break
+        found = hi = first
+    return found
+
+
+def _begins_at(words: tuple, test: list, at: int) -> bool:
+    """Whether the neighbour whose first words are `words` begins in `test` at `at`, or up to
+    `bounds.MAX_GAP` words after it (a title, a closing number)."""
+    from foureditions.alignment import bounds as _bounds
+    rate, first = _by_letters(words, test, max(0, at - 3),
+                              min(len(test), at + _bounds.MAX_GAP + _bounds.EDGE_WORDS), at)
+    return first is not None and rate <= UNANCHORED_COST and first - at <= _bounds.MAX_GAP
+
+
+def _only_there(base: list, gone: list, kept: list) -> bool:
+    """Whether three words running of the base are in `gone` and not in `kept`."""
+    three = lambda words: set(zip(words, words[1:], words[2:]))
+    return bool((three(base) & three(gone)) - three(kept))
+
+
+def _unanchored(base_txt: str, t: str, report: dict, siglum: str, uid: str = None) -> str:
+    """`t` cut around the unit when it has fewer than two anchors (`TRIM_UNANCHORED`) and both
+    edges are found; an edge is cut only where the neighbour is found beside it. Else `t`."""
+    base, test = base_txt.split(), t.split()
+    if not base or not test or len(anchors(base, test)) >= 2:
+        return t
+    first = _first_by_letters(base, test)
+    test_r = [w[::-1] for w in test[::-1]]
+    last = _first_by_letters([w[::-1] for w in base[::-1]], test_r)
+    if first is None or last is None:
+        return t
+    last = len(test) - last                                     # exclusive
+    if last - first < UNANCHORED_SPAN * len(base):
+        return t
+    start, end = max(0, first - UNANCHORED_MARGIN), min(len(test), last + UNANCHORED_MARGIN)
+    if start and not _begins_at([w[::-1] for w in _neighbour_words(uid, -1)[::-1]], test_r,
+                                len(test) - first):
+        start = 0
+    if end < len(test) and not _begins_at(_neighbour_words(uid, 1), test, last):
+        end = len(test)
+    kept = test[start:end]
+    start = 0 if _only_there(base, test[:start], kept) else start
+    end = len(test) if _only_there(base, test[end:], kept) else end
+    if start == 0 and end == len(test):
+        return t
+    report.setdefault('ventanas sin anclas recortadas', {})[siglum] = [start, len(test) - end]
+    return Text(test[start:end])
+
+
+#: **A kept text far longer than the unit** (`report['texto retenido muy mayor que la base']`,
+#: siglum → words kept, words of the base): more than twice the base and `ANCHOR_MARGIN` words
+#: on each side. A notice for whoever measures; it changes no note.
+OVERLONG_TIMES = 2
+
+
+def _overlong(base_txt: str, trimmed: str, siglum: str, report: dict) -> None:
+    n, m = len(base_txt.split()), len(trimmed.split())
+    if m > OVERLONG_TIMES * n + 2 * ANCHOR_MARGIN:
+        report.setdefault('texto retenido muy mayor que la base', {})[siglum] = [m, n]
 
 
 def _unique_pairs(base: list, test: list, n: int) -> set:
@@ -5671,13 +5929,23 @@ def variantes(txt: dict, report: dict = None,
         if trimmed is None:
             trimmed = bounded(base_txt, t, e, report, (sheets or {}).get(UNIT_ID)) \
                 if AUTO_BOUNDS and e in AUTO_BOUNDS_FOR else trim_window(base_txt, t)
+            if TRIM_UNANCHORED and e in TRIM_UNANCHORED_FOR and len(trimmed.split()) == len(t.split()):
+                trimmed = _unanchored(base_txt, trimmed, report, SIGLUM[e],
+                                      (sheets or {}).get(UNIT_ID))
             if TRIM_TRAILING_TITLES:
                 # also after the aligner: an end it rejected keeps the next rule (Vin I.24, Eᵉ)
-                trimmed = _trailing_titles(base_txt, trimmed, e, (sheets or {}).get(UNIT_ID))
+                titled = _trailing_titles(base_txt, trimmed, e, (sheets or {}).get(UNIT_ID))
+                if AUTO_BOUNDS and e in AUTO_BOUNDS_FOR:
+                    uid = (sheets or {}).get(UNIT_ID)
+                    titled = _titled_past_own(base_txt, trimmed, titled, SIGLUM[e], uid)
+                    if _title_takes_own(base_txt, trimmed, titled, SIGLUM[e], uid, report):
+                        titled = trimmed
+                trimmed = titled
         sobra = len(t.split()) - len(trimmed.split())
         if sobra:
             report['palabras de ventana recortadas'] = \
                 report.get('palabras de ventana recortadas', 0) + sobra
+        _overlong(base_txt, trimmed, SIGLUM[e], report)
         prepared[SIGLUM[e]] = trimmed
     collated.extend(prepared)             # the witnesses collated in this call, after the gate
 

@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-22 01:23",
+ "table sha256": "5ac772ec088eaf50",
+ "rows with an Ee window": 5648,
+ "units measured": 83,
+ "by book": {
+  "Vin": 61,
+  "SN": 1,
+  "Dhp": 9,
+  "Snp": 1,
+  "Vv": 3,
+  "Pv": 8
+ },
+ "errors": [],
+ "leaves at the gate": [],
+ "enters at the gate": [],
+ "less of the opening on the start page": [
+  [
+   "Vin VII.38",
+   0.83,
+   0.59
+  ]
+ ],
+ "claims": {
+  "-": {
+   "Ee": 192,
+   "Se": 22,
+   "Ce": 30,
+   "Ke": 12,
+   "Ms": 1
+  },
+  "+": {
+   "Ee": 135,
+   "Ce": 38,
+   "Se": 18,
+   "Ke": 11
+  }
+ },
+ "totals": {
+  "read off": 87248,
+  "read on": 48777,
+  "kept off": 39477,
+  "kept on": 33703,
+  "in (the gate) off": 83,
+  "in (the gate) on": 83,
+  "readings off": 1437,
+  "readings on": 1339,
+  "omissions off": 353,
+  "omissions on": 390,
+  "abbreviations off": 863,
+  "abbreviations on": 956,
+  "concord off": 1257,
+  "concord on": 1255
+ },
+ "seconds": 61
+}

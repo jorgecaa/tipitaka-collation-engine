@@ -1356,3 +1356,92 @@ def test_readings_not_cited_are_shown_after_the_mark():
     assert U.with_visible(once, rdgs) == once
     assert U.with_visible('<app lemma="x">' + rdgs + '</app>', rdgs).startswith('‖ Sᵉ')
     assert U._bare(once) == U._bare(rest)
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='requires the unit table')
+def test_the_pts_window_starts_at_the_unit_own_page(monkeypatch):
+    """The start page with `PTS_START_SWITCHES` on, each read on the PTS page. By the paragraph
+    before, whose title piece the unit takes: Vin IV.17 (46), VII.41 (208). By another edition's
+    marks: Dhp 129-145 (34). Against the text: SN 47.1 (138; its opening is on 141). Off, those are
+    the pages. `right`: the backward corrections that stay in both; the text opens on 263, 46, 37,
+    232 and 287, and the window starts there or one page before."""
+    from foureditions.alignment import collate as co
+
+    units = co._units()
+
+    def start(uid):
+        i = co.locate(units, uid)
+        return co._pts_start(units[i], co._vri_span(units, i), co._pts_page(units[i]), {})[0][1]
+
+    right = {'AN 3.112': 263, 'SN 35.74': 45, 'SN 45.84': 36, 'AN 3.88': 232, 'AN 3.141': 287,
+             'Vin VII.52': 227}                          # the last, a window set by hand
+    was = {uid: start(uid) for uid in right}
+    monkeypatch.setattr(co, 'PTS_START_FOREIGN_OUT', True)
+    monkeypatch.setattr(co, 'PTS_START_OWN_MARK', True)
+    monkeypatch.setattr(co, 'PTS_START_EVIDENCE', True)
+    assert {uid: start(uid) for uid in right} == was == right
+    moved = {'Vin IV.17': 50, 'Vin VII.41': 210, 'Vin VII.38': 198, 'Dhp 129-145': 37,
+             'SN 47.1': 141}
+    assert {uid: start(uid) for uid in moved} == moved
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='requires the unit table')
+def test_no_book_paged_otherwise_takes_the_vri_mark(monkeypatch):
+    """Cp, Bv, Dhp, Vv, Pv and Khp: the VRI's P marks follow another edition's pages, so the
+    window starts where the table says."""
+    from foureditions.alignment import collate as co
+
+    monkeypatch.setattr(co, 'PTS_START_FOREIGN_OUT', True)
+    units, books = co._units(), set(co.PTS_OTHER_PAGINATION + co.PTS_FOREIGN_MARKS)
+    assert books == {'Cp', 'Bv', 'Dhp', 'Vv', 'Pv', 'Khp'}
+    for i, u in enumerate(units):
+        if u.get('book') in books and not co.in_quarantine(u) and co._pts_page(u):
+            page = co._pts_page(u)
+            assert co._pts_start(u, co._vri_span(units, i), page, {}) == (page, 0), u['id']
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='requires the unit table')
+def test_a_window_with_few_anchors_is_cut_only_beside_a_neighbour():
+    """`TRIM_UNANCHORED`, each edge read on the page. Cut: Vin V.41 (Eᵉ), after the chapter before;
+    SN 1.8 (Eᵉ), before «mānakāma». Not cut: what follows in Vin VI.88 (Cᵉ), where the unit's own
+    navaka comes after one that opens the same; what follows in SN 22.147 (Cᵉ), whose close the
+    BJT words otherwise."""
+    from foureditions.alignment import collate as co
+    from foureditions.research.precision.measure_unanchored import windows
+
+    assert co.TRIM_UNANCHORED is False
+    units = co._units()
+
+    def cuts(uid, siglum):
+        row = next(r for r in windows(co.locate(units, uid)) if r['edition'] == siglum)
+        return row['cut before'], row['cut after']
+
+    assert cuts('Vin V.41', 'Ee')[0] == 128
+    assert cuts('SN 1.8', 'Ee') == (0, 3)
+    assert cuts('Vin VI.88', 'Ce')[1] == 0
+    assert cuts('SN 22.147', 'Ce')[1] == 0
+
+
+def test_the_cut_window_keeps_the_edition_s_own_last_word():
+    """`UNANCHORED_MARGIN`: with 20 words Eᵉ's «sammādukkhakkhagāmī ti» (SN 46.18) left the notes,
+    read in one row with too few of the next sutta's words to be taken as surplus."""
+    from foureditions.alignment import collate as co
+    from foureditions.research.precision.measure_gate_divisions import composed
+
+    for uid, reading in (('SN 46.18', 'sammādukkhakkhagāmī ti'), ('AN 3.19', 'phātikātun ti')):
+        claims = composed(co, uid, 'TRIM_UNANCHORED', True, set())
+        assert any(w == 'Ee' and reading in r for _, _, w, r in claims), uid
+
+
+def test_an_overlong_kept_text_is_named_in_the_report():
+    """More than twice the base and 40 words: a notice, with the words kept and the base's."""
+    from foureditions.alignment import collate as co
+
+    report = {}
+    co._overlong('a b c', ' '.join('x' * 46), 'Ce', report)
+    assert report == {}
+    co._overlong('a b c', ' '.join('x' * 47), 'Ee', report)
+    assert report == {'texto retenido muy mayor que la base': {'Ee': [47, 3]}}

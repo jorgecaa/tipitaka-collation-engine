@@ -17,6 +17,9 @@ anchors, where the unit starts and ends in the witness:
 The dynamic programme runs in `accelerators.bounds_fast` when compiled; `semiglobal_py` is the
 reference, and both give the same (`tests/test_bounds.py`).
 """
+import collections
+import functools
+import re
 import unicodedata
 
 #: base words taken at each edge
@@ -36,20 +39,39 @@ except ImportError:
 IN_C = True
 
 
+#: words whose letters are kept: the same few thousand come back at every edge
+KEPT_WORDS = 1 << 16
+
+
+@functools.lru_cache(maxsize=KEPT_WORDS)
+def _letters(word: str) -> str:
+    t = unicodedata.normalize('NFD', word.lower()).encode('ascii', 'ignore').decode()
+    return ''.join(c for c in t if 'a' <= c <= 'z')
+
+
 def letters(word: str) -> str:
     """The word's letters, lower case and without diacritics (`ā`→`a`, `ṃ`→`m`): edges are found
     across spelling, not decided by it."""
-    t = unicodedata.normalize('NFD', str(word).lower()).encode('ascii', 'ignore').decode()
-    return ''.join(c for c in t if 'a' <= c <= 'z')
+    return _letters(str(word))                # `str`: a word with its origin is not kept with it
+
+
+@functools.lru_cache(maxsize=KEPT_WORDS)
+def _codes(word: str) -> tuple:
+    return tuple(map(ord, _letters(word)))
+
+
+@functools.lru_cache(maxsize=KEPT_WORDS)
+def _run_form(word: str) -> str:
+    return re.sub(r'(.)\1', r'\1', _letters(word)).rstrip('m')
 
 
 def coded(words: list) -> tuple:
     """`(codes, owner)`: the letters of `words` as integers and, per letter, its word's index."""
     codes, owner = [], []
     for k, w in enumerate(words):
-        for c in letters(w):
-            codes.append(ord(c))
-            owner.append(k)
+        c = _codes(str(w))
+        codes += c
+        owner += [k] * len(c)
     return codes, owner
 
 
@@ -114,11 +136,22 @@ INSIDE_COST = 0.2
 SKIP_GAIN = 0.05
 
 
-def fewest(tries: list) -> tuple:
+def fewest(tries: list, near: int = None) -> tuple:
     """Of `(rate, skip, word)` tries, the one with the fewest words left out whose rate is within
-    `SKIP_GAIN` of the best."""
+    `SKIP_GAIN` of the best; with `near`, where the anchors put the edge, only among those of the
+    place nearest it. The others are another passage, not the same with a word more (AN 7.81, Cᵉ:
+    the closing «sattamaṃ», which the BJT does not print, aligned on «satthusāsana…» after the same
+    ending in the next sutta)."""
     best = min(t[0] for t in tries)
-    return min((t for t in tries if t[0] <= best + SKIP_GAIN), key=lambda t: (t[1], t[0]))
+    good = [t for t in tries if t[0] <= best + SKIP_GAIN]
+    if near is not None:
+        place = min(good, key=lambda t: abs(t[2] - near))[2]
+        good = [t for t in good if abs(t[2] - place) <= SAME_PLACE]
+    return min(good, key=lambda t: (t[1], t[0]))
+
+
+#: words two tries of one edge may be apart and be the same place (`fewest`)
+SAME_PLACE = 6
 
 
 def _match(words: list, test: list, lo: int, hi: int, guess_w: int) -> tuple:
@@ -156,7 +189,7 @@ def _edge(base: list, test: list, b0: int, w0: int, before: list) -> tuple:
             tries.append((rate, skip, first))
     if not tries:
         return None, 'sin alineación'
-    rate, skip, clear = fewest(tries)
+    rate, skip, clear = fewest(tries, guess_w)
     if rate > MAX_COST:
         return None, 'rechazado'
     clear = min(clear, w0)
@@ -198,7 +231,7 @@ def _edge(base: list, test: list, b0: int, w0: int, before: list) -> tuple:
                 return split_point(before, base, test, clear, q), 'tras la unidad anterior'
             return min(q, clear), 'tras la unidad anterior'
     whole = next((t for t in tries if t[1] == 0), None)
-    if whole is not None and whole[0] <= MAX_COST:
+    if whole is not None and whole[0] <= MAX_COST and abs(whole[2] - clear) <= SAME_PLACE:
         return min(whole[2], clear), 'todas las primeras palabras'
     return clear - taken_back(base[:skip], test[max(0, clear - 2 * skip):clear]), 'sin el título'
 
@@ -303,6 +336,90 @@ def taken_back(skipped: list, before: list) -> int:
     return n if best is not None and best <= TAKE_COST else 0
 
 
+#: **What a cut may not take** (2026-12-22, docs/PLAN-localizacion.md, phase 3). The edges are
+#: found on a few words, and a formula the unit repeats passes for its end, or for its neighbour's
+#: (SN 40.10, Cᵉ: 414 words; DN 7, Cᵉ: the whole sutta, whose story also closes DN 6). So what a
+#: cut takes away is looked at: runs of three words of the base that what stays does not have as
+#: many times as the base, and that what goes has more times than the units on that side would
+#: account for (SN 45.69, Eᵉ: its passage comes back in a sutta further on, and what went held
+#: both). From `OWN_RUNS` of them on, the text is the unit's and the cut is not made.
+OWN_RUNS = 2
+#: units on the side of the cut whose text may explain what goes: the witness window can hold
+#: several (SN 47.23, Cᵉ; SN 14.39, Eᵉ); only as many as what goes is long enough to reach
+OWN_NEIGHBOURS = 3
+#: edits per letter under which what goes is the base's text going on where the rest breaks off
+GOES_ON_COST = 0.1
+
+
+def _runs(words: list) -> collections.Counter:
+    """The runs of three words, counted; doubled letters, diacritics and a final nasal aside."""
+    ws = [_run_form(str(w)) for w in words]
+    return collections.Counter(zip(ws, ws[1:], ws[2:]))
+
+
+def opening_back(base: list, test: list, start: int) -> int:
+    """`start`, or up to `MAX_GAP` words before it where the witness has three words running of the
+    base's opening that are not just after `start`: an opening the edition shares out among
+    several units (AN 5.248, Eᵉ: «pañcime bhikkhave ādīnavā kāyaduccarite … ‖ vacīsucarite
+    manoduccarite», one sentence for four suttas)."""
+    opening = set(_runs(base[:SKIP + 3]))
+    after = _runs(test[start:start + 2 * EDGE_WORDS])
+    for c in range(start - 1, max(0, start - MAX_GAP) - 1, -1):
+        if set(_runs(test[c:c + 3])) & opening - set(after):
+            return c
+    return start
+
+
+def goes_on(base: list, gone: list, kept: list, neighbour: list) -> bool:
+    """Whether `gone`, just after `kept`, is the base going on where `kept` breaks off, better
+    than it is the unit after (`neighbour`): AN 10.199, Eᵉ, «…puggalo na sevitabbo ‖ dasahi
+    bhikkhave dhammehi samannāgato puggalo sevitabbo», where the next sutta opens almost alike."""
+    k = EDGE_WORDS
+    if len(gone) < k or len(kept) < k:
+        return False
+    back = [w[::-1] for w in base[::-1]]
+    rate, first, _ = _match([w[::-1] for w in kept[-k:][::-1]], back, 0, len(back), 0)
+    if first is None or rate > INSIDE_COST or first < k:        # `first`: base words still to come
+        return False
+    rest = base[len(base) - first:]
+    own = _match(gone[:k], rest, 0, k + SKIP, 0)[0]
+    if own > GOES_ON_COST:
+        return False
+    theirs = min(_match(gone[s:k], neighbour, 0, 2 * k, 0)[0] for s in range(SKIP + 1))
+    return own < theirs - SKIP_GAIN
+
+
+def takes_own(base: list, gone: list, kept: list, neighbour, side: int) -> bool:
+    """Whether a cut that leaves `kept` takes away, in `gone`, text of the unit (`OWN_RUNS`,
+    `goes_on`). `side`: -1, `gone` lies before `kept`; 1, after. `neighbour(n)`: the base words of
+    the unit `n` places away, asked for only when needed."""
+    if len(gone) < 3:
+        return False
+    b, g, k = _runs(base), _runs(gone), _runs(kept)
+    short = {r: n - k[r] for r, n in b.items() if n > k[r] and g[r]}
+    if sum(min(n, g[r]) for r, n in short.items()) < OWN_RUNS:
+        return False
+    if sum((b & k).values()) < OWN_RUNS:    # what stays is not the unit (SN 22.131, Cᵉ: its title)
+        return True
+    if side > 0:
+        if goes_on(base, gone, kept, list(neighbour(1))):
+            return True
+    else:
+        rev = lambda ws: [w[::-1] for w in list(ws)[::-1]]
+        if goes_on(rev(base), rev(gone), rev(kept), rev(neighbour(-1))):
+            return True
+    theirs, reached = collections.Counter(), 0
+    for n in range(1, OWN_NEIGHBOURS + 1):
+        if reached >= len(gone):            # what goes ends before that unit
+            break
+        words = neighbour(side * n)
+        reached += len(words)
+        theirs |= _runs(words)
+        if sum(min(m, max(0, g[r] - theirs[r])) for r, m in short.items()) < OWN_RUNS:
+            return False
+    return True
+
+
 def kind_of(word, sig: str):
     """The layout kind (`layout_kinds`) of a witness word by its origin, or None."""
     origin = getattr(word, 'origin', None)
@@ -348,6 +465,311 @@ def like_title(word, title: str) -> bool:
 #: witness words an edge may take back by layout: the edition's own title before the start, its
 #: colophon after the end
 TAKE_BACK = 6
+#: edits per letter under which a printed title or colophon is one the base closes with, in another
+#: form («ekuddāniyo thero», «ekudāniyo thero»); an ordinal apart is another one («navamo vaggo»,
+#: «dasamo vaggo»: 0.18)
+CLOSING_RATE = 0.15
+#: letters a title needs to be told from another by them
+CLOSING_LETTERS = 6
+#: words of a title or colophon compared as one: editions divide them their own way («gihī ssa
+#: arahātikathā»)
+CLOSING_WORDS = 4
+#: letters a word of a title has in common with the unit's own title, beyond those it has with the
+#: next one's, to be the unit's («samāpatti abhinīhāra kusala suttaṃ», SN 34.16, Cᵉ)
+TITLE_OWN_MORE = 3
+#: words that may stand between the edition's title and the text found: where the sutta was given
+#: («hetu. sāvatthi. ‖ tatra voca», SN 22.18, Eᵉ)
+PLACE_WORDS = 4
+_PLACE = re.compile(r'(?:savatth|rajagah|vesali|kosambi|baranasi|kapilavatth|nalanda|campa|saket)\w*')
+_PLACE_MORE = {'viharati', 'arame', 'jetavane', 'veluvane', 'nidanam', 'tatra', 'voca', 'tatravoca'}
+
+
+#: the opening formula the place belongs to («tena samayena buddho bhagavā sāvatthiyaṃ viharati»)
+_OPENING = {'tena', 'samayena', 'buddho', 'bhagava', 'evam', 'me', 'sutam', 'ekam', 'samayam'}
+#: how a whole title ends, besides `layout_kinds._HEADING_WORD`: what precedes is a part of it
+#: («dutiya | natumhāka | suttaṃ»)
+_WHOLE = ('vagga', 'vaggo', 'thero', 'theri', 'varam', 'varo', 'bhango', 'kando', 'kandam', 'niddeso',
+          'katha', 'pali', 'sikkhapadam', 'jataka', 'gatha', 'vimanam', 'bhanavaram')
+
+
+def _whole_title(word) -> bool:
+    from foureditions.sources.layout_kinds import _HEADING_WORD
+    return letters(word).endswith(_WHOLE) or bool(_HEADING_WORD.search(str(word)))
+
+
+#: what titles have in common, which tells none from another
+_GENERIC = re.compile(r'(?:suttanta|sutta|vagga|vaggo|samyutta|vatthu|gatha|katha|sikkhapada|jataka|'
+                      r'apadana|niddeso|vara|peyyala)(?:m|ni|o)?$')
+
+
+def _name(word) -> str:
+    """The letters of a title without the word that says what it heads («abhinīhārasuttaṃ»)."""
+    return _GENERIC.sub('', letters(word))
+
+
+def _ordinals(words) -> set:
+    """The ordinals from the second on that open one of `words` («dutiyaakuppasuttaṃ»)."""
+    return {m.group() for m in (re.match(r'dutiy|tatiy|catutth|pancam|chatth|sattam|attham|navam|dasam',
+                                         letters(x)) for x in words) if m}
+
+
+def _rate(a: str, b: str) -> float:
+    return distance(a, b) / max(len(a), len(b), 1)
+
+
+def _rate_up_to(a: str, b: str, limit: float) -> float:
+    """`_rate`, or 1.0 where the letters alone, counted, put it over `limit`: each letter of one
+    that the other lacks costs an edit."""
+    ca, cb = collections.Counter(a), collections.Counter(b)
+    least = max((ca - cb).total(), (cb - ca).total())
+    return 1.0 if least > limit * max(len(a), len(b), 1) else _rate(a, b)
+
+
+def _nearest(a: str, words: list, limit: float = CLOSING_RATE) -> float:
+    """The rate of `a` against the nearest run of up to `CLOSING_WORDS` of `words`; any above
+    `limit` where none is within it."""
+    ws = [letters(x) for x in words]
+    best = 1.0
+    for i in range(len(ws)):
+        for n in range(1, CLOSING_WORDS + 1):
+            b = ''.join(ws[i:i + n])
+            if i + n <= len(ws) and abs(len(a) - len(b)) <= CLOSING_RATE * max(len(a), len(b)):
+                best = min(best, _rate_up_to(a, b, min(best, limit)))
+    return best
+
+
+def own_closing(test: list, c: int, sig: str, tail: list, after: list):
+    """Where the titles and colophons the edition prints from `c` on stop being the unit's: past
+    the last of them that is one of the words the base closes with (`tail`), and not better the
+    next unit's opening (`after`); None when none is. When they run to the end of the witness they
+    are all the unit's (MN 152, Eᵉ: «uparipaṇṇāsaṃ sammataṃ»)."""
+    from foureditions.sources.layout_kinds import COLOPHON, TITLE
+    r = c
+    while r < len(test) and r - c < 2 * CLOSING_WORDS and kind_of(test[r], sig) in (TITLE, COLOPHON):
+        r += 1
+    nxt = list(after)[:CLOSING_WORDS]
+    for b in range(r, c, -1):
+        # a part of a title closes nothing («dutiya», for «dutiyaṃ», before «natumhāka suttaṃ»),
+        # unless it is what the base ends with (Thī-ap 40, Cᵉ: «apadānapāḷi»)
+        closes = _whole_title(test[b - 1]) or kind_of(test[b - 1], sig) == COLOPHON
+        if not closes and b < r and (r < len(test) or 'namo' in {letters(x) for x in test[c:r]}):
+            continue
+        got = [''.join(letters(x) for x in test[a:b]) for a in range(max(c, b - CLOSING_WORDS), b)]
+        got = [x for x in got if len(x) >= CLOSING_LETTERS]
+        # read with any of the words before it, it may be the next unit's title (Vin I.33, Cᵉ:
+        # «dutiya duṭṭhadosasikkhāpadaṃ»)
+        rate = min((_nearest(x, tail if closes or r == len(test) else tail[-SKIP - 1:]) for x in got), default=1.0)
+        # one without a heading word is known only by its letters (Vin I.39, Eᵉ: «ANIYATA, II»,
+        # the next rule's, after «paṭhamo aniyato niṭṭhito»)
+        if rate <= (CLOSING_RATE if closes or r == len(test) else CLOSING_RATE / 2) \
+                and all(_nearest(x, nxt, rate) > rate for x in got):
+            return r if r == len(test) else b
+    return None
+
+
+def own_title_run(test: list, c: int, sig: str, title: str, after: list):
+    """Where the title the edition prints at `c` ends when it is the unit's own, in several words
+    or another form: one of them shares more with `title` than with the next unit's (SN 34.16,
+    Cᵉ: «samāpatti abhinīhāra kusala suttaṃ» for «samāpattimūlakaabhinīhārasuttaṃ»); else None."""
+    from foureditions.sources.layout_kinds import TITLE
+    own, nxt = _name(title), _name(after[0]) if after else ''
+    if not own or not nxt:
+        return None
+    r, mine, theirs = c, 0, 0
+    while r < len(test) and kind_of(test[r], sig) == TITLE:
+        a = _name(test[r])
+        x, y = common_run(a, own), common_run(a, nxt)
+        if len(a) >= CLOSING_LETTERS and max(x, y) >= .6 * len(a):
+            mine = max(mine, x - y)
+            theirs = max(theirs, y - x)
+        r += 1
+        if _whole_title(test[r - 1]):
+            break                       # what follows is another title (Snp 5.7, Cᵉ)
+    # another ordinal is another sutta (AN 5.96, Cᵉ: «dutiyaakuppasuttaṃ», after «akuppasuttaṃ»)
+    whole = r > c and _whole_title(test[r - 1]) and _ordinals(test[c:r]) <= _ordinals([title])
+    return r if whole and mine >= TITLE_OWN_MORE and mine > theirs else None
+
+
+def own_title_start(test: list, start: int, w0: int, sig: str, title: str, text: list = ()) -> int:
+    """`start`, or the edition's own title when it is printed once in the witness and nothing
+    says another unit opens or closes between: before `start`, no title nor colophon between
+    (Vin VI.64, Cᵉ: 55 words the VRI abbreviates, before the first anchor); after it, no farther
+    than the first anchor (AN 6.82, Cᵉ: the close of AN 6.81 before «dutiyanirayasuttaṃ»), nor past the words the base's `text` opens
+    with (Kv I.156, Eᵉ: «tissopikathā» below two of its questions)."""
+    from foureditions.sources.layout_kinds import COLOPHON, TITLE
+    own = letters(title)
+    if len(own) < CLOSING_LETTERS:
+        return start
+    at = [c for c in range(len(test)) if letters(test[c]) == own and kind_of(test[c], sig) == TITLE]
+    if len(at) != 1:
+        return start
+    c = at[0]
+    if start < c <= w0:
+        # with the words of the same title before it (Vin II.75, Cᵉ: «dutiya rahonisajjasikkhāpadaṃ»)
+        # and the vagga's title (`past_vagga`)
+        while c > start and kind_of(test[c - 1], sig) == TITLE \
+                and (not _whole_title(test[c - 1]) or 'vagg' in letters(test[c - 1])):
+            c -= 1
+        opens = set(_runs(list(text)[:SKIP + 3]))
+        if len(opens & set(_runs(test[start:c]))) > 1 and not opens & set(_runs(test[c:c + EDGE_WORDS])):
+            return start
+        return c
+    if c < start and not any(kind_of(test[x], sig) in (TITLE, COLOPHON) for x in range(c + 1, start)):
+        return c
+    return start
+
+
+def place_before(test: list, start: int, sig: str, head: set, theirs: set, title: str = '') -> tuple:
+    """`(start, closed)`: `start` moved back over the words that say where the sutta was given, and
+    over the edition's title before them. Between the title and `start` the base's own opening words
+    count too (SN 45.151, Eᵉ: «nāgo. himavantam ‖ bhikkhave pabbatarājaṃ»); without a title, only a
+    place, and the formula it is in (AN 3.76, Cᵉ: «sāvatthinidānaṃ ‖ atha kho»). `closed`: the title
+    there is the unit before's (`theirs`) or a vagga's, and is left (SN 45.172, Eᵉ: «oghavaggo
+    aṭṭhamo. sāvatthinidānam ‖ ogho»). A `start` already on the unit's own title goes back only
+    over a place after such a one (SN 22.124, Eᵉ: «sutavā. bārāṇasinidānaṃ ‖ kappo», the sutta
+    before, abridged to its title)."""
+    from foureditions.sources.layout_kinds import COLOPHON, TITLE
+    titled = start < len(test) and kind_of(test[start], sig) == TITLE and len(letters(test[start])) > 3
+    place, c = None, start - 1
+    while c >= max(0, start - PLACE_WORDS):
+        a, k = letters(test[c]), kind_of(test[c], sig)
+        if k == TITLE:
+            if c == start - 1:
+                return start, False
+            r, other = c, False
+            while r >= 0 and kind_of(test[r], sig) == TITLE:
+                x = letters(test[r])
+                other = other or x in theirs or 'vagg' in x and not like_title(test[r], title)
+                r -= 1
+            if other and kind_of(test[c], sig) == TITLE and not titled \
+                    and letters(test[c]) not in theirs and 'vagg' not in letters(test[c]) \
+                    and not is_ordinal(letters(test[c])):
+                return c, True              # the vagga's title, then the sutta's (SN 12.41, Eᵉ)
+            if other:
+                return (c + 1, True) if place is not None else (start, False)
+            return (start, False) if titled else (r + 1, False)
+        if k == COLOPHON or a in theirs or not (_PLACE.fullmatch(a) or a in _PLACE_MORE or a in head):
+            break
+        if _PLACE.fullmatch(a):
+            place = c
+        c -= 1
+    if place is None or titled:
+        return start, False
+    while place > 0 and letters(test[place - 1]) in _OPENING and kind_of(test[place - 1], sig) \
+            not in (TITLE, COLOPHON) and letters(test[place - 1]) not in theirs:
+        place -= 1
+    # («CULLAVAGGA Tena ‖ samayena», one line of capitals: Vin VII.41, Eᵉ)
+    if place > 0 and letters(test[place]) == 'samayena' and letters(test[place - 1]) == 'tena':
+        place -= 1
+    return place, True
+
+
+def past_vagga(test: list, start: int, w0: int, sig: str, title: str, before: list) -> int:
+    """`start` after the vagga's title printed there, when it is one the base prints at the end of
+    the unit before (`before`: SN 17.31, Eᵉ, «catuttho vaggo ‖ chindi»), and after its number
+    (SN 12.41, Eᵉ: «gahapativaggo pañcamo ‖ pañcaverabhayā»). Named otherwise than in the base, no
+    other unit would have it, and it stays (SN 4.11, Cᵉ: «rajjavaggo», «dutiyavaggo»)."""
+    from foureditions.sources.layout_kinds import TITLE
+    own = letters(title)
+    for n in range(CLOSING_WORDS - 1, 0, -1):
+        run = ''.join(letters(x) for x in test[start:start + n])
+        if 'vagg' in run and start + n <= w0 \
+                and all(kind_of(x, sig) == TITLE for x in test[start:start + n + 1]) \
+                and _nearest(run, before[-4:]) <= CLOSING_RATE and _rate(run, own) > CLOSING_RATE:
+            start += n
+            break
+    # (not «avijjāvaggo ‖ paṭhama samudayadhammasuttaṃ», SN 22.126, Cᵉ)
+    if 0 < start < w0 and is_ordinal(letters(test[start])) and letters(test[start])[-1:] == 'o' \
+            and 'vagg' in letters(test[start - 1]) \
+            and all(kind_of(x, sig) == TITLE for x in test[start - 1:start + 2]):
+        start += 1
+    return start
+
+
+#: words of the next unit's opening an end may have taken, and letters of it that must be read
+#: there, the words after the end included, to know it
+NEXT_WORDS = 10
+NEXT_LETTERS = 12
+
+
+def before_next(test: list, start: int, end: int, w1: int, base: list, after: list, sig: str) -> int:
+    """`end` before the words of the next unit's opening it had taken: from them on, the witness
+    reads as the next unit's text does (`after`, with its title or without it), or they are its
+    first words exactly and what precedes them is the base's close; and the base does not close
+    with them. They were aligned on what the base prints last and the edition does not (AN 5.79,
+    Eᵉ: «navamaṃ» on «pañcimāni ‖ bhikkhave»). No word up to the anchor `w1` is given up, nor
+    words of the base that what stays does not have, nor the unit's own title, printed last (Thag
+    1.83, Cᵉ: «sīhattheragāthā», much like the next one's)."""
+    from foureditions.sources.layout_kinds import TITLE
+    own, nxt = letters(base[0]) if base else '', letters(after[0]) if after else ''
+    if w1 >= end:                             # an anchor past the end was the neighbour's
+        w1 = start
+    tail = [letters(x) for x in base[-4:]]
+    owed = None
+    best = (CLOSING_RATE, end)
+    for skip in range(0, 3):
+        text = ''.join(letters(x) for x in list(after)[skip:skip + 2 * NEXT_WORDS])
+        if len(text) < NEXT_LETTERS:
+            continue
+        for k in range(1, NEXT_WORDS + 1):
+            c = end - k
+            if c <= max(start, w1):
+                break
+            a = letters(test[c])
+            if kind_of(test[c], sig) == TITLE and _rate(a, own) <= CLOSING_RATE and _rate(a, own) < _rate(a, nxt):
+                break
+            took = ''.join(letters(x) for x in test[c:end])
+            if not took or _rate_up_to(took, text[:len(took)], CLOSING_RATE) > CLOSING_RATE:
+                continue
+            read = ''.join(letters(x) for x in test[c:end + 3])
+            rate = _rate_up_to(read, text[:len(read)], CLOSING_RATE) if len(read) >= NEXT_LETTERS else 1.0
+            closed = letters(test[c - 1])
+            if rate > CLOSING_RATE and text.startswith(took) \
+                    and any(_rate_up_to(closed, x, CLOSING_RATE) <= CLOSING_RATE for x in tail if x):
+                rate = CLOSING_RATE / 2
+            if rate >= best[0] or _nearest(took, base[-4:]) <= CLOSING_RATE:
+                continue
+            if owed is None:
+                owed = _runs(base)
+            kept = _runs(test[start:c])
+            if any(owed[r] > kept[r] for r in _runs(test[max(start, c - 2):end])):
+                continue
+            best = (rate, c)
+    return before_next_title(test, start, best[1], w1, base, after)
+
+
+def before_next_title(test: list, start: int, end: int, w1: int, base: list, after: list) -> int:
+    """`end` before the next unit's title, printed shortened or in several words (Tha-ap 13, Eᵉ:
+    «samattaṃ ekatthambhika ‖ siddhatthassa»; SN 48.45, Cᵉ: «dutiya ‖ pubbārāmasuttaṃ»), with the
+    place it may carry («kokāliko sāvatthi»). It is the next one's if the rest of the title or the
+    next unit's text follows, or if this one's «samattaṃ» precedes."""
+    if not base or not after:
+        return end
+    own, nxt = letters(base[0]), letters(after[0])
+    if w1 >= end:
+        w1 = start
+    c = end - 1
+    while c > max(start, w1) and _PLACE.fullmatch(letters(test[c])):
+        c -= 1
+    a = letters(test[c]) if c > max(start, w1) else ''
+    if len(a) < CLOSING_LETTERS or not nxt.startswith(a[:-1]) or own.startswith(a[:-1]) \
+            or any(letters(x).startswith(a[:-1]) for x in base[-NEXT_WORDS:]):
+        return end
+    if letters(test[c - 1]) == 'samattam' \
+            or ''.join(letters(x) for x in test[c:end + 3]).startswith(nxt[:-1]):
+        return c
+    read = ''.join(letters(x) for x in test[end:end + 4])
+    for skip in (1, 2, 3):
+        text = ''.join(letters(x) for x in list(after)[skip:skip + NEXT_WORDS])
+        if len(read) >= NEXT_LETTERS and _rate_up_to(read, text[:len(read)], CLOSING_RATE) <= CLOSING_RATE:
+            return c
+    return end
+
+
+def is_ordinal(a: str) -> bool:
+    return bool(re.fullmatch(r'(?:pathama|dutiya|tatiya|catuttha|pancama|chattha|sattama|atthama|'
+                             r'navama|dasama|\w*dasama|\w*visatima)?(?:o|m|a|am)?'
+                             r'|(?:patham|dutiy|tatiy|catutth|pancam|chatth|sattam|attham|navam|dasam)o', a))
 
 
 def by_layout(test: list, start: int, end: int, sig: str, w0: int, w1: int,
@@ -366,18 +788,30 @@ def by_layout(test: list, start: int, end: int, sig: str, w0: int, w1: int,
     while start < w0 and kind_of(test[start], sig) == COLOPHON \
             and letters(test[start]) not in head:
         start += 1
-    while end > w1 + 1 and kind_of(test[end - 1], sig) == TITLE \
+    # ...nor the titles the unit closes with, in another form (Thag 1.68, Eᵉ: «ekuddāniyo thero»)
+    closing, last = list(base_tail or ()), end
+    while last > w1 + 1 and kind_of(test[last - 1], sig) in (TITLE, COLOPHON):
+        last -= 1
+    held = own_closing(test, last, sig, closing, after) if last < end else None
+    held = min(held, end) if held is not None else 0
+    while end > max(w1 + 1, held) and kind_of(test[end - 1], sig) == TITLE \
             and not (own and letters(test[end - 1]) == own) \
             and letters(test[end - 1]) not in tail:
         end -= 1
     # the words after the last anchor, up to `MAX_GAP` of them, are the unit's only up to a title
     # of the edition there: the unit after opens with it (SN 11.11, Cᵉ: «dutiya
     # devāsattavatapadasuttaṃ ekaṃ samayaṃ bhagavā», an opening the VRI abbreviates)
-    for c in range(max(w1 + 1, end - MAX_GAP), end):
+    c = max(w1 + 1, end - MAX_GAP)
+    while c < end:
         if kind_of(test[c], sig) == TITLE and letters(test[c]) not in tail \
                 and not (own and letters(test[c]) == own):
-            end = c
-            break
+            mine = own_closing(test, c, sig, closing, after) or own_title_run(test, c, sig, title, after)
+            if mine is None:
+                end = c
+                break
+            c = mine
+            continue
+        c += 1
     # likewise the words before the first anchor, up to `MAX_GAP` of them, are the unit's only
     # from a title of the edition there on: it opens the unit (SN 43.15, Cᵉ: «…saraṇagāmiñca
     # maggaṃ anusāsanīti parāyaṇasuttāni parāyaṇañca vo bhikkhave»)
@@ -391,16 +825,43 @@ def by_layout(test: list, start: int, end: int, sig: str, w0: int, w1: int,
         if theirs and letters(test[c]) == theirs and kind_of(test[c], sig) == TITLE:
             start = c + 1
             break
+    # ...nor past a title the unit opens with, or the base's first words: the later one is a line
+    # inside it (SN 17.31, Eᵉ: «chindi. sāvatthi … ‖ lābhasakkārasiloko abhibhūto»; Thag 1.40, Eᵉ:
+    # «sattiyā viya omaṭṭho … ‖ vaḍḍhamāno thero», the name printed after the verse)
+    opening, left = set(_runs(list(base_head or ())[:SKIP + 3])), False
     for c in range(min(w0, start + MAX_GAP) - 1, start, -1):
         if kind_of(test[c], sig) == TITLE and kind_of(test[c - 1], sig) != TITLE:
-            start = c
+            like = lambda i: common_run(letters(test[i]), own)
+            n = start
+            while n < c and kind_of(test[n], sig) == TITLE:
+                n += 1
+            # not the title the unit before closes with (Dhātuk I.12, Eᵉ), nor one a colophon
+            # follows (Tha-ap 103, Cᵉ: «buddhavaggadasakaṃ paṭhamasatakaṃ samattaṃ»)
+            theirs_too = _nearest(''.join(letters(x) for x in test[start:n + 1]), before[-4:]) \
+                <= CLOSING_RATE or _nearest(''.join(letters(x) for x in test[start:n]), before[-4:]) \
+                <= CLOSING_RATE or any(kind_of(x, sig) == COLOPHON for x in test[start:c])
+            theirs_too = theirs_too and _rate(letters(test[start]), own) > CLOSING_RATE  # (Pv 17, Eᵉ)
+            its = n > start and letters(test[start]) not in theirs_end and not theirs_too \
+                and like(start) >= like(c) and 'namo' not in {letters(x) for x in test[start:c]}
+            if not its and not opening & set(_runs(test[start:c])):
+                start = c
+                break
+            # a vagga's title before it is left (SN 17.31, Eᵉ: «catuttho vaggo ‖ chindi»); alone,
+            # the later title opens the unit (SN 15.1, Eᵉ)
+            v = max((x + 1 for x in range(start, n) if re.search('vagg|samyutt', letters(test[x]))
+                     and letters(test[x]) != own and letters(test[x]) not in head), default=start)
+            while start < v < n and is_ordinal(letters(test[v])) and letters(test[v])[-1:] == 'o':
+                v += 1
+            if v > start:
+                start, left = (v if v < n else c), True
             break
     # the unit's title in another form just before the start, whatever its layout (Tha-ap 520,
     # Eᵉ: «…apadānaṃ samattaṃ ghosasaññaka», laid out in the colophon line before)
     if start > 0 and title and like_title(test[start - 1], title) and start <= w0 \
             and letters(test[start - 1]) not in theirs_end and letters(test[start - 1]) != theirs:
         start -= 1
-    k = 0
+    start, closed = place_before(test, start, sig, head, theirs_end | {theirs}, title)
+    k = TAKE_BACK if closed or left else 0
     # a start on the unit's own title takes no title before it (Vin III.34, Cᵉ: the rule before
     # closes with «sattamasikkhāpadaṃ», laid out as a title)
     while start > 0 and k < TAKE_BACK and kind_of(test[start - 1], sig) == TITLE \
@@ -409,21 +870,35 @@ def by_layout(test: list, start: int, end: int, sig: str, w0: int, w1: int,
             and letters(test[start - 1]) != theirs:
         start -= 1
         k += 1
+    start = past_vagga(test, start, w0, sig, title, before)
     # the next unit's title in another form, last, is the next unit's (Tha-ap 520, Eᵉ:
     # «…apadānaṃ samattaṃ sabbaphaladāyaka»)
     if after and end - 1 > w1 and like_title(test[end - 1], after[0]) \
             and not (title and like_title(test[end - 1], title)) \
             and letters(test[end - 1]) not in tail:
         end -= 1
+    # the closing formula goes with its last word (Thag 1.47, Cᵉ: «āyasmā ujjayo thero gāthaṃ ‖
+    # abhāsitthāti ujjayattheragāthā»: the VRI does not print it)
+    if 0 < end < len(test) and letters(test[end]).startswith('abhasi') \
+            and letters(test[end - 1]) in ('gatham', 'gathayo'):
+        end += 1
+    # the titles the base closes with, printed after the text
+    if end < len(test) and kind_of(test[end], sig) in (TITLE, COLOPHON):
+        end = own_closing(test, end, sig, closing, after) or end
     # the unit's own title printed after its text is the unit's, whatever was aligned on it
     # (Thag 1.22, Cᵉ: «…gāthaṃ abhāsitthāti cittakattheragāthā», where the next unit's title,
     # «gosālattheragāthā», was aligned)
-    if own and end < len(test) and letters(test[end]) == own \
-            and kind_of(test[end], sig) in (TITLE, COLOPHON):
-        end += 1
+    if own and end < len(test) and _rate(letters(test[end]), own) <= CLOSING_RATE \
+            and (not after or _rate(letters(test[end]), own) < _rate(letters(test[end]), letters(after[0]))) \
+            and kind_of(test[end], sig) in (TITLE, COLOPHON) \
+            and (_whole_title(test[end]) or end + 1 == len(test) or kind_of(test[end + 1], sig) != TITLE):
+        end += 1                    # not the first word of the next one (Vin VI.103, Cᵉ)
     k = 0
     while end < len(test) and k < TAKE_BACK and kind_of(test[end], sig) == COLOPHON \
-            and letters(test[end]) not in theirs_start:
+            and letters(test[end]) not in theirs_start \
+            and not (after and (end + 1 == len(test) or kind_of(test[end + 1], sig) != COLOPHON)
+                     and not is_ordinal(letters(test[end])) and like_title(test[end], after[0])
+                     and not like_title(test[end], title)):
         end += 1
         k += 1
     return start, end
@@ -458,10 +933,14 @@ def own_title_at(test: list, lo: int, hi: int, sig: str, title: str):
     own = letters(title)
     if not own:
         return None
-    for c in range(min(hi, len(test)) - 1, max(lo, 0) - 1, -1):
-        if letters(test[c]) == own and kind_of(test[c], sig) == TITLE:
+    found = [c for c in range(max(lo, 0), min(hi, len(test))) if kind_of(test[c], sig) == TITLE]
+    for c in reversed(found):
+        if letters(test[c]) == own:
             return c
-    return None
+    # ...or in another spelling (Pv 17, Eᵉ: «maṭṭakuṇḍalīpetavatthu»), only if it is not as near
+    # another title there
+    near = [c for c in found if len(own) >= 2 * CLOSING_LETTERS and _rate(letters(test[c]), own) <= CLOSING_RATE / 2]
+    return near[0] if len(near) == 1 else None
 
 
 #: a stretch longer than this many times the base (plus `LONG_PLUS` words) has an anchor in a

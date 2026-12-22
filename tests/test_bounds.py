@@ -160,3 +160,108 @@ def test_a_divided_closing_before_a_surplus_is_kept():
     got = co._surplus_reading('visālakkhivimānaṃ', 'visālakkhī vimānaṃ pāricchattakavimānavatthu '
                               'pāricchattake koviḷāre ramaṇīye manorame dibbamālaṃ ganthamānā', True)
     assert str(got) == 'visālakkhī vimānaṃ'                                # Vv 37, Cᵉ
+def test_a_cut_takes_no_text_of_the_unit_s_own():
+    # SN 40.10, Cᵉ: the groups of six hundred to eighty thousand devatās repeat the first one's text
+    base = 'a b c d e a b c d f g h'.split()
+    none = lambda n: []
+    assert b.takes_own(base, 'a b c d f'.split(), 'a b c d e'.split(), none, 1)
+    # the unit after has it, and what goes holds it once: it is that unit's
+    assert not b.takes_own(base, 'a b c d f'.split(), 'a b c d e'.split(),
+                           lambda n: 'a b c d f'.split() if n == 1 else [], 1)
+    # ...twice: one is this unit's (SN 45.69, Eᵉ)
+    assert b.takes_own(base, 'a b c d f a b c d f'.split(), 'a b c d e'.split(),
+                       lambda n: 'a b c d f'.split() if n == 1 else [], 1)
+
+
+@pytest.mark.parametrize('uid, e, first, last, least', [
+    ('DN 7', 'bjt', None, ['jāliyasuttaṃ', 'niṭṭhitaṃ'], 386),
+    ('SN 40.10', 'bjt', ['sakkasuttaṃ', 'ekaṃ', 'samayaṃ'], ['phoṭṭhabbehīti'], 1999),
+    ('SN 45.42-47', 'pts', ['anusayam', 'sace'], None, 140),
+    ('AN 7.81', 'bjt', ['tatiyavinayadharasobhanasuttaṃ'], ['vinayadharo', 'sobhatīti'], 40)])
+def test_the_texts_the_bounds_took_away_stay(uid, e, first, last, least):
+    t = _edges(uid, e)
+    assert len(t) >= least
+    assert first is None or t[:len(first)] == first
+    assert last is None or t[-len(last):] == last
+
+
+def test_a_passage_that_comes_back_further_on_and_one_the_next_sutta_opens_with():
+    # as it enters the collation: the cut at a title comes after the bounds
+    from foureditions.alignment import collate as co
+    from foureditions.research.precision.measure_auto_bounds import texts_kept
+    t = texts_kept(co, co.locate(co._units(), 'SN 45.69'))['Ee']['on']
+    assert 'yonisomanasikārasampannassetam' in t and len(t) < 300
+    t = _edges('AN 10.199', 'pts')                      # «…na sevitabbo ‖ …puggalo sevitabbo»
+    assert t[0] == 'dasahi' and 'paṭivirato' in t
+
+
+def test_an_edge_found_in_two_places_is_the_one_the_anchors_point_to():
+    # AN 7.81, Cᵉ: with the closing ordinal, a word of the next sutta; without it, the unit's own end
+    assert b.fewest([(0.04, 0, 39), (0.0, 1, 95), (0.0, 2, 96)], 94)[2] == 95
+    # AN 3.112, Eᵉ: the same place with one word more, nothing left out
+    assert b.fewest([(0.04, 0, 94), (0.0, 1, 95)], 94)[1] == 0
+
+
+def test_an_opening_shared_out_among_several_suttas_comes_with_the_unit():
+    assert _edges('AN 5.248', 'pts')[:3] == ['pañcime', 'bhikkhave', 'ādīnavā']
+
+
+def _kept(uid: str, e: str) -> list:
+    """The witness as it enters the collation with the bounds on, after the cut at a title."""
+    from foureditions.alignment import collate as co
+    from foureditions.research.precision.measure_auto_bounds import texts_kept
+    return texts_kept(co, co.locate(co._units(), uid))[{'pts': 'Ee', 'bjt': 'Ce'}[e]]['on']
+
+
+@pytest.mark.parametrize('uid, e, first, last', [
+    # the seven texts the bounds cut in the whole corpus, and MN 16
+    ('Vin VI.64', 'bjt', 'tikāpattimānattaṃ so parivutthaparivāso', None),
+    ('SN 17.31', 'pts', 'chindi sāvatthi dāruṇo', None),
+    ('SN 34.16', 'bjt', None, 'na samādhismiṃ abhinīhārakusalo'),
+    ('SN 34.17', 'bjt', None, 'na samādhismiṃ sakkaccakārī'),
+    ('SN 40.11', 'bjt', 'nandanasuttāni atha kho nandano', None),
+    ('Thag 1.40', 'pts', 'sattiyā viya omaṭṭho', None),
+    ('Pv 17', 'pts', 'maṭṭakuṇḍalīpetavatthu see', None),
+    ('MN 16', 'bjt', 'cetokhilasuttaṃ evaṃ me sutaṃ', None),
+    # the place, the title in several words, the signature, the closing formula, the last colophon
+    ('AN 3.76', 'bjt', 'sāvatthinidānaṃ atha kho', None),
+    ('SN 45.151', 'pts', 'nāgo himavantam bhikkhave', None),
+    ('Vin II.75', 'bjt', 'dutiya rahonisajjasikkhāpadaṃ', None),
+    ('Thag 1.68', 'pts', None, 'ekuddāniyo thero'),
+    ('Thag 1.47', 'bjt', None, 'gāthaṃ abhāsitthāti ujjayattheragāthā'),
+    ('MN 152', 'pts', None, 'uparipaṇṇāsaṃ sammataṃ'),
+    ('Kv I.156', 'pts', 'a atthi gabbhaseyyāya arahattappattīti', None)])
+def test_the_edition_s_own_title_place_and_closing_stay(uid, e, first, last):
+    t = ' '.join(_kept(uid, e))
+    assert first is None or t.startswith(first + ' ')
+    assert last is None or t.endswith(' ' + last)
+
+
+@pytest.mark.parametrize('uid, e, first, last', [
+    ('SN 12.41', 'pts', 'pañcaverabhayā sāvatthiyaṃ', None),           # not «pañcamo», the vagga's
+    ('Tha-ap 103', 'bjt', 'bhikkhādāyīvaggo', None),                    # nor the colophon before it
+    ('AN 5.95', 'bjt', None, 'akuppaṃ paṭivijjhatīti'),                 # nor «dutiyaakuppasuttaṃ»
+    ('SN 27.10', 'bjt', None, 'kilesa saṃyuttaṃ niṭṭhitaṃ'),
+    ('Vin VI.103', 'bjt', None, 'adhikaraṇañceva kiccañca'),
+    ('Tha-ap 3', 'pts', None, 'samattaṃ')])                             # nor «mahāmoggallāna»
+def test_the_neighbour_s_title_does_not_come_with_them(uid, e, first, last):
+    t = ' '.join(_kept(uid, e))
+    assert first is None or t.startswith(first + ' ')
+    assert last is None or t.endswith(' ' + last)
+
+
+@pytest.mark.parametrize('uid, e, last', [
+    ('AN 5.79', 'pts', None),                       # «navamaṃ» was read «pañcimāni»
+    ('AN 3.106', 'pts', 'viharantīti'),             # «ye ‖ hi keci bhikkhave»
+    ('Ud 2.9', 'pts', 'duratikkamāti'),             # «evam me ‖ sutaṃ»
+    ('Vv 39', 'bjt', 'mañjeṭṭhaka vimānaṃ'),
+    ('SN 47.2', 'pts', 'anusāsanīti'),
+    ('AN 5.253', 'pts', 'upaṭṭhāpetabboti'),        # the last anchor lies past the end
+    ('Tha-ap 13', 'pts', 'samattaṃ'),               # «ekatthambhika», the next title shortened
+    ('SN 6.9', 'pts', 'pāpakanti'),                 # «kokāliko sāvatthi», with its place
+    ('Thag 1.83', 'bjt', 'abhāsitthāti sīhattheragāthā'),       # the unit's own: it stays
+    ('AN 4.121', 'pts', 'cattāri bhayāni')])        # its own close, much like the next one's opening
+def test_an_end_takes_no_word_of_the_next_unit_s_opening(uid, e, last):
+    t = ' '.join(_kept(uid, e))
+    assert not t.endswith('pañcimāni')
+    assert last is None or t.endswith(last)
