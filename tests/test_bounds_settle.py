@@ -34,9 +34,69 @@ def test_pairs_count_only_words_running():
     ('SN 25.2', 'bjt', None, 'niyato sambodhiparāyanoti'),
     # nor take another sutta's title for the unit's: its own words stay
     ('SN 56.89', 'pts', 'kukkuṭasūkara evameva', 'kukkuṭasūkarapaṭiggahaṇā appaṭiviratā'),
-    ('SN 56.76', 'pts', 'musāvāda evameva', None),              # «pharusam» is further on, and stays
+    # between titles that fit, the text with the unit's own words
+    ('SN 56.76', 'pts', 'pharusam evameva', 'pharusāya vācāya appaṭiviratā'),
+    ('SN 55.55', 'bjt', 'phalasuttaṃ cattārome', 'sotāpattiphalasacchikiriyāya saṃvattantīti'),
+    ('SN 24.15', 'bjt', 'hoti tathāgata suttaṃ', None),
+    # the vagga's own closing, with the next vagga after it
+    ('Vin VIII.13', 'pts', None, 'parimaṇḍalavaggo paṭhamo'),
+    ('Vin VIII.14', 'bjt', None, 'ujjagghikavaggo dutiyo'),
+    # the colophon before goes out with its number, and a title in several words stays whole
+    ('Tha-ap 243', 'pts', None, 'samattaṃ'),
+    ('Thī-ap 32', 'pts', 'caturāsītiṃ brāhmaṇakaññā bhikkhunī sahassāni', None),
 ])
 def test_the_edges_the_review_asked_for(uid, e, first, last):
     t = ' '.join(_kept(uid, e))
     assert first is None or t.startswith(first + ' ')
     assert last is None or t.endswith(' ' + last)
+
+
+@pytest.mark.parametrize('test, end', [
+    (['a', 'b', 'c', 'd', 'parimaṇḍalavaggo', 'paṭhamo', 'x', 'y'], 6),
+    (['a', 'b', 'c', 'd', 'x', 'y', 'z', 'w'], 8),                      # not printed: nothing moves
+    (['a', 'b', 'c', 'd', 'e'] + ['parimaṇḍalavaggo', 'paṭhamo'] * 2 + ['x', 'y'], 11),    # twice: not told
+])
+def test_the_end_goes_back_to_the_vagga_s_own_closing(test, end):
+    base = ['a', 'b', 'c', 'parimaṇḍalavaggo', 'paṭhamo']
+    assert st.past_own_vagga(base, test, 0, len(test)) == end
+
+
+def test_the_number_of_a_vagga():
+    from foureditions.alignment import bounds as B
+    assert all(st.TENS.search(B.letters(w)) or B.is_ordinal(B.letters(w)) for w in
+               ('catuttho', 'catubbīsatimo', 'ekūnatiṃsamo', 'catuttiṃso', 'ekacattārīso', 'aṭṭhacattālīso',
+                'tepaññāso', 'chaṭṭamo'))
+    assert not any(st.TENS.search(B.letters(w)) for w in ('upāli', 'tiṇamuṭṭhidāyaka', 'pilindavaccha'))
+
+
+#: (unit, siglum) → what the note says at that place, or None where there is no note
+@pytest.mark.parametrize('uid, sig, at', [
+    ('AN 9.26', 'Ce', {31: 'cittaṃ paricitaṃ', 45: None, 47: 'atha kho', 109: None, 164: None}),
+    ('SN 34.15', 'Ee', {46: ''}),
+    ('SN 36.27', 'Ee', {26: 'atthagamaṃ ca', 31: None, 80: ''}),
+    ('SN 51.5', 'Ee', {75: None, 76: 'abhipphādesuṃ', 93: ''}),
+    ('SN 35.24', 'Ee', {34: None, 45: '', 52: ''}),
+    ('SN 55.19', 'Ee', {10: None, 24: '', 84: ''}),
+])
+def test_the_notes_set_by_hand_find_their_place(uid, sig, at):
+    from foureditions.alignment import collate as co
+    from foureditions.apparatus import collated as cl
+    seen, report, run = {}, {}, co._note_exceptions
+
+    def spy(out, base_words, unit, rep):
+        got = run(out, base_words, unit, report)
+        seen.update({v.position: v.readings[sig] for v in got if sig in v.readings})
+        return got
+    co._note_exceptions = spy
+    try:
+        cl.aparato(uid, review=False)
+    finally:
+        co._note_exceptions = run
+    assert 'excepción de nota sin su sitio' not in report
+    assert {k: seen.get(k) for k in at} == at
+
+
+@pytest.mark.parametrize('uid', ['SN 35.34', 'Vin VI.45'])
+def test_the_pts_prints_only_a_skeleton_and_is_not_collated(uid):
+    from foureditions.alignment import collate as co
+    assert co.WINDOW_EXCEPTIONS[uid, 'pts'] == co.NOT_COLLATED

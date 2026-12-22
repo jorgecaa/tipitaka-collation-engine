@@ -119,7 +119,7 @@ Vin VI.25	Ee	158	413	173	141	20	20	26	-6	0	32	0	0	0	0	… ‖ saṅghena sudhamm
 Vin VI.25	Ce	158	386	198	159	20	0	19	0	20	19	0	0	0	0	
 Vin VI.35	Ee	502	158	158	158	116	116	0	0	0	0	0	0	0	0	
 Vin VI.35	Ce	502	634	505	504	1	1	1	0	0	1	0	0	0	0	
-Vin VI.45	Ee	171	184	54	61	20	20	-1	6	0	0	0	7	0	0	
+Vin VI.45	Ee	171	184	0	0											
 Vin VI.45	Ce	171	350	350	323	40	13	-1	-1	27	0	0	0	0	0	
 Vin VI.56	Ee	303	367	232	170	40	-1	20	-1	41	21	0	0	0	0	
 Vin VI.56	Ce	303	472	343	302	22	-1	20	2	23	18	0	0	0	0	
@@ -145,13 +145,13 @@ Vin VII.66	Ee	1019	1220	1042	1000	20	-1	20	-1	21	21	0	0	0	0
 Vin VII.66	Ce	1019	1328	1070	1029	20	-1	20	0	21	20	0	0	0	0	
 Vin VIII.3	Ee	422	527	350	308	20	-1	20	-1	21	21	0	0	4	0	…nissaggiyaṃ sāvatthiyā paññattaṃ āyasmantaṃ upanandaṃ sakyaputtaṃ ārabbha āyasmā upanando sakyaputto paribbājakena saddhiṃ kayavikkayaṃ samāpajji ekā paññatti chahi samuṭṭhānehi samuṭṭhāti kosiyavaggo dutiyo ‖ atirekapattaṃ dasāhaṃ atikkāmentassa nissaggiyaṃ sāvatthiyā paññattaṃ chabbaggiye bhikkhū ārabbha chabbaggiyā bhikkhū atirekapattaṃ … nānappakārakā dve ca pattāni bhesajjaṃ vassikā dānapañcamaṃ sāmaṃ vāyāpanacceko sāsaṅkaṃ saṅghikena cāti ‖ yan tena bhagavatā jānatā passatā arahatā sammāsambuddhena sampajānamusāvāde pācittiyaṃ kattha paññattanti sāvatthiyā paññattaṃ kaṃ ārabbhāti hatthakaṃ sakyaputtaṃ ārabbha kismiṃ vatthusminti hatthako…
 Vin VIII.3	Ce	422	565	457	420	20	-1	20	4	21	16	0	0	0	0	
-Vin VIII.13	Ee	252	370	141	135	20	-1	24	0	21	0	0	15	0	2	
+Vin VIII.13	Ee	252	370	141	100	20	-1	24	4	21	20	0	0	0	0	
 Vin VIII.13	Ce	252	524	370	350	0	0	20	0	0	20	0	0	0	0	
 Vin VIII.23	Ee	170	190	176	155	20	-1	0	0	21	0	0	0	0	0	
 Vin VIII.23	Ce	170	356	193	171	1	-1	20	0	2	20	0	0	0	0	
 Vin VIII.33	Ee	97	154	154	154	18	18	124	124	0	0	0	0	0	0	
 Vin VIII.33	Ce	97	138	138	96	41	-1	0	0	42	0	0	0	0	0	
-Vin VIII.43	Ee	342	339	266	266	20	20	-5	-5	0	0	0	0	0	0	… ‖ pācittiyaṃ rājagahe paññattaṃ sambahulā bhikkhuniyo ārabbha sambahulā bhikkhuniyo vassaṃ vutthā cārikaṃ na … sambahulā bhikkhuniyo ārabbha sambahulā bhikkhuniyo anāpucchā ārāmaṃ pavisiṃsu ekā paññatti dve anupaññattiyo ‖ …
+Vin VIII.43	Ee	342	339	266	246	20	20	-5	-25	0	20	0	0	0	4	… ‖ pācittiyaṃ rājagahe paññattaṃ sambahulā bhikkhuniyo ārabbha sambahulā bhikkhuniyo vassaṃ vutthā cārikaṃ na … pariyāpuṇiṃsu ekā paññatti dvīhi s s padasodhamme tiracchānavijjaṃ vācentiyā pācittiyaṃ cittāgāravaggo pañcamo ‖ jānaṃ sabhikkhukaṃ ārāmaṃ anāpucchā pavisantiyā pācittiyaṃ sāvatthiyā paññattaṃ sambahulā bhikkhuniyo ārabbha sambahulā bhikkhuniyo anāpucchā ārāmaṃ pavisiṃsu ekā paññatti dve anupaññattiyo…
 Vin VIII.43	Ce	342	433	361	341	-1	-1	20	0	0	20	0	0	0	0	
 Vin VIII.53	Ee	155	382	182	144	20	2	20	0	18	20	0	0	0	0	
 Vin VIII.53	Ce	155	336	197	156	20	-1	20	0	21	20	0	0	0	0	
@@ -339,7 +339,7 @@ SN 27.8	Ee	29	125	44	28	16	0	-1	-1	16	0	0	0	0	0
 SN 27.8	Ce	29	115	52	32	20	0	-1	-1	20	0	0	0	0	0	
 SN 28.8	Ee	16	246	70	16	1	0	34	-1	19	35	0	0	0	0	
 SN 28.8	Ce	16	276	276	16	70	0	171	-1	88	172	0	0	0	-1	
-SN 29.8	Ee	44	329	329	283	47	1	15	15	46	0	0	0	0	0	
+SN 29.8	Ee	44	329	329	50	47	1	15	-2	129	150	0	0	0	1	
 SN 29.8	Ce	44	404	404	324	164	84	191	191	80	0	0	0	0	0	
 SN 32.2	Ee	85	129	112	85	20	0	6	-1	20	7	0	0	0	0	
 SN 32.2	Ce	85	355	355	91	49	7	221	-1	42	222	0	0	0	0	
@@ -353,7 +353,7 @@ SN 35.14	Ee	164	148	130	118	12	0	-1	-1	12	0	0	0	0	0
 SN 35.14	Ce	164	311	139	139	2	2	-1	-1	0	0	0	0	0	0	
 SN 35.24	Ee	106	268	166	80	86	0	-1	-1	86	0	0	0	0	0	
 SN 35.24	Ce	106	281	281	80	64	1	137	-1	63	138	0	0	0	1	
-SN 35.34	Ee	169	137	122	98	56	32			24	0	0	0	0	2	
+SN 35.34	Ee	169	137	0	0											
 SN 35.34	Ce	169	160	130	129	-1	-2	-1	-1	1	0	0	0	0	0	
 SN 35.48	Ee	178	345	204	157	20	0	26	-1	20	27	0	0	2	0	…sayam abhiññā sacchikatvā upasampajja vihāsi khīṇā jāti vusitam brahmacariyaṃ kataṃ karaṇīyaṃ nāparam itthattāyāti abbhaññāsi aññataro va panāyasmā migajālo arahataṃ ahosīti ‖ samiddhi ekaṃ samayam bhagavā rājagahe viharati veḷuvane kalandakanivāpe atha kho āyasmā samiddhi … dhammā natthi manoviññāṇaṃ natthi manoviññāṇaviññātabbā dhammā natthi tattha māro vā mārapaññatti vāti ‖ samiddhi satto satto ti bhante vuccati kittāvatā nu kho bhante satto vā assa sattapaññatti vāti samiddhi dukkhaṃ dukkhanti bhante vuccati kittāvatā nu kho bhante dukkhaṃ…
 SN 35.48	Ce	178	389	137	137	0	0	-1	-1	0	0	0	0	0	0	
@@ -466,7 +466,7 @@ SN 55.31	Ce	89	147	89	88	1	0	-1	-1	1	0	0	0	0	0
 SN 55.41	Ee	169	409	340	157	183	2	20	-1	24	159	0	0	11	-33	…kho nandiya ariyasāvako appamādavihārī hotī ti puññābhisandavaggo catuttho uddānaṃ abhisandā tayo vuttā dve devapadāni ca sabhāgatam mahānāmo vassaṃ kāḷī ca nandiyā ti sagāthapuññabhisandavaggo pañcamo ‖ abhisanda or sayhaka cattārome bhikkhave puññābhisandā kusalābhisandā sukhassāhārā katamo cattāro idha bhikkhave … naram annapānavatthadadaṃ seyyānisajjattharaṇassa dāyakaṃ puññassa dhārā upayanti paṇḍitaṃ najjo yathā vārivahāva sāgaranti ‖ abhisanda or sayhaka cattārome bhikkhave puññābhisandā kusalābhisandā sukhassāhārā katame cattāro idha bhikkhave ariyasāvako buddhe aveccappasādena samannāgato hoti itipi so bhagavā satthā devamanussānaṃ buddho bhagavāti dhamme…
 SN 55.41	Ce	169	338	162	160	2	0	-1	-1	2	0	0	0	0	0	
 SN 55.55	Ee	24	192	43	24	20	1	-1	-1	19	0	0	0	0	0	
-SN 55.55	Ce	24	228	228	23	53	0	151	-1	148	57	0	0	5	3	…saṃvattantīti catuttha phalasuttaṃ cattārome bhikkhave dhammā bhāvitā bahulīkatā arahattaphalasacchikiriyāya saṃvattanti katame cattāro sappurisasaṃsevo saddhammasavanaṃ yonisomanasikāro dhammānudhammapaṭipatti ime kho bhikkhave cattāro dhammā bhāvitā bahulīkatā arahattaṃphalasacchikiriyāya saṃvattantīti ‖ paṭilābhasuttaṃ cattārome bhikkhave dhammā bhāvitā bahulīkatā paññāpaṭilābhāya saṃvattanti katame cattāro sappurisasaṃsevo saddhammasavanaṃ … saddhammasavanaṃ yonisomanasikāro dhammānudhammapaṭipatti ime kho bhikkhave cattāro dhammā bhāvitā bahulīkatā paññāpaṭilābhāya saṃvattanti ‖ vuḍḍhisuttaṃ cattārome bhikkhave dhammā bhāvitā bahulīkatā paññāvuḍḍhiyā saṃvattanti katame cattāro sappurisasaṃsevo saddhammasavanaṃ yonisomanasikāro dhammānudhammapaṭipatti ime kho bhikkhave cattāro dhammā bhāvitā bahulīkatā paññāvuḍḍhiyā saṃvattantīti vepullasuttaṃ cattārome…
+SN 55.55	Ce	24	228	228	23	53	0	151	-1	53	152	0	0	0	0	
 SN 56.10	Ee	121	237	134	114	20	0	1	1	20	0	0	0	2	0	…kho tumhe bhikkhave idaṃ dukkhanti katheyyātha ayaṃ dukkhanirodhagāminī patipadā ti katheyyātha taṃ kissa hetu esā hi bhikkhave kathā yogo karaṇīyoti ‖ kathā mā bhikkhave anekavihitaṃ tiracchānakatham katheyyātha seyyathīdaṃ rājakathaṃ corakathaṃ mahāmattakathaṃ senākathaṃ bhayakathaṃ … samādhi paṭisallāṇa kulaputtā apare duve samaṇabrāhmaṇā vitakkā cintā viggāhikā kathāti dhammacakkapavattanavaggo dutiyo ‖ …
 SN 56.10	Ce	121	300	129	130	0	0	-1	0	0	0	0	1	0	-1	
 SN 56.20	Ee	65	204	106	69	20	0	20	3	20	17	0	0	0	0	
@@ -479,8 +479,8 @@ SN 56.50	Ee	132	223	131	112	20	0	1	2	20	0	0	1	4	0	…idaṃ dukkhanti yathābhū
 SN 56.50	Ce	132	417	151	132	20	1	0	0	19	0	0	0	0	0	
 SN 56.60	Ee	132	223	154	134	20	0	3	3	20	0	0	0	0	0	
 SN 56.60	Ce	132	344	139	139	0	0	-1	-1	0	0	0	0	0	0	
-SN 56.76	Ee	22	113	113	75	75	37	16	16	38	0	0	0	0	0	
-SN 56.76	Ce	22	220	220	158	103	41	95	95	62	0	0	0	0	0	
+SN 56.76	Ee	22	113	113	20	75	-1	16	-1	76	17	0	0	6	0	…bahutarā sattā ye musāvādā appaṭiviratā pesuṇaṃ evameva kho bhikkhave appakā te sattā ye pisunāya vācāya paṭiviratā atha kho eteva bahutarā sattā ye pisuṇāya vācāya appaṭiviratā ‖ pharusam evameva kho bhikkhave appakā te sattā ye pharusāya vācāya paṭiviratā atha … pharusāya vācāya paṭiviratā atha kho ete bahutarā sattā ye pharusāya vācāya appaṭiviratā ‖ samphappalāpam evameva kho bhikkhave appakā te sattā ye samphappalāpā paṭiviratā atha kho bahutarā sattā ye samphappalāpā appaṭiviratā…
+SN 56.76	Ce	22	220	220	22	103	-1	95	1	104	94	0	0	0	0	
 SN 56.89	Ee	20	86	86	18	35	-1	31	-1	36	32	0	0	0	0	
 SN 56.89	Ce	20	112	112	20	59	-1	33	1	60	32	0	0	0	0	
 AN 1.31-40	Ee	222	479	479	479	98	98	178	178	0	0	0	0	0	0	
@@ -650,7 +650,7 @@ AN 7.23	Ce	191	764	209	191	20	2	-1	-1	18	0	0	0	0	0
 AN 7.39	Ee	89	263	137	95	20	-1	20	-1	21	21	0	0	0	0	
 AN 7.39	Ce	89	337	117	97	21	1	-1	-1	20	0	0	0	0	0	
 AN 7.49	Ee	1039	1287	1287	1287	44	44	134	134	0	0	0	0	0	0	
-AN 7.49	Ce	1039	1455	1455	1332	125	2	217	217	123	0	0	0	0	0	
+AN 7.49	Ce	1039	1455	1455	1076	125	2	217	-1	161	218	0	0	0	0	
 AN 7.59	Ee	153	315	192	151	19	-1	20	-1	20	21	0	0	0	0	
 AN 7.59	Ce	153	365	193	153	20	1	20	-1	19	21	0	0	0	0	
 AN 7.69	Ee	424	583	448	414	12	-1	20	-1	13	21	0	0	0	0	
@@ -996,7 +996,7 @@ Thī-ap 12	Ee	69	98	94	55	20	0	20	1	20	19	0	0	0	0
 Thī-ap 12	Ce	69	99	70	70	0	0	1	1	0	0	0	0	0	0	
 Thī-ap 22	Ee	403	555	448	428	20	0	20	20	20	0	0	0	0	0	
 Thī-ap 22	Ce	403	496	413	394	20	1	0	0	19	0	0	0	0	0	
-Thī-ap 32	Ee	429	613	473	427	20	1	19	-8	19	27	0	0	3	0	…sudaṃ yasavatī pamukhāni khattiyakaññā bhikkhuniyo aṭṭhārasasahassāni bhagavato sammukhā imā gāthāyo abhāsitthāti yasavatīpamukhānaṅkhattiyakaññānaṃ bhikkhunīnaṃ aṭṭhārasasahassānaṃ apadānaṃ samattaṃ caturāsītiṃ brāhmaṇakaññā bhikkhunī ‖ sahassāni cullāsītiṃ sahassāni brahmaññākulasambhavā sukhumālahatthapādā pure tuyhaṃ mahāmuni vessasuddakule jātā devā nāgā … bhagavato sammukhāya imā gāthāyo abhāsiṃsu ti caturāsīti brāhmaṇakaññānaṃ bhikkhunīnaṃ sahassānaṃ apadānaṃ samattaṃ ‖ uppaladāyikā nagare aruṇavatiyā aruṇo nāma khattiyo tassa rañño ahaṃ bhariyā ekaccaṃ vādayām ahaṃ rahogatā nisīditvā evaṃ cintesahaṃ tadā kusalaṃ me kataṃ natthi ādāya gamiyam mama…
+Thī-ap 32	Ee	429	613	473	430	20	4	19	-8	16	27	0	0	3	0	…sudaṃ yasavatī pamukhāni khattiyakaññā bhikkhuniyo aṭṭhārasasahassāni bhagavato sammukhā imā gāthāyo abhāsitthāti yasavatīpamukhānaṅkhattiyakaññānaṃ bhikkhunīnaṃ aṭṭhārasasahassānaṃ apadānaṃ samattaṃ ‖ caturāsītiṃ brāhmaṇakaññā bhikkhunī sahassāni cullāsītiṃ sahassāni brahmaññākulasambhavā sukhumālahatthapādā pure tuyhaṃ mahāmuni vessasuddakule … bhagavato sammukhāya imā gāthāyo abhāsiṃsu ti caturāsīti brāhmaṇakaññānaṃ bhikkhunīnaṃ sahassānaṃ apadānaṃ samattaṃ ‖ uppaladāyikā nagare aruṇavatiyā aruṇo nāma khattiyo tassa rañño ahaṃ bhariyā ekaccaṃ vādayām ahaṃ rahogatā nisīditvā evaṃ cintesahaṃ tadā kusalaṃ me kataṃ natthi ādāya gamiyam mama…
 Thī-ap 32	Ce	429	485	442	442	1	1	0	0	0	0	0	0	0	0	
 Bv 2	Ee	1949	2021	1970	1952	1	1	20	2	0	18	0	0	0	0	
 Bv 2	Ce	1949	2052	1958	1958	2	2	2	2	0	0	0	0	0	0	

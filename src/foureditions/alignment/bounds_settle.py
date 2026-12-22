@@ -240,6 +240,16 @@ def by_titles(base: list, test: list, s: int, f: int, sig: str, uid: str, before
             own = min(read)[1] if read else None
     if own is None:
         return s, f
+    if own != here and mine[own] < SURE:
+        # another title fits as well or better, and its text has all the long words of the unit's
+        # that this one's has, and more (SN 55.55, Cᵉ: «phalasuttaṃ», not «paṭilābhasuttaṃ»)
+        long = lambda ws: {B._run_form(str(w)) for w in ws if len(B._run_form(str(w))) >= OWN_LETTERS}
+        until = lambda r: next((q[2] for q in runs if q[0] > r[0]), len(test))
+        want = long(base[1:])
+        has = {r: want & long(test[r[1]:until(r)]) for r in runs if r[0] >= s - 2 * len(base) - B.REACH and r[0] < f}
+        more = [r for r in has if mine[r] >= mine[own] and has[r] > has.get(own, set())]
+        if more:
+            own = max(more, key=lambda r: (len(has[r]), -abs(r[0] - s)))
     moved = own[0] != s and not (own[0] < s < own[1])
     if moved:
         s = own[0]
@@ -390,9 +400,12 @@ def past_before(base: list, test: list, s: int, f: int, sig: str, uid: str, befo
     if book in CLOSED_BY_SAMATTA:
         # the vagga's title, its number and the colophon of the hundred before, which the VRI
         # does not print here; the unit's own name, the last word before the text, stays
-        if any('vagg' in a or 'satak' in a or a == 'samattam' or len(a) == 1
-               for a in (B.letters(x) for x in test[cut:p - 1])):
-            cut = p - 1
+        marks = [i for i in range(cut, p - 1) if 'vagg' in B.letters(test[i]) or 'satak' in B.letters(test[i])
+                 or B.letters(test[i]) == 'samattam' or len(B.letters(test[i])) == 1]
+        if marks:                       # a title in several words stays whole (Thī-ap 32, Eᵉ)
+            cut = marks[-1] + 1
+            if cut < p and (B.is_ordinal(B.letters(test[cut])) or TENS.search(B.letters(test[cut]))):
+                cut += 1                # «kuṭajapupphiyavaggo ekūnavīsatimo»
         elif 'vagg' in B.letters(test[p - 1]):
             cut = p
     return cut
@@ -408,6 +421,23 @@ def past_own_closing(base: list, test: list, s: int, f: int, uid: str) -> int:
             rest = test[c + 1:f]
             return c + 1 if rest and not any(B.letters(x) in tail or B.is_ordinal(B.letters(x)) for x in rest) else f
     return f
+
+
+#: the number of a vagga past the tenth, in the letters of `bounds.letters`
+TENS = re.compile(r'(?:dasamo|[vb]isatimo|timsamo|timso|t[ta]*[lr]is[oa]|pannas[oa]|chatt?h?amo)$')
+
+
+def past_own_vagga(base: list, test: list, s: int, f: int) -> int:
+    """The end at the vagga's colophon, where the base closes with it and the edition prints it in
+    the same two words with the next vagga after it (Vin VIII.13, Eᵉ: «parimaṇḍalavaggo paṭhamo ‖
+    anād. p. ujjhaggikāya»)."""
+    if len(base) < 4:
+        return f
+    a, b = (B.letters(x) for x in base[-2:])
+    if not ('vagg' in a and B.is_ordinal(b)):
+        return f
+    at = [c for c in range(s + (f - s) // 2, f - 2) if B.letters(test[c]) == a and B.letters(test[c + 1]) == b]
+    return at[0] + 2 if len(at) == 1 else f
 
 
 def settle(base: list, test: list, s: int, f: int, sig: str, uid: str, neighbour) -> tuple:
@@ -444,4 +474,8 @@ def settle(base: list, test: list, s: int, f: int, sig: str, uid: str, neighbour
     if s < f1 < f:
         f = f1
         said.append('tras el «samattaṃ» propio')
+    f1 = past_own_vagga(base, test, s, f)
+    if s < f1 < f:
+        f = f1
+        said.append('tras el colofón propio del vagga')
     return s, f, said

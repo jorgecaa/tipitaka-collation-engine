@@ -1753,6 +1753,12 @@ WINDOW_EXCEPTIONS = {
     # the PTS prints this sutta as a skeleton with «°» (`catuhi° °sambodhiparāyano`),
     # which the collation does not read as abbreviation: not collated here
     ('SN 55.48', 'pts'): NOT_COLLATED,
+    # the PTS prints the nine suttas as a list («Aniccam Sabbam bhikkhave aniccam Dukkham …»,
+    # S IV 28), and what was collated with the VRI's text was the tenth, «upassaṭṭhaṃ»
+    ('SN 35.34', 'pts'): NOT_COLLATED,
+    # the PTS prints of the twelve only «tīhi bhikkhave aṅgehi …pe…» (Vin II 27), and the
+    # sections on either side were collated in their place
+    ('Vin VI.45', 'pts'): NOT_COLLATED,
     ('Vin V.118', 'bjt'): (('vp-mv-9:832', 2), ('vp-mv-9:832', 120)),
     ('Vin V.119', 'bjt'): (('vp-mv-9:832', 122), ('vp-mv-9:832', 240)),
     ('Vin IV.35', 'pts'): (('Vin I 76', 124), ('Vin I 76', 183)),
@@ -1856,6 +1862,38 @@ NOTE_EXCEPTIONS = {
                               'cierre emparejado con el positivo')],
     ('Vin IV.117', 'Ke'): [(769, 769, 'vasitvā', 'vasitvā', 'testigo abrevia la serie'),
                            (810, 810, 'vasitvā', 'vasitvā', 'testigo abrevia la serie')],
+    # Runs the per-edition pass pairs one round or one block off (2026-12-22), read against
+    # the pages. The edition abridges («…pe…», or «to be expanded») and prints one round where
+    # the VRI prints two or three; what it prints was paired with the wrong one.
+    ('AN 9.26', 'Ce'): [
+        (20, 20, 'devadatto', 'devadatto', 'ronda desplazada',
+         'āvuso bhikkhavoti āvusoti kho te bhikkhu āyasmato candikāputtassa paccassosuṃ '
+         'āyasmā candikāputto etadavoca devadatto'),
+        (26, 26, 'yato', 'yato', 'ronda desplazada', 'bhikkhūnaṃ evaṃ dhammaṃ deseti yato ca'),
+        (30, 30, 'cetasā', 'cetasā', 'ronda desplazada'),
+        (31, 31, 'citaṃ', 'citaṃ', 'ronda desplazada', 'cittaṃ paricitaṃ'),
+        (44, 45, 'itthattāyāti', 'pajānāmīti', 'ronda desplazada'),
+        (47, 47, 'vutte', 'vutte', 'ronda desplazada', 'atha kho'),
+        (51, 66, 'candikāputtaṃ', 'cetasā', 'ronda desplazada'),
+        (67, 67, 'citaṃ', 'citaṃ', 'ronda desplazada', 'cittaṃ paricitaṃ'),
+        (80, 112, 'itthattāyāti', 'kho', 'ronda desplazada'),
+        (143, 207, 'dutiyampi', 'pajānāmīti', 'la BJT abrevia la segunda ronda')],
+    ('SN 34.15', 'Ee'): [(46, 46, 'jhāyī', 'jhāyī', 'instrucción «catukoṭikaṃ vitthāretabbaṃ»', '')],
+    ('SN 35.24', 'Ee'): [(34, 34, 'pahātabbaṃ', 'pahātabbaṃ', 'bloque desplazado'),
+                         (45, 55, 'tampi', 'adukkhamasukhaṃ', 'la PTS abrevia sota y ghāna', '')],
+    ('SN 36.27', 'Ee'): [(26, 26, 'atthaṅgamañca', 'atthaṅgamañca', 'bloque desplazado', 'atthagamaṃ ca'),
+                         (31, 31, 'nappajānanti', 'nappajānanti', 'bloque desplazado'),
+                         (64, 80, 'kho', 'yathābhūtaṃ', 'la PTS abrevia el segundo bloque', '')],
+    ('SN 51.5', 'Ee'): [(75, 75, 'iddhipadesaṃ', 'iddhipadesaṃ', 'bloque desplazado'),
+                        (76, 76, 'abhinipphādesuṃ', 'abhinipphādesuṃ', 'bloque desplazado', 'abhipphādesuṃ'),
+                        (93, 93, 'iddhipadesaṃ', 'iddhipadesaṃ', 'la PTS abrevia el segundo bloque', '')],
+    ('SN 55.19', 'Ee'): [(4, 4, 'kho', 'kho', 'encabezamiento repartido',
+                          'devacārika ekam samayaṃ āyasmā mahāmoggalāno sāvatthiyaṃ viharati '
+                          'jetavane anāthapiṇḍikassa ārame atha kho'),
+                         (10, 10, 'puriso', 'puriso', 'encabezamiento repartido'),
+                         (24, 24, 'pāturahosi', 'pāturahosi', 'encabezamiento repartido', ''),
+                         (45, 45, 'mahāmoggallāno', 'mahāmoggallāno', 'la PTS abrevia', ''),
+                         (84, 84, 'hoti', 'hoti', 'encabezamiento repartido', '')],
 }
 
 #: **Read the Mahāsaṅgīti to where the unit ends** (phase 1 of

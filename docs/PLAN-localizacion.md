@@ -2,7 +2,7 @@
 
 Estado: fases 0, 1 y 2 hechas, con los interruptores apagados; fase 3 corregida y medida en todo el
 corpus: cumple el criterio de los bordes y, en lo leído, el de texto propio; alineador encendido en el
-código (Jorge, 2026-12-22), sin regenerar; notas de la muestra revisadas y corregidas (fase 3b); 4–6 en diseño. Origen: auditoría de la localización del mismo día.
+código (Jorge, 2026-12-22), sin regenerar; notas de la muestra revisadas y corregidas (fases 3b y 3c); módulos compilados; 4–6 en diseño. Origen: auditoría de la localización del mismo día.
 Pedido de Jorge: «Crea un plan para implementar las 10 sugerencias».
 
 ## Objetivo
@@ -467,6 +467,39 @@ Vale para todas las ediciones. Sustituye en parte a D1 de `PLAN-titulos.md` y a 
 (Tha-ap 103, Cᵉ: ya no conserva el título del vagga). Suite completa: 674 pasan, 6 se omiten, 1 falla como se
 espera y 3 fallan. Dos son las de siempre; la tercera pide el módulo compilado, atrasado desde `a5b535da`.
 Tiempo de cotejo: no medido.
+
+## Fase 3c: lo que quedaba antes de regenerar (2026-12-22)
+
+Pedido de Jorge: «haz lo pendiente». Sin regenerar el XML.
+
+**1. Las 148 notas nuevas**, revisadas (`research/precision/auto_bounds_revision_filologica_2.md`): 26 variantes
+reales, 101 de convención, 16 falsas y 5 sin decidir (SN 51.28, Kᵉ: su texto digital no trae el comienzo). Las
+16 falsas están corregidas.
+
+**2. Las 38 notas falsas de la fase 3b**: 30 ya no se publican y en los otros 8 lugares la nota dice lo que la
+edición trae.
+
+- Reglas (`alignment/bounds_settle.py`):
+  - entre dos títulos que encajan, vale el que lleva debajo más palabras propias de la unidad (SN 55.55, Cᵉ);
+  - si la base acaba en el colofón de su vagga y la edición lo imprime igual, la unidad acaba ahí (Vin VIII.13, Eᵉ);
+  - en los Apadāna, un título de varias palabras no se corta por la mitad (Thī-ap 32, Eᵉ).
+- `WINDOW_EXCEPTIONS`: SN 35.34 y Vin VI.45 no se cotejan en Eᵉ, porque la PTS solo imprime un esquema.
+- `NOTE_EXCEPTIONS`: AN 9.26 (Cᵉ); SN 34.15, 35.24, 36.27, 51.5 y 55.19 (Eᵉ). La edición abrevia y el cotejo
+  emparejaba lo impreso con otra repetición.
+
+**Efecto en todo el corpus:** cambian 42 textos de 12.175; los cortes que mueven las reglas se leyeron en
+lista. Los porcentajes a ±3 palabras quedan casi iguales: comienzo, Eᵉ 91,5 % y Cᵉ 92,1 %; final, Eᵉ 83,8 % y
+Cᵉ 87,4 %. Con más de 10 palabras de sobra: comienzo, Eᵉ 364 → 359 y Cᵉ 204 → 198; final, Eᵉ 471 → 459 y Cᵉ
+286 → 281. En seis textos bajan las palabras emparejadas (Vin II.127, VIII.14, VIII.43 y VIII.46; SN 29.8 y
+34.17): las que salen son de la unidad vecina.
+
+**3. Compilación:** los nueve módulos de Python compilados llevan el sello del código actual.
+
+**Pruebas:** 18 nuevas y una expectativa cambiada (SN 56.76, Eᵉ: ahora empieza en su título, «pharusam»). Suite
+completa con los módulos compilados: 693 pasan, 6 se omiten, 1 falla como se espera y 2 fallan, las dos de siempre.
+
+**Queda:** dos notas mal colocadas que ya lo estaban (Vin VIII.55 y Vin II.127, Eᵉ); las 5 de SN 51.28, Kᵉ; las
+notas de fuera de la muestra, sin revisar; y la prueba de las unidades mayores, previa a regenerar.
 
 ## Fase 4: cortes de bloque (sugerencia 7)
 
