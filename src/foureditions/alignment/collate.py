@@ -6073,7 +6073,7 @@ def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = 
             continue
         for t in (v.readings or {}):
             v, w = changes.get(i, vs[i]), changes.get(i + 1, vs[i + 1])
-            reading = v.readings[t]
+            reading = v.readings.get(t)
             if not reading:
                 continue
             nxt = (w.readings or {}).get(t)
@@ -6094,10 +6094,15 @@ def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = 
             read_v[t] = ' '.join(parts[:n])
             read_w = dict(w.readings or {})
             read_w[t] = sobra
-            changes[i] = dataclasses.replace(v, readings=read_v)
-            changes[i + 1] = dataclasses.replace(w, readings=read_w)
             _hush_shared(v, t, read_v[t], agree, quiet)
             _hush_shared(w, t, sobra, agree, quiet)
+            # a part that is the base word itself is agreement, not a reading (SN 4.8, Cᵉ
+            # `nandatisuttaṃ evaṃ`; 2026-12-21); an entry left without any falls in `variantes`
+            for readings, entry in ((read_v, v), (read_w, w)):
+                if readings[t] == str(entry.base).strip():
+                    del readings[t]
+            changes[i] = dataclasses.replace(v, readings=read_v)
+            changes[i + 1] = dataclasses.replace(w, readings=read_w)
             report['coherencia: lectura repartida'] = \
                 report.get('coherencia: lectura repartida', 0) + 1
 

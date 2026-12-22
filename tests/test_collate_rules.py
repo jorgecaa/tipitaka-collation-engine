@@ -58,8 +58,21 @@ def test_an_absorbed_reading_does_not_undo_the_one_before():
                         (2, 'bhavati', {'Ee': '', 'Ce': 'bhavanti gacchati'}),
                         (3, 'gacchati', {'Ce': ''}))
     assert out == [('alpha', {'Ee': 'alphā'}),
-                   ('bhavati', {'Ee': 'bhavati', 'Ce': 'bhavanti'}),
-                   ('gacchati', {'Ce': 'gacchati'})]
+                   ('bhavati', {'Ce': 'bhavanti'}),      # Eᵉ reads the base word: no reading
+                   ('gacchati', {})]
+
+
+def test_a_shared_out_word_equal_to_the_base_is_agreement():
+    """SN 4.8: Cᵉ prints the title and the opening word as the base does; Eᵉ keeps its omission."""
+    from foureditions.alignment import collate as c
+    v = c.Variant(1, 'nandatisuttaṃ', {'Ce': 'nandatisuttaṃ evaṃ', 'Ke': 'nandanasuttaṃ'}, {})
+    w = c.Variant(2, 'evaṃ', {'Ce': '', 'Ee': ''}, {})
+    agree, quiet = {}, {1: {'Ce': 'otro', 'Ke': 'otro'}, 2: {'Ce': 'om.', 'Ee': 'om.'}}
+    out = c._with_concord(c._coherence([v, w], {}, agree, quiet, set()),
+                          agree, quiet, ['Ce', 'Ee', 'Ke'])
+    assert [x.readings for x in out] == [{'Ke': 'nandanasuttaṃ'}, {'Ee': ''}]
+    assert [x.concord for x in out] == [('Ce',), ('Ce',)]
+    assert 'Ce' not in out[0].quiet and 'Ce' not in out[1].quiet
 
 
 def test_the_shared_out_words_are_no_longer_told_as_an_omission():
@@ -76,8 +89,9 @@ def test_the_shared_out_words_are_no_longer_told_as_an_omission():
                           agree, quiet, ['Ce', 'Ee'])
     c._OTHER_TEXT.clear()
     assert [x.readings for x in out] == [{'Ce': 'vadatu', 'Ee': 'vadatu'},
-                                         {'Ce': 'dundubhi', 'Ee': 'dundubhī'}]
-    assert [x.quiet for x in out] == [{'Ce': 'otro', 'Ee': 'otro'}, {'Ce': 'otro', 'Ee': 'igual'}]
+                                         {'Ce': 'dundubhi'}]
+    assert [x.quiet for x in out] == [{'Ce': 'otro', 'Ee': 'otro'}, {'Ce': 'otro'}]
+    assert [x.concord for x in out] == [(), ('Ee',)]
     assert out[0].other['Ce'] == 'vadatu' and out[1].other == {'Ce': 'dundubhi'}
     assert agree == {2: {'Ee': 'Ja VI 580'}}
 
