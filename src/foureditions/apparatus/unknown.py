@@ -551,6 +551,26 @@ def wide_of(entry: dict, e: str, text: str) -> str:
     return wide if own and own.split() == (text or '').split() else ''
 
 
+def printed_of(entry: dict, e: str, text: str, lemma: str) -> tuple:
+    """`(attributes, words)`: what the `<rdg>` says of a set-aside `text` without the base words the collation put at its ends to
+    reach the `lemma` of a joined note and the edition is not known to have (`Variant.filled`), and
+    the base words it answers to then. `({}, '')` where there are none.
+
+    SN 47.43, Sᵉ: «sāvatthīnidānaṃ», for «sāvatthinidānaṃ», where the note said «maggasuttaṃ
+    sāvatthīnidānaṃ» and Sᵉ prints no title (Jorge, 2026-12-23)."""
+    que = ((entry.get('apartan') or {}).get(e) or {}).get('que') or {}
+    front, back, *silence = que.get('relleno') or (0, 0)
+    words, base = (text or '').split(), (lemma or '').split()
+    if not front and not back or words != (que.get('lectura') or '').split() \
+            or front + back > min(len(words), len(base) - 1) or words[:front] != base[:front] \
+            or words[len(words) - back:] != base[len(base) - back:]:
+        return {}, ''
+    printed = ' '.join(words[front:len(words) - back])
+    if not printed and not silence:
+        return {}, ''
+    return {'reading': printed} if printed else {'silence': _SILENCE_OF[silence[0]]}, ' '.join(base[front:len(base) - back])
+
+
 def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dict, unit: str,
                     lemma: str = '', facs: str = '') -> tuple:
     """`(value, rdgs)`: the card's value without the editions that go into the note as unreliable
@@ -566,13 +586,16 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
         e, _, cause = part.partition(':')
         text = texts.get(e) or readings.get(e) or ''
         wide = wide_of(entry, e, text)
+        printed, own = printed_of(entry, e, text, wide or lemma)
         got = unreliable_of(e, cause.split('-' + LIKE)[0], entry, text, wide or lemma) \
             if e in UNRELIABLE and not (e == 'Ee' and fuera_ee) else None
+        if got and own and 'reading' in got:
+            got, wide = printed, own
         if not got:
             keep.append(part)
             continue
         readings.pop(e, None)
-        if wide and wide != lemma and got.get('reading'):
+        if wide and wide != lemma and (got.get('reading') or own):
             got['for'] = wide
         if e == 'Ee' and facs:
             got['facs'] = facs

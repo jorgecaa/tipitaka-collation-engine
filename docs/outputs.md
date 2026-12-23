@@ -276,6 +276,12 @@ all the words compared. `for` in its `<rdg>` gives them, and the visible text to
 
 `‖ Kᵉ sāhuppaññākusalesu (for sādhu paññā kusalesu)`, on the lemma `sādhu`.
 
+It also tells the opposite case. When notes that share a word are joined, an edition may have a reading
+on some words of the joined lemma only. The words at either end that it is not known to have are not
+written as its own, and `for` gives the ones it answers to:
+
+`‖ Sᵉ sāvatthīnidānaṃ (for sāvatthinidānaṃ)`, on the lemma `maggasuttaṃ sāvatthinidānaṃ`.
+
 Only readings with `unreliable="true"` carry it. Without `for`, the reading answers to the lemma.
 
 ## New style output

@@ -373,6 +373,45 @@ def test_the_rest_of_a_long_reading_is_not_told_as_an_omission():
     assert report['lectura larga sobre notas de otros, a su principio']
 
 
+def _filled(parts: dict, base: str, agree: dict) -> dict:
+    from foureditions.alignment import collate as c
+    words = base.split()
+    vs = {t: [c.Variant(b, ' '.join(words[a - 1:b]), {t: x}, {}, (t,) if short else ())
+              for a, b, x, short in es] for t, es in parts.items()}
+    v, = c._join_apart(vs, words, {}, (), agree)
+    return v.readings, v.filled
+
+
+def test_the_words_of_the_base_put_in_a_reading_are_told():
+    """SN 47.43: Sᵉ prints no title; AN 5.37: Cᵉ has the closing number, Sᵉ here does not."""
+    base = 'maggasuttaṃ sāvatthinidānaṃ'
+    parts = {'Ee': [(1, 2, 'maggo sāvatthi', False)], 'Se': [(2, 2, 'sāvatthīnidānaṃ', False)]}
+    readings, filled = _filled(parts, base, {})
+    assert readings['Se'] == 'maggasuttaṃ sāvatthīnidānaṃ' and filled == {'Se': (1, 0)}
+    assert _filled(parts, base, {1: {'Se': None}})[1] is None      # an edition that has the title
+    end = {'Ee': [(1, 2, 'yatthupapajjatī ti', False)], 'Ce': [(1, 1, 'yatthupapajjatīti', False)]}
+    assert _filled(end, 'yatthūpapajjatīti sattamaṃ', {})[1] == {'Ce': (0, 1)}
+    assert _filled(end, 'yatthūpapajjatīti sattamaṃ', {2: {'Ce': None}})[1] is None
+
+
+def test_the_words_put_in_are_still_told_when_the_note_is_joined_with_the_mahasangiti():
+    """AN 7.64: Cᵉ has no «ekādasamaṃ», and Mᵉ has a note on that word."""
+    from foureditions.alignment import collate as c
+    from foureditions.rendering import tex
+    wide = c.Variant(2, 'anāsavāti ekādasamaṃ', {'Ce': 'anāsavā ekādasamaṃ'}, {}, filled={'Ce': (0, 1)})
+    ms = c.Variant(2, 'ekādasamaṃ', {'Ms': 'ekādasamaṃ vaggo'}, {})
+    out = tex._merge([(0, 1, wide), (1, 1, ms)], ['anāsavāti', 'ekādasamaṃ'])
+    assert out.filled == {'Ce': (0, 1)} and out.readings['Ce'] == 'anāsavā ekādasamaṃ'
+    longer = c.Variant(3, 'ekādasamaṃ vaggo', {'Ms': 'x'}, {})     # another span: not kept
+    assert tex._merge([(0, 1, wide), (1, 2, longer)], ['anāsavāti', 'ekādasamaṃ', 'vaggo']).filled is None
+
+
+@pytest.mark.parametrize('short, said', [(False, 'om.'), (True, 'abbr.')])
+def test_a_silence_beside_words_of_the_base_keeps_what_it_was(short, said):
+    parts = {'Ee': [(1, 2, 'x y', False)], 'Se': [(2, 2, '', short)]}
+    assert _filled(parts, 'w1 w2', {}) == ({'Ee': 'x y', 'Se': 'w1'}, {'Se': (1, 0, said)})
+
+
 def test_the_absorbed_word_must_be_beside_the_reading():
     away = _coherence((10, 'vā', {'Ee': 'vā ca'}), (60, 'ca', {'Ee': ''}))
     assert away == ([('vā', {'Ee': 'vā ca'}), ('ca', {'Ee': ''})], {})

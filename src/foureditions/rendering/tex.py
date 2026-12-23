@@ -406,7 +406,7 @@ def _merge(group: list, tokens: list):
     base = list(tokens[start:end + 1])
     for a, b, v in span:                   # the lemma, with the words of the collation
         base[a - start:b - start + 1] = v.base.split()
-    readings, abbreviate, page = {}, [], {}
+    readings, abbreviate, page, filled = {}, [], {}, {}
     sigla_ = []
     for _, _, v in span:
         sigla_ += [s for s in v.readings if s not in sigla_]
@@ -423,6 +423,9 @@ def _merge(group: list, tokens: list):
         if reading == ' '.join(base):
             continue
         readings[s] = reading
+        a, b, v = unchosen[0]
+        if len(unchosen) == 1 and (a, b) == (start, end) and s in (v.filled or {}):
+            filled[s] = v.filled[s]            # its reading is the one it had (AN 7.64, Cᵉ)
         if not reading and all(s in v.abbreviate for _, _, v in unchosen):
             abbreviate.append(s)
         for _, _, v in unchosen:
@@ -457,7 +460,8 @@ def _merge(group: list, tokens: list):
         quiet=quiet or None,
         position=end + 1, base=' '.join(base), readings=readings,
         lectura=None, abbreviate=tuple(abbreviate), always=(), reach=(),
-        run=False, citations=None, complete=(), mark=(), page=page or None)
+        run=False, citations=None, complete=(), mark=(), page=page or None,
+        filled=filled or None)
 
 
 def _ms_only(v) -> bool:
@@ -2306,6 +2310,7 @@ def _record_of(v, unit_id, n, anchor: str, repeat: bool, posicion: int = None,
         'testigos': {s: ({'lectura': _claimed(v, s, l)} if l
                          else {'silencio': v.silent(s)})
                         | ({'completa': True} if s in (v.complete or ()) else {})
+                        | ({'relleno': list(v.filled[s])} if s in (getattr(v, 'filled', None) or {}) else {})
                      for s, l in v.readings.items()},
         # **Where each `v.l.` clause says it from**, so that the reviewer can go
         # to the apparatus that declares it without placing it again. Only the clauses that

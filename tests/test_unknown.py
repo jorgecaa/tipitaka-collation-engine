@@ -84,6 +84,33 @@ def test_a_reading_set_aside_says_the_words_it_answers_to_when_the_lemma_was_sho
     assert ' for="' not in rdgs()              # a lemma that was not shortened
 
 
+def test_a_reading_set_aside_leaves_out_the_words_of_the_base_put_in_it():
+    """SN 47.43: Sᵉ prints no «maggasuttaṃ» (2026-12-23)."""
+    lemma = 'maggasuttaṃ sāvatthinidānaṃ'
+    raw = UNIT + note(1, 'Eᵉ maggo sāvatthi', lemma, 2, '<rdg wit="Ee" reading="maggo sāvatthi"/>')
+    uid = unknown.notes_of(raw)[0][2]
+
+    def rdgs(reading, **more):
+        entry = {'cotejados': ['Ee', 'Se'], 'lecturas': {'Ee': {'lectura': 'maggo sāvatthi'}},
+                 'apartan': {'Se': {'que': {'lectura': reading, **more}, 'por': 'puntaje 0.49'}}}
+        (got,) = unknown.values_of(raw, {f'{uid}|1': entry}, collections.Counter()).values()
+        return got[3]
+    whole = 'maggasuttaṃ sāvatthīnidānaṃ'
+    got = rdgs(whole, relleno=[1, 0])
+    assert 'wit="Se" reading="sāvatthīnidānaṃ" for="sāvatthinidānaṃ"' in got
+    assert unknown.visible_of(got) == 'Sᵉ sāvatthīnidānaṃ (for sāvatthinidānaṃ)'
+    assert f'reading="{whole}"' in rdgs(whole) and ' for="' not in rdgs(whole)
+    for said, silence in (('om.', 'absent'), ('abbr.', 'abbreviates')):
+        # written `absent` in the end, as every abbreviation is (`_as_printed`)
+        assert 'wit="Se" silence="absent" for="sāvatthinidānaṃ"' in \
+            rdgs('maggasuttaṃ', relleno=[1, 0, said])
+        entry = {'apartan': {'Se': {'que': {'lectura': 'maggasuttaṃ', 'relleno': [1, 0, said]}}}}
+        assert unknown.printed_of(entry, 'Se', 'maggasuttaṃ', lemma) == \
+            ({'silence': silence}, 'sāvatthinidānaṃ')
+    # words that are not the base's are never taken away
+    assert 'reading="maggo sāvatthīnidānaṃ"' in rdgs('maggo sāvatthīnidānaṃ', relleno=[1, 0])
+
+
 def test_the_record_keeps_the_lemma_the_collation_compared():
     from foureditions.apparatus import collated
     n = {'lema': 'sādhu paññā kusalesu', 'posicion': 12,

@@ -219,6 +219,12 @@ class Variant:
     #: (Jorge, 2026-12-08: «tenemos que mostrar lecturas cuando sea posible»): the note may say
     #: of it «spelling or word division only» with the text (`apparatus/unknown.py`).
     other: dict = None
+    #: siglum → `(first, last)`: how many words at each end of its reading are the base's, put there
+    #: to reach the lemma of a note joined with others' (`_join_apart`), where the per-word map does
+    #: not say that the witness has them; and where the reading is nothing else, a third item, the
+    #: silence it was (`'om.'`, `'abbr.'`). The reading is compared and scored whole; the XML writes
+    #: it without them (`unknown.printed_of`).
+    filled: dict = None
 
     @property
 
@@ -5838,7 +5844,27 @@ OMISSION_NEEDS_MAP = True
 END_NOT_REACHED = 5
 
 
-def _join_apart(parts: dict, base_words: list, report: dict, by_hand=()) -> list:
+#: **The base's words put in a reading are told apart** (`Variant.filled`, Jorge, 2026-12-23).
+#: `False`: as before, nothing tells them from the edition's own.
+FILL_TOLD = True
+
+
+def _filled(own: tuple, lemma: tuple, t: str, agree: dict) -> tuple:
+    """How many words at each end of the lemma `(first, last)` lie outside the words `own` where
+    witness `t` has notes and are not known to be in it, by the map of what is as the base.
+
+    SN 47.43: Eᵉ «maggo sāvatthi» on «maggasuttaṃ sāvatthinidānaṃ», Sᵉ «sāvatthīnidānaṃ» on the
+    second word alone. In one note, Sᵉ was said to read «maggasuttaṃ», a title it does not print:
+    255 readings of the XML of 2026-12-23, 221 of the words beyond the text read of the edition."""
+    front = back = 0
+    while lemma[0] + front < own[0] and t not in (agree.get(lemma[0] + front) or ()):
+        front += 1
+    while lemma[1] - back > own[1] and t not in (agree.get(lemma[1] - back) or ()):
+        back += 1
+    return front, back
+
+
+def _join_apart(parts: dict, base_words: list, report: dict, by_hand=(), agree: dict = None) -> list:
     """The notes of the witnesses collated apart (`siglum → variants`), as one list in which no
     two notes share a word (Jorge, 2026-10-28: «notes should not overlap»).
 
@@ -5846,7 +5872,8 @@ def _join_apart(parts: dict, base_words: list, report: dict, by_hand=()) -> list
       piece, and a long omission does not swallow the others' readings.
     - Readings whose lemmas share a word go into one note over the union of those lemmas, each
       witness with all it has there: its own readings, its silences, and the base's words where
-      it has no note.
+      it has no note. Those at the ends that `agree` does not give it are told in
+      `Variant.filled`.
     - A passage given `in full` hangs from one marked word and cannot be widened: it only joins
       a note on that same lemma.
     - A long reading that is not of its lemma stands on its first words (`LONG_LEMMA`), and nothing
@@ -5910,6 +5937,7 @@ def _join_apart(parts: dict, base_words: list, report: dict, by_hand=()) -> list
     for (a, b), by_witness in groups.items():
         lemma = ' '.join(base_words[a - 1:b])
         readings, measure, page, address, abbreviate, mark = {}, {}, {}, {}, [], []
+        filled = {}
         for t, pieces in by_witness.items():
             pieces.sort(key=lambda e: e[:2])
             words, k = [], a
@@ -5922,6 +5950,14 @@ def _join_apart(parts: dict, base_words: list, report: dict, by_hand=()) -> list
             if reading == lemma:
                 continue
             readings[t] = reading
+            if FILL_TOLD and agree is not None:
+                ends = _filled((pieces[0][0], max(y for _, y, _ in pieces)), (a, b), t, agree)
+                if any(ends):
+                    if not any(v.readings[t] for _, _, v in pieces):
+                        ends += ('abbr.' if any(t in v.abbreviate for _, _, v in pieces) else 'om.',)
+                    filled[t] = ends
+                    report['relleno que la edición no trae'] = \
+                        report.get('relleno que la edición no trae', 0) + 1
             only = pieces[0][2] if len(pieces) == 1 and pieces[0][:2] == (a, b) else None
             measure[t] = ((only.lectura or {}).get(t) if only is not None else None) \
                 or _measure(lemma, reading)
@@ -5949,7 +5985,7 @@ def _join_apart(parts: dict, base_words: list, report: dict, by_hand=()) -> list
         if len({e[:2] for es in by_witness.values() for e in es}) > 1:
             report['notas que se pisaban, en una'] = report.get('notas que se pisaban, en una', 0) + 1
         out.append(Variant(b, lemma, readings, measure, tuple(abbreviate), mark=tuple(mark),
-                           page=page or None, address=address or None))
+                           page=page or None, address=address or None, filled=filled or None))
     out.sort(key=lambda v: (v.position, -len(v.base.split())))
     return _junta_ms(out, [v for _, _, v, _ in whole]) if whole else out
 
@@ -6344,7 +6380,7 @@ def variantes(txt: dict, report: dict = None,
                     whole.setdefault(p, {}).update(by_witness)
     unit = (sheets or {}).get(UNIT_ID)
     out = _join_apart({ts[0]: vs for ts, vs in parts.items()}, base_txt.split(), report,
-                      {sig for u, sig in NOTE_EXCEPTIONS if u == unit}) \
+                      {sig for u, sig in NOTE_EXCEPTIONS if u == unit}, agree) \
         if apart else parts[tuple(prepared)]
     if apart:
         out = [v for v in _note_exceptions(out, base_txt.split(), unit, report) if v.readings]
