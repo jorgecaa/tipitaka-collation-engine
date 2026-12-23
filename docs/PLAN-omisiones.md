@@ -1,6 +1,6 @@
 # Plan: detección de omisiones
 
-Estado: fases 0–4 autorizadas (Jorge, 2026-12-22), un commit por fase. Rama: **`auditoria`**; nada pasa a `main` sin
+Estado: fases 0–5 hechas (fase 5, el 2026-12-23); el XML publicado no se ha sustituido. Un commit por fase. Rama: **`auditoria`**; nada pasa a `main` sin
 orden expresa. Origen: auditoría de la detección de omisiones del 22 de diciembre de 2026.
 
 ## Objetivo
@@ -227,7 +227,7 @@ reales:
 - Un grupo que ahora tiene menos de 30 casos conserva los que tenía. Sin eso subían lecturas que la
   propia edición desmiente, porque el motor casi ya no las produce en lo fabricado.
 
-**D5, decisión pendiente.** Mantener la tabla en vigor (recomendado) o adoptar la propuesta.
+**D5, decidida (Jorge, 2026-12-23).** Se mantiene la tabla en vigor.
 
 ## Fase 5. Regeneración única (requiere D3)
 
@@ -240,6 +240,34 @@ reales:
 
 **Hecho cuando:** 61 archivos, cero errores, texto base idéntico y diferencias explicadas por fase.
 Sustituir `build/collated` es una decisión aparte.
+
+**Resultado (2026-12-23).** 61 archivos en 56 minutos, cero errores, texto base idéntico. Antes: 80
+unidades mayores sin errores y batería completa sin fallos nuevos. `build/collated` no ha cambiado.
+
+| Afirmaciones | 22 de diciembre | 23 de diciembre | Diferencia |
+|---|---|---|---|
+| Omisiones no fiables | 58.502 | 52.497 | −6.005 |
+| Omisiones fiables | 21.329 | 21.353 | +24 |
+| Lecturas fiables | 375.822 | 375.884 | +62 |
+| Lecturas no fiables | 63.726 | 64.138 | +412 |
+| Abreviaciones | 16.037 | 16.038 | +1 |
+
+Las repetidas en un mismo sitio se cuentan una vez; por eso son 58.502 y no 58.562.
+
+- 5.539 omisiones no fiables desaparecen y 525 omisiones pasan a ser lecturas (35 de ellas, fiables).
+- 13 afirmaciones fiables desaparecen o dejan de serlo. No se han juzgado una por una.
+- Veredictos de página que llegan al XML: 263 (antes, 11). Otros 262 no se aplican, por falta de sitio.
+- Ninguna nota se publica ya dos veces. La prueba de la omisión del lema y de su añadido sigue
+  fallando: 157 casos, antes 156.
+
+**Sin cumplir:** las diferencias no están explicadas por fase. Incluyen además el arreglo `a2299bef`,
+posterior a la regeneración del 22 de diciembre.
+
+**Defecto encontrado, sin corregir.** Cuando una nota vale para todas las apariciones de una palabra, su
+lectura se copia en cada una, aunque sea un pasaje largo que la edición imprime una vez. En DN 11, un
+pasaje de Cᵉ sale así en 28 sitios y otro en 18. Ya ocurría (Yam I.7, 49 sitios). Las lecturas de
+ocho palabras o más repetidas tres veces o más en una unidad pasan de 371 sitios a 457; las añadidas
+son no fiables y no llegan al estilo nuevo. No se ha localizado el paso exacto que las copia.
 
 ## Fase 6. Después de regenerar (S6, S9)
 
