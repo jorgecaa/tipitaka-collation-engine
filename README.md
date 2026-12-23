@@ -214,9 +214,10 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - The complete test suite was run on 4 December 2026: 438 passed, 5 were skipped, 1
   failed as expected.
 - All 61 files were made again on 23 December 2026 with the compiled engine, without errors:
-  280,717 notes. The test suite was run on them, but for one slow test that had passed hours
-  before: 728 passed, 6 were skipped, 1 failed as expected and 1 failed. That one finds 157
-  places where an edition is said to omit both a lemma and the addition beside it.
+  280,717 notes. That day their last step, which adds what the editions not cited in a note
+  read, was corrected and run again on them. The complete test suite was run on that code: 731
+  passed, 6 were skipped, 1 failed as expected and 1 failed, on the XML of before the
+  correction; on the corrected XML it passes.
 
 ## How much it finds
 
@@ -292,7 +293,7 @@ The second test, by edition:
 - **Unreliable readings.** A place whose only reading is marked unreliable
   (`unreliable="true"`, listed bare after «‖»; 134,110 readings on 12 December, 23% of the XML's;
   111,241 on 13 December, 20%; 147,192 on 14 December, 26%;
-  119,049 on 23 December, 22%) counts as missing. On 11 December, 40 such places per edition were
+  117,098 on 23 December, 22%) counts as missing. On 11 December, 40 such places per edition were
   judged by an AI model, comparing the reading with what the edition prints there in an
   automatic alignment of its text, not with its pages. Right (half for partly right):
   Sᵉ 94%, Kᵉ 89%, Cᵉ 78%, Eᵉ 65%. Counting those, the share found was then about 88–96%
