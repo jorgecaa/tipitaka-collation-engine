@@ -102,6 +102,23 @@ def test_the_coverage_leaves_out_what_the_style_does_not_owe():
     assert not m.outside('sammodi', '') and not m.outside('', 'kho')      # absences and additions stay
 
 
+def test_the_coverage_leaves_out_the_titles():
+    """Jorge, 2026-12-23: since `HEADINGS_NOT_VARIANTS` the XML does not owe them, and each one
+    counted as a loss (Mᵉ, 17.9 % in the new style)."""
+    from foureditions.apparatus import collated
+    from foureditions.research.precision import measure_uncovered_sites as m
+    entry = {'apartan': {'Ms': {'por': f'{collated.TITULO}: {collated.HEADING_ONLY}'},
+                         'Se': {'por': 'puntaje 0.88, bajo el umbral 0.93'}}}
+    aside = m.title_reasons([(entry, 4, 6)])
+    assert aside == {'Ms': {4, 5}}                       # a score is still a loss
+    titles = [True, True, False, False, False, False]
+    assert m.only_title(0, 2, titles, set(), True) and m.only_title(0, 2, titles, set(), False)
+    assert not m.only_title(1, 3, titles, set(), False)  # text differs besides the title
+    assert m.only_title(4, 5, titles, aside['Ms'], False)
+    assert not m.only_title(4, 5, titles, aside['Ms'], True)
+    assert not m.only_title(2, 2, titles, aside['Ms'], False)
+
+
 def test_a_complete_regeneration_ends_with_the_new_style(tmp_path, monkeypatch):
     """Jorge, 2026-12-14: «siempre debe generar xml de nuevo estilo». Not after a failure, nor
     without the review or the marking it reads."""

@@ -34,7 +34,14 @@ site of the same 60-unit PPS sample, mechanically, in this order (first that app
 The first nine are not losses of the XML under its rules; the last two are.  They are tried in
 this order except that `elisión` and `unión` come before `in full`, and `apartada por el
 filtro` before `rótulo o colofón`, `borde de ventana` and `nota vecina` (2026-12-11): a note composed on the site and set aside is a loss
-whatever stands near it.  Weighted as the
+whatever stands near it.
+
+**Titles are no sites, covered or not** (Jorge, 2026-12-23). Since 2026-12-22 the XML does not
+publish titles, labels and closings as variants (`collated.HEADINGS_NOT_VARIANTS`), and each one
+set aside by that rule counted as a loss: Mᵉ, which writes the titles as bare stems, fell from
+49.9 % to 17.9 % in the new style with its readings of the text untouched. Left out are the sites
+whose base words are all headings of the VRI (`title_words`), and those a reading set aside as a
+title touches (`title_reasons`).  Weighted as the
 coverage estimate (each site 1/words of its unit), 95 % intervals by a bootstrap over units.
 Writes `var/investigacion/uncovered-sites.tsv` (every site, with its context) and
 `research/precision/uncovered_sites.json`.  Named `measure_`: outside the collation
@@ -55,6 +62,7 @@ from __future__ import annotations
 
 import csv
 import difflib
+import functools
 import glob
 import json
 import os
@@ -128,6 +136,57 @@ def kept_notes(notes: dict, xml_dir: str) -> dict:
             for k, e in notes.items() if k in kept}
 
 
+_FILE_OF = {}
+
+
+@functools.lru_cache(maxsize=4)
+def _vri_file(name: str) -> tuple:
+    from foureditions.apparatus import collated
+    with open(collated._source(name), encoding='utf-16', newline='') as fh:
+        raw = fh.read()
+    return raw, collated.walk(raw, file=name)
+
+
+def title_words(uid: str, base: list) -> list:
+    """Per base word, whether the VRI's file has it in a heading or as its closing ordinal: what
+    `collated.heading_claims` is given. All False when the unit is not placed in its file."""
+    from foureditions.apparatus import collated
+    if not _FILE_OF:
+        _FILE_OF.update({u['id']: f for f in collated.nikaya_files() for u in collated.units_of(f)})
+    none = [False] * len(base)
+    if uid not in _FILE_OF:
+        return none
+    raw, flow = _vri_file(_FILE_OF[uid])
+    placed = collated.place(flow, base, 0, raw)
+    if placed is None:
+        return none
+    for i, x in placed.items():
+        none[i] = collated._in_title(raw, flow[x][2]) or bool(
+            collated._ORDINAL_ONLY.match(base[i])
+            and collated.closing_ordinal(raw, flow[x][2], base[i]))
+    return none
+
+
+def title_reasons(notes: list) -> dict:
+    """`{witness: base positions}` of the readings set aside for being only a title or a label;
+    `notes`: `(the note's entry of the sidecar, its first base word, the one after its last)`."""
+    from foureditions.apparatus import collated
+    out = {}
+    for e, a, b in notes:
+        for w, x in (e.get('apartan') or {}).items():
+            why = (x or {}).get('por') or ''
+            if why.startswith(collated.TITULO) or why == collated.MS_HEADING:
+                out.setdefault(w, set()).update(range(a, b))
+    return out
+
+
+def only_title(i1: int, i2: int, titles: list, aside: set, is_covered: bool) -> bool:
+    """Whether a site is one of titles alone, which the XML does not owe."""
+    if i2 > i1 and all(titles[i1:i2]):
+        return True
+    return not is_covered and any(i in aside for i in (range(i1, i2) if i2 > i1 else (i1 - 1, i1)))
+
+
 def classify(uid: str, folder: str, notes: dict, new_style: bool = False) -> tuple:
     from foureditions.alignment import collate as co
     from foureditions.apparatus import collated
@@ -139,18 +198,22 @@ def classify(uid: str, folder: str, notes: dict, new_style: bool = False) -> tup
     bw, bmarks = marks_map(txt['vri'])
     if bw != base:
         bmarks = set()          # coordinates do not match: no base marks (counted below)
-    published, composed = {}, {}
+    published, composed, entries = {}, {}, []
     for k, e in notes.items():
         if k.rsplit('|', 1)[0] != uid:
             continue
         note = acta['notas'][e['k']]
         L = max(len((note.get('lema') or '').split()), 1)
+        entries.append((e, note['posicion'] - L, note['posicion']))
         for w in e['lecturas']:
             published.setdefault(w, []).append((note['posicion'] - L, note['posicion']))
     for note in acta['notas']:
         L = max(len((note.get('lema') or '').split()), 1)
         for w in note.get('testigos') or {}:
             composed.setdefault(w, []).append((note['posicion'] - L, note['posicion']))
+    titles, aside = [False] * n, {}
+    if collated.HEADINGS_NOT_VARIANTS:
+        titles, aside = title_words(uid, base), title_reasons(entries)
     found = {}
     for w in acta.get('cotejados') or []:
         t = txt.get(cb.KEY.get(w))
@@ -170,6 +233,8 @@ def classify(uid: str, folder: str, notes: dict, new_style: bool = False) -> tup
         if new_style:
             bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
                   if not outside(' '.join(base[i1:i2]), ' '.join(ww[j1:j2]))]
+        bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
+              if not only_title(i1, i2, titles, aside.get(w, ()), cb.covered((i1, i2), pub))]
         counts[w] = {'S': len(bl), 'T': 0}
         for i1, i2, j1, j2 in bl:
             if cb.covered((i1, i2), pub):

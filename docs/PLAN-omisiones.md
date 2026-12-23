@@ -1,6 +1,6 @@
 # Plan: detección de omisiones
 
-Estado: fases 0–5 hechas (fase 5, el 2026-12-23); el XML publicado no se ha sustituido. Un commit por fase. Rama: **`auditoria`**; nada pasa a `main` sin
+Estado: fases 0–5 hechas (fase 5, el 2026-12-23); el XML publicado se sustituyó ese día. Un commit por fase. Rama: **`auditoria`**; nada pasa a `main` sin
 orden expresa. Origen: auditoría de la detección de omisiones del 22 de diciembre de 2026.
 
 ## Objetivo
@@ -239,10 +239,11 @@ reales:
    (58.562), abreviaciones y lecturas perdidas o nuevas.
 
 **Hecho cuando:** 61 archivos, cero errores, texto base idéntico y diferencias explicadas por fase.
-Sustituir `build/collated` es una decisión aparte.
+Sustituir `build/collated` es una decisión aparte (autorizada y hecha el 2026-12-23; el anterior, en
+`build/anterior-2026-12-22`).
 
 **Resultado (2026-12-23).** 61 archivos en 56 minutos, cero errores, texto base idéntico. Antes: 80
-unidades mayores sin errores y batería completa sin fallos nuevos. `build/collated` no ha cambiado.
+unidades mayores sin errores y batería completa sin fallos nuevos.
 
 | Afirmaciones | 22 de diciembre | 23 de diciembre | Diferencia |
 |---|---|---|---|
