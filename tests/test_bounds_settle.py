@@ -77,6 +77,10 @@ def test_the_number_of_a_vagga():
     ('SN 51.5', 'Ee', {75: None, 76: 'abhipphādesuṃ', 93: ''}),
     ('SN 35.24', 'Ee', {34: None, 45: '', 52: ''}),
     ('SN 55.19', 'Ee', {10: None, 24: '', 84: ''}),
+    # read against the pages, 2026-12-23
+    ('Vibh I.17', 'Ee', {16: 'paṭibhāṇamado', 18: None, 19: 'anavaññattimado', 28: None, 32: None, 37: None,
+                         42: None, 43: 'vijambhikā', 44: None, 47: 'cetaso līnattaṃ', 48: None, 92: None}),
+    ('SN 2.29', 'Ee', {159: None, 160: 'asaṃsattho', 163: ''}),
 ])
 def test_the_notes_set_by_hand_find_their_place(uid, sig, at):
     from foureditions.alignment import collate as co
@@ -96,7 +100,30 @@ def test_the_notes_set_by_hand_find_their_place(uid, sig, at):
     assert {k: seen.get(k) for k in at} == at
 
 
-@pytest.mark.parametrize('uid', ['SN 35.34', 'Vin VI.45'])
+@pytest.mark.parametrize('uid, at', [
+    # the unit begins with its own sentence, not with its last word (Sᵉ vol. 4, p. 298)
+    ('Vin IV.115', {7: 'aññataro bhikkhu', 10: 'upagacchati'}),
+    # the uddāna that closes the vagga is of the unit (Sᵉ vol. 33, p. 138)
+    ('Tha-ap 502', {68: None, 69: 'naḷāgāri', 87: 'naḷamāli'}),
+])
+def test_the_thai_unit_has_all_its_lines(uid, at):
+    from foureditions.alignment import collate as co
+    units = co._units()
+    vs = co.aparato(units, co.locate(units, uid))[1]
+    seen = {v.position: v.readings['Se'] for v in vs if 'Se' in v.readings}
+    assert {k: seen.get(k) for k in at} == at
+
+
+@pytest.mark.parametrize('uid', ['SN 35.34', 'Vin VI.16', 'Vin VI.45'])
 def test_the_pts_prints_only_a_skeleton_and_is_not_collated(uid):
     from foureditions.alignment import collate as co
     assert co.WINDOW_EXCEPTIONS[uid, 'pts'] == co.NOT_COLLATED
+
+
+def test_the_pts_gives_its_own_chapter_and_not_the_one_before():
+    # Vin II 24: ch. 29 («na upasampādeti»), not ch. 28, which says the same without «na»
+    from foureditions.alignment import collate as co
+    units = co._units()
+    vs = co.aparato(units, co.locate(units, 'Vin VI.35'))[1]
+    seen = [v.readings['Ee'] for v in vs if v.readings.get('Ee')]
+    assert seen and not {'na', 'tattassa', 'gihidhajaṃ', 'bhikkhusikkhāya na'} & set(seen)

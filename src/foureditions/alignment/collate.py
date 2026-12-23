@@ -1778,6 +1778,11 @@ WINDOW_EXCEPTIONS = {
     # the PTS prints of the twelve only «tīhi bhikkhave aṅgehi …pe…» (Vin II 27), and the
     # sections on either side were collated in their place
     ('Vin VI.45', 'pts'): NOT_COLLATED,
+    # the PTS prints of the twelve only «tīhi bhikkhave aṅgehi . . . (= ch. 2-4. 1)» (Vin II 13):
+    # the end of ch. 13 and the lists of ch. 14 were collated in their place
+    ('Vin VI.16', 'pts'): NOT_COLLATED,
+    # ch. 29, from «pañcahi bhikkhave aṅgehi»: ch. 28, the same list denied, was collated in its place
+    ('Vin VI.35', 'pts'): (('Vin II 24', 133), ('Vin II 24', 183)),
     ('Vin V.118', 'bjt'): (('vp-mv-9:832', 2), ('vp-mv-9:832', 120)),
     ('Vin V.119', 'bjt'): (('vp-mv-9:832', 122), ('vp-mv-9:832', 240)),
     ('Vin IV.35', 'pts'): (('Vin I 76', 124), ('Vin I 76', 183)),
@@ -1913,6 +1918,22 @@ NOTE_EXCEPTIONS = {
                          (24, 24, 'pāturahosi', 'pāturahosi', 'encabezamiento repartido', ''),
                          (45, 45, 'mahāmoggallāno', 'mahāmoggallāno', 'la PTS abrevia', ''),
                          (84, 84, 'hoti', 'hoti', 'encabezamiento repartido', '')],
+    # Read against the pages (2026-12-23). Vibh 345-346 print the lists in two columns, and the
+    # digital text mixes them line by line: words the page has were told absent or inserted.
+    ('Vibh I.17', 'Ee'): [
+        (16, 16, 'paṭibhānamado', 'paṭibhānamado', 'lista en dos columnas', 'paṭibhāṇamado'),
+        (18, 18, 'piṇḍapātikamado', 'piṇḍapātikamado', 'lista en dos columnas'),
+        (19, 19, 'anavaññātamado', 'anavaññātamado', 'lista en dos columnas', 'anavaññattimado'),
+        (20, 32, 'iriyāpathamado', 'thambho', 'lista en dos columnas'),
+        (37, 42, 'siṅgaṃ', 'tandī', 'lista en dos columnas'),
+        (43, 43, 'vijambhitā', 'vijambhitā', 'lista en dos columnas', 'vijambhikā'),
+        (44, 44, 'bhattasammado', 'bhattasammado', 'lista en dos columnas'),
+        (48, 50, 'kuhanā', 'nemittikatā', 'lista en dos columnas'),
+        (91, 92, 'mānātimāno', 'omāno', 'lista en dos columnas')],
+    # SN I 64 lacks «āraddhaviriyo Ānanda Sāriputto»; the omission was put one praise before.
+    ('SN 2.29', 'Ee'): [(159, 159, 'sāriputto', 'sāriputto', 'omisión desplazada'),
+                        (160, 160, 'asaṃsaṭṭho', 'asaṃsaṭṭho', 'omisión desplazada', 'asaṃsattho'),
+                        (163, 163, 'āraddhavīriyo', 'āraddhavīriyo', 'omisión desplazada', '')],
 }
 
 #: **Read the Mahāsaṅgīti to where the unit ends** (phase 1 of

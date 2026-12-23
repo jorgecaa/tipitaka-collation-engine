@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 280,717 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 280,711 notes
 with the readings of the other editions (23 December 2026). A shorter version, the
-*new style*, keeps 162,451 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 162,453 notes: the kinds of data a printed critical apparatus shows.
 
 The source texts are included. The notes are made by a program, and they were
 not all checked by hand. Use them as a guide to the editions, not as proof of
@@ -125,7 +125,7 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# 9bcdd23c6e75c7f4095f911f9dfc375df18ddd0452fff53eb29602137846b23f
+# b47e83b52c113c7642f5eeab3689e0c3a3aae42764d538b23fe93a99d96ab529
 ```
 
 That is the file made on 23 December 2026 on the development computer. It was not checked
