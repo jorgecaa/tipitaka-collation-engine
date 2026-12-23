@@ -1378,13 +1378,13 @@ def test_the_pts_window_starts_at_the_unit_own_page(monkeypatch):
         return co._pts_start(units[i], co._vri_span(units, i), co._pts_page(units[i]), {})[0][1]
 
     right = {'AN 3.112': 263, 'SN 35.74': 45, 'SN 45.84': 36, 'AN 3.88': 232, 'AN 3.141': 287,
-             'Vin VII.52': 227}                          # the last, a window set by hand
+             'Vin VII.52': 227, 'Vin VII.38': 196}       # the last two, windows set by hand
     was = {uid: start(uid) for uid in right}
     monkeypatch.setattr(co, 'PTS_START_FOREIGN_OUT', True)
     monkeypatch.setattr(co, 'PTS_START_OWN_MARK', True)
     monkeypatch.setattr(co, 'PTS_START_EVIDENCE', True)
     assert {uid: start(uid) for uid in right} == was == right
-    moved = {'Vin IV.17': 50, 'Vin VII.41': 210, 'Vin VII.38': 198, 'Dhp 129-145': 37,
+    moved = {'Vin IV.17': 50, 'Vin VII.41': 210, 'Dhp 129-145': 37,
              'SN 47.1': 141}
     assert {uid: start(uid) for uid in moved} == moved
 
@@ -1409,9 +1409,9 @@ def test_no_book_paged_otherwise_takes_the_vri_mark(monkeypatch):
                     reason='requires the unit table')
 def test_a_window_with_few_anchors_is_cut_only_beside_a_neighbour():
     """`TRIM_UNANCHORED`, each edge read on the page. Cut: Vin V.41 (Eᵉ), after the chapter before;
-    SN 1.8 (Eᵉ), before «mānakāma». Not cut: what follows in Vin VI.88 (Cᵉ), where the unit's own
-    navaka comes after one that opens the same; what follows in SN 22.147 (Cᵉ), whose close the
-    BJT words otherwise."""
+    SN 1.8 (Eᵉ), before «mānakāma». Not cut: what follows in SN 22.147 (Cᵉ), whose close the BJT words
+    otherwise. Vin VI.88 (Cᵉ), whose own navaka came after one that opens the same, is no longer
+    such a window: its page in the table is the navaka's own since 2026-12-23."""
     from foureditions.alignment import collate as co
     from foureditions.research.precision.measure_unanchored import windows
 
@@ -1424,7 +1424,7 @@ def test_a_window_with_few_anchors_is_cut_only_beside_a_neighbour():
 
     assert cuts('Vin V.41', 'Ee')[0] == 128
     assert cuts('SN 1.8', 'Ee') == (0, 3)
-    assert cuts('Vin VI.88', 'Ce')[1] == 0
+    assert not [r for r in windows(co.locate(units, 'Vin VI.88')) if r['edition'] == 'Ce']
     assert cuts('SN 22.147', 'Ce')[1] == 0
 
 
