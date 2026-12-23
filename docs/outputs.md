@@ -268,6 +268,16 @@ where the edition's own mark was found:
 A count of omissions must leave out the notes with `after`. Among the readings marked
 `unreliable="true"` in a note with a lemma, some are abbreviations, and the XML does not say which.
 
+### `for` in the full XML
+
+The collation may compare several words together. When an edition is set aside, the note's lemma is
+shortened to the words where the remaining editions differ, but the reading set aside still answers to
+all the words compared. `for` in its `<rdg>` gives them, and the visible text too:
+
+`‖ Kᵉ sāhuppaññākusalesu (for sādhu paññā kusalesu)`, on the lemma `sādhu`.
+
+Only readings with `unreliable="true"` carry it. Without `for`, the reading answers to the lemma.
+
 ## New style output
 
 `regenerate --all` ends by writing it; to make it alone,

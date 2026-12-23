@@ -290,6 +290,16 @@ Aplicado a una copia (`build/marcado-2026-12-23`), sin regenerar, en 190 segundo
 - Las lecturas no bajan porque unas 5.500 notas que solo decían que la edición «escribe por entero»
   muestran ahora el texto (`full="true"`).
 
+**Lecturas apartadas cuyo lema se acortó (2026-12-23).** Cuando se aparta una edición, la nota se acorta
+a las palabras en que difieren las demás (`TRIM_LEMMA`), pero la lectura apartada seguía entera junto al
+lema corto: Dhātuk I.23, Kᵉ «sāhuppaññākusalesu» sobre «sādhu». Eran 3.661 lecturas no fiables. Ahora
+dicen a qué palabras corresponden: `for="sādhu paññā kusalesu"`, y lo mismo en el texto visible
+(`docs/outputs.md`). No se recortan: en 1.716 ningún corte único deja una lectura.
+
+El registro de la nota guarda el lema del cotejo (`lema_cotejo`). Aplicado a una copia
+(`build/marcado-lema-entero`), sin regenerar: solo cambia esa indicación, y regenerar el SN I da el mismo
+archivo byte por byte.
+
 ## Fase 6. Después de regenerar (S6, S9)
 
 1. Rehacer los veredictos de página del SN y volver a marcar las tarjetas. Falta comprobar si el

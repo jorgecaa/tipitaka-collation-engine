@@ -3200,6 +3200,18 @@ def trimmed_variant(v, keep: list):
         abbreviate=only(v.abbreviate), address=address), front, back
 
 
+def wide_lemma(note: dict) -> dict:
+    """What the note's entry in `notas-del-xml.json` keeps of the trim (`trim_note`): the lemma the
+    collation compared, to which the readings set aside still answer, and the witnesses whose
+    reading is of the short lemma already (`_sin_recortar`). `{}` for a note not trimmed."""
+    if '_lema_cotejo' not in note:
+        return {}
+    out = {'lema_cotejo': note['_lema_cotejo']}
+    if note.get('_sin_recortar'):
+        out['sin_recortar'] = [sigla(s) for s in note['_sin_recortar']]
+    return out
+
+
 def trim_note(note: dict, front: int, back: int) -> None:
     """The record note narrowed like its variant (`trimmed_variant`): lemma,
     end position, its witnesses' readings and word addresses. The collation's lemma
@@ -5452,7 +5464,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                                                        pags, mark=True, tras=c,
                                                        nikaya=nikaya)))
                     report.setdefault('revisor', {})[f"{u['id']}|{placed}"] = {
-                        'k': note['_k'], 'pe': True,
+                        'k': note['_k'], 'pe': True, **wide_lemma(note),
                         'lecturas': readings_of(note),
                         'concuerda': concord_refs(note, pags, nikaya),
                         'callan': dict(note.get('callan') or {}),
@@ -5494,7 +5506,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                               'fin': end, 'dentro': unchosen, 'uid': u['id'],
                               'nota': (placed, note, plain(rest), pags, parte_de_que)})
                 report.setdefault('revisor', {})[f"{u['id']}|{placed}"] = {
-                    'k': note['_k'], 'pe': False,
+                    'k': note['_k'], 'pe': False, **wide_lemma(note),
                     'lecturas': readings_of(note),
                     'concuerda': concord_refs(note, pags, nikaya),
                     'callan': dict(note.get('callan') or {}),
@@ -5523,7 +5535,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                 report['notas de dentro que van solas (la de fuera no entró)'] = \
                     report.get('notas de dentro que van solas (la de fuera no entró)', 0) + 1
                 report.setdefault('revisor', {})[f"{u['id']}|{placed}"] = {
-                    'k': s_['nota']['_k'], 'pe': False,
+                    'k': s_['nota']['_k'], 'pe': False, **wide_lemma(s_['nota']),
                     'lecturas': readings_of(s_['nota']),
                     'concuerda': concord_refs(s_['nota'], pags, nikaya),
                     'callan': dict(s_['nota'].get('callan') or {}),

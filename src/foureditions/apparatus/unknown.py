@@ -533,6 +533,24 @@ def address_of(entry: dict, e: str) -> dict:
     return cl.word_address_attrs({'direcciones': {e: d}}, e) if d else {}
 
 
+def wide_of(entry: dict, e: str, text: str) -> str:
+    """The base words a set-aside `text` answers to, where the note's lemma was shortened after the
+    edition was set aside (`collated.TRIM_LEMMA`); '' where they are the lemma itself.
+
+    The trim shortens the cited readings with the lemma, never the ones set aside: Dhātuk I.23 had
+    Kᵉ «sāhuppaññākusalesu» on «sādhu», which answers to «sādhu paññā kusalesu» (3,661 readings on
+    the XML of 2026-12-23). Jorge, that day: the reading stays whole and says its words. It is not
+    cut: in 1,716 no single cut leaves a reading, and the rest would be a form no edition was
+    recorded with."""
+    wide = entry.get('lema_cotejo') or ''
+    if not wide or e in (entry.get('lecturas') or {}) or e in (entry.get('sin_recortar') or ()):
+        return ''
+    kept = (entry.get('apartan') or {}).get(e)
+    own = (kept.get('que') or {}).get('lectura') if kept else (entry.get('callan_texto') or {}).get(e)
+    # a text the page verdicts gave (`with_silence`) was read on the short lemma
+    return wide if own and own.split() == (text or '').split() else ''
+
+
 def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dict, unit: str,
                     lemma: str = '', facs: str = '') -> tuple:
     """`(value, rdgs)`: the card's value without the editions that go into the note as unreliable
@@ -546,12 +564,16 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
     keep, rdgs = [], []
     for part in value.split():
         e, _, cause = part.partition(':')
-        got = unreliable_of(e, cause.split('-' + LIKE)[0], entry, texts.get(e) or readings.get(e) or '', lemma) \
+        text = texts.get(e) or readings.get(e) or ''
+        wide = wide_of(entry, e, text)
+        got = unreliable_of(e, cause.split('-' + LIKE)[0], entry, text, wide or lemma) \
             if e in UNRELIABLE and not (e == 'Ee' and fuera_ee) else None
         if not got:
             keep.append(part)
             continue
         readings.pop(e, None)
+        if wide and wide != lemma and got.get('reading'):
+            got['for'] = wide
         if e == 'Ee' and facs:
             got['facs'] = facs
         elif e in ADDRESSED and got.get('reading'):
@@ -832,7 +854,9 @@ def rewrite(raw: str, change, body=None) -> str:
 #: todo si escondes su contenido?»). The readings this module puts in the note (`unreliable`,
 #: `set-aside`) are also written in its visible text, after `VISIBLE_MARK`, the reading bare, with
 #: no comment (Jorge, 2026-12-11: «la lectura va a secas, sin ningún comentario»; why it is not
-#: cited stays in the `<rdg>`'s attributes): `‖ Sᵉ apaharite; Cᵉ omits`. What follows the mark is not a
+#: cited stays in the `<rdg>`'s attributes): `‖ Sᵉ apaharite; Cᵉ omits`. Only the base words it answers to
+#: follow it where they are not the note's lemma (`wide_of`, Jorge, 2026-12-23):
+#: `‖ Kᵉ sāhuppaññākusalesu (for sādhu paññā kusalesu)`. What follows the mark is not a
 #: claim: `xml_notes` reads the text before it, so verification sees what it saw before.
 VISIBLE_MARK = '‖'
 _VISIBLE = re.compile(r' ?' + VISIBLE_MARK + r' [^<]*(?=<app\b)')
@@ -851,6 +875,8 @@ def visible_of(rdgs: str) -> str:
             continue
         if a.get('full') == 'true':
             what += ' in full'
+        if a.get('for'):
+            what += f" (for {html.unescape(a['for'])})"
         groups.setdefault(what, []).append(_SHOWN.get(a.get('wit'), a.get('wit') or ''))
     return '; '.join(f"{' '.join(eds)} {what}" for what, eds in groups.items())
 

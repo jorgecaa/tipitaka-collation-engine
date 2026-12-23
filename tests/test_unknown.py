@@ -65,6 +65,35 @@ def test_a_repeated_word_does_not_take_the_reading_of_another_place():
     assert 'tena saddhāpaṭilābhena' in there[3]
 
 
+def test_a_reading_set_aside_says_the_words_it_answers_to_when_the_lemma_was_shortened():
+    """Dhātuk I.23, «sādhu»: Kᵉ was set aside on «sādhu paññā kusalesu» (2026-12-23)."""
+    raw = UNIT + note(1, 'Cᵉ sāhu', 'sādhu', 10, '<rdg wit="Ce" reading="sāhu"/>')
+    uid = unknown.notes_of(raw)[0][2]
+
+    def rdgs(**more):
+        entry = {'cotejados': ['Ce', 'Ke', 'Se', 'Ms'], 'lecturas': {'Ce': {'lectura': 'sāhu'}},
+                 'apartan': {'Ke': {'que': {'lectura': 'sāhuppaññākusalesu'}, 'por': 'puntaje 0.92'},
+                             'Se': {'que': {'silencio': 'om.'}, 'por': 'puntaje 0.49'},
+                             'Ms': {'que': {'lectura': 'sādhū'}, 'por': 'puntaje 0.49'}}, **more}
+        (got,) = unknown.values_of(raw, {f'{uid}|1': entry}, collections.Counter()).values()
+        return got[3]
+    got = rdgs(lema_cotejo='sādhu paññā kusalesu', sin_recortar=['Ms'])
+    assert 'wit="Ke" reading="sāhuppaññākusalesu" for="sādhu paññā kusalesu"' in got
+    assert got.count(' for="') == 1            # not an omission, nor a reading of the short lemma
+    assert 'Kᵉ sāhuppaññākusalesu (for sādhu paññā kusalesu)' in unknown.visible_of(got)
+    assert ' for="' not in rdgs()              # a lemma that was not shortened
+
+
+def test_the_record_keeps_the_lemma_the_collation_compared():
+    from foureditions.apparatus import collated
+    n = {'lema': 'sādhu paññā kusalesu', 'posicion': 12,
+         'testigos': {'Ce': {'lectura': 'sāhu paññā kusalesu'}}}
+    assert collated.wide_lemma(n) == {}
+    collated.trim_note(n, 0, 2)
+    assert n['lema'] == 'sādhu' and n['testigos']['Ce']['lectura'] == 'sāhu'
+    assert collated.wide_lemma(n) == {'lema_cotejo': 'sādhu paññā kusalesu'}
+
+
 def test_a_cited_omission_beside_counts_too():
     raw = UNIT + note(1, 'Eᵉ absent', 'me', 10, '<rdg wit="Ee" silence="absent"/>') \
         + note(2, 'Cᵉ inserts bhante', 'bhante', 11, '<rdg wit="Ce" reading="me bhante"/>')
