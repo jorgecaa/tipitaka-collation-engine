@@ -110,7 +110,7 @@ standalone CLI sets the variable by default.
 
 - `src/tipitaka_collation_engine/tei.py` places each `<app>` where its lemma stands. The base text is
   the normalised VRI; the lemma is removed from the running text and written
-  inside `<lem>`. Omissions use `<gap reason="omitted"/>`.
+  inside `<lem>`. Omissions use `<gap reason="absent"/>`.
 - `src/tipitaka_collation_engine/report.py` writes the step-by-step report, `03-alignment.tsv`, the
   TSV/JSON apparatus and the provenance copy.
 

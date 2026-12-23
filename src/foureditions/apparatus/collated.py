@@ -1306,9 +1306,9 @@ HEAT = 0.90    # minimum similarity for accepting a hypothesis (Jorge, 2026-10-1
 
 
 def omission_heat(k: dict) -> str:
-    """One of four similarity-based omission outcomes. Measured on 1,566
-    fabricated omissions: validity is 96.4 % for "skips it", 28 % for
-    "contains it", and 42 % for intermediate cases."""
+    """One of four similarity-based omission outcomes. Valid in the fabricated truth, by the
+    reliability table in force (`fiabilidad.json`, 2026-12-13, 2,013 omissions): 96.1 % for
+    "skips it", 51.6 % for "contains it", 33.4 % for intermediate cases."""
     if k is None:
         return 'sin contexto'
     if k['salta'] >= HEAT and k['salta'] >= k['trae'] - 0.01:

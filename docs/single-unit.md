@@ -87,7 +87,7 @@ n  start  end  lemma       Be  Se  Ke  Ee         Ce  Ms
 
 The XML represents the same data as inline `<app>` elements. The lemma is inside
 `<lem>`; each difference is a `<rdg wit="#Ee">`; an omission uses
-`<gap reason="omitted"/>`.
+`<gap reason="absent"/>`.
 
 ## Engine trace
 

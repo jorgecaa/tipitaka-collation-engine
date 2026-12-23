@@ -191,7 +191,7 @@ TEI document. Structure:
 
 The base text is the normalised VRI. `<app>` replaces the lemma in the running
 text; `<lem>` carries the lemma; `<rdg>` carries each difference; `<gap
-reason="omitted"/>` marks an omission.
+reason="absent"/>` marks an omission.
 
 `display_map_failures` in the build summary is empty when every variant could be
 anchored in the punctuated text. If it is not empty, the XML uses the collated
@@ -252,6 +252,21 @@ build/sn1-full/
 
 This is the full VRI file with the current apparatus (TEI.2, UTF-16). Its `<app>` and `<rdg>` counts follow the
 editorial layers of the full workspace and are not fixed to the standalone counts.
+
+### `absent` in the full XML
+
+`silence="absent"` in a `<rdg>` says one thing: the edition does not print the words there. It does
+not say why. By the owner's decision (12 December 2026) an abbreviation is written with the same word
+as an omission, since what looks like an abbreviation may not be one. The two can still be told apart
+where the edition's own mark was found:
+
+| Note | What it says |
+|---|---|
+| `<app lemma="…">` with `silence="absent"` | the lemma is not there |
+| `<app after="…">`, no `lemma`, text «inserts …pe…» | the edition prints its abbreviation mark after that word |
+
+A count of omissions must leave out the notes with `after`. Among the readings marked
+`unreliable="true"` in a note with a lemma, some are abbreviations, and the XML does not say which.
 
 ## New style output
 

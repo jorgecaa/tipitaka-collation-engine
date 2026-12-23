@@ -308,7 +308,7 @@ def with_silence(value: str, key: str, lemma: str, cited: dict, told: collection
 
 #: An omission the quality score set aside because the collation's own check of the witness found
 #: the lemma there (`collated.omission_heat` «el testigo la trae», the reliability table's cell
-#: `omisión|silencio|el testigo la trae`, 0.37) is not published as an omission (Jorge, 2026-12-10:
+#: `omisión|silencio|el testigo la trae`) is not published as an omission (Jorge, 2026-12-10:
 #: «Este proyecto busca entregar información lo más veraz posible»; option A). Measured that day:
 #: of 1,229 such omissions of Sᵉ and Kᵉ searched in their text (`measure_window_search`), 9
 #: omit; of 358 in the SN of the four editions read on the page (`verification/silence.py`), 13.

@@ -191,7 +191,7 @@ counts before and after the cutoff are both reported where they differ.
 
 `tipitaka_collation_engine.tei` writes the edition. For each variant it inserts an `<app>` where the
 lemma stands, removes the lemma words from the running text and writes them in
-`<lem>`. Omissions are `<gap reason="omitted"/>`.
+`<lem>`. Omissions are `<gap reason="absent"/>`.
 
 `tipitaka_collation_engine.report` writes:
 
