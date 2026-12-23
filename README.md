@@ -222,63 +222,64 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 There are two figures, because the published notes and the new style do not owe the same
 things.
 
-Both were measured on 14 December 2026, on the XML made that night. Since then a reading
-counts as reliable only by its own score and the verification rounds: the other ways in
+Both were measured on 23 December 2026, on the XML published that day. Since 14 December a
+reading counts as reliable only by its own score and the verification rounds: the other ways in
 (support of other editions, second chance, printed page, literal address…) are off
-([rules.md](docs/rules.md)). About 33,000 readings went from reliable to unreliable, and both
-figures fell. That does not mean those readings are wrong.
+([rules.md](docs/rules.md)).
 
-**The new style: 78.2% (73.1–82.5%)**. What it leaves out on purpose (spelling, sandhi, word
+Titles, labels and closing formulas do not count, either as found or as missing: since 22 December
+the notes do not give them as variants. The figures published before 23 December counted them
+(on 14 December, 78.2% for the new style and 83.3% for the published notes), so they cannot be
+compared with these. The columns «On 14 December» below are that XML measured again without titles.
+
+**The new style: 85.1% (81.4–88.2%)**. What it leaves out on purpose (spelling, sandhi, word
 division, nasals) does not count, either as found or as missing. Readings left out because
 they are unreliable do count as missing.
 
-| Edition | Found | 95% interval | On 13 December |
+| Edition | Found | 95% interval | On 14 December |
 |---|---|---|---|
-| All | 78.2% | 73.1–82.5% | 84.5% |
-| Sᵉ | 81.3% | 77.0–85.1% | 84.3% |
-| Kᵉ | 78.2% | 72.6–83.1% | 83.2% |
-| Cᵉ | 73.9% | 68.2–79.6% | 79.9% |
-| Eᵉ | 69.9% | 62.3–76.4% | 78.2% |
-| Mᵉ | 49.9% | 37.0–61.2% | 79.8% |
+| All | 85.1% | 81.4–88.2% | 83.5% |
+| Sᵉ | 85.1% | 80.4–89.0% | 84.3% |
+| Kᵉ | 83.0% | 77.5–87.5% | 80.5% |
+| Cᵉ | 80.0% | 73.9–85.9% | 78.6% |
+| Eᵉ | 79.4% | 72.4–85.4% | 75.6% |
+| Mᵉ | 81.0% | 60.9–94.3% | 80.3% |
 
-Of what is missing, 71% are readings the collation found and the checks set aside; for the
-other 29% it made no note. The sample and the sorting rules are those of the second test
+Of what is missing, 65% are readings the collation found and the checks set aside; for the
+other 35% it made no note. The sample and the sorting rules are those of the second test
 below, with the same limits.
 
 **The published notes**, all of them, are the subject of the rest of this section. The two
 figures should not be compared as better or worse.
 
-In a sample of the real texts, the notes record with confidence **about 83% (79–87%)**
-of what a perfect collation under the same rules would record: between 78% and 86%
-depending on the edition, and 56% for Mᵉ. Counting also the readings marked unreliable that are right,
-the share was about 88–96% depending on the edition on 11 December (see below: that count
-rests on a weak check, and was not repeated). About 99% of the notes tested were correct.
+In a sample of the real texts, the notes record with confidence **about 90% (88–93%)**
+of what a perfect collation under the same rules would record: between 85% and 92%
+depending on the edition. Readings marked unreliable count as missing, though many are right
+(see below). About 99% of the notes tested were correct.
 
 It was measured in two main ways:
 
 | Test | Date | Share found | 95% interval |
 |---|---|---|---|
 | Texts with changes added on purpose (20 text units), without Mᵉ | 28 November 2026 | 73.9% | 68.6–76.8% |
-| A sample of the real texts (60 text units per edition), all five editions | 14 December 2026 | 83.3% | 78.8–87.1% |
+| A sample of the real texts (60 text units per edition), all five editions, without titles | 23 December 2026 | 90.4% | 87.7–92.7% |
 
 The second test, by edition:
 
-| Edition | Found with confidence | 95% interval | On 12 December | Counting the unreliable readings that are right (11 December) |
-|---|---|---|---|---|
-| Sᵉ | 86.2% | 82.8–89.1% | 86.2% | about 95–96% |
-| Kᵉ | 85.2% | 79.5–89.7% | 86.4% | about 91–92% |
-| Cᵉ | 80.2% | 75.3–84.6% | 80.4% | about 89–91% |
-| Eᵉ | 78.0% | 71.8–83.1% | 83.2% | about 88–89% |
-| Mᵉ | 56.0% | 43.9–67.1% | 79.5% | about 70–72% |
+| Edition | Found with confidence | 95% interval | On 14 December |
+|---|---|---|---|
+| Sᵉ | 89.8% | 86.6–92.5% | 89.8% |
+| Kᵉ | 90.3% | 86.7–93.3% | 86.9% |
+| Cᵉ | 85.3% | 80.3–89.7% | 84.2% |
+| Eᵉ | 86.5% | 81.4–90.7% | 83.3% |
+| Mᵉ | 92.1% | 83.5–97.3% | 91.9% |
 
-- The 83% is the second test, rounded. The first test was not repeated after
+- The 90% is the second test, rounded. The first test was not repeated after
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
   both tests of that date. The 99% comes from the first test.
-- On 12 December the second test gave 85.6% (82.1–88.7%). The difference holds the changes
-  of 13 December too (false absences taken out, a rebuilt reliability table), so it may not be all
-  due to the ways in that were turned off. Only Mᵉ moved beyond the intervals; the cause was
-  not measured. Each unit reads Mᵉ by a one-to-one alignment of its whole VRI book
-  (`docs/PLAN-ms-mapeo-1a1.md`).
+- Eᵉ is not collated in the Yamaka, Paṭṭhāna and Cūḷaniddesa, and is measured without them, on
+  14 December too. Mᵉ writes the titles as bare stems («kamma» for «kammapaccayo»): with titles
+  counted, its figures on 23 December would be 27.8% here and 17.9% in the new style.
 - In the second test a program sorts the places the notes miss by fixed rules: some
   should not be in the notes (headings, spellings declared identical, word division,
   abbreviations of the edition…), the rest are losses. Reading 45 places of Eᵉ it had
@@ -289,11 +290,13 @@ The second test, by edition:
   in that way, so other errors of the sorting may remain.
 - **Unreliable readings.** A place whose only reading is marked unreliable
   (`unreliable="true"`, listed bare after «‖»; 134,110 readings on 12 December, 23% of the XML's;
-  111,241 on 13 December, 20%; 147,192 on 14 December, 26%) counts
-  as missing in the first column. For the last column, on 11 December, 40 such places per edition were
+  111,241 on 13 December, 20%; 147,192 on 14 December, 26%;
+  119,049 on 23 December, 22%) counts as missing. On 11 December, 40 such places per edition were
   judged by an AI model, comparing the reading with what the edition prints there in an
   automatic alignment of its text, not with its pages. Right (half for partly right):
-  Sᵉ 94%, Kᵉ 89%, Cᵉ 78%, Eᵉ 65%. The range takes as wrong also the doubtful ones and the
+  Sᵉ 94%, Kᵉ 89%, Cᵉ 78%, Eᵉ 65%. Counting those, the share found was then about 88–96%
+  depending on the edition, and 70–72% for Mᵉ, with titles counted; it was not repeated. That
+  range takes as wrong also the doubtful ones and the
   omissions whose words do appear in the edition's text of the unit. That check is weak:
   for many omissions the alignment and the note agree only because both come from the
   same text; for Mᵉ (40 of 40 right, but 11 of its omitted words found in its text) it
