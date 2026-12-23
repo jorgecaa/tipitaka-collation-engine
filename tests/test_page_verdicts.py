@@ -44,7 +44,7 @@ def test_renumbering_the_notes_changes_no_verdict(files):
     for first in (1, 57):
         raw, record = _xml(first)
         told = collections.Counter()
-        out = U.values_of(raw, record, {}, told)
+        out = U.values_of(raw, record, told)
         assert len(out) == 2
         assert told['omisiones comprobadas en la página'] == 1
         assert told['omisiones apartadas leídas en la página: OTHER'] == 1

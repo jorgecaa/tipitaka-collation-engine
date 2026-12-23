@@ -14,7 +14,6 @@ _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.unknow
 
 import collections
 import functools
-import csv
 import html
 import json
 import os
@@ -41,11 +40,7 @@ VOWEL = ('variante de vocal',)
 #: edition stays out of the note's readings; the card shows the form it prints, for
 #: «visualmente abyākatā no es lo mismo que avyākatā»)
 FORM_CAUSES = ('spelling', 'vowel', 'heading')
-_EDITION = {'PTS': 'Ee', 'cingalesa (BJT)': 'Ce', 'tailandesa': 'Se', 'Ke': 'Ke', 'Ms': 'Ms'}
-BACK = 1200
-_WORD = re.compile(r'[^\W\d_]+')
 _NOT_LETTER = re.compile(r'[\W\d_]+')
-_LABEL = re.compile(r'<[^>]+>')
 _ATTRIBUTE = re.compile(r' unknown(?:-reading)?="[^"]*"')
 #: the text a witness reads where the card says `variant` because its page was read
 #: (`SILENCE_VERDICTS`, Jorge 2026-12-08: «atributo nuevo»): `Ke:ahitāya dukkhāyāti|Ce:bahukāro`;
@@ -640,42 +635,21 @@ def with_unknown(attributes: str, value: str, readings: str = '') -> str:
 
 
 # ─────────────────────────────────────────────── the sources
-def before(raw: str, end: int) -> str:
-    from foureditions.apparatus import xml_notes
-    head = xml_notes._NOTE.sub(' ', raw[max(0, end - BACK):end])
-    k = head.rfind('<seg ')
-    return _word(_LABEL.sub(' ', head[:k] if k >= 0 else head))
+def aside_of(entry: dict, siglum: str) -> tuple:
+    """`(reason, class, text)` of what the note's own record set aside for the edition, or empty.
 
-
-def _word(text: str) -> str:
-    ws = _WORD.findall(text or '')
-    return ws[-1].lower() if ws else ''
-
-
-def report_rows(path: str) -> dict:
-    csv.field_size_limit(10 ** 9)
-    out = collections.defaultdict(list)
-    with open(path, encoding='utf-8', newline='') as fh:
-        for row in csv.DictReader(fh, delimiter='\t'):
-            siglum = _EDITION.get(row['Edición'])
-            if siglum:
-                row['_before'] = _word(row['Palabras de la VRI justo antes'])
-                out[(row['Unidad'], siglum, row['Lema (palabras de la VRI)'])].append(row)
-    return out
-
-
-def why_of(rows: dict, unit: str, siglum: str, lemma: str, word: str) -> tuple:
-    cand = rows.get((unit, siglum, lemma)) or []
-    if len(cand) > 1 and word:
-        same = [r for r in cand if r['_before'] == word]
-        if same:
-            cand = same
-    if not cand:
+    **Only what was said of this very place** (Jorge, 2026-12-23). Until then the reason and the
+    text came from `REVISION-MANUAL.tsv`, by unit, edition and lemma, told apart by the word before;
+    where none had that word, any row of the lemma was taken. A word the unit repeats got the
+    reading of another place: DN 11, a passage Cᵉ prints once, on 28 «kevaṭṭa». Measured on the XML
+    of that day: over 11,000 of its 119,049 unreliable readings, 2,752 of them where the record
+    says that the edition agrees with the base. The record holds all that was set aside at each
+    place (`apartan`), so the table is not read."""
+    kept = (entry.get('apartan') or {}).get(siglum)
+    if not kept:
         return '', '', ''
-    whys = collections.Counter(r['Por qué'] for r in cand)
-    best = next(r for r in cand if r['Por qué'] == whys.most_common(1)[0][0])
-    from foureditions.verification import verify as ve
-    return best['Por qué'], best['Clase de afirmación'], ve._reading(best['Qué dice la nota'] or '')
+    que = kept.get('que') or {}
+    return kept.get('por') or '', _class_of(que), que.get('lectura') or ''
 
 
 # ─────────────────────────────────────────────── the notes of a file
@@ -709,7 +683,7 @@ def cited_of(whole: str) -> dict:
     return out
 
 
-def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
+def values_of(raw: str, notes: dict, told: collections.Counter,
               collated_of: dict = None, nikaya: str = '') -> dict:
     mine = notes_of(raw)
     sites = [site_of(m.group(0)) for m, _, _ in mine]
@@ -730,8 +704,7 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
             entry = {**entry, 'cotejados': collated_of.get(unit) or []}
         cited = at.get((unit, position, lemma)) or cited_of(m.group(0))
         callan, lecturas = entry.get('callan') or {}, entry.get('lecturas') or {}
-        word = before(raw, m.start())
-        set_aside = {e: why_of(rows, unit, e, lemma, word) for e in ordered(entry.get('cotejados') or [])
+        set_aside = {e: aside_of(entry, e) for e in ordered(entry.get('cotejados') or [])
                      if e not in cited}
         set_aside = {e: x for e, x in set_aside.items() if x[0] or e in lecturas}
         concord = set((a.get('concord') or '').split())
@@ -779,7 +752,9 @@ def _as_printed(value: str, unknown: list, readings: str, rdgs: str) -> tuple:
 OMITS_ADDITION_TWICE = False
 #: see `value_of`: on a VRI title, an edition's text that is not its title is not published
 TITLES_BY_LAYOUT = True
-_OMITS_RDG = re.compile(r'<rdg wit="([^"]+)"[^>]*\bsilence="(?:absent|omits)"[^>]*/>')
+#: `abbreviates` too: `_as_printed`, which runs later, writes it `absent` (2026-12-23: 154 of the 157
+#: omissions that were left twice)
+_OMITS_RDG = re.compile(r'<rdg wit="([^"]+)"[^>]*\bsilence="(?:absent|omits|abbreviates)"[^>]*/>')
 
 
 def _span(lemma: str, position) -> tuple | None:
@@ -824,7 +799,7 @@ def _no_second_omission(mine: list, sites: list, out: dict, told: collections.Co
         kept = []
         for r in re.findall(r'<rdg [^>]*/>', rdgs):
             w = (re.search(r'wit="([^"]+)"', r) or [None, ''])[1]
-            if w in beside and 'silence="absent"' in r and 'unreliable="true"' in r:
+            if w in beside and 'unreliable="true"' in r and _OMITS_RDG.match(r):
                 told['omisiones del añadido que la edición ya omite en la nota vecina'] += 1
                 continue
             kept.append(r)
@@ -907,21 +882,19 @@ def count_of(value: str, unknown: list, counts: collections.Counter, by_cause: c
         counts['ediciones gemelas'] += bool(like)
 
 
-def mark(xml_dir: str = None, sidecar: str = None, report: str = None, write: bool = True,
+def mark(xml_dir: str = None, sidecar: str = None, write: bool = True,
          collated_of: dict = None) -> dict:
     from foureditions.apparatus import collated as cl, xml_notes
     xml_dir = xml_dir or xml_notes.XML
     with open(sidecar or cl.XML_NOTES, encoding='utf-8') as fh:
         notes = json.load(fh)
-    report_path = report or str(_safe_child(xml_dir, 'REVISION-MANUAL.tsv'))
-    rows = report_rows(report_path)
     counts, by_cause, told = collections.Counter(), collections.Counter(), collections.Counter()
     for name in _files(xml_dir):
         path = _safe_child(xml_dir, name)
         with path.open(encoding='utf-16', newline='') as fh:
             raw = fh.read()
         from foureditions.rendering import facsimile
-        values = values_of(raw, notes, rows, told, collated_of, facsimile.file_nikaya(name))
+        values = values_of(raw, notes, told, collated_of, facsimile.file_nikaya(name))
 
         def put(attributes, whole, start):
             if start not in values:

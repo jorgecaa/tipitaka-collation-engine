@@ -40,6 +40,31 @@ def test_the_addition_beside_an_omitted_lemma_does_not_omit_it_again():
     assert told['omisiones del añadido que la edición ya omite en la nota vecina'] == 1
 
 
+def test_an_abbreviation_beside_counts_too():
+    """It is written `absent` in the end (`_as_printed`), after this rule has run: 154 omissions
+    were left twice (2026-12-23)."""
+    short = OMIT.replace('"absent"', '"abbreviates"')
+    raw = UNIT + note(1, 'Cᵉ cudito', 'codito', 10, '<rdg wit="Ce" reading="cudito"/>') \
+        + note(2, 'Cᵉ inserts bhante', 'bhante', 11, '<rdg wit="Ce" reading="me bhante"/>')
+    for first, second in ((OMIT, short), (short, OMIT), (short, short)):
+        got, _ = run(raw, {1: first.format(w='Ee'), 2: second.format(w='Ee')})
+        assert 'wit="Ee"' in got[1] and 'wit="Ee"' not in got[2]
+
+
+def test_a_repeated_word_does_not_take_the_reading_of_another_place():
+    """DN 11: a passage Cᵉ prints once stood as its reading on 28 «kevaṭṭa» (2026-12-23)."""
+    raw = UNIT + note(1, 'Eᵉ kevaddha', 'kevaṭṭa', 615, '<rdg wit="Ee" reading="kevaddha"/>') \
+        + note(2, 'Eᵉ kevaddha', 'kevaṭṭa', 694, '<rdg wit="Ee" reading="kevaddha"/>')
+    uid = unknown.notes_of(raw)[0][2]
+    aside = {'Ce': {'que': {'lectura': 'tena saddhāpaṭilābhena'}, 'por': 'solo la reconstruye un camino'}}
+    entry = {'cotejados': ['Ce', 'Ee'], 'lecturas': {'Ee': {'lectura': 'kevaddha'}}}
+    record = {f'{uid}|1': {**entry, 'concuerda': {'Ce': {}}}, f'{uid}|2': {**entry, 'apartan': aside}}
+    here, there = (unknown.values_of(raw, record, collections.Counter())[m.start()]
+                   for m, _, _ in unknown.notes_of(raw))
+    assert 'Ce:base' in here[0].split() and here[3] == ''
+    assert 'tena saddhāpaṭilābhena' in there[3]
+
+
 def test_a_cited_omission_beside_counts_too():
     raw = UNIT + note(1, 'Eᵉ absent', 'me', 10, '<rdg wit="Ee" silence="absent"/>') \
         + note(2, 'Cᵉ inserts bhante', 'bhante', 11, '<rdg wit="Ce" reading="me bhante"/>')

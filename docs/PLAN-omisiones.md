@@ -264,11 +264,31 @@ Las repetidas en un mismo sitio se cuentan una vez; por eso son 58.502 y no 58.5
 **Sin cumplir:** las diferencias no están explicadas por fase. Incluyen además el arreglo `a2299bef`,
 posterior a la regeneración del 22 de diciembre.
 
-**Defecto encontrado, sin corregir.** Cuando una nota vale para todas las apariciones de una palabra, su
+**Defecto encontrado, corregido después (abajo).** Cuando una nota vale para todas las apariciones de una palabra, su
 lectura se copia en cada una, aunque sea un pasaje largo que la edición imprime una vez. En DN 11, un
 pasaje de Cᵉ sale así en 28 sitios y otro en 18. Ya ocurría (Yam I.7, 49 sitios). Las lecturas de
 ocho palabras o más repetidas tres veces o más en una unidad pasan de 371 sitios a 457; las añadidas
 son no fiables y no llegan al estilo nuevo. No se ha localizado el paso exacto que las copia.
+
+**Corrección del 2026-12-23: lecturas tomadas de otro sitio.** El defecto anterior no estaba en el cotejo
+ni en las notas «para todas las apariciones», sino en `unknown.py`, que añade a cada nota lo que dicen las
+ediciones no citadas. Buscaba el caso en `REVISION-MANUAL.tsv` por unidad, edición, lema y palabra
+anterior, y si ninguna coincidía tomaba el de otro lugar. Ahora usa solo lo que el registro de la nota
+guarda de ese sitio (`aside_of`). La regla que quita la segunda omisión junto a un lema omitido cuenta
+también las abreviaciones, que se escriben `absent` después de ella.
+
+Aplicado a una copia (`build/marcado-2026-12-23`), sin regenerar, en 190 segundos:
+
+| Afirmaciones no fiables | Publicado | Copia |
+|---|---|---|
+| Omisiones | 52.497 | 49.075 |
+| Lecturas | 64.138 | 65.741 |
+| Abreviaciones | 1.392 | 1.260 |
+
+- Las fiables no cambian, ni el estilo nuevo salvo sus fichas.
+- DN 11: el pasaje de Cᵉ pasa de 28 sitios a 1. Las dos omisiones seguidas pasan de 157 a 0.
+- Las lecturas no bajan porque unas 5.500 notas que solo decían que la edición «escribe por entero»
+  muestran ahora el texto (`full="true"`).
 
 ## Fase 6. Después de regenerar (S6, S9)
 
