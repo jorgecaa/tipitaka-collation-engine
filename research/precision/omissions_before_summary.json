@@ -1,0 +1,80 @@
+{
+ "units": 114,
+ "errors": [],
+ "editions": {
+  "Se": {
+   "om.": 427,
+   "abbr.": 133,
+   "contradicted": 92,
+   "end not reached": 3
+  },
+  "Ke": {
+   "om.": 446,
+   "abbr.": 134,
+   "contradicted": 102,
+   "end not reached": 7
+  },
+  "Ee": {
+   "om.": 620,
+   "abbr.": 1344,
+   "contradicted": 157,
+   "end not reached": 1
+  },
+  "Ce": {
+   "om.": 283,
+   "abbr.": 173,
+   "contradicted": 8,
+   "end not reached": 0
+  },
+  "Ms": {
+   "om.": 3,
+   "abbr.": 4,
+   "contradicted": 0,
+   "end not reached": 0
+  }
+ },
+ "all": {
+  "om.": 1779,
+  "abbr.": 1788,
+  "contradicted": 359,
+  "end not reached": 11
+ },
+ "readings with text": 14269,
+ "fabricated": {
+  "true omissions": 966,
+  "found": 936,
+  "made up": 11
+ },
+ "fabricated omissions not found": [
+  "AN 10.60|2|Ke|133-135|no sale entrada",
+  "DN 11|2|Ce|441-445|lee otra cosa: 'vitakkitampādisantaṃ' por ''",
+  "DN 11|2|Ce|445-446|lee otra cosa: 'vitakkitampādisantaṃ' por ''",
+  "DN 11|2|Ee|445-446|lee otra cosa: 'parapuggalānaṃ cittampi ādisantaṃ cetasikampi vitakkitampi ādisantaṃ' por ''",
+  "DN 11|2|Ke|445-446|lee otra cosa: 'parapuggalānaṃ cittampi ādisantaṃ cetasikampi vitakkitampādisantaṃ' por ''",
+  "DN 11|2|Se|490-492|no sale entrada",
+  "DN 11|2|Se|620-622|lee otra cosa: 'tātiyaṃ' por ''",
+  "DN 9|1|Ce|2349-2353|no sale entrada",
+  "DN 9|1|Ce|578-580|no sale entrada",
+  "DN 9|1|Ee|3665-3669|no sale entrada",
+  "DN 9|2|Ee|2175-2176|no sale entrada",
+  "DN 9|2|Ke|2175-2176|no sale entrada",
+  "DN 9|2|Ke|483-486|lee otra cosa: 'sīlasampanno' por ''",
+  "DN 9|2|Se|483-486|lee otra cosa: 'sīḷasampanno' por ''",
+  "MN 10|1|Ee|1662-1663|no sale entrada",
+  "MN 10|2|Ce|2089-2093|lee otra cosa: 'pajānāti' por ''",
+  "MN 10|2|Ce|250-254|no sale entrada",
+  "MN 10|2|Ce|3749-3751|no sale entrada",
+  "MN 10|2|Ce|652-655|lee otra cosa: 'kaṅkehī' por ''",
+  "MN 10|2|Ee|2089-2093|lee otra cosa: 'paja hānāti' por ''",
+  "MN 10|2|Se|2089-2093|lee otra cosa: 'pajānāti' por ''",
+  "MN 118|1|Ke|1191-1194|no sale entrada",
+  "MN 118|1|Se|369-373|lee otra cosa: 'evarūpāpi bhikkhave santi bhikkhū imasmiṃ bhikkhusaṅghe' por ''",
+  "MN 118|2|Ee|1319-1322|no sale entrada",
+  "MN 118|2|Ee|142-146|no sale entrada",
+  "MN 118|2|Ee|1442-1445|lee otra cosa: 'bhikkhuno āraddho hoti upekkhāsambojjhaṅgaṃ' por ''",
+  "MN 27|1|Ce|400-401|no sale entrada",
+  "MN 27|2|Ee|1186-1189|lee otra cosa: 'viḷokite' por ''",
+  "SN 22.59|2|Ee|366-369|lee otra cosa: 'hīnaṃ' por ''",
+  "SN 56.11|1|Se|423-426|no sale entrada"
+ ]
+}

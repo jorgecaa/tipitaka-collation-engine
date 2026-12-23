@@ -1,0 +1,167 @@
+# Plan: detección de omisiones
+
+Estado: fases 0–3 autorizadas (Jorge, 2026-12-22), un commit por fase. Rama: **`auditoria`**; nada pasa a `main` sin
+orden expresa. Origen: auditoría de la detección de omisiones del 22 de diciembre de 2026.
+
+## Objetivo
+
+Implementar todas las sugerencias de la auditoría (S1–S10), en la rama `auditoria`.
+
+## Correcciones a la auditoría
+
+Al preparar el plan se encontraron dos sugerencias que no pueden aplicarse como estaban escritas:
+
+- **S5, abreviación y omisión con el mismo `absent`.** No es un error: es una decisión de Jorge del
+  12 de diciembre («absent solo debe decir una cosa: la lectura no está»; `unknown._as_printed`).
+  El plan no la cambia salvo que se decida en D1.
+- **S3, mínimo de cinco letras.** Rompería un caso correcto ya probado: SN 4.8, Cᵉ «evaṃ», de cuatro
+  letras. Basta con exigir que las palabras sean contiguas, y corregir la descripción de la regla.
+
+## Decisiones previas
+
+| | Pregunta | Recomendación |
+|---|---|---|
+| D1 | ¿La abreviación lleva un valor propio en el XML? | No. Mantener `absent` y documentar cómo se distingue: la nota de marca dice «inserts …pe…» y lleva `after` en vez de `lemma` |
+| D2 | ¿Quién juzga la muestra de ausencias dudosas (S9)? | Jorge. El sistema prepara los casos sin veredicto |
+| D3 | ¿Se autoriza una regeneración completa al final (fase 5)? | Sí, una sola, en carpeta aparte |
+
+Las fases 0–3 no dependen de D1–D3.
+
+## Fase 0. Línea de base
+
+1. Fijar una lista de unidades: las 12 donde actúa la regla de lecturas largas y unas 100 al azar,
+   con DN y Abhidhamma. Sin Eᵉ en Yamaka, Paṭṭhāna y Cūḷaniddesa (`docs/rules.md` §3).
+2. Guardar en `research/precision/` un script que cuente, por edición: omisiones, abreviaciones,
+   contradicciones entre nota y registro interno, y finales no alcanzados. En partes paralelas de
+   un minuto.
+3. Anotar los fallos de prueba ya existentes. Son dos, ambos sobre el XML publicado:
+   `test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml` y
+   `test_no_note_is_published_twice` (Kv I.76 y AN 3.97).
+
+**Hecho cuando:** dos ejecuciones dan las mismas cifras.
+
+**Resultado (2026-12-22).** Script `measure_omissions.py`, 114 unidades
+(`research/precision/omissions_units.txt`), dos ejecuciones idénticas, unos 95 segundos. Es otra
+muestra que la de la auditoría, así que sus cifras no se comparan con aquellas (652 y 205).
+
+| | Antes |
+|---|---|
+| Omisiones | 1.779 |
+| Abreviaciones | 1.788 |
+| Silencios que el registro interno contradice | 359 |
+| Finales no alcanzados de cinco palabras o más | 11 |
+| Lecturas con texto | 14.269 |
+| Verdad fabricada: omisiones verdaderas halladas | 936 de 966 |
+| Verdad fabricada: omisiones inventadas | 11 |
+
+## Fase 1. Documentación y pruebas (S10)
+
+- Cambiar `reason="omitted"` por `reason="absent"` en `docs/outputs.md`, `docs/pipeline.md`,
+  `docs/single-unit.md` y `PIPELINE.md`.
+- Corregir las cifras antiguas en los comentarios de `omission_heat` y `REFUTED`.
+- Documentar D1.
+- Pruebas nuevas: búsqueda de falsas ausencias (`_Presence.find`: dos lados, un lado, pasaje
+  repetido) y comprobación por semejanza (`omission_heat`: omitida, presente, palabra corta, sin
+  contexto).
+
+**Hecho cuando:** las pruebas nuevas pasan sin cambiar el motor.
+
+## Fase 2. Motor (S1, S2, S3, S7)
+
+Todo en `alignment/collate.py`. Cada cambio lleva su interruptor, su prueba y su medición aparte.
+
+| Paso | Cambio | Prueba |
+|---|---|---|
+| 2a (S1) | `_join_apart`: el resto de una lectura larga deja de afirmarse como omisión. El registro ya dice «otro texto»; la tarjeta lo dirá así | Vin II.133: Eᵉ no «omite» «na», «pādukāruḷhassa» ni «agilānassa dhammo…» |
+| 2b (S3) | `_coherence`, regla b: exigir `w.position == v.position + 1` | «vā ca» no borra una omisión de «ca» 50 palabras después; SN 4.8 sigue igual |
+| 2c (S2) | Una sola regla para mezclas de omisión y abreviación, la de `hushed`, también en `_join_apart` | Un silencio mixto da el mismo código en la nota y en el registro |
+| 2d (S2) | Control final: si la nota dice «omite» y el registro «otro texto», no se afirma la omisión y se cuenta en el informe | Ninguna contradicción en la muestra |
+| 2e (S7) | Aviso en el informe: finales no alcanzados de cinco palabras o más, por edición. No crea notas | SN 45.140, Eᵉ: 41 palabras |
+
+2d va después de 2a: si se hace antes, oculta el defecto en vez de corregirlo.
+
+**Hecho cuando:**
+- las omisiones de la muestra de la auditoría bajan de 652 a unas 445, y las contradicciones de 205 a 0;
+- en la verdad fabricada no se pierde ninguna omisión verdadera que antes se encontrara;
+- no cambia ninguna lectura con texto, salvo las que se listen y expliquen una a una.
+
+**Riesgo de 2c:** las abreviaciones puntúan 0,99 y casi siempre cruzan el umbral. Si la medición
+muestra ausencias falsas nuevas, los silencios mixtos se separan en dos notas.
+
+## Fase 3. Veredictos de página (S6)
+
+1. Clave nueva: unidad, posición en la base, lema y edición, en vez del número de nota. Cambian
+   `verification/silence.py`, que escribe, y `apparatus/unknown.py`, que lee.
+2. Migrar las 318 omisiones comprobadas solo si el lema aparece en una única nota de la unidad. Las
+   demás van a una lista de pendientes; no se borra ninguna.
+3. Los 1.706 veredictos automáticos, todos del SN, se rehacen en la fase 6 con las notas nuevas.
+4. Guardar en el registro el resultado de la comprobación («la trae», «la salta»). Hoy
+   `refuted_reason` lo deduce de los dos decimales del puntaje, y la fase 4 rompería esa deducción.
+
+**Hecho cuando:** renumerar las notas de una unidad en una prueba no cambia los veredictos aplicados.
+
+## Fase 4. Puntaje y calibración (S4, S8)
+
+Va después de la fase 2, porque la tabla debe medir el motor corregido.
+
+1. **Analizar antes de diseñar.** `research/informes/fiabilidad.jsonl` ya guarda la longitud del
+   lema y las repeticiones del contexto. Comprobar si separan omisiones válidas de falsas. La
+   calidad de la alineación vecina no se guarda: hay que añadirla.
+2. **Ampliar la muestra** de `verification/calibration.py` con Vinaya, Khuddaka (sin Cūḷaniddesa) y
+   Abhidhamma (Dhs, Vibh, Kv; sin Yamaka ni Paṭṭhāna).
+3. **Dividir la clase «omisión»** solo por las señales que separen, con 30 casos o más por grupo.
+4. **Medir fuera de muestra:** unas unidades ajustan la tabla y otras la evalúan.
+5. Rehacer `data/manifests/fiabilidad.json`. El umbral sigue en 0,93.
+
+**Hecho cuando:** fuera de muestra, la precisión de las omisiones fiables no baja y las lecturas
+con texto conservan su precisión (98,60 % en la tabla del 13 de diciembre). Si ninguna señal
+separa, S8 se cierra con ese resultado y solo se aplica S4.
+
+## Fase 5. Regeneración única (requiere D3)
+
+1. Compilar con `python3 -m foureditions.cli.build_cython` y comprobar los sellos.
+2. Componer en memoria las unidades mayores (todo Paṭṭhāna y Yamaka). Seguir solo con cero errores.
+3. Batería completa de pruebas, en partes paralelas.
+4. `regenerate --all --output build/regeneracion-omisiones`. La del 22 de diciembre duró 68 minutos.
+5. Comparar con el XML del 22 de diciembre, por edición: omisiones fiables (21.329) y no fiables
+   (58.562), abreviaciones y lecturas perdidas o nuevas.
+
+**Hecho cuando:** 61 archivos, cero errores, texto base idéntico y diferencias explicadas por fase.
+Sustituir `build/collated` es una decisión aparte.
+
+## Fase 6. Después de regenerar (S6, S9)
+
+1. Rehacer los veredictos de página del SN y volver a marcar las tarjetas. Falta comprobar si el
+   marcado puede ejecutarse solo; si no, exige otra regeneración y se consulta antes.
+2. Recontar las ausencias con indicios en un solo lado (1.667 el 13 de diciembre).
+3. Preparar una muestra de 80, repartida por edición y longitud, con el texto de la base y el de la
+   edición. Sin veredicto (D2).
+4. Con los veredictos, proponer si «un lado» basta para no publicar la ausencia. Aplicarlo sería un
+   cambio nuevo, con su aprobación.
+
+## Correspondencia
+
+| Sugerencia | Fase |
+|---|---|
+| S1 lecturas largas | 2a |
+| S2 contradicciones | 2c, 2d |
+| S3 reparación no contigua | 2b |
+| S4 recalibrar | 4 |
+| S5 valor propio para la abreviación | D1, 1 |
+| S6 veredictos por posición | 3, 6 |
+| S7 finales no alcanzados | 2e |
+| S8 puntaje más fino | 4 |
+| S9 ausencias dudosas | 6 |
+| S10 documentación y pruebas | 1 |
+
+## Reglas de ejecución
+
+- Antes de cada fase, comprobar que la rama activa es `auditoria`.
+- Un commit por fase, solo con autorización. Sin `push` ni fusión.
+- `corpus.db` y las fuentes no se escriben.
+- Si una fase no cumple su criterio, se detiene y se informa antes de seguir.
+
+## Fuera del plan
+
+Los dos fallos de prueba anotados en la fase 0 no estaban entre las sugerencias. Se vigilan, pero
+corregirlos requiere autorización aparte.
