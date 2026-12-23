@@ -351,3 +351,13 @@ def test_notes_never_share_a_word():
                     got += words[g - 1:pos - len(b.split())] + r[t].split()
                     g = pos + 1
             assert got + words[g - 1:] == expected + words[k - 1:]
+
+
+# ------------------------------------------- the end of the base text (2026-12-22)
+@pytest.mark.parametrize('unit, end', [('AN 3.96', 'Catutthaṃ.'), ('AN 3.143', 'Dasamaṃ.'),
+                                       ('AN 3.97', 'Pañcamaṃ.')])
+def test_a_range_row_does_not_hide_the_next_title(unit, end):
+    from foureditions.alignment import collate as c
+    units = c._units()
+    text = ' '.join(x.text for x in c._vri_span(units, c.locate(units, unit)))
+    assert text.split()[-1] == end

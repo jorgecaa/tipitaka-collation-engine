@@ -386,8 +386,19 @@ def _vri_span(units: list, i: int) -> list:
             continue
         some_resolved = True
         k = where.get(id(p))
-        if k is not None and k > desde:
+        if hasta is None and k is not None and k > desde:
             hasta, siguiente = k, v
+        elif hasta is None:
+            continue
+        # **A range row does not hide the next unit's title** (2026-12-22): «AN 3.96-98» stands
+        # before AN 3.97 on the same paragraph with a title the VRI does not print («Ājānīya
+        # 1-2»), so AN 3.96 kept «5. Paṭhamaājānīyasuttaṃ» at its end and its last note fell
+        # inside AN 3.97. The row whose title the VRI prints there is the next unit. Also
+        # AN 3.143.
+        elif k != hasta:
+            break
+        if any(_title_in(x, v.get('title')) is not None for x in passages[hasta - 1:hasta + 1]):
+            siguiente = v
             break
 
     if hasta is not None:

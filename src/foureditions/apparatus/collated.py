@@ -2549,6 +2549,8 @@ def aparato(uid: str, review: bool = None) -> dict:
     # the omitted one (`ye] yekeci` + `hi] omits`: a division; the omission holds).
     if SPLIT_VARIANT:
         _split_variant(record, variants, excluded, disputed, counts)
+    _join_repeated(record, variants, excluded, grafia, sin_siempre, counts,
+                   (disputed, witness_claim if review else {}))
     elide = tex.elide
     tex.elide = tex.elide_xml  # module: survives multiprocessing without recursion
     # **Plain `throughout`** (Jorge, 2026-10-15): no `similarly …, except as
@@ -3205,7 +3207,7 @@ def trim_note(note: dict, front: int, back: int) -> None:
     note['posicion'] -= back
     for field in ('testigos', 'grafia_testigos'):
         for s, t in (note.get(field) or {}).items():
-            if t.get('lectura'):
+            if t.get('lectura') and s not in (note.get('_sin_recortar') or ()):
                 n = len(t['lectura'].split())
                 t['lectura'] = trim_words(t['lectura'], front, back)
                 d = (note.get('direcciones') or {}).get(s)
@@ -3714,6 +3716,64 @@ def split_suffix(reading: str, lemma: str):
         return None
     suf = r[len(l):]
     return None if suf in _NASAL_ONLY else suf
+
+
+def _join_repeated(record: dict, variants: dict, excluded: dict, grafia: dict,
+                   sin_siempre, counts: dict, by_claim: tuple) -> None:
+    """One note where the Ms note and the others' would stand on the same lemma (2026-12-22).
+
+    The Mahāsaṅgīti is collated apart and joined to the note on its very lemma
+    (`collate._junta_ms`). When the others' lemma was longer and what stays of them is trimmed
+    to that of Ms (`trimmed_variant`), the XML had two notes on one word: Kv I.76 «dasamavaggo»,
+    154 places in the XML of 2026-12-22. Ms goes into the others' note with its reading, score,
+    page and address as they are; its own note is dropped. `by_claim`: the maps keyed by
+    (note, witness) besides `excluded`."""
+    import dataclasses
+    notes = {note['_k']: note for note in record['notas']}
+    # the place is the note's: `v.position` counts from the paragraph
+    alone = {(notes[key]['posicion'], v.base): key for key, (v, *_) in variants.items()
+             if key in notes and set(v.readings) == {'Ms'} and not (v.always or v.mark or v.complete
+                                                                   or v.abbreviate)}
+    if not alone:
+        return
+    gone = set()
+    for key, (v, *rest) in list(variants.items()):
+        if key not in notes or 'Ms' in v.readings or 'Ms' in notes[key]['testigos']:
+            continue
+        kept, front, back = trimmed_variant(without_throughout(v, key, sin_siempre), [
+            s for s in v.readings if (key, s) not in excluded] + list(grafia.get(key) or {}))
+        ms = alone.get((notes[key]['posicion'] - back, kept.base)) if front or back else None
+        if ms is None or ms in gone:
+            continue
+        w = variants[ms][0]
+        lemma = v.base.split()
+        # over the whole lemma, so that the trim gives back the reading as it was
+        reading = ' '.join(lemma[:front] + w.readings['Ms'].split() + lemma[len(lemma) - back:])
+        if trim_words(reading, front, back) != w.readings['Ms']:
+            continue
+        mine, its = notes[key], notes[ms]
+        variants[key] = (dataclasses.replace(
+            v, readings={**v.readings, 'Ms': reading},
+            page={**(v.page or {}), **(w.page or {})} or None), *rest)
+        for field in ('testigos', 'direcciones', 'paginas', 'puntajes'):
+            if 'Ms' in (its.get(field) or {}):
+                mine[field] = {**(mine.get(field) or {}), 'Ms': its[field]['Ms']}
+        for field in ('callan', 'callan_texto', 'paginas_concuerda'):
+            if mine.get(field):
+                mine[field] = {s: x for s, x in mine[field].items() if s != 'Ms'}
+        mine['concuerda'] = [s for s in mine.get('concuerda') or () if s != 'Ms']
+        mine['_sin_recortar'] = ('Ms',)
+        for claims in (excluded, *by_claim):
+            if (ms, 'Ms') in claims:
+                claims[key, 'Ms'] = claims.pop((ms, 'Ms'))
+        if 'Ms' in (grafia.get(ms) or {}):
+            grafia.setdefault(key, {})['Ms'] = grafia.pop(ms)['Ms']
+        gone.add(ms)
+        del variants[ms]
+        counts['Ms: notas unidas a la de las demás, sobre el mismo lema'] = \
+            counts.get('Ms: notas unidas a la de las demás, sobre el mismo lema', 0) + 1
+    if gone:
+        record['notas'] = [note for note in record['notas'] if note['_k'] not in gone]
 
 
 def _split_variant(record: dict, variants: dict, excluded: dict, disputed: dict, counts: dict):
