@@ -110,7 +110,9 @@ def population(xml_dir: str, sidecar: dict, category: str = 'variant') -> list:
             else:
                 text, source = '', 'sin texto guardado'
             lemma = re.search(r'<app lemma="([^"]*)"', body)
+            place = re.search(r'<app\b[^>]*\bbase-position="(\d+)"', body)
             rows.append({'archivo': fname[:-len('.mul.xml')], 'unidad': unit, 'n': n, 'k': e.get('k'),
+                         'posicion': int(place.group(1)) if place else None,
                          'lema': lemma.group(1) if lemma else '', 'apartada': text, 'origen': source})
     return rows
 
@@ -281,11 +283,11 @@ def finished(rows: list) -> list:
 
 def confirmed(rows: list) -> list:
     """The rows of `CONFIRMED`: `validada`, set aside for their score or one route alone."""
-    return [{'nota': f"{r['unidad']}|{r['n']}", 'unidad': r['unidad'], 'n': r['n'], 'k': r['k'],
-             'testigo': 'Ee', 'lema': r['lema'], 'lectura': r['apartada'], 'pagina_lee': r['pagina_lee'],
+    return [{'nota': f"{r['unidad']}|{r['n']}", 'unidad': r['unidad'], 'n': r['n'], 'k': r.get('k'),
+             'posicion': r['posicion'], 'testigo': 'Ee', 'lema': r['lema'], 'lectura': r['apartada'], 'pagina_lee': r['pagina_lee'],
              'ref': r['ref'], 'por': r['origen'][len('apartada: '):]}
             for r in rows if r['veredicto'] == 'validada' and _ADMISSIBLE.match(r['origen'])
-            and r.get('k') is not None]
+            and r.get('posicion') is not None]
 
 
 def _file_job(rows: list) -> list:

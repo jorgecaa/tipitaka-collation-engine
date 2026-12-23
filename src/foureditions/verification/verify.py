@@ -1358,9 +1358,9 @@ def put_reviewer(population: list, notas: dict = None) -> None:
 #: edition's printed page has at the note's place, checked deterministically
 #: (`verification/ee_validators.py`, `editorial/cotejo/pagina-confirmada.json`), counts as a
 #: route beside the three: with one of them it stands with `agree2`, with two `agree3`; alone it
-#: is «solo la reconstruye un camino: página». Matched on unit, the collation record's note key
-#: (`k`: the XML's note numbers change between the first pass and the last, 2026-12-09: 201 of 293
-#: lost so) and edition, the reading's letters equal; the edition's own reading only, not an
+#: is «solo la reconstruye un camino: página». Matched on unit, place (base position of the
+#: lemma's last word, since 2026-12-22: the notes' numbers and order change) and edition, the
+#: reading's letters equal; the edition's own reading only, not an
 #: apparatus v.l.
 #: **Off since 2026-12-13** (see `collated.RECOVER_CHECKED`).
 PRINTED_PAGE = False
@@ -1369,33 +1369,21 @@ PAGE_ROUTE = 'página'
 
 @functools.lru_cache(maxsize=1)
 def confirmed_by_page() -> dict:
-    """(unit, record note key, edition) → the confirmed reading's letters."""
+    """(unit, base position, edition) → the confirmed reading's letters."""
     path = project_path('editorial', 'cotejo', 'pagina-confirmada.json')
     if not os.path.exists(path):
         return {}
     import json
     with open(path, encoding='utf-8') as fh:
-        return {(x['unidad'], int(x['k']), x['testigo']): letters(x['lectura'])
-                for x in json.load(fh)['lecturas']}
+        return {(x['unidad'], x['posicion'], x['testigo']): letters(x['lectura'])
+                for x in json.load(fh)['lecturas'] if x.get('posicion') is not None}
 
 
-_NOTE_KEYS = {}
-
-
-def _note_key(unit: str, n) -> int | None:
-    """The collation record's key of the XML note `unit|n` (`NOTES`, reread when it changes)."""
-    import json
-    try:
-        st = os.stat(NOTES)
-    except OSError:
-        return None
-    stamp = (st.st_mtime_ns, st.st_size)
-    if _NOTE_KEYS.get('stamp') != stamp:
-        with open(NOTES, encoding='utf-8') as fh:
-            keys = {key: v.get('k') for key, v in json.load(fh).items() if key.count('|') == 1}
-        _NOTE_KEYS.clear()
-        _NOTE_KEYS.update(stamp=stamp, keys=keys)
-    return _NOTE_KEYS['keys'].get(f'{unit}|{n}')
+def _place(p: dict) -> int | None:
+    """The base position of the claim's note, as its `<app>` writes it."""
+    from foureditions.apparatus.unknown import site_of
+    position = site_of(_index(p['archivo'])[3][p['_ini']:p['_fin']])[1]
+    return int(position) if position else None
 
 
 def by_page(p: dict) -> bool:
@@ -1405,8 +1393,7 @@ def by_page(p: dict) -> bool:
     table = confirmed_by_page()
     if not table:
         return False
-    k = _note_key(p.get('unidad'), p.get('nota'))
-    want = table.get((p.get('unidad'), int(k), p.get('edicion'))) if k is not None else None
+    want = table.get((p.get('unidad'), _place(p), p.get('edicion')))
     return bool(want) and want == letters(p.get('lectura') or '')
 
 

@@ -1118,7 +1118,7 @@ def test_printed_page_is_one_more_route(monkeypatch):
     from foureditions.verification import verify as ve
     monkeypatch.setattr(ve, 'PRINTED_PAGE', True)     # off since 2026-12-13
     monkeypatch.setattr(ve, 'confirmed_by_page', lambda: {('SN 1.1', 41, 'Ee'): ve.letters('sāvatthiyaṃ')})
-    monkeypatch.setattr(ve, '_note_key', lambda unit, n: {('SN 1.1', 3): 41}.get((unit, n)))
+    monkeypatch.setattr(ve, '_place', lambda p: {('SN 1.1', 3): 41}.get((p['unidad'], p['nota'])))
     p = {'unidad': 'SN 1.1', 'nota': 3, 'edicion': 'Ee', 'clase': 'lectura', 'aparato': False,
          'lectura': 'sāvatthiyaṃ'}
     one = {'letras': False, 'orden': True, 'general': False}
@@ -1132,10 +1132,12 @@ def test_printed_page_is_one_more_route(monkeypatch):
 def test_printed_page_lets_a_set_aside_reading_in(monkeypatch):
     from foureditions.apparatus import collated
     monkeypatch.setattr(collated, 'confirmed_by_page', lambda: {('SN 1.1', 7, 'Ee'): 'sāvatthiyaṃ'})
-    note = {'_k': 7, 'testigos': {'Ee': {'lectura': 'Sāvatthiyaṃ'}, 'Ce': {'lectura': 'sāvatthiyaṃ'}}}
+    note = {'_k': 2, 'posicion': 7, 'testigos': {'Ee': {'lectura': 'Sāvatthiyaṃ'}, 'Ce': {'lectura': 'sāvatthiyaṃ'}}}
     assert collated._by_page('SN 1.1', note, 'Ee')
     assert not collated._by_page('SN 1.1', note, 'Ce')
     assert not collated._by_page('SN 1.2', note, 'Ee')
+    assert collated._by_page('SN 1.1', {**note, '_k': 90}, 'Ee')          # renumbered: the same place
+    assert not collated._by_page('SN 1.1', {**note, 'posicion': 8}, 'Ee')
 
 
 def test_an_omission_the_collations_check_contradicts_is_not_published():
@@ -1288,14 +1290,15 @@ def test_the_page_of_ce_bears_out_a_set_aside_reading(tmp_path, monkeypatch):
     with open(sidecar / 'informes' / 'notas-del-xml.json', encoding='utf-8') as fh:
         n = next(int(key.split('|')[1]) for key, e in json.load(fh).items()
                  if key.startswith('Dhs I.2|') and e.get('k') == nota['_k'])
-    row = {'archivo': 'abh01m', 'unidad': 'Dhs I.2', 'n': n, 'k': nota['_k'], 'lema': lema,
+    row = {'archivo': 'abh01m', 'unidad': 'Dhs I.2', 'n': n, 'k': nota['_k'],
+           'posicion': nota['posicion'], 'lema': lema,
            'apartada': lectura, 'origen': 'apartada: puntaje 0.69, bajo el umbral 0.93',
            'pagina': nota['paginas']['Ce']}
     out = V.validate_variant(row)
     assert (out['veredicto'], out['comprobacion'], out['ref'], out['pagina_lee']) == (
         'validada', '', 'ap-dhs:30', lectura)
     assert abs(out['lugar'] - out['motor']) <= V.NEAR
-    assert [x['k'] for x in V.confirmed([out])] == [nota['_k']]
+    assert [x['posicion'] for x in V.confirmed([out])] == [nota['posicion']]
     assert V.confirmed([{**out, 'origen': 'apartada: escribe en extenso lo que la VRI abrevia'}]) == []
     S._raw.cache_clear()
 
@@ -1304,39 +1307,39 @@ def test_the_confirmations_keep_the_rows_of_the_other_editions(tmp_path, monkeyp
     """`verify_ce.write_confirmed` rewrites the rows of Cᵉ only: those of Eᵉ stay, and so do those
     of Cᵉ whose note is no longer set aside (a reading that entered by its row: without it the next
     collation would set it aside again). The collation then lets the reading of Cᵉ in, matched on
-    the unit, the record's note and its siglum, as it does Eᵉ's."""
+    the unit, the place and its siglum, as it does Eᵉ's."""
     from foureditions.config import runtime
     from foureditions.apparatus import collated
     from foureditions.verification import verify_ce as V
     (tmp_path / 'editorial' / 'cotejo').mkdir(parents=True)
     target = tmp_path / 'editorial' / 'cotejo' / 'pagina-confirmada.json'
-    ee = {'unidad': 'SN 1.1', 'n': 3, 'k': 41, 'testigo': 'Ee', 'lectura': 'sāvatthiyaṃ'}
-    entro = {'unidad': 'Dhs I.2', 'n': 5, 'k': 8, 'testigo': 'Ce', 'lectura': 'saddhā'}
-    todavia = {'unidad': 'Dhs I.2', 'n': 9, 'k': 9, 'testigo': 'Ce', 'lectura': 'otra'}
-    antes = {'unidad': 'Dhs I.2', 'n': 17, 'k': 21, 'testigo': 'Ce', 'lectura': 'viriyaṃ'}
+    ee = {'unidad': 'SN 1.1', 'n': 3, 'posicion': 41, 'testigo': 'Ee', 'lectura': 'sāvatthiyaṃ'}
+    entro = {'unidad': 'Dhs I.2', 'n': 5, 'posicion': 8, 'testigo': 'Ce', 'lectura': 'saddhā'}
+    todavia = {'unidad': 'Dhs I.2', 'n': 9, 'posicion': 9, 'testigo': 'Ce', 'lectura': 'otra'}
+    antes = {'unidad': 'Dhs I.2', 'n': 17, 'posicion': 21, 'testigo': 'Ce', 'lectura': 'viriyaṃ'}
     target.write_text(json.dumps({'descripcion': 'antes', 'lecturas': [ee, entro, todavia, antes]}),
                       encoding='utf-8')
     monkeypatch.setattr(runtime, 'project_path', lambda *parts: str(tmp_path.joinpath(*parts)))
     monkeypatch.setattr(V, 'workspace_root', lambda: str(tmp_path))
     lectura = 'viriyaṃ virindriyaṃ viriyabalaṃ'
-    hoy = [{'unidad': 'Dhs I.2', 'n': 17, 'k': 21, 'testigo': 'Ce', 'lema': 'vīriyaṃ vīriyindriyaṃ vīriyabalaṃ',
+    hoy = [{'unidad': 'Dhs I.2', 'n': 30, 'k': 2, 'posicion': 21, 'testigo': 'Ce', 'lema': 'vīriyaṃ vīriyindriyaṃ vīriyabalaṃ',
             'apartada': lectura, 'origen': 'apartada: puntaje 0.69, bajo el umbral 0.93',
             'veredicto': 'validada', 'pagina_lee': lectura, 'ref': 'ap-dhs:30'},
-           {'unidad': 'Dhs I.2', 'n': 9, 'k': 9, 'testigo': 'Ce', 'lema': 'x', 'apartada': 'otra',
+           {'unidad': 'Dhs I.2', 'n': 9, 'k': 1, 'posicion': 9, 'testigo': 'Ce', 'lema': 'x', 'apartada': 'otra',
             'origen': 'apartada: puntaje 0.50, bajo el umbral 0.93', 'veredicto': 'otra',
             'pagina_lee': '', 'ref': ''}]
     path, rows, kept = V.write_confirmed(hoy)
     assert path == target and kept == [ee, entro]
     with open(target, encoding='utf-8') as fh:
         assert json.load(fh)['lecturas'] == [ee, entro, rows[0]]
-    assert (rows[0]['testigo'], rows[0]['k'], rows[0]['lectura'], rows[0]['por']) == (
+    assert (rows[0]['testigo'], rows[0]['posicion'], rows[0]['lectura'], rows[0]['por']) == (
         'Ce', 21, lectura, 'puntaje 0.69, bajo el umbral 0.93')
     monkeypatch.setattr(collated, 'CONFIRMED_BY_PAGE', str(target))
     collated.confirmed_by_page.cache_clear()
-    note = {'_k': 21, 'testigos': {'Ce': {'lectura': lectura}}}
+    note = {'posicion': 21, 'testigos': {'Ce': {'lectura': lectura}}}
     assert collated._by_page('Dhs I.2', note, 'Ce')
-    assert collated._by_page('Dhs I.2', {'_k': 8, 'testigos': {'Ce': {'lectura': 'saddhā'}}}, 'Ce')
-    assert not collated._by_page('Dhs I.2', {**note, '_k': 9}, 'Ce')      # the page did not bear it out
+    assert collated._by_page('Dhs I.2', {'posicion': 8, 'testigos': {'Ce': {'lectura': 'saddhā'}}}, 'Ce')
+    assert not collated._by_page('Dhs I.2', {**note, 'posicion': 9}, 'Ce')      # the page did not bear it out
     assert not collated._by_page('Dhs I.2', {**note, 'testigos': {'Ce': {'lectura': 'otra'}}}, 'Ce')
     collated.confirmed_by_page.cache_clear()
 

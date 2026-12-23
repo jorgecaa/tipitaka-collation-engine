@@ -2,14 +2,14 @@
 
     PYTHONPATH=src python3 -m foureditions.research.precision.place_verdicts [--write] [--xml DIR]
 
-The three files of verdicts named the note by its number in the XML of 8 December 2026, and every
-later regeneration renumbered the notes. This finds each note in the XML kept from 9 December
+The files of verdicts named the note by its number in the XML of 8 to 10 December 2026 (the readings
+confirmed on the page, by its order in the unit), and every later regeneration renumbered the notes. This finds each note in the XML kept from 9 December
 (`--xml`), takes the base position of its lemma, corrects it by the words the unit's base has gained
 or lost since, and writes `posicion`: the place, in today's collated base, of the lemma's last word.
 
 A row gets a place only when the note is there under the lemma of the row and that lemma stands at
 that place today, or when the lemma occurs once in the unit's base. The others are left without `posicion`: kept, not applied. No verdict is read
-again and none is changed. Without `--write`, it only counts."""
+again and none is changed. A row that has its place keeps it. Without `--write`, it only counts."""
 import argparse
 import collections
 import glob
@@ -19,7 +19,8 @@ OLD_XML = 'build/respaldo-2026-12-09/tipitaka-collated'
 CHECKED = 'editorial/cotejo/omisiones-comprobadas.json'
 VERDICTS = 'editorial/cotejo/silencio-veredictos.json'
 BY_HAND = 'data/support/silencio-revisado.json'
-FILES = ((CHECKED, 'omisiones'), (VERDICTS, 'veredictos'), (BY_HAND, 'casos'))
+CONFIRMED = 'editorial/cotejo/pagina-confirmada.json'
+FILES = ((CHECKED, 'omisiones'), (VERDICTS, 'veredictos'), (BY_HAND, 'casos'), (CONFIRMED, 'lecturas'))
 REACH = 80          # words the base of a unit may have moved
 ENOUGH = 0.9        # of the unit's notes must be found again with one displacement
 
@@ -27,9 +28,9 @@ ENOUGH = 0.9        # of the unit's notes must be found again with one displacem
 def old_notes(folder: str) -> dict:
     from foureditions.apparatus import unknown as U
     out = collections.defaultdict(dict)
-    files = sorted(glob.glob(folder + '/s030*.xml'))
+    files = sorted(glob.glob(folder + '/*.mul.xml'))
     if not files:
-        raise SystemExit(f'no XML of the SN in {folder} (run it from the root of the repository)')
+        raise SystemExit(f'no XML in {folder} (run it from the root of the repository)')
     for path in files:
         with open(path, encoding='utf-16') as fh:
             raw = fh.read()
@@ -71,7 +72,9 @@ def place(files: dict, folder: str) -> dict:
     for path, rows in files.items():
         n = counts[path] = collections.Counter()
         for x in rows:
-            x.pop('posicion', None)
+            if x.get('posicion') is not None:
+                n['already placed'] += 1
+                continue
             unit, _, number = x['nota'].rpartition('|')
             lemma = x.get('lema') or lemma_of.get((x['nota'], x['testigo'])) or ''
             old = notes[unit].get(number)

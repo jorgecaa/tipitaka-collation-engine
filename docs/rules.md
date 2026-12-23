@@ -272,10 +272,12 @@ takes `locate`, `order` and `finished` from Eᵉ's).
 5. **The confirmations.** With `--confirmadas`, the `validada` readings set
    aside for their score or for one route alone are written to
    `editorial/cotejo/pagina-confirmada.json`. The next collation lets them in
-   (`collated.PRINTED_PAGE`), matched on the unit, the record's note key and the
-   witness, the letters of the reading being equal. The verification then counts
-   the page as one more route (`verify.PRINTED_PAGE`): with one other route the
-   reading stands; alone it is «solo la reconstruye un camino: página».
+   (`collated.PRINTED_PAGE`), matched on the unit, the base position of the
+   lemma's last word (`posicion`) and the witness, the letters of the reading
+   being equal. The verification then counts the page as one more route
+   (`verify.PRINTED_PAGE`): with one other route the reading stands; alone it
+   is «solo la reconstruye un camino: página».
+   Both switches are off since 13 December 2026: the list is kept, and lets nothing in.
 
 ```bash
 PYTHONPATH=src python -m foureditions.verification.ee_validators   # the report of Eᵉ, read only

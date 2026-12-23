@@ -865,8 +865,9 @@ TWIN = 'calidad|{}|entra: atestiguada por otra edición que entró'
 #: deterministically (`verification/ee_validators.py`, `CONFIRMED_BY_PAGE`: Eᵉ, 540 on
 #: 2026-12-08), enters; the verification then counts the page as one more route
 #: (`verify.PRINTED_PAGE`), so it stands with `agree2` only if one other route rebuilds it too.
-#: Matched on the unit, the record's note and the witness, with the reading's letters equal:
-#: anything else changed leaves it out.
+#: Matched on the unit, the place (base position of the lemma's last word: until 2026-12-22, the
+#: note's order in the unit, which every change of the engine moves) and the witness, with the
+#: reading's letters equal: anything else changed leaves it out.
 #: **Off since 2026-12-13** (see `RECOVER_CHECKED`).
 PRINTED_PAGE = False
 PRINTED = 'calidad|lectura|entra: la página impresa la trae'
@@ -875,16 +876,17 @@ CONFIRMED_BY_PAGE = project_path('editorial', 'cotejo', 'pagina-confirmada.json'
 
 @functools.lru_cache(maxsize=1)
 def confirmed_by_page() -> dict:
-    """(unit, record note key, siglum) → the confirmed reading's letters."""
+    """(unit, base position, siglum) → the confirmed reading's letters. A row without `posicion`
+    could not be placed (`research/precision/place_verdicts.py`) and is not used."""
     if not os.path.exists(CONFIRMED_BY_PAGE):
         return {}
     with open(CONFIRMED_BY_PAGE, encoding='utf-8') as fh:
-        return {(x['unidad'], x['k'], x['testigo']): ''.join(letters(x['lectura'].lower().split()))
-                for x in json.load(fh)['lecturas']}
+        return {(x['unidad'], x['posicion'], x['testigo']): ''.join(letters(x['lectura'].lower().split()))
+                for x in json.load(fh)['lecturas'] if x.get('posicion') is not None}
 
 
 def _by_page(uid: str, note: dict, s: str) -> bool:
-    want = confirmed_by_page().get((uid, note['_k'], sigla(s)))
+    want = confirmed_by_page().get((uid, note['posicion'], sigla(s)))
     raw = ((note.get('testigos') or {}).get(s, {}).get('lectura') or '').lower()
     return bool(want) and want == ''.join(letters(raw.split()))
 
