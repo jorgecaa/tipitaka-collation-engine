@@ -146,7 +146,7 @@ sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
 ```
 
 Result of 23 December 2026 on the development computer (Python 3.14, compiled):
-`6c643004e6c2031360a682df260a6c4616f078be05e9f4fba68d5b52c19f96f1`. It was not checked from a
+`9bcdd23c6e75c7f4095f911f9dfc375df18ddd0452fff53eb29602137846b23f`. It was not checked from a
 new copy of the project with DPD v0.4.20261124.
 
 It does not run in pure Python (since 13 December 2026): if a module is not compiled, or was
