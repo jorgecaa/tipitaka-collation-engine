@@ -1,0 +1,60 @@
+unit	change	position	lemma	witness	claim
+Vin IV.103	-	157	antarāyā	Ee	{'lectura': 'antarāyā na bhikkhave tadahuposathe sabhikkhukā āvāsā sabhikkhuko āvāso vā anāvāso vā'}
+Vin IV.103	-	162	āvāsā	Ee	{'lectura': 'āvāsā vā anāvāsā vā'}
+Vin IV.103	-	176	na	Ee	{'lectura': 'gantabbo'}
+Vin IV.103	-	180	anāvāsā	Ee	{'lectura': 'āvāsā'}
+Vin IV.103	-	183	gantabbo	Ee	{'silencio': 'om.'}
+Vin IV.103	-	183	gantabbo	Se	{'silencio': 'abbr.'}
+Vin IV.103	-	191	nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā na	Ee	{'lectura': 'samānasaṃvāsakā yaṃ jaññā sakkomi ajjeva gantun ti gantabbo'}
+Vin IV.103	-	195	anāvāsā	Ee	{'lectura': 'āvāsā'}
+Vin IV.103	-	198	gantabbo	Ee	{'silencio': 'om.'}
+Vin IV.103	-	198	gantabbo	Se	{'silencio': 'abbr.'}
+Vin IV.103	-	206	nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā na	Ee	{'lectura': 'samānasaṃvāsakā yaṃ jaññā sakkomi ajjeva gantun ti gantabbo'}
+Vin IV.103	-	206	nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā na	Ke	{'lectura': 'nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā gantabbo'}
+Vin IV.103	-	209	sabhikkhukā	Ee	{'lectura': 'sabhikkhukā āvāsā vā'}
+Vin IV.103	-	210	anāvāsā	Ee	{'lectura': 'anāvāsā vā'}
+Vin IV.103	-	216	gantabbo	Ee	{'silencio': 'om.'}
+Vin IV.103	-	236	gantabbo yatthassu bhikkhū	Se	{'silencio': 'abbr.'}
+Vin IV.103	-	266	bhikkhave tadahuposathe sabhikkhukā āvāsā vā anāvāsā	Ee	{'lectura': 'pāpikāya diṭṭhiyā appaṭinissagge ukkhittakassa nisinnaparisāya pātimokkhaṃ uddisitabbaṃ yo uddiseyya yathādhammo kāretabbo na paṇḍakassa nisinnaparisāya pātimokkhaṃ uddisitabbaṃ yo uddiseyya āpatti dukkaṭassa na theyyasaṃvāsakassa'}
+Vin IV.103	-	267	vā	Ee	{'silencio': 'om.'}
+Vin IV.103	-	272	sabhikkhuko āvāso vā anāvāso vā	Ee	{'silencio': 'om.'}
+Vin IV.103	-	273	gantabbo	Ee	{'silencio': 'om.'}
+Vin IV.103	-	275	yatthassu bhikkhū	Ee	{'silencio': 'om.'}
+Vin IV.103	-	282	nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā nagantabbavāro niṭṭhito	Ee	{'silencio': 'om.'}
+Vin IV.103	+	175	gantabbo yatthassu bhikkhū nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā	Ee	{'silencio': 'abbr.'}
+Vin IV.103	+	180	anāvāsā	Ee	{'lectura': 'āvāsā vā'}
+Vin IV.103	+	181	sabhikkhuko	Ee	{'silencio': 'om.'}
+Vin IV.103	+	182	āvāso	Ee	{'silencio': 'om.'}
+Vin IV.103	+	193	gantabbo yatthassu bhikkhū nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā na bhikkhave tadahuposathe	Ee	{'silencio': 'om.'}
+Vin IV.103	+	193	gantabbo yatthassu bhikkhū nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā na bhikkhave tadahuposathe	Se	{'silencio': 'abbr.'}
+Vin IV.103	+	194	sabhikkhukā	Ee	{'silencio': 'om.'}
+Vin IV.103	+	196	sabhikkhuko	Ee	{'lectura': 'vā'}
+Vin IV.103	+	197	anāvāso	Ee	{'silencio': 'om.'}
+Vin IV.103	+	205	gantabbo yatthassu bhikkhū nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā	Se	{'silencio': 'abbr.'}
+Vin IV.103	+	205	gantabbo yatthassu bhikkhū nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā	Ee	{'silencio': 'om.'}
+Vin IV.103	+	206	na	Ee	{'silencio': 'om.'}
+Vin IV.103	+	206	na	Ke	{'lectura': 'gantabbo'}
+Vin IV.103	+	209	bhikkhave tadahuposathe sabhikkhukā	Ee	{'silencio': 'om.'}
+Vin IV.103	+	210	anāvāsā	Ee	{'silencio': 'om.'}
+Vin IV.103	+	224	nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā na	Ee	{'lectura': 'nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā gantabbo'}
+Vin IV.103	+	231	vā anāvāsā vā	Ee	{'silencio': 'om.'}
+Vin IV.103	+	234	gantabbo	Ee	{'silencio': 'om.'}
+Vin IV.103	+	234	gantabbo	Se	{'silencio': 'abbr.'}
+Vin IV.103	+	242	nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā na	Ee	{'lectura': 'samānasaṃvāsakā yaṃ jaññā sakkomi ajjeva gantun ti'}
+Vin IV.103	+	245	bhikkhave tadahuposathe sabhikkhukā	Ee	{'silencio': 'om.'}
+Vin IV.103	+	249	āvāsā vā anāvāsā vā	Ee	{'silencio': 'om.'}
+Vin IV.103	+	250	sabhikkhuko	Ee	{'silencio': 'om.'}
+Vin IV.103	+	251	anāvāso	Ee	{'silencio': 'om.'}
+Vin IV.103	+	254	yatthassu bhikkhū	Ee	{'silencio': 'om.'}
+Vin IV.103	+	260	nānāsaṃvāsakā aññatra saṅghena aññatra antarāyā na	Ee	{'silencio': 'om.'}
+SN 35.21	-	50	sotassa	Ee	{'lectura': 'sotassa yo manassa nirodho', 'completa': True}
+SN 35.21	-	52	ghānassa	Ee	{'lectura': 'rasānaṃ'}
+SN 35.21	-	54	jivhāya	Ee	{'lectura': 'poṭṭhabbānaṃ'}
+SN 35.21	-	61	atthaṅgamo	Ce	{'lectura': 'atthagamo'}
+SN 35.21	-	61	atthaṅgamo	Ee	{'lectura': 'atthagamo'}
+SN 35.21	+	61	kāyassa yo manassa nirodho vūpasamo atthaṅgamo	Ce	{'lectura': 'kāyassa yo manassa nirodho vūpasamo atthagamo'}
+SN 35.21	+	61	kāyassa yo manassa nirodho vūpasamo atthaṅgamo	Ee	{'lectura': 'bhikkhave rūpānam uppādo ṭhiti abhinibbatti pātubhavo'}
+SN 35.21	+	63	nirodho	Ee	{'lectura': 'uppādo'}
+SN 35.21	+	65	vūpasamo	Ee	{'lectura': 'ṭhiti'}
+Vin V.43	+	130	kathinuddhāraṃ	Ee	{'lectura': 'kaṭhinuddhāraṃ'}
+Vin V.43	+	136	ādāyachakkaṃ	Ee	{'lectura': 'samādāyasattakaṃ'}

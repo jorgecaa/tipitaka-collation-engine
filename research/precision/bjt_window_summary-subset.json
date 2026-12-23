@@ -1,0 +1,76 @@
+{
+ "units": {
+  "DN 27": {
+   "book": "DN",
+   "words of the unit": 2822,
+   "off": {
+    "files of Ce": "dn-3",
+    "first page": "dn-3:136",
+    "last page": "dn-3:164",
+    "pages of Ce": 15,
+    "read": 2891,
+    "overlap": 0.879,
+    "overlap joined": "",
+    "in (the gate)": 1,
+    "readings": 246,
+    "omissions": 17,
+    "abbreviations": 18,
+    "concord": 235,
+    "entries": 516,
+    "seconds": 6.8
+   },
+   "on": {
+    "files of Ce": "dn-3 dn-3-5",
+    "first page": "dn-3:136",
+    "last page": "dn-3-5:166",
+    "pages of Ce": 16,
+    "read": 3055,
+    "overlap": 0.88,
+    "overlap joined": "",
+    "in (the gate)": 1,
+    "readings": 246,
+    "omissions": 17,
+    "abbreviations": 18,
+    "concord": 235,
+    "entries": 516,
+    "seconds": 6.8
+   },
+   "counters": {
+    "off": "{\"palabras de sobra por delante\": {\"Ee\": 1}, \"palabras de ventana recortadas\": 95, \"lecturas desalineadas\": [[\"pāṇātipātī\", \"Ee\", 1, 6], [\"abhijjhālu byāpannacitto micchādiṭṭhī\", \"Ee\", 3, 7], [\"anabhijjhālu abyāpannacitto\", \"Ee\", 2, 5], [\"kañcideva\", \"Ee\", 1, 4], [\"kaṇopi\", \"Se\", 1, 3], [\"kaṇopi\", \"Ke\", 1, 3], [\"suddopi kho\", \"Ee\", 2, 9], [\"suddopi kho\", \"Ce\", 2, 9], [\"suddopi kho\", \"Se\", 2, 14], [\"suddopi kho\", \"Ke\", 2, 14]]}",
+    "on": "{\"palabras de sobra por delante\": {\"Ee\": 1}, \"palabras de ventana recortadas\": 233, \"lecturas desalineadas\": [[\"pāṇātipātī\", \"Ee\", 1, 6], [\"abhijjhālu byāpannacitto micchādiṭṭhī\", \"Ee\", 3, 7], [\"anabhijjhālu abyāpannacitto\", \"Ee\", 2, 5], [\"kañcideva\", \"Ee\", 1, 4], [\"kaṇopi\", \"Se\", 1, 3], [\"kaṇopi\", \"Ke\", 1, 3], [\"suddopi kho\", \"Ee\", 2, 9], [\"suddopi kho\", \"Ce\", 2, 9], [\"suddopi kho\", \"Se\", 2, 14], [\"suddopi kho\", \"Ke\", 2, 14]]}"
+   },
+   "falls under the threshold": false,
+   "fewer words": false,
+   "leaves": false,
+   "enters": false,
+   "other editions' entries moved": {
+    "-": 0,
+    "+": 0
+   },
+   "other editions' claims displaced, composed": {
+    "-": 0,
+    "+": 0
+   },
+   "other editions' sites re-segmented": 0,
+   "other editions' sites left silent": 0,
+   "Ce:unavailable today": 0
+  }
+ },
+ "errors": [],
+ "moves": [],
+ "displaces": [],
+ "verdict": {
+  "no unit falls under the threshold": true,
+  "no unit ends with fewer words of Cᵉ": true,
+  "no unit loses Cᵉ at the gate": true,
+  "no error": true
+ },
+ "rows read both ways": 1,
+ "unbounded, unchanged": [],
+ "date": "2026-12-09 16:48",
+ "seconds": 15,
+ "processes": 3,
+ "units whose window changes": 1,
+ "table sha256": "e14e215b707e81d8",
+ "other editions' sites left silent": 0
+}

@@ -1,0 +1,528 @@
+{
+ "units measured": 3,
+ "errors": [],
+ "mismatch with the gate": [],
+ "moves": [
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "-",
+   "position": 15,
+   "lemma": "ganthaniyameva oghaniyameva yoganiyameva",
+   "readings": "Ce: ganthanīyameva oghanīyameva yoganīyameva"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "-",
+   "position": 50,
+   "lemma": "neva ācayagāmi na apacayagāmimeva",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 14,
+   "lemma": "ganthaniyameva oghaniyameva",
+   "readings": "Ce: ganthanīyameva oghanīyameva yoganīyameva"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 15,
+   "lemma": "yoganiyameva",
+   "readings": "Ce: omits"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 47,
+   "lemma": "neva",
+   "readings": "Ke: nevaācayagāminaapacayagāmimeva; Se: omits"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 50,
+   "lemma": "ācayagāmi na apacayagāmimeva",
+   "readings": "Ke: omits; Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 40,
+   "lemma": "naadhipatiyā",
+   "readings": "Ms: naadhipatiyā tīṇi nakamme ekaṃ naāhāre naindriye najhāne namagge ekaṃ novigate"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 43,
+   "lemma": "naadhipatiyā tīṇi hetuārammaṇapaccayā nanahetu",
+   "readings": "Se: nādhipatiyā nava nahetu"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 229,
+   "lemma": "nahetuñceva naahetukañca",
+   "readings": "Se: nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 551,
+   "lemma": "nocittasampayuttaṃ",
+   "readings": "Ms: nacittasampayuttaṃ; Se: nacittasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 553,
+   "lemma": "dhammaṃ paṭicca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 592,
+   "lemma": "naupādādhammaṃ paṭicca",
+   "readings": "Se: naupādā dhammaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 1030,
+   "lemma": "cūḷantaradukānihetudukaṃ naappaccayaṃ",
+   "readings": "Se: cūḷantaradukanahetudukaṃ nāppaccayaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 40,
+   "lemma": "naadhipatiyā",
+   "readings": "Ms: naadhipatiyā tīṇi nakamme ekaṃ naāhāre naindriye najhāne namagge ekaṃ novigate; Se: nādhipatiyā"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 43,
+   "lemma": "tīṇi hetuārammaṇapaccayā nanahetu",
+   "readings": "Se: nava nahetu"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 228,
+   "lemma": "nahetuñceva",
+   "readings": "Se: nahetuñcevanāhetukañca"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 229,
+   "lemma": "naahetukañca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 551,
+   "lemma": "nocittasampayuttaṃ",
+   "readings": "Ms: nacittasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 553,
+   "lemma": "nocittasampayuttaṃ dhammaṃ paṭicca",
+   "readings": "Se: nacittasampayuttaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 592,
+   "lemma": "paṭicca",
+   "readings": "Se: omits"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 1029,
+   "lemma": "cūḷantaradukānihetudukaṃ",
+   "readings": "Se: cūḷantaradukanahetudukaṃ"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 1030,
+   "lemma": "naappaccayaṃ",
+   "readings": "Se: nāppaccayaṃ"
+  }
+ ],
+ "displaces": [
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "-",
+   "position": 15,
+   "lemma": "ganthaniyameva oghaniyameva yoganiyameva",
+   "witness": "Ce",
+   "claim": "{'lectura': 'ganthanīyameva oghanīyameva yoganīyameva'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "-",
+   "position": 50,
+   "lemma": "neva ācayagāmi na apacayagāmimeva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 14,
+   "lemma": "ganthaniyameva oghaniyameva",
+   "witness": "Ce",
+   "claim": "{'lectura': 'ganthanīyameva oghanīyameva yoganīyameva'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 15,
+   "lemma": "yoganiyameva",
+   "witness": "Ce",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 47,
+   "lemma": "neva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ee",
+   "unit": "Dhs I.6",
+   "change": "+",
+   "position": 50,
+   "lemma": "ācayagāmi na apacayagāmimeva",
+   "witness": "Se",
+   "claim": "{'silencio': 'om.'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 43,
+   "lemma": "naadhipatiyā tīṇi hetuārammaṇapaccayā nanahetu",
+   "witness": "Se",
+   "claim": "{'lectura': 'nādhipatiyā nava nahetu'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 229,
+   "lemma": "nahetuñceva naahetukañca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nahetuñcevanāhetukañca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 551,
+   "lemma": "nocittasampayuttaṃ",
+   "witness": "Ms",
+   "claim": "{'lectura': 'nacittasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 551,
+   "lemma": "nocittasampayuttaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nacittasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 592,
+   "lemma": "naupādādhammaṃ paṭicca",
+   "witness": "Se",
+   "claim": "{'lectura': 'naupādā dhammaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "-",
+   "position": 1030,
+   "lemma": "cūḷantaradukānihetudukaṃ naappaccayaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'cūḷantaradukanahetudukaṃ nāppaccayaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 40,
+   "lemma": "naadhipatiyā",
+   "witness": "Se",
+   "claim": "{'lectura': 'nādhipatiyā'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 43,
+   "lemma": "tīṇi hetuārammaṇapaccayā nanahetu",
+   "witness": "Se",
+   "claim": "{'lectura': 'nava nahetu'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 553,
+   "lemma": "nocittasampayuttaṃ dhammaṃ paṭicca",
+   "witness": "Ms",
+   "claim": "{'lectura': 'nacittasampayuttaṃ dhammaṃ paṭicca'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 553,
+   "lemma": "nocittasampayuttaṃ dhammaṃ paṭicca",
+   "witness": "Se",
+   "claim": "{'lectura': 'nacittasampayuttaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 1029,
+   "lemma": "cūḷantaradukānihetudukaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'cūḷantaradukanahetudukaṃ'}"
+  },
+  {
+   "editions": "Ce",
+   "unit": "Paṭṭh VI.6",
+   "change": "+",
+   "position": 1030,
+   "lemma": "naappaccayaṃ",
+   "witness": "Se",
+   "claim": "{'lectura': 'nāppaccayaṃ'}"
+  }
+ ],
+ "editions": {
+  "Ce": {
+   "units with its text": 3,
+   "collated": {
+    "today": 1,
+    "joined": 2
+   },
+   "admitted by": {
+    "today": {
+     "discarded": 2,
+     "as printed": 1
+    },
+    "joined": {
+     "as printed": 1,
+     "divisions joined": 1,
+     "discarded": 1
+    }
+   },
+   "enters": {
+    "Paṭṭh VI.6": {
+     "overlap": 0.196,
+     "overlap joined": 0.788,
+     "today": false,
+     "joined": true,
+     "by today": "discarded",
+     "by joined": "divisions joined",
+     "readings today": 0,
+     "omissions today": 0,
+     "abbreviations today": 0,
+     "concord today": 0,
+     "entries today": 0,
+     "readings joined": 48,
+     "omissions joined": 24,
+     "abbreviations joined": 56,
+     "concord joined": 201,
+     "entries joined": 334,
+     "unavailable notes today": 182,
+     "other editions' entries moved": {
+      "-": 7,
+      "+": 9
+     },
+     "other editions' claims displaced, composed": {
+      "-": 6,
+      "+": 6
+     },
+     "other editions' sites re-segmented": 5,
+     "other editions' sites left silent": 1
+    }
+   },
+   "leaves": {},
+   "stays out": {
+    "SN 55.61": [
+     0.278,
+     0.278
+    ]
+   },
+   "not collated (an error, kept)": []
+  },
+  "Ee": {
+   "units with its text": 2,
+   "collated": {
+    "today": 1,
+    "joined": 2
+   },
+   "admitted by": {
+    "today": {
+     "discarded": 1,
+     "as printed": 1
+    },
+    "joined": {
+     "divisions joined": 1,
+     "as printed": 1
+    }
+   },
+   "enters": {
+    "Dhs I.6": {
+     "overlap": 0.19,
+     "overlap joined": 0.845,
+     "today": false,
+     "joined": true,
+     "by today": "discarded",
+     "by joined": "divisions joined",
+     "readings today": 0,
+     "omissions today": 0,
+     "abbreviations today": 0,
+     "concord today": 0,
+     "entries today": 0,
+     "readings joined": 4,
+     "omissions joined": 2,
+     "abbreviations joined": 0,
+     "concord joined": 5,
+     "entries joined": 11,
+     "unavailable notes today": 2,
+     "other editions' entries moved": {
+      "-": 2,
+      "+": 4
+     },
+     "other editions' claims displaced, composed": {
+      "-": 2,
+      "+": 4
+     },
+     "other editions' sites re-segmented": 1,
+     "other editions' sites left silent": 0
+    }
+   },
+   "leaves": {},
+   "stays out": {},
+   "not collated (an error, kept)": []
+  },
+  "Ke": {
+   "units with its text": 2,
+   "collated": {
+    "today": 2,
+    "joined": 2
+   },
+   "admitted by": {
+    "today": {
+     "as printed": 2
+    },
+    "joined": {
+     "as printed": 2
+    }
+   },
+   "enters": {},
+   "leaves": {},
+   "stays out": {},
+   "not collated (an error, kept)": []
+  },
+  "Se": {
+   "units with its text": 3,
+   "collated": {
+    "today": 3,
+    "joined": 3
+   },
+   "admitted by": {
+    "today": {
+     "as printed": 3
+    },
+    "joined": {
+     "as printed": 3
+    }
+   },
+   "enters": {},
+   "leaves": {},
+   "stays out": {},
+   "not collated (an error, kept)": []
+  },
+  "Ms": {
+   "units with its text": 3,
+   "collated": {
+    "today": 3,
+    "joined": 3
+   },
+   "admitted by": {
+    "today": {
+     "as printed": 3
+    },
+    "joined": {
+     "as printed": 3
+    }
+   },
+   "enters": {},
+   "leaves": {},
+   "stays out": {},
+   "not collated (an error, kept)": []
+  }
+ },
+ "Eᵉ's other admissions moved": [],
+ "verdict": {
+  "no witness leaves": true,
+  "Cᵉ enters exactly the Paccanīya units of the Paṭṭhāna": false,
+  "Eᵉ's other admissions do not move": true,
+  "the first pass and the gate agree": true,
+  "no error": true
+ },
+ "date": "2026-12-09 16:20",
+ "seconds": 17,
+ "processes": 2,
+ "units": 3,
+ "table sha256": "e14e215b707e81d8",
+ "other editions' sites left silent": 1
+}

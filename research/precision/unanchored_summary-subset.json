@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-22 01:48",
+ "table sha256": "5ac772ec088eaf50",
+ "units read": 6,
+ "units cut": 6,
+ "errors": [],
+ "editions": {
+  "Ee": {
+   "few anchors": 6,
+   "cut": 6,
+   "words out": 540,
+   "overlong off": 4,
+   "overlong on": 1
+  },
+  "Ce": {
+   "few anchors": 4,
+   "cut": 3,
+   "words out": 238,
+   "overlong off": 2,
+   "overlong on": 1
+  }
+ },
+ "units with claims that change": 3,
+ "claims": {
+  "-": {
+   "Ee": 22,
+   "Se": 3,
+   "Ke": 1,
+   "Ce": 1
+  },
+  "+": {
+   "Ee": 27,
+   "Se": 3,
+   "Ke": 1,
+   "Ce": 1
+  }
+ },
+ "seconds": 28
+}

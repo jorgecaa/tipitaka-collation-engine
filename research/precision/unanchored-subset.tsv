@@ -1,0 +1,11 @@
+unit	edition	base	window	cut before	cut after	kept	overlong off	overlong on
+Vin IV.103	Ee	282	418	0	103	315	0	0
+Vin IV.103	Ce	282	361	0	62	299	0	0
+Vin V.41	Ee	148	464	148	0	316	1	0
+SN 1.8	Ee	35	111	0	23	88	1	0
+SN 35.21	Ee	68	161	17	43	101	0	0
+SN 35.21	Ce	68	169	0	0	169	0	0
+AN 4.17	Ee	32	318	50	0	268	1	1
+AN 4.17	Ce	32	311	130	0	181	1	1
+Vin V.43	Ee	137	378	0	156	222	1	0
+Vin V.43	Ce	137	358	26	20	312	1	0

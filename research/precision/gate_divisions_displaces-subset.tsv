@@ -1,0 +1,19 @@
+editions	unit	change	position	lemma	witness	claim
+Ee	Dhs I.6	-	15	ganthaniyameva oghaniyameva yoganiyameva	Ce	{'lectura': 'ganthanīyameva oghanīyameva yoganīyameva'}
+Ee	Dhs I.6	-	50	neva ācayagāmi na apacayagāmimeva	Se	{'silencio': 'om.'}
+Ee	Dhs I.6	+	14	ganthaniyameva oghaniyameva	Ce	{'lectura': 'ganthanīyameva oghanīyameva yoganīyameva'}
+Ee	Dhs I.6	+	15	yoganiyameva	Ce	{'silencio': 'om.'}
+Ee	Dhs I.6	+	47	neva	Se	{'silencio': 'om.'}
+Ee	Dhs I.6	+	50	ācayagāmi na apacayagāmimeva	Se	{'silencio': 'om.'}
+Ce	Paṭṭh VI.6	-	43	naadhipatiyā tīṇi hetuārammaṇapaccayā nanahetu	Se	{'lectura': 'nādhipatiyā nava nahetu'}
+Ce	Paṭṭh VI.6	-	229	nahetuñceva naahetukañca	Se	{'lectura': 'nahetuñcevanāhetukañca'}
+Ce	Paṭṭh VI.6	-	551	nocittasampayuttaṃ	Ms	{'lectura': 'nacittasampayuttaṃ'}
+Ce	Paṭṭh VI.6	-	551	nocittasampayuttaṃ	Se	{'lectura': 'nacittasampayuttaṃ'}
+Ce	Paṭṭh VI.6	-	592	naupādādhammaṃ paṭicca	Se	{'lectura': 'naupādā dhammaṃ'}
+Ce	Paṭṭh VI.6	-	1030	cūḷantaradukānihetudukaṃ naappaccayaṃ	Se	{'lectura': 'cūḷantaradukanahetudukaṃ nāppaccayaṃ'}
+Ce	Paṭṭh VI.6	+	40	naadhipatiyā	Se	{'lectura': 'nādhipatiyā'}
+Ce	Paṭṭh VI.6	+	43	tīṇi hetuārammaṇapaccayā nanahetu	Se	{'lectura': 'nava nahetu'}
+Ce	Paṭṭh VI.6	+	553	nocittasampayuttaṃ dhammaṃ paṭicca	Ms	{'lectura': 'nacittasampayuttaṃ dhammaṃ paṭicca'}
+Ce	Paṭṭh VI.6	+	553	nocittasampayuttaṃ dhammaṃ paṭicca	Se	{'lectura': 'nacittasampayuttaṃ'}
+Ce	Paṭṭh VI.6	+	1029	cūḷantaradukānihetudukaṃ	Se	{'lectura': 'cūḷantaradukanahetudukaṃ'}
+Ce	Paṭṭh VI.6	+	1030	naappaccayaṃ	Se	{'lectura': 'nāppaccayaṃ'}
