@@ -1600,6 +1600,7 @@ def texts(units: list, i: int, report: dict = None,
                       for e, v in pieces.items() if v})
     out = {e: pn.normalize(t, e, libro=pts_book if e == 'pts' else None)
            for e, t in raw.items() if t}
+    _forget_texts(out)
     _line_referral(units, u, raw, out, report)
     if sheets is not None and pieces.get('ke'):
         # word addresses count the words of the whole Cambodian page, as
@@ -1616,6 +1617,7 @@ def texts(units: list, i: int, report: dict = None,
         sheets[SE_SPAN] = [((u.get('se') or {}).get('ref', 'Se'), out['se'])]
     if TRUNCATED_OUT and out.get('pts'):
         out['pts'] = _without_truncated(out['pts'])
+        _forget_texts({'pts': out['pts']})
     if FEER_EXPANSION and out.get('pts') and feer_printed is not None and raw.get('pts') != feer_printed:
         if len(_FEER_DEVELOPED) > 256:
             _FEER_DEVELOPED.clear()
@@ -3270,6 +3272,25 @@ def _short_admission(base: str, pts_text: str, book_no: int, pages: list):
     if not ctl:
         return None
     return len(g & _fragments(pts_text)) / len(g), len(g & _fragments(ctl)) / len(g)
+
+
+def _forget_texts(out: dict) -> None:
+    """Drop what another unit recorded of these same texts, before the unit records its own.
+
+    The tables below are kept by text, and a worker collates many units. Eᵉ prints SN 45.122-126,
+    45.127 and 45.128-132 together (S v 41) and the three have one text; the first and the last are
+    referred elsewhere (`PTS_IMPLICIT_REFERRAL`), SN 45.127 is not. After either of them it took
+    their referral: 2 notes instead of 4, by the order of the units (2026-12-23)."""
+    pts, base = out.get('pts'), out.get(BASE)
+    for table in (_BORROWED, _FEER_DEVELOPED, _NIDANA_OPENING):
+        table.pop(pts, None)
+    for table in (_WHOLE_REFERRAL, _SHORT_ADMITTED):
+        table.discard(pts)
+    _JA_REFERRED.pop(base, None)
+    for table in (_EE_ABBREVIATED_REST, _EE_ABBREVIATED_WHOLE, _GATE_ADMITTED):
+        table.discard(base)
+    for e in LINE_VV_REFERRAL:
+        _LINE_WHOLE_REFERRAL.discard((e, out.get(e)))
 
 
 def _record_borrowed(text: str, borrowed: list) -> None:

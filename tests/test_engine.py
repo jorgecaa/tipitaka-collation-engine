@@ -1448,3 +1448,15 @@ def test_an_overlong_kept_text_is_named_in_the_report():
     assert report == {}
     co._overlong('a b c', ' '.join('x' * 47), 'Ee', report)
     assert report == {'texto retenido muy mayor que la base': {'Ee': [47, 3]}}
+
+
+def test_a_unit_does_not_take_the_referral_of_another_with_the_same_text():
+    """S v 41: SN 45.127 shares its Eᵉ text with SN 45.128-132, which is referred elsewhere; collated
+    after it, it lost two notes (2026-12-23)."""
+    from foureditions.alignment import collate as co
+    units = co._units()
+    alone, neighbour = (co.locate(units, u) for u in ('SN 45.127', 'SN 45.128-132'))
+    referred = co.texts(units, neighbour)['pts']
+    assert referred in co._WHOLE_REFERRAL and referred in co._BORROWED
+    assert co.texts(units, alone)['pts'] == referred
+    assert referred not in co._WHOLE_REFERRAL and referred not in co._BORROWED
