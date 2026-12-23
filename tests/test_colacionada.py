@@ -644,6 +644,50 @@ def test_rehacer_una_clase_de_la_tabla_no_toca_las_demas(tmp_path, monkeypatch):
     assert json.loads(path.read_text(encoding='utf-8')) == after
 
 
+def test_la_vara_acepta_las_notas_unidas_y_las_omisiones_cortadas():
+    """docs/PLAN-omisiones.md, D4: since the editions are collated apart, a note spans what varies
+    in any of its witnesses and a silence is cut where another's note begins; both are true."""
+    import types
+    from foureditions.alignment.collate import Variant
+    from foureditions.verification import calibration as cal
+    from foureditions.verification.ground_truth import Alteration
+    base = 'eko dve tayo cattāro pañca'.split()
+
+    def valid(sig, v, *others, alterations):
+        book = types.SimpleNamespace(alterations=alterations)
+        return cal._valid(book, v, sig, base, cal.silences([v, *others]))
+    se, ee = Alteration('Se', 'respelling', 1, 2, 'dvi', 'entrada'), \
+        Alteration('Ee', 'respelling', 1, 3, 'dvi tisso', 'entrada')
+    joined = Variant(3, 'dve tayo', {'Se': 'dvi tayo', 'Ee': 'dvi tisso'}, {})
+    assert valid('Se', joined, alterations=[se, ee]) == (True, '')
+    # alone, or with nothing in the note that varies there, the lemma is still too wide
+    assert not valid('Se', Variant(3, 'dve tayo', {'Se': 'dvi tayo'}, {}), alterations=[se, ee])[0]
+    wide = Variant(4, 'dve tayo cattāro', {'Se': 'dvi tayo cattāro', 'Ee': 'dvi tisso cattāro'}, {})
+    assert not valid('Se', wide, alterations=[se, ee])[0]
+    # an omission of two words in two notes; told only in part, it is still split
+    gone = [Alteration('Se', 'omision', 1, 3, '', 'entrada')]
+    one, two = Variant(2, 'dve', {'Se': ''}, {}), Variant(3, 'tayo', {'Se': ''}, {})
+    assert valid('Se', one, two, alterations=gone) == valid('Se', two, one, alterations=gone) == (True, '')
+    assert not valid('Se', one, alterations=gone)[0]
+
+
+def test_una_celda_sin_casos_nuevos_conserva_los_que_tenia(tmp_path, monkeypatch):
+    """Without them, a reading the witness contradicts took the score of the true ones."""
+    import json
+    from foureditions.verification import calibration as cal
+    path, other = tmp_path / 'fiabilidad.json', tmp_path / 'otra.json'
+    path.write_text(json.dumps({'celdas': {'lectura|x|base': [50, 1], 'lectura|x|poca': [9, 1],
+                                           'lectura|x|sí': [40, 1]}}), encoding='utf-8')
+    monkeypatch.setattr(cal, 'TABLE', str(path))
+    row = {'clase': 'lectura', 'forma': 'x', 'literal': 'sí', 'valida': True}
+    rows = [row] * 60 + [{**row, 'literal': 'base'}] * 3 + [{**row, 'literal': 'poca'}] * 2
+    before = path.read_text(encoding='utf-8')
+    table = cal.write_table(rows, ['DN 9'], (1,), str(other))
+    assert table['celdas'] == {'lectura|x|base': [50, 1], 'lectura|x|poca': [2, 2], 'lectura|x|sí': [60, 60]}
+    assert table['conservadas'] == ['lectura|x|base']
+    assert path.read_text(encoding='utf-8') == before and json.loads(other.read_text(encoding='utf-8')) == table
+
+
 def test_las_unidades_que_juzgan_la_tabla_no_la_hacen():
     from foureditions.alignment.collate import ee_out_of_scope
     from foureditions.verification import calibration as cal

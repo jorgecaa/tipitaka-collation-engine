@@ -36,6 +36,7 @@ And of each clause the signals the real flow would have are computed:
     python3 medir_fiabilidad.py                 # the sample of the four nikāyas
     python3 medir_fiabilidad.py "MN 10" "SN 56.11" --semillas 1,2
     python3 medir_fiabilidad.py --tabla         # and freezes the measure in fiabilidad.json
+    python3 medir_fiabilidad.py --tabla --en FILE.json    # to another file, to compare
     python3 medir_fiabilidad.py --tabla --clase omisión   # only that class; the rest of the table stays
 
 Writes `informes/fiabilidad.jsonl` (one line per clause, with its truth and
@@ -142,7 +143,18 @@ def _ground_truth(libro, v, sig: str, base: list) -> tuple:
     return False, debia, f'lee otra cosa que el testigo ({types})'
 
 
-def _valid(libro, v, sig: str, base: list) -> tuple:
+def silences(items) -> dict:
+    """siglum → the base positions its notes say it omits (not those it abbreviates)."""
+    from foureditions.verification import ground_truth as verdad
+    out = collections.defaultdict(set)
+    for v in items:
+        for sig, l in v.readings.items():
+            if not l and v.silent(sig) != 'abbr.':
+                out[sig].update(range(*verdad._span_of(v)))
+    return out
+
+
+def _valid(libro, v, sig: str, base: list, omitted: dict = None) -> tuple:
     """(is it valid?, why not) — the philological yardstick, strict on purpose
     (Jorge, 2026-10-10: "the algorithm must seek reliability, whether it is
     philologically valid… as if made by Helmer Smith").
@@ -161,6 +173,14 @@ def _valid(libro, v, sig: str, base: list) -> tuple:
        look for the difference inside the note;
     4. **no alteration is split** by the lemma's edge: the entry
        would say half a variant;
+    **3 and 4 in a note of several editions** (Jorge, 2026-12-23, docs/PLAN-omisiones.md, D4).
+    Since 2026-12-21 each edition is collated alone and the notes that share a word are joined
+    over the union of their lemmas, and a silence is cut where another's note begins
+    (`collate._join_apart`). So a word of the lemma that does not vary in this witness is not one
+    too many when it varies in another of the note; and an omission is not split when notes of
+    the same witness say the rest of it (`omitted`, from `silences`). A lemma wider than what
+    varies in any of them, and an omission told only in part, are still not valid.
+
     5. **the silence is rightly named**: omitting is not abbreviating. And `inserts
        pe` asserts a point, not an extent: it is valid if the witness's abbreviation
        starts just where the lemma starts.
@@ -183,7 +203,8 @@ def _valid(libro, v, sig: str, base: list) -> tuple:
         if any(a.tipo == 'abreviacion' for a in touches):
             return False, 'la marca del testigo no está donde la nota la pone'
         return False, 'no dice lo que el testigo tiene: no abrevia ahí'
-    if any(a.desde < a0 or a.hasta > b0 for a in touches):
+    told = (omitted or {}).get(sig, ()) if not v.readings[sig] else ()
+    if any(i not in told for a in touches for i in range(a.desde, a.hasta) if not a0 <= i < b0):
         return False, 'parte una variante por el borde del lema'
     faithful, _, por = _ground_truth(libro, v, sig, base)
     if not faithful:
@@ -194,7 +215,9 @@ def _valid(libro, v, sig: str, base: list) -> tuple:
         return False, ('es convención, no lectura: ' if only else
                        'mezcla una variante con una convención: ') \
             + '+'.join(convention)
-    cubierto = set()
+    # what varies in the other witnesses of the note
+    cubierto = {i for a in libro.alterations if v.readings[sig] and a.witness != sig
+                and a.witness in v.readings for i in range(a.desde, a.hasta)}
     for a in touches:
         cubierto.update(range(a.desde, a.hasta))
     if any(i not in cubierto for i in range(a0, b0)):
@@ -298,6 +321,7 @@ def unit(args) -> list:
                 edges[sig][('acaba', v.position)] = k
                 edges[sig][('empieza', v.position - len(v.base.split()) + 1)] = k
 
+        omitted = silences(s.printed_items)
         out = []
         for note, v in zip(notes, s.printed_items):
             length = len(v.base.split())
@@ -307,7 +331,7 @@ def unit(args) -> list:
                          if can[i:i + len(context)] == context) if context else 0
             for sig in note['testigos']:
                 es, debia, por = _ground_truth(book, v, sig, bw)
-                vale, reason = _valid(book, v, sig, bw)
+                vale, reason = _valid(book, v, sig, bw, omitted)
                 x = verdict_by_key.get((note['clave'], sig), {})
                 kind = _kind(v, sig)
                 heat = collated.heat(
@@ -408,7 +432,13 @@ def write_class(rows: list, kind: str, uds: list, seeds: tuple) -> dict:
     return table
 
 
-def write_table(rows: list, uds: list, seeds: tuple) -> dict:
+#: a cell measured now on fewer claims than this keeps the ones it had, if they reached it
+#: (`collated.FEW`): the engine hardly makes some false readings any more, and without their cells
+#: those left in the corpus would take the score of the true ones (2026-12-23)
+ENOUGH = 30
+
+
+def write_table(rows: list, uds: list, seeds: tuple, to: str = None) -> dict:
     """Freezes the measure in `fiabilidad.json`, which is what the flow reads
     (`colacionada.puntaje`): how many fabricated claims there were with each
     combination of signals and how many were valid. Versioned, like everything that
@@ -420,6 +450,13 @@ def write_table(rows: list, uds: list, seeds: tuple) -> dict:
         n, si = cells.get(k, (0, 0))
         cells[k] = [n + 1, si + f[BAR]]
         por_clase[f['clase']] += 1
+    kept = {}
+    if os.path.exists(TABLE):
+        with open(TABLE, encoding='utf-8') as fh:
+            before = json.load(fh)
+        kept = {k: v for k, v in before['celdas'].items()
+                if v[0] >= ENOUGH and cells.get(k, (0, 0))[0] < ENOUGH}
+        cells.update(kept)
     table = {
         'qué es': 'fiabilidad de una afirmación del aparato: válidas / '
                   'fabricadas con las mismas señales (clase|forma|literal)',
@@ -430,9 +467,10 @@ def write_table(rows: list, uds: list, seeds: tuple) -> dict:
         'media': sum(f[BAR] for f in rows) / len(rows),
         'suavizado': SMOOTHED,
         'clases': sorted(c for c, n in por_clase.items() if n >= CALIBRATED),
+        'conservadas': sorted(kept),
         'celdas': dict(sorted(cells.items())),
     }
-    with open(TABLE, 'w', encoding='utf-8') as fh:
+    with open(to or TABLE, 'w', encoding='utf-8') as fh:
         json.dump(table, fh, ensure_ascii=False, indent=1)
     return table
 
@@ -483,7 +521,12 @@ def main(argv: list) -> int:
         k = argv.index('--semillas')
         seeds = tuple(int(x) for x in argv[k + 1].split(','))
         argv = argv[:k] + argv[k + 2:]
-    kind, output = None, OUTPUT
+    kind, output, to = None, OUTPUT, None
+    if '--en' in argv:                  # the table to another file: the one in force stays
+        k = argv.index('--en')
+        to = argv[k + 1]
+        argv = argv[:k] + argv[k + 2:]
+        output = to[:-len('.json')] + '.jsonl'
     if '--clase' in argv:
         # its claims in a file of their own: `OUTPUT` is what the other classes were made with
         k = argv.index('--clase')
@@ -509,8 +552,8 @@ def main(argv: list) -> int:
     print(f'{len(rows)} cláusulas de {len(jobs) - len(errors)} libros '
           f'fabricados ({len(uds)} unidades × semillas {seeds}) → {output}')
     if con_tabla:
-        t = write_class(rows, kind, uds, seeds) if kind else write_table(rows, uds, seeds)
-        print(f'{TABLE}: {len(t["celdas"])} celdas, clases calibradas: '
+        t = write_class(rows, kind, uds, seeds) if kind else write_table(rows, uds, seeds, to)
+        print(f'{to or TABLE}: {len(t["celdas"])} celdas, clases calibradas: '
               f'{", ".join(t["clases"])}')
     fieles = sum(f['verdad'] for f in rows)
     print(f'Fieles al testigo: {fieles} ({100 * fieles / max(1, len(rows)):.1f} %). '

@@ -1,0 +1,248 @@
+{
+ "qué es": "fiabilidad de una afirmación del aparato: válidas / fabricadas con las mismas señales (clase|forma|literal)",
+ "fecha": "2026-12-23",
+ "vara": "validez filológica (medir_fiabilidad._valida)",
+ "unidades": [
+  "DN 9",
+  "DN 11",
+  "DN 13",
+  "DN 21",
+  "MN 1",
+  "MN 10",
+  "MN 14",
+  "MN 27",
+  "MN 38",
+  "MN 118",
+  "SN 12.2",
+  "SN 22.59",
+  "SN 35.28",
+  "SN 56.11",
+  "SN 22.1",
+  "SN 46.55",
+  "AN 3.65",
+  "AN 4.27",
+  "AN 5.57",
+  "AN 8.30",
+  "AN 10.60",
+  "AN 7.64",
+  "Vin IV.140",
+  "Vin V.85",
+  "Vin II.120",
+  "Vin VII.22",
+  "Vin VI.36",
+  "Vin II.67",
+  "Vin I.6",
+  "Vin I.16",
+  "Vin II.98",
+  "Vin VII.29",
+  "Ja 524",
+  "Ja 543",
+  "Bv 27",
+  "Mil 6.1.9",
+  "Ps 2.3",
+  "Ud 8.8",
+  "Tha-ap 546",
+  "Nett 13",
+  "Snp 1.4",
+  "Thag 21.1",
+  "Dhs I.1",
+  "Vibh I.10",
+  "Vibh I.14",
+  "Kv I.48",
+  "Kv I.19",
+  "Kv I.35"
+ ],
+ "semillas": [
+  1,
+  2
+ ],
+ "afirmaciones": 25694,
+ "media": 0.9732233206195999,
+ "suavizado": 20,
+ "clases": [
+  "adición (inserts X)",
+  "in full",
+  "inserts …pe…",
+  "lectura",
+  "omisión"
+ ],
+ "conservadas": [
+  "lectura|lectura dos o más palabras más corta que el lema|ni una ni otra",
+  "lectura|otro número de palabras (±1)|el testigo trae lo de la base",
+  "lectura|otro número de palabras (±1)|ni una ni otra"
+ ],
+ "celdas": {
+  "adición (inserts X)|lectura dos o más palabras más larga que el lema|el testigo trae la lectura": [
+   134,
+   130
+  ],
+  "adición (inserts X)|lectura dos o más palabras más larga que el lema|el testigo trae lo de la base": [
+   5,
+   0
+  ],
+  "adición (inserts X)|lectura dos o más palabras más larga que el lema|empate caliente": [
+   25,
+   23
+  ],
+  "adición (inserts X)|lectura dos o más palabras más larga que el lema|ni una ni otra": [
+   3,
+   0
+  ],
+  "adición (inserts X)|otro número de palabras (±1)|el testigo trae la lectura": [
+   77,
+   77
+  ],
+  "adición (inserts X)|otro número de palabras (±1)|el testigo trae lo de la base": [
+   3,
+   0
+  ],
+  "adición (inserts X)|otro número de palabras (±1)|empate caliente": [
+   16,
+   16
+  ],
+  "adición (inserts X)|otro número de palabras (±1)|ni una ni otra": [
+   3,
+   0
+  ],
+  "in full|lectura dos o más palabras más larga que el lema|el testigo trae la lectura": [
+   40,
+   36
+  ],
+  "in full|lectura dos o más palabras más larga que el lema|el testigo trae lo de la base": [
+   6,
+   6
+  ],
+  "in full|lectura dos o más palabras más larga que el lema|ni una ni otra": [
+   590,
+   589
+  ],
+  "in full|otro número de palabras (±1)|el testigo trae la lectura": [
+   1,
+   0
+  ],
+  "inserts …pe…|silencio|apoyada": [
+   2219,
+   2202
+  ],
+  "inserts …pe…|silencio|contradicha": [
+   156,
+   152
+  ],
+  "inserts …pe…|silencio|indeterminada": [
+   322,
+   313
+  ],
+  "lectura|lectura dos o más palabras más corta que el lema|el testigo trae la lectura": [
+   52,
+   46
+  ],
+  "lectura|lectura dos o más palabras más corta que el lema|el testigo trae lo de la base": [
+   1,
+   0
+  ],
+  "lectura|lectura dos o más palabras más corta que el lema|empate caliente": [
+   3,
+   3
+  ],
+  "lectura|lectura dos o más palabras más corta que el lema|ni una ni otra": [
+   50,
+   0
+  ],
+  "lectura|lema con palabras que no varían|el testigo trae la lectura": [
+   1320,
+   1315
+  ],
+  "lectura|lema con palabras que no varían|el testigo trae lo de la base": [
+   19,
+   19
+  ],
+  "lectura|lema con palabras que no varían|empate caliente": [
+   156,
+   156
+  ],
+  "lectura|lema con palabras que no varían|ni una ni otra": [
+   61,
+   61
+  ],
+  "lectura|otro número de palabras (±1)|el testigo trae la lectura": [
+   116,
+   104
+  ],
+  "lectura|otro número de palabras (±1)|el testigo trae lo de la base": [
+   49,
+   1
+  ],
+  "lectura|otro número de palabras (±1)|empate caliente": [
+   12,
+   11
+  ],
+  "lectura|otro número de palabras (±1)|ni una ni otra": [
+   46,
+   1
+  ],
+  "lectura|palabra por palabra|el testigo trae la lectura": [
+   966,
+   888
+  ],
+  "lectura|palabra por palabra|el testigo trae lo de la base": [
+   13,
+   12
+  ],
+  "lectura|palabra por palabra|empate caliente": [
+   102,
+   97
+  ],
+  "lectura|palabra por palabra|ni una ni otra": [
+   25,
+   25
+  ],
+  "lectura|solo cambia la juntura|el testigo trae la lectura": [
+   439,
+   439
+  ],
+  "lectura|solo cambia la juntura|el testigo trae lo de la base": [
+   9,
+   8
+  ],
+  "lectura|solo cambia la juntura|empate caliente": [
+   44,
+   44
+  ],
+  "lectura|solo cambia la juntura|ni una ni otra": [
+   3,
+   3
+  ],
+  "lectura|una palabra por otra|el testigo trae la lectura": [
+   12352,
+   12221
+  ],
+  "lectura|una palabra por otra|el testigo trae lo de la base": [
+   367,
+   351
+  ],
+  "lectura|una palabra por otra|empate caliente": [
+   1925,
+   1922
+  ],
+  "lectura|una palabra por otra|ni una ni otra": [
+   765,
+   740
+  ],
+  "omisión|silencio|el testigo la salta": [
+   2750,
+   2644
+  ],
+  "omisión|silencio|el testigo la trae": [
+   137,
+   97
+  ],
+  "omisión|silencio|ni una ni otra": [
+   434,
+   248
+  ],
+  "omisión|silencio|sin contexto": [
+   4,
+   4
+  ]
+ }
+}

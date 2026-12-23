@@ -185,18 +185,49 @@ separa, S8 se cierra con ese resultado y solo se aplica S4.
   grupo: apartaría 74 omisiones, todas ciertas fuera de muestra.
 - **Que «la edición lo trae» salga casi siempre cierta en lo fabricado no autoriza a publicarla.** En
   el corpus, el 10 de diciembre, solo 9 de 1.229 eran omisiones.
-- En 40 unidades reales (3.093 notas), las notas que entran son las mismas con las dos tablas.
+- En 40 unidades reales entran las mismas afirmaciones con las dos tablas: 6.681 puntajes
+  calculados, ninguna cambia. (Medido el 23 de diciembre. La medición del commit `cc772093` no
+  valía: se hizo sin el revisor, y sin él no se calcula el puntaje.)
 - **Límite.** Un registro anterior al 22 de diciembre no guarda lo que halló la comprobación, y se
   deduce del puntaje, que era 0,59 y ahora es 0,72. Volver a componer la ficha sobre un XML anterior
   no reconocería esas omisiones; una regeneración completa, sí.
 - Scripts: `calibration --tabla --clase omisión` y `research/precision/measure_omission_score.py`.
 
-**D4, decisión pendiente: la vara de validez.** Desde el 21 de diciembre las notas de varias ediciones
-que comparten palabras se unen, y las omisiones se cortan donde empieza la nota de otra. La vara, de
-octubre, cuenta ambas cosas como error aunque la nota sea cierta: 965 de las 11.172 lecturas de la
-muestra anterior y 312 de las 3.325 omisiones. Rehacer la tabla entera con esa vara apartaría esas
-lecturas. Hay que decidir si la vara acepta las notas unidas; hasta entonces no se rehacen las demás
-clases.
+**D4, la vara de validez (autorizada el 2026-12-23).** Desde el 21 de diciembre las notas de varias
+ediciones que comparten palabras se unen, y las omisiones se cortan donde empieza la nota de otra. La
+vara contaba ambas cosas como error. Ahora acepta:
+
+- la palabra del lema que no varía en una edición, si varía en otra de la misma nota;
+- la omisión cortada, si otras notas de la misma edición dicen el resto.
+
+| Válidas en lo fabricado (48 unidades) | Vara anterior | Vara adaptada |
+|---|---|---|
+| Lecturas | 89,8 % | 98,4 % |
+| Omisiones | 88,0 % | 90,0 % |
+
+**Corrección.** Se atribuyeron al corte 312 de las 3.325 omisiones. Con la vara adaptada son 67. La
+mayoría de las demás son ambiguas de sitio: la edición omite unas palabras junto a su repetición, y el
+texto que queda es el mismo se señale donde se señale.
+
+**La tabla completa se rehizo, pero no se puso en vigor.** Está en
+`research/precision/fiabilidad-propuesta.json`. Comparación en 34 unidades fabricadas aparte y en 40
+reales:
+
+| Tabla | Entran, de 7.560 | Ciertas entre las que entran | Reales que dejan de ser fiables, de 6.681 |
+|---|---|---|---|
+| En vigor | 7.314 | 99,62 % | — |
+| Propuesta (vara adaptada) | 6.999 | 99,63 % | 551 |
+| Propuesta, y aceptar la palabra vecina ya anotada | 7.279 | 99,62 % | 242 |
+
+- Bajan dos grupos que con más casos quedan justo bajo el umbral: dos o tres palabras, cada una con su
+  variante (91,9 % válidas), y una palabra más o menos que el lema (89,7 %).
+- En el primero, 70 de los 78 fallos son notas ciertas: una de las palabras ya se había anotado antes
+  con la misma variante.
+- Ningún grupo de omisiones cruza el umbral, tampoco si se aceptan las ambiguas de sitio.
+- Un grupo que ahora tiene menos de 30 casos conserva los que tenía. Sin eso subían lecturas que la
+  propia edición desmiente, porque el motor casi ya no las produce en lo fabricado.
+
+**D5, decisión pendiente.** Mantener la tabla en vigor (recomendado) o adoptar la propuesta.
 
 ## Fase 5. Regeneración única (requiere D3)
 
