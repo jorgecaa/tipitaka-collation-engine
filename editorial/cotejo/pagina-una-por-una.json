@@ -1,0 +1,29 @@
+{
+ "descripcion": "Lecturas comprobadas una por una en la imagen de la página impresa y que el puntaje o los caminos dejaban como no fiables. Solo estas filas cuentan como fiables (`collated.confirmed_one_by_one`, `verify.one_by_one`); `pagina-confirmada.json` y sus interruptores `PRINTED_PAGE` siguen apagados. «posicion» es la última palabra del lema en la base cotejada; «lectura» vacía es una omisión de la edición. No añadir una lectura cuya nota lleve palabras que la página no trae («relleno» en el registro de notas): como fiable se publicaría entera.",
+ "lecturas": [
+  {
+   "unidad": "SN 2.29",
+   "testigo": "Ee",
+   "posicion": 160,
+   "lema": "asaṃsaṭṭho",
+   "lectura": "asaṃsattho",
+   "pagina": "SN I 64"
+  },
+  {
+   "unidad": "SN 2.29",
+   "testigo": "Ee",
+   "posicion": 163,
+   "lema": "sāriputto āraddhavīriyo",
+   "lectura": "",
+   "pagina": "SN I 64"
+  },
+  {
+   "unidad": "Vibh I.17",
+   "testigo": "Ee",
+   "posicion": 43,
+   "lema": "vijambhitā",
+   "lectura": "vijambhikā",
+   "pagina": "Vibh 345"
+  }
+ ]
+}

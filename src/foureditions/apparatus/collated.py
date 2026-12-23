@@ -891,6 +891,33 @@ def _by_page(uid: str, note: dict, s: str) -> bool:
     return bool(want) and want == ''.join(letters(raw.split()))
 
 
+#: **Checked one by one on the page** (Jorge, 2026-12-23): the short list of readings read each
+#: on the image of its page. Only these rows enter, whatever set them aside; `PRINTED_PAGE`, which
+#: would let in the whole list made by program, stays off, and the threshold is the same.
+CHECKED_BY_HAND = 'calidad|lectura|entra: comprobada una por una en la página'
+ONE_BY_ONE = project_path('editorial', 'cotejo', 'pagina-una-por-una.json')
+
+
+@functools.lru_cache(maxsize=1)
+def confirmed_one_by_one() -> dict:
+    """(unit, base position, siglum) → the reading; '' where the edition omits the lemma."""
+    if not os.path.exists(ONE_BY_ONE):
+        return {}
+    with open(ONE_BY_ONE, encoding='utf-8') as fh:
+        return {(x['unidad'], x['posicion'], x['testigo']): x['lectura'] for x in json.load(fh)['lecturas']}
+
+
+def _one_by_one(uid: str, note: dict, s: str) -> bool:
+    want = confirmed_one_by_one().get((uid, note['posicion'], sigla(s)))
+    if want is None:
+        return False
+    said = (note.get('testigos') or {}).get(s) or {}
+    if not want:
+        return said.get('silencio') == 'om.'
+    a, b = (''.join(letters(x.lower().split())) for x in (want, said.get('lectura') or ''))
+    return a == b
+
+
 #: **Second chance** (Jorge, 2026-12-12: «un sistema de second_chance, donde la lectura que no
 #: alcanza el puntaje se somete a un proceso con un switch, donde la lectura recibe ciertas
 #: reparaciones para ser reingresada a la evaluación otra vez»; «empieza por la 1 y la 4»). A
@@ -2159,6 +2186,12 @@ def aparato(uid: str, review: bool = None) -> dict:
                 if got and str(got[0]).startswith('puntaje ') and _by_page(uid, note, s):
                     del excluded[(note['_k'], s)]
                     counts[PRINTED] = counts.get(PRINTED, 0) + 1
+    if any(u == uid for u, _, _ in confirmed_one_by_one()):
+        for note in record['notas']:
+            for s in list(note.get('testigos') or ()):
+                if (note['_k'], s) in excluded and _one_by_one(uid, note, s):
+                    del excluded[(note['_k'], s)]
+                    counts[CHECKED_BY_HAND] = counts.get(CHECKED_BY_HAND, 0) + 1
     if SECOND_CHANCE:
         def heat_of(note, ed, reading):
             L_ = note['lema'].split()
@@ -5659,7 +5692,8 @@ def _after_collation_files() -> tuple:
     regeneration runs (PLAN-cache-por-unidad.md, phase 0)."""
     from foureditions.sources import ce_errors, ee_errors, se_errors
     return (BLACKLIST, DISCARD_PAIRS, ATTESTATION_JSON, RELIABILITY, ce_errors.PATH, ee_errors.PATH,
-            se_errors.PATH, project_path('data', 'derived', 'dop-errores.json'), CONFIRMED_BY_PAGE)
+            se_errors.PATH, project_path('data', 'derived', 'dop-errores.json'), CONFIRMED_BY_PAGE,
+            ONE_BY_ONE)
 
 
 @functools.lru_cache(maxsize=None)

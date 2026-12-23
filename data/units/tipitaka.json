@@ -971,7 +971,7 @@
   "ke": {
    "ref": "(Kh) 2 81",
    "file": "02-vin2.txt",
-   "lines": "1563-1637"
+   "lines": "1563-1658"
   },
   "bjt": {
    "file": "vp-prj-3",
@@ -1618,7 +1618,7 @@
   "ke": {
    "ref": "(Kh) 2 271",
    "file": "02-vin2.txt",
-   "lines": "5241-5492;5503-5606"
+   "lines": "5241-5606"
   },
   "bjt": {
    "file": "vp-prj-3-4",
@@ -7982,7 +7982,7 @@
   "ke": {
    "ref": "(Kh) 4 392",
    "file": "04-vin4.txt",
-   "lines": "7068-7116;7129-7193"
+   "lines": "7067-7116;7129-7134"
   },
   "bjt": {
    "file": "vp-pct-1-1-5",
@@ -8360,7 +8360,7 @@
   "se": {
    "ref": "(Se) Vin II 531",
    "file": "02-Mahavibhanga-2.txt",
-   "lines": "12277-12399"
+   "lines": "12277-12403"
   },
   "ke": {
    "ref": "(Kh) 4 434",
@@ -8411,7 +8411,7 @@
   "se": {
    "ref": "(Se) Vin II 535",
    "file": "02-Mahavibhanga-2.txt",
-   "lines": "12399-12508"
+   "lines": "12405-12509"
   },
   "ke": {
    "ref": "(Kh) 4 442",
@@ -8462,7 +8462,7 @@
   "se": {
    "ref": "(Se) Vin II 540",
    "file": "02-Mahavibhanga-2.txt",
-   "lines": "12508-12612"
+   "lines": "12511-12614"
   },
   "ke": {
    "ref": "(Kh) 4 448",
@@ -8512,7 +8512,7 @@
   "se": {
    "ref": "(Se) Vin II 544",
    "file": "02-Mahavibhanga-2.txt",
-   "lines": "12613-12751"
+   "lines": "12616-12756"
   },
   "ke": {
    "ref": "(Kh) 4 455",
@@ -8563,7 +8563,7 @@
   "se": {
    "ref": "(Se) Vin II 549",
    "file": "02-Mahavibhanga-2.txt",
-   "lines": "12751-12859"
+   "lines": "12758-12857"
   },
   "ke": {
    "ref": "(Kh) 4 463",
@@ -19432,7 +19432,7 @@
   "ke": {
    "ref": "(Kh) 6 435",
    "file": "06-vin6.txt",
-   "lines": "8277-8336"
+   "lines": "8277-8317"
   },
   "bjt": {
    "file": "vp-mv-2",
@@ -19518,7 +19518,7 @@
   "ke": {
    "ref": "(Kh) 6 440",
    "file": "06-vin6.txt",
-   "lines": "8367-8450"
+   "lines": "8337-8450"
   },
   "bjt": {
    "file": "vp-mv-2",
@@ -20471,7 +20471,7 @@
   "se": {
    "ref": "(Se) Vin IV 328",
    "file": "04-Mahavagga-1.txt",
-   "lines": "8141-8148"
+   "lines": "8141-8209"
   },
   "bjt": {
    "file": "vp-mv-4",
@@ -20513,12 +20513,12 @@
   "se": {
    "ref": "(Se) Vin IV 328",
    "file": "04-Mahavagga-1.txt",
-   "lines": "8148-8230"
+   "lines": "8211-8228"
   },
   "ke": {
    "ref": "(Kh) 7 95",
    "file": "07-vin7.txt",
-   "lines": "1803-1922"
+   "lines": "1888-1918"
   },
   "bjt": {
    "file": "vp-mv-4",
@@ -20558,7 +20558,7 @@
   "se": {
    "ref": "(Se) Vin IV 332",
    "file": "04-Mahavagga-1.txt",
-   "lines": "8234-8241"
+   "lines": "8230-8250"
   },
   "bjt": {
    "file": "vp-mv-4",
@@ -20597,12 +20597,12 @@
   "se": {
    "ref": "(Se) Vin IV 332",
    "file": "04-Mahavagga-1.txt",
-   "lines": "8241-8272"
+   "lines": "8252-8272"
   },
   "ke": {
    "ref": "(Kh) 7 102",
    "file": "07-vin7.txt",
-   "lines": "1923-1978"
+   "lines": "1949-1974"
   },
   "bjt": {
    "file": "vp-mv-4",
@@ -20868,7 +20868,7 @@
   "ke": {
    "ref": "(Kh) 7 115",
    "file": "07-vin7.txt",
-   "lines": "2170-2237"
+   "lines": "2170-2222"
   },
   "bjt": {
    "file": "vp-mv-4",
@@ -21984,7 +21984,7 @@
   "ke": {
    "ref": "(Kh) 7 249",
    "file": "07-vin7.txt",
-   "lines": "4629-4741"
+   "lines": "4569-4741"
   },
   "bjt": {
    "file": "vp-mv-6",
@@ -23463,12 +23463,12 @@
   "se": {
    "ref": "(Se) Vin V 149",
    "file": "05-Mahavagga-2.txt",
-   "lines": "3755-3794"
+   "lines": "3755-3818"
   },
   "ke": {
    "ref": "(Kh) 8 26",
    "file": "08-vin8.txt",
-   "lines": "456-508"
+   "lines": "456-542"
   },
   "bjt": {
    "file": "vp-mv-7",
@@ -23612,7 +23612,7 @@
   },
   "bjt": {
    "file": "vp-mv-7",
-   "page": 662
+   "page": 660
   },
   "sc": {
    "id": "pli-tv-kd7",
@@ -25320,7 +25320,7 @@
   "ke": {
    "ref": "(Kh) 8 212",
    "file": "08-vin8.txt",
-   "lines": "3986-4068"
+   "lines": "3986-4087"
   },
   "bjt": {
    "file": "vp-mv-9",
@@ -25464,7 +25464,7 @@
   "ke": {
    "ref": "(Kh) 8 225",
    "file": "08-vin8.txt",
-   "lines": "4210-4315"
+   "lines": "4210-4354"
   },
   "bjt": {
    "file": "vp-mv-9",
@@ -26113,7 +26113,7 @@
   "ke": {
    "ref": "(Kh) 8 264",
    "file": "08-vin8.txt",
-   "lines": "4989-5035"
+   "lines": "5018-5035"
   },
   "bjt": {
    "file": "vp-mv-9",
@@ -26947,7 +26947,7 @@
   "ke": {
    "ref": "(Kh) 8 357",
    "file": "08-vin8.txt",
-   "lines": "6721-6757"
+   "lines": "6666-6757"
   },
   "bjt": {
    "file": "vp-mv-9",
@@ -27870,7 +27870,7 @@
   "se": {
    "ref": "(Se) Vin VI 44",
    "file": "06-Cullavagga-1.txt",
-   "lines": "1130-1166"
+   "lines": "1129-1164"
   },
   "ke": {
    "ref": "(Kh) 9 68",
@@ -28899,7 +28899,7 @@
   "se": {
    "ref": "(Se) Vin VI 95",
    "file": "06-Cullavagga-1.txt",
-   "lines": "2482-2537"
+   "lines": "2481-2537"
   },
   "ke": {
    "ref": "(Kh) 9 147",
@@ -29511,7 +29511,7 @@
   "ke": {
    "ref": "(Kh) 9 214",
    "file": "09-vin9.txt",
-   "lines": "4297-4349;4364-4389;4417-4621"
+   "lines": "4297-4412;4417-4621"
   },
   "bjt": {
    "file": "vp-cv",
@@ -30066,7 +30066,7 @@
   "ke": {
    "ref": "(Kh) 9 279",
    "file": "09-vin9.txt",
-   "lines": "5650-5769"
+   "lines": "5618-5742"
   },
   "bjt": {
    "file": "vp-cv-3",
@@ -30109,12 +30109,12 @@
   "se": {
    "ref": "(Se) Vin VI 185",
    "file": "06-Cullavagga-1.txt",
-   "lines": "4746-5000"
+   "lines": "4728-4824"
   },
   "ke": {
    "ref": "(Kh) 9 285",
    "file": "09-vin9.txt",
-   "lines": "5770-6100"
+   "lines": "5743-5867"
   },
   "bjt": {
    "file": "vp-cv-3",
@@ -30154,7 +30154,7 @@
   "se": {
    "ref": "(Se) Vin VI 196",
    "file": "06-Cullavagga-1.txt",
-   "lines": "5004-5005"
+   "lines": "4826-5000"
   },
   "bjt": {
    "file": "vp-cv-3",
@@ -30662,12 +30662,12 @@
   "se": {
    "ref": "(Se) Vin VI 220",
    "file": "06-Cullavagga-1.txt",
-   "lines": "5604-5659"
+   "lines": "5552-5601"
   },
   "ke": {
    "ref": "(Kh) 9 339",
    "file": "09-vin9.txt",
-   "lines": "6864-6930"
+   "lines": "6801-6859"
   },
   "bjt": {
    "file": "vp-cv-3",
@@ -30707,7 +30707,7 @@
   "se": {
    "ref": "(Se) Vin VI 220",
    "file": "06-Cullavagga-1.txt",
-   "lines": "5605-5605"
+   "lines": "5603-5655"
   },
   "bjt": {
    "file": "vp-cv-3",
@@ -30941,7 +30941,7 @@
   "se": {
    "ref": "(Se) Vin VI 254",
    "file": "06-Cullavagga-1.txt",
-   "lines": "6441-6551"
+   "lines": "6441-6549"
   },
   "ke": {
    "ref": "(Kh) 9 391",
@@ -31182,7 +31182,7 @@
   "se": {
    "ref": "(Se) Vin VI 282",
    "file": "06-Cullavagga-1.txt",
-   "lines": "7158-7284"
+   "lines": "7158-7278"
   },
   "ke": {
    "ref": "(Kh) 9 432",
@@ -31191,7 +31191,7 @@
   },
   "bjt": {
    "file": "vp-cv-3",
-   "page": 318
+   "page": 316
   },
   "sc": {
    "id": "pli-tv-kd13",
@@ -31228,7 +31228,7 @@
   "se": {
    "ref": "(Se) Vin VI 287",
    "file": "06-Cullavagga-1.txt",
-   "lines": "7284-7330"
+   "lines": "7284-7328"
   },
   "ke": {
    "ref": "(Kh) 9 440",
@@ -31237,7 +31237,7 @@
   },
   "bjt": {
    "file": "vp-cv-3",
-   "page": 318
+   "page": 320
   },
   "sc": {
    "id": "pli-tv-kd13",
@@ -33587,7 +33587,7 @@
   },
   "bjt": {
    "file": "vp-cv-5",
-   "page": 224
+   "page": 230
   },
   "sc": {
    "id": "pli-tv-kd16",
@@ -36536,12 +36536,12 @@
   "se": {
    "ref": "(Se) Vin VIII 67",
    "file": "08-Parivara.txt",
-   "lines": "1806-1850"
+   "lines": "1806-1856"
   },
   "ke": {
    "ref": "(Kh) 12 105",
    "file": "12-vin12.txt",
-   "lines": "2078-2122"
+   "lines": "2078-2126"
   },
   "bjt": {
    "file": "vp-pv",
@@ -36585,12 +36585,12 @@
   "se": {
    "ref": "(Se) Vin VIII 68",
    "file": "08-Parivara.txt",
-   "lines": "1851-1898"
+   "lines": "1858-1901"
   },
   "ke": {
    "ref": "(Kh) 12 107",
    "file": "12-vin12.txt",
-   "lines": "2123-2168"
+   "lines": "2127-2172"
   },
   "bjt": {
    "file": "vp-pv",
@@ -36631,12 +36631,12 @@
   "se": {
    "ref": "(Se) Vin VIII 70",
    "file": "08-Parivara.txt",
-   "lines": "1898-1952"
+   "lines": "1903-1955"
   },
   "ke": {
    "ref": "(Kh) 12 110",
    "file": "12-vin12.txt",
-   "lines": "2169-2216"
+   "lines": "2173-2220"
   },
   "bjt": {
    "file": "vp-pv",
@@ -37980,7 +37980,7 @@
   "ke": {
    "ref": "(Kh) 12 253",
    "file": "12-vin12.txt",
-   "lines": "4975-5046"
+   "lines": "4975-5061"
   },
   "bjt": {
    "file": "vp-pv-2",

@@ -278,6 +278,13 @@ takes `locate`, `order` and `finished` from Eᵉ's).
    (`verify.PRINTED_PAGE`): with one other route the reading stands; alone it
    is «solo la reconstruye un camino: página».
    Both switches are off since 13 December 2026: the list is kept, and lets nothing in.
+6. **Checked one by one.** `editorial/cotejo/pagina-una-por-una.json` is a short
+   list of readings read each on the image of its page (23 December 2026: two of
+   SN 2.29 and one of Vibh I.17). Only its rows count as reliable, whatever set
+   them aside (`collated.confirmed_one_by_one`, `verify.one_by_one`); the
+   threshold and both switches stay as they are. A note that carries a word the
+   page does not print (`relleno` in the record) must not enter: as a reliable
+   note it would be published whole.
 
 ```bash
 PYTHONPATH=src python -m foureditions.verification.ee_validators   # the report of Eᵉ, read only

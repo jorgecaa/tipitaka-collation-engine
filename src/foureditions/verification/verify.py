@@ -1397,6 +1397,21 @@ def by_page(p: dict) -> bool:
     return bool(want) and want == letters(p.get('lectura') or '')
 
 
+def one_by_one(p: dict) -> bool:
+    """Whether this claim is in the short list checked one by one on the page
+    (`collated.ONE_BY_ONE`): a reading with the same letters, or the omission of the lemma."""
+    if p.get('aparato') or p.get('dentro') is not None or p.get('clase') not in ('lectura', 'omisión'):
+        return False
+    from foureditions.apparatus.collated import confirmed_one_by_one
+    table = confirmed_one_by_one()
+    if not any(u == p.get('unidad') for u, _, _ in table):
+        return False
+    want = table.get((p.get('unidad'), _place(p), p.get('edicion')))
+    if want is None or bool(want) != (p['clase'] == 'lectura'):
+        return False
+    return not want or letters(want) == letters(p.get('lectura') or '')
+
+
 #: **A reading the collation read and scored enters without the routes** (Jorge, 2026-12-10:
 #: «Las lecturas que vienen con buen puntaje de procedimientos deterministas que en esencia son
 #: fieles, no deberían pasar por el verificador. El verificador debería activarse por puntaje y
@@ -1475,6 +1490,8 @@ _ROUND = [0]
 
 def _of_the_routes(p: dict, r, con_revisor: bool = False) -> tuple:
     """Verdict on a textual claim given its three routes (and the printed page, `by_page`)."""
+    if one_by_one(p):       # read on the page itself: two routes at least, as any that passes
+        return True, '', max(2, sum((r or {}).values()))
     det = deterministic(p)
     if r is None:
         if det:
