@@ -394,6 +394,36 @@ def test_the_words_of_the_base_put_in_a_reading_are_told():
     assert _filled(end, 'yatthūpapajjatīti sattamaṃ', {2: {'Ce': None}})[1] is None
 
 
+def test_the_words_put_in_a_joined_reading_keep_the_spelling_of_the_edition(monkeypatch):
+    """SN 46.14, Sᵉ «sāyaṇhasamayaṃ paṭasallānā», cited with «sāyanhasamayaṃ» (2026-12-23)."""
+    from foureditions.alignment import collate as c
+    base = 'sāyanhasamayaṃ paṭisallānā'
+    parts = {'Ee': [(1, 2, 'sāyaṇhasamayam paṭisallāṇā', False)], 'Se': [(2, 2, 'paṭasallānā', False)]}
+    monkeypatch.setattr(c, '_OTHER_TEXT', {(1, 'Se'): (1, 'sāyaṇhasamayaṃ')})
+    assert _filled(parts, base, {}) == \
+        ({'Ee': 'sāyaṇhasamayam paṭisallāṇā', 'Se': 'sāyaṇhasamayaṃ paṭasallānā'}, None)
+    # text that is not that word does not come back
+    monkeypatch.setattr(c, '_OTHER_TEXT', {(1, 'Se'): (1, 'pubbaṇhasamayaṃ')})
+    assert _filled(parts, base, {})[0]['Se'] == 'sāyanhasamayaṃ paṭasallānā'
+    monkeypatch.setattr(c, '_OTHER_TEXT', {(1, 'Se'): (1, 'atha sāyaṇhasamayaṃ')})
+    assert _filled(parts, base, {})[0]['Se'] == 'sāyanhasamayaṃ paṭasallānā'
+    # an insertion stays one: Ja 340, Eᵉ «inserts ti»
+    monkeypatch.setattr(c, '_OTHER_TEXT', {(1, 'Ee'): (1, 'saññamantassa')})
+    parts = {'Ce': [(1, 2, 'saññamantassa bhogo', False)], 'Ee': [(2, 2, 'bhogā ti', False)]}
+    assert _filled(parts, 'saṃyamantassa bhogā', {})[0]['Ee'] == 'saṃyamantassa bhogā ti'
+
+
+@pytest.mark.parametrize('uid, sig, position, reading', [
+    ('SN 46.14', 'Se', 24, 'sāyaṇhasamayaṃ paṭasallānā'),
+    ('SN 22.123', 'Ke', 24, 'mahākoṭṭhito sāyaṇhasamayaṃ paṭisallānā vuṭṭhito yenāyasmā sārīputto '
+                            'tenupasaṅkami upasaṅkamitvā')])
+def test_a_joined_reading_in_the_corpus_has_the_spelling_of_the_edition(uid, sig, position, reading):
+    from foureditions.alignment import collate as c
+    units = c._units()
+    _, vs, _, _ = c.aparato(units, c.locate(units, uid))
+    assert [v.readings[sig] for v in vs if v.position == position and sig in v.readings] == [reading]
+
+
 def test_the_words_put_in_are_still_told_when_the_note_is_joined_with_the_mahasangiti():
     """AN 7.64: Cᵉ has no «ekādasamaṃ», and Mᵉ has a note on that word."""
     from foureditions.alignment import collate as c

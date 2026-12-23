@@ -5847,19 +5847,46 @@ END_NOT_REACHED = 5
 #: **The base's words put in a reading are told apart** (`Variant.filled`, Jorge, 2026-12-23).
 #: `False`: as before, nothing tells them from the edition's own.
 FILL_TOLD = True
+#: **…and where the edition only spells the word otherwise, it is its own word** (`_own_spelling`,
+#: Jorge, 2026-12-23). SN 46.14: Sᵉ «sāyaṇhasamayaṃ paṭasallānā», of which only the second word made
+#: a note, was cited with «sāyanhasamayaṃ» in the joined one, as a reliable reading. `False`: the
+#: base's word, as before.
+FILL_OWN_SPELLING = True
 
 
-def _filled(own: tuple, lemma: tuple, t: str, agree: dict) -> tuple:
+def _own_spelling(t: str, first: int, last: int, base_words: list) -> list:
+    """The base's words `first`-`last` (1-based) for a joined reading of witness `t`: each one as the
+    witness spells it, where its own row there is that one word in another spelling
+    (`_OTHER_TEXT`). A row with any other text, set aside as no reading, does not come back."""
+    out = []
+    for p in range(first, last + 1):
+        n, text = _OTHER_TEXT.get((p, t)) or (0, '')
+        word = base_words[p - 1]
+        out.append(text if n == 1 and len(text.split()) == 1 and _spelling(text) == _spelling(word)
+                   else word)
+    return out
+
+
+def _is_insertion(reading: list, lemma: list) -> bool:
+    """Whether `reading` is the lemma with words added: every word of it, in order."""
+    rest = iter(reading)
+    return all(w in rest for w in lemma)
+
+
+def _filled(own: tuple, lemma: tuple, t: str, agree: dict, known=()) -> tuple:
     """How many words at each end of the lemma `(first, last)` lie outside the words `own` where
-    witness `t` has notes and are not known to be in it, by the map of what is as the base.
+    witness `t` has notes and are not known to be in it, by the map of what is as the base or
+    because the reading has them in its own spelling (`known`, `_own_spelling`).
 
     SN 47.43: Eᵉ «maggo sāvatthi» on «maggasuttaṃ sāvatthinidānaṃ», Sᵉ «sāvatthīnidānaṃ» on the
     second word alone. In one note, Sᵉ was said to read «maggasuttaṃ», a title it does not print:
     255 readings of the XML of 2026-12-23, 221 of the words beyond the text read of the edition."""
     front = back = 0
-    while lemma[0] + front < own[0] and t not in (agree.get(lemma[0] + front) or ()):
+    while lemma[0] + front < own[0] and lemma[0] + front not in known \
+            and t not in (agree.get(lemma[0] + front) or ()):
         front += 1
-    while lemma[1] - back > own[1] and t not in (agree.get(lemma[1] - back) or ()):
+    while lemma[1] - back > own[1] and lemma[1] - back not in known \
+            and t not in (agree.get(lemma[1] - back) or ()):
         back += 1
     return front, back
 
@@ -5872,7 +5899,7 @@ def _join_apart(parts: dict, base_words: list, report: dict, by_hand=(), agree: 
       piece, and a long omission does not swallow the others' readings.
     - Readings whose lemmas share a word go into one note over the union of those lemmas, each
       witness with all it has there: its own readings, its silences, and the base's words where
-      it has no note. Those at the ends that `agree` does not give it are told in
+      it has no note, in its own spelling where it is known (`_own_spelling`). Those at the ends that `agree` does not give it are told in
       `Variant.filled`.
     - A passage given `in full` hangs from one marked word and cannot be widened: it only joins
       a note on that same lemma.
@@ -5940,18 +5967,31 @@ def _join_apart(parts: dict, base_words: list, report: dict, by_hand=(), agree: 
         filled = {}
         for t, pieces in by_witness.items():
             pieces.sort(key=lambda e: e[:2])
-            words, k = [], a
-            for x, y, v in pieces:
-                words += base_words[k - 1:x - 1]
-                words += v.readings[t].split()
+            words, own, known, k = [], [], set(), a
+            for x, y, v in [*pieces, (b + 1, b, None)]:
+                gap, mine = base_words[k - 1:x - 1], _own_spelling(t, k, x - 1, base_words)
+                known.update(k + i for i, (w, m) in enumerate(zip(gap, mine)) if w != m)
+                said = v.readings[t].split() if v else []
+                words += gap + said
+                own += mine + said
                 k = y + 1
-            words += base_words[k - 1:b]
             reading = ' '.join(words)
             if reading == lemma:
                 continue
+            # an insertion is told as one («inserts ti»), and says nothing of the lemma's spelling;
+            # a reading with nothing but silences of its own is an omission still
+            if FILL_OWN_SPELLING and agree is not None and known \
+                    and any(v.readings[t] for _, _, v in pieces) \
+                    and not _is_insertion(words, base_words[a - 1:b]):
+                reading = ' '.join(own)
+                report['palabras de la base con la grafía de la edición'] = \
+                    report.get('palabras de la base con la grafía de la edición', 0) + len(known)
+            else:
+                known = set()
             readings[t] = reading
             if FILL_TOLD and agree is not None:
-                ends = _filled((pieces[0][0], max(y for _, y, _ in pieces)), (a, b), t, agree)
+                ends = _filled((pieces[0][0], max(y for _, y, _ in pieces)), (a, b), t, agree,
+                               known)
                 if any(ends):
                     if not any(v.readings[t] for _, _, v in pieces):
                         ends += ('abbr.' if any(t in v.abbreviate for _, _, v in pieces) else 'om.',)
