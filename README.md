@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 298,468 notes
-with the readings of the other editions (14 December 2026). A shorter version, the
-*new style*, keeps 169,310 notes: the kinds of data a printed critical apparatus shows.
+The result is 61 XML files. They hold the Burmese (VRI) text and 280,717 notes
+with the readings of the other editions (23 December 2026). A shorter version, the
+*new style*, keeps 162,451 notes: the kinds of data a printed critical apparatus shows.
 
 The source texts are included. The notes are made by a program, and they were
 not all checked by hand. Use them as a guide to the editions, not as proof of
@@ -125,10 +125,10 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# dc34906fb548803963ed9a4df5a91e5e1bd7a87db9fe8d103b63ad3e8cf1d330
+# b753f2cfed5d5dd3c15596313c1953ba45b28927ba9dd77f010f692f50a2d78d
 ```
 
-That is the file made on the night of 13 to 14 December 2026 on the development computer. It was not checked
+That is the file made on 23 December 2026 on the development computer. It was not checked
 that a new copy of the project, with the dictionary version above, gives the same file.
 
 `sn1-full` is an older command that needs a separate, larger workspace that is
@@ -213,9 +213,10 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   notes with none lost.
 - The complete test suite was run on 4 December 2026: 438 passed, 5 were skipped, 1
   failed as expected.
-- All 61 files were made again on the night of 13 to 14 December 2026 with the compiled
-  engine, without errors: 298,468 notes. The complete suite was not run on that version; four
-  of its test files were (177 passed, 1 skipped, 1 failed as expected).
+- All 61 files were made again on 23 December 2026 with the compiled engine, without errors:
+  280,717 notes. The test suite was run on them, but for one slow test that had passed hours
+  before: 728 passed, 6 were skipped, 1 failed as expected and 1 failed. That one finds 157
+  places where an edition is said to omit both a lemma and the addition beside it.
 
 ## How much it finds
 
