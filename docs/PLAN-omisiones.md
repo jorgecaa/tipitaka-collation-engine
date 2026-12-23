@@ -1,6 +1,6 @@
 # Plan: detección de omisiones
 
-Estado: fases 0–3 autorizadas (Jorge, 2026-12-22), un commit por fase. Rama: **`auditoria`**; nada pasa a `main` sin
+Estado: fases 0–4 autorizadas (Jorge, 2026-12-22), un commit por fase. Rama: **`auditoria`**; nada pasa a `main` sin
 orden expresa. Origen: auditoría de la detección de omisiones del 22 de diciembre de 2026.
 
 ## Objetivo
@@ -165,6 +165,38 @@ Va después de la fase 2, porque la tabla debe medir el motor corregido.
 **Hecho cuando:** fuera de muestra, la precisión de las omisiones fiables no baja y las lecturas
 con texto conservan su precisión (98,60 % en la tabla del 13 de diciembre). Si ninguna señal
 separa, S8 se cierra con ese resultado y solo se aplica S4.
+
+**Resultado (2026-12-22).** Se rehicieron solo las celdas de omisión, con 48 unidades de todo el canon
+(3.325 omisiones fabricadas), y se evaluaron en otras 34, con otra semilla (936 omisiones).
+
+| Lo que halla la comprobación | Puntaje antes | Puntaje ahora | Válidas fuera de muestra | Ciertas fuera de muestra |
+|---|---|---|---|---|
+| La edición salta el lema | 0,96 | 0,96 | 97,4 % | 99,3 % |
+| La edición lo trae | 0,59 | 0,72 | 82,3 % | 98,4 % |
+| Ni una cosa ni otra | 0,37 | 0,49 | 77,2 % | 91,2 % |
+
+«Válida» es la vara de la tabla. «Cierta» solo pregunta si la edición carece de esas palabras.
+
+- **Entran las mismas omisiones que antes** (760 de 936). El error medio del puntaje baja de 0,075 a
+  0,063.
+- **Las lecturas no cambian**: conservan sus celdas del 13 de diciembre.
+- **S8 se cierra sin dividir la clase.** La longitud del lema y la nota contigua de la misma edición
+  separan, pero ningún grupo con 30 casos sube al umbral. La semejanza del texto vecino sí bajaría un
+  grupo: apartaría 74 omisiones, todas ciertas fuera de muestra.
+- **Que «la edición lo trae» salga casi siempre cierta en lo fabricado no autoriza a publicarla.** En
+  el corpus, el 10 de diciembre, solo 9 de 1.229 eran omisiones.
+- En 40 unidades reales (3.093 notas), las notas que entran son las mismas con las dos tablas.
+- **Límite.** Un registro anterior al 22 de diciembre no guarda lo que halló la comprobación, y se
+  deduce del puntaje, que era 0,59 y ahora es 0,72. Volver a componer la ficha sobre un XML anterior
+  no reconocería esas omisiones; una regeneración completa, sí.
+- Scripts: `calibration --tabla --clase omisión` y `research/precision/measure_omission_score.py`.
+
+**D4, decisión pendiente: la vara de validez.** Desde el 21 de diciembre las notas de varias ediciones
+que comparten palabras se unen, y las omisiones se cortan donde empieza la nota de otra. La vara, de
+octubre, cuenta ambas cosas como error aunque la nota sea cierta: 965 de las 11.172 lecturas de la
+muestra anterior y 312 de las 3.325 omisiones. Rehacer la tabla entera con esa vara apartaría esas
+lecturas. Hay que decidir si la vara acepta las notas unidas; hasta entonces no se rehacen las demás
+clases.
 
 ## Fase 5. Regeneración única (requiere D3)
 

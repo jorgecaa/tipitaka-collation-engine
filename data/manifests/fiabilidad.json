@@ -170,20 +170,80 @@
    335
   ],
   "omisión|silencio|el testigo la salta": [
-   1602,
-   1539
+   2750,
+   2627
   ],
   "omisión|silencio|el testigo la trae": [
-   95,
-   49
+   137,
+   94
   ],
   "omisión|silencio|ni una ni otra": [
-   311,
-   104
+   434,
+   201
   ],
   "omisión|silencio|sin contexto": [
-   5,
-   5
+   4,
+   4
   ]
+ },
+ "rehechas": {
+  "omisión": {
+   "fecha": "2026-12-22",
+   "unidades": [
+    "DN 9",
+    "DN 11",
+    "DN 13",
+    "DN 21",
+    "MN 1",
+    "MN 10",
+    "MN 14",
+    "MN 27",
+    "MN 38",
+    "MN 118",
+    "SN 12.2",
+    "SN 22.59",
+    "SN 35.28",
+    "SN 56.11",
+    "SN 22.1",
+    "SN 46.55",
+    "AN 3.65",
+    "AN 4.27",
+    "AN 5.57",
+    "AN 8.30",
+    "AN 10.60",
+    "AN 7.64",
+    "Vin IV.140",
+    "Vin V.85",
+    "Vin II.120",
+    "Vin VII.22",
+    "Vin VI.36",
+    "Vin II.67",
+    "Vin I.6",
+    "Vin I.16",
+    "Vin II.98",
+    "Vin VII.29",
+    "Ja 524",
+    "Ja 543",
+    "Bv 27",
+    "Mil 6.1.9",
+    "Ps 2.3",
+    "Ud 8.8",
+    "Tha-ap 546",
+    "Nett 13",
+    "Snp 1.4",
+    "Thag 21.1",
+    "Dhs I.1",
+    "Vibh I.10",
+    "Vibh I.14",
+    "Kv I.48",
+    "Kv I.19",
+    "Kv I.35"
+   ],
+   "semillas": [
+    1,
+    2
+   ],
+   "afirmaciones": 3325
+  }
  }
 }

@@ -623,6 +623,35 @@ def test_las_clases_del_aparato_estan_calibradas_en_la_tabla():
     assert c.puntaje('inserts …pe…', 'silencio', 'apoyada') >= c.THRESHOLD
 
 
+def test_rehacer_una_clase_de_la_tabla_no_toca_las_demas(tmp_path, monkeypatch):
+    """docs/PLAN-omisiones.md, phase 4: the omissions were measured again; the readings keep the
+    cells, and every cell the mean, they had."""
+    import json
+    from foureditions.verification import calibration as cal
+    path = tmp_path / 'fiabilidad.json'
+    before = {'media': 0.96, 'suavizado': 20, 'clases': ['lectura', 'omisión'],
+              'celdas': {'lectura|x|y': [50, 49], 'omisión|silencio|vieja': [40, 10]}}
+    path.write_text(json.dumps(before), encoding='utf-8')
+    monkeypatch.setattr(cal, 'TABLE', str(path))
+    row = {'clase': 'omisión', 'forma': 'silencio', 'literal': 'nueva', 'valida': True}
+    rows = [row] * 90 + [{**row, 'valida': False}] * 10 + [{**row, 'clase': 'lectura'}] * 5
+    cal.write_class(rows, 'omisión', ['DN 9'], (1,))
+    after = json.loads(path.read_text(encoding='utf-8'))
+    assert after['celdas'] == {'lectura|x|y': [50, 49], 'omisión|silencio|nueva': [100, 90]}
+    assert after['media'] == 0.96 and after['rehechas']['omisión']['afirmaciones'] == 100
+    with pytest.raises(SystemExit):                       # too few to calibrate: nothing is written
+        cal.write_class(rows[:50], 'omisión', ['DN 9'], (1,))
+    assert json.loads(path.read_text(encoding='utf-8')) == after
+
+
+def test_las_unidades_que_juzgan_la_tabla_no_la_hacen():
+    from foureditions.alignment.collate import ee_out_of_scope
+    from foureditions.verification import calibration as cal
+    fitted = cal.SAMPLE + cal.SAMPLE_OTHER
+    assert not set(cal.HELD_OUT) & set(fitted) and cal.HELD_OUT_SEED not in cal.SEEDS
+    assert not any(ee_out_of_scope(u) for u in fitted + cal.HELD_OUT)
+
+
 def test_una_adicion_sin_confirmar_no_cruza_el_umbral_con_las_confirmadas():
     """2026-12-13: with few fabricated cases of its own, an unconfirmed addition took the score
     of the whole class, where the confirmed ones rule, and 4,040 entered as reliable."""

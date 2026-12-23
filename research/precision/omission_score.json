@@ -1,0 +1,674 @@
+{
+ "held out": {
+  "units": 34,
+  "seed": 3,
+  "errors": [],
+  "n": 936,
+  "valid": 0.9391,
+  "true": 0.9829
+ },
+ "tables": {
+  "in force": {
+   "enter": {
+    "n": 760,
+    "valid": 0.9737,
+    "true": 0.9934
+   },
+   "stay out": {
+    "n": 176,
+    "valid": 0.7898,
+    "true": 0.9375
+   },
+   "mean squared error": 0.0629
+  },
+  "old": {
+   "enter": {
+    "n": 760,
+    "valid": 0.9737,
+    "true": 0.9934
+   },
+   "stay out": {
+    "n": 176,
+    "valid": 0.7898,
+    "true": 0.9375
+   },
+   "mean squared error": 0.075
+  }
+ },
+ "signals": {
+  "check alone": {
+   "el testigo la salta": {
+    "fitted": {
+     "n": 2750,
+     "valid": 0.9553,
+     "true": 0.9964
+    },
+    "held out": {
+     "n": 760,
+     "valid": 0.9737,
+     "true": 0.9934
+    },
+    "score": 0.955
+   },
+   "el testigo la trae": {
+    "fitted": {
+     "n": 137,
+     "valid": 0.6861,
+     "true": 0.8759
+    },
+    "held out": {
+     "n": 62,
+     "valid": 0.8226,
+     "true": 0.9839
+    },
+    "score": 0.721
+   },
+   "ni una ni otra": {
+    "fitted": {
+     "n": 434,
+     "valid": 0.4631,
+     "true": 0.8571
+    },
+    "held out": {
+     "n": 114,
+     "valid": 0.7719,
+     "true": 0.9123
+    },
+    "score": 0.485
+   },
+   "sin contexto": {
+    "fitted": {
+     "n": 4,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 0,
+     "valid": null,
+     "true": null
+    },
+    "score": "too few"
+   }
+  },
+  "words of the lemma": {
+   "el testigo la salta | 1": {
+    "fitted": {
+     "n": 697,
+     "valid": 0.957,
+     "true": 0.9943
+    },
+    "held out": {
+     "n": 199,
+     "valid": 0.9749,
+     "true": 0.9749
+    },
+    "score": 0.957
+   },
+   "el testigo la salta | 2-3": {
+    "fitted": {
+     "n": 1344,
+     "valid": 0.9568,
+     "true": 0.9963
+    },
+    "held out": {
+     "n": 383,
+     "valid": 0.9634,
+     "true": 1.0
+    },
+    "score": 0.957
+   },
+   "el testigo la salta | 4+": {
+    "fitted": {
+     "n": 709,
+     "valid": 0.9506,
+     "true": 0.9986
+    },
+    "held out": {
+     "n": 178,
+     "valid": 0.9944,
+     "true": 1.0
+    },
+    "score": 0.951
+   },
+   "el testigo la trae | 1": {
+    "fitted": {
+     "n": 57,
+     "valid": 0.5789,
+     "true": 0.7544
+    },
+    "held out": {
+     "n": 17,
+     "valid": 0.6471,
+     "true": 0.9412
+    },
+    "score": 0.678
+   },
+   "el testigo la trae | 2-3": {
+    "fitted": {
+     "n": 63,
+     "valid": 0.7302,
+     "true": 0.9524
+    },
+    "held out": {
+     "n": 31,
+     "valid": 0.9355,
+     "true": 1.0
+    },
+    "score": 0.786
+   },
+   "el testigo la trae | 4+": {
+    "fitted": {
+     "n": 17,
+     "valid": 0.8824,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 14,
+     "valid": 0.7857,
+     "true": 1.0
+    },
+    "score": "too few"
+   },
+   "ni una ni otra | 1": {
+    "fitted": {
+     "n": 194,
+     "valid": 0.3093,
+     "true": 0.7784
+    },
+    "held out": {
+     "n": 34,
+     "valid": 0.5588,
+     "true": 0.7941
+    },
+    "score": 0.37
+   },
+   "ni una ni otra | 2-3": {
+    "fitted": {
+     "n": 181,
+     "valid": 0.4917,
+     "true": 0.9171
+    },
+    "held out": {
+     "n": 64,
+     "valid": 0.8281,
+     "true": 0.9531
+    },
+    "score": 0.538
+   },
+   "ni una ni otra | 4+": {
+    "fitted": {
+     "n": 59,
+     "valid": 0.8814,
+     "true": 0.9322
+    },
+    "held out": {
+     "n": 16,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "score": 0.901
+   },
+   "sin contexto | 1": {
+    "fitted": {
+     "n": 3,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 0,
+     "valid": null,
+     "true": null
+    },
+    "score": "too few"
+   },
+   "sin contexto | 2-3": {
+    "fitted": {
+     "n": 1,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 0,
+     "valid": null,
+     "true": null
+    },
+    "score": "too few"
+   }
+  },
+  "note of the same witness beside it": {
+   "el testigo la salta | lectura": {
+    "fitted": {
+     "n": 310,
+     "valid": 0.9839,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 77,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "score": 0.982
+   },
+   "el testigo la salta | lectura+silencio": {
+    "fitted": {
+     "n": 3,
+     "valid": 0.3333,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 1,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "score": "too few"
+   },
+   "el testigo la salta | none": {
+    "fitted": {
+     "n": 2412,
+     "valid": 0.961,
+     "true": 0.9967
+    },
+    "held out": {
+     "n": 678,
+     "valid": 0.9749,
+     "true": 0.9926
+    },
+    "score": 0.961
+   },
+   "el testigo la salta | silencio": {
+    "fitted": {
+     "n": 25,
+     "valid": 0.12,
+     "true": 0.92
+    },
+    "held out": {
+     "n": 4,
+     "valid": 0.25,
+     "true": 1.0
+    },
+    "score": "too few"
+   },
+   "el testigo la trae | lectura": {
+    "fitted": {
+     "n": 25,
+     "valid": 0.84,
+     "true": 0.96
+    },
+    "held out": {
+     "n": 12,
+     "valid": 0.9167,
+     "true": 1.0
+    },
+    "score": "too few"
+   },
+   "el testigo la trae | lectura+silencio": {
+    "fitted": {
+     "n": 2,
+     "valid": 0.0,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 0,
+     "valid": null,
+     "true": null
+    },
+    "score": "too few"
+   },
+   "el testigo la trae | none": {
+    "fitted": {
+     "n": 76,
+     "valid": 0.8421,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 42,
+     "valid": 0.8571,
+     "true": 0.9762
+    },
+    "score": 0.867
+   },
+   "el testigo la trae | silencio": {
+    "fitted": {
+     "n": 34,
+     "valid": 0.2647,
+     "true": 0.5294
+    },
+    "held out": {
+     "n": 8,
+     "valid": 0.5,
+     "true": 1.0
+    },
+    "score": 0.522
+   },
+   "ni una ni otra | lectura": {
+    "fitted": {
+     "n": 28,
+     "valid": 0.7143,
+     "true": 0.8571
+    },
+    "held out": {
+     "n": 8,
+     "valid": 0.875,
+     "true": 1.0
+    },
+    "score": "too few"
+   },
+   "ni una ni otra | lectura+silencio": {
+    "fitted": {
+     "n": 13,
+     "valid": 0.4615,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 6,
+     "valid": 0.0,
+     "true": 0.8333
+    },
+    "score": "too few"
+   },
+   "ni una ni otra | none": {
+    "fitted": {
+     "n": 243,
+     "valid": 0.5967,
+     "true": 0.9506
+    },
+    "held out": {
+     "n": 68,
+     "valid": 0.8824,
+     "true": 0.9706
+    },
+    "score": 0.624
+   },
+   "ni una ni otra | silencio": {
+    "fitted": {
+     "n": 150,
+     "valid": 0.2,
+     "true": 0.6933
+    },
+    "held out": {
+     "n": 32,
+     "valid": 0.6562,
+     "true": 0.7812
+    },
+    "score": 0.289
+   },
+   "sin contexto | none": {
+    "fitted": {
+     "n": 4,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 0,
+     "valid": null,
+     "true": null
+    },
+    "score": "too few"
+   }
+  },
+  "neighbours like the base": {
+   "el testigo la salta | < 0.80": {
+    "fitted": {
+     "n": 141,
+     "valid": 0.9433,
+     "true": 0.9787
+    },
+    "held out": {
+     "n": 47,
+     "valid": 0.9787,
+     "true": 1.0
+    },
+    "score": 0.945
+   },
+   "el testigo la salta | >= 0.80": {
+    "fitted": {
+     "n": 292,
+     "valid": 0.8493,
+     "true": 0.9863
+    },
+    "held out": {
+     "n": 74,
+     "valid": 0.9459,
+     "true": 1.0
+    },
+    "score": 0.856
+   },
+   "el testigo la salta | >= 0.95": {
+    "fitted": {
+     "n": 2317,
+     "valid": 0.9694,
+     "true": 0.9987
+    },
+    "held out": {
+     "n": 639,
+     "valid": 0.9765,
+     "true": 0.9922
+    },
+    "score": 0.969
+   },
+   "el testigo la trae | < 0.80": {
+    "fitted": {
+     "n": 36,
+     "valid": 0.6667,
+     "true": 0.9167
+    },
+    "held out": {
+     "n": 9,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "score": 0.771
+   },
+   "el testigo la trae | >= 0.80": {
+    "fitted": {
+     "n": 26,
+     "valid": 0.5385,
+     "true": 0.7692
+    },
+    "held out": {
+     "n": 15,
+     "valid": 0.9333,
+     "true": 1.0
+    },
+    "score": "too few"
+   },
+   "el testigo la trae | >= 0.95": {
+    "fitted": {
+     "n": 75,
+     "valid": 0.7467,
+     "true": 0.8933
+    },
+    "held out": {
+     "n": 38,
+     "valid": 0.7368,
+     "true": 0.9737
+    },
+    "score": 0.792
+   },
+   "ni una ni otra | < 0.80": {
+    "fitted": {
+     "n": 319,
+     "valid": 0.5266,
+     "true": 0.8527
+    },
+    "held out": {
+     "n": 86,
+     "valid": 0.8023,
+     "true": 0.907
+    },
+    "score": 0.552
+   },
+   "ni una ni otra | >= 0.80": {
+    "fitted": {
+     "n": 108,
+     "valid": 0.2778,
+     "true": 0.8611
+    },
+    "held out": {
+     "n": 25,
+     "valid": 0.64,
+     "true": 0.92
+    },
+    "score": 0.384
+   },
+   "ni una ni otra | >= 0.95": {
+    "fitted": {
+     "n": 7,
+     "valid": 0.4286,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 3,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "score": "too few"
+   },
+   "sin contexto | no context": {
+    "fitted": {
+     "n": 4,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 0,
+     "valid": null,
+     "true": null
+    },
+    "score": "too few"
+   }
+  },
+  "times the context appears": {
+   "el testigo la salta | 1": {
+    "fitted": {
+     "n": 1706,
+     "valid": 0.9472,
+     "true": 0.9953
+    },
+    "held out": {
+     "n": 391,
+     "valid": 0.9642,
+     "true": 0.9949
+    },
+    "score": 0.947
+   },
+   "el testigo la salta | 2": {
+    "fitted": {
+     "n": 396,
+     "valid": 0.9495,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 175,
+     "valid": 0.9829,
+     "true": 0.9829
+    },
+    "score": 0.95
+   },
+   "el testigo la salta | 3+": {
+    "fitted": {
+     "n": 648,
+     "valid": 0.9799,
+     "true": 0.9969
+    },
+    "held out": {
+     "n": 194,
+     "valid": 0.9845,
+     "true": 1.0
+    },
+    "score": 0.979
+   },
+   "el testigo la trae | 1": {
+    "fitted": {
+     "n": 19,
+     "valid": 0.5263,
+     "true": 0.5789
+    },
+    "held out": {
+     "n": 5,
+     "valid": 0.8,
+     "true": 1.0
+    },
+    "score": "too few"
+   },
+   "el testigo la trae | 2": {
+    "fitted": {
+     "n": 30,
+     "valid": 0.7,
+     "true": 0.8667
+    },
+    "held out": {
+     "n": 6,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "score": 0.804
+   },
+   "el testigo la trae | 3+": {
+    "fitted": {
+     "n": 88,
+     "valid": 0.7159,
+     "true": 0.9432
+    },
+    "held out": {
+     "n": 51,
+     "valid": 0.8039,
+     "true": 0.9804
+    },
+    "score": 0.761
+   },
+   "ni una ni otra | 1": {
+    "fitted": {
+     "n": 283,
+     "valid": 0.4452,
+     "true": 0.8587
+    },
+    "held out": {
+     "n": 61,
+     "valid": 0.8033,
+     "true": 0.918
+    },
+    "score": 0.479
+   },
+   "ni una ni otra | 2": {
+    "fitted": {
+     "n": 82,
+     "valid": 0.4878,
+     "true": 0.8049
+    },
+    "held out": {
+     "n": 21,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "score": 0.58
+   },
+   "ni una ni otra | 3+": {
+    "fitted": {
+     "n": 69,
+     "valid": 0.5072,
+     "true": 0.913
+    },
+    "held out": {
+     "n": 32,
+     "valid": 0.5625,
+     "true": 0.8438
+    },
+    "score": 0.609
+   },
+   "sin contexto | 1": {
+    "fitted": {
+     "n": 4,
+     "valid": 1.0,
+     "true": 1.0
+    },
+    "held out": {
+     "n": 0,
+     "valid": null,
+     "true": null
+    },
+    "score": "too few"
+   }
+  }
+ }
+}

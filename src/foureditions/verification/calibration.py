@@ -36,6 +36,7 @@ And of each clause the signals the real flow would have are computed:
     python3 medir_fiabilidad.py                 # the sample of the four nikāyas
     python3 medir_fiabilidad.py "MN 10" "SN 56.11" --semillas 1,2
     python3 medir_fiabilidad.py --tabla         # and freezes the measure in fiabilidad.json
+    python3 medir_fiabilidad.py --tabla --clase omisión   # only that class; the rest of the table stays
 
 Writes `informes/fiabilidad.jsonl` (one line per clause, with its truth and
 its signals) and prints the tables.
@@ -72,6 +73,22 @@ SAMPLE = ('DN 9', 'DN 11', 'DN 13', 'DN 21',
            'MN 1', 'MN 10', 'MN 14', 'MN 27', 'MN 38', 'MN 118',
            'SN 12.2', 'SN 22.59', 'SN 35.28', 'SN 56.11', 'SN 22.1', 'SN 46.55',
            'AN 3.65', 'AN 4.27', 'AN 5.57', 'AN 8.30', 'AN 10.60', 'AN 7.64')
+#: …and of the rest of the canon (2026-12-22, docs/PLAN-omisiones.md, phase 4): Vinaya, Khuddaka and
+#: Abhidhamma, drawn at random by book, 200 to 3,500 words. Without the books where Eᵉ is out of
+#: scope (docs/rules.md §3).
+SAMPLE_OTHER = ('Vin IV.140', 'Vin V.85', 'Vin II.120', 'Vin VII.22', 'Vin VI.36', 'Vin II.67',
+                'Vin I.6', 'Vin I.16', 'Vin II.98', 'Vin VII.29',
+                'Ja 524', 'Ja 543', 'Bv 27', 'Mil 6.1.9', 'Ps 2.3', 'Ud 8.8', 'Tha-ap 546',
+                'Nett 13', 'Snp 1.4', 'Thag 21.1',
+                'Dhs I.1', 'Vibh I.10', 'Vibh I.14', 'Kv I.48', 'Kv I.19', 'Kv I.35')
+#: Units the table is never made with: it is judged on them, with a seed of its own.
+HELD_OUT = ('DN 26', 'DN 27', 'DN 8', 'MN 151', 'MN 75', 'MN 70', 'MN 146', 'MN 137',
+            'SN 55.21', 'SN 35.26', 'SN 12.65', 'SN 24.8', 'SN 3.21', 'SN 35.241',
+            'AN 10.23', 'AN 2.1', 'AN 10.21', 'AN 10.8', 'AN 5.45', 'AN 7.53',
+            'Vin IV.73', 'Vin II.16', 'Vin V.33', 'Vin V.126', 'Vin VIII.5',
+            'Ja 529', 'Bv 25', 'Mil 5.3.2', 'Tha-ap 37', 'Ud 4.5',
+            'Dhs I.8', 'Vibh I.11', 'Kv I.77', 'Kv I.125')
+HELD_OUT_SEED = 3
 SEEDS = (1, 2)
 #: With the alterations of PLAN-collate-norma (additions, `in full`, the pattern
 #: of DN 4): without them the measure never fabricates a reading with one word
@@ -273,6 +290,14 @@ def unit(args) -> list:
         chain = {sig: ''.join(w) for sig, w in tl.items()}
         anchored = {sig: collated.moorings(bl, w) for sig, w in tl.items()}
 
+        # where each witness has a note: the first and the last word of each, for `vecina`
+        edges = collections.defaultdict(dict)
+        for v in s.printed_items:
+            for sig, l in v.readings.items():
+                k = 'lectura' if l else 'silencio'
+                edges[sig][('acaba', v.position)] = k
+                edges[sig][('empieza', v.position - len(v.base.split()) + 1)] = k
+
         out = []
         for note, v in zip(notes, s.printed_items):
             length = len(v.base.split())
@@ -314,6 +339,10 @@ def unit(args) -> list:
                                     chain[sig], collated.zone_of(
                                         a, v.position, anchored[sig]))),
                     'palabra_entera': word, 'repite': repeat,
+                    # another note of the same witness on the word just before or after
+                    'vecina': '+'.join(sorted({x for x in (
+                        edges[sig].get(('acaba', a)), edges[sig].get(('empieza', v.position + 1)))
+                        if x})),
                     'calor': heat,
                     'direccion': (_rep.address_signal(
                         bw, v.position, length, sig, (v.address or {}).get(sig))
@@ -353,6 +382,30 @@ def _cell(f: dict) -> tuple:
 SMOOTHED = 20      # cases «of the mean» added to each cell
 CALIBRATED = 100     # with fewer fabricated claims, a class is not calibrated
 TABLE = project_path('fiabilidad.json')
+
+
+def write_class(rows: list, kind: str, uds: list, seeds: tuple) -> dict:
+    """Makes again the cells of one class and leaves the others, and the mean every cell is
+    smoothed toward, as they were (2026-12-22, docs/PLAN-omisiones.md, phase 4). `rehechas` keeps
+    what each class made apart was measured on."""
+    import datetime
+    with open(TABLE, encoding='utf-8') as fh:
+        table = json.load(fh)
+    rows = [f for f in rows if f['clase'] == kind]
+    if len(rows) < CALIBRATED:
+        raise SystemExit(f'{kind}: {len(rows)} afirmaciones, menos de {CALIBRATED}: la tabla no se toca')
+    cells = {k: v for k, v in table['celdas'].items() if k.split('|')[0] != kind}
+    for f in rows:
+        n, si = cells.get('|'.join(_cell(f)), (0, 0))
+        cells['|'.join(_cell(f))] = [n + 1, si + f[BAR]]
+    table['celdas'] = dict(sorted(cells.items()))
+    table['clases'] = sorted({*table['clases'], kind})
+    table.setdefault('rehechas', {})[kind] = {
+        'fecha': datetime.date.today().isoformat(), 'unidades': list(uds), 'semillas': list(seeds),
+        'afirmaciones': len(rows)}
+    with open(TABLE, 'w', encoding='utf-8') as fh:
+        json.dump(table, fh, ensure_ascii=False, indent=1)
+    return table
 
 
 def write_table(rows: list, uds: list, seeds: tuple) -> dict:
@@ -430,23 +483,33 @@ def main(argv: list) -> int:
         k = argv.index('--semillas')
         seeds = tuple(int(x) for x in argv[k + 1].split(','))
         argv = argv[:k] + argv[k + 2:]
-    uds = [a for a in argv if not a.startswith('-')] or list(SAMPLE)
+    kind, output = None, OUTPUT
+    if '--clase' in argv:
+        # its claims in a file of their own: `OUTPUT` is what the other classes were made with
+        k = argv.index('--clase')
+        kind = argv[k + 1]
+        argv = argv[:k] + argv[k + 2:]
+        output = OUTPUT[:-len('.jsonl')] + '-' + kind.split()[0] + '.jsonl'
+    uds = [a for a in argv if not a.startswith('-')] or list(SAMPLE + SAMPLE_OTHER)
     jobs = [(u, s) for u in uds for s in seeds]
     rows, errors = [], []
     with multiprocessing.Pool(max(1, (os.cpu_count() or 2) - 1)) as p:
         for r in p.imap_unordered(unit, jobs):
             for f in r:
                 (errors if 'error' in f else rows).append(f)
-    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
-    with open(OUTPUT, 'w', encoding='utf-8') as fh:
+    if kind:
+        rows = [f for f in rows if f['clase'] == kind]
+    rows.sort(key=lambda f: (f['unidad'], f['semilla']))      # the pool returns them in any order
+    os.makedirs(os.path.dirname(output), exist_ok=True)
+    with open(output, 'w', encoding='utf-8') as fh:
         for f in rows:
             fh.write(json.dumps(f, ensure_ascii=False) + '\n')
     for e in errors:
         print('ERROR', e)
     print(f'{len(rows)} cláusulas de {len(jobs) - len(errors)} libros '
-          f'fabricados ({len(uds)} unidades × semillas {seeds}) → {OUTPUT}')
+          f'fabricados ({len(uds)} unidades × semillas {seeds}) → {output}')
     if con_tabla:
-        t = write_table(rows, uds, seeds)
+        t = write_class(rows, kind, uds, seeds) if kind else write_table(rows, uds, seeds)
         print(f'{TABLE}: {len(t["celdas"])} celdas, clases calibradas: '
               f'{", ".join(t["clases"])}')
     fieles = sum(f['verdad'] for f in rows)
