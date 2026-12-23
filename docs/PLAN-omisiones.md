@@ -73,7 +73,7 @@ Todo en `alignment/collate.py`. Cada cambio lleva su interruptor, su prueba y su
 | Paso | Cambio | Prueba |
 |---|---|---|
 | 2a (S1) | `_join_apart`: el resto de una lectura larga deja de afirmarse como omisión. El registro ya dice «otro texto»; la tarjeta lo dirá así | Vin II.133: Eᵉ no «omite» «na», «pādukāruḷhassa» ni «agilānassa dhammo…» |
-| 2b (S3) | `_coherence`, regla b: exigir `w.position == v.position + 1` | «vā ca» no borra una omisión de «ca» 50 palabras después; SN 4.8 sigue igual |
+| 2b (S3) | `_coherence`, regla b: exigir `w.position == v.position + 1` (al final, hasta dos palabras: ver el resultado) | «vā ca» no borra una omisión de «ca» 50 palabras después; SN 4.8 sigue igual |
 | 2c (S2) | Una sola regla para mezclas de omisión y abreviación, la de `hushed`, también en `_join_apart` | Un silencio mixto da el mismo código en la nota y en el registro |
 | 2d (S2) | Control final: si la nota dice «omite» y el registro «otro texto», no se afirma la omisión y se cuenta en el informe | Ninguna contradicción en la muestra |
 | 2e (S7) | Aviso en el informe: finales no alcanzados de cinco palabras o más, por edición. No crea notas | SN 45.140, Eᵉ: 41 palabras |
@@ -87,6 +87,34 @@ Todo en `alignment/collate.py`. Cada cambio lleva su interruptor, su prueba y su
 
 **Riesgo de 2c:** las abreviaciones puntúan 0,99 y casi siempre cruzan el umbral. Si la medición
 muestra ausencias falsas nuevas, los silencios mixtos se separan en dos notas.
+
+**Resultado (2026-12-22).** `measure_omissions --compare before after`, sobre la muestra fija de la
+fase 0 (no la de la auditoría):
+
+| | Antes | Después |
+|---|---|---|
+| Omisiones | 1.779 | 1.424 |
+| Abreviaciones | 1.788 | 1.787 |
+| Silencios que el registro interno contradice | 359 | 0 |
+| Lecturas con texto | 14.269 | 14.266 |
+| Omisiones verdaderas halladas, verdad fabricada | 936 de 966 | 936 de 966 |
+| Omisiones inventadas, verdad fabricada | 11 | 11 |
+
+- 2a resuelve 354 de las 359 contradicciones. De las otras 5, tres eran silencios fijados a mano y
+  dos abreviaciones: la nota era la correcta y ahora el registro dice lo mismo. Con los cuatro
+  interruptores en su valor antiguo, el resultado es el de partida.
+- **Añadido al plan: las notas fijadas a mano.** Catorce unidades tienen lecturas puestas a mano
+  (`NOTE_EXCEPTIONS`), que necesitan una nota de esa edición en su sitio. La primera versión de 2a
+  quitó ese apoyo en AN 9.26, y 2d retiró tres silencios puestos a mano en SN 55.19. Lo detectó
+  `test_bounds_settle`. Esas ediciones conservan en esas unidades la disposición anterior, y 2d
+  retira allí las omisiones contradichas que no se pusieron a mano (23 en cinco unidades).
+- **Cambio sobre el plan, 2b.** Se admite también una palabra en medio (`ABSORBED_REACH = 2`). La
+  palabra contigua del plan creaba una omisión falsa en DN 27: Bᵉ «kho te vāseṭṭha», Sᵉ y Kᵉ «kho
+  vāseṭṭhā te».
+- **2c no actúa en la muestra**: ningún silencio mixto. Lo cubre su prueba.
+- Lecturas con texto que desaparecen, las tres del mismo tipo: el lema sin las palabras que la
+  omisión falsa quitaba, sin palabra propia de la edición. Son Dhs I.5 Sᵉ (posición 102) y MN 134 Kᵉ
+  (474 y 535).
 
 ## Fase 3. Veredictos de página (S6)
 

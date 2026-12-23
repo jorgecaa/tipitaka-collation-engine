@@ -52,7 +52,7 @@ def real(uid: str) -> tuple:
     try:
         txt = co.texts(U, i, report, sheets=sheets)
         vs = co._with_concord(co.variantes(txt, report, sheets, agree=agree, quiet=quiet,
-                                           collated=collated), agree, quiet, collated)
+                                           collated=collated), agree, quiet, collated, report)
         if U[i].get('book') == 'Ja' and co.JA_GATE in report:
             vs = co._without_pts_in_prose(U, i, txt, vs, report)
     except Exception as e:
@@ -95,7 +95,12 @@ def fabricated(job: tuple) -> tuple:
     return count, missed
 
 
-def run(name: str, processes: int) -> dict:
+def run(name: str, processes: int, switches: list = ()) -> dict:
+    co = _collate()
+    for x in switches:
+        key, value = x.split('=')
+        assert hasattr(co, key), key
+        setattr(co, key, value == 'True')           # before the fork: every process has it
     t0, uids = time.time(), units()
     rows, errors, total, made, missed = [], [], collections.Counter(), collections.Counter(), []
     with multiprocessing.get_context('fork').Pool(processes) as pool:
@@ -139,11 +144,13 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--out')
     ap.add_argument('--procesos', type=int, default=min(3, os.cpu_count() or 1))
+    ap.add_argument('--switch', action='append', default=[], metavar='NAME=True|False',
+                    help='a switch of `collate` for this measurement only')
     ap.add_argument('--compare', nargs=2)
     a = ap.parse_args()
     if a.compare:
         compare(*a.compare)
     elif a.out:
-        run(a.out, a.procesos)
+        run(a.out, a.procesos, a.switch)
     else:
         ap.error('--out or --compare')

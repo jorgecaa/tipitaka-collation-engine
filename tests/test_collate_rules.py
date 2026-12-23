@@ -294,8 +294,7 @@ def test_two_witnesses_in_full_on_one_lemma_make_one_note():
 def test_a_long_foreign_reading_does_not_swallow_the_other_notes():
     base = ' '.join(f'w{k}' for k in range(1, 21))
     assert _apart({'Ee': [(1, 20, 'x y z')], 'Ce': [(9, 9, 'C')]}, base) == [
-        (8, ' '.join(base.split()[:8]), {'Ee': 'x y z'}), (9, 'w9', {'Ee': '', 'Ce': 'C'}),
-        (20, ' '.join(base.split()[9:]), {'Ee': ''})]
+        (8, ' '.join(base.split()[:8]), {'Ee': 'x y z'}), (9, 'w9', {'Ce': 'C'})]
 
 
 def test_a_word_printed_further_on_is_a_reordering():
@@ -361,3 +360,68 @@ def test_a_range_row_does_not_hide_the_next_title(unit, end):
     units = c._units()
     text = ' '.join(x.text for x in c._vri_span(units, c.locate(units, unit)))
     assert text.split()[-1] == end
+
+
+# ── docs/PLAN-omisiones.md, phase 2 (2026-12-22)
+def test_the_rest_of_a_long_reading_is_not_told_as_an_omission():
+    """Vin II.133: Eᵉ, set beside the rule before, was said to omit words it prints."""
+    from foureditions.alignment import collate as c
+    units = c._units()
+    _, vs, _, report = c.aparato(units, c.locate(units, 'Vin II.133'))
+    omitted = [v.base for v in vs if v.readings.get('Ee') == '' and v.silent('Ee') == 'om.']
+    assert not [b for b in omitted if b in ('na', 'pādukāruḷhassa') or b.startswith('agilānassa dhammo')]
+    assert report['lectura larga sobre notas de otros, a su principio']
+
+
+def test_the_absorbed_word_must_be_beside_the_reading():
+    away = _coherence((10, 'vā', {'Ee': 'vā ca'}), (60, 'ca', {'Ee': ''}))
+    assert away == ([('vā', {'Ee': 'vā ca'}), ('ca', {'Ee': ''})], {})
+    beside, report = _coherence((10, 'vā', {'Ee': 'vā ca'}), (11, 'ca', {'Ee': ''}))
+    assert beside == [('vā', {}), ('ca', {})] and report['coherencia: lectura repartida'] == 1
+    # DN 27, Sᵉ and Kᵉ: `kho vāseṭṭhā te` for `kho te vāseṭṭha`
+    moved, _ = _coherence((10, 'kho', {'Se': 'kho vāseṭṭhā'}), (12, 'vāseṭṭha', {'Se': ''}))
+    assert moved == [('kho', {}), ('vāseṭṭha', {'Se': 'vāseṭṭhā'})]
+
+
+def test_a_silence_partly_abbreviated_is_said_alike_in_the_note_and_in_the_map():
+    from foureditions.alignment import collate as c
+    parts = {'Ee': [c.Variant(2, 'w2', {'Ee': ''}, {}, ('Ee',)), c.Variant(3, 'w3', {'Ee': ''}, {})],
+             'Se': [c.Variant(3, 'w2 w3', {'Se': 'x y'}, {})]}
+    quiet = {2: {'Ee': 'abbr.', 'Se': 'otro'}, 3: {'Ee': 'om.', 'Se': 'otro'}}
+    v, = c._with_concord(c._join_apart(parts, 'w1 w2 w3 w4'.split(), {}), {}, quiet, ['Ee', 'Se'])
+    assert (v.base, v.readings) == ('w2 w3', {'Ee': '', 'Se': 'x y'})
+    assert v.silent('Ee') == v.quiet['Ee'] == 'abbr.'
+
+
+def test_no_omission_is_told_where_the_map_has_text_of_the_witness():
+    from foureditions.alignment import collate as c
+    report = {}
+    vs = [c.Variant(1, 'w1', {'Ee': '', 'Se': ''}, {}), c.Variant(2, 'w2', {'Ee': ''}, {}),
+          c.Variant(3, 'w3', {'Ee': ''}, {}, ('Ee',))]
+    quiet = {1: {'Ee': 'otro', 'Se': 'om.'}, 2: {'Ee': 'otro'}, 3: {'Ee': 'otro'}}
+    out = c._with_concord(vs, {}, quiet, ['Ee', 'Se'], report)
+    assert [(v.base, v.readings, v.quiet['Ee']) for v in out] == \
+        [('w1', {'Se': ''}, 'otro'), ('w3', {'Ee': ''}, 'abbr.')]
+    assert report == {'omisión contra el mapa, sin afirmar': {'Ee': 2}}
+
+
+@pytest.mark.parametrize('uid, sig, at', [
+    ('SN 55.19', 'Ee', {24: '', 45: '', 84: ''}),
+    ('AN 9.26', 'Ce', {31: 'cittaṃ paricitaṃ', 47: 'atha kho', 67: 'cittaṃ paricitaṃ'})])
+def test_what_was_set_by_hand_reaches_the_note(uid, sig, at):
+    """The rest of a long reading carried these hand readings, and the control against the map took
+    the silences away after they were set."""
+    from foureditions.alignment import collate as c
+    units = c._units()
+    _, vs, _, _ = c.aparato(units, c.locate(units, uid))
+    said = {v.position: v.readings[sig] for v in vs if sig in v.readings}
+    assert {k: said.get(k) for k in at} == at
+
+
+def test_the_report_names_an_end_the_witness_does_not_reach():
+    from foureditions.alignment import collate as c
+    tail = ' idamavoca bhagavā attamanā te bhikkhū bhagavato bhāsitaṃ abhinandunti'
+    for lost, told in ((tail, {'Se': 8}), (' '.join(tail.split()[-2:]), None)):
+        base, report = BEFORE + 'khemo maggo' + AFTER + ' ' + lost.strip(), {}
+        vs = c.variantes({'vri': base, 'se': BEFORE + 'khemo maggo' + AFTER}, report)
+        assert not vs and report.get('final sin alcanzar') == told

@@ -2083,6 +2083,19 @@ def _note_exceptions(out: list, base_words: list, unit, report: dict) -> list:
     return out
 
 
+def _silences_by_hand(out: list, unit, quiet: dict) -> None:
+    """In the per-word map, the silences `NOTE_EXCEPTIONS` puts in this unit: what was read on the
+    page goes before what the alignment put there (`OMISSION_NEEDS_MAP`)."""
+    for (u, sig), spans in NOTE_EXCEPTIONS.items():
+        if u != unit:
+            continue
+        for a, b, _, _, *rest in spans:
+            for v in out if rest[1:] == [''] else ():
+                if a <= v.position <= b and v.readings.get(sig) == '':
+                    for p in range(v.position - len(v.base.split()) + 1, v.position + 1):
+                        quiet.setdefault(p, {})[sig] = 'om.'
+
+
 def _window_exception(t, sheets, e: str, report: dict):
     """`t` cut to the words between the unit's exception borders, or None."""
     bounds = WINDOW_EXCEPTIONS.get(((sheets or {}).get(UNIT_ID), e))
@@ -5637,7 +5650,19 @@ def _other_text(t: str, positions: range) -> str:
     return ' '.join(texts) if covered == set(positions) else ''
 
 
-def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=()) -> list:
+def _ends_not_reached(quiet: dict, words: int, witnesses, report: dict) -> None:
+    """`END_NOT_REACHED`: in `report`, the words at the end of the unit that lie beyond the text of
+    each witness."""
+    for t in witnesses:
+        n = 0
+        while n < words and (quiet.get(words - n) or {}).get(t) == BEYOND:
+            n += 1
+        if n >= END_NOT_REACHED:
+            report.setdefault('final sin alcanzar', {})[t] = n
+
+
+def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=(),
+                  report: dict = None) -> list:
     """`Variant.concord` from the per-word map of identical witnesses: those
     identical on EVERY word of the lemma, less those with a reading. And, given the
     per-word map of what the others have (`quiet`, `_hush`) and the sigla of the witnesses
@@ -5647,7 +5672,11 @@ def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=()) -> li
     composition and the filter may take its reading or its omission away from the entry,
     and of what remains the note must be able to tell (`callan` in the acta says it of
     those without a reading; PLAN-ediciones-sin-decir.md). Until 2026-11-26 a witness
-    with a reading had no code, and when it lost it afterwards it left no trace."""
+    with a reading had no code, and when it lost it afterwards it left no trace.
+
+    The silences of the note and the codes agree (`OMISSION_NEEDS_MAP`): an abbreviation decided
+    after the map was written (`FEER_EXPANSION`, `_feer_silences`) is `'abbr.'` here too, and an
+    omission where the map has text of the witness's own is not told; `report` counts them."""
     out = []
     for v in vs:
         n = max(1, len(v.base.split()))
@@ -5656,7 +5685,7 @@ def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=()) -> li
         c = set(sets[0]).intersection(*sets[1:]) - set(v.readings)
         last = agree.get(v.position) or {}
         pages = {t: last[t] for t in c if isinstance(last, dict) and last.get(t)}
-        callan = {}
+        callan, emptied = {}, False
         if quiet is not None:
             for t in witnesses:
                 if t in c:
@@ -5664,7 +5693,19 @@ def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=()) -> li
                 code = hushed([(quiet.get(p) or {}).get(t)
                                or (SAME if t in (agree.get(p) or {}) else BEYOND)
                                for p in positions])
+                if OMISSION_NEEDS_MAP and v.readings.get(t) == '':
+                    if v.silent(t) == 'abbr.':
+                        code = 'abbr.'
+                    elif code == OTHER:
+                        v = dataclasses.replace(
+                            v, readings={s: x for s, x in v.readings.items() if s != t})
+                        emptied = not v.readings
+                        if report is not None:
+                            d = report.setdefault('omisión contra el mapa, sin afirmar', {})
+                            d[t] = d.get(t, 0) + 1
                 callan[t] = code
+        if emptied:                      # nothing else was said there
+            continue
         other = {t: x for t in callan if callan[t] == OTHER
                  for x in [_other_text(t, positions)] if x}
         if c or callan:
@@ -5754,9 +5795,29 @@ def _trim_apart(v, t: str, agree: dict, quiet: dict):
 #: note, and the witness is silent on the rest (Vin VI.10: the Eᵉ text of another passage over
 #: 169 words made one note of them all). It is how the common table laid such text out.
 LONG_LEMMA = 10
+#: **…and nothing is said of the rest** (2026-12-22, docs/PLAN-omisiones.md, 2a). The witness has text
+#: of its own over the whole lemma —the per-word map says `OTHER`—, so its silence on the words after
+#: the first is not an omission: it was the layout of one reading over several notes. Vin II.133, Eᵉ,
+#: was said to omit «na», «pādukāruḷhassa» and «agilānassa dhammo desetabbo…», which it prints. The
+#: card names the edition in the notes of the others there (`quiet`). `True`: silences, as before.
+#: A witness with notes set by hand in the unit (`NOTE_EXCEPTIONS`) keeps them: each hand reading was
+#: written on the note that stood there, and without it has nowhere to go (AN 9.26, Cᵉ).
+LONG_REST_SILENT = False
+#: **One silence made of an omission and an abbreviation is an abbreviation** (2026-12-22, 2c), as
+#: `hushed` says of the same words: not a clean omission. `False`: an omission, as before.
+MIXED_SILENCE_ABBR = True
+#: **No omission against the per-word map** (2026-12-22, 2d): where `Variant.quiet` says the witness
+#: has text of its own on the lemma, the note does not say it omits it. What is left of these after
+#: 2a and 2c is counted in the report. A silence set by hand is one in the map too
+#: (`_silences_by_hand`), and stays. `False`: both are told, as before.
+OMISSION_NEEDS_MAP = True
+#: **The end of the unit a witness does not reach** (2026-12-22, 2e): words from which the report
+#: names it (`final sin alcanzar`, siglum → words). No note is made of it: the text read of the
+#: witness ends before, and whether it omits them is not known.
+END_NOT_REACHED = 5
 
 
-def _join_apart(parts: dict, base_words: list, report: dict) -> list:
+def _join_apart(parts: dict, base_words: list, report: dict, by_hand=()) -> list:
     """The notes of the witnesses collated apart (`siglum → variants`), as one list in which no
     two notes share a word (Jorge, 2026-10-28: «notes should not overlap»).
 
@@ -5766,7 +5827,9 @@ def _join_apart(parts: dict, base_words: list, report: dict) -> list:
       witness with all it has there: its own readings, its silences, and the base's words where
       it has no note.
     - A passage given `in full` hangs from one marked word and cannot be widened: it only joins
-      a note on that same lemma."""
+      a note on that same lemma.
+    - A long reading that is not of its lemma stands on its first words (`LONG_LEMMA`), and nothing
+      is said of the rest (`LONG_REST_SILENT`), but for the witnesses in `by_hand`."""
     entries, whole = [], []
     for t, vs in parts.items():
         for v in vs:
@@ -5785,9 +5848,10 @@ def _join_apart(parts: dict, base_words: list, report: dict) -> list:
             lemma = ' '.join(base_words[a - 1:c - 1])
             entries[n] = (a, c - 1, dataclasses.replace(
                 v, position=c - 1, base=lemma, lectura={t: _measure(lemma, v.readings[t])}), t)
-            entries.append((c, b, dataclasses.replace(
-                v, base=' '.join(base_words[c - 1:b]), readings={t: ''}, lectura=None,
-                address=None), t))
+            if LONG_REST_SILENT or t in by_hand:
+                entries.append((c, b, dataclasses.replace(
+                    v, base=' '.join(base_words[c - 1:b]), readings={t: ''}, lectura=None,
+                    address=None), t))
             report['lectura larga sobre notas de otros, a su principio'] = \
                 report.get('lectura larga sobre notas de otros, a su principio', 0) + 1
     for e in list(whole):
@@ -5840,7 +5904,8 @@ def _join_apart(parts: dict, base_words: list, report: dict) -> list:
             only = pieces[0][2] if len(pieces) == 1 and pieces[0][:2] == (a, b) else None
             measure[t] = ((only.lectura or {}).get(t) if only is not None else None) \
                 or _measure(lemma, reading)
-            if all(t in v.abbreviate for _, _, v in pieces) and not reading:
+            if (any if MIXED_SILENCE_ABBR else all)(t in v.abbreviate for _, _, v in pieces) \
+                    and not reading:
                 abbreviate.append(t)
             # the mark stands before the FIRST word of the silence, not before each piece
             x, _, v = pieces[0]
@@ -5938,7 +6003,9 @@ def variantes(txt: dict, report: dict = None,
         if MS_ONLY_REFERRED:
             out = _referred_ms_only(out, vs, txt)
         out = _reading_exceptions(out, sheets)
-        return _with_concord(out, agree, quiet, collated) if own and CONCORD else out
+        if own and report is not None:
+            _ends_not_reached(quiet, len(_for_collation(txt[BASE]).split()), collated, report)
+        return _with_concord(out, agree, quiet, collated, report) if own and CONCORD else out
     from collatex import Collation, collate
     # C aligner, when compiled AND requested (`FOUREDITIONS_ALINEADOR=c`):
     # without `.so` or the variable, leave Python behavior unchanged.
@@ -6254,11 +6321,13 @@ def variantes(txt: dict, report: dict = None,
             for whole, own in ((agree, agree_t), (quiet, quiet_t)):
                 for p, by_witness in own.items():
                     whole.setdefault(p, {}).update(by_witness)
-    out = _join_apart({ts[0]: vs for ts, vs in parts.items()}, base_txt.split(), report) \
+    unit = (sheets or {}).get(UNIT_ID)
+    out = _join_apart({ts[0]: vs for ts, vs in parts.items()}, base_txt.split(), report,
+                      {sig for u, sig in NOTE_EXCEPTIONS if u == unit}) \
         if apart else parts[tuple(prepared)]
     if apart:
-        out = [v for v in _note_exceptions(out, base_txt.split(), (sheets or {}).get(UNIT_ID),
-                                           report) if v.readings]
+        out = [v for v in _note_exceptions(out, base_txt.split(), unit, report) if v.readings]
+    _silences_by_hand(out, unit, quiet)
     if PTS_EXPLICIT_REPEAT and 'pts' in order and txt.get('pts') in _BORROWED:
         out = _mark_referred(out, base_txt.split(), txt['pts'], report)
     for e in LINE_VV_REFERRAL:         # the whole unit is referred: Petavatthu → Vimānavatthu
@@ -6287,7 +6356,9 @@ def variantes(txt: dict, report: dict = None,
             quiet.setdefault(p, {})[ee] = 'abbr.'
         report['pts: la PTS abrevia toda la unidad'] = n
     out = _reading_exceptions(out, sheets)
-    return _with_concord(out, agree, quiet, collated) if own_agree and CONCORD else out
+    if own_agree:
+        _ends_not_reached(quiet, len(base_txt.split()), collated, report)
+    return _with_concord(out, agree, quiet, collated, report) if own_agree and CONCORD else out
 
 
 #: **Readings left out by hand** (2026-12-12; Jorge: «arregla los empeoramientos, de manera
@@ -6455,6 +6526,11 @@ FUSION_KEEPS_CELLS = True
 #: omitted, as its docstring says (2026-11-27; before, a witness reading the next base word as the
 #: base also triggered it, and a repeated word it prints was lost).
 ABSORBED_NEEDS_OMISSION = True
+#: …and only when the next entry stands at most this many words after (2026-12-22,
+#: docs/PLAN-omisiones.md, 2b): the next entry of the list may be fifty words away, and `vā ca` on `vā`
+#: took away the omission of a `ca` that is not there. Two and not one: DN 27, Sᵉ and Kᵉ `kho vāseṭṭhā
+#: te` for `kho te vāseṭṭha`, where they print the word and do not omit it. `None`: any, as before.
+ABSORBED_REACH = 2
 #: (base position, siglum) → the witness's own text in a ONE-word row where `_hush` wrote `OTHER` (text
 #: that was not made a reading): its real tokens, for the fusion. Reset by `variantes`.
 _CF_CELL_TEXT = {}
@@ -6623,10 +6699,12 @@ def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = 
     (SN 56.11 `dukkhasamudayaṃ` attributed `dukkhasamudayam ariyasaccam`,
     with `ariyasaccaṃ` "omitted").
 
-    Guards against invented formulaic pairs: single-word entries, skeletons
-    of at least five letters, and in (a) attachment at either end. COUNT
-    repairs in the report so composition declares them rather than silently
-    changing claims.
+    Guards against invented formulaic pairs: single-word entries on words
+    in a row (in (b), at most `ABSORBED_REACH` apart) and, in (a), the
+    lengths and the attachment at either end that `_merge` asks for. (b) has
+    no least length: Cᵉ `nandatisuttaṃ evaṃ` (SN 4.8) is a true case of four
+    letters. COUNT repairs in the report so composition declares them rather
+    than silently changing claims.
 
     Inspect only FORWARD (omission before its contradicting reading).
     Add reverse cases if a census finds them, with measurements.
@@ -6641,7 +6719,8 @@ def _coherence(vs: list, report: dict = None, agree: dict = None, quiet: dict = 
     #     the original list undid the repair of the pair before.
     for i in range(len(vs) - 1):
         v, w = vs[i], vs[i + 1]
-        if len(v.base.split()) != 1 or len(w.base.split()) != 1:
+        if len(v.base.split()) != 1 or len(w.base.split()) != 1 \
+                or (ABSORBED_REACH and w.position - v.position > ABSORBED_REACH):
             continue
         for t in (v.readings or {}):
             v, w = changes.get(i, vs[i]), changes.get(i + 1, vs[i + 1])
