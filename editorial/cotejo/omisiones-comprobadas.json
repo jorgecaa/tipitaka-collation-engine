@@ -1,35 +1,40 @@
 {
- "descripcion": "Omisiones que el cotejo apartó y que la lectura de la página impresa del testigo comprobó (2026-12-08). Fuente: «acuerdo DeepSeek+GLM» = deepseek-reasoner y glm-5.3-flash clasifican OMITS, ambas citas literales en la página y sin marca de abreviación; «revisada-*» = veredicto de la revisión manual. La tarjeta las dice «omits-checked» (`apparatus/unknown.py`). Se aplica solo si la nota sigue teniendo ese lema; no cambia las lecturas de la nota.",
+ "descripcion": "Omisiones que el cotejo apartó y que la lectura de la página impresa del testigo comprobó (2026-12-08). Fuente: «acuerdo DeepSeek+GLM» = deepseek-reasoner y glm-5.3-flash clasifican OMITS, ambas citas literales en la página y sin marca de abreviación; «revisada-*» = veredicto de la revisión manual. La tarjeta las dice «omits-checked» (`apparatus/unknown.py`). Se aplica solo si la nota sigue teniendo ese lema; no cambia las lecturas de la nota. Se aplica por el sitio («posicion»: la última palabra del lema en la base cotejada), no por el número de nota, que es el del XML del 8 de diciembre de 2026; las filas sin «posicion» no se pudieron situar y no se aplican (`research/precision/place_verdicts.py`).",
  "omisiones": [
   {
    "nota": "SN 1.10|1",
    "testigo": "Ee",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 2
   },
   {
    "nota": "SN 1.10|2",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 38
   },
   {
    "nota": "SN 1.12|1",
    "testigo": "Ee",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 1.21|1",
    "testigo": "Se",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 1.33|1",
    "testigo": "Se",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 1.34|8",
@@ -59,25 +64,29 @@
    "nota": "SN 1.39|1",
    "testigo": "Ce",
    "lema": "sā",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 34
   },
   {
    "nota": "SN 1.39|1",
    "testigo": "Ke",
    "lema": "sā",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 34
   },
   {
    "nota": "SN 1.39|1",
    "testigo": "Se",
    "lema": "sā",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 34
   },
   {
    "nota": "SN 1.4|1",
    "testigo": "Ee",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 1.41|9",
@@ -113,7 +122,8 @@
    "nota": "SN 1.5|1",
    "testigo": "Ee",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 1.50|21",
@@ -143,7 +153,8 @@
    "nota": "SN 1.6|1",
    "testigo": "Ee",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 1.63|4",
@@ -185,7 +196,8 @@
    "nota": "SN 1.7|1",
    "testigo": "Ee",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 1.71|8",
@@ -269,25 +281,29 @@
    "nota": "SN 11.23|3",
    "testigo": "Ee",
    "lema": "tāvāhaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 44
   },
   {
    "nota": "SN 12.10|6",
    "testigo": "Ce",
    "lema": "dasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 231
   },
   {
    "nota": "SN 12.10|7",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 233
   },
   {
    "nota": "SN 12.11|1",
    "testigo": "Ce",
    "lema": "etadavoca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 13
   },
   {
    "nota": "SN 12.15|20",
@@ -299,7 +315,8 @@
    "nota": "SN 12.18|22",
    "testigo": "Ee",
    "lema": "paraṅkataṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 136
   },
   {
    "nota": "SN 12.19|18",
@@ -317,13 +334,15 @@
    "nota": "SN 12.24|39",
    "testigo": "Ee",
    "lema": "aparaṅkāraṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 256
   },
   {
    "nota": "SN 12.25|77",
    "testigo": "Ke",
    "lema": "taṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 527
   },
   {
    "nota": "SN 12.27|15",
@@ -341,19 +360,22 @@
    "nota": "SN 12.32|35",
    "testigo": "Ke",
    "lema": "khīṇāmhīti",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 274
   },
   {
    "nota": "SN 12.32|35",
    "testigo": "Se",
    "lema": "khīṇāmhīti",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 274
   },
   {
    "nota": "SN 12.32|50",
    "testigo": "Ee",
    "lema": "sāriputta",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 402
   },
   {
    "nota": "SN 12.38|11",
@@ -377,7 +399,8 @@
    "nota": "SN 12.49|1",
    "testigo": "Se",
    "lema": "sati saṅkhārā",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 22
   },
   {
    "nota": "SN 12.55|15",
@@ -389,7 +412,8 @@
    "nota": "SN 12.60|24",
    "testigo": "Ce",
    "lema": "dukkhavaggo",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 246
   },
   {
    "nota": "SN 12.63|54",
@@ -407,7 +431,8 @@
    "nota": "SN 12.66|38",
    "testigo": "Ce",
    "lema": "vaḍḍhissanti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 416
   },
   {
    "nota": "SN 14.12|19",
@@ -425,67 +450,78 @@
    "nota": "SN 14.14|6",
    "testigo": "Ce",
    "lema": "kho",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 56
   },
   {
    "nota": "SN 14.14|6",
    "testigo": "Ee",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 56
   },
   {
    "nota": "SN 14.16|9",
    "testigo": "Ee",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 95
   },
   {
    "nota": "SN 14.16|11",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 131
   },
   {
    "nota": "SN 14.16|11",
    "testigo": "Se",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 131
   },
   {
    "nota": "SN 14.16|12",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 135
   },
   {
    "nota": "SN 14.16|12",
    "testigo": "Se",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 135
   },
   {
    "nota": "SN 14.16|17",
    "testigo": "Ee",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 189
   },
   {
    "nota": "SN 14.17|4",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 45
   },
   {
    "nota": "SN 14.17|8",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 88
   },
   {
    "nota": "SN 14.17|12",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 123
   },
   {
    "nota": "SN 14.24|7",
@@ -497,7 +533,8 @@
    "nota": "SN 15.10|6",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 103
   },
   {
    "nota": "SN 15.12|3",
@@ -527,7 +564,8 @@
    "nota": "SN 16.1|19",
    "testigo": "Se",
    "lema": "kātabbaṃ",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 149
   },
   {
    "nota": "SN 16.10|35",
@@ -563,19 +601,22 @@
    "nota": "SN 17.29|4",
    "testigo": "Ee",
    "lema": "nhāruṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 54
   },
   {
    "nota": "SN 18.1|1",
    "testigo": "Ee",
    "lema": "saṅkhittena",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 35
   },
   {
    "nota": "SN 18.10|2",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 58
   },
   {
    "nota": "SN 18.3|1",
@@ -611,31 +652,36 @@
    "nota": "SN 2.29|75",
    "testigo": "Ce",
    "lema": "bhante",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 326
   },
   {
    "nota": "SN 2.29|87",
    "testigo": "Ke",
    "lema": "paccūsasamayaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 414
   },
   {
    "nota": "SN 2.29|87",
    "testigo": "Se",
    "lema": "paccūsasamayaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 414
   },
   {
    "nota": "SN 2.7|1",
    "testigo": "Ee",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 20.10|14",
    "testigo": "Ee",
    "lema": "so",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 99
   },
   {
    "nota": "SN 20.10|26",
@@ -665,13 +711,15 @@
    "nota": "SN 20.9|28",
    "testigo": "Ke",
    "lema": "taṃ",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 271
   },
   {
    "nota": "SN 20.9|28",
    "testigo": "Se",
    "lema": "taṃ",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 271
   },
   {
    "nota": "SN 21.11|11",
@@ -707,499 +755,582 @@
    "nota": "SN 22.102|27",
    "testigo": "Ce",
    "lema": "dasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 304
   },
   {
    "nota": "SN 22.11|5",
    "testigo": "Ce",
    "lema": "nakulapituvaggo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 63
   },
   {
    "nota": "SN 22.11|6",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 64
   },
   {
    "nota": "SN 22.112|8",
    "testigo": "Ce",
    "lema": "ekādasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 67
   },
   {
    "nota": "SN 22.112|8",
    "testigo": "Se",
    "lema": "ekādasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 67
   },
   {
    "nota": "SN 22.117|19",
    "testigo": "Ce",
    "lema": "santarabāhirabandhanabaddho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 152
   },
   {
    "nota": "SN 22.123|16",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 152
   },
   {
    "nota": "SN 22.123|16",
    "testigo": "Se",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 152
   },
   {
    "nota": "SN 22.125|6",
    "testigo": "Ee",
    "lema": "tassuddānaṃ",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 114
   },
   {
    "nota": "SN 22.149|3",
    "testigo": "Ce",
    "lema": "cuddasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 70
   },
   {
    "nota": "SN 22.159|4",
    "testigo": "Ce",
    "lema": "pañcadasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 110
   },
   {
    "nota": "SN 22.159|7",
    "testigo": "Ce",
    "lema": "uparipaṇṇāsakassa",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 123
   },
   {
    "nota": "SN 22.2|6",
    "testigo": "Ce",
    "lema": "sāriputto",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 59
   },
   {
    "nota": "SN 22.44|4",
    "testigo": "Ce",
    "lema": "sakkāyasamudayagāminī paṭipadā",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 65
   },
   {
    "nota": "SN 22.50|5",
    "testigo": "Ke",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 141
   },
   {
    "nota": "SN 22.50|5",
    "testigo": "Se",
    "lema": "ca",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 141
   },
   {
    "nota": "SN 22.53|5",
    "testigo": "Ee",
    "lema": "vedanupayaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 21
   },
   {
    "nota": "SN 22.53|6",
    "testigo": "Ee",
    "lema": "saṅkhārupayaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 25
   },
   {
    "nota": "SN 22.58|3",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 71
   },
   {
    "nota": "SN 22.66|2",
    "testigo": "Ce",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 102
   },
   {
    "nota": "SN 22.7|17",
    "testigo": "Ce",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 281
   },
   {
    "nota": "SN 22.7|18",
    "testigo": "Ce",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 284
   },
   {
    "nota": "SN 22.7|18",
    "testigo": "Ee",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 284
   },
   {
    "nota": "SN 22.7|20",
    "testigo": "Ce",
    "lema": "ca",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 332
   },
   {
    "nota": "SN 22.7|21",
    "testigo": "Ce",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 335
   },
   {
    "nota": "SN 22.7|21",
    "testigo": "Ee",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 335
   },
   {
    "nota": "SN 22.7|24",
    "testigo": "Ce",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 385
   },
   {
    "nota": "SN 22.7|25",
    "testigo": "Ce",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 388
   },
   {
    "nota": "SN 22.7|25",
    "testigo": "Ee",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 388
   },
   {
    "nota": "SN 22.7|28",
    "testigo": "Ee",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 431
   },
   {
    "nota": "SN 22.72|7",
    "testigo": "Ce",
    "lema": "sattamo",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 122
   },
   {
    "nota": "SN 22.80|30",
    "testigo": "Ke",
    "lema": "tepi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 288
   },
   {
    "nota": "SN 22.80|30",
    "testigo": "Se",
    "lema": "tepi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 288
   },
   {
    "nota": "SN 22.80|32",
    "testigo": "Ee",
    "lema": "bhikkhave",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 313
   },
   {
    "nota": "SN 22.81|22",
    "testigo": "Ke",
    "lema": "aniccā saṅkhatā paṭiccasamuppannā",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 343
   },
   {
    "nota": "SN 22.81|22",
    "testigo": "Se",
    "lema": "aniccā saṅkhatā paṭiccasamuppannā",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 343
   },
   {
    "nota": "SN 22.82|55",
    "testigo": "Ce",
    "lema": "sakkāyena",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 809
   },
   {
    "nota": "SN 22.82|56",
    "testigo": "Ce",
    "lema": "aṭṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 822
   },
   {
    "nota": "SN 22.85|51",
    "testigo": "Ee",
    "lema": "vadhakā vedanāti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 910
   },
   {
    "nota": "SN 22.85|52",
    "testigo": "Ke",
    "lema": "vadhakā saññāti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 914
   },
   {
    "nota": "SN 22.85|52",
    "testigo": "Se",
    "lema": "vadhakā saññāti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 914
   },
   {
    "nota": "SN 22.89|18",
    "testigo": "Ke",
    "lema": "āvuso",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 236
   },
   {
    "nota": "SN 22.89|51",
    "testigo": "Ee",
    "lema": "napi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 606
   },
   {
    "nota": "SN 22.90|14",
    "testigo": "Ee",
    "lema": "upasaṅkamiṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 234
   },
   {
    "nota": "SN 22.92|7",
    "testigo": "Ce",
    "lema": "navamo",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 122
   },
   {
    "nota": "SN 22.94|22",
    "testigo": "Ke",
    "lema": "paññapiyamāne",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 231
   },
   {
    "nota": "SN 23.1|10",
    "testigo": "Ke",
    "lema": "nibbānaparāyanaṃ",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 161
   },
   {
    "nota": "SN 24.18|8",
    "testigo": "Se",
    "lema": "so attā no ca me siyā natthi karoto hetu ca mahādiṭṭhena",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 176
   },
   {
    "nota": "SN 24.18|9",
    "testigo": "Se",
    "lema": "aṭṭhamaṃ",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 177
   },
   {
    "nota": "SN 24.39|1",
    "testigo": "Ee",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 26.1|2",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 3
   },
   {
    "nota": "SN 26.1|2",
    "testigo": "Se",
    "lema": "kho",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 3
   },
   {
    "nota": "SN 26.2|2",
    "testigo": "Ce",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 4
   },
   {
    "nota": "SN 26.2|2",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 4
   },
   {
    "nota": "SN 26.2|2",
    "testigo": "Se",
    "lema": "kho",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 4
   },
   {
    "nota": "SN 26.7|2",
    "testigo": "Ee",
    "lema": "kho",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 4
   },
   {
    "nota": "SN 26.7|2",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 4
   },
   {
    "nota": "SN 26.7|2",
    "testigo": "Se",
    "lema": "kho",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 4
   },
   {
    "nota": "SN 27.9|3",
    "testigo": "Ke",
    "lema": "vāyodhātuyā",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 14
   },
   {
    "nota": "SN 29.7|4",
    "testigo": "Se",
    "lema": "hoti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 38
   },
   {
    "nota": "SN 3.10|8",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 99
   },
   {
    "nota": "SN 3.15|11",
    "testigo": "Ee",
    "lema": "kāsi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 219
   },
   {
    "nota": "SN 3.18|4",
    "testigo": "Ee",
    "lema": "nagarakaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 60
   },
   {
    "nota": "SN 3.19|32",
    "testigo": "Ce",
    "lema": "udakaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 322
   },
   {
    "nota": "SN 3.19|32",
    "testigo": "Ke",
    "lema": "udakaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 322
   },
   {
    "nota": "SN 3.19|32",
    "testigo": "Se",
    "lema": "udakaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 322
   },
   {
    "nota": "SN 3.20|23",
    "testigo": "Ee",
    "lema": "idamavoca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 248
   },
   {
    "nota": "SN 34.1|2",
    "testigo": "Ee",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 38
   },
   {
    "nota": "SN 34.11|2",
    "testigo": "Ee",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 39
   },
   {
    "nota": "SN 34.7|2",
    "testigo": "Ee",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 39
   },
   {
    "nota": "SN 34.9|3",
    "testigo": "Ee",
    "lema": "ca",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 39
   },
   {
    "nota": "SN 35.103|31",
    "testigo": "Ce",
    "lema": "dasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 209
   },
   {
    "nota": "SN 35.113|17",
    "testigo": "Ce",
    "lema": "ekādasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 185
   },
   {
    "nota": "SN 35.12|3",
    "testigo": "Ce",
    "lema": "dvādasamaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 59
   },
   {
    "nota": "SN 35.12|4",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 61
   },
   {
    "nota": "SN 35.127|15",
    "testigo": "Ke",
    "lema": "dhītumattīsupi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 121
   },
   {
    "nota": "SN 35.133|66",
    "testigo": "Ce",
    "lema": "terasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 485
   },
   {
    "nota": "SN 35.133|66",
    "testigo": "Ke",
    "lema": "terasamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 485
   },
   {
    "nota": "SN 35.47|15",
    "testigo": "Ke",
    "lema": "ca",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 137
   },
   {
    "nota": "SN 35.47|15",
    "testigo": "Se",
    "lema": "ca",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 137
   },
   {
    "nota": "SN 36.10|11",
    "testigo": "Ce",
    "lema": "sagāthāvaggo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 133
   },
   {
    "nota": "SN 36.19|32",
    "testigo": "Ke",
    "lema": "kho",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 313
   },
   {
    "nota": "SN 36.19|32",
    "testigo": "Se",
    "lema": "kho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 313
   },
   {
    "nota": "SN 36.19|76",
@@ -1211,73 +1342,85 @@
    "nota": "SN 36.31|16",
    "testigo": "Ke",
    "lema": "vimokkho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 409
   },
   {
    "nota": "SN 36.6|19",
    "testigo": "Ke",
    "lema": "phuṭṭho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 106
   },
   {
    "nota": "SN 36.6|19",
    "testigo": "Se",
    "lema": "phuṭṭho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 106
   },
   {
    "nota": "SN 36.6|20",
    "testigo": "Ce",
    "lema": "so",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 132
   },
   {
    "nota": "SN 36.6|44",
    "testigo": "Ee",
    "lema": "hi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 318
   },
   {
    "nota": "SN 36.6|45",
    "testigo": "Ee",
    "lema": "so",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 319
   },
   {
    "nota": "SN 37.34|4",
    "testigo": "Ke",
    "lema": "yādha",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 47
   },
   {
    "nota": "SN 37.34|8",
    "testigo": "Ce",
    "lema": "ekaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 67
   },
   {
    "nota": "SN 37.34|8",
    "testigo": "Ke",
    "lema": "ekaṃ",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 67
   },
   {
    "nota": "SN 37.34|8",
    "testigo": "Se",
    "lema": "ekaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 67
   },
   {
    "nota": "SN 4.10|6",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 80
   },
   {
    "nota": "SN 4.13|3",
    "testigo": "Ee",
    "lema": "pāde",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 50
   },
   {
    "nota": "SN 4.13|10",
@@ -1349,19 +1492,22 @@
    "nota": "SN 40.10|35",
    "testigo": "Ce",
    "lema": "adhigaṇhanti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 895
   },
   {
    "nota": "SN 40.10|37",
    "testigo": "Ce",
    "lema": "adhigaṇhanti",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 939
   },
   {
    "nota": "SN 40.10|38",
    "testigo": "Ce",
    "lema": "ādhipateyyena",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 949
   },
   {
    "nota": "SN 40.10|39",
@@ -1373,7 +1519,8 @@
    "nota": "SN 40.10|41",
    "testigo": "Ce",
    "lema": "adhigaṇhanti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 983
   },
   {
    "nota": "SN 40.10|44",
@@ -1397,7 +1544,8 @@
    "nota": "SN 40.10|52",
    "testigo": "Ce",
    "lema": "adhigaṇhanti",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 1245
   },
   {
    "nota": "SN 40.10|55",
@@ -1409,7 +1557,8 @@
    "nota": "SN 40.10|56",
    "testigo": "Ce",
    "lema": "adhigaṇhanti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 1324
   },
   {
    "nota": "SN 40.10|57",
@@ -1421,7 +1570,8 @@
    "nota": "SN 40.10|60",
    "testigo": "Ce",
    "lema": "adhigaṇhanti",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 1493
   },
   {
    "nota": "SN 40.10|61",
@@ -1433,19 +1583,22 @@
    "nota": "SN 41.2|8",
    "testigo": "Ee",
    "lema": "āvuso",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 193
   },
   {
    "nota": "SN 43.11|6",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 53
   },
   {
    "nota": "SN 43.11|9",
    "testigo": "Ce",
    "lema": "tassuddānaṃ",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 66
   },
   {
    "nota": "SN 43.12|29",
@@ -1463,235 +1616,274 @@
    "nota": "SN 44.1|64",
    "testigo": "Ee",
    "lema": "paññāpeyya",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 949
   },
   {
    "nota": "SN 45.160|5",
    "testigo": "Ke",
    "lema": "ñātī",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 83
   },
   {
    "nota": "SN 45.160|5",
    "testigo": "Se",
    "lema": "ñātī",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 83
   },
   {
    "nota": "SN 45.160|12",
    "testigo": "Ce",
    "lema": "chaṭṭho",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 184
   },
   {
    "nota": "SN 45.181|5",
    "testigo": "Ce",
    "lema": "aṭṭhamo",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 130
   },
   {
    "nota": "SN 45.181|5",
    "testigo": "Se",
    "lema": "aṭṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 130
   },
   {
    "nota": "SN 45.181|9",
    "testigo": "Se",
    "lema": "dutiyaṃ vihāraṃ",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 146
   },
   {
    "nota": "SN 45.181|10",
    "testigo": "Se",
    "lema": "micchattaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 148
   },
   {
    "nota": "SN 45.33|3",
    "testigo": "Se",
    "lema": "ayaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 43
   },
   {
    "nota": "SN 45.35|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 45.36|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 45.37|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 45.39|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 45.40|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 46.38|6",
    "testigo": "Ce",
    "lema": "anupakkileso",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 90
   },
   {
    "nota": "SN 46.38|7",
    "testigo": "Ce",
    "lema": "saṃvattantīti",
-   "fuente": "revisada-58"
+   "fuente": "revisada-58",
+   "posicion": 107
   },
   {
    "nota": "SN 47.28|1",
    "testigo": "Ce",
    "lema": "sāriputto",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 8
   },
   {
    "nota": "SN 47.3|13",
    "testigo": "Ee",
    "lema": "vā",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 178
   },
   {
    "nota": "SN 47.35|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 47.43|2",
    "testigo": "Ke",
    "lema": "āmantesi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 7
   },
   {
    "nota": "SN 47.43|2",
    "testigo": "Se",
    "lema": "āmantesi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 7
   },
   {
    "nota": "SN 48.10|18",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 283
   },
   {
    "nota": "SN 48.42|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 5.10|16",
    "testigo": "Ce",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 167
   },
   {
    "nota": "SN 51.10|18",
    "testigo": "Ce",
    "lema": "acirapakkante",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 306
   },
   {
    "nota": "SN 51.22|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 51.26|5",
    "testigo": "Ee",
    "lema": "paṭikacca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 58
   },
   {
    "nota": "SN 54.5|6",
    "testigo": "Ee",
    "lema": "paṭikacca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 93
   },
   {
    "nota": "SN 54.7|11",
    "testigo": "Ke",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 191
   },
   {
    "nota": "SN 54.7|11",
    "testigo": "Se",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 191
   },
   {
    "nota": "SN 55.12|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 55.13|14",
    "testigo": "Ke",
    "lema": "ca",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 130
   },
   {
    "nota": "SN 55.13|18",
    "testigo": "Ke",
    "lema": "ca",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 178
   },
   {
    "nota": "SN 55.13|18",
    "testigo": "Se",
    "lema": "ca",
-   "fuente": "revisada-marcada"
+   "fuente": "revisada-marcada",
+   "posicion": 178
   },
   {
    "nota": "SN 55.6|11",
    "testigo": "Ee",
    "lema": "pana",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 172
   },
   {
    "nota": "SN 55.7|23",
    "testigo": "Ke",
    "lema": "samphabhāsena",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 588
   },
   {
    "nota": "SN 55.8|18",
    "testigo": "Ee",
    "lema": "khīṇatiracchānayoni",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 182
   },
   {
    "nota": "SN 55.8|19",
    "testigo": "Ee",
    "lema": "khīṇapettivisayo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 183
   },
   {
    "nota": "SN 55.8|23",
    "testigo": "Ce",
    "lema": "suttantāni",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 234
   },
   {
    "nota": "SN 55.8|24",
@@ -1703,19 +1895,22 @@
    "nota": "SN 56.10|10",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 109
   },
   {
    "nota": "SN 56.16|18",
    "testigo": "Ee",
    "lema": "yaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 164
   },
   {
    "nota": "SN 56.24|1",
    "testigo": "Ce",
    "lema": "sāvatthinidānaṃ",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 2
   },
   {
    "nota": "SN 6.1|39",
@@ -1727,19 +1922,22 @@
    "nota": "SN 6.10|5",
    "testigo": "Ke",
    "lema": "bhante",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 64
   },
   {
    "nota": "SN 6.10|5",
    "testigo": "Se",
    "lema": "bhante",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 64
   },
   {
    "nota": "SN 6.10|51",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 516
   },
   {
    "nota": "SN 6.12|6",
@@ -1757,31 +1955,36 @@
    "nota": "SN 7.1|16",
    "testigo": "Ce",
    "lema": "bhante",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 206
   },
   {
    "nota": "SN 7.1|16",
    "testigo": "Ke",
    "lema": "bhante",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 206
   },
   {
    "nota": "SN 7.1|16",
    "testigo": "Se",
    "lema": "bhante",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 206
   },
   {
    "nota": "SN 7.10|28",
    "testigo": "Ke",
    "lema": "brāhmaṇā",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 182
   },
   {
    "nota": "SN 7.10|42",
    "testigo": "Ce",
    "lema": "paṭhamo",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 323
   },
   {
    "nota": "SN 7.16|12",
@@ -1823,19 +2026,22 @@
    "nota": "SN 8.11|1",
    "testigo": "Ce",
    "lema": "upāsikāsatehi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 54
   },
   {
    "nota": "SN 8.11|1",
    "testigo": "Ke",
    "lema": "upāsikāsatehi",
-   "fuente": "revisada-muestra"
+   "fuente": "revisada-muestra",
+   "posicion": 54
   },
   {
    "nota": "SN 8.11|1",
    "testigo": "Se",
    "lema": "upāsikāsatehi",
-   "fuente": "acuerdo DeepSeek+GLM"
+   "fuente": "acuerdo DeepSeek+GLM",
+   "posicion": 54
   },
   {
    "nota": "SN 8.11|10",

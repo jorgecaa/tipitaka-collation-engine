@@ -208,18 +208,45 @@ def twin_of(reading: str, cited: dict) -> str:
 CHECKED_OMISSIONS = os.path.join('editorial', 'cotejo', 'omisiones-comprobadas.json')
 
 
+def _verdict_rows(file: str, key: str) -> list:
+    from foureditions.config.runtime import project_path
+    path = project_path(*file.split(os.sep))
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)[key]
+
+
+def by_place(rows: list) -> dict:
+    """(unit, base position, siglum) → row. **A verdict belongs to a place of the text, not to a
+    note number** (2026-12-22, docs/PLAN-omisiones.md, phase 3): the numbers change with every
+    regeneration, and of 2,024 verdicts the last one applied 11. A row without `posicion` could not
+    be placed (`research/precision/place_verdicts.py`): it is kept in its file and not applied."""
+    return {(x['nota'].rpartition('|')[0], x['posicion'], x['testigo']): x
+            for x in rows if x.get('posicion') is not None}
+
+
+@functools.lru_cache(maxsize=1)
+def unplaced_verdicts() -> collections.Counter:
+    """unit → verdicts of both files that have no place."""
+    return collections.Counter(
+        x['nota'].rpartition('|')[0]
+        for x in _verdict_rows(CHECKED_OMISSIONS, 'omisiones') + _verdict_rows(SILENCE_VERDICTS, 'veredictos')
+        if x.get('posicion') is None)
+
+
+def place_of(unit: str, position) -> tuple:
+    """The key of `by_place`, without the siglum, of a note with that `base-position`."""
+    return unit, int(position) if position not in (None, '') else None
+
+
 @functools.lru_cache(maxsize=1)
 def checked_omissions() -> dict:
-    """(note key `unit|n`, siglum) → the collation lemma it was checked on."""
-    from foureditions.config.runtime import project_path
-    path = project_path(*CHECKED_OMISSIONS.split(os.sep))
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding='utf-8') as fh:
-        return {(x['nota'], x['testigo']): x['lema'] for x in json.load(fh)['omisiones']}
+    """(unit, base position, siglum) → the collation lemma it was checked on."""
+    return {k: x['lema'] for k, x in by_place(_verdict_rows(CHECKED_OMISSIONS, 'omisiones')).items()}
 
 
-def with_checked(value: str, key: str, lemma: str, told: collections.Counter) -> str:
+def with_checked(value: str, place: tuple, lemma: str, told: collections.Counter) -> str:
     """`Ce:omits` → `Ce:omits-checked` where that omission was checked on the page, while the note
     still stands on the lemma it was checked on (one of the two ends with the other: the XML may
     print only the lemma's last words)."""
@@ -229,9 +256,9 @@ def with_checked(value: str, key: str, lemma: str, told: collections.Counter) ->
     parts = value.split()
     for i, part in enumerate(parts):
         e, _, cause = part.partition(':')
-        if cause != 'absent' or (key, e) not in checked:
+        if cause != 'absent' or (*place, e) not in checked:
             continue
-        ours, theirs = letters(lemma), letters(checked[(key, e)])
+        ours, theirs = letters(lemma), letters(checked[(*place, e)])
         if not ours or not theirs or not (ours.endswith(theirs) or theirs.endswith(ours)):
             told['omisión comprobada cuyo lema ya no casa con la nota'] += 1
             continue
@@ -251,13 +278,8 @@ _SILENCE_CAUSE = {'OMITS': 'absent-checked', 'ABBREVIATES': 'abbreviates', 'TITL
 
 @functools.lru_cache(maxsize=1)
 def silence_verdicts() -> dict:
-    """(note key `unit|n`, siglum) → its verdict row (`lema`, `veredicto`, `lectura`)."""
-    from foureditions.config.runtime import project_path
-    path = project_path(*SILENCE_VERDICTS.split(os.sep))
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding='utf-8') as fh:
-        return {(x['nota'], x['testigo']): x for x in json.load(fh)['veredictos']}
+    """(unit, base position, siglum) → its verdict row (`lema`, `veredicto`, `lectura`)."""
+    return by_place(_verdict_rows(SILENCE_VERDICTS, 'veredictos'))
 
 
 def silence_cause(row: dict, lemma: str, cited: dict) -> str:
@@ -277,7 +299,7 @@ def silence_cause(row: dict, lemma: str, cited: dict) -> str:
     return cause + (f'-{LIKE}{like}' if like else '')
 
 
-def with_silence(value: str, key: str, lemma: str, cited: dict, told: collections.Counter,
+def with_silence(value: str, place: tuple, lemma: str, cited: dict, told: collections.Counter,
                  readings: dict = None) -> str:
     """`Ce:omits` → what the page has there (`silence_cause`), while the note still stands on the
     lemma the verdict was read on (one of the two ends with the other). An OTHER's text goes into
@@ -288,7 +310,7 @@ def with_silence(value: str, key: str, lemma: str, cited: dict, told: collection
     parts = value.split()
     for i, part in enumerate(parts):
         e, _, cause = part.partition(':')
-        row = verdicts.get((key, e))
+        row = verdicts.get((*place, e))
         if cause != 'absent' or not row:
             continue
         ours, theirs = letters(lemma), letters(row.get('lema') or '')
@@ -319,14 +341,17 @@ _REFUTED_CELL = ('omisión', 'silencio', 'el testigo la trae')
 
 @functools.lru_cache(maxsize=1)
 def refuted_reason() -> str:
-    """The start of the set-aside reason (`por`) of an omission scored in `_REFUTED_CELL`."""
+    """The start of the set-aside reason (`por`) of an omission scored in `_REFUTED_CELL`: for the
+    records that do not keep the check's result (`como`), those made before 2026-12-22."""
     from foureditions.apparatus import collated as cl
     return f'puntaje {cl.puntaje(*_REFUTED_CELL):.2f},'
 
 
 def with_refuted(value: str, entry: dict, set_aside: dict, told: collections.Counter) -> str:
-    """`Ce:omits` → `Ce:omits-refuted` where the omission was set aside by the score of
-    `_REFUTED_CELL`: the collation's check found the lemma in the witness."""
+    """`Ce:omits` → `Ce:omits-refuted` where the omission was set aside by its score and the
+    collation's check found the lemma in the witness. The record says what the check found (`como`,
+    2026-12-22); without it, it is read from the score of `_REFUTED_CELL` in the reason, which two
+    cells of the table may share."""
     if 'absent' not in value:
         return value
     mark, parts = refuted_reason(), value.split()
@@ -334,8 +359,10 @@ def with_refuted(value: str, entry: dict, set_aside: dict, told: collections.Cou
         e, _, cause = part.partition(':')
         if cause != 'absent':
             continue
-        why = ((entry.get('apartan') or {}).get(e) or {}).get('por') or (set_aside.get(e) or ('',))[0] or ''
-        if why.startswith(mark):
+        kept = (entry.get('apartan') or {}).get(e) or {}
+        why = kept.get('por') or (set_aside.get(e) or ('',))[0] or ''
+        if (why.startswith('puntaje ') and kept['como'] == _REFUTED_CELL[2]) if 'como' in kept \
+                else why.startswith(mark):
             parts[i] = f'{e}:{REFUTED}'
             told['omisiones que la comprobación del cotejo contradice'] += 1
     return ' '.join(parts)
@@ -691,6 +718,9 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
         if position is not None:
             at[(unit, position, lemma)].update(cited_of(m.group(0)))
     out = {}
+    for unit in {unit for _, _, unit in mine}:
+        if unplaced_verdicts()[unit]:
+            told['veredictos de página sin sitio, no aplicados'] += unplaced_verdicts()[unit]
     for (m, a, unit), (lemma, position) in zip(mine, sites):
         entry = notes.get(f"{unit}|{a.get('n')}") or {}
         if not entry:
@@ -708,8 +738,8 @@ def values_of(raw: str, notes: dict, rows: dict, told: collections.Counter,
         readings, texts = {}, {}
         value, nothing = value_of(cited, concord, entry, set_aside, lemma, readings, texts,
                                   heading=a.get('part') == 'heading')
-        value = with_checked(value, f"{unit}|{a.get('n')}", lemma, told)
-        value = with_silence(value, f"{unit}|{a.get('n')}", lemma, cited, told, readings)
+        value = with_checked(value, place_of(unit, position), lemma, told)
+        value = with_silence(value, place_of(unit, position), lemma, cited, told, readings)
         value = with_refuted(value, entry, set_aside, told)
         app = _APP.search(m.group(0))
         value, rdgs = with_unreliable(value, readings, texts, entry, a, unit, lemma,

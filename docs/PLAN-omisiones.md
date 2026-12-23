@@ -128,6 +128,27 @@ fase 0 (no la de la auditoría):
 
 **Hecho cuando:** renumerar las notas de una unidad en una prueba no cambia los veredictos aplicados.
 
+**Resultado (2026-12-22).** Cada veredicto lleva ahora `posicion`: el lugar de la última palabra del
+lema en la base cotejada. Se aplica por unidad, posición y edición, y solo si el lema sigue siendo el
+mismo.
+
+| Archivo | Filas | Situadas | Pendientes |
+|---|---|---|---|
+| `omisiones-comprobadas.json` | 318 | 206 | 112 |
+| `silencio-veredictos.json` | 1.706 | 1.556 | 150 |
+| `silencio-revisado.json` (a mano) | 275 | 250 | 25 |
+
+- Sobre el XML del 22 de diciembre se aplicarían 297 veredictos; por número de nota, 10.
+- **Cambio sobre el plan.** Se sitúa cada fila por su nota en el XML guardado del 9 de diciembre,
+  comprobando el lema; si eso falla, por el lema cuando aparece una sola vez en la unidad. La regla del
+  plan, sola, dejaba fuera más filas. Script: `research/precision/place_verdicts.py`.
+- Las filas pendientes siguen en su archivo, no se aplican y el informe las cuenta. Ningún veredicto
+  se cambió ni se borró.
+- El registro guarda lo que halló la comprobación (`como`). Los registros anteriores, que no lo
+  tienen, se leen como hasta ahora.
+- **Límite.** Si la base de una unidad gana o pierde palabras, sus posiciones dejan de valer: la
+  comprobación del lema impide aplicarlas mal, y hay que volver a situarlas.
+
 ## Fase 4. Puntaje y calibración (S4, S8)
 
 Va después de la fase 2, porque la tabla debe medir el motor corregido.

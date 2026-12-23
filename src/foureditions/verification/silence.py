@@ -607,15 +607,27 @@ def in_title(p: dict, lemma: str) -> bool:
 @functools.lru_cache(maxsize=1)
 def _reviewed() -> dict:
     """The set-aside omissions judged by hand on the page (`data/support/silencio-revisado.json`):
-    (note, witness) → verdict. Jorge 2026-12-08: the few the rules get wrong are a fixed list."""
+    (unit, base position of the lemma's last word, witness) → verdict. Jorge 2026-12-08: the few the
+    rules get wrong are a fixed list. By place and not by note number since 2026-12-22
+    (`unknown.by_place`)."""
     import json
     import os
+    from foureditions.apparatus.unknown import by_place
     from foureditions.config.runtime import project_path
     path = project_path('data', 'support', 'silencio-revisado.json')
     if not os.path.exists(path):
         return {}
     with open(path, encoding='utf-8') as f:
-        return {(c['nota'], c['testigo']): c for c in json.load(f)['casos']}
+        return by_place(json.load(f)['casos'])
+
+
+def _by_hand(unit: str, position, lemma: str, witness: str) -> dict | None:
+    """The verdict given by hand at that place, while the lemma is still the one it was read on
+    (one of the two ends with the other)."""
+    from foureditions.apparatus.unknown import letters
+    c = _reviewed().get((unit, int(position), witness)) if REVIEWED and position is not None else None
+    ours, theirs = letters(lemma), letters((c or {}).get('lema') or '')
+    return c if c and ours and theirs and (ours.endswith(theirs) or theirs.endswith(ours)) else None
 
 
 def of_claim(p: dict) -> dict:
@@ -623,8 +635,10 @@ def of_claim(p: dict) -> dict:
     edition, its page reference): the VRI words around the lemma, the page as printed, and the site
     by the engine's alignment."""
     from foureditions.verification import verify as ve
-    if REVIEWED:
-        c = _reviewed().get((f"{p.get('unidad')}|{p.get('nota')}", p.get('edicion')))
+    if REVIEWED and p.get('archivo') and p.get('_fin') is not None:
+        from foureditions.apparatus.unknown import site_of
+        lemma, position = site_of(_raw(p['archivo'])[p['_ini']:p['_fin']])
+        c = _by_hand(p.get('unidad'), position, lemma, p.get('edicion'))
         if c:
             return {'kind': c['veredicto'], 'reading': c.get('lectura', ''),
                     'why': 'revisado a mano'}
@@ -682,13 +696,13 @@ def _page_ref(witness: str, base: dict, name: str, note: dict) -> str | None:
 
 
 def verdict_of(unit: str, n: int, witness: str, k, acta: dict) -> dict:
-    """The verdict for one set-aside omission: `nota`, `testigo`, `lema`, `veredicto`, `lectura`,
-    `por`. `acta`: the unit's collation notes by `_k`; `k`: this note's."""
+    """The verdict for one set-aside omission: `nota`, `testigo`, `lema`, `posicion` (the base
+    position of the lemma's last word, by which the card finds it), `veredicto`, `lectura`, `por`. `acta`: the unit's collation notes by `_k`; `k`: this note's."""
     from foureditions.verification import verify as ve
     nt = acta.get(k) or {}
     lema = nt.get('_lema_cotejo') or nt.get('lema') or ''
-    row = {'nota': f'{unit}|{n}', 'testigo': witness, 'lema': lema}
-    hand = _reviewed().get((row['nota'], witness)) if REVIEWED else None
+    row = {'nota': f'{unit}|{n}', 'testigo': witness, 'lema': lema, 'posicion': nt.get('posicion')}
+    hand = _by_hand(unit, nt.get('posicion'), lema, witness)
     if hand:
         return {**row, 'veredicto': hand['veredicto'], 'lectura': hand.get('lectura', ''),
                 'por': 'revisado a mano'}
@@ -776,7 +790,8 @@ def main(argv: list = None) -> None:
         json.dump({'descripcion': 'Omisiones apartadas del SN (Eᵉ, Cᵉ, Sᵉ, Kᵉ) leídas en la página del '
                    'testigo por `verification/silence.py` (la lista revisada a mano primero). La tarjeta '
                    '(`apparatus/unknown.py`) cambia «omits» por lo que dice el veredicto; NOT_FOUND la '
-                   'deja como está. Se aplica solo si la nota sigue teniendo ese lema.',
+                   'deja como está. Se aplica por el sitio (`posicion`: la última palabra del lema en la '
+                   'base cotejada) y solo si la nota sigue teniendo ese lema.',
                    'veredictos': rows}, fh, ensure_ascii=False, indent=1)
     print(out, len(rows), dict(collections.Counter(r['veredicto'] for r in rows).most_common()))
 

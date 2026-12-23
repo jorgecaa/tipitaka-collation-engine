@@ -1,12 +1,14 @@
 {
- "_que": "Omisiones apartadas del SN revisadas a mano sobre la página (2026-12-08): el clasificador silence.of_claim devuelve este veredicto en lugar de aplicar sus reglas. Clave: nota del XML (unidad|número) y testigo.",
+ "_que": "Omisiones apartadas del SN revisadas a mano sobre la página (2026-12-08): el clasificador silence.of_claim devuelve este veredicto en lugar de aplicar sus reglas. Se aplica por el sitio («posicion»: la última palabra del lema en la base cotejada), no por el número de nota, que es el del XML del 8 de diciembre de 2026; las filas sin «posicion» no se pudieron situar y no se aplican (`research/precision/place_verdicts.py`).",
  "casos": [
   {
    "nota": "SN 1.10|1",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "pāran ti Araññe. Ekam antaṃ",
-   "nota_revision": "«Araññe.» es el título de Eᵉ (araññasuttaṃ); falta sāvatthinidānaṃ"
+   "nota_revision": "«Araññe.» es el título de Eᵉ (araññasuttaṃ); falta sāvatthinidānaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 1.32|5",
@@ -14,7 +16,9 @@
    "veredicto": "OTHER",
    "pagina": "addhānaṃva sahāvajaṃ appasmiṃ",
    "nota_revision": "sahāvajaṃ por sahabbajaṃ",
-   "lectura": "sahāvajaṃ"
+   "lectura": "sahāvajaṃ",
+   "posicion": 107,
+   "lema": "sahabbajaṃ"
   },
   {
    "nota": "SN 1.32|5",
@@ -22,14 +26,18 @@
    "veredicto": "OTHER",
    "pagina": "addhānaṃva sahāvajaṃ appasmiṃ",
    "nota_revision": "sahāvajaṃ por sahabbajaṃ",
-   "lectura": "sahāvajaṃ"
+   "lectura": "sahāvajaṃ",
+   "posicion": 107,
+   "lema": "sahabbajaṃ"
   },
   {
    "nota": "SN 1.70|4",
    "testigo": "Ce",
    "veredicto": "TITLE",
    "pagina": "",
-   "nota_revision": "colofón de vagga (andhavaggo / addhavaggo); el motor no casaba el lema"
+   "nota_revision": "colofón de vagga (andhavaggo / addhavaggo); el motor no casaba el lema",
+   "posicion": 25,
+   "lema": "addhavaggo"
   },
   {
    "nota": "SN 10.5|1",
@@ -37,7 +45,9 @@
    "veredicto": "OTHER",
    "lectura": "yāva",
    "pagina": "Cātuddasiṃ pañcaddasiṃ yāva pakkhassa aṭṭhamī",
-   "nota_revision": "«yāva» por «yā ca»"
+   "nota_revision": "«yāva» por «yā ca»",
+   "posicion": 35,
+   "lema": "ca"
   },
   {
    "nota": "SN 10.8|15",
@@ -45,7 +55,9 @@
    "veredicto": "OTHER",
    "pagina": "udapādi tato ca puna nivattitukāmo ahosi",
    "nota_revision": "",
-   "lectura": "tato ca"
+   "lectura": "tato ca",
+   "posicion": 196,
+   "lema": "tatova"
   },
   {
    "nota": "SN 12.20|23",
@@ -53,7 +65,9 @@
    "veredicto": "OTHER",
    "pagina": "so kuhiṅgāmī bhavissatī ti Netaṃ ṭhānaṃ vijjati",
    "nota_revision": "",
-   "lectura": "kuhiṅgāmī bhavissatī ti"
+   "lectura": "kuhiṅgāmī bhavissatī ti",
+   "posicion": 301,
+   "lema": "gamissatīti"
   },
   {
    "nota": "SN 12.25|59",
@@ -61,7 +75,9 @@
    "veredicto": "OTHER",
    "pagina": "ajjhattaṃ sukhadukkhaṃ. Parevāssa taṃ ānanda kāyasaṅkhāraṃ",
    "nota_revision": "Parevāssa por pare vā",
-   "lectura": "Parevāssa"
+   "lectura": "Parevāssa",
+   "posicion": 376,
+   "lema": "vā"
   },
   {
    "nota": "SN 12.25|66",
@@ -69,14 +85,18 @@
    "veredicto": "OTHER",
    "pagina": "ajjhattaṃ sukhadukkhaṃ, parevāssa taṃ ānanda vacīsaṅkhāraṃ",
    "nota_revision": "parevāssa por pare vā",
-   "lectura": "parevāssa"
+   "lectura": "parevāssa",
+   "posicion": 420,
+   "lema": "vā"
   },
   {
    "nota": "SN 12.25|77",
    "testigo": "Ke",
    "veredicto": "OMITS",
    "pagina": "khettaṃ vā na hoti . vatthuṃ vā na hoti yaṃpaccayāyataṃ",
-   "nota_revision": "falta «āyatanaṃ taṃ na hoti adhikaraṇaṃ taṃ na hoti»"
+   "nota_revision": "falta «āyatanaṃ taṃ na hoti adhikaraṇaṃ taṃ na hoti»",
+   "posicion": 527,
+   "lema": "taṃ"
   },
   {
    "nota": "SN 12.32|113",
@@ -84,7 +104,9 @@
    "veredicto": "HAS",
    "pagina": "divasañce pahaṃ Sāriputtam etam attham",
    "nota_revision": "",
-   "lectura": "Sāriputtam"
+   "lectura": "Sāriputtam",
+   "posicion": 930,
+   "lema": "sāriputtaṃ"
   },
   {
    "nota": "SN 12.32|115",
@@ -92,7 +114,9 @@
    "veredicto": "HAS",
    "pagina": "Rattiñce paham Sāriputtam",
    "nota_revision": "«ce» va unido a ratti-: Rattiñce paham",
-   "lectura": "Rattiñce paham"
+   "lectura": "Rattiñce paham",
+   "posicion": 947,
+   "lema": "cepāhaṃ"
   },
   {
    "nota": "SN 12.32|116",
@@ -100,7 +124,9 @@
    "veredicto": "HAS",
    "pagina": "Rattiñce paham Sāriputtam etam",
    "nota_revision": "",
-   "lectura": "Sāriputtam"
+   "lectura": "Sāriputtam",
+   "posicion": 948,
+   "lema": "sāriputtaṃ"
   },
   {
    "nota": "SN 12.32|121",
@@ -108,7 +134,9 @@
    "veredicto": "HAS",
    "pagina": "Dve rattidivāni ce paham Sāriputtam",
    "nota_revision": "",
-   "lectura": "Sāriputtam"
+   "lectura": "Sāriputtam",
+   "posicion": 973,
+   "lema": "sāriputtaṃ"
   },
   {
    "nota": "SN 12.32|124",
@@ -116,7 +144,9 @@
    "veredicto": "HAS",
    "pagina": "Tīni rattidivāni ce paham Sāriputto",
    "nota_revision": "",
-   "lectura": "ce paham"
+   "lectura": "ce paham",
+   "posicion": 984,
+   "lema": "cepāhaṃ"
   },
   {
    "nota": "SN 12.32|125",
@@ -124,7 +154,9 @@
    "veredicto": "OTHER",
    "pagina": "Tīni rattidivāni ce paham Sāriputto etam attham puccheyyam",
    "nota_revision": "",
-   "lectura": "Sāriputto"
+   "lectura": "Sāriputto",
+   "posicion": 985,
+   "lema": "sāriputtaṃ"
   },
   {
    "nota": "SN 12.32|128",
@@ -132,7 +164,9 @@
    "veredicto": "HAS",
    "pagina": "Cattāri rattidivāni ce paham Sāriputtam",
    "nota_revision": "",
-   "lectura": "ce paham Sāriputtam"
+   "lectura": "ce paham Sāriputtam",
+   "posicion": 997,
+   "lema": "cepāhaṃ sāriputtaṃ"
   },
   {
    "nota": "SN 12.32|134",
@@ -140,7 +174,9 @@
    "veredicto": "HAS",
    "pagina": "Cha rattidivāni ce pahaṃ Sāriputtaṃ",
    "nota_revision": "",
-   "lectura": "ce pahaṃ"
+   "lectura": "ce pahaṃ",
+   "posicion": 1020,
+   "lema": "cepāhaṃ"
   },
   {
    "nota": "SN 12.32|138",
@@ -148,21 +184,27 @@
    "veredicto": "HAS",
    "pagina": "Satta rattidivāni ce paham Sāriputtam etam attham",
    "nota_revision": "",
-   "lectura": "ce paham Sāriputtam"
+   "lectura": "ce paham Sāriputtam",
+   "posicion": 1033,
+   "lema": "cepāhaṃ sāriputtaṃ"
   },
   {
    "nota": "SN 12.32|35",
    "testigo": "Ke",
    "veredicto": "OMITS",
    "pagina": "khīṇasmiṃ khīṇamiti viditvā khīṇā jāti",
-   "nota_revision": "una sola copia de khīṇāmhīti"
+   "nota_revision": "una sola copia de khīṇāmhīti",
+   "posicion": 274,
+   "lema": "khīṇāmhīti"
   },
   {
    "nota": "SN 12.32|35",
    "testigo": "Se",
    "veredicto": "OMITS",
    "pagina": "khīṇasmiṃ khīṇamiti viditvā khīṇā jāti",
-   "nota_revision": "una sola copia de khīṇāmhīti"
+   "nota_revision": "una sola copia de khīṇāmhīti",
+   "posicion": 274,
+   "lema": "khīṇāmhīti"
   },
   {
    "nota": "SN 12.32|89",
@@ -170,7 +212,9 @@
    "veredicto": "HAS",
    "pagina": "puccheyya tīni rattidivāni paham Bhagavato",
    "nota_revision": "la lectura del motor quedaba corta",
-   "lectura": "rattidivāni paham"
+   "lectura": "rattidivāni paham",
+   "posicion": 756,
+   "lema": "rattindivānipāhaṃ"
   },
   {
    "nota": "SN 12.32|97",
@@ -178,7 +222,9 @@
    "veredicto": "HAS",
    "pagina": "puccheyya charattidivāni paham Bhagavato",
    "nota_revision": "el motor decía «omite»; charattidivāni paham por rattindivānipāhaṃ",
-   "lectura": "charattidivāni paham"
+   "lectura": "charattidivāni paham",
+   "posicion": 792,
+   "lema": "rattindivānipāhaṃ"
   },
   {
    "nota": "SN 12.4|18",
@@ -186,21 +232,27 @@
    "veredicto": "HAS",
    "pagina": "bhave kho asati jāti na hoti bhavanirodhā jātinirodhoti",
    "nota_revision": "la página lo trae en el sitio; el banco decía «no se encontró»",
-   "lectura": "jātinirodhoti"
+   "lectura": "jātinirodhoti",
+   "posicion": 481,
+   "lema": "jātinirodhoti"
   },
   {
    "nota": "SN 12.4|20",
    "testigo": "Ke",
    "veredicto": "NOT_FOUND",
    "pagina": "…kimhi nu kho asati bhavo na hoti kissa nirodhā bhavanirodhoti .",
-   "nota_revision": "la página 31.14 acaba en el nirodha de bhava; el de avijjā («iti hidaṃ avijjānirodhā») no está. El «iti hidaṃ» de la página es el de la sección del samudaya"
+   "nota_revision": "la página 31.14 acaba en el nirodha de bhava; el de avijjā («iti hidaṃ avijjānirodhā») no está. El «iti hidaṃ» de la página es el de la sección del samudaya",
+   "posicion": 789,
+   "lema": "hidaṃ"
   },
   {
    "nota": "SN 12.4|21",
    "testigo": "Ke",
    "veredicto": "NOT_FOUND",
    "pagina": "",
-   "nota_revision": "en el tramo visto solo está la sección del samudaya, no la del nirodha"
+   "nota_revision": "en el tramo visto solo está la sección del samudaya, no la del nirodha",
+   "posicion": 798,
+   "lema": "hotīti"
   },
   {
    "nota": "SN 12.65|25",
@@ -208,14 +260,18 @@
    "veredicto": "OTHER",
    "pagina": "iddhaṃ ceva phitaṃ ca bahujanam ākiṇṇamanussam",
    "nota_revision": "bahujanam por bāhujaññaṃ",
-   "lectura": "bahujanam"
+   "lectura": "bahujanam",
+   "posicion": 431,
+   "lema": "bāhujaññaṃ"
   },
   {
    "nota": "SN 12.66|38",
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "Te taṇhaṃ vaḍḍhessanti. ye taṇhaṃ vaḍḍhessanti, te dukkhaṃ vaḍḍhessanti",
-   "nota_revision": "falta el eslabón «te upadhiṃ vaḍḍhissanti ye upadhiṃ vaḍḍhissanti»"
+   "nota_revision": "falta el eslabón «te upadhiṃ vaḍḍhissanti ye upadhiṃ vaḍḍhissanti»",
+   "posicion": 416,
+   "lema": "vaḍḍhissanti"
   },
   {
    "nota": "SN 12.66|48",
@@ -223,7 +279,9 @@
    "veredicto": "HAS",
    "pagina": "So tam āpāniyakaṃsaṃ sahasā",
    "nota_revision": "",
-   "lectura": "āpāniyakaṃsaṃ"
+   "lectura": "āpāniyakaṃsaṃ",
+   "posicion": 556,
+   "lema": "āpānīyakaṃsaṃ"
   },
   {
    "nota": "SN 12.66|55",
@@ -231,7 +289,9 @@
    "veredicto": "HAS",
    "pagina": "rogato dakkhissanti bhayato dakkhissanti te taṇhaṃ pajahissanti",
    "nota_revision": "sección del futuro (anāgatamaddhānaṃ); el banco decía «no se encontró»",
-   "lectura": "dakkhissanti"
+   "lectura": "dakkhissanti",
+   "posicion": 714,
+   "lema": "dakkhissanti"
   },
   {
    "nota": "SN 12.66|56",
@@ -239,7 +299,9 @@
    "veredicto": "HAS",
    "pagina": "bhayato dakkhissanti te taṇhaṃ pajahissanti",
    "nota_revision": "sección del futuro (anāgatamaddhānaṃ); el banco decía «no se encontró»",
-   "lectura": "dakkhissanti"
+   "lectura": "dakkhissanti",
+   "posicion": 716,
+   "lema": "dakkhissanti"
   },
   {
    "nota": "SN 12.66|58",
@@ -247,7 +309,9 @@
    "veredicto": "HAS",
    "pagina": "dukkhasmāti vadāmi . seyyathāpi bhikkhave āpānīyakaṃso vaṇṇasampanno",
    "nota_revision": "en 31.245; el motor decía «otra lectura»",
-   "lectura": "āpānīyakaṃso"
+   "lectura": "āpānīyakaṃso",
+   "posicion": 783,
+   "lema": "āpānīyakaṃso"
   },
   {
    "nota": "SN 12.66|59",
@@ -255,7 +319,9 @@
    "veredicto": "HAS",
    "pagina": "rasasampanno . so ca kho visena saṃsaṭṭhā",
    "nota_revision": "en 31.245; el motor decía «no se encontró»",
-   "lectura": "kho"
+   "lectura": "kho",
+   "posicion": 789,
+   "lema": "kho"
   },
   {
    "nota": "SN 12.66|60",
@@ -263,7 +329,9 @@
    "veredicto": "HAS",
    "pagina": "pipāsito . tamenaṃ evaṃ vadeyyuṃ ayaṃ te",
    "nota_revision": "en 31.246; el motor decía «no se encontró»",
-   "lectura": "evaṃ"
+   "lectura": "evaṃ",
+   "posicion": 801,
+   "lema": "evaṃ"
   },
   {
    "nota": "SN 12.66|61",
@@ -271,7 +339,9 @@
    "veredicto": "HAS",
    "pagina": "ayaṃ te ambho purisa āpānīyakaṃso vaṇṇasampanno",
    "nota_revision": "en 31.246; el motor decía «no se encontró»",
-   "lectura": "āpānīyakaṃso"
+   "lectura": "āpānīyakaṃso",
+   "posicion": 807,
+   "lema": "āpānīyakaṃso"
   },
   {
    "nota": "SN 12.66|62",
@@ -279,7 +349,9 @@
    "veredicto": "HAS",
    "pagina": "rasasampanno so ca kho visena saṃsaṭṭho sace",
    "nota_revision": "en 31.246; el motor decía «no se encontró»",
-   "lectura": "kho"
+   "lectura": "kho",
+   "posicion": 813,
+   "lema": "kho"
   },
   {
    "nota": "SN 12.66|66",
@@ -287,7 +359,9 @@
    "veredicto": "OTHER",
    "pagina": "vā vinetuṃ maṭṭhaloṇikāya vā vinetuṃ",
    "nota_revision": "maṭṭhaloṇikāya por bhaṭṭhaloṇikāya",
-   "lectura": "maṭṭhaloṇikāya"
+   "lectura": "maṭṭhaloṇikāya",
+   "posicion": 854,
+   "lema": "bhaṭṭhaloṇikāya"
   },
   {
    "nota": "SN 12.66|67",
@@ -295,7 +369,9 @@
    "veredicto": "OTHER",
    "pagina": "vā vinetuṃ loṇasocirakena vā vinetuṃ",
    "nota_revision": "loṇasocirakena por loṇasovīrakena",
-   "lectura": "loṇasocirakena"
+   "lectura": "loṇasocirakena",
+   "posicion": 857,
+   "lema": "loṇasovīrakena"
   },
   {
    "nota": "SN 12.66|68",
@@ -303,7 +379,9 @@
    "veredicto": "OTHER",
    "pagina": "yaṃ mama assa dīgharattaṃ ahitāya dukkhāyāti . so taṃ",
    "nota_revision": "ahitāya dukkhāyāti por hitāya sukhāyāti",
-   "lectura": "ahitāya dukkhāyāti"
+   "lectura": "ahitāya dukkhāyāti",
+   "posicion": 869,
+   "lema": "hitāya sukhāyāti"
   },
   {
    "nota": "SN 12.67|92",
@@ -317,63 +395,81 @@
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
-   "nota_revision": ""
+   "nota_revision": "",
+   "posicion": 306,
+   "lema": "jātipaccayā"
   },
   {
    "nota": "SN 12.68|45",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
-   "nota_revision": ""
+   "nota_revision": "",
+   "posicion": 324,
+   "lema": "jātipaccayā"
   },
   {
    "nota": "SN 12.68|46",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi aham etam passāmi Bhavanirodho nibbānanti",
-   "nota_revision": "las secciones 32-57 se dan solo por su comienzo y su final"
+   "nota_revision": "las secciones 32-57 se dan solo por su comienzo y su final",
+   "posicion": 342,
+   "lema": "bhavapaccayā"
   },
   {
    "nota": "SN 12.68|47",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
-   "nota_revision": "las secciones 32-57 se dan con «°…°»"
+   "nota_revision": "las secciones 32-57 se dan con «°…°»",
+   "posicion": 343,
+   "lema": "jāti"
   },
   {
    "nota": "SN 12.68|48",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
-   "nota_revision": "las secciones 32-57 se dan con «°…°»"
+   "nota_revision": "las secciones 32-57 se dan con «°…°»",
+   "posicion": 348,
+   "lema": "paviṭṭha"
   },
   {
    "nota": "SN 12.68|49",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
-   "nota_revision": "las secciones 32-57 se dan con «°…°»"
+   "nota_revision": "las secciones 32-57 se dan con «°…°»",
+   "posicion": 364,
+   "lema": "aññatreva"
   },
   {
    "nota": "SN 12.68|50",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
-   "nota_revision": "sección de Nārada dada por rango 32-57 con °; el motor leyó la de Musīla"
+   "nota_revision": "sección de Nārada dada por rango 32-57 con °; el motor leyó la de Musīla",
+   "posicion": 384,
+   "lema": "paviṭṭha"
   },
   {
    "nota": "SN 12.68|51",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
-   "nota_revision": "sección de Nārada dada por rango 32-57 con °; el motor leyó la de Musīla"
+   "nota_revision": "sección de Nārada dada por rango 32-57 con °; el motor leyó la de Musīla",
+   "posicion": 422,
+   "lema": "paviṭṭha"
   },
   {
    "nota": "SN 12.68|52",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "32-57 Aññatreva āvuso Nārada saddhayā° °Aham etaṃ jaṇāmi",
-   "nota_revision": "sección de Nārada dada por rango 32-57 con °"
+   "nota_revision": "sección de Nārada dada por rango 32-57 con °",
+   "posicion": 458,
+   "lema": "paviṭṭha"
   },
   {
    "nota": "SN 12.69|4",
@@ -381,21 +477,27 @@
    "veredicto": "HAS",
    "pagina": "Mahāsobbhā apayantā kussobbhe apayāpenti",
    "nota_revision": "grafía kussobbhe por kusobbhe; el banco decía «no se encontró»",
-   "lectura": "kussobbhe"
+   "lectura": "kussobbhe",
+   "posicion": 94,
+   "lema": "kusobbhe"
   },
   {
    "nota": "SN 14.20|9",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "duppaññā duppaññehi saddhiṃ -…pe…- bahussutā",
-   "nota_revision": "-…pe…- abrevia"
+   "nota_revision": "-…pe…- abrevia",
+   "posicion": 85,
+   "lema": "ottappino ottappīhi"
   },
   {
    "nota": "SN 14.35|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Abhinandam 1 Sāvatthi I 2 Yo bhikkhave",
-   "nota_revision": "cabecera «Sāvatthi»"
+   "nota_revision": "cabecera «Sāvatthi»",
+   "posicion": 3,
+   "lema": "viharati"
   },
   {
    "nota": "SN 15.3|11",
@@ -403,14 +505,18 @@
    "veredicto": "HAS",
    "pagina": "rodantānam assupasannaṃ paggharitaṃ",
    "nota_revision": "unido a assu",
-   "lectura": "assupasannaṃ"
+   "lectura": "assupasannaṃ",
+   "posicion": 160,
+   "lema": "passannaṃ"
   },
   {
    "nota": "SN 16.1|19",
    "testigo": "Se",
    "veredicto": "ABBREVIATES",
    "pagina": "paribhuñjissāma. santuṭṭhā bhavissāma itarītarena piṇḍapātena …pe… santuṭṭhā bhavissāma itarītarena senāsanena …pe…",
-   "nota_revision": "la VRI dice «evaṃ sabbaṃ kātabbaṃ»; Sᵉ abrevia con «…pe…» tras cada miembro. Jorge 2026-12-08: pe es peyyāla y cumple la función de abreviar"
+   "nota_revision": "la VRI dice «evaṃ sabbaṃ kātabbaṃ»; Sᵉ abrevia con «…pe…» tras cada miembro. Jorge 2026-12-08: pe es peyyāla y cumple la función de abreviar",
+   "posicion": 149,
+   "lema": "kātabbaṃ"
   },
   {
    "nota": "SN 16.4|34",
@@ -418,21 +524,27 @@
    "veredicto": "HAS",
    "pagina": "Kassapo no sandiy-|yati so",
    "nota_revision": "partida entre páginas",
-   "lectura": "sandiy-yati"
+   "lectura": "sandiy-yati",
+   "posicion": 333,
+   "lema": "sandīyati"
   },
   {
    "nota": "SN 17.25|2",
    "testigo": "Se",
    "veredicto": "ABBREVIATES",
    "pagina": "sāvatthiyaṃ viharati …pe… ye hi keci … yathābhūtaṃ nappajānanti pajānanti sayaṃ abhiññā",
-   "nota_revision": "Sᵉ junta «nappajānanti» y «pajānanti»: deja fuera la mitad central del sutta sin marca en el sitio (el …pe… está tras «sāvatthiyaṃ viharati»). Jorge 2026-12-08: el sutta reducido así es abreviación"
+   "nota_revision": "Sᵉ junta «nappajānanti» y «pajānanti»: deja fuera la mitad central del sutta sin marca en el sitio (el …pe… está tras «sāvatthiyaṃ viharati»). Jorge 2026-12-08: el sutta reducido así es abreviación",
+   "posicion": 36,
+   "lema": "āyasmantā"
   },
   {
    "nota": "SN 17.29|4",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "maṃsaṃ nahārum chetvā aṭṭhiṃ chindeyya",
-   "nota_revision": "falta una de las dos copias; la que queda va con «chetvā», como la segunda"
+   "nota_revision": "falta una de las dos copias; la que queda va con «chetvā», como la segunda",
+   "posicion": 54,
+   "lema": "nhāruṃ"
   },
   {
    "nota": "SN 2.29|87",
@@ -440,7 +552,9 @@
    "veredicto": "HAS",
    "lectura": "rattiyā paccūsasamayaṃ",
    "pagina": "…evamevaṃ susimassa seyyathāpi nāma rattiyā paccūsasamayaṃ. devaputtassa…",
-   "nota_revision": "Sᵉ da el símil sin «rattiyā paccūsasamayaṃ» y pone las palabras poco después, fuera de sitio. Jorge 2026-12-08: la trae"
+   "nota_revision": "Sᵉ da el símil sin «rattiyā paccūsasamayaṃ» y pone las palabras poco después, fuera de sitio. Jorge 2026-12-08: la trae",
+   "posicion": 414,
+   "lema": "paccūsasamayaṃ"
   },
   {
    "nota": "SN 20.8|8",
@@ -448,7 +562,9 @@
    "veredicto": "OTHER",
    "pagina": "te mudukā suseyyā sutūlabimbohanāsu yāva sūriyuggamanā",
    "nota_revision": "sutūlabimbohanāsu por tūlabimbohanāsu (y suseyyā por seyyāsu)",
-   "lectura": "sutūlabimbohanāsu"
+   "lectura": "sutūlabimbohanāsu",
+   "posicion": 92,
+   "lema": "tūlabimbohanāsu"
   },
   {
    "nota": "SN 22.108|1",
@@ -456,7 +572,9 @@
    "veredicto": "OTHER",
    "pagina": "108. sāvatthiyaṃ: Pañcime bhikkhave",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 22.116|1",
@@ -464,7 +582,9 @@
    "veredicto": "OTHER",
    "pagina": "sāvatthī. ekamantaṃ nisinno",
    "nota_revision": "«sāvatthī» por sāvatthinidānaṃ",
-   "lectura": "sāvatthī"
+   "lectura": "sāvatthī",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 22.117|16",
@@ -472,7 +592,9 @@
    "veredicto": "OTHER",
    "pagina": "ariyassāvako narūpabandhanabandho nasāntarabāhirabandhanabandho tīradassī",
    "nota_revision": "nasāntarabāhirabandhanabandho por na santarabāhirabandhanabaddho",
-   "lectura": "nasāntarabāhirabandhanabandho"
+   "lectura": "nasāntarabāhirabandhanabandho",
+   "posicion": 124,
+   "lema": "santarabāhirabandhanabaddho"
   },
   {
    "nota": "SN 22.117|16",
@@ -480,7 +602,9 @@
    "veredicto": "OTHER",
    "pagina": "ariyasāvako narūpabandhanabandho nasāntarabāhirabandhanabandho tīradassī",
    "nota_revision": "nasāntarabāhirabandhanabandho por na santarabāhirabandhanabaddho",
-   "lectura": "nasāntarabāhirabandhanabandho"
+   "lectura": "nasāntarabāhirabandhanabandho",
+   "posicion": 124,
+   "lema": "santarabāhirabandhanabaddho"
   },
   {
    "nota": "SN 22.117|19",
@@ -488,7 +612,9 @@
    "veredicto": "OTHER",
    "pagina": "naviññāṇabandhanabandho nasāntarabāhirabandhanabandho tīradassī",
    "nota_revision": "nasāntarabāhirabandhanabandho por na santarabāhirabandhanabaddho",
-   "lectura": "nasāntarabāhirabandhanabandho"
+   "lectura": "nasāntarabāhirabandhanabandho",
+   "posicion": 152,
+   "lema": "santarabāhirabandhanabaddho"
   },
   {
    "nota": "SN 22.117|19",
@@ -496,7 +622,9 @@
    "veredicto": "OTHER",
    "pagina": "naviññāṇabandhanabandho nasāntarabāhirabandhanabandho tīradassī",
    "nota_revision": "nasāntarabāhirabandhanabandho por na santarabāhirabandhanabaddho",
-   "lectura": "nasāntarabāhirabandhanabandho"
+   "lectura": "nasāntarabāhirabandhanabandho",
+   "posicion": 152,
+   "lema": "santarabāhirabandhanabaddho"
   },
   {
    "nota": "SN 22.122|37",
@@ -504,7 +632,9 @@
    "veredicto": "HAS",
    "pagina": "api cime dhammā",
    "nota_revision": "cime = ca + ime",
-   "lectura": "cime"
+   "lectura": "cime",
+   "posicion": 245,
+   "lema": "ca"
   },
   {
    "nota": "SN 22.122|37",
@@ -512,119 +642,153 @@
    "veredicto": "HAS",
    "pagina": "api cime dhammā",
    "nota_revision": "cime = ca + ime",
-   "lectura": "cime"
+   "lectura": "cime",
+   "posicion": 245,
+   "lema": "ca"
   },
   {
    "nota": "SN 22.123|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Sutavā 1 Bārāṇasinidānaṃ Kappo",
-   "nota_revision": "«Bārāṇasinidānaṃ» abrevia la apertura; el banco decía «no se encontró»"
+   "nota_revision": "«Bārāṇasinidānaṃ» abrevia la apertura; el banco decía «no se encontró»",
+   "posicion": 6,
+   "lema": "sāriputto"
   },
   {
    "nota": "SN 22.123|10",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 87,
+   "lema": "koṭṭhika"
   },
   {
    "nota": "SN 22.123|11",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 89,
+   "lema": "ime"
   },
   {
    "nota": "SN 22.123|12",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 117,
+   "lema": "sāriputta"
   },
   {
    "nota": "SN 22.123|13",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 125,
+   "lema": "khvāvuso koṭṭhika"
   },
   {
    "nota": "SN 22.123|15",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 149,
+   "lema": "paticayo"
   },
   {
    "nota": "SN 22.123|2",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "123. bārāṇasiyaṃ: Ekamantaṃ nisinno kho āyasmā mahākoṭṭhito",
-   "nota_revision": "cabecera «bārāṇasiyaṃ:» en lugar del nidāna"
+   "nota_revision": "cabecera «bārāṇasiyaṃ:» en lugar del nidāna",
+   "posicion": 9,
+   "lema": "mahākoṭṭhiko"
   },
   {
    "nota": "SN 22.123|2",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 9,
+   "lema": "mahākoṭṭhiko"
   },
   {
    "nota": "SN 22.123|3",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 18,
+   "lema": "mahākoṭṭhiko sāyanhasamayaṃ"
   },
   {
    "nota": "SN 22.123|4",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "123. bārāṇasiyaṃ: Ekamantaṃ nisinno kho āyasmā mahākoṭṭhito",
-   "nota_revision": "cabecera «bārāṇasiyaṃ:» en lugar del nidāna"
+   "nota_revision": "cabecera «bārāṇasiyaṃ:» en lugar del nidāna",
+   "posicion": 22,
+   "lema": "sāriputto"
   },
   {
    "nota": "SN 22.123|4",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 22,
+   "lema": "sāriputto"
   },
   {
    "nota": "SN 22.123|5",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 27,
+   "lema": "sāriputta"
   },
   {
    "nota": "SN 22.123|6",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 35,
+   "lema": "koṭṭhika"
   },
   {
    "nota": "SN 22.123|7",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 47,
+   "lema": "seyyathidaṃ rūpupādānakkhandho viññāṇupādānakkhandho"
   },
   {
    "nota": "SN 22.123|8",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 49,
+   "lema": "koṭṭhika"
   },
   {
    "nota": "SN 22.123|9",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "cāti Sutavā 1 Bārāṇasinidānaṃ Kappo 1 Sāvatthi",
-   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122"
+   "nota_revision": "Eᵉ reduce SN 22.123 (Sutavā) a título y «Bārāṇasinidānaṃ»; el texto de la página es SN 22.122",
+   "posicion": 77,
+   "lema": "sāriputta"
   },
   {
    "nota": "SN 22.148|1",
@@ -632,7 +796,9 @@
    "veredicto": "OTHER",
    "pagina": "148. sāvatthiyaṃ: Saddhāpabbajitassa",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 22.149|1",
@@ -640,7 +806,9 @@
    "veredicto": "OTHER",
    "pagina": "149. sāvatthiyaṃ: Saddhāpabbajitassa",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 22.158|1",
@@ -648,14 +816,18 @@
    "veredicto": "OTHER",
    "lectura": "sāvatthiyaṃ",
    "pagina": "158. sāvatthiyaṃ: Kismiṃ nu kho bhikkhave",
-   "nota_revision": "«sāvatthiyaṃ:» por sāvatthinidānaṃ es otra lectura (decisión de Jorge)"
+   "nota_revision": "«sāvatthiyaṃ:» por sāvatthinidānaṃ es otra lectura (decisión de Jorge)",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 22.159|7",
    "testigo": "Ce",
    "veredicto": "TITLE",
    "pagina": "tatra vagguddānaṃ:",
-   "nota_revision": "encabezado del uddāna del vagga; el detector no lo reconoce porque el párrafo de la VRI empieza por «uparipaṇṇāsako samatto»"
+   "nota_revision": "encabezado del uddāna del vagga; el detector no lo reconoce porque el párrafo de la VRI empieza por «uparipaṇṇāsako samatto»",
+   "posicion": 123,
+   "lema": "uparipaṇṇāsakassa"
   },
   {
    "nota": "SN 22.1|33",
@@ -663,7 +835,9 @@
    "veredicto": "HAS",
    "pagina": "tassa saññāvipariṇāmaññathābhāvā nuppajjanti sokaparideva",
    "nota_revision": "sección negativa (33.9); el motor tomó «uppajjanti» de la positiva",
-   "lectura": "nuppajjanti"
+   "lectura": "nuppajjanti",
+   "posicion": 656,
+   "lema": "nuppajjanti"
   },
   {
    "nota": "SN 22.1|35",
@@ -671,7 +845,9 @@
    "veredicto": "HAS",
    "pagina": "tassa saṅkhārānaṃ vipariṇāmaññathābhāvā nuppajjanti sokaparideva",
    "nota_revision": "sección negativa (33.10); el motor tomó «uppajjanti» de la positiva",
-   "lectura": "nuppajjanti"
+   "lectura": "nuppajjanti",
+   "posicion": 694,
+   "lema": "nuppajjanti"
   },
   {
    "nota": "SN 22.1|36",
@@ -679,49 +855,63 @@
    "veredicto": "HAS",
    "pagina": "tassa viññāṇavipariṇāmaññathābhāvā nuppajjanti sokaparideva",
    "nota_revision": "sección negativa (33.10); el motor tomó «uppajjanti» de la positiva",
-   "lectura": "nuppajjanti"
+   "lectura": "nuppajjanti",
+   "posicion": 732,
+   "lema": "nuppajjanti"
   },
   {
    "nota": "SN 22.1|37",
    "testigo": "Ke",
    "veredicto": "NOT_FOUND",
    "pagina": "…na vedanāya vā attānaṃ ahaṃ vedanā mama vedanāti na pariyuṭṭhaṭṭhāyī",
-   "nota_revision": "la página 33.8 acaba antes de «evaṃ kho gahapati āturakāyo hoti no ca āturacittoti»; el «āturakāyo» de la página es el de «āturakāyo ceva hoti āturacitto ca»"
+   "nota_revision": "la página 33.8 acaba antes de «evaṃ kho gahapati āturakāyo hoti no ca āturacittoti»; el «āturakāyo» de la página es el de «āturakāyo ceva hoti āturacitto ca»",
+   "posicion": 737,
+   "lema": "āturakāyo"
   },
   {
    "nota": "SN 22.26|4",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "7 Yaṃ vedanam paṭicca 8 Yaṃ saññam paṭicca 9 Yaṃ saṅkhāre paṭicca uppajjati",
-   "nota_revision": "las secciones 7 y 8 se dan solo por su comienzo"
+   "nota_revision": "las secciones 7 y 8 se dan solo por su comienzo",
+   "posicion": 86,
+   "lema": "yaṃ"
   },
   {
    "nota": "SN 22.38|18",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "tassa uppādo paññāyissati … …pe… Yaṃ viññāṇam ajātam",
-   "nota_revision": ""
+   "nota_revision": "",
+   "posicion": 173,
+   "lema": "apātubhūtā"
   },
   {
    "nota": "SN 22.44|4",
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "Ayaṃ vuccati bhikkhave, sakkāyasamudayagāminīpaṭipadāti. Itihidaṃ",
-   "nota_revision": "la VRI repite «sakkāyasamudayagāminī paṭipadā»; Cᵉ la da una vez, la que acaba en -ti. Decisión de Jorge: gana la evidencia textual, omite"
+   "nota_revision": "la VRI repite «sakkāyasamudayagāminī paṭipadā»; Cᵉ la da una vez, la que acaba en -ti. Decisión de Jorge: gana la evidencia textual, omite",
+   "posicion": 65,
+   "lema": "sakkāyasamudayagāminī paṭipadā"
   },
   {
    "nota": "SN 22.55|14",
    "testigo": "Ke",
    "veredicto": "ABBREVIATES",
    "pagina": "anattaṃ vedanaṃ . anattaṃ saññaṃ . anatte saṅkhāre . anattaṃ viññāṇaṃ anattaṃ viññāṇanti yathābhūtaṃ nappajānāti .",
-   "nota_revision": "lista con los miembros separados por puntos y la fórmula dicha una vez al final, sin …pe…. Jorge 2026-12-08: abreviación, como SN 22.39"
+   "nota_revision": "lista con los miembros separados por puntos y la fórmula dicha una vez al final, sin …pe…. Jorge 2026-12-08: abreviación, como SN 22.39",
+   "posicion": 151,
+   "lema": "anattā saññāti yathābhūtaṃ nappajānāti"
   },
   {
    "nota": "SN 22.55|14",
    "testigo": "Se",
    "veredicto": "ABBREVIATES",
    "pagina": "anattaṃ vedanaṃ. anattaṃ saññaṃ. anatte saṅkhāre. anattaṃ viññāṇaṃ anattaṃ viññāṇanti yathābhūtaṃ nappajānāti.",
-   "nota_revision": "lista con los miembros separados por puntos y la fórmula dicha una vez al final, sin …pe…. Jorge 2026-12-08: abreviación, como SN 22.39"
+   "nota_revision": "lista con los miembros separados por puntos y la fórmula dicha una vez al final, sin …pe…. Jorge 2026-12-08: abreviación, como SN 22.39",
+   "posicion": 151,
+   "lema": "anattā saññāti yathābhūtaṃ nappajānāti"
   },
   {
    "nota": "SN 22.79|44",
@@ -729,7 +919,9 @@
    "veredicto": "HAS",
    "pagina": "rūpaṃ visineti na ussineti . kiñca vidhūpeti",
    "nota_revision": "la palabra está tras «rūpaṃ visineti na»; lo que Kᵉ no trae es lo que sigue (vedanaṃ … viññāṇaṃ visineti na ussineti)",
-   "lectura": "ussineti"
+   "lectura": "ussineti",
+   "posicion": 596,
+   "lema": "ussineti"
   },
   {
    "nota": "SN 22.7|1",
@@ -737,7 +929,9 @@
    "veredicto": "OTHER",
    "pagina": "7. sāvatthiyaṃ Upādāparitassanañca",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 22.7|1",
@@ -745,7 +939,9 @@
    "veredicto": "OTHER",
    "lectura": "sāvatthiyaṃ",
    "pagina": "sāvatthiyaṃ . tatra kho …pe… upādānaparitassanañca",
-   "nota_revision": "lee «sāvatthiyaṃ»; el …pe… que sigue abrevia el resto de la apertura, no el lema"
+   "nota_revision": "lee «sāvatthiyaṃ»; el …pe… que sigue abrevia el resto de la apertura, no el lema",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 22.7|1",
@@ -753,7 +949,9 @@
    "veredicto": "OTHER",
    "lectura": "sāvatthiyaṃ",
    "pagina": "sāvatthiyaṃ. tatra kho …pe… upādānaparitassanañca",
-   "nota_revision": "lee «sāvatthiyaṃ»; el …pe… que sigue abrevia el resto de la apertura, no el lema"
+   "nota_revision": "lee «sāvatthiyaṃ»; el …pe… que sigue abrevia el resto de la apertura, no el lema",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 22.80|28",
@@ -761,7 +959,9 @@
    "veredicto": "HAS",
    "pagina": "yathā te bhikkhū ekadvīhikāya sārajjamānarūpā yena bhagavā",
    "nota_revision": "primera copia; decisión de Jorge sobre SN 22.80",
-   "lectura": "ekadvīhikāya sārajjamānarūpā"
+   "lectura": "ekadvīhikāya sārajjamānarūpā",
+   "posicion": 285,
+   "lema": "ekadvīhikāya sārajjamānarūpā"
   },
   {
    "nota": "SN 22.80|28",
@@ -769,7 +969,9 @@
    "veredicto": "HAS",
    "pagina": "yathā te bhikkhū ekadvīhikāya sārajjamānarūpā yena bhagavā",
    "nota_revision": "primera copia; decisión de Jorge sobre SN 22.80",
-   "lectura": "ekadvīhikāya sārajjamānarūpā"
+   "lectura": "ekadvīhikāya sārajjamānarūpā",
+   "posicion": 285,
+   "lema": "ekadvīhikāya sārajjamānarūpā"
   },
   {
    "nota": "SN 22.80|29",
@@ -777,7 +979,9 @@
    "veredicto": "OTHER",
    "lectura": "yena",
    "pagina": "sārajjamānarūpā yena bhagavā tenupasaṅkamiṃsu",
-   "nota_revision": "salta del primer «ekadvīhikāya sārajjamānarūpā» al segundo; queda «yena» (yenāhaṃ = yena + ahaṃ, decisión de Jorge)"
+   "nota_revision": "salta del primer «ekadvīhikāya sārajjamānarūpā» al segundo; queda «yena» (yenāhaṃ = yena + ahaṃ, decisión de Jorge)",
+   "posicion": 286,
+   "lema": "yenāhaṃ"
   },
   {
    "nota": "SN 22.80|29",
@@ -785,14 +989,18 @@
    "veredicto": "OTHER",
    "lectura": "yena",
    "pagina": "sārajjamānarūpā yena bhagavā tenupasaṅkamiṃsu",
-   "nota_revision": "salta del primer «ekadvīhikāya sārajjamānarūpā» al segundo; queda «yena» (yenāhaṃ = yena + ahaṃ, decisión de Jorge)"
+   "nota_revision": "salta del primer «ekadvīhikāya sārajjamānarūpā» al segundo; queda «yena» (yenāhaṃ = yena + ahaṃ, decisión de Jorge)",
+   "posicion": 286,
+   "lema": "yenāhaṃ"
   },
   {
    "nota": "SN 22.85|23",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "yamaka, rūpaṃ -…pe…- vedanaṃ -…pe…- saññaṃ -…pe…- saṅkhāre -…pe…- viññāṇaṃ tathāgatoti",
-   "nota_revision": "las palabras están, con -…pe…- entre ellas: abreviación por el criterio de Jorge para SN 45.181 (marcas intercaladas). El banco decía «la trae»"
+   "nota_revision": "las palabras están, con -…pe…- entre ellas: abreviación por el criterio de Jorge para SN 45.181 (marcas intercaladas). El banco decía «la trae»",
+   "posicion": 424,
+   "lema": "vedanaṃ saññaṃ saṅkhāre"
   },
   {
    "nota": "SN 22.95|42",
@@ -800,7 +1008,9 @@
    "veredicto": "HAS",
    "pagina": "divāvāya divārattiṃ sampajāno",
    "nota_revision": "compuesto divā-rattiṃ",
-   "lectura": "divārattiṃ"
+   "lectura": "divārattiṃ",
+   "posicion": 450,
+   "lema": "rattiṃ"
   },
   {
    "nota": "SN 22.97|11",
@@ -808,7 +1018,9 @@
    "veredicto": "OTHER",
    "lectura": "ettakaṃ cepi",
    "pagina": "ettakaṃ cepi bhikkhu viññāṇaṃ abhavissa",
-   "nota_revision": "«ettakaṃ cepi» por «ettakampi kho»: la partícula pasa a la vecina"
+   "nota_revision": "«ettakaṃ cepi» por «ettakampi kho»: la partícula pasa a la vecina",
+   "posicion": 262,
+   "lema": "kho"
   },
   {
    "nota": "SN 22.97|11",
@@ -816,35 +1028,45 @@
    "veredicto": "OTHER",
    "lectura": "ettakaṃ cepi",
    "pagina": "ettakaṃ cepi bhikkhu viññāṇaṃ abhavissa",
-   "nota_revision": "«ettakaṃ cepi» por «ettakampi kho»: la partícula pasa a la vecina"
+   "nota_revision": "«ettakaṃ cepi» por «ettakampi kho»: la partícula pasa a la vecina",
+   "posicion": 262,
+   "lema": "kho"
   },
   {
    "nota": "SN 22.99|12",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "rūpam attato samanupassati …pe… vedanaṃ saññaṃ saṅkhāre viññāṇam attato samanupassati",
-   "nota_revision": "«…pe…» dos palabras antes del sitio. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+   "nota_revision": "«…pe…» dos palabras antes del sitio. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)",
+   "posicion": 113,
+   "lema": "attato samanupassati"
   },
   {
    "nota": "SN 23.2|18",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "12-14 Vedanaṃ vikiratha Saññam vikiratha Saṅkhāre vikiratha 15 Viññāṇaṃ vikiratha",
-   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)"
+   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)",
+   "posicion": 130,
+   "lema": "taṇhākkhayāya"
   },
   {
    "nota": "SN 23.2|19",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "12-14 Vedanaṃ vikiratha Saññam vikiratha Saṅkhāre vikiratha 15 Viññāṇaṃ vikiratha",
-   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)"
+   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)",
+   "posicion": 137,
+   "lema": "vikīḷaniyaṃ"
   },
   {
    "nota": "SN 23.2|20",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "12-14 Vedanaṃ vikiratha Saññam vikiratha Saṅkhāre vikiratha 15 Viññāṇaṃ vikiratha",
-   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)"
+   "nota_revision": "las secciones 12-14 se dan por un rango y solo su comienzo. Jorge 2026-12-08: abrevia (antes: lista dicha una vez, omite)",
+   "posicion": 139,
+   "lema": "taṇhākkhayāya"
   },
   {
    "nota": "SN 23.7|1",
@@ -852,7 +1074,9 @@
    "veredicto": "OTHER",
    "pagina": "166. sāvatthiyaṃ: Ekamantaṃ nisinnaṃ",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 24.11|1",
@@ -860,7 +1084,9 @@
    "veredicto": "OTHER",
    "pagina": "217. sāvatthiyaṃ: Kismiṃ nu kho",
    "nota_revision": "cabecera «sāvatthiyaṃ:» por sāvatthinidānaṃ",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 24.12|1",
@@ -868,7 +1094,9 @@
    "veredicto": "OTHER",
    "pagina": "217. sāvatthiyaṃ: Kismiṃ nu kho",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 24.13|1",
@@ -876,7 +1104,9 @@
    "veredicto": "OTHER",
    "pagina": "218. sāvatthiyaṃ: Kismiṃ nu kho",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 24.14|1",
@@ -884,21 +1114,27 @@
    "veredicto": "OTHER",
    "pagina": "220. sāvatthiyaṃ: Kismiṃ nu kho",
    "nota_revision": "cabecera «sāvatthiyaṃ:» por sāvatthinidānaṃ",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 24.18|7",
    "testigo": "Ke",
    "veredicto": "TITLE",
    "pagina": "",
-   "nota_revision": "ordinal de cierre del sutta (aṭṭhārasamaṃ); el motor decía «omite»"
+   "nota_revision": "ordinal de cierre del sutta (aṭṭhārasamaṃ); el motor decía «omite»",
+   "posicion": 158,
+   "lema": "aṭṭhārasamaṃ"
   },
   {
    "nota": "SN 24.39|1",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "peyyālo Rūpī ca arūpī ca 3 Rūpī ca arūpī ca attā hoti",
-   "nota_revision": "Eᵉ pasa del título y el número de sección al texto, sin indicación del lugar"
+   "nota_revision": "Eᵉ pasa del título y el número de sección al texto, sin indicación del lugar",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 24.4|5",
@@ -906,14 +1142,18 @@
    "veredicto": "OTHER",
    "pagina": "no cassaṃ no ca me siyā na bhavissāmi, na me bhavissatīti",
    "nota_revision": "na bhavissāmi por nābhavissa",
-   "lectura": "na bhavissāmi"
+   "lectura": "na bhavissāmi",
+   "posicion": 99,
+   "lema": "nābhavissa"
   },
   {
    "nota": "SN 24.4|6",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "No hetam bhante 10-13 Vedanā Saññā Saṅkharā Viññāṇam 14 Yam pidaṃ",
-   "nota_revision": "el sitio está en las secciones 10-13, dadas solo por sus nombres; el «na bhavissami» de la página es el de la sección 14"
+   "nota_revision": "el sitio está en las secciones 10-13, dadas solo por sus nombres; el «na bhavissami» de la página es el de la sección 14",
+   "posicion": 129,
+   "lema": "nābhavissa"
   },
   {
    "nota": "SN 24.6|18",
@@ -921,7 +1161,9 @@
    "veredicto": "OTHER",
    "pagina": "Karato kārayato …pe… natthi",
    "nota_revision": "lee «Karato»; el …pe… va después de kārayato. El banco decía «abrevia»; el clasificador acierta",
-   "lectura": "Karato"
+   "lectura": "Karato",
+   "posicion": 191,
+   "lema": "karoto"
   },
   {
    "nota": "SN 24.6|19",
@@ -929,7 +1171,9 @@
    "veredicto": "OTHER",
    "pagina": "evaṃ diṭṭhi uppajjeyya, Karato kārayato -…pe…-",
    "nota_revision": "Karato por karoto",
-   "lectura": "Karato"
+   "lectura": "Karato",
+   "posicion": 224,
+   "lema": "karoto"
   },
   {
    "nota": "SN 24.71|1",
@@ -937,7 +1181,9 @@
    "veredicto": "OTHER",
    "pagina": "276-300. sāvatthiyaṃ: Kismiṃ nu kho",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 24.8|43",
@@ -945,14 +1191,18 @@
    "veredicto": "HAS",
    "pagina": "sukhadukkhaṃ palentīti? No hetaṃ bhante, Yato kho",
    "nota_revision": "en 3.402; el motor decía «no se encontró»",
-   "lectura": "No hetaṃ bhante"
+   "lectura": "No hetaṃ bhante",
+   "posicion": 316,
+   "lema": "no hetaṃ bhante"
   },
   {
    "nota": "SN 24.8|44",
    "testigo": "Ce",
    "veredicto": "NOT_FOUND",
    "pagina": "",
-   "nota_revision": "el tramo visto es la doctrina de Makkhali, no el sitio"
+   "nota_revision": "el tramo visto es la doctrina de Makkhali, no el sitio",
+   "posicion": 320,
+   "lema": "ariyasāvakassa"
   },
   {
    "nota": "SN 24.96|4",
@@ -960,7 +1210,9 @@
    "veredicto": "HAS",
    "pagina": "Yaṃ kiñci viññāṇaṃ atītanāgatapaccuppannaṃ …pe…",
    "nota_revision": "",
-   "lectura": "atītanāgatapaccuppannaṃ"
+   "lectura": "atītanāgatapaccuppannaṃ",
+   "posicion": 182,
+   "lema": "atītānāgatapaccuppannaṃ"
   },
   {
    "nota": "SN 25.1|1",
@@ -968,7 +1220,9 @@
    "veredicto": "OTHER",
    "pagina": "302. sāvatthiyaṃ: Cakkhuṃ bhikkhave",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 1,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 28.4|1",
@@ -976,7 +1230,9 @@
    "veredicto": "OTHER",
    "pagina": "335. sāvatthiyaṃ: Addasā kho",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 28.5|1",
@@ -984,7 +1240,9 @@
    "veredicto": "OTHER",
    "pagina": "336. sāvatthiyaṃ: Addasā kho",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 29.10|1",
@@ -992,14 +1250,18 @@
    "veredicto": "OTHER",
    "pagina": "sāvatthī . ekamantaṃ nisinno",
    "nota_revision": "«sāvatthī» por sāvatthinidānaṃ",
-   "lectura": "sāvatthī"
+   "lectura": "sāvatthī",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 3.19|32",
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "ramaṇīyā. Taṃ jano hareyyapi",
-   "nota_revision": "«Taṃ» corresponde a «tañca»; falta udakaṃ"
+   "nota_revision": "«Taṃ» corresponde a «tañca»; falta udakaṃ",
+   "posicion": 322,
+   "lema": "udakaṃ"
   },
   {
    "nota": "SN 34.16|1",
@@ -1007,21 +1269,27 @@
    "veredicto": "OTHER",
    "lectura": "sāvatthiyaṃ",
    "pagina": "677. sāvatthiyaṃ: -…pe…- samādhismiṃ samāpattikusalo hoti, na samādhismiṃ abhinīhārakusalo",
-   "nota_revision": "«sāvatthiyaṃ:» por sāvatthinidānaṃ (decisión de Jorge)"
+   "nota_revision": "«sāvatthiyaṃ:» por sāvatthinidānaṃ (decisión de Jorge)",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 34.16|2",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "677. sāvatthiyaṃ: -…pe…- samādhismiṃ samāpattikusalo hoti, na samādhismiṃ abhinīhārakusalo -…pe…-",
-   "nota_revision": "«-…pe…-» tras el primer miembro abarca el resto de la lista. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+   "nota_revision": "«-…pe…-» tras el primer miembro abarca el resto de la lista. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)",
+   "posicion": 39,
+   "lema": "ca"
   },
   {
    "nota": "SN 34.17|3",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "678. sāvatthiyaṃ: -…pe…- samādhismiṃ samāpattikusalo hoti, na samādhismiṃ sakkaccakārī -…pe…-",
-   "nota_revision": "el tipo «neva … hoti na ca …» queda dentro del segundo -…pe…-"
+   "nota_revision": "el tipo «neva … hoti na ca …» queda dentro del segundo -…pe…-",
+   "posicion": 39,
+   "lema": "ca"
   },
   {
    "nota": "SN 34.19|1",
@@ -1029,7 +1297,9 @@
    "veredicto": "OTHER",
    "pagina": "680. sāvatthiyaṃ: Idha pana bhikkhave",
    "nota_revision": "«sāvatthiyaṃ» por sāvatthinidānaṃ (decisión de Jorge)",
-   "lectura": "sāvatthiyaṃ"
+   "lectura": "sāvatthiyaṃ",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 35.132|29",
@@ -1037,7 +1307,9 @@
    "veredicto": "OTHER",
    "lectura": "anupaṭṭhitāya satiyāva",
    "pagina": "byāpajjati anupaṭṭhitāya satiyāva viharati parittacetaso",
-   "nota_revision": "«anupaṭṭhitāya satiyāva» por «anupaṭṭhitakāyassati ca»"
+   "nota_revision": "«anupaṭṭhitāya satiyāva» por «anupaṭṭhitakāyassati ca»",
+   "posicion": 336,
+   "lema": "ca"
   },
   {
    "nota": "SN 35.132|34",
@@ -1045,7 +1317,9 @@
    "veredicto": "OTHER",
    "lectura": "anupaṭṭhitāya satiyāva",
    "pagina": "dhamme byāpajjati anupaṭṭhitāya satiyāva viharati parittacetaso",
-   "nota_revision": "«anupaṭṭhitāya satiyāva» por «anupaṭṭhitakāyassati ca»"
+   "nota_revision": "«anupaṭṭhitāya satiyāva» por «anupaṭṭhitakāyassati ca»",
+   "posicion": 375,
+   "lema": "ca"
   },
   {
    "nota": "SN 35.132|40",
@@ -1053,7 +1327,9 @@
    "veredicto": "OTHER",
    "lectura": "upaṭṭhitāya satiyāva",
    "pagina": "na byāpajjati upaṭṭhitāya satiyāva viharati appamāṇacetaso",
-   "nota_revision": "«upaṭṭhitāya satiyāva» por «upaṭṭhitakāyassati ca»"
+   "nota_revision": "«upaṭṭhitāya satiyāva» por «upaṭṭhitakāyassati ca»",
+   "posicion": 434,
+   "lema": "ca"
   },
   {
    "nota": "SN 35.132|44",
@@ -1061,7 +1337,9 @@
    "veredicto": "OTHER",
    "lectura": "upaṭṭhitāya satiyāva",
    "pagina": "dhamme na byāpajjati upaṭṭhitāya satiyāva viharati appamāṇacetaso",
-   "nota_revision": "«upaṭṭhitāya satiyāva» por «upaṭṭhitakāyassati ca»"
+   "nota_revision": "«upaṭṭhitāya satiyāva» por «upaṭṭhitakāyassati ca»",
+   "posicion": 473,
+   "lema": "ca"
   },
   {
    "nota": "SN 35.152|5",
@@ -1069,7 +1347,9 @@
    "veredicto": "HAS",
    "pagina": "Yam pidam manosamphassapaccayā uppajjati",
    "nota_revision": "",
-   "lectura": "manosamphassapaccayā"
+   "lectura": "manosamphassapaccayā",
+   "posicion": 114,
+   "lema": "manosamphassapaccayā"
   },
   {
    "nota": "SN 35.153|12",
@@ -1077,7 +1357,9 @@
    "veredicto": "OTHER",
    "pagina": "diṭṭhinijjhānakkhantiyā vā veditabbā? No hetaṃ bhante",
    "nota_revision": "veditabbā? por veditabbāti",
-   "lectura": "veditabbā?"
+   "lectura": "veditabbā?",
+   "posicion": 398,
+   "lema": "veditabbāti"
   },
   {
    "nota": "SN 35.19|2",
@@ -1085,49 +1367,63 @@
    "veredicto": "HAS",
    "pagina": "Yo kāyaṃ abhinandati, dukkhaṃ so abhinandati.",
    "nota_revision": "Cᵉ lo da completo; la VRI lo resume",
-   "lectura": "Yo kāyaṃ"
+   "lectura": "Yo kāyaṃ",
+   "posicion": 34,
+   "lema": "yo kāyaṃ"
   },
   {
    "nota": "SN 35.34|2",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Sāvatthi Tatra kho Aniccam Sabbam bhikkhave aniccam Dukkham",
-   "nota_revision": "Eᵉ reduce el sutta a su primera frase, como el resto de los suttas del vagga; la lista cakkhu… se da entera solo en Upassaṭṭhaṃ. Sin marca de abreviatura. Jorge 2026-12-08: el sutta reducido así es abreviación"
+   "nota_revision": "Eᵉ reduce el sutta a su primera frase, como el resto de los suttas del vagga; la lista cakkhu… se da entera solo en Upassaṭṭhaṃ. Sin marca de abreviatura. Jorge 2026-12-08: el sutta reducido así es abreviación",
+   "posicion": 12,
+   "lema": "cakkhu"
   },
   {
    "nota": "SN 35.34|3",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Aniccam Sabbam bhikkhave aniccam Dukkham",
-   "nota_revision": "Eᵉ reduce el sutta a su primera frase; el motor leyó Upassaṭṭha"
+   "nota_revision": "Eᵉ reduce el sutta a su primera frase; el motor leyó Upassaṭṭha",
+   "posicion": 22,
+   "lema": "cakkhusamphassapaccayā"
   },
   {
    "nota": "SN 35.34|4",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Sāvatthi Tatra kho Aniccam Sabbam bhikkhave aniccam Dukkham",
-   "nota_revision": "como SN 35.34|2: el sutta reducido a su primera frase, sin marca. Jorge 2026-12-08: el sutta reducido así es abreviación"
+   "nota_revision": "como SN 35.34|2: el sutta reducido a su primera frase, sin marca. Jorge 2026-12-08: el sutta reducido así es abreviación",
+   "posicion": 42,
+   "lema": "jivhāsamphassapaccayā"
   },
   {
    "nota": "SN 35.34|5",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Aniccam Sabbam bhikkhave aniccam Dukkham",
-   "nota_revision": "Eᵉ reduce el sutta a su primera frase"
+   "nota_revision": "Eᵉ reduce el sutta a su primera frase",
+   "posicion": 64,
+   "lema": "manosamphassapaccayā"
   },
   {
    "nota": "SN 35.34|6",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Aniccam Sabbam bhikkhave aniccam Dukkham",
-   "nota_revision": "Eᵉ reduce el sutta a su primera frase"
+   "nota_revision": "Eᵉ reduce el sutta a su primera frase",
+   "posicion": 79,
+   "lema": "ariyasāvako"
   },
   {
    "nota": "SN 36.31|16",
    "testigo": "Ke",
    "veredicto": "OMITS",
    "pagina": "rūpappaṭisaṃyutto vimokkho sāmiso arūpappaṭisaṃyutto vimokkho nirāmiso",
-   "nota_revision": "falta «vimokkho katamo ca bhikkhave nirāmiso vimokkho»"
+   "nota_revision": "falta «vimokkho katamo ca bhikkhave nirāmiso vimokkho»",
+   "posicion": 409,
+   "lema": "vimokkho"
   },
   {
    "nota": "SN 4.7|6",
@@ -1135,7 +1431,9 @@
    "veredicto": "HAS",
    "pagina": "soppasi sūriyuggate ti",
    "nota_revision": "compuesto sūriy-uggate",
-   "lectura": "sūriyuggate ti"
+   "lectura": "sūriyuggate ti",
+   "posicion": 58,
+   "lema": "uggateti"
   },
   {
    "nota": "SN 40.10|11",
@@ -1164,7 +1462,9 @@
    "testigo": "Ce",
    "veredicto": "NOT_FOUND",
    "pagina": "Saṅghaṃ saraṇagamanahetu kho moggallāna … 358. Atha kho sakko",
-   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)"
+   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)",
+   "posicion": 420,
+   "lema": "anuttaraṃ puññakkhettaṃ"
   },
   {
    "nota": "SN 40.10|20",
@@ -1242,14 +1542,18 @@
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
-   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)",
+   "posicion": 939,
+   "lema": "adhigaṇhanti"
   },
   {
    "nota": "SN 40.10|38",
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
-   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)",
+   "posicion": 949,
+   "lema": "ādhipateyyena"
   },
   {
    "nota": "SN 40.10|39",
@@ -1277,7 +1581,9 @@
    "testigo": "Ce",
    "veredicto": "NOT_FOUND",
    "pagina": "",
-   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)"
+   "nota_revision": "la sección no está en la página citada (4.500 y 4.502 no tienen «dasahi ṭhānehi adhigaṇhanti», ni la sección «mārisa moggallāna, saṅghe aveccappasādena»)",
+   "posicion": 1154,
+   "lema": "adhigaṇhanti"
   },
   {
    "nota": "SN 40.10|50",
@@ -1299,7 +1605,9 @@
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "…lokaṃ upapajjanti. Sādhu kho …",
-   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)"
+   "nota_revision": "Cᵉ pasa de una sección a la siguiente sin «te aññe deve dasahi ṭhānehi adhigaṇhanti … dibbehi phoṭṭhabbehi» (la página no tiene «dasahi»)",
+   "posicion": 1324,
+   "lema": "adhigaṇhanti"
   },
   {
    "nota": "SN 40.10|57",
@@ -1314,7 +1622,9 @@
    "veredicto": "OTHER",
    "pagina": "Sādhu kho mārisa moggallāna saṅghaṃ saraṇagamanaṃ hoti",
    "nota_revision": "saṅghaṃ por la forma abreviada saṅgha de la VRI",
-   "lectura": "saṅghaṃ"
+   "lectura": "saṅghaṃ",
+   "posicion": 146,
+   "lema": "saṅgha"
   },
   {
    "nota": "SN 40.10|6",
@@ -1322,7 +1632,9 @@
    "veredicto": "OTHER",
    "pagina": "sādhu kho mārisa moggallāna saṅghasaraṇagamanaṃ hoti",
    "nota_revision": "saṅghasaraṇagamanaṃ por la forma abreviada saṅgha de la VRI",
-   "lectura": "saṅghasaraṇagamanaṃ"
+   "lectura": "saṅghasaraṇagamanaṃ",
+   "posicion": 146,
+   "lema": "saṅgha"
   },
   {
    "nota": "SN 40.10|62",
@@ -1359,7 +1671,9 @@
    "veredicto": "OTHER",
    "pagina": "dakkhanti evam eva Bhagavatā",
    "nota_revision": "evam eva por evamevaṃ",
-   "lectura": "evam eva"
+   "lectura": "evam eva",
+   "posicion": 202,
+   "lema": "evamevaṃ"
   },
   {
    "nota": "SN 43.12|29",
@@ -1374,7 +1688,9 @@
    "veredicto": "OTHER",
    "pagina": "apalokitagāmiñca maggaṃ Anidassanam I-- 1 Anidassanañca vo bhikkhave",
    "nota_revision": "la pregunta katamañca bhikkhave apalokitaṃ no está; en su sitio Eᵉ pasa a «Anidassanam I-- 1»",
-   "lectura": "Anidassanam I-- 1"
+   "lectura": "Anidassanam I-- 1",
+   "posicion": 89,
+   "lema": "apalokitaṃ"
   },
   {
    "nota": "SN 43.14|19",
@@ -1382,28 +1698,36 @@
    "veredicto": "HAS",
    "pagina": "Taṇhakkhayaṃ ca vo bhikkhave desissāmi",
    "nota_revision": "",
-   "lectura": "Taṇhakkhayaṃ ca"
+   "lectura": "Taṇhakkhayaṃ ca",
+   "posicion": 167,
+   "lema": "taṇhākkhayañca"
   },
   {
    "nota": "SN 43.14|21",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Taṇhakkhayo I-- 1 Taṇhakkhayaṃ ca vo bhikkhave desissāmi taṇhakkhayagāmiṃ ca maggaṃ Acchariya",
-   "nota_revision": "«I--» remite a la sección I; solo se da la primera frase"
+   "nota_revision": "«I--» remite a la sección I; solo se da la primera frase",
+   "posicion": 177,
+   "lema": "taṇhākkhayaṃ"
   },
   {
    "nota": "SN 44.1|55",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "Hoti tathāgato parammaraṇāti vadesi -…pe…- kimpana bhante neva hoti",
-   "nota_revision": "la pregunta «hoti ca na ca hoti» queda dentro del -…pe…-, como en Eᵉ"
+   "nota_revision": "la pregunta «hoti ca na ca hoti» queda dentro del -…pe…-, como en Eᵉ",
+   "posicion": 783,
+   "lema": "maraṇāti"
   },
   {
    "nota": "SN 44.1|55",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Hoti tathāgato param maraṇā ti vadesi …pe… Kim pana bhante Neva hoti",
-   "nota_revision": "la pregunta «hoti ca na ca hoti» queda dentro del …pe…"
+   "nota_revision": "la pregunta «hoti ca na ca hoti» queda dentro del …pe…",
+   "posicion": 783,
+   "lema": "maraṇāti"
   },
   {
    "nota": "SN 44.2|21",
@@ -1411,56 +1735,72 @@
    "veredicto": "OTHER",
    "pagina": "Neva hoti na na hoti tathāgato param maraṇā ti vā ti Evam vutto ham bhante",
    "nota_revision": "vutto ham por vuttāhaṃ",
-   "lectura": "vutto ham"
+   "lectura": "vutto ham",
+   "posicion": 293,
+   "lema": "vuttāhaṃ"
   },
   {
    "nota": "SN 45.104|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Seyyāthāpi bhikkhave Acīravatī nadī°",
-   "nota_revision": "el «°» tras «nadī» abrevia «pācīnaninnā…»"
+   "nota_revision": "el «°» tras «nadī» abrevia «pācīnaninnā…»",
+   "posicion": 20,
+   "lema": "pācīnaninnā pācīnapoṇā pācīnapabbhārā"
   },
   {
    "nota": "SN 45.104|2",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Seyyathāpi bhikkhave Sarabhū nadī°",
-   "nota_revision": "el «°» tras «nadī» abrevia «pācīnaninnā…»"
+   "nota_revision": "el «°» tras «nadī» abrevia «pācīnaninnā…»",
+   "posicion": 32,
+   "lema": "pācīnaninnā pācīnapoṇā pācīnapabbhārā"
   },
   {
    "nota": "SN 45.104|3",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "RĀGAVINAYA. --108. Pācīna--6.",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--108. Pācīna--6.) con °"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--108. Pācīna--6.) con °",
+   "posicion": 44,
+   "lema": "pācīnaninnā pācīnapoṇā pācīnapabbhārā"
   },
   {
    "nota": "SN 45.104|4",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "RĀGAVINAYA. --108. Pācīna--6.",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--108. Pācīna--6.) con °; el motor leyó la serie viveka"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--108. Pācīna--6.) con °; el motor leyó la serie viveka",
+   "posicion": 53,
+   "lema": "kācimā"
   },
   {
    "nota": "SN 45.116|3",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "RĀGAVINAYA. --108. Pācīna--6. --114. Samudda--6.",
-   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
+   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)",
+   "posicion": 32,
+   "lema": "pācīnaninnā pācīnapoṇā pācīnapabbhārā"
   },
   {
    "nota": "SN 45.116|5",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "AMATOGADHA. --120. Pācīna--6.",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--120. Pācīna--6.) con °; el motor leyó la serie viveka"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--120. Pācīna--6.) con °; el motor leyó la serie viveka",
+   "posicion": 53,
+   "lema": "kācimā"
   },
   {
    "nota": "SN 45.116|6",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "AMATOGADHA. --120. Pācīna--6.",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--120. Pācīna--6.) con °; el motor leyó la serie viveka"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--120. Pācīna--6.) con °; el motor leyó la serie viveka",
+   "posicion": 55,
+   "lema": "seyyathidaṃ"
   },
   {
    "nota": "SN 45.11|11",
@@ -1468,77 +1808,99 @@
    "veredicto": "OTHER",
    "pagina": "chando ca vūpasanto hoti, vitakkā ca vūpasantā honti, saññā ca vūpasantā honti",
    "lectura": "vūpasantā honti",
-   "nota_revision": "plural: vitakkā ca vūpasantā honti"
+   "nota_revision": "plural: vitakkā ca vūpasantā honti",
+   "posicion": 84,
+   "lema": "vūpasanto hoti"
   },
   {
    "nota": "SN 45.122-126|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "AMATOGADHA. --120. Pācīna--6. --126. Samudda--6.",
-   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
+   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)",
+   "posicion": 12,
+   "lema": "bhikkhu"
   },
   {
    "nota": "SN 45.122-126|2",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "AMATOGADHA. --120. Pācīna--6. --126. Samudda--6.",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--126. Samudda--6.) con °"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--126. Samudda--6.) con °",
+   "posicion": 23,
+   "lema": "bhikkhu"
   },
   {
    "nota": "SN 45.122-126|3",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "AMATOGADHA. --120. Pācīna--6. --126. Samudda--6.",
-   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
+   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)",
+   "posicion": 34,
+   "lema": "bhikkhu"
   },
   {
    "nota": "SN 45.122-126|4",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "AMATOGADHA. --120. Pācīna--6. --126. Samudda--6.",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--126. Samudda--6.) con °"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--126. Samudda--6.) con °",
+   "posicion": 45,
+   "lema": "bhikkhu"
   },
   {
    "nota": "SN 45.122-126|5",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "--114. Samudda--6. 3. Idha° °bhikkhu sammādiṭṭhim bhāveti",
-   "nota_revision": "la serie se da por título («Samudda--6») con «°». Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+   "nota_revision": "la serie se da por título («Samudda--6») con «°». Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)",
+   "posicion": 49,
+   "lema": "kācimā"
   },
   {
    "nota": "SN 45.122-126|6",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "AMATOGADHA. --120. Pācīna--6. --126. Samudda--6.",
-   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
+   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)",
+   "posicion": 51,
+   "lema": "seyyathidaṃ"
   },
   {
    "nota": "SN 45.128-132|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "NIBBĀNANNINO. --132. Pācīna--6. --138. Samudda--6.",
-   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
+   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)",
+   "posicion": 12,
+   "lema": "bhikkhu"
   },
   {
    "nota": "SN 45.128-132|3",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "NIBBĀNANNINO. --132. Pācīna--6. --138. Samudda--6.",
-   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
+   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)",
+   "posicion": 34,
+   "lema": "bhikkhu"
   },
   {
    "nota": "SN 45.128-132|5",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "NIBBĀNANNINO. --132. Pācīna--6. --138. Samudda--6.",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--132. Pācīna--6.) con °"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--132. Pācīna--6.) con °",
+   "posicion": 49,
+   "lema": "kācimā"
   },
   {
    "nota": "SN 45.128-132|6",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "NIBBĀNANNINO. --132. Pācīna--6.",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--132. Pācīna--6.) con °"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--132. Pācīna--6.) con °",
+   "posicion": 51,
+   "lema": "seyyathidaṃ"
   },
   {
    "nota": "SN 45.12|2",
@@ -1546,49 +1908,63 @@
    "veredicto": "HAS",
    "pagina": "Icchāmāham bhikkhave temāsam patisalliyituṃ",
    "nota_revision": "",
-   "lectura": "patisalliyituṃ"
+   "lectura": "patisalliyituṃ",
+   "posicion": 6,
+   "lema": "paṭisalliyituṃ"
   },
   {
    "nota": "SN 45.134-138|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "--138. Samudda--6. 3. Idha°",
-   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--138. Samudda--6.) con °"
+   "nota_revision": "serie del Gaṅgāpeyyāla que Eᵉ da por rango (--138. Samudda--6.) con °",
+   "posicion": 45,
+   "lema": "bhikkhu"
   },
   {
    "nota": "SN 45.134-138|2",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "--138. Samudda--6. 3. Idha° °bhikkhu sammādiṭṭhim bhāveti",
-   "nota_revision": "la serie se da por título («Samudda--6») con «°». Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+   "nota_revision": "la serie se da por título («Samudda--6») con «°». Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)",
+   "posicion": 49,
+   "lema": "kācimā"
   },
   {
    "nota": "SN 45.134-138|3",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "NIBBĀNANNINO. --132. Pācīna--6. --138. Samudda--6.",
-   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)"
+   "nota_revision": "Eᵉ reduce los suttas de la serie a números y rayas («--120. Pācīna--6. --126. Samudda--6. 3. Idha° …»)",
+   "posicion": 51,
+   "lema": "seyyathidaṃ"
   },
   {
    "nota": "SN 45.139|14",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "a° a° maggam bahulīkarotīti Uparitiṇṇaṃ suttānaṃ vitthāretabbanti . (RĀGAVINAYA-) 4.",
-   "nota_revision": "Eᵉ da completa solo la versión viveka; las demás, «Uparitiṇṇaṃ suttānaṃ vitthāretabbanti» y solo el párrafo 4: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da completa solo la versión viveka; las demás, «Uparitiṇṇaṃ suttānaṃ vitthāretabbanti» y solo el párrafo 4: contenido referenciado y omitido",
+   "posicion": 190,
+   "lema": "apadā"
   },
   {
    "nota": "SN 45.139|15",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "a° a° maggam bahulīkarotīti Uparitiṇṇaṃ suttānaṃ vitthāretabbanti . (RĀGAVINAYA-) 4.",
-   "nota_revision": "Eᵉ da completa solo la versión viveka; las demás, «Uparitiṇṇaṃ suttānaṃ vitthāretabbanti» y solo el párrafo 4: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da completa solo la versión viveka; las demás, «Uparitiṇṇaṃ suttānaṃ vitthāretabbanti» y solo el párrafo 4: contenido referenciado y omitido",
+   "posicion": 192,
+   "lema": "dvipadā"
   },
   {
    "nota": "SN 45.139|16",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "a° a° maggam bahulīkarotīti Uparitiṇṇaṃ suttānaṃ vitthāretabbanti . (RĀGAVINAYA-) 4.",
-   "nota_revision": "Eᵉ da completa solo la versión viveka; las demás, «Uparitiṇṇaṃ suttānaṃ vitthāretabbanti» y solo el párrafo 4: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da completa solo la versión viveka; las demás, «Uparitiṇṇaṃ suttānaṃ vitthāretabbanti» y solo el párrafo 4: contenido referenciado y omitido",
+   "posicion": 239,
+   "lema": "bahulīkarissati"
   },
   {
    "nota": "SN 45.139|18",
@@ -1596,77 +1972,99 @@
    "veredicto": "OTHER",
    "pagina": "142. Yāvatā bhikkhave, sattā apadā vā dipadā vā catuppadā",
    "nota_revision": "dipadā por dvipadā",
-   "lectura": "dipadā"
+   "lectura": "dipadā",
+   "posicion": 283,
+   "lema": "dvipadā"
   },
   {
    "nota": "SN 45.139|18",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "a° a° maggam bahulīkarotīti Uparitiṇṇaṃ suttānaṃ vitthāretabbanti . (RĀGAVINAYA-) 4.",
-   "nota_revision": "Eᵉ da completa solo la versión viveka; las demás, «Uparitiṇṇaṃ suttānaṃ vitthāretabbanti» y solo el párrafo 4: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da completa solo la versión viveka; las demás, «Uparitiṇṇaṃ suttānaṃ vitthāretabbanti» y solo el párrafo 4: contenido referenciado y omitido",
+   "posicion": 283,
+   "lema": "dvipadā"
   },
   {
    "nota": "SN 45.139|6",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "ariyam aṭṭhaṅgikam maggam bhāveti a° a° maggam bahulīkarotīti",
-   "nota_revision": ""
+   "nota_revision": "",
+   "posicion": 95,
+   "lema": "maggaṃ bhāveti ariyaṃ aṭṭhaṅgikaṃ maggaṃ bahulīkarotīti"
   },
   {
    "nota": "SN 45.149|10",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "Paragaṅgāpeyyālīvaṇṇiyato paripuṇṇasuttan ti vitthāramaggī Bījā.",
-   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido",
+   "posicion": 88,
+   "lema": "pathaviṃ"
   },
   {
    "nota": "SN 45.149|11",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "Paragaṅgāpeyyālīvaṇṇiyato paripuṇṇasuttan ti vitthāramaggī Bījā.",
-   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido",
+   "posicion": 90,
+   "lema": "pathaviyaṃ"
   },
   {
    "nota": "SN 45.149|12",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "Paragaṅgāpeyyālīvaṇṇiyato paripuṇṇasuttan ti vitthāramaggī Bījā.",
-   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido",
+   "posicion": 95,
+   "lema": "karīyanti"
   },
   {
    "nota": "SN 45.149|13",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "Paragaṅgāpeyyālīvaṇṇiyato paripuṇṇasuttan ti vitthāramaggī Bījā.",
-   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido",
+   "posicion": 155,
+   "lema": "evameva kho bhikkhave bhikkhu sīlaṃ nissāya sīle patiṭṭhāya ariyaṃ aṭṭhaṅgikaṃ maggaṃ bhāveti ariyaṃ aṭṭhaṅgikaṃ maggaṃ bahulīkaroti kathañca bhikkhave bhikkhu sīlaṃ nissāya sīle patiṭṭhāya ariyaṃ aṭṭhaṅgikaṃ maggaṃ bhāveti ariyaṃ aṭṭhaṅgikaṃ maggaṃ bahulīkaroti idha bhikkhave bhikkhu sammādiṭṭhiṃ bhāveti rāgavinayapariyosānaṃ dosavinayapariyosānaṃ mohavinayapariyosānaṃ sammāsamādhiṃ bhāveti rāgavinayapariyosānaṃ dosavinayapariyosānaṃ mohavinayapariyosānaṃ evaṃ kho bhikkhave bhikkhu sīlaṃ nissāya sīle patiṭṭhāya ariyaṃ aṭṭhaṅgikaṃ maggaṃ bhāveti ariyaṃ aṭṭhaṅgikaṃ maggaṃ bahulīkarotīti"
   },
   {
    "nota": "SN 45.149|19",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "Paragaṅgāpeyyālīvaṇṇiyato paripuṇṇasuttan ti vitthāramaggī Bījā.",
-   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido",
+   "posicion": 239,
+   "lema": "karīyanti"
   },
   {
    "nota": "SN 45.149|22",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "Paragaṅgāpeyyālīvaṇṇiyato paripuṇṇasuttan ti vitthāramaggī Bījā.",
-   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido",
+   "posicion": 249,
+   "lema": "karīyanti"
   },
   {
    "nota": "SN 45.149|9",
    "testigo": "Ee",
    "veredicto": "OMITS",
    "pagina": "Paragaṅgāpeyyālīvaṇṇiyato paripuṇṇasuttan ti vitthāramaggī Bījā.",
-   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido"
+   "nota_revision": "Eᵉ da solo la versión viveka y cierra con «paripuṇṇasuttan ti vitthāramaggī»: contenido referenciado y omitido",
+   "posicion": 85,
+   "lema": "karīyanti"
   },
   {
    "nota": "SN 45.181|4",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "abhiññāya -…pe…- pariññāya -…pe…- parikkhayāya -…pe…- pahānāya ariyo aṭṭhaṅgiko maggo",
-   "nota_revision": "las tres palabras están, separadas por -…pe…- (cada una abre un sutta abreviado). Jorge 2026-12-08: las marcas intercaladas son abreviación"
+   "nota_revision": "las tres palabras están, separadas por -…pe…- (cada una abre un sutta abreviado). Jorge 2026-12-08: las marcas intercaladas son abreviación",
+   "posicion": 88,
+   "lema": "pariññāya parikkhayāya pahānāya"
   },
   {
    "nota": "SN 45.70|2",
@@ -1674,14 +2072,18 @@
    "veredicto": "OTHER",
    "pagina": "70. sāvatthiyaṃ: Ekadhammo bhikkhave, bahukāro ariyassa",
    "nota_revision": "bahukāro por bahūpakāro; la lectura del motor era de otro pasaje",
-   "lectura": "bahukāro"
+   "lectura": "bahukāro",
+   "posicion": 5,
+   "lema": "bahūpakāro"
   },
   {
    "nota": "SN 45.71-75|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "bahulīkarotī ti Sīla. 2. °yad idaṃ sīlasampadā …pe… Chanda.",
-   "nota_revision": "la apertura se abrevia con «°» y el número de sección"
+   "nota_revision": "la apertura se abrevia con «°» y el número de sección",
+   "posicion": 2,
+   "lema": "sāvatthinidānaṃ"
   },
   {
    "nota": "SN 45.71-75|2",
@@ -1689,14 +2091,18 @@
    "veredicto": "OTHER",
    "pagina": "71. Ekadhammo bhikkhave, bahukāro ariyassa",
    "nota_revision": "bahukāro por bahūpakāro",
-   "lectura": "bahukāro"
+   "lectura": "bahukāro",
+   "posicion": 5,
+   "lema": "bahūpakāro"
   },
   {
    "nota": "SN 46.20|2",
    "testigo": "Ce",
    "veredicto": "TITLE",
    "pagina": "",
-   "nota_revision": "uddāna (sūriyūpamā); sin página para el motor"
+   "nota_revision": "uddāna (sūriyūpamā); sin página para el motor",
+   "posicion": 39,
+   "lema": "pāṇā sūriyūpamā"
   },
   {
    "nota": "SN 46.28|7",
@@ -1704,21 +2110,27 @@
    "veredicto": "OTHER",
    "pagina": "Upekhāsambojjhaṅgam bhāveti vivekavirāga° nirodhanissitām vipulam",
    "nota_revision": "en el sitio de vossaggapariṇāmiṃ Eᵉ trae nirodhanissitām y sigue vipulam",
-   "lectura": "nirodhanissitām"
+   "lectura": "nirodhanissitām",
+   "posicion": 75,
+   "lema": "vossaggapariṇāmiṃ"
   },
   {
    "nota": "SN 46.38|6",
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "…paññāya dubbalīkaraṇāti. 584. Yasmiṃ bhikkhave",
-   "nota_revision": "falta el pasaje de los bojjhaṅga anāvaraṇa, como en SN 46.38|7"
+   "nota_revision": "falta el pasaje de los bojjhaṅga anāvaraṇa, como en SN 46.38|7",
+   "posicion": 90,
+   "lema": "anupakkileso"
   },
   {
    "nota": "SN 46.38|7",
    "testigo": "Ce",
    "veredicto": "OMITS",
    "pagina": "…paññāya dubbalīkaraṇāti. 584. Yasmiṃ bhikkhave",
-   "nota_revision": "la página entera no trae «anāvaraṇā»: Cᵉ pasa de los nīvaraṇa («…dubbalīkaraṇāti.») a «584. Yasmiṃ» sin el pasaje de los bojjhaṅga que acaba en saṃvattantīti"
+   "nota_revision": "la página entera no trae «anāvaraṇā»: Cᵉ pasa de los nīvaraṇa («…dubbalīkaraṇāti.») a «584. Yasmiṃ» sin el pasaje de los bojjhaṅga que acaba en saṃvattantīti",
+   "posicion": 107,
+   "lema": "saṃvattantīti"
   },
   {
    "nota": "SN 46.52|22",
@@ -1726,7 +2138,9 @@
    "veredicto": "HAS",
    "pagina": "nīvaranaṃ Thīnamiddhanīvaraṇam ti iti hidam",
    "nota_revision": "",
-   "lectura": "Thīnamiddhanīvaraṇam ti"
+   "lectura": "Thīnamiddhanīvaraṇam ti",
+   "posicion": 430,
+   "lema": "thinamiddhanīvaraṇanti"
   },
   {
    "nota": "SN 46.56|20",
@@ -1734,14 +2148,18 @@
    "veredicto": "OTHER",
    "pagina": "Evaṃ sahetu sappaccayā ñāṇadassanaṃ hoti",
    "nota_revision": "ñāṇadassanaṃ por ñāṇaṃ dassanaṃ",
-   "lectura": "ñāṇadassanaṃ"
+   "lectura": "ñāṇadassanaṃ",
+   "posicion": 236,
+   "lema": "ñāṇaṃ"
   },
   {
    "nota": "SN 47.16|4",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "Atha kho āyasmā uttiyo yena bhagavā tenupasaṅkami -…pe…- tato tvaṃ uttiya",
-   "nota_revision": ""
+   "nota_revision": "",
+   "posicion": 51,
+   "lema": "ca"
   },
   {
    "nota": "SN 47.22|4",
@@ -1749,7 +2167,9 @@
    "veredicto": "HAS",
    "pagina": "Imesaṃ kho āvuso catunnaṃ satipaṭṭhānānaṃ abhāvitattā",
    "nota_revision": "en 5.308; el motor decía «no se encontró»",
-   "lectura": "satipaṭṭhānānaṃ"
+   "lectura": "satipaṭṭhānānaṃ",
+   "posicion": 137,
+   "lema": "satipaṭṭhānānaṃ"
   },
   {
    "nota": "SN 47.22|5",
@@ -1757,49 +2177,63 @@
    "veredicto": "HAS",
    "pagina": "Catunnañca āvuso, satipaṭṭhānānaṃ bhāvitattā bahulīkatattā",
    "nota_revision": "el banco decía «no se encontró»",
-   "lectura": "satipaṭṭhānānaṃ"
+   "lectura": "satipaṭṭhānānaṃ",
+   "posicion": 150,
+   "lema": "satipaṭṭhānānaṃ"
   },
   {
    "nota": "SN 47.23|1",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "1201. kukkuṭārāme: Ko nu kho āvuso ānanda",
-   "nota_revision": "cabecera «kukkuṭārāme:» en lugar del nidāna"
+   "nota_revision": "cabecera «kukkuṭārāme:» en lugar del nidāna",
+   "posicion": 30,
+   "lema": "sāraṇīyaṃ"
   },
   {
    "nota": "SN 47.23|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Parihānaṃ. 1--2. Pāṭaliputte viharanti Kukkuṭārāme 3.",
-   "nota_revision": "nidāna dado por rango «1--2.»"
+   "nota_revision": "nidāna dado por rango «1--2.»",
+   "posicion": 30,
+   "lema": "sāraṇīyaṃ"
   },
   {
    "nota": "SN 47.27|1",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "1205. kaṇṭakīvane: Asekho asekhoti",
-   "nota_revision": "«kaṇṭakīvane:» abrevia la apertura"
+   "nota_revision": "«kaṇṭakīvane:» abrevia la apertura",
+   "posicion": 8,
+   "lema": "sāriputto"
   },
   {
    "nota": "SN 47.43|2",
    "testigo": "Ke",
    "veredicto": "OMITS",
    "pagina": "atthaṅgamoti . sāvatthīnidānaṃ . ekamidāhaṃ bhikkhave samayaṃ",
-   "nota_revision": "la cabecera «sāvatthīnidānaṃ» corresponde a la sāvatthinidānaṃ de la VRI; «tatra kho bhagavā bhikkhū āmantesi», que en la VRI va además de ella, falta sin marca"
+   "nota_revision": "la cabecera «sāvatthīnidānaṃ» corresponde a la sāvatthinidānaṃ de la VRI; «tatra kho bhagavā bhikkhū āmantesi», que en la VRI va además de ella, falta sin marca",
+   "posicion": 7,
+   "lema": "āmantesi"
   },
   {
    "nota": "SN 47.43|2",
    "testigo": "Se",
    "veredicto": "OMITS",
    "pagina": "atthaṅgamoti. sāvatthīnidānaṃ. ekamidāhaṃ bhikkhave samayaṃ",
-   "nota_revision": "la cabecera «sāvatthīnidānaṃ» corresponde a la sāvatthinidānaṃ de la VRI; «tatra kho bhagavā bhikkhū āmantesi», que en la VRI va además de ella, falta sin marca"
+   "nota_revision": "la cabecera «sāvatthīnidānaṃ» corresponde a la sāvatthinidānaṃ de la VRI; «tatra kho bhagavā bhikkhū āmantesi», que en la VRI va además de ella, falta sin marca",
+   "posicion": 7,
+   "lema": "āmantesi"
   },
   {
    "nota": "SN 47.95-104|5",
    "testigo": "Ke",
    "veredicto": "TITLE",
    "pagina": "",
-   "nota_revision": "uddāna (ganthā anusayena); el motor no casaba el lema"
+   "nota_revision": "uddāna (ganthā anusayena); el motor no casaba el lema",
+   "posicion": 82,
+   "lema": "ganthā anusayena"
   },
   {
    "nota": "SN 47.9|18",
@@ -1807,21 +2241,27 @@
    "veredicto": "OTHER",
    "pagina": "vihārā nikkhāmitvā vihārapacchā chāyāyam paññatte āsane",
    "nota_revision": "vihārapacchā chāyāyam por vihārapacchāyāyaṃ",
-   "lectura": "vihārapacchā chāyāyam"
+   "lectura": "vihārapacchā chāyāyam",
+   "posicion": 116,
+   "lema": "vihārapacchāyāyaṃ"
   },
   {
    "nota": "SN 48.34|3",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "yathābhūtaṃ nappajānanti -…pe…- pajānanti -…pe…- sayaṃ abhiññāsacchikatvā",
-   "nota_revision": "el pasaje «ye ca kho keci … pajānanti» queda dentro de -…pe…-"
+   "nota_revision": "el pasaje «ye ca kho keci … pajānanti» queda dentro de -…pe…-",
+   "posicion": 60,
+   "lema": "ca"
   },
   {
    "nota": "SN 48.50|49",
    "testigo": "Ce",
    "veredicto": "ABBREVIATES",
    "pagina": "Saddhassa hi sāriputta, ariyasāvakassa āraddhaviriyassa etaṃ pāṭikaṅkhaṃ -…pe…-",
-   "nota_revision": "-…pe…- abrevia (5.400)"
+   "nota_revision": "-…pe…- abrevia (5.400)",
+   "posicion": 310,
+   "lema": "samāhitacittassa"
   },
   {
    "nota": "SN 48.64|2",
@@ -1829,7 +2269,9 @@
    "veredicto": "HAS",
    "pagina": "1745. … bahulīkatāni saṃyojanappahānāya saṃvattanti",
    "nota_revision": "Cᵉ da cada término como sutta aparte (1745-1748)",
-   "lectura": "saṃyojanappahānāya"
+   "lectura": "saṃyojanappahānāya",
+   "posicion": 47,
+   "lema": "saṃyojanappahānāya"
   },
   {
    "nota": "SN 48.64|3",
@@ -1837,7 +2279,9 @@
    "veredicto": "HAS",
    "pagina": "addhānapariññāya saṃvattantīti. 1748.",
    "nota_revision": "Cᵉ da cada término como sutta aparte (1745-1748)",
-   "lectura": "saṃvattantīti"
+   "lectura": "saṃvattantīti",
+   "posicion": 52,
+   "lema": "saṃvattanti"
   },
   {
    "nota": "SN 48.6|7",
@@ -1845,7 +2289,9 @@
    "veredicto": "HAS",
    "pagina": "samaṇesu ceva … Te ca panāyasmanto sāmaññatthañca brahmaññatthañca … viharantīti. 1692.",
    "nota_revision": "final de SN 48.6; la cita de los modelos («sāmaññatthaṃ vā brahmaññatthaṃ vā … 1691.») es el final de SN 48.5. El banco decía «otra lectura»",
-   "lectura": "brahmaññatthañca"
+   "lectura": "brahmaññatthañca",
+   "posicion": 91,
+   "lema": "brahmaññatthañca"
   },
   {
    "nota": "SN 51.10|52",
@@ -1853,7 +2299,9 @@
    "veredicto": "HAS",
    "pagina": "supakāsitan ti Tayidam bhante Bhagavato",
    "nota_revision": "",
-   "lectura": "Tayidam"
+   "lectura": "Tayidam",
+   "posicion": 615,
+   "lema": "tayidaṃ"
   },
   {
    "nota": "SN 51.10|53",
@@ -1861,7 +2309,9 @@
    "veredicto": "HAS",
    "pagina": "iddham ceva phitañca vitthāritam bahujaññam",
    "nota_revision": "",
-   "lectura": "vitthāritam"
+   "lectura": "vitthāritam",
+   "posicion": 621,
+   "lema": "vitthāritaṃ"
   },
   {
    "nota": "SN 51.11|33",
@@ -1869,7 +2319,9 @@
    "veredicto": "OTHER",
    "lectura": "tatravāsim",
    "pagina": "amutra uppādiṃ tatravāsim evaṃnāmo",
-   "nota_revision": "tatravāsim por tatrāpāsiṃ"
+   "nota_revision": "tatravāsim por tatrāpāsiṃ",
+   "posicion": 497,
+   "lema": "tatrāpāsiṃ"
   },
   {
    "nota": "SN 51.17|40",
@@ -1877,14 +2329,18 @@
    "veredicto": "HAS",
    "pagina": "4. Ye hi keci bhikkhave etarahi … iddhividam paccanubhonti eko pi hutvā",
    "nota_revision": "sección 4, completa",
-   "lectura": "paccanubhonti"
+   "lectura": "paccanubhonti",
+   "posicion": 271,
+   "lema": "paccanubhonti"
   },
   {
    "nota": "SN 51.17|41",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "paccanubhosuṃ …pe… paccanubhossanti …pe… paccanubhonti …pe…",
-   "nota_revision": "…pe… abrevia"
+   "nota_revision": "…pe… abrevia",
+   "posicion": 275,
+   "lema": "honti"
   },
   {
    "nota": "SN 52.8|20",
@@ -1892,63 +2348,81 @@
    "veredicto": "OTHER",
    "lectura": "vivekapabbhāraṃtathā",
    "pagina": "vivekapabbhāraṃtathā hīnāyāvattissatīti",
-   "nota_revision": "«taṃ vata» se lee «tathā», unido a vivekapabbhāraṃ"
+   "nota_revision": "«taṃ vata» se lee «tathā», unido a vivekapabbhāraṃ",
+   "posicion": 146,
+   "lema": "vata"
   },
   {
    "nota": "SN 53.45-54|5",
    "testigo": "Ee",
    "veredicto": "TITLE",
    "pagina": "",
-   "nota_revision": "colofón del saṃyutta / instrucción de desarrollo; el motor no casaba el lema"
+   "nota_revision": "colofón del saṃyutta / instrucción de desarrollo; el motor no casaba el lema",
+   "posicion": 86,
+   "lema": "vitthāretabbaṃ dasamaṃ yathā maggasaṃyuttaṃ tathā vitthāretabbaṃ"
   },
   {
    "nota": "SN 54.15|10",
    "testigo": "Ke",
    "veredicto": "ABBREVIATES",
    "pagina": "yathā bhūtamayaṃ veyyākaraṇaṃ evaṃ vitthāretabbaṃ",
-   "nota_revision": "instrucción de desarrollar"
+   "nota_revision": "instrucción de desarrollar",
+   "posicion": 117,
+   "lema": "ānāpānassatisamādhi"
   },
   {
    "nota": "SN 54.15|10",
    "testigo": "Se",
    "veredicto": "OMITS",
    "pagina": "vijjāvimuttiṃ paripūrentīti. (yathā bhūtamayaṃ veyyākaraṇaṃ evaṃ vitthāretabbaṃ).",
-   "nota_revision": "Sᵉ sustituye la explicación por «(yathā bhūtamayaṃ veyyākaraṇaṃ evaṃ vitthāretabbaṃ)»: contenido referenciado y omitido"
+   "nota_revision": "Sᵉ sustituye la explicación por «(yathā bhūtamayaṃ veyyākaraṇaṃ evaṃ vitthāretabbaṃ)»: contenido referenciado y omitido",
+   "posicion": 117,
+   "lema": "ānāpānassatisamādhi"
   },
   {
    "nota": "SN 54.9|12",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "dasa pi bhikkhū vīsampi° tiṃsam pi bhikkhū",
-   "nota_revision": ""
+   "nota_revision": "",
+   "posicion": 142,
+   "lema": "vīsampi bhikkhū"
   },
   {
    "nota": "SN 55.33|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "3--5. Idha bhikkhave ariyasāvako Buddhe° °Iti pi so Bhagavā …pe… satthā° °bhagavāti Dhamme Saṅghe 6. Paññavā hoti",
-   "nota_revision": "«°» y «…pe…» en la fórmula, unas 8 palabras antes. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+   "nota_revision": "«°» y «…pe…» en la fórmula, unas 8 palabras antes. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)",
+   "posicion": 37,
+   "lema": "puna caparaṃ bhikkhave ariyasāvako"
   },
   {
    "nota": "SN 55.42|1",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Buddhe aveccappasādena samannāgato hoti° Dhamme Saṅghe Vigatamalamaccherena",
-   "nota_revision": "«°» dos palabras antes del sitio. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)"
+   "nota_revision": "«°» dos palabras antes del sitio. Jorge 2026-12-08: «°» y «pe» indican abreviación (antes: lista dicha una vez, omite)",
+   "posicion": 37,
+   "lema": "puna caparaṃ bhikkhave ariyasāvako"
   },
   {
    "nota": "SN 55.42|8",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "udakassa pamāṇaṃ gaṇetuṃ° °teva saṅkham gacchatī ti",
-   "nota_revision": "dentro del tramo abreviado con °; el saṅkham de Eᵉ es el del final (nota 10)"
+   "nota_revision": "dentro del tramo abreviado con °; el saṅkham de Eᵉ es el del final (nota 10)",
+   "posicion": 120,
+   "lema": "saṅkhyaṃ"
   },
   {
    "nota": "SN 55.42|9",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "udakassa pamāṇaṃ gaṇetuṃ° °teva saṅkham gacchatī ti",
-   "nota_revision": "° abrevia"
+   "nota_revision": "° abrevia",
+   "posicion": 142,
+   "lema": "asaṅkhyeyyo"
   },
   {
    "nota": "SN 55.6|37",
@@ -1956,7 +2430,9 @@
    "veredicto": "OTHER",
    "pagina": "14. Yadā mayam bhante suṇoma Kāsīhi Vajjī …pe…",
    "nota_revision": "",
-   "lectura": "suṇoma"
+   "lectura": "suṇoma",
+   "posicion": 383,
+   "lema": "suṇāma"
   },
   {
    "nota": "SN 55.6|38",
@@ -1964,14 +2440,18 @@
    "veredicto": "OTHER",
    "pagina": "14. Yadā mayam bhante suṇoma Kāsīhi Vajjī …pe… 15.",
    "nota_revision": "Vajjī por vajjīsu",
-   "lectura": "Vajjī"
+   "lectura": "Vajjī",
+   "posicion": 385,
+   "lema": "vajjīsu"
   },
   {
    "nota": "SN 55.6|45",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "15. Vajjīhi Malle 16. Mallehi Kosale 17.",
-   "nota_revision": "secciones numeradas sin texto"
+   "nota_revision": "secciones numeradas sin texto",
+   "posicion": 465,
+   "lema": "suṇāma"
   },
   {
    "nota": "SN 55.6|46",
@@ -1979,7 +2459,9 @@
    "veredicto": "HAS",
    "pagina": "16. Mallehi Kosale 17.",
    "nota_revision": "la sección se reduce a «Mallehi Kosale», que contiene la palabra",
-   "lectura": "Mallehi"
+   "lectura": "Mallehi",
+   "posicion": 466,
+   "lema": "mallehi"
   },
   {
    "nota": "SN 55.6|47",
@@ -1987,21 +2469,27 @@
    "veredicto": "HAS",
    "pagina": "15. Vajjīhi Malle 16. Mallehi Kosale 17.",
    "nota_revision": "la etapa queda en los dos nombres; kosale está",
-   "lectura": "Kosale"
+   "lectura": "Kosale",
+   "posicion": 467,
+   "lema": "kosale"
   },
   {
    "nota": "SN 55.6|48",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "15. Vajjīhi Malle 16. Mallehi Kosale 17.",
-   "nota_revision": "secciones numeradas sin texto, como SN 55.6|45"
+   "nota_revision": "secciones numeradas sin texto, como SN 55.6|45",
+   "posicion": 486,
+   "lema": "suṇāma"
   },
   {
    "nota": "SN 56.32|5",
    "testigo": "Ee",
    "veredicto": "ABBREVIATES",
    "pagina": "Ahaṃ dukkham ariyasaccaṃ yathābhūtam abhisamecca …pe… dukkhanirodhagāminipaṭipadam",
-   "nota_revision": "«…pe…» (peyyāla) en el sitio, sección «Yo ca kho bhikkhave». Jorge 2026-12-08: abreviación. El clasificador daba «omite» porque la continuación repite el comienzo del lema"
+   "nota_revision": "«…pe…» (peyyāla) en el sitio, sección «Yo ca kho bhikkhave». Jorge 2026-12-08: abreviación. El clasificador daba «omite» porque la continuación repite el comienzo del lema",
+   "posicion": 89,
+   "lema": "ariyasaccaṃ yathābhūtaṃ abhisamecca dukkhasamudayaṃ ariyasaccaṃ yathābhūtaṃ abhisamecca dukkhanirodhaṃ"
   },
   {
    "nota": "SN 6.1|15",
@@ -2009,7 +2497,9 @@
    "veredicto": "OTHER",
    "pagina": "cittaṃ namati no dhammadesanāyāti . athakho brahmuno",
    "nota_revision": "dhammadesanāyāti por dhammadesanāya",
-   "lectura": "dhammadesanāyāti"
+   "lectura": "dhammadesanāyāti",
+   "posicion": 114,
+   "lema": "dhammadesanāya"
   },
   {
    "nota": "SN 6.1|21",
@@ -2017,7 +2507,9 @@
    "veredicto": "HAS",
    "pagina": "samalehi cintito apāpuretaṃ amatassa",
    "nota_revision": "al final de la página; el banco decía «no se encontró»",
-   "lectura": "apāpuretaṃ"
+   "lectura": "apāpuretaṃ",
+   "posicion": 210,
+   "lema": "apāpuretaṃ"
   },
   {
    "nota": "SN 6.1|25",
@@ -2025,14 +2517,18 @@
    "veredicto": "OTHER",
    "pagina": "vicara loke desetu bhagavā dhammaṃ",
    "nota_revision": "desetu por desassu",
-   "lectura": "desetu"
+   "lectura": "desetu",
+   "posicion": 239,
+   "lema": "desassu"
   },
   {
    "nota": "SN 6.1|38",
    "testigo": "Ke",
    "veredicto": "NOT_FOUND",
    "pagina": "",
-   "nota_revision": "el sitio no está en el tramo visto"
+   "nota_revision": "el sitio no está en el tramo visto",
+   "posicion": 380,
+   "lema": "bhagavatā"
   },
   {
    "nota": "SN 7.22|1",
@@ -2040,7 +2536,9 @@
    "veredicto": "OTHER",
    "pagina": "bhagavā sakkesu viharati khomadussannāma sakyānaṃ nigamo",
    "nota_revision": "khomadussannāma por khomadussaṃ nāmaṃ",
-   "lectura": "khomadussannāma"
+   "lectura": "khomadussannāma",
+   "posicion": 11,
+   "lema": "nāmaṃ"
   },
   {
    "nota": "SN 9.2|6",
@@ -2048,7 +2546,9 @@
    "veredicto": "OTHER",
    "pagina": "mando samucchito bandhesu muttam",
    "nota_revision": "bandhesu por baddhesu",
-   "lectura": "bandhesu"
+   "lectura": "bandhesu",
+   "posicion": 72,
+   "lema": "baddhesu"
   }
  ]
 }

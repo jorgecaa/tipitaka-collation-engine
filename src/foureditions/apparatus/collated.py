@@ -2705,6 +2705,9 @@ def aparato(uid: str, review: bool = None) -> dict:
             note.setdefault('apartan', {})[s] = {
                 'que': note['testigos'].get(s),
                 'por': (excluded.get((note['_k'], s)) or ('',))[0],
+                # what the check of the witness's text found (`omission_heat`, `_second`), for
+                # `unknown.with_refuted` (2026-12-22)
+                'como': (excluded.get((note['_k'], s)) or ('', ''))[1],
                 'direccion': (note.get('direcciones') or {}).get(s),
                 'pagina': (note.get('paginas') or {}).get(s)}
             note['testigos'].pop(s, None)
