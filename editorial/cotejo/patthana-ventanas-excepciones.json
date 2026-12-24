@@ -1,0 +1,636 @@
+{
+ "_": "Correcciones a mano de data/units/patthana-ventanas.json (docs/PLAN-patthana.md, fase 1). Las aplica patthana_windows_build; sobreviven a una nueva generación. Los lugares de la PTS son volumen:página:línea de GRETIL, desde 0.",
+ "excepciones": [
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vedanāttikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "anuloma"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:317:0",
+   "fin": "Tikap III:319:9",
+   "fecha": "2026-12-24",
+   "motivo": "p. 317: «[II. VEDANĀTTIKAṂ PAṬICCAVĀRO Anulomaṃ.]»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vedanāttikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "paccanīya"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:319:10",
+   "fin": "Tikap III:319:29",
+   "fecha": "2026-12-24",
+   "motivo": "p. 319: «[Paccanīya.]»; termina con «The rest mainly follows the Kusalattika»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vedanāttikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "pts",
+   "ausente": "abreviada",
+   "fecha": "2026-12-24",
+   "motivo": "p. 319: «The other two Gaṇanās follow»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vedanāttikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "paccanīyānuloma"
+   },
+   "edición": "pts",
+   "ausente": "abreviada",
+   "fecha": "2026-12-24",
+   "motivo": "p. 319: «The other two Gaṇanās follow»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vedanāttikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "anuloma"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:320:3",
+   "fin": "Tikap III:326:35",
+   "fecha": "2026-12-24",
+   "motivo": "p. 320: «[Pañhavāro.]»; p. 326: «Pañhavārassa anulomaṃ»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vedanāttikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "paccanīya"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:327:0",
+   "fin": "Tikap III:327:14",
+   "fecha": "2026-12-24",
+   "motivo": "p. 327: «[Paccanīya.]» … «Paccanīyaṃ»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vedanāttikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:327:15",
+   "fin": "Tikap III:327:16",
+   "fecha": "2026-12-24",
+   "motivo": "p. 327: una sola remisión para los dos modos mixtos, «Yathā Kusalattikassa …»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vedanāttikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "paccanīyānuloma"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:327:17",
+   "fin": "Tikap III:327:18",
+   "fecha": "2026-12-24",
+   "motivo": "p. 327: «Paccanīyānulomaṃ. Vedanāttikaṃ niṭṭhitaṃ»; el texto, en la remisión anterior"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vipākattikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "anuloma"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:328:0",
+   "fin": "Tikap III:329:18",
+   "fecha": "2026-12-24",
+   "motivo": "p. 328: «[III. VIPĀKATTIKAṂ PAṬICCAVĀRO.]»; p. 329: «Anulomagaṇanā niṭṭhitā»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vipākattikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "paccanīya"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:329:19",
+   "fin": "Tikap III:329:22",
+   "fecha": "2026-12-24",
+   "motivo": "p. 329: «[Paccanīyaṃ.]»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vipākattikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "pts",
+   "ausente": "abreviada",
+   "fecha": "2026-12-24",
+   "motivo": "p. 329: «then the other two gaṇanās»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vipākattikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "paccanīyānuloma"
+   },
+   "edición": "pts",
+   "ausente": "abreviada",
+   "fecha": "2026-12-24",
+   "motivo": "p. 329: «then the other two gaṇanās»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vipākattikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "anuloma"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:329:28",
+   "fin": "Tikap III:330:26",
+   "fecha": "2026-12-24",
+   "motivo": "p. 329: «Passing over the first (hetu) section, the second (ārammaṇa) runs:--»; p. 330: «Anulomaṃ»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vipākattikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "paccanīya"
+   },
+   "edición": "pts",
+   "ausente": "abreviada",
+   "fecha": "2026-12-24",
+   "motivo": "p. 330: «The other three gaṇanās follow»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vipākattikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "pts",
+   "ausente": "abreviada",
+   "fecha": "2026-12-24",
+   "motivo": "p. 330: «The other three gaṇanās follow»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "vipākattikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "paccanīyānuloma"
+   },
+   "edición": "pts",
+   "ausente": "abreviada",
+   "fecha": "2026-12-24",
+   "motivo": "p. 330: «The other three gaṇanās follow»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "upādinnattikaṃ",
+    "capítulo": "paṭiccavāro",
+    "modo": "anuloma"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:331:0",
+   "fin": "Tikap III:331:11",
+   "fecha": "2026-12-24",
+   "motivo": "p. 331: «[IV. UPĀDIṆṆATTIKAṂ PAṬICCAVĀRO Anulomaṃ.]»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "upādinnattikaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "anuloma"
+   },
+   "edición": "pts",
+   "inicio": "Tikap III:331:16",
+   "fin": "Tikap III:332:16",
+   "fecha": "2026-12-24",
+   "motivo": "p. 331: «In the Pañhavāra, at No. 10 of the paccayas (purejāta):--»; p. 332: «15 (āhāra)»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.2",
+    "matriz": "arūpāvacaradukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1453:2+88",
+   "fecha": "2026-12-24",
+   "motivo": "arūpāvacaraduka: lo que precede es el rūpāvacaraduka"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.3",
+    "matriz": "hetusahetukadukādikusalattikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1460:0+57",
+   "fecha": "2026-12-24",
+   "motivo": "lo que precede es la remisión que cierra la sección anterior, «sahetukadukasadisaṃ)»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.18",
+    "matriz": "kusalattikasaraṇadukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1628:1+34",
+   "fecha": "2026-12-24",
+   "motivo": "la sección empieza en su propia fórmula; el alineamiento la dejaba en la anterior"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.10",
+    "matriz": "hetusahetukādidukānikusalattikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1526:3",
+   "fecha": "2026-12-24",
+   "motivo": "la sección empieza en su propia fórmula; el alineamiento la dejaba en la anterior"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.11",
+    "matriz": "sanidassanattikasappaccayadukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1558:2+38",
+   "ausente": "no impresa",
+   "fecha": "2026-12-24",
+   "motivo": "Cᵉ no imprime el sappaccayaduka: tras «hetuyā tīṇi» sigue el sanidassanaduka"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.11",
+    "matriz": "sanidassanattikasanidassanadukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1558:2+38",
+   "fecha": "2026-12-24",
+   "motivo": "«tīṇi» cierra la sección anterior"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "kusalattikaṃ",
+    "pada": null,
+    "capítulo": "paṭiccavāro",
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "bjt",
+   "corte": "ap-pat:41:7",
+   "fecha": "2026-12-24",
+   "motivo": "título propio, «anulomapaccanīyaṃ. 1-89.»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.17",
+    "matriz": "hetudukaajjhattattikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1616:0+31",
+   "fecha": "2026-12-24",
+   "motivo": "la edición dice en su lugar que el ajjhattattika no se obtiene"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.17",
+    "matriz": "hetudukaajjhattattikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "se",
+   "corte": "45-Patthana-6.txt:11504",
+   "fecha": "2026-12-24",
+   "motivo": "la edición dice en su lugar que el ajjhattattika no se obtiene"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh V.1",
+    "matriz": "hetuhetusampayuttadukakusalattikaṃ",
+    "pada": "akusalapadaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "paccanīya"
+   },
+   "edición": "se",
+   "corte": "44-Patthana-5.txt:4787",
+   "fecha": "2026-12-24",
+   "motivo": "segunda fórmula del pañhāvāra, con ārammaṇapaccaya: la primera es el anuloma"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh V.1",
+    "matriz": "nahetusahetukadukakusalattikaṃ",
+    "pada": "abyākatapadaṃ",
+    "capítulo": "pañhāvāro",
+    "modo": "paccanīya"
+   },
+   "edición": "se",
+   "corte": "44-Patthana-5.txt:4921",
+   "fecha": "2026-12-24",
+   "motivo": "segunda fórmula del pañhāvāra: la primera, con sus números, es el anuloma"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.11",
+    "matriz": "sanidassanattikasappaccayadukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "se",
+   "corte": "45-Patthana-6.txt:7220",
+   "ausente": "no impresa",
+   "fecha": "2026-12-24",
+   "motivo": "Sᵉ no imprime el sappaccayaduka: el título es del sanidassanaduka"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.11",
+    "matriz": "sanidassanattikasanidassanadukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "se",
+   "corte": "45-Patthana-6.txt:7220",
+   "fecha": "2026-12-24",
+   "motivo": "título propio, en dos líneas"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh V.3",
+    "matriz": "hetudukacittānuparivattidukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "se",
+   "corte": "44-Patthana-5.txt:16305",
+   "fecha": "2026-12-24",
+   "motivo": "título propio"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh V.3",
+    "matriz": "upādānagocchakahetudukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "se",
+   "corte": "44-Patthana-5.txt:16597",
+   "fecha": "2026-12-24",
+   "motivo": "título propio"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "āsavadukaṃ",
+    "pada": null,
+    "capítulo": "pañhāvāro",
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "pts",
+   "corte": "Dukap:168:19",
+   "fecha": "2026-12-24",
+   "motivo": "empieza tras «Paccaniyaṃ», que cierra el paccanīya; las listas van en dos columnas"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "āsavasampayuttadukaṃ",
+    "pada": null,
+    "capítulo": "pañhāvāro",
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "pts",
+   "corte": "Dukap:194:4",
+   "fecha": "2026-12-24",
+   "motivo": "empieza tras «Paccaniyaṃ», que cierra el paccanīya; las listas van en dos columnas"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "āsavaāsavasampayuttadukaṃ",
+    "pada": null,
+    "capítulo": "pañhāvāro",
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "pts",
+   "corte": "Dukap:203:0",
+   "fecha": "2026-12-24",
+   "motivo": "«Hetupaccayā, nārammaṇe cattāri»: primera línea de la lista"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "hetuhetusampayuttadukaṃ",
+    "pada": null,
+    "capítulo": "paṭiccavāro",
+    "modo": null
+   },
+   "edición": "pts",
+   "corte": "Dukap:69:13",
+   "fecha": "2026-12-24",
+   "motivo": "título del editor, «[V. HETU-CEVA-HETUSAMPAYUTTA-DUKAṂ.]»; la línea anterior cierra el duka IV"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "saññojanasaññojanasampayuttadukaṃ",
+    "pada": null,
+    "capítulo": "paṭiccavāro",
+    "modo": "paccanīya"
+   },
+   "edición": "pts",
+   "corte": "Dukap:239:24",
+   "fecha": "2026-12-24",
+   "motivo": "empieza en la fórmula; «sabbattha …» cierra los números del anuloma"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "nīvaraṇanīvaraṇasampayuttadukaṃ",
+    "pada": null,
+    "capítulo": "paṭiccavāro",
+    "modo": "paccanīya"
+   },
+   "edición": "pts",
+   "corte": "Dukap:319:17",
+   "fecha": "2026-12-24",
+   "motivo": "empieza en la fórmula; «sabbattha …» cierra los números del anuloma"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "parāmāsadukaṃ",
+    "pada": null,
+    "capítulo": "paṭiccavāro",
+    "modo": "paccanīya"
+   },
+   "edición": "pts",
+   "corte": "Dukap:325:22",
+   "fecha": "2026-12-24",
+   "motivo": "empieza en la fórmula; «sabbattha …» cierra los números del anuloma"
+  }
+ ],
+ "resúmenes": [
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:333:0",
+   "fin": "Tikap III:333:2",
+   "unidades": [
+    "Paṭṭh I.3"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 333: «5. Sankiliṭṭhasankilesikattika», solo enumerado"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:333:3",
+   "fin": "Tikap III:335:32",
+   "unidades": [
+    "Paṭṭh II.1"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "pp. 333–335: tikas 6 a 21, enumerados, con los pasajes que cita el comentario"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:336:0",
+   "fin": "Tikap III:339:12",
+   "unidades": [
+    "Paṭṭh IV.1"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 336: «The contents of the remainder of the work are those enumerated …»: de Sārammaṇaduka a Saraṇaduka. La misma página dice que la primera mitad se publicó completa en 1906 (Dukap)"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:340:0",
+   "fin": "Tikap III:340:27",
+   "unidades": [
+    "Paṭṭh V.1"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 340: «DUKA-TIKA-PAṬṬHĀNA»"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:341:0",
+   "fin": "Tikap III:341:16",
+   "unidades": [
+    "Paṭṭh V.2"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 341: «TIKA-DUKAPAṬṬHĀNA»"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:342:0",
+   "fin": "Tikap III:342:18",
+   "unidades": [
+    "Paṭṭh V.5"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 342: «TIKA-TIKAPAṬṬHĀNA»"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:343:0",
+   "fin": "Tikap III:343:13",
+   "unidades": [
+    "Paṭṭh V.3"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 343: «DUKA-DUKAPAṬṬHĀNA»"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:343:20",
+   "fin": "Tikap III:344:2",
+   "unidades": [
+    "Paṭṭh VI.2",
+    "Paṭṭh VI.3",
+    "Paṭṭh VI.4",
+    "Paṭṭh VI.5",
+    "Paṭṭh VI.6"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 343: «PACCANĪYA PAṬṬHĀNA»"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:344:3",
+   "fin": "Tikap III:344:15",
+   "unidades": [
+    "Paṭṭh VI.8",
+    "Paṭṭh VI.9",
+    "Paṭṭh VI.10",
+    "Paṭṭh VI.11",
+    "Paṭṭh VI.12",
+    "Paṭṭh VI.13"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 344: «ANULOMA-PACCANĪYAPAṬṬHĀNA»"
+  },
+  {
+   "edición": "pts",
+   "inicio": "Tikap III:344:16",
+   "fin": "Tikap III:344:31",
+   "unidades": [
+    "Paṭṭh VI.15",
+    "Paṭṭh VI.16",
+    "Paṭṭh VI.17",
+    "Paṭṭh VI.18",
+    "Paṭṭh VI.19",
+    "Paṭṭh VI.20"
+   ],
+   "fecha": "2026-12-24",
+   "motivo": "p. 344: «PACCANĪYĀNULOMAPAṬṬHĀNA»"
+  }
+ ]
+}

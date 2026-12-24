@@ -1,12 +1,13 @@
 # Unit tables
 
 A unit table is the bridge between a project unit and the locators used by each
-edition. This repository includes three:
+edition. This repository includes three, and a file of windows for one work:
 
 | File | Rows | Use |
 |---|---|---|
 | `data/units/sn56.json` | 5 | SN 56.11 plus the next four rows |
-| `data/units/tipitaka.json` | 6,995 | complete table; the standalone targets do not use it |
+| `data/units/tipitaka.json` | 6,996 | complete table; the standalone targets do not use it |
+| `data/units/patthana-ventanas.json` | 2,157 sections | not a unit table: where each section of the Paṭṭhāna begins and ends in the six editions (`docs/PLAN-patthana.md`, phase 1). The collation does not read it yet |
 | `data/units/sn1.json` | 272 | 271 SN I units plus the `SN 12.1` sentinel |
 
 The build copies the selected table to `data/derived/foureditions.json`, the path

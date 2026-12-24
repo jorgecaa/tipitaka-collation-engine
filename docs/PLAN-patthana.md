@@ -1,8 +1,8 @@
 # Plan: un algoritmo de colación propio para el Paṭṭhāna
 
-Estado: propuesto el 2026-12-24. **Fase 0 hecha ese día, sin commit; del algoritmo, nada implementado.**
-Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. La fase 1 empieza cuando Jorge
-lo pida.
+Estado: propuesto el 2026-12-24. **Fases 0 y 1 hechas ese día; del algoritmo, nada implementado.**
+Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. De la fase 1 falta que Jorge
+revise la lista de secciones dudosas.
 
 ## Objetivo
 
@@ -280,6 +280,62 @@ comparar el algoritmo nuevo se usará esta orden, que se puede repetir. El tiemp
 **Hecho cuando:** las 370.994 palabras de la base están en una sección y solo en una; cada sección tiene
 inicio y fin, o una ausencia declarada, en las seis ediciones; las primeras y últimas palabras coinciden con
 la fuente en todas; cambiar una letra de una fuente detiene el cotejo.
+
+#### Resultado (2026-12-24)
+
+Cumplido. El archivo sale idéntico en dos generaciones, en unos 30 segundos.
+
+| Qué | Dónde |
+|---|---|
+| Las ventanas | `data/units/patthana-ventanas.json`, una línea por sección |
+| Correcciones a mano, con fecha y motivo | `editorial/cotejo/patthana-ventanas-excepciones.json` |
+| Lista de lugares dudosos | `research/precision/patthana_ventanas_dudosas.tsv` |
+| Lo que lee el cotejo | `src/foureditions/alignment/patthana_windows.py` |
+| El generador, aparte | `src/foureditions/alignment/patthana_windows_build.py` |
+| Pruebas | `tests/test_patthana_windows.py` |
+
+**D3.** La fila `Paṭṭh V.5` está en la tabla, entre V.2 y V.3. En V.2, Sᵉ termina ahora en la línea 14674. No se
+encontró código que ordene las unidades por su número. El tramo de `abh03m10` entra en Paṭṭh IV.1 **solo en el
+archivo de ventanas**: el motor general sigue leyendo un archivo por unidad.
+
+**La base:** 2.157 secciones, que cubren las 370.994 palabras una sola vez.
+
+| Edición | Secciones con texto | Corte por título propio | Por el texto | A mano | Estimado | Sin texto, declarado |
+|---|---|---|---|---|---|---|
+| Sᵉ | 2.153 | 1.200 | 944 | 6 | 3 | 4 |
+| Kᵉ | 97 | 60 | 34 | 0 | 3 | 2.060 fuera de la copia |
+| Cᵉ | 2.153 | 174 | 1.936 | 7 | 36 | 4 |
+| Mᵉ | 2.157 | 2.133 | 24 | 0 | 0 | 0 |
+| Eᵉ | 327 | 160 | 141 | 18 | 8 | 1.830 abreviadas |
+
+- **«Fuera de la copia»** es una declaración que el plan no preveía: los tres volúmenes de Kᵉ acaban en el
+  saṅkiliṭṭhattika de I.3, y decir «no impresa» sería falso.
+- **Los cortes por el texto, puestos a prueba:** se rehicieron sin usar los títulos los 3.478 que lo tienen en Sᵉ,
+  Cᵉ y Mᵉ. En 3.413 el corte cae a seis palabras o menos; en 64, entre 7 y 20; en uno, a más de 20. La
+  prueba es anterior a las dos reglas del punto siguiente.
+- **Comprobación aparte:** se comparó cada ventana con su sección y con las dos vecinas. Aparecieron cortes mal
+  puestos que constaban como seguros; se corrigieron con dos reglas generales y a mano. Un corte desplazado pocas
+  palabras puede escapar a esta comprobación.
+
+**La PTS.** Las 549 páginas tienen sección.
+
+| Páginas | Contenido | Unidad |
+|---|---|---|
+| Dukap 1–353 | Hetuduka a parāmāsavippayuttaparāmaṭṭhaduka, completo | III.1, que termina en la misma sección |
+| Tikap 1–7 | Paccayuddesa y paccayaniddesa | I.1 y I.2 |
+| Tikap 69–229 | Kusalattika | I.3 |
+| Tikap 317–332 | Vedanāttika, vipākattika y upādinnattika, en extracto | I.3, situado a mano |
+| Tikap 333–335 | Tikas 5 a 21, enumerados | I.3 y II.1 |
+| Tikap 336–339 | Dukas desde el sārammaṇaduka, enumerados | IV.1 |
+| Tikap 340, 341, 342 y 343 | Dukatika, tikaduka, tikatika y dukaduka | V.1, V.2, V.5 y V.3 |
+| Tikap 343–344 | Paccanīya, anulomapaccanīya y paccanīyānuloma | VI |
+
+De las 417 marcas de la PTS que imprime Sᵉ, 415 caen dentro de las páginas de su sección y 2 a una página. En las
+secciones largas, que ocupan muchas páginas, la prueba es débil. Quedan fuera de toda sección 168 palabras del
+Tikap III, en seis huecos anotados: casi todo, notas del editor en inglés.
+
+**Lugares dudosos: 56.** Son 50 cortes estimados y 6 secciones sin texto. Leídos uno a uno contra la fuente, no se
+vio ninguno en la sección equivocada, pero ningún título los respalda.
 
 ### Fase 2. Hitos
 

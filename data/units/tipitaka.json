@@ -438227,7 +438227,7 @@
   "se": {
    "ref": "(Se) Paṭṭh V 335",
    "file": "44-Patthana-5.txt",
-   "lines": "9378-15828"
+   "lines": "9378-14674"
   },
   "bjt": {
    "file": "ap-pat-4",
@@ -438247,6 +438247,45 @@
    "ke:ausente",
    "enlace:revisado",
    "bjt:corregida"
+  ]
+ },
+ {
+  "id": "Paṭṭh V.5",
+  "pitaka": "Abhidhamma",
+  "book": "Paṭṭh",
+  "title": "anulomatikattikapaṭṭhānaṁ",
+  "cst": {
+   "file": "abh03m11",
+   "paragraph": "1",
+   "pages": {
+    "myanmar": {
+     "volume": 5,
+     "page": 1
+    }
+   }
+  },
+  "se": {
+   "ref": "(Se) Paṭṭh V 529",
+   "file": "44-Patthana-5.txt",
+   "lines": "14675-15828"
+  },
+  "bjt": {
+   "file": "ap-pat-4",
+   "page": 1402
+  },
+  "sc": {
+   "id": "patthana5.1",
+   "link": "https://suttacentral.net/patthana5.1/pli/ms"
+  },
+  "sources": [
+   "se",
+   "cst",
+   "bjt",
+   "sc"
+  ],
+  "flags": [
+   "ke:ausente",
+   "enlace:revisado"
   ]
  },
  {
