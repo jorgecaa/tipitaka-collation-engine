@@ -425,12 +425,12 @@ def measure(book: dict) -> dict:
     return {'unit': book['unit'], 'rows': rows, 'count': dict(count), 'seconds': time.time() - t0}
 
 
-def summarise(count: dict) -> dict:
+def summarise(count: dict, editions: tuple = tuple(EDITIONS)) -> dict:
     out = {}
-    for s in EDITIONS:
+    for s in editions:
         get = {tuple(k.split('|')[1:]): n for k, n in count.items() if k.startswith(s + '|')}
         by = {}
-        for t in RATES_OF['Ce']:
+        for t in RATES_OF['Ee' if s == 'Ee' else 'Ce']:
             by[t] = {k[2]: n for k, n in sorted(get.items()) if k[:2] == ('cambio', t)}
         planted = sum(sum(by[t].values()) for t in TOLD)
         told = sum(by[t].get('dicha', 0) for t in TOLD)

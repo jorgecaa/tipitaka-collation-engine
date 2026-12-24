@@ -204,7 +204,68 @@
     },
     "cortada": {}
    }
+  },
+  "Ee": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4382,
+   "told": 4319,
+   "told, %": 98.56,
+   "told elsewhere": 56,
+   "notes": 7093,
+   "notes by verdict": {
+    "abreviatura": 2,
+    "cierta": 7029,
+    "equivalente": 56,
+    "inventada": 4,
+    "otra lectura": 2
+   },
+   "false notes, %": 0.11,
+   "changes": {
+    "grafia": {
+     "callada": 3,
+     "dicha": 962
+    },
+    "termino": {
+     "dicha": 964
+    },
+    "omision": {
+     "dicha": 644
+    },
+    "omision_larga": {
+     "dicha": 155,
+     "en parte": 3
+    },
+    "adicion": {
+     "dicha": 799,
+     "en otro sitio": 4
+    },
+    "movida": {
+     "dicha": 564
+    },
+    "trasladada": {
+     "callada": 1,
+     "dicha": 231,
+     "en otro sitio": 52
+    },
+    "pe": {
+     "respetada": 644
+    },
+    "cortada": {
+     "respetada": 621
+    },
+    "grado": {
+     "respetada": 482
+    },
+    "punto": {
+     "respetada": 482
+    },
+    "inicial": {
+     "mal dicha": 2,
+     "respetada": 480
+    }
+   }
   }
  },
- "rows sha256": "64bdf07c4d8391796ca7510135c834eb299a642b5a69f1ef3617e88b07722b2f"
+ "rows sha256": "1c72c9ca35369bd88fde15d80c42b3ab4be07c8b7981d8fc1a33a5ef47b9ea0c"
 }

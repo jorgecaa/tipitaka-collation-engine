@@ -1,6 +1,6 @@
 # Plan: un algoritmo de colación propio para el Paṭṭhāna
 
-Estado: propuesto el 2026-12-24. **Fases 0 a 3 hechas ese día; falta la PTS (fase 4). El motor no usa aún
+Estado: propuesto el 2026-12-24. **Fases 0 a 4 hechas ese día; falta la fiabilidad (fase 5). El motor no usa aún
 nada de esto y el XML publicado no ha cambiado.**
 Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. La lista de secciones dudosas
 está revisada, por encargo de Jorge, y los cortes entre secciones corregidos (fase 1, «Revisión de los cortes»).
@@ -91,6 +91,7 @@ cuentas («hetuyā satta»). Se compararon sin espacios ni diferencias de sandhi
 - **Es una edición esquemática.** Hay 8.889 elipsis, notas en inglés («as in 4») y tablas de cuentas.
 - **El signo ° aparece en 218 palabras.** GRETIL lo escribe con guion y el lector lo recupera por regla. Al
   menos un caso es dudoso: «ºnāsaññāyatanakusalaṃ» parece el resto de una palabra partida entre líneas.
+  (Comparado con el escaneo en la fase 4: el libro imprime un guion, y cuatro de los casos no son cortes.)
 - **Hay otras abreviaturas sin °**, a las que R3 no se refiere:
   - palabras cortadas con punto: «atthip.», «nissayap.», «ārammaṇap. pacc.»;
   - iniciales con número: «H 7», «Ā 9», «Avg 7». Son 3.994 en Tikap II y 163 en Tikap III.
@@ -184,6 +185,7 @@ Dónde está cada cosa en el código:
 | Páginas de la PTS | `sources/gretil.py`: `paginas('Tikap I' … 'Dukap')`; `alignment/collate.py`: `_patth_page` (marcas impresas en Sᵉ); `editorial/pts/tikap-paginas-sin-texto.csv` |
 | Hitos, emparejamiento y casillas | `alignment/patthana_milestones.py`: `milestones`, `pair`, `cells` |
 | Alineador y notas | `alignment/patthana_align.py`: `collate` (una sección, una edición), `of_edition` (una unidad), `variantes` (todas las ediciones, en el formato del motor) |
+| Texto de la PTS preparado para cotejar | `alignment/patthana_pts.py`: `text` (un tramo), `ready` (palabras sueltas) |
 | Unidades | `data/units/tipitaka.json`: 32 filas `Paṭṭh`, 26 con texto de la VRI |
 | Pruebas que hoy exigen que Eᵉ no entre | `tests/test_engine.py` |
 
@@ -554,6 +556,68 @@ Cūḷaniddesa.
 El riesgo está documentado: el 2026-12-21, un ensayo dio a Eᵉ 11.554 lecturas en Paṭṭh I.3, y 9.991 eran
 silencios contados como omisiones. Ese caso será una prueba automática.
 
+#### Resultado (2026-12-24)
+
+Las cuatro condiciones se cumplen y están en `tests/test_patthana_pts.py`. El motor no usa aún nada de esto. Eᵉ
+entra solo por `alignment/patthana_align.py`; `EE_OUT_OF_SCOPE` no ha cambiado.
+
+| Qué | Dónde |
+|---|---|
+| Preparación del texto de la PTS | `alignment/patthana_pts.py` |
+| Eᵉ en el banco abierto | `measure_patthana_align --banco` → `patthana_banco_nuevo.json` |
+| Notas de Eᵉ por clase | `measure_patthana_align --ediciones` → `patthana_alineador.json`, apartado `nuevas`, `Ee` |
+| Cuentas por iniciales que no coinciden con la base (D2) | el mismo → `patthana_cuentas_pts.tsv` |
+| Lectura del escaneo de las palabras con ° | `patthana_guiones_pts.tsv` |
+
+**El signo ° no está en el libro.** Se leyeron en el escaneo 214 de las 218 palabras. Lo impreso es siempre un guion
+colgante (`sahajāta- . . .`), que GRETIL conserva y el lector convierte en °.
+
+- 210 son palabras cortadas. 4 no lo son: `na-sampayutta`, `Na- S 1`, `nevasaññā-nāsaññāyatanakusalaṃ` y `Ās-Nat ti 3`.
+- Las otras 4 están en Tikap III (320, 327, 336 y 339), del que no se encontró escaneo: sin comprobar.
+- La regla no convertía los guiones a final de línea, ante una llamada o ante una coma. Ahora sí. Tres se confunden
+  con una palabra partida y están escritos a mano, tras leerlos en el escaneo (`CUT_AT_LINE_END`).
+
+**Qué se prepara:** se unen las palabras partidas entre líneas; las tablas se leen por columnas; el inglés, lo que va
+entre corchetes y las sumas por iniciales quedan como un `…pe…`; se quitan números de párrafo y llamadas. `atthip.`,
+`nevavip.-navip.-dh.-dhammo` y «H 7» son palabras cortadas (D1).
+
+**Qué se exige a una nota de Eᵉ, además de lo que se exige a las otras ediciones:** no descansa en una palabra cortada
+ni cruza un `…pe…`; lo que falta junto a uno es abreviatura; lo que sobra junto a uno no se publica (425 casos).
+
+**Las notas:**
+
+| Unidad | Lecturas | Pasajes que la base abrevia | Omisiones | Abreviaturas |
+|---|---|---|---|---|
+| I.1 | 1 | 0 | 0 | 1 |
+| I.2 | 47 | 0 | 4 | 57 |
+| I.3 | 1.136 | 4 | 293 | 1.883 |
+| III.1 | 1.710 | 64 | 956 | 2.679 |
+
+- Son las de cada sección. Al pasar a la unidad se descartan 8 omisiones junto a un corte solo estimado.
+- El ensayo del 2026-12-21 daba en I.3 11.554 lecturas, 9.991 de ellas silencios contados como omisiones. Ahora son
+  1.140 lecturas y 293 omisiones; 40.380 palabras de la base quedan como abreviadas.
+- Más de la mitad de las omisiones (717 de 1253, por un patrón aproximado) son títulos de la base que el libro no imprime.
+  Se tratan como en las otras ediciones.
+
+**En el banco abierto:** 98,6 % de los cambios dichos en su lugar y 0,1 % de notas falsas. Se respetan 2.709 de las
+2.711 abreviaturas plantadas. Las cifras de Sᵉ, Kᵉ, Cᵉ y Mᵉ no cambian. El banco no imita las tablas, el inglés
+ni las erratas de la PTS, y sus reglas se ajustaron con él.
+
+**Las cuentas por iniciales (D2).** De 4.849, 3.979 dan el número de la base (41 de ellas con el número de una nota
+pegado), 152 dan otro y 718 no tienen enfrente una cuenta de la base. No se publica ninguna. Sin comprobar en el
+escaneo si las 152 son del libro, de GRETIL o de un emparejamiento equivocado.
+
+**Límites conocidos:**
+
+- **Las erratas de GRETIL salen como lecturas de Eᵉ.** Cotejadas con el escaneo: `nanatara` por `anantara`, `aññanañña`
+  por `aññamañña`, `idriya` por `indriya`. 227 de 2.962 lecturas tienen una palabra que aparece una sola vez en la PTS y
+  ninguna en la VRI, Sᵉ ni Cᵉ; cuántas son errata no está medido. No se corrigen aquí: el plan no lo incluye.
+- Se leyeron cuatro muestras contra el texto de GRETIL, y sirvieron para corregir la preparación. **La proporción de
+  notas correctas no está medida** (fase 5).
+- Alguna tabla irregular puede leerse aún en otro orden (Dukap 247).
+- La PTS imprime «avyākato» y «nārammaṇe» donde la VRI tiene «abyākato» y «naārammaṇe». Salen como
+  lecturas, igual que en el resto del canon.
+
 ### Fase 5. Fiabilidad y verificación
 
 1. Medir la fiabilidad en el Paṭṭhāna. La tabla actual se calibró con 22 suttas de DN, MN, SN y AN; ninguna
@@ -601,7 +665,7 @@ marcar menos.
 |---|---|
 | Una fórmula se empareja con su gemela vecina | Fórmulas movidas en el banco; un hito repetido exige que casen sus vecinos |
 | La PTS abrevia y se cuenta como omisión | Omisión solo entre dos hitos seguros y sin marca; prueba con el caso de I.3 |
-| Un ° perdido en GRETIL se toma por palabra | Comparación con el escaneo en la fase 4 |
+| Un ° perdido en GRETIL se toma por palabra | Comparado con el escaneo en la fase 4; Tikap III, sin escaneo |
 | Una ventana errónea queda fijada en el archivo | Palabras de control, huella y revisión de las dudosas |
 | Las casillas de Cᵉ quedan grandes donde corta la fórmula | Medido en la fase 2: la mayor tiene 566 palabras; 948 pasan de 50 |
 | Los números de nota cambian en los archivos del Paṭṭhāna | Se avisa en el README; no se reutilizan referencias antiguas |

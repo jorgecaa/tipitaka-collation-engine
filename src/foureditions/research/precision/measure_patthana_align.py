@@ -4,7 +4,7 @@ today (docs/PLAN-patthana.md, phase 3).
     python -m foureditions.research.precision.measure_patthana_align --banco       (half a minute)
     python -m foureditions.research.precision.measure_patthana_align --ediciones   (a minute)
 
-`--banco` judges the four editions collated here as `measure_patthana_bench` does the engine, but on
+`--banco` judges the editions collated here as `measure_patthana_bench` does the engine, but on
 the notes as they leave the collation, before they are joined. Writes `patthana_banco_nuevo.json` and
 `_nuevo.tsv.gz` (one case per line). The reserved part is not read.
 
@@ -24,7 +24,10 @@ compared by the first word of its own; `absent` is there an abbreviation, as now
 address, stand in the new alignment. The conditions of two neighbouring formulas exchanged (decision
 D7) go to `patthana_intercambios.tsv`, and the counts to `patthana_alineador.json`; the time and the
 memory are printed only. The XML is that of `build/collated`, whose sums are kept with the counts.
-**Named `measure_`** to stay outside the collation fingerprint.
+
+Of Eᵉ, which has no notes today, `cuentas por iniciales` says whether the number of a count by initials
+(`Ā 9`) is that of the base (decision D2: counted, not published), and `patthana_cuentas_pts.tsv` has
+those that differ. **Named `measure_`** to stay outside the collation fingerprint.
 """
 from __future__ import annotations
 
@@ -42,12 +45,14 @@ import time
 
 from foureditions.alignment import patthana_align as pa
 from foureditions.alignment import patthana_milestones as pm
+from foureditions.alignment import patthana_pts as pp
 from foureditions.alignment import patthana_windows as pw
 from foureditions.research.precision import measure_patthana_bench as bench
 from foureditions.research.precision.measure_patthana import FILES, XML
 from foureditions.research.precision.measure_pts_start import OUT_DIR
 
-SIGLA = {'se': 'Se', 'ke': 'Ke', 'bjt': 'Ce', 'ms': 'Ms'}
+SIGLA = {'se': 'Se', 'ke': 'Ke', 'pts': 'Ee', 'bjt': 'Ce', 'ms': 'Ms'}
+ON_BENCH = {**bench.EDITIONS, 'Ee': 'pts'}
 KEPT = ('igual', 'mismo texto')
 NEAR = 60                       # words at most between two formulas whose conditions are exchanged
 
@@ -74,7 +79,10 @@ def _write_json(name: str, data: dict) -> None:
 def on_bench(job: tuple) -> tuple:
     book, s = job
     words, changes = book['base'].split(), book['changes'][s]
-    got = pa.collate(words, bench.printed(words, changes).split(), bench.EDITIONS[s], s)
+    text = bench.printed(words, changes).split()
+    if s == 'Ee':
+        text = pp.ready([w.lower() for w in text])
+    got = pa.collate(words, text, ON_BENCH[s], s)
     notes = [(n.first, n.end, n.reading, n.silence) for n in got.notes]
     done, judged = bench.judge(words, changes, notes, {p for p, x in enumerate(got.says) if x == 'igual'})
     count, rows = collections.Counter({f'{s}|palabras': len(words)}), []
@@ -89,16 +97,16 @@ def on_bench(job: tuple) -> tuple:
 
 
 def run_bench(processes: int) -> dict:
-    jobs = sorted(((b, s) for b in bench.books('abierto') for s in bench.EDITIONS),
+    jobs = sorted(((b, s) for b in bench.books('abierto') for s in ON_BENCH),
                   key=lambda j: -len(j[0]['base']))
     total, rows = collections.Counter(), []
     with multiprocessing.get_context('fork').Pool(processes) as pool:
         for count, own in pool.imap_unordered(on_bench, jobs, chunksize=1):
             total.update(count)
             rows += own
-    order = {s: k for k, s in enumerate(bench.EDITIONS)}
+    order = {s: k for k, s in enumerate(ON_BENCH)}
     rows.sort(key=lambda r: (r[0], order[r[1]], r[2], r[4], r[5], r[3], r[6]))
-    out = {'part': 'abierto', 'editions': bench.summarise(total), 'rows sha256': _write_rows(
+    out = {'part': 'abierto', 'editions': bench.summarise(total, tuple(ON_BENCH)), 'rows sha256': _write_rows(
         'patthana_banco_nuevo.tsv.gz', ('unit', 'edition', 'kind', 'type', 'from', 'to', 'text', 'outcome'), rows)}
     _write_json('patthana_banco_nuevo.json', out)
     return {s: {k: x[k] for k in ('told, %', 'told elsewhere', 'notes', 'false notes, %')}
@@ -292,6 +300,39 @@ def exchanges(got: pa.OfEdition, base: list, siglum: str) -> list:
     return out
 
 
+# ─────────────────────────────────────────────── the counts of Eᵉ by initials
+_VALUE = {pm.fold(w): str(n) for w, n in {
+    'ekaṃ': 1, 'dve': 2, 'tīṇi': 3, 'cattāri': 4, 'pañca': 5, 'cha': 6, 'satta': 7, 'aṭṭha': 8, 'nava': 9,
+    'dasa': 10, 'ekādasa': 11, 'dvādasa': 12, 'bārasa': 12, 'terasa': 13, 'cuddasa': 14, 'pannarasa': 15,
+    'soḷasa': 16, 'sattarasa': 17, 'aṭṭhārasa': 18, 'ekūnavīsa': 19, 'vīsa': 20, 'ekavīsa': 21,
+    'dvāvīsa': 22, 'bāvīsa': 22, 'tevīsa': 23, 'catuvīsa': 24, 'pañcavīsa': 25}.items()}
+
+
+def initials(unit: str) -> tuple:
+    """`(counts, those that differ)` of the counts by initials of Eᵉ against the base's words they are
+    set against."""
+    count, rows = collections.Counter(), []
+    for s in pw.sections(unit):
+        if 'ausente' in s['pts']:
+            continue
+        said, first, _ = pa.given(s, 'pts')
+        b, t, path = pa.align(pw.text_of(s, 'vri').split(), said, 'pts')
+        against = {k: b.text[p:q] for _, p, q, u, v in path for k in range(u, v)}
+        for k, raw in enumerate(t.raw):
+            got = pm._initials(said, raw)
+            if not got or got[0] != 'count':
+                continue
+            mine = against.get(k, ())
+            number = _VALUE.get(pm.fold(mine[-1])) if len(mine) == 2 else None
+            its = re.sub(r'\D', '', said[raw + 1])
+            outcome = 'sin cuenta de la base enfrente' if number is None else 'el mismo' if number == its else \
+                'el mismo, con el número de una nota pegado' if len(its) > 1 and its[:-1] == number else 'otro'
+            count[f'cuentas por iniciales|{outcome}'] += 1
+            if outcome == 'otro':
+                rows.append((unit, s['id'], pw.stream('pts').place(first[raw]), said[raw], its, ' '.join(mine), number))
+    return count, rows
+
+
 # ─────────────────────────────────────────────── the editions
 _OLD: dict = {}
 
@@ -311,7 +352,11 @@ def in_edition(job: tuple) -> dict:
         at = got.place.get(p + 1)
         rows.append((unit, siglum, p + 1, q + 1, x, y, where.sheet[at] if at is not None else '',
                      ' '.join(base[max(0, p - 6):q + 2])))
-    return {'job': job, 'count': count, 'lost': [(unit, *r) for r in lost], 'exchanges': rows,
+    own = []
+    if edition == 'pts':
+        more, own = initials(unit)
+        count.update(more)
+    return {'job': job, 'count': count, 'initials': own, 'lost': [(unit, *r) for r in lost], 'exchanges': rows,
             'seconds': time.process_time() - t0,
             'MB': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
 
@@ -339,6 +384,7 @@ def run_editions(processes: int) -> dict:
         pw.stream(e)
     for e in pa.EDITIONS:
         _by_address(e)
+    pp.text(0, 0)
     got = {}
     with multiprocessing.get_context('fork').Pool(processes) as pool:
         for r in pool.imap_unordered(in_edition, sorted((j for j in size if size[j]), key=lambda j: -size[j])):
@@ -357,9 +403,12 @@ def run_editions(processes: int) -> dict:
     out['intercambios sha256'] = _write_rows('patthana_intercambios.tsv', (
         'unit', 'edition', 'first', 'second', 'base first', 'base second', 'page', 'base text'),
         [x for j in jobs for x in got[j]['exchanges']])
+    out['cuentas distintas sha256'] = _write_rows('patthana_cuentas_pts.tsv', (
+        'unit', 'section', 'line', 'printed', 'number', 'base', 'its number'),
+        [x for j in jobs for x in got[j]['initials']])
     _write_json('patthana_alineador.json', out)
     print(f'{sum(r["seconds"] for r in got.values()):.0f} s of CPU, {max(r["MB"] for r in got.values())} MB at most')
-    return {k: out[k] for k in ('hoy', 'causa', 'intercambios', 'apartado')}
+    return {k: out[k] for k in ('hoy', 'causa', 'intercambios', 'apartado', 'cuentas por iniciales')}
 
 
 def main() -> None:

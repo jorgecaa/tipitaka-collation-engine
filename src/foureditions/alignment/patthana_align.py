@@ -23,6 +23,9 @@ A change of order is told as such, and not as two readings, only within a clause
 (`_out_of_order`): of two neighbouring formulas with their conditions exchanged each is a variant in
 its place (decision D7).
 
+**Eᵉ** comes as `patthana_pts` prepares it, and is asked more: nothing is said of the base on a word cut
+short nor across a `…pe…`, be it reading, addition, omission or agreement (`_strict`).
+
 The same pair of texts is aligned once (`_path` keeps it); every occurrence has its own note and page.
 """
 from __future__ import annotations
@@ -33,7 +36,7 @@ from typing import NamedTuple
 
 from foureditions.alignment import patthana_milestones as pm
 
-EDITIONS = ('se', 'ke', 'bjt', 'ms')     # Eᵉ enters in phase 4
+EDITIONS = ('se', 'ke', 'pts', 'bjt', 'ms')     # Eᵉ only here: `collate.EE_OUT_OF_SCOPE` stands
 
 # what an alignment costs, per word
 OPEN, EXTEND = 1.0, 0.3                  # words that one of the two texts does not have
@@ -66,6 +69,8 @@ _COUNTED = re.compile(rf'(?:na|no|n)?(?:{"|".join(sorted(pm._LOCATIVE, key=lambd
 _ARISES = frozenset(('upajati', 'upajaṃti'))
 _DHAMMA = frozenset(('dhamo', 'dhama', 'dhamasa'))
 _NUMBERS = frozenset(pm.fold(n) for n in pm.NUMBERS)
+_SEVERAL = re.compile(rf'(?:(?:na|no)?(?:{pm._ALT})){{2,}}pacay')
+SHARED = 3               # words added in a cell and missing in the next, for the two to be one
 
 
 @functools.lru_cache(maxsize=1)
@@ -150,6 +155,10 @@ def prepare(raw: list, edition: str) -> Words:
             words, own = _without_pe(words, own)
         if edition == 'bjt' and words == ('t',):       # a call to a note of the file (`t-18`)
             words = ()
+        initial = pm._initials(raw, k) if edition == 'pts' else None
+        if initial and initial[0] == 'count':          # `Naā 5`: `naārammaṇe`, cut short
+            key = initial[1]
+            words, own = ('na' * key.startswith('-') + re.sub('a$', '', key.lstrip('-')),), ()
         for n, joined in own:
             marks.add(len(text) + n)
             before = words[n - 1] if n else text[-1] if text else ''
@@ -158,7 +167,7 @@ def prepare(raw: list, edition: str) -> Words:
                 cut.add(len(text) + n - 1)
         text += words
         origin += [k] * len(words)
-        if words and (_CUT_SIGN.search(word) or edition == 'bjt' and (
+        if words and (_CUT_SIGN.search(word) or initial or edition == 'bjt' and (
                 _HYPHEN.search(word) or _STOP.search(word) and pm._bare(words[-1])
                 or _CLIPPED.search(_fold(words[-1])))):
             cut.add(len(text) - 1)
@@ -206,6 +215,9 @@ def _groups(b: tuple, t: tuple, cut: frozenset, marks: frozenset) -> dict:
                         out.setdefault((end, j + 1), []).append((end - first, r, cost, CUT_SHORT))
                     if first and fb[first - 1] in _DHAMMA:       # `arūpissa kamma…pe….`
                         out.setdefault((end, j + 1), []).append((end - first + 1, r, cost + LEFT, CUT_SHORT))
+            for i, whole in enumerate(fb):   # a count with its number (Eᵉ `H 7`)
+                if _COUNTED.match(whole) and whole.startswith(stem) and i + 1 < n and fb[i + 1] in _NUMBERS:
+                    out.setdefault((i + 2, j + 1), []).append((2, r, cost, CUT_SHORT))
     # a condition with its `paccayo`, and the same alone with another ending (Cᵉ `indriyapaccayā`)
     alone = {}
     for j, w in enumerate(ft):
@@ -384,16 +396,22 @@ def align(base: list, other: list, edition: str) -> tuple:
     """The two texts prepared, and their alignment, cell by cell."""
     b, t = prepare(base, 'vri'), prepare(other, edition)
     x, y = pm.milestones(base, 'vri'), pm.milestones(other, edition)
-    path = []
-    for i, j, k, r in pm.cells(x, y, pm.pair(x, y), len(base), len(other)):
-        i, j, k, r = _whole(b, i), _whole(b, j), _whole(t, k), _whole(t, r)
-        # a mark at the edge of two cells belongs to the word before it
-        own = [frozenset(n - a for n in z.marks if a < n <= e or n == a == 0)
-               for z, a, e in ((b, i, j), (t, k, r))]
-        cut = frozenset(n - k for n in t.cut if k <= n < r)
-        path += [(kind, p + i, q + i, u + k, v + k) for kind, p, q, u, v in
-                 _path(b.text[i:j], t.text[k:r], *own, cut)]
-    return b, t, path
+    bounds = [(_whole(b, i), _whole(b, j), _whole(t, k), _whole(t, r))
+              for i, j, k, r in pm.cells(x, y, pm.pair(x, y), len(base), len(other))]
+    cells = [(z, _cell(b, t, z)) for z in bounds]
+    if edition == 'pts':
+        cells = _resettled(b, t, cells)
+    return b, t, [step for _, path in cells for step in path]
+
+
+def _cell(b: Words, t: Words, bounds: tuple) -> list:
+    i, j, k, r = bounds
+    # a mark at the edge of two cells belongs to the word before it
+    own = [frozenset(n - a for n in z.marks if a < n <= e or n == a == 0)
+           for z, a, e in ((b, i, j), (t, k, r))]
+    cut = frozenset(n - k for n in t.cut if k <= n < r)
+    return [(kind, p + i, q + i, u + k, v + k) for kind, p, q, u, v in
+            _path(b.text[i:j], t.text[k:r], *own, cut)]
 
 
 def _same(b: Words, t: Words, op: tuple, siglum: str) -> bool:
@@ -461,6 +479,60 @@ def _stem(b: Words, t: Words, op: tuple) -> bool:
         and _fold(''.join(t.text[u:v])) != _fold(''.join(b.text[p:q]))
 
 
+def _strict(b: Words, t: Words, op: tuple) -> tuple:
+    """A step of Eᵉ's alignment, with what it cannot say taken as an abbreviation: what rests on a word
+    cut short, what goes across a `…pe…`, and what is missing beside one. None, words added beside one:
+    they may be of what it stands for."""
+    kind, p, q, u, v = op
+    if kind == LACKS:
+        # several words are missing beside a mark though a word stands between (`ca …pe…`)
+        near = (u - 1, u, u + 1) if q - p > 2 else (u,)
+        return (SKIPS, p, q, u, v) if any(k in t.marks for k in near) else op
+    if kind in (ADDS, FULL):
+        return None if any(k in t.cut for k in range(u, v)) or any(u <= k <= v for k in t.marks) else op
+    if kind not in (SAME, READS):
+        return op
+    if any(k in t.cut for k in range(u, v)) or any(u < k < v for k in t.marks):
+        return CUT_SHORT, p, q, u, v
+    if kind == READS:
+        mine, its = _fold(''.join(b.text[p:q])), _fold(''.join(t.text[u:v]))
+        if v - u == 1 and _REFERS.search(its) and not _REFERS.search(mine):    # `(saṅkhittaṃ)` for its passage
+            return SKIPS, p, q, u, v
+        if 'pacay' in mine and (mine.startswith(its) and pm._bare(t.text[v - 1])      # `nahetu` in a list
+                                or mine != its and _SEVERAL.match(its) and its.endswith(mine)):
+            return CUT_SHORT, p, q, u, v
+        if (u in t.marks or v in t.marks) and _likeness(mine, its) < 0.5:      # of another place
+            return CUT_SHORT, p, q, u, v
+    return op
+
+
+def _resettled(b: Words, t: Words, cells: list) -> list:
+    """The steps of each cell, `(bounds, path)`, with two neighbours made one where the same words are
+    added in one and missing in the other (`dhammassa …pe… ahetukā indriyā … indriyapaccayena`: the
+    answer the mark stands for was paired with the one after it)."""
+    out: list = []
+
+    def alone(path, z, kind, a):
+        return [w for x in path if x[0] == kind for w in map(_fold, z.text[x[a]:x[a + 1]])]
+    for bounds, path in cells:
+        if out:
+            (i, _, k, _), before = out[-1]
+            j, r = bounds[1], bounds[3]
+            if any(len(set(alone(x, t, ADDS, 3)) & set(alone(y, b, LACKS, 1))) >= SHARED
+                   for x, y in ((before, path), (path, before))):
+                new = _cell(b, t, (i, j, k, r))
+                if _apart(new) < _apart(before) + _apart(path):
+                    out[-1] = ((i, j, k, r), new)
+                    continue
+        out.append((bounds, path))
+    return out
+
+
+def _apart(path: list) -> int:
+    """How many words of an alignment only one of the two texts has, but for those at a mark."""
+    return sum(q - p + v - u for kind, p, q, u, v in path if kind in (LACKS, ADDS))
+
+
 def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple) -> Collated:
     counts: dict = {}
 
@@ -494,6 +566,11 @@ def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple) -> Collated
         if flat[n][0] == CUT_SHORT and flat[n - 1][0] == LACKS and flat[n - 1][2] - flat[n - 1][1] <= SHORTENED:
             flat[n - 1] = (SKIPS, *flat[n - 1][1:])
     flat = [(CUT_SHORT, *x[1:]) if x[0] == READS and _stem(b, t, x) else x for x in _divided_apart(b, t, flat)]
+    if siglum == 'Ee':
+        said = [_strict(b, t, x) for x in flat]
+        if None in said:
+            count('añadido junto a una abreviatura', said.count(None))
+        flat = [x for x in said if x]
     moved = _out_of_order(b, t, flat)
     if moved:
         count('cambio de orden', len(moved))
@@ -511,7 +588,10 @@ def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple) -> Collated
                 continue
         if n and flat[n - 1][0] in (SAME, READS) and n - 1 not in moved:
             # `(saṅkhittaṃ)` abbreviates too: it is not the passage
-            after[n - 1] = (kind == FULL and set(t.text[u:v]) != {'saṅkhittaṃ'}, u, v)
+            whole = kind == FULL and set(t.text[u:v]) != {'saṅkhittaṃ'}
+            if siglum == 'Ee' and _REFERS.search(_fold(' '.join(t.text[u:v]))):
+                whole = False            # `(cakkaṃ bandhitabbaṃ)`
+            after[n - 1] = (whole, u, v)
         elif nexts:
             before[n + 1] = (False, u, before.get(n + 1, (False, u, v))[2])
         else:
@@ -596,6 +676,17 @@ def _where(edition: str) -> _Where:
     return _Where(sheet, number)
 
 
+def given(section: dict, edition: str) -> tuple:
+    """The words of an edition's section, and for each its place in `patthana_windows.stream` and the
+    one after it."""
+    from foureditions.alignment import patthana_pts as pp, patthana_windows as pw
+    first, end = pw.span(section, edition)
+    words = pw.text_of(section, edition).split()         # checked against its control words
+    if edition == 'pts':
+        return tuple(pp.text(first, end))
+    return words, range(first, end), range(first + 1, end + 1)
+
+
 def _known_ends(sections: list, k: int, edition: str) -> tuple:
     """Whether each end of the edition's text for section `k` is a cut with something behind it."""
     after = next((s[edition] for s in sections[k + 1:] if 'ausente' not in s[edition]), None)
@@ -627,23 +718,25 @@ def of_edition(unit: str, edition: str) -> OfEdition:
                 quiet[p] = {siglum: code}
             shift += len(words)
             continue
-        first = pw.span(s, edition)[0]
-        got = collate(base, pw.text_of(s, edition).split(), edition, siglum, _known_ends(sections, k, edition))
+        said, first, after = given(s, edition)
+        got = collate(base, said, edition, siglum, _known_ends(sections, k, edition))
         for name, n in got.counts.items():
             counts[name] = counts.get(name, 0) + n
         for p, (code, at) in enumerate(zip(got.says, got.page_of), shift + 1):
             if at is not None:
-                place[p] = first + at
+                place[p] = first[at]
             if code == 'igual':
-                agree[p] = {siglum: where.sheet[first + at]}
+                agree[p] = {siglum: where.sheet[first[at]]}
             else:
                 quiet[p] = {siglum: code}
         for n in got.notes:
             lemma, last = ' '.join(words[n.first:n.end]), shift + n.end
-            address = {siglum: _address(edition, first + n.start, first + n.stop, n.reading)} if n.reading else None
-            sheet = where.sheet[first + n.start]
+            # a table read by columns has its words apart
+            here = (min(first[n.start:n.stop]), max(after[n.start:n.stop])) if n.reading else None
+            address = {siglum: _address(edition, *here, n.reading)} if n.reading else None
+            sheet = where.sheet[here[0] if here else first[n.start] if first else pw.span(s, edition)[0]]
             extent = {siglum: {'words': len(n.reading.split()) - (n.end - n.first),
-                               'from': sheet, 'to': where.sheet[first + n.stop - 1],
+                               'from': sheet, 'to': where.sheet[here[1] - 1],
                                **({'marks': n.marks} if n.marks else {})}} if n.complete else None
             variants.append(co.Variant(
                 last, lemma, {siglum: n.reading}, {siglum: co._measure(lemma, n.reading)},

@@ -12,6 +12,10 @@
    "iguales": 290674,
    "palabras de la base": 357791
   },
+  "Ee": {
+   "iguales": 49455,
+   "palabras de la base": 114169
+  },
   "Ke": {
    "iguales": 55008,
    "palabras de la base": 63746
@@ -32,6 +36,12 @@
    "remite a otro lugar": 35,
    "silencio en un borde estimado": 36,
    "solo unión o división": 31
+  },
+  "Ee": {
+   "añadido junto a una abreviatura": 425,
+   "cambio de orden": 2,
+   "remite a otro lugar": 3,
+   "silencio en un borde estimado": 8
   },
   "Ke": {
    "añadido sin palabra al lado": 1,
@@ -110,6 +120,12 @@
     "silencio por abreviatura, hoy omisión": 21
    }
   }
+ },
+ "cuentas por iniciales": {
+  "el mismo": 3938,
+  "el mismo, con el número de una nota pegado": 41,
+  "otro": 152,
+  "sin cuenta de la base enfrente": 718
  },
  "hoy": {
   "Ce": {
@@ -276,6 +292,7 @@
  },
  "intercambios": {
   "Ce": 0,
+  "Ee": 0,
   "Ke": 0,
   "Ms": 0,
   "Se": 0
@@ -297,6 +314,20 @@
    "silencio om.": {
     "nota hoy en sus palabras": 9786,
     "sin nota hoy": 1763
+   }
+  },
+  "Ee": {
+   "en full": {
+    "sin nota hoy": 68
+   },
+   "lectura": {
+    "sin nota hoy": 2894
+   },
+   "silencio abbr.": {
+    "sin nota hoy": 4620
+   },
+   "silencio om.": {
+    "sin nota hoy": 1245
    }
   },
   "Ke": {
@@ -361,6 +392,12 @@
    "silencio abbr.": 34736,
    "silencio om.": 19127
   },
+  "Ee": {
+   "en full": 188,
+   "lectura": 3592,
+   "silencio abbr.": 50894,
+   "silencio om.": 2470
+  },
   "Ke": {
    "en full": 196,
    "lectura": 6821,
@@ -381,5 +418,6 @@
   }
  },
  "perdidas sha256": "02e500f2d43164abb9bfaba94c86cb92b47e93846b2dde086813505fdc05ca53",
- "intercambios sha256": "917e66eb1e847cec2de6e0039ded2aef70a3ebf31cc65d463a2de4bb5a1923d8"
+ "intercambios sha256": "917e66eb1e847cec2de6e0039ded2aef70a3ebf31cc65d463a2de4bb5a1923d8",
+ "cuentas distintas sha256": "9138cad6b804c61040177cfdab21bd040a20d86263b81f0dd4ff6479ad5db315"
 }
