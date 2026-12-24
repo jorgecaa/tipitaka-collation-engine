@@ -1,0 +1,220 @@
+{
+ "Se": {
+  "adición (inserts X)": {
+   "0 routes": 3,
+   "1 routes": 54,
+   "2 routes": 330,
+   "3 routes": 1137,
+   "demonstrated": 1467,
+   "notes": 1524,
+   "score under 0.93": 0
+  },
+  "in full": {
+   "0 routes": 505,
+   "demonstrated": 0,
+   "notes": 505,
+   "score under 0.93": 505
+  },
+  "inserts …pe…": {
+   "0 routes": 2,
+   "1 routes": 69,
+   "2 routes": 128,
+   "3 routes": 2619,
+   "demonstrated": 2747,
+   "notes": 2818,
+   "score under 0.93": 0
+  },
+  "lectura": {
+   "0 routes": 39,
+   "1 routes": 334,
+   "2 routes": 2465,
+   "3 routes": 14879,
+   "demonstrated": 17344,
+   "notes": 17717,
+   "score under 0.93": 0
+  },
+  "omisión": {
+   "0 routes": 54,
+   "1 routes": 292,
+   "2 routes": 175,
+   "3 routes": 7376,
+   "demonstrated": 7551,
+   "notes": 7897,
+   "score under 0.93": 0
+  }
+ },
+ "Ke": {
+  "adición (inserts X)": {
+   "1 routes": 20,
+   "2 routes": 30,
+   "3 routes": 177,
+   "demonstrated": 207,
+   "notes": 227,
+   "score under 0.93": 0
+  },
+  "in full": {
+   "0 routes": 47,
+   "demonstrated": 0,
+   "notes": 47,
+   "score under 0.93": 47
+  },
+  "inserts …pe…": {
+   "0 routes": 2,
+   "1 routes": 9,
+   "3 routes": 76,
+   "demonstrated": 76,
+   "notes": 87,
+   "score under 0.93": 0
+  },
+  "lectura": {
+   "0 routes": 1,
+   "1 routes": 43,
+   "2 routes": 325,
+   "3 routes": 5704,
+   "demonstrated": 6029,
+   "notes": 6073,
+   "score under 0.93": 0
+  },
+  "omisión": {
+   "0 routes": 1,
+   "1 routes": 26,
+   "2 routes": 14,
+   "3 routes": 1223,
+   "demonstrated": 1237,
+   "notes": 1264,
+   "score under 0.93": 0
+  }
+ },
+ "Ee": {
+  "adición (inserts X)": {
+   "0 routes": 6,
+   "1 routes": 26,
+   "2 routes": 51,
+   "3 routes": 99,
+   "demonstrated": 150,
+   "notes": 182,
+   "score under 0.93": 0
+  },
+  "in full": {
+   "0 routes": 68,
+   "demonstrated": 0,
+   "notes": 68,
+   "score under 0.93": 68
+  },
+  "inserts …pe…": {
+   "0 routes": 5,
+   "1 routes": 455,
+   "2 routes": 2172,
+   "3 routes": 1988,
+   "demonstrated": 4160,
+   "notes": 4620,
+   "score under 0.93": 0
+  },
+  "lectura": {
+   "0 routes": 211,
+   "1 routes": 318,
+   "2 routes": 827,
+   "3 routes": 1356,
+   "demonstrated": 2183,
+   "notes": 2712,
+   "score under 0.93": 0
+  },
+  "omisión": {
+   "0 routes": 7,
+   "1 routes": 142,
+   "2 routes": 271,
+   "3 routes": 825,
+   "demonstrated": 1096,
+   "notes": 1245,
+   "score under 0.93": 0
+  }
+ },
+ "Ce": {
+  "adición (inserts X)": {
+   "0 routes": 15,
+   "1 routes": 105,
+   "2 routes": 199,
+   "3 routes": 444,
+   "demonstrated": 643,
+   "notes": 763,
+   "score under 0.93": 0
+  },
+  "in full": {
+   "0 routes": 358,
+   "demonstrated": 0,
+   "notes": 358,
+   "score under 0.93": 358
+  },
+  "inserts …pe…": {
+   "0 routes": 5,
+   "1 routes": 572,
+   "2 routes": 4801,
+   "3 routes": 7669,
+   "demonstrated": 12470,
+   "notes": 13047,
+   "score under 0.93": 0
+  },
+  "lectura": {
+   "0 routes": 233,
+   "1 routes": 1304,
+   "2 routes": 3029,
+   "3 routes": 5980,
+   "demonstrated": 9009,
+   "notes": 10546,
+   "score under 0.93": 0
+  },
+  "omisión": {
+   "0 routes": 274,
+   "1 routes": 898,
+   "2 routes": 2070,
+   "3 routes": 8307,
+   "demonstrated": 10377,
+   "notes": 11549,
+   "score under 0.93": 0
+  }
+ },
+ "Ms": {
+  "adición (inserts X)": {
+   "0 routes": 1,
+   "1 routes": 31,
+   "2 routes": 960,
+   "3 routes": 1749,
+   "demonstrated": 2709,
+   "notes": 2741,
+   "score under 0.93": 0
+  },
+  "in full": {
+   "0 routes": 1115,
+   "demonstrated": 0,
+   "notes": 1115,
+   "score under 0.93": 1115
+  },
+  "inserts …pe…": {
+   "0 routes": 1,
+   "1 routes": 11,
+   "2 routes": 9,
+   "3 routes": 83,
+   "demonstrated": 92,
+   "notes": 104,
+   "score under 0.93": 0
+  },
+  "lectura": {
+   "0 routes": 13,
+   "1 routes": 128,
+   "2 routes": 961,
+   "3 routes": 6063,
+   "demonstrated": 7024,
+   "notes": 7165,
+   "score under 0.93": 0
+  },
+  "omisión": {
+   "0 routes": 9,
+   "1 routes": 232,
+   "2 routes": 6,
+   "3 routes": 569,
+   "demonstrated": 575,
+   "notes": 816,
+   "score under 0.93": 0
+  }
+ }
+}

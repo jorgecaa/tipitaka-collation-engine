@@ -6,7 +6,8 @@ today (docs/PLAN-patthana.md, phase 3).
 
 `--banco` judges the editions collated here as `measure_patthana_bench` does the engine, but on
 the notes as they leave the collation, before they are joined. Writes `patthana_banco_nuevo.json` and
-`_nuevo.tsv.gz` (one case per line). The reserved part is not read.
+`_nuevo.tsv.gz` (one case per line). `--reservado` does the same with the part that no rule was made
+with, in `patthana_banco_nuevo_reservado.*`: it was opened in phase 5, once the rules were fixed.
 
 `--ediciones` collates every unit and sets the notes beside those of the published XML, by the words
 of the base each stands on:
@@ -96,8 +97,8 @@ def on_bench(job: tuple) -> tuple:
     return count, rows
 
 
-def run_bench(processes: int) -> dict:
-    jobs = sorted(((b, s) for b in bench.books('abierto') for s in ON_BENCH),
+def run_bench(processes: int, part: str = 'abierto') -> dict:
+    jobs = sorted(((b, s) for b in bench.books(part) for s in ON_BENCH),
                   key=lambda j: -len(j[0]['base']))
     total, rows = collections.Counter(), []
     with multiprocessing.get_context('fork').Pool(processes) as pool:
@@ -106,9 +107,10 @@ def run_bench(processes: int) -> dict:
             rows += own
     order = {s: k for k, s in enumerate(ON_BENCH)}
     rows.sort(key=lambda r: (r[0], order[r[1]], r[2], r[4], r[5], r[3], r[6]))
-    out = {'part': 'abierto', 'editions': bench.summarise(total, tuple(ON_BENCH)), 'rows sha256': _write_rows(
-        'patthana_banco_nuevo.tsv.gz', ('unit', 'edition', 'kind', 'type', 'from', 'to', 'text', 'outcome'), rows)}
-    _write_json('patthana_banco_nuevo.json', out)
+    name = 'patthana_banco_nuevo' + ('' if part == 'abierto' else f'_{part}')
+    out = {'part': part, 'editions': bench.summarise(total, tuple(ON_BENCH)), 'rows sha256': _write_rows(
+        f'{name}.tsv.gz', ('unit', 'edition', 'kind', 'type', 'from', 'to', 'text', 'outcome'), rows)}
+    _write_json(f'{name}.json', out)
     return {s: {k: x[k] for k in ('told, %', 'told elsewhere', 'notes', 'false notes, %')}
             for s, x in out['editions'].items()}
 
@@ -414,12 +416,13 @@ def run_editions(processes: int) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--banco', action='store_true')
+    ap.add_argument('--reservado', action='store_true')
     ap.add_argument('--ediciones', action='store_true')
     ap.add_argument('--procesos', type=int, default=min(3, multiprocessing.cpu_count()))
     a = ap.parse_args()
-    if not a.banco and not a.ediciones:
-        ap.error('--banco or --ediciones')
-    for wanted, job in ((a.banco, run_bench), (a.ediciones, run_editions)):
+    if not a.banco and not a.reservado and not a.ediciones:
+        ap.error('--banco, --reservado or --ediciones')
+    for wanted, job in ((a.banco, run_bench), (a.reservado, lambda n: run_bench(n, 'reservado')), (a.ediciones, run_editions)):
         if wanted:
             t0 = time.time()
             print(json.dumps(job(a.procesos), ensure_ascii=False, indent=1))

@@ -1,7 +1,7 @@
 # Plan: un algoritmo de colación propio para el Paṭṭhāna
 
-Estado: propuesto el 2026-12-24. **Fases 0 a 4 hechas ese día; falta la fiabilidad (fase 5). El motor no usa aún
-nada de esto y el XML publicado no ha cambiado.**
+Estado: propuesto el 2026-12-24. **Fases 0 a 5 hechas ese día. Falta que Jorge juzgue la muestra (fase 5) y
+aprobar la integración (fase 6). El motor no usa aún nada de esto y el XML publicado no ha cambiado.**
 Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. La lista de secciones dudosas
 está revisada, por encargo de Jorge, y los cortes entre secciones corregidos (fase 1, «Revisión de los cortes»).
 
@@ -186,6 +186,8 @@ Dónde está cada cosa en el código:
 | Hitos, emparejamiento y casillas | `alignment/patthana_milestones.py`: `milestones`, `pair`, `cells` |
 | Alineador y notas | `alignment/patthana_align.py`: `collate` (una sección, una edición), `of_edition` (una unidad), `variantes` (todas las ediciones, en el formato del motor) |
 | Texto de la PTS preparado para cotejar | `alignment/patthana_pts.py`: `text` (un tramo), `ready` (palabras sueltas) |
+| Verificación en el sitio | `verification/patthana_verify.py`: `Place.routes`, `level` |
+| Fiabilidad y muestra para Jorge | `research/precision/measure_patthana_truth.py`, `research/precision/sample_patthana.py` |
 | Unidades | `data/units/tipitaka.json`: 32 filas `Paṭṭh`, 26 con texto de la VRI |
 | Pruebas que hoy exigen que Eᵉ no entre | `tests/test_engine.py` |
 
@@ -233,7 +235,7 @@ de cada clase se eligió; no está medida en las ediciones. Está congelado, con
 | Parte | Unidades | Palabras | Cambios |
 |---|---|---|---|
 | Abierta | 13: I.2, I.3, III.1, V.2 y nueve de VI | 160.734 | 27.865 |
-| Reservada, no se mira hasta la fase 5 | 13: I.1, II.1, IV.1, V.1, V.3 y ocho de VI | 163.678 | 28.412 |
+| Reservada, abierta en la fase 5 con las reglas ya fijas | 13: I.1, II.1, IV.1, V.1, V.3 y ocho de VI | 163.678 | 28.412 |
 
 **El motor de hoy, en la parte abierta:**
 
@@ -629,6 +631,66 @@ escaneo si las 152 son del libro, de GRETIL o de un emparejamiento equivocado.
 
 **Hecho cuando:** hay cifras propias, con su margen, por edición; la tabla nueva solo se aplica al Paṭṭhāna y con
 aprobación.
+
+**Resultado (2026-12-24).** Tres programas: `verification/patthana_verify.py` (la verificación),
+`research/precision/measure_patthana_truth.py` (la medida) y `research/precision/sample_patthana.py` (la muestra).
+
+*La verificación.* Una nota queda demostrada si la reconstruyen dos de tres caminos, y cada uno tiene que llegar al
+**sitio**, no solo encontrar la fórmula en la página:
+
+| Camino | Qué comprueba |
+|---|---|
+| Letras | Entre las fórmulas que rodean la nota, la edición trae la lectura entre los mismos vecinos que VRI |
+| Orden | Se alinea otra vez la sección, sin usar los hitos: en ese hueco está la lectura |
+| Sitio | Donde la nota cita la edición rigen la misma pregunta y la misma condición que en VRI |
+
+Una abreviatura exige además que uno de los dos sea «orden». Un pasaje que VRI abrevia y la edición trae entero no
+tiene camino: queda sin demostrar, como en el resto del canon. Los tres caminos leen el mismo texto normalizado y
+«letras» comparte los hitos con el cotejo: no son independientes.
+
+*El banco.* Las reglas y la tabla se fijaron con la parte abierta; la reservada se leyó después y no cambió nada.
+
+| Parte reservada | Notas | Verdaderas (margen del 95 %) | Verdaderas que se demuestran | Trasladadas a una fórmula gemela que se aceptan |
+|---|---|---|---|---|
+| Sᵉ | 5.139 | 99,92 % (99,80–99,97) | 97,1 % | 0 de 6.457 |
+| Kᵉ | 5.131 | 99,84 % (99,69–99,92) | 96,9 % | 0 de 6.346 |
+| Eᵉ | 7.267 | 99,92 % (99,82–99,96) | 97,9 % | 0 de 8.253 |
+| Cᵉ | 5.749 | 100 % (99,93–100) | 96,7 % | 0 de 6.854 |
+| Mᵉ | 5.132 | 99,98 % (99,89–100) | 97,1 % | 0 de 6.498 |
+
+El alineador dice en esa parte entre el 98,5 y el 98,9 % de los cambios, según la edición (en la abierta, entre el 98,6 y el 99,0).
+
+*Las ediciones reales.* Notas de cada edición por separado, antes de juntar las que coinciden:
+
+| Edición | Notas | Demostradas | Sin demostrar | Pasajes enteros, que no tienen camino |
+|---|---|---|---|---|
+| Sᵉ | 30.461 | 29.109 (95,6 %) | 847 | 505 |
+| Kᵉ | 7.698 | 7.549 (98,1 %) | 102 | 47 |
+| Eᵉ | 8.827 | 7.589 (86,0 %) | 1.170 | 68 |
+| Cᵉ | 36.263 | 32.499 (89,6 %) | 3.406 | 358 |
+| Mᵉ | 11.941 | 10.400 (87,1 %) | 426 | 1.115 |
+
+Demostrada no quiere decir correcta, ni sin demostrar, falsa.
+
+*La tabla propuesta* (`patthana_fiabilidad_propuesta.json`) **no está en vigor y nada la lee**. Tal como sale del banco,
+da más de 0,93 a todas las clases salvo a los pasajes enteros, también a lo que ningún camino demuestra: el banco
+casi no fabrica errores del alineador, así que la tabla casi no distingue. No conviene aprobarla antes de juzgar la muestra.
+
+*La muestra (D5).* `research/precision/muestra-oro/patthana-{Se,Ke,Ee,Ce,Ms}-2026-12-24.md`: 40 notas por edición, sorteadas con
+semilla fija: 20 variantes demostradas, 12 sin demostrar y 8 abreviaturas, mezcladas y sin decir cuál es cuál. La clave
+(`clave-patthana-2026-12-24.json`) guarda el grupo y su tamaño, con el que hay que pesar cada respuesta.
+
+Límites:
+
+- **La proporción de notas correctas en las ediciones reales no está medida**: la dará la muestra. Con 40 casos el margen es
+  ancho: si las 20 demostradas de una edición fueran buenas, el límite inferior sería el 84 %.
+- El banco parte de VRI y fabrica cambios sueltos. No fabrica pasajes enteros, ni otro orden de secciones, ni títulos distintos.
+- Fallo conocido, sin corregir: donde VRI trae `…pe…`, el alineador puede partir una adición en dos notas («paccayo» → «paccayo
+  pacchājātapaccayena paccayo āhārapaccayena paccayo» y «pacchājātapaccayena» → «indriyapaccayena»). El patrón sale en 66 pares de
+  notas, entre 95.190. No todos se leyeron.
+- En la parte reservada, 4 de las 6 notas falsas de Eᵉ son una abreviatura de «jhāna» tomada por omisión. No se corrigió,
+  porque esa parte ya no serviría para medir.
+- La distancia entre palabras del alineador se calcula ahora con `rapidfuzz`: 95.190 notas idénticas antes y después.
 
 ### Fase 6. Integración y publicación
 

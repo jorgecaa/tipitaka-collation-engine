@@ -98,12 +98,8 @@ def _likeness(a: str, b: str) -> float:
         return 1.0
     if not a or not b:
         return 0.0
-    row = list(range(len(b) + 1))
-    for i, x in enumerate(a, 1):
-        prev, row[0] = row[0], i
-        for j, y in enumerate(b, 1):
-            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
-    return 1 - row[-1] / max(len(a), len(b))
+    from rapidfuzz.distance import Levenshtein
+    return 1 - Levenshtein.distance(a, b) / max(len(a), len(b))
 
 
 @functools.lru_cache(maxsize=None)
