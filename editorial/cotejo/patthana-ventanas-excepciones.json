@@ -515,6 +515,253 @@
    "corte": "Dukap:325:22",
    "fecha": "2026-12-24",
    "motivo": "empieza en la fórmula; «sabbattha …» cierra los números del anuloma"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh II.1",
+    "matriz": "vitakkattikaṃ",
+    "pada": null,
+    "capítulo": "pañhāvāro",
+    "modo": "anuloma"
+   },
+   "edición": "bjt",
+   "corte": "ap-pat:416:7+5",
+   "fecha": "2026-12-24",
+   "motivo": "«sampayuttavārepi» responde al sampayuttavāra de la base, que abre esta sección; Sᵉ corta ahí"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "āsavadukaṃ",
+    "pada": null,
+    "capítulo": "paṭiccavāro",
+    "modo": "paccanīya"
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-2:826:0",
+   "fecha": "2026-12-24",
+   "motivo": "«nvāsavaṃ dhammaṃ» abre la pregunta que sigue en «nvāsavo…pe…. na hetu»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh IV.1",
+    "matriz": "upādānaupādāniyadukaṃ",
+    "pada": null,
+    "capítulo": "sahajātapaccayanissayasaṃsaṭṭhasampayuttavāro",
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-2-47:1059:0+160",
+   "fecha": "2026-12-24",
+   "motivo": "«evaṃ yathā upādāna dukaṃ, evaṃ …» es una sola frase"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh V.3",
+    "matriz": "hetudukanahetusahetukadukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1421:1+87",
+   "fecha": "2026-12-24",
+   "motivo": "la fórmula «na hetukaṃ … na hetu sahetuko» responde a «nahetuṃ sahetukaṃ … nahetu sahetuko», la primera de la base aquí"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.2",
+    "matriz": "saññojanasaññojanasampayuttadukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1445:0",
+   "fecha": "2026-12-24",
+   "motivo": "las dos fórmulas anteriores, de na saṃyojana y na saṃyojanavippayutta, son ya de este duka"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.5",
+    "matriz": "kusalattikavedanāttikaṃ",
+    "pada": null,
+    "capítulo": "paṭiccavārādi",
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1475:1+70",
+   "fecha": "2026-12-24",
+   "motivo": "la base abre con naakusala y naabyākata; las tres fórmulas de na kusala y na abyākata son de la sección anterior"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.10",
+    "matriz": "cittasaṃsaṭṭhasamuṭṭhānasahabhūdukakusalattikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1530:3+14",
+   "fecha": "2026-12-24",
+   "motivo": "la primera fórmula va tras «(abyākatamūlaṃ tīṇimeva)», que cierra la sección anterior; Cᵉ la imprime sin «sahabhuṃ»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.10",
+    "matriz": "saraṇadukaparittārammaṇattikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1537:0+5",
+   "fecha": "2026-12-24",
+   "motivo": "«…pe…» cierra la última fórmula de la sección anterior, como en Sᵉ"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.10",
+    "matriz": "saraṇadukasanidassanattikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1538:1",
+   "fecha": "2026-12-24",
+   "motivo": "las dos fórmulas de saraṇa con anidassana son ya del sanidassanattika; Sᵉ también lee saraṇaṃ en la primera"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.11",
+    "matriz": "sanidassanattikacetasikadukaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1563:1",
+   "fecha": "2026-12-24",
+   "motivo": "«anidassana appaṭighaṃ» no se parte"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.12",
+    "matriz": "sanidassanattikavedanāttikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1578:4",
+   "fecha": "2026-12-24",
+   "motivo": "«anidassana appaṭighaṃ» no se parte"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.19",
+    "matriz": "uppannādittikānikusalattikaṃ",
+    "pada": null,
+    "capítulo": null,
+    "modo": null
+   },
+   "edición": "bjt",
+   "corte": "ap-pat-4:1646:4+19",
+   "fecha": "2026-12-24",
+   "motivo": "«(na akusalaṃ na abyākataṃ na natthi)» cierra la sección anterior"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh IV.1",
+    "matriz": "upādādukaṃ",
+    "pada": null,
+    "capítulo": "pañhāvāro",
+    "modo": "anuloma"
+   },
+   "edición": "se",
+   "corte": "43-Patthana-4.txt:4698",
+   "fecha": "2026-12-24",
+   "motivo": "«evaṃ itare dve gaṇanāpi … kātabbā» es una sola frase"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh IV.1",
+    "matriz": "upādānaupādāniyadukaṃ",
+    "pada": null,
+    "capítulo": "sahajātapaccayanissayasaṃsaṭṭhasampayuttavāro",
+    "modo": null
+   },
+   "edición": "se",
+   "corte": "43-Patthana-4.txt:6874",
+   "fecha": "2026-12-24",
+   "motivo": "«evaṃ yathā upādānadukaṃ evaṃ …» es una sola frase"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh V.1",
+    "matriz": "āsavasampayuttadukakusalattikaṃ",
+    "pada": "akusalapadaṃ",
+    "capítulo": "paṭiccavārādi",
+    "modo": null
+   },
+   "edición": "se",
+   "corte": "44-Patthana-5.txt:5473+1",
+   "fecha": "2026-12-24",
+   "motivo": "«kusaladukacchedo» cierra el término kusala; «akusaladukaṃ pana kiṃ» abre el siguiente, como en Cᵉ"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh VI.5",
+    "matriz": "kusalattikavedanāttikaṃ",
+    "pada": null,
+    "capítulo": "paṭiccavārādi",
+    "modo": null
+   },
+   "edición": "se",
+   "corte": "45-Patthana-6.txt:2502",
+   "fecha": "2026-12-24",
+   "motivo": "la base abre con esta fórmula, naakusala y naabyākata → nakusala"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": null,
+    "pada": null,
+    "capítulo": null,
+    "modo": "anulomapaccanīya"
+   },
+   "edición": "pts",
+   "corte": "Tikap II:72:0",
+   "fecha": "2026-12-24",
+   "motivo": "título propio, «C. Anulomapaccanīyaṃ»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh III.1",
+    "matriz": "nīvaraṇanīvaraṇasampayuttadukaṃ",
+    "pada": null,
+    "capítulo": "pañhāvāro",
+    "modo": "anuloma"
+   },
+   "edición": "pts",
+   "corte": "Dukap:320:10",
+   "fecha": "2026-12-24",
+   "motivo": "la fórmula empieza en «1. nīvaraṇo ceva»"
+  },
+  {
+   "sección": {
+    "unidad": "Paṭṭh I.3",
+    "matriz": "upādinnattikaṃ",
+    "pada": null,
+    "capítulo": "nissayavāro",
+    "modo": null
+   },
+   "edición": "ke",
+   "corte": "96-patthana3.txt:2685",
+   "fecha": "2026-12-24",
+   "motivo": "«paccayavāro» cierra la sección anterior, como en la base"
   }
  ],
  "resúmenes": [

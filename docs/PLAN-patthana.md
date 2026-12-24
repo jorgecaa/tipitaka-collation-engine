@@ -1,8 +1,8 @@
 # Plan: un algoritmo de colación propio para el Paṭṭhāna
 
 Estado: propuesto el 2026-12-24. **Fases 0, 1 y 2 hechas ese día; el alineador no está escrito.**
-Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. De la fase 1 falta que Jorge
-revise la lista de secciones dudosas.
+Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. La lista de secciones dudosas
+está revisada, por encargo de Jorge, y los cortes entre secciones corregidos (fase 1, «Revisión de los cortes»).
 
 ## Objetivo
 
@@ -303,17 +303,17 @@ archivo de ventanas**: el motor general sigue leyendo un archivo por unidad.
 
 | Edición | Secciones con texto | Corte por título propio | Por el texto | A mano | Estimado | Sin texto, declarado |
 |---|---|---|---|---|---|---|
-| Sᵉ | 2.153 | 1.200 | 944 | 6 | 3 | 4 |
-| Kᵉ | 97 | 60 | 34 | 0 | 3 | 2.060 fuera de la copia |
-| Cᵉ | 2.153 | 174 | 1.936 | 7 | 36 | 4 |
+| Sᵉ | 2.153 | 1.356 | 784 | 10 | 3 | 4 |
+| Kᵉ | 97 | 61 | 32 | 1 | 3 | 2.060 fuera de la copia |
+| Cᵉ | 2.153 | 181 | 1.919 | 19 | 34 | 4 |
 | Mᵉ | 2.157 | 2.133 | 24 | 0 | 0 | 0 |
-| Eᵉ | 327 | 160 | 141 | 18 | 8 | 1.830 abreviadas |
+| Eᵉ | 327 | 162 | 137 | 20 | 8 | 1.830 abreviadas |
 
 - **«Fuera de la copia»** es una declaración que el plan no preveía: los tres volúmenes de Kᵉ acaban en el
   saṅkiliṭṭhattika de I.3, y decir «no impresa» sería falso.
 - **Los cortes por el texto, puestos a prueba:** se rehicieron sin usar los títulos los 3.478 que lo tienen en Sᵉ,
   Cᵉ y Mᵉ. En 3.413 el corte cae a seis palabras o menos; en 64, entre 7 y 20; en uno, a más de 20. La
-  prueba es anterior a las dos reglas del punto siguiente.
+  prueba es anterior a las reglas del punto siguiente y a la revisión de los cortes; no se ha repetido.
 - **Comprobación aparte:** se comparó cada ventana con su sección y con las dos vecinas. Aparecieron cortes mal
   puestos que constaban como seguros; se corrigieron con dos reglas generales y a mano. Un corte desplazado pocas
   palabras puede escapar a esta comprobación.
@@ -335,8 +335,32 @@ De las 417 marcas de la PTS que imprime Sᵉ, 415 caen dentro de las páginas de
 secciones largas, que ocupan muchas páginas, la prueba es débil. Quedan fuera de toda sección 168 palabras del
 Tikap III, en seis huecos anotados: casi todo, notas del editor en inglés.
 
-**Lugares dudosos: 56.** Son 50 cortes estimados y 6 secciones sin texto. Leídos uno a uno contra la fuente, no se
-vio ninguno en la sección equivocada, pero ningún título los respalda.
+**Lugares dudosos: 54** (eran 56). Son 48 cortes estimados y 6 secciones sin texto. Leídos uno a uno contra la
+fuente: ninguno está en la sección equivocada y las 6 ausencias son ciertas. Ningún título los respalda, y por eso
+siguen en la lista.
+
+#### Revisión de los cortes (2026-12-24)
+
+Jorge encargó hacer en su lugar la revisión que le correspondía. La lista de dudosos no bastaba: había cortes mal
+puestos que constaban como seguros. Se buscaron en todos los límites entre secciones, repartiendo el texto de cada
+dos vecinas entre las dos secciones de la base, y se leyeron todos los señalados: 338.
+
+| Qué se corrigió | Cómo | Sᵉ | Kᵉ | Cᵉ | Mᵉ | Eᵉ |
+|---|---|---|---|---|---|---|
+| La frase «… niṭṭhitaṃ», que cierra una sección, abría la siguiente | Regla general | 157 | 3 | 7 | 0 | 2 |
+| El número de la fórmula o del título quedaba en la sección anterior | Regla general | 0 | 0 | 20 | 1 | 15 |
+| Un «na» suelto quedaba separado de lo que niega | Regla general | 0 | 0 | 6 | 0 | 0 |
+| Una fórmula, o parte de ella, estaba en la sección vecina | A mano, con su motivo | 4 | 1 | 12 | 0 | 2 |
+
+- Los desplazamientos mayores están en Cᵉ: 70 palabras en VI.5, 35 en VI.2 y 27 en VI.10. Allí se siguen, sin
+  títulos, fórmulas que solo se distinguen por una negación.
+- **Un corte que se deja como está:** en el sahajātavāra del saññojanaduka (III.1), Cᵉ imprime «saññojanaṃ dhammaṃ
+  saññojanaṃ dhammaṃ…pe…. paccayā». Las dos primeras palabras quedan en el sahajātavāra, donde Sᵉ y Eᵉ leen lo
+  mismo seguido de «sahajāto …pe…». También podrían ser una repetición del impresor; el texto no lo decide.
+- **Alcance de la búsqueda.** Se probó con cortes movidos a propósito. Movidos 10 o 20 palabras, halla del 78 al
+  100 % en Sᵉ, Cᵉ y Mᵉ; movidos 2 o 4, del 14 al 98 %. En Kᵉ y Eᵉ, movidos 10 o 20 hacia atrás, del 33 al 60 %.
+  Puede quedar algún desplazamiento de pocas palabras. Los cortes a mitad de frase se buscaron además por separado.
+- La búsqueda, la lectura y las correcciones son de la misma mano. Una revisión independiente: no hecha.
 
 ### Fase 2. Hitos
 
@@ -394,18 +418,18 @@ puntos fijos son correctos en las ediciones reales: no medido.
 
 | Edición | Casillas | Parejas distintas | Con 10 palabras o menos | Mayor casilla | Palabras de la base en casillas de más de 50 |
 |---|---|---|---|---|---|
-| Sᵉ | 67.248 | 28.242 | 89 % | 302 | 7 % |
-| Mᵉ | 71.792 | 29.073 | 89 % | 512 | 5 % |
-| Cᵉ | 55.982 | 24.571 | 87 % | 566 | 25 % |
-| Kᵉ (I.2 y I.3) | 18.432 | 4.955 | 95 % | 227 | 8 % |
-| Eᵉ | 2.629 | 2.234 | 49 % | 5.338 | 77 % |
+| Sᵉ | 67.249 | 28.298 | 89 % | 302 | 7 % |
+| Mᵉ | 71.792 | 29.072 | 89 % | 512 | 5 % |
+| Cᵉ | 55.997 | 24.578 | 87 % | 566 | 25 % |
+| Kᵉ (I.2 y I.3) | 18.433 | 4.956 | 95 % | 227 | 8 % |
+| Eᵉ | 2.639 | 2.240 | 49 % | 5.338 | 77 % |
 
 - La hipótesis del ahorro se confirma en parte: sobran el 56–60 % de las alineaciones en Sᵉ, Mᵉ y Cᵉ, el 73 % en
   Kᵉ y solo el 15 % en Eᵉ. Es ahorro en número de casillas; en tiempo no está medido.
 - Las doce mayores de Mᵉ, y diez de las de Sᵉ, están en V.3 y VI, donde enumeran muchas matrices sin fórmula que casar. Las cuatro mayores
   de Cᵉ, en II.1 y IV.1.
 
-**La PTS** casa el 36,0 % de aquellos hitos en I.3 y el 51,8 % en III.1 (en la fase 0, 301 de 2.988 y 866 de 3.310),
+**La PTS** casa el 36,0 % de aquellos hitos en I.3 y el 51,7 % en III.1 (en la fase 0, 301 de 2.988 y 866 de 3.310),
 pero solo el 6 % y el 13 % de todos llegan a punto fijo. Resume secciones enteras, y sus casillas quedan grandes.
 Propuesta para la fase 4, sin probar: acotarlas además por página o por el número de la pregunta.
 

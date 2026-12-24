@@ -54,7 +54,7 @@
  "editions": {
   "bjt": {
    "cells": {
-    "different": 24571,
+    "different": 24578,
     "largest": [
      [
       566,
@@ -141,34 +141,34 @@
       "dhammaṃ paṭicca kenaci viññeyyo dhammo uppajjati hetupaccayā kenaci"
      ]
     ],
-    "total": 55982,
+    "total": 55997,
     "up to": {
-     "10": 9829,
-     "100": 669,
-     "20": 4199,
-     "200": 200,
+     "10": 9833,
+     "100": 673,
+     "20": 4202,
+     "200": 198,
      "201": 79,
-     "5": 38697,
-     "50": 2309
+     "5": 38702,
+     "50": 2310
     },
     "words of the base in them": {
-     "10": 64794,
-     "100": 43194,
-     "20": 54264,
-     "200": 26184,
+     "10": 64814,
+     "100": 43426,
+     "20": 54303,
+     "200": 25913,
      "201": 22269,
-     "5": 91839,
-     "50": 68380
+     "5": 91854,
+     "50": 68345
     }
    },
    "edition": "bjt",
    "kinds": {
     "condition": 29455,
-    "condition, sure": 16758,
+    "condition, sure": 16765,
     "count": 30464,
-    "count, sure": 27264,
+    "count, sure": 27266,
     "question": 14831,
-    "question, sure": 8883,
+    "question, sure": 8889,
     "sum": 1077,
     "sum, sure": 925
    },
@@ -197,7 +197,7 @@
     "Paṭṭh II.1": {
      "base": 11414,
      "base, as in phase 0": 3955,
-     "said": 9462,
+     "said": 9461,
      "said, as in phase 0": 3724,
      "sure": 7814
     },
@@ -211,9 +211,9 @@
     "Paṭṭh IV.1": {
      "base": 10556,
      "base, as in phase 0": 3929,
-     "said": 7786,
+     "said": 7784,
      "said, as in phase 0": 3178,
-     "sure": 5540
+     "sure": 5542
     },
     "Paṭṭh V.1": {
      "base": 9275,
@@ -232,9 +232,9 @@
     "Paṭṭh V.3": {
      "base": 460,
      "base, as in phase 0": 65,
-     "said": 408,
+     "said": 409,
      "said, as in phase 0": 58,
-     "sure": 344
+     "sure": 346
     },
     "Paṭṭh V.5": {
      "base": 876,
@@ -246,9 +246,9 @@
     "Paṭṭh VI.10": {
      "base": 884,
      "base, as in phase 0": 174,
-     "said": 515,
+     "said": 516,
      "said, as in phase 0": 50,
-     "sure": 254
+     "sure": 255
     },
     "Paṭṭh VI.11": {
      "base": 1226,
@@ -309,7 +309,7 @@
     "Paṭṭh VI.2": {
      "base": 1155,
      "base, as in phase 0": 116,
-     "said": 926,
+     "said": 928,
      "said, as in phase 0": 101,
      "sure": 684
     },
@@ -330,16 +330,16 @@
     "Paṭṭh VI.4": {
      "base": 263,
      "base, as in phase 0": 4,
-     "said": 207,
+     "said": 213,
      "said, as in phase 0": 3,
-     "sure": 145
+     "sure": 156
     },
     "Paṭṭh VI.5": {
      "base": 254,
      "base, as in phase 0": 5,
-     "said": 217,
+     "said": 216,
      "said, as in phase 0": 4,
-     "sure": 186
+     "sure": 185
     },
     "Paṭṭh VI.6": {
      "base": 159,
@@ -367,7 +367,7 @@
   },
   "ke": {
    "cells": {
-    "different": 4955,
+    "different": 4956,
     "largest": [
      [
       227,
@@ -454,23 +454,23 @@
       "upanissayapaccayoti purimā purimā kusalā dhammā pacchimānaṃ pacchimānaṃ kusalānaṃ"
      ]
     ],
-    "total": 18432,
+    "total": 18433,
     "up to": {
-     "10": 1428,
+     "10": 1427,
      "100": 64,
      "20": 603,
      "200": 10,
      "201": 1,
-     "5": 16072,
+     "5": 16074,
      "50": 254
     },
     "words of the base in them": {
-     "10": 10171,
+     "10": 10166,
      "100": 3917,
      "20": 8215,
      "200": 1141,
      "201": 220,
-     "5": 34106,
+     "5": 34111,
      "50": 7574
     }
    },
@@ -479,7 +479,7 @@
     "condition": 5477,
     "condition, sure": 4848,
     "count": 12185,
-    "count, sure": 11565,
+    "count, sure": 11566,
     "question": 1204,
     "question, sure": 1106,
     "sum": 857,
@@ -505,14 +505,14 @@
      "base, as in phase 0": 2957,
      "said": 18820,
      "said, as in phase 0": 2883,
-     "sure": 18147
+     "sure": 18148
     }
    },
    "words of the base": 65344
   },
   "ms": {
    "cells": {
-    "different": 29073,
+    "different": 29072,
     "largest": [
      [
       512,
@@ -825,7 +825,7 @@
   },
   "pts": {
    "cells": {
-    "different": 2234,
+    "different": 2240,
     "largest": [
      [
       5338,
@@ -912,34 +912,34 @@
       "2. paccayapaccanīyaṃ 1. vibhaṅgavāro nahetupaccayo sukhāya vedanāya sampayuttaṃ"
      ]
     ],
-    "total": 2629,
+    "total": 2639,
     "up to": {
-     "10": 328,
-     "100": 233,
-     "20": 388,
+     "10": 333,
+     "100": 232,
+     "20": 389,
      "200": 141,
      "201": 96,
-     "5": 956,
-     "50": 487
+     "5": 960,
+     "50": 488
     },
     "words of the base in them": {
-     "10": 2114,
-     "100": 15833,
-     "20": 5069,
+     "10": 2141,
+     "100": 15757,
+     "20": 5087,
      "200": 19291,
      "201": 49255,
-     "5": 2159,
-     "50": 15940
+     "5": 2168,
+     "50": 15962
     }
    },
    "edition": "pts",
    "kinds": {
     "condition": 8969,
-    "condition, sure": 1454,
+    "condition, sure": 1460,
     "count": 13950,
     "count, sure": 540,
     "question": 2639,
-    "question, sure": 283,
+    "question, sure": 287,
     "sum": 894,
     "sum, sure": 26
    },
@@ -961,15 +961,15 @@
     "Paṭṭh I.3": {
      "base": 17688,
      "base, as in phase 0": 2552,
-     "said": 5198,
+     "said": 5202,
      "said, as in phase 0": 918,
-     "sure": 1111
+     "sure": 1121
     },
     "Paṭṭh III.1": {
      "base": 8562,
      "base, as in phase 0": 3281,
-     "said": 3715,
-     "said, as in phase 0": 1698,
+     "said": 3714,
+     "said, as in phase 0": 1697,
      "sure": 1142
     }
    },
@@ -977,7 +977,7 @@
   },
   "se": {
    "cells": {
-    "different": 28242,
+    "different": 28298,
     "largest": [
      [
       302,
@@ -1064,24 +1064,24 @@
       "1-83. kusalattikapiṭṭhidukaṃ nakusalaṃ nadassanena pahātabbaṃ dhammaṃ paṭicca…pe… nakusalaṃ"
      ]
     ],
-    "total": 67248,
+    "total": 67249,
     "up to": {
-     "10": 12512,
+     "10": 12477,
      "100": 312,
-     "20": 4883,
+     "20": 4926,
      "200": 33,
      "201": 7,
-     "5": 47247,
-     "50": 2254
+     "5": 47241,
+     "50": 2253
     },
     "words of the base in them": {
-     "10": 91237,
+     "10": 90851,
      "100": 18617,
-     "20": 67367,
+     "20": 67804,
      "200": 4139,
      "201": 1585,
-     "5": 121581,
-     "50": 66398
+     "5": 121555,
+     "50": 66373
     }
    },
    "edition": "se",
@@ -1091,7 +1091,7 @@
     "count": 30464,
     "count, sure": 27599,
     "question": 14831,
-    "question, sure": 13150,
+    "question, sure": 13151,
     "sum": 1077,
     "sum, sure": 1017
    },
@@ -1253,16 +1253,16 @@
     "Paṭṭh VI.4": {
      "base": 263,
      "base, as in phase 0": 4,
-     "said": 229,
+     "said": 228,
      "said, as in phase 0": 3,
      "sure": 180
     },
     "Paṭṭh VI.5": {
      "base": 254,
      "base, as in phase 0": 5,
-     "said": 233,
+     "said": 235,
      "said, as in phase 0": 4,
-     "sure": 223
+     "sure": 224
     },
     "Paṭṭh VI.6": {
      "base": 159,

@@ -115,3 +115,31 @@ def test_a_formula_is_cut_where_it_is_first_printed(windows):
     s = {s['matriz']: s for s in w.sections('Paṭṭh VI.2', windows)}
     assert w.text_of(s['rūpāvacaradukaṃ'], 'bjt').startswith('na rūpāvacaraṃ dhammaṃ')
     assert w.text_of(s['arūpāvacaradukaṃ'], 'bjt').startswith('na arūpāvacaraṃ dhammaṃ')
+
+
+@pytest.mark.parametrize('edition', [e for e in w.EDITIONS if e != 'vri'])
+def test_no_cut_parts_a_sentence(windows, edition):
+    """A closing («… niṭṭhitaṃ») ends its section, and a loose `na` goes with what it denies."""
+    y = w.stream(edition)
+    for s in windows['secciones']:
+        if 'inicio' in s[edition]:
+            a, b = w.span(s, edition)
+            assert g._closing(y, a, b) == a, s['id']
+            assert g.fold(y.words[b - 1]) not in ('na', 'no'), s['id']
+
+
+def test_near_formulas_that_differ_in_a_denial_are_told_apart(windows):
+    """The tikatika of the paccanīya goes on in Paṭṭh VI.5 with `naakusala` and `naabyākata`; the
+    formulas of `nakusala` and `naabyākata` before it are of Paṭṭh VI.4."""
+    s = w.sections('Paṭṭh VI.5', windows)[0]
+    assert w.text_of(s, 'vri').startswith('naakusalaṃ nasukhāya vedanāya sampayuttañca naabyākataṃ')
+    assert w.text_of(s, 'se').startswith('nākusalaṃ nasukhāyavedanāyasampayuttañca nābyākataṃ')
+    assert w.text_of(s, 'bjt').startswith('na akusalaṃ na sukhāya vedanāya sampayuttañca na abyākataṃ')
+
+
+def test_a_section_cut_short_is_not_given_to_the_next(windows):
+    """Cᵉ prints of the sahajātavāra of the saññojanaduka two words, the same that open the next."""
+    s, = [s for s in w.sections('Paṭṭh III.1', windows)
+          if s['matriz'] == 'saññojanadukaṃ' and s['capítulo'] == 'sahajātavāro']
+    assert w.text_of(s, 'bjt') == 'saññojanaṃ dhammaṃ'
+    assert w.text_of(s, 'se') == 'saññojanaṃ dhammaṃ sahajāto …pe…'

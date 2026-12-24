@@ -16,7 +16,9 @@ Not part of the collation, which only reads the file.
    words on both sides match and nothing is left between them, they do (`texto`); if not, the
    first words of the section, printed once near there, do; and if not, the place is an
    estimate (`estimado`) and the section goes to the list of doubtful ones. A cut without a
-   title goes back to the first time the section's opening formula is printed.
+   title goes back to the first time the section's opening formula is printed. And no cut parts a
+   sentence: the closing of a section («… niṭṭhitaṃ») stays in it, and the number of a formula or a
+   loose denial (`na hetu`, Cᵉ) goes with the word behind it (`_whole`).
 3. **A section without text in an edition is declared**: `abreviada` if the edition says there
    that it leaves something out, `no impresa` if it does not.
 4. **Corrections by hand**: `editorial/cotejo/patthana-ventanas-excepciones.json`, applied last,
@@ -422,6 +424,49 @@ def _on_the_title(y: w.Stream, found: list) -> list:
     return out
 
 
+#: the last word of a closing; `sammattaniyata` is not one
+_CLOSED = re.compile(r'nithit|^samatam$')
+
+
+def _closing(st: w.Stream, at: int, top: int) -> int:
+    """The word after the closings of what precedes («… niṭṭhitaṃ») that begin at a word, or itself."""
+    k = at
+    while k < min(at + 9, top):
+        if _CLOSED.search(fold(st.words[k])):
+            k += 1
+            while k < top and not re.search(r'\w', st.words[k]):
+                k += 1                           # Kᵉ sets its stops apart
+            return _closing(st, k, top)
+        if _SENTENCE_END.search(st.words[k]):
+            break
+        k += 1
+    return at
+
+
+def _whole(x: w.Stream, y: w.Stream, secs: list, found: list, b1: int) -> list:
+    """The cuts moved off the middle of a sentence. The base's headings are like the words of the
+    edition's closing of the section before, and the alignment takes one for the other."""
+    out = list(found)
+    for n in range(1, len(secs)):
+        (at, how, left), before = out[n], out[n - 1][0]
+        top = found[n + 1][0] if n + 1 < len(found) else b1
+        if at >= top:
+            continue                             # no text in it
+        a = secs[n]['a']
+        end = _closing(y, at, top)
+        if at < end < top and _closing(x, a, secs[n]['b']) == a:
+            out[n] = (end, 'título', left)
+            continue
+        if at - 1 <= before:
+            continue
+        last, prior = y.words[at - 1], y.words[at - 2]
+        number = re.fullmatch(r'\(?\d[\d.\-]*\.\)?', last) and (
+            y.edition != 'pts' or re.search(r'[.,;:)\]]\d*$', prior))        # not the «avg 3.» of a count
+        if number or fold(last) in ('na', 'no'):
+            out[n] = (at - 1, how, left)
+    return out
+
+
 # ─────────────────────────────────────────────── 4. the file
 KEYS = ('unidad', 'matriz', 'pada', 'capítulo', 'modo')
 
@@ -458,6 +503,7 @@ def windows_of(edition: str) -> list:
         found = _first_time(x, y, [secs[k] for k in mine], cuts(x, y, [secs[k] for k in mine], match, b0, b1))
         if edition == 'ms':
             found = _on_the_title(y, found)
+        found = _whole(x, y, [secs[k] for k in mine], found, b1)
         for n, k in enumerate(mine):             # the cuts set by hand
             if k in moved:
                 found[n] = (moved[k], 'revisado', 0)
