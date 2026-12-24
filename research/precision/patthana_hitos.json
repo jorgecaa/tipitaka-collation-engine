@@ -1,0 +1,1336 @@
+{
+ "bench": {
+  "Ce": {
+   "carried, in a slot": 0,
+   "exchanged": 570,
+   "exchanged, in another slot": 0,
+   "fixed": 27179,
+   "fixed, wrong": 2,
+   "milestones": 38155,
+   "words": 151347,
+   "words out of their cell": 19
+  },
+  "Ee": {
+   "carried, in a slot": 0,
+   "exchanged": 564,
+   "exchanged, in another slot": 0,
+   "fixed": 25868,
+   "fixed, wrong": 0,
+   "milestones": 38155,
+   "words": 150748,
+   "words out of their cell": 1
+  },
+  "Ke": {
+   "carried, in a slot": 0,
+   "exchanged": 580,
+   "exchanged, in another slot": 0,
+   "fixed": 27092,
+   "fixed, wrong": 0,
+   "milestones": 38155,
+   "words": 151864,
+   "words out of their cell": 1
+  },
+  "Ms": {
+   "carried, in a slot": 0,
+   "exchanged": 578,
+   "exchanged, in another slot": 0,
+   "fixed": 26940,
+   "fixed, wrong": 2,
+   "milestones": 38155,
+   "words": 151877,
+   "words out of their cell": 26
+  },
+  "Se": {
+   "carried, in a slot": 0,
+   "exchanged": 562,
+   "exchanged, in another slot": 0,
+   "fixed": 26897,
+   "fixed, wrong": 2,
+   "milestones": 38155,
+   "words": 151736,
+   "words out of their cell": 31
+  }
+ },
+ "editions": {
+  "bjt": {
+   "cells": {
+    "different": 24571,
+    "largest": [
+     [
+      566,
+      464,
+      566,
+      "Paṭṭh II.1/183",
+      "hetupaccayā anidassanaappaṭighe khandhe paṭicca sanidassanasappaṭighañca anidassanasappaṭighañca cittasamuṭṭhānaṃ rūpaṃ."
+     ],
+     [
+      555,
+      555,
+      454,
+      "Paṭṭh IV.1/93",
+      "2. paccayapaccanīyaṃ 1. vibhaṅgavāro nahetupaccayo ajjhattikaṃ dhammaṃ paṭicca"
+     ],
+     [
+      548,
+      548,
+      510,
+      "Paṭṭh IV.1/104",
+      "nahetupaccayā ahetukaṃ noupādā ekaṃ khandhaṃ paṭicca tayo khandhā"
+     ],
+     [
+      474,
+      474,
+      365,
+      "Paṭṭh IV.1/37",
+      "upanissayapaccayena paccayo. (1) acetasiko dhammo cetasikassa dhammassa upanissayapaccayena"
+     ],
+     [
+      467,
+      410,
+      467,
+      "Paṭṭh II.1/49",
+      "dhammaṃ paccayā dassanena pahātabbahetuko dhammo uppajjati sahajātapaccayā dassanena"
+     ],
+     [
+      455,
+      455,
+      394,
+      "Paṭṭh IV.1/55",
+      "hetupaccayā cittasamuṭṭhānaṃ ekaṃ khandhaṃ paṭicca dve khandhā cittasamuṭṭhānañca"
+     ],
+     [
+      406,
+      406,
+      350,
+      "Paṭṭh IV.1/56",
+      "2. paccayapaccanīyaṃ 1. vibhaṅgavāro nahetupaccayo cittasamuṭṭhānaṃ dhammaṃ paṭicca"
+     ],
+     [
+      398,
+      398,
+      384,
+      "Paṭṭh IV.1/110",
+      "indriyapaccayena paccayo…pe… kāyindriyañca…pe…. jhānapaccayādi no upādā dhammo noupādā"
+     ],
+     [
+      393,
+      268,
+      393,
+      "Paṭṭh VI.5/16",
+      "hetuyā. nava (sabbattha nava.) 22-2-21. sanidassanattikavedanādittikāni nasanidassanasappaṭighaṃ nasukhāya"
+     ],
+     [
+      391,
+      391,
+      288,
+      "Paṭṭh III.1/191",
+      "28. ganthasampayuttadukaṃ 1. paṭiccavāro 1. paccayānulomaṃ 1. vibhaṅgavāro"
+     ],
+     [
+      386,
+      386,
+      303,
+      "Paṭṭh III.1/14",
+      "2. sahajātavāro (sahajātavāro paṭiccavārasadiso.) 3. paccayavāro 1. paccayānulomaṃ"
+     ],
+     [
+      385,
+      385,
+      338,
+      "Paṭṭh III.1/104",
+      "dhammaṃ paṭicca kenaci viññeyyo dhammo uppajjati hetupaccayā kenaci"
+     ]
+    ],
+    "total": 55982,
+    "up to": {
+     "10": 9829,
+     "100": 669,
+     "20": 4199,
+     "200": 200,
+     "201": 79,
+     "5": 38697,
+     "50": 2309
+    },
+    "words of the base in them": {
+     "10": 64794,
+     "100": 43194,
+     "20": 54264,
+     "200": 26184,
+     "201": 22269,
+     "5": 91839,
+     "50": 68380
+    }
+   },
+   "edition": "bjt",
+   "kinds": {
+    "condition": 29455,
+    "condition, sure": 16758,
+    "count": 30464,
+    "count, sure": 27264,
+    "question": 14831,
+    "question, sure": 8883,
+    "sum": 1077,
+    "sum, sure": 925
+   },
+   "units": {
+    "Paṭṭh I.1": {
+     "base": 24,
+     "base, as in phase 0": 0,
+     "said": 24,
+     "said, as in phase 0": 0,
+     "sure": 22
+    },
+    "Paṭṭh I.2": {
+     "base": 178,
+     "base, as in phase 0": 154,
+     "said": 178,
+     "said, as in phase 0": 154,
+     "sure": 177
+    },
+    "Paṭṭh I.3": {
+     "base": 19521,
+     "base, as in phase 0": 2957,
+     "said": 18677,
+     "said, as in phase 0": 2870,
+     "sure": 17931
+    },
+    "Paṭṭh II.1": {
+     "base": 11414,
+     "base, as in phase 0": 3955,
+     "said": 9462,
+     "said, as in phase 0": 3724,
+     "sure": 7814
+    },
+    "Paṭṭh III.1": {
+     "base": 8562,
+     "base, as in phase 0": 3281,
+     "said": 6538,
+     "said, as in phase 0": 2841,
+     "sure": 4733
+    },
+    "Paṭṭh IV.1": {
+     "base": 10556,
+     "base, as in phase 0": 3929,
+     "said": 7786,
+     "said, as in phase 0": 3178,
+     "sure": 5540
+    },
+    "Paṭṭh V.1": {
+     "base": 9275,
+     "base, as in phase 0": 1688,
+     "said": 8292,
+     "said, as in phase 0": 1623,
+     "sure": 7248
+    },
+    "Paṭṭh V.2": {
+     "base": 5095,
+     "base, as in phase 0": 1269,
+     "said": 4545,
+     "said, as in phase 0": 1214,
+     "sure": 3922
+    },
+    "Paṭṭh V.3": {
+     "base": 460,
+     "base, as in phase 0": 65,
+     "said": 408,
+     "said, as in phase 0": 58,
+     "sure": 344
+    },
+    "Paṭṭh V.5": {
+     "base": 876,
+     "base, as in phase 0": 134,
+     "said": 719,
+     "said, as in phase 0": 121,
+     "sure": 542
+    },
+    "Paṭṭh VI.10": {
+     "base": 884,
+     "base, as in phase 0": 174,
+     "said": 515,
+     "said, as in phase 0": 50,
+     "sure": 254
+    },
+    "Paṭṭh VI.11": {
+     "base": 1226,
+     "base, as in phase 0": 223,
+     "said": 871,
+     "said, as in phase 0": 179,
+     "sure": 590
+    },
+    "Paṭṭh VI.12": {
+     "base": 436,
+     "base, as in phase 0": 87,
+     "said": 336,
+     "said, as in phase 0": 79,
+     "sure": 236
+    },
+    "Paṭṭh VI.13": {
+     "base": 581,
+     "base, as in phase 0": 119,
+     "said": 489,
+     "said, as in phase 0": 111,
+     "sure": 384
+    },
+    "Paṭṭh VI.15": {
+     "base": 326,
+     "base, as in phase 0": 49,
+     "said": 264,
+     "said, as in phase 0": 43,
+     "sure": 198
+    },
+    "Paṭṭh VI.16": {
+     "base": 410,
+     "base, as in phase 0": 52,
+     "said": 375,
+     "said, as in phase 0": 51,
+     "sure": 312
+    },
+    "Paṭṭh VI.17": {
+     "base": 778,
+     "base, as in phase 0": 152,
+     "said": 627,
+     "said, as in phase 0": 135,
+     "sure": 450
+    },
+    "Paṭṭh VI.18": {
+     "base": 734,
+     "base, as in phase 0": 171,
+     "said": 561,
+     "said, as in phase 0": 152,
+     "sure": 363
+    },
+    "Paṭṭh VI.19": {
+     "base": 595,
+     "base, as in phase 0": 157,
+     "said": 475,
+     "said, as in phase 0": 146,
+     "sure": 389
+    },
+    "Paṭṭh VI.2": {
+     "base": 1155,
+     "base, as in phase 0": 116,
+     "said": 926,
+     "said, as in phase 0": 101,
+     "sure": 684
+    },
+    "Paṭṭh VI.20": {
+     "base": 556,
+     "base, as in phase 0": 107,
+     "said": 471,
+     "said, as in phase 0": 96,
+     "sure": 303
+    },
+    "Paṭṭh VI.3": {
+     "base": 247,
+     "base, as in phase 0": 28,
+     "said": 198,
+     "said, as in phase 0": 25,
+     "sure": 154
+    },
+    "Paṭṭh VI.4": {
+     "base": 263,
+     "base, as in phase 0": 4,
+     "said": 207,
+     "said, as in phase 0": 3,
+     "sure": 145
+    },
+    "Paṭṭh VI.5": {
+     "base": 254,
+     "base, as in phase 0": 5,
+     "said": 217,
+     "said, as in phase 0": 4,
+     "sure": 186
+    },
+    "Paṭṭh VI.6": {
+     "base": 159,
+     "base, as in phase 0": 11,
+     "said": 140,
+     "said, as in phase 0": 11,
+     "sure": 112
+    },
+    "Paṭṭh VI.8": {
+     "base": 772,
+     "base, as in phase 0": 97,
+     "said": 643,
+     "said, as in phase 0": 96,
+     "sure": 500
+    },
+    "Paṭṭh VI.9": {
+     "base": 490,
+     "base, as in phase 0": 52,
+     "said": 411,
+     "said, as in phase 0": 38,
+     "sure": 297
+    }
+   },
+   "words of the base": 370924
+  },
+  "ke": {
+   "cells": {
+    "different": 4955,
+    "largest": [
+     [
+      227,
+      220,
+      227,
+      "Paṭṭh I.3/34",
+      "nahetupaccayā ahetukaṃ adukkhamasukhāya vedanāya sampayuttaṃ ekaṃ khandhaṃ paṭicca"
+     ],
+     [
+      159,
+      157,
+      159,
+      "Paṭṭh I.3/5",
+      "sahajātapaccayā vipākābyākataṃ kiriyābyākataṃ ekaṃ khandhaṃ paṭicca tayo khandhā"
+     ],
+     [
+      144,
+      128,
+      144,
+      "Paṭṭh I.3/42",
+      "upanissayapaccayena paccayo ārammaṇūpanissayo, anantarūpanissayo, pakatūpanissayo…pe…. pakatūpanissayo sukhāya vedanāya"
+     ],
+     [
+      133,
+      120,
+      133,
+      "Paṭṭh I.3/42",
+      "upanissayapaccayena paccayo ārammaṇūpanissayo, anantarūpanissayo, pakatūpanissayo…pe…. pakatūpanissayo sukhāya vedanāya"
+     ],
+     [
+      120,
+      108,
+      120,
+      "Paṭṭh I.3/42",
+      "upanissayapaccayena paccayo. pakatūpanissayo sukhāya vedanāya sampayuttaṃ saddhaṃ upanissāya"
+     ],
+     [
+      117,
+      117,
+      113,
+      "Paṭṭh I.3/64",
+      "atthipaccayena paccayo sahajātaṃ, pacchājātaṃ, āhāraṃ, indriyaṃ. sahajātā vipākā"
+     ],
+     [
+      107,
+      98,
+      107,
+      "Paṭṭh I.3/29",
+      "upanissayapaccayena paccayo. pāṇaṃ hantvā tassa paṭighātatthāya dānaṃ deti,"
+     ],
+     [
+      106,
+      104,
+      106,
+      "Paṭṭh I.3/6",
+      "napurejātapaccayā arūpe vipākābyākataṃ kiriyābyākataṃ ekaṃ khandhaṃ paṭicca tayo"
+     ],
+     [
+      106,
+      104,
+      106,
+      "Paṭṭh I.3/6",
+      "nahetupaccayā ahetukaṃ vipākābyākataṃ kiriyābyākataṃ ekaṃ khandhaṃ paṭicca tayo"
+     ],
+     [
+      106,
+      104,
+      106,
+      "Paṭṭh I.3/6",
+      "naadhipatipaccayā vipākābyākataṃ kiriyābyākataṃ ekaṃ khandhaṃ paṭicca tayo khandhā"
+     ],
+     [
+      101,
+      101,
+      101,
+      "Paṭṭh I.3/10",
+      "nahetupaccayā ahetukaṃ vipākābyākataṃ kiriyābyākataṃ ekaṃ khandhaṃ sahajātā tayo"
+     ],
+     [
+      97,
+      97,
+      84,
+      "Paṭṭh I.2/1",
+      "upanissayapaccayoti purimā purimā kusalā dhammā pacchimānaṃ pacchimānaṃ kusalānaṃ"
+     ]
+    ],
+    "total": 18432,
+    "up to": {
+     "10": 1428,
+     "100": 64,
+     "20": 603,
+     "200": 10,
+     "201": 1,
+     "5": 16072,
+     "50": 254
+    },
+    "words of the base in them": {
+     "10": 10171,
+     "100": 3917,
+     "20": 8215,
+     "200": 1141,
+     "201": 220,
+     "5": 34106,
+     "50": 7574
+    }
+   },
+   "edition": "ke",
+   "kinds": {
+    "condition": 5477,
+    "condition, sure": 4848,
+    "count": 12185,
+    "count, sure": 11565,
+    "question": 1204,
+    "question, sure": 1106,
+    "sum": 857,
+    "sum, sure": 817
+   },
+   "units": {
+    "Paṭṭh I.1": {
+     "base": 24,
+     "base, as in phase 0": 0,
+     "said": 24,
+     "said, as in phase 0": 0,
+     "sure": 22
+    },
+    "Paṭṭh I.2": {
+     "base": 178,
+     "base, as in phase 0": 154,
+     "said": 176,
+     "said, as in phase 0": 152,
+     "sure": 167
+    },
+    "Paṭṭh I.3": {
+     "base": 19521,
+     "base, as in phase 0": 2957,
+     "said": 18820,
+     "said, as in phase 0": 2883,
+     "sure": 18147
+    }
+   },
+   "words of the base": 65344
+  },
+  "ms": {
+   "cells": {
+    "different": 29073,
+    "largest": [
+     [
+      512,
+      253,
+      512,
+      "Paṭṭh VI.5/16",
+      "hetupaccayā. hetuyā. nava (sabbattha nava.) 22-2-21. sanidassanattikavedanādittikāni nasanidassanasappaṭighaṃ"
+     ],
+     [
+      421,
+      222,
+      421,
+      "Paṭṭh VI.4/11",
+      "3-21-1. vipākādittikānihetudukaṃ navipākaṃ nahetuṃ dhammaṃ paṭicca…pe… navipākadhammadhammaṃ nahetuṃ"
+     ],
+     [
+      420,
+      178,
+      420,
+      "Paṭṭh VI.5/8",
+      "1-6. kusalattikapītittikaṃ nakusalaṃ napītisahagataṃ dhammaṃ paṭicca…pe… nakusalaṃ nasukhasahagataṃ"
+     ],
+     [
+      403,
+      230,
+      403,
+      "Paṭṭh VI.3/2",
+      "hetupaccayā. (saṅkhittaṃ.) hetuyā nava. (sabbattha nava.) 1-3-9. hetudukavipākādittikāni"
+     ],
+     [
+      356,
+      148,
+      356,
+      "Paṭṭh VI.4/9",
+      "1-83. kusalattikapiṭṭhidukaṃ nakusalaṃ nadassanena pahātabbaṃ dhammaṃ paṭicca…pe… nakusalaṃ"
+     ],
+     [
+      353,
+      186,
+      353,
+      "Paṭṭh VI.5/15",
+      "6-21-1. vitakkādittikānikusalattikaṃ nasavitakkasavicāraṃ nakusalaṃ dhammaṃ paṭicca…pe… naavitakkavicāramattaṃ nakusalaṃ"
+     ],
+     [
+      300,
+      142,
+      300,
+      "Paṭṭh VI.6/20",
+      "100-83. saraṇadukadassanādidukāni nasaraṇaṃ nadassanena pahātabbaṃ dhammaṃ paṭicca…pe… nasaraṇaṃ"
+     ],
+     [
+      289,
+      155,
+      289,
+      "Paṭṭh VI.3/13",
+      "83-1. piṭṭhidukakusalattikaṃ nadassanena pahātabbaṃ nakusalaṃ dhammaṃ paṭicca…pe… nanadassanena"
+     ],
+     [
+      256,
+      149,
+      256,
+      "Paṭṭh VI.6/13",
+      "83-1. piṭṭhidukahetudukaṃ nadassanena pahātabbaṃ nahetuṃ dhammaṃ paṭicca…pe… nanadassanena"
+     ],
+     [
+      249,
+      155,
+      249,
+      "Paṭṭh V.3/50",
+      "83-1. piṭṭhidukahetudukaṃ dassanena pahātabbaṃ hetuṃ dhammaṃ paṭicca…pe… nadassanena"
+     ],
+     [
+      229,
+      125,
+      229,
+      "Paṭṭh V.3/45",
+      "14-1. āsavagocchakahetudukaṃ āsavaṃ hetuṃ dhammaṃ paṭicca…pe… noāsavaṃ hetuṃ"
+     ],
+     [
+      223,
+      72,
+      223,
+      "Paṭṭh VI.3/10",
+      "55-1. mahantaradukakusalattikaṃ nasārammaṇaṃ nakusalaṃ dhammaṃ paṭicca…pe… naanārammaṇaṃ nakusalaṃ"
+     ]
+    ],
+    "total": 71792,
+    "up to": {
+     "10": 15445,
+     "100": 285,
+     "20": 5544,
+     "200": 35,
+     "201": 14,
+     "5": 48407,
+     "50": 2062
+    },
+    "words of the base in them": {
+     "10": 105387,
+     "100": 15180,
+     "20": 67022,
+     "200": 2762,
+     "201": 2238,
+     "5": 125045,
+     "50": 53360
+    }
+   },
+   "edition": "ms",
+   "kinds": {
+    "condition": 29459,
+    "condition, sure": 26263,
+    "count": 30490,
+    "count, sure": 28237,
+    "question": 14832,
+    "question, sure": 14226,
+    "sum": 1077,
+    "sum, sure": 910
+   },
+   "units": {
+    "Paṭṭh I.1": {
+     "base": 24,
+     "base, as in phase 0": 0,
+     "said": 24,
+     "said, as in phase 0": 0,
+     "sure": 22
+    },
+    "Paṭṭh I.2": {
+     "base": 178,
+     "base, as in phase 0": 154,
+     "said": 178,
+     "said, as in phase 0": 154,
+     "sure": 178
+    },
+    "Paṭṭh I.3": {
+     "base": 19521,
+     "base, as in phase 0": 2957,
+     "said": 19070,
+     "said, as in phase 0": 2957,
+     "sure": 18953
+    },
+    "Paṭṭh II.1": {
+     "base": 11440,
+     "base, as in phase 0": 3956,
+     "said": 10876,
+     "said, as in phase 0": 3956,
+     "sure": 10746
+    },
+    "Paṭṭh III.1": {
+     "base": 8562,
+     "base, as in phase 0": 3281,
+     "said": 8050,
+     "said, as in phase 0": 3281,
+     "sure": 7880
+    },
+    "Paṭṭh IV.1": {
+     "base": 10556,
+     "base, as in phase 0": 3929,
+     "said": 9977,
+     "said, as in phase 0": 3929,
+     "sure": 9785
+    },
+    "Paṭṭh V.1": {
+     "base": 9275,
+     "base, as in phase 0": 1688,
+     "said": 8814,
+     "said, as in phase 0": 1688,
+     "sure": 8571
+    },
+    "Paṭṭh V.2": {
+     "base": 5095,
+     "base, as in phase 0": 1269,
+     "said": 4890,
+     "said, as in phase 0": 1269,
+     "sure": 4542
+    },
+    "Paṭṭh V.3": {
+     "base": 460,
+     "base, as in phase 0": 65,
+     "said": 451,
+     "said, as in phase 0": 65,
+     "sure": 429
+    },
+    "Paṭṭh V.5": {
+     "base": 876,
+     "base, as in phase 0": 134,
+     "said": 827,
+     "said, as in phase 0": 134,
+     "sure": 686
+    },
+    "Paṭṭh VI.10": {
+     "base": 884,
+     "base, as in phase 0": 174,
+     "said": 878,
+     "said, as in phase 0": 174,
+     "sure": 648
+    },
+    "Paṭṭh VI.11": {
+     "base": 1231,
+     "base, as in phase 0": 225,
+     "said": 1226,
+     "said, as in phase 0": 225,
+     "sure": 992
+    },
+    "Paṭṭh VI.12": {
+     "base": 436,
+     "base, as in phase 0": 87,
+     "said": 432,
+     "said, as in phase 0": 87,
+     "sure": 333
+    },
+    "Paṭṭh VI.13": {
+     "base": 581,
+     "base, as in phase 0": 119,
+     "said": 576,
+     "said, as in phase 0": 119,
+     "sure": 403
+    },
+    "Paṭṭh VI.15": {
+     "base": 326,
+     "base, as in phase 0": 49,
+     "said": 318,
+     "said, as in phase 0": 49,
+     "sure": 291
+    },
+    "Paṭṭh VI.16": {
+     "base": 410,
+     "base, as in phase 0": 52,
+     "said": 405,
+     "said, as in phase 0": 52,
+     "sure": 340
+    },
+    "Paṭṭh VI.17": {
+     "base": 778,
+     "base, as in phase 0": 152,
+     "said": 776,
+     "said, as in phase 0": 152,
+     "sure": 551
+    },
+    "Paṭṭh VI.18": {
+     "base": 734,
+     "base, as in phase 0": 171,
+     "said": 723,
+     "said, as in phase 0": 171,
+     "sure": 520
+    },
+    "Paṭṭh VI.19": {
+     "base": 595,
+     "base, as in phase 0": 157,
+     "said": 592,
+     "said, as in phase 0": 157,
+     "sure": 423
+    },
+    "Paṭṭh VI.2": {
+     "base": 1155,
+     "base, as in phase 0": 116,
+     "said": 1133,
+     "said, as in phase 0": 116,
+     "sure": 1020
+    },
+    "Paṭṭh VI.20": {
+     "base": 556,
+     "base, as in phase 0": 107,
+     "said": 550,
+     "said, as in phase 0": 107,
+     "sure": 397
+    },
+    "Paṭṭh VI.3": {
+     "base": 247,
+     "base, as in phase 0": 28,
+     "said": 241,
+     "said, as in phase 0": 28,
+     "sure": 218
+    },
+    "Paṭṭh VI.4": {
+     "base": 263,
+     "base, as in phase 0": 4,
+     "said": 261,
+     "said, as in phase 0": 4,
+     "sure": 242
+    },
+    "Paṭṭh VI.5": {
+     "base": 254,
+     "base, as in phase 0": 5,
+     "said": 252,
+     "said, as in phase 0": 5,
+     "sure": 223
+    },
+    "Paṭṭh VI.6": {
+     "base": 159,
+     "base, as in phase 0": 11,
+     "said": 157,
+     "said, as in phase 0": 11,
+     "sure": 141
+    },
+    "Paṭṭh VI.8": {
+     "base": 772,
+     "base, as in phase 0": 97,
+     "said": 740,
+     "said, as in phase 0": 97,
+     "sure": 696
+    },
+    "Paṭṭh VI.9": {
+     "base": 490,
+     "base, as in phase 0": 52,
+     "said": 473,
+     "said, as in phase 0": 52,
+     "sure": 406
+    }
+   },
+   "words of the base": 370994
+  },
+  "pts": {
+   "cells": {
+    "different": 2234,
+    "largest": [
+     [
+      5338,
+      5338,
+      1929,
+      "Paṭṭh I.3/31",
+      "nissayaindriyaatthiavigatanti nahetuyā satta, naārammaṇe satta, naadhipatiyā satta, naanantare"
+     ],
+     [
+      2796,
+      2796,
+      155,
+      "Paṭṭh I.3/64",
+      "7. pañhāvāro 1. paccayānulomaṃ 1. vibhaṅgavāro hetupaccayo vipāko"
+     ],
+     [
+      2461,
+      2461,
+      76,
+      "Paṭṭh I.3/83",
+      "7. pañhāvāro 1. paccayānulomaṃ 1. vibhaṅgavāro hetupaccayo upādinnupādāniyo"
+     ],
+     [
+      2015,
+      2015,
+      18,
+      "Paṭṭh I.3/83",
+      "dhammo upādinnupādāniyassa ca anupādinnupādāniyassa ca dhammassa āhārapaccayena paccayo"
+     ],
+     [
+      1949,
+      1949,
+      223,
+      "Paṭṭh I.3/42",
+      "anantarapaccayena paccayo. vipākamanodhātu sukhāya vedanāya sampayuttāya vipākamanoviññāṇadhātuyā anantarapaccayena"
+     ],
+     [
+      1584,
+      1584,
+      485,
+      "Paṭṭh I.3/31",
+      "adhipatisahajātaaññamaññanissayaāhāraindriyasampayuttaatthiavigatanti nahetuyā tīṇi, naārammaṇe tīṇi, naanantare tīṇi, nasamanantare"
+     ],
+     [
+      1559,
+      1559,
+      397,
+      "Paṭṭh I.3/31",
+      "vippayuttapacchājātaatthiavigatanti nahetuyā tīṇi, naārammaṇe tīṇi, naadhipatiyā tīṇi, naanantare"
+     ],
+     [
+      1244,
+      1191,
+      1244,
+      "Paṭṭh I.3/29",
+      "atthiyā tīṇi, avigate tīṇi. (3) pacchājātaghaṭanā (1) pacchājātavippayuttaatthiavigatanti"
+     ],
+     [
+      1173,
+      1173,
+      16,
+      "Paṭṭh I.3/47",
+      "2. paccayapaccanīyaṃ 1. vibhaṅgavāro nahetupaccayo vipākaṃ dhammaṃ paṭicca"
+     ],
+     [
+      899,
+      899,
+      885,
+      "Paṭṭh I.3/6",
+      "nahetupaccayā vicikicchāsahagate uddhaccasahagate khandhe paṭicca vicikicchāsahagato uddhaccasahagato moho."
+     ],
+     [
+      849,
+      849,
+      155,
+      "Paṭṭh I.3/46",
+      "dhammaṃ paṭicca vipāko ca nevavipākanavipākadhammadhammo ca dhammā uppajjanti"
+     ],
+     [
+      807,
+      807,
+      92,
+      "Paṭṭh I.3/34",
+      "2. paccayapaccanīyaṃ 1. vibhaṅgavāro nahetupaccayo sukhāya vedanāya sampayuttaṃ"
+     ]
+    ],
+    "total": 2629,
+    "up to": {
+     "10": 328,
+     "100": 233,
+     "20": 388,
+     "200": 141,
+     "201": 96,
+     "5": 956,
+     "50": 487
+    },
+    "words of the base in them": {
+     "10": 2114,
+     "100": 15833,
+     "20": 5069,
+     "200": 19291,
+     "201": 49255,
+     "5": 2159,
+     "50": 15940
+    }
+   },
+   "edition": "pts",
+   "kinds": {
+    "condition": 8969,
+    "condition, sure": 1454,
+    "count": 13950,
+    "count, sure": 540,
+    "question": 2639,
+    "question, sure": 283,
+    "sum": 894,
+    "sum, sure": 26
+   },
+   "units": {
+    "Paṭṭh I.1": {
+     "base": 24,
+     "base, as in phase 0": 0,
+     "said": 2,
+     "said, as in phase 0": 0,
+     "sure": 0
+    },
+    "Paṭṭh I.2": {
+     "base": 178,
+     "base, as in phase 0": 154,
+     "said": 79,
+     "said, as in phase 0": 55,
+     "sure": 50
+    },
+    "Paṭṭh I.3": {
+     "base": 17688,
+     "base, as in phase 0": 2552,
+     "said": 5198,
+     "said, as in phase 0": 918,
+     "sure": 1111
+    },
+    "Paṭṭh III.1": {
+     "base": 8562,
+     "base, as in phase 0": 3281,
+     "said": 3715,
+     "said, as in phase 0": 1698,
+     "sure": 1142
+    }
+   },
+   "words of the base": 109661
+  },
+  "se": {
+   "cells": {
+    "different": 28242,
+    "largest": [
+     [
+      302,
+      252,
+      302,
+      "Paṭṭh VI.5/16",
+      "hetuyā. nava (sabbattha nava.) 22-2-21. sanidassanattikavedanādittikāni nasanidassanasappaṭighaṃ nasukhāya"
+     ],
+     [
+      289,
+      228,
+      289,
+      "Paṭṭh VI.3/2",
+      "hetuyā nava. (sabbattha nava.) 1-3-9. hetudukavipākādittikāni nahetuṃ navipākaṃ"
+     ],
+     [
+      285,
+      222,
+      285,
+      "Paṭṭh VI.4/11",
+      "3-21-1. vipākādittikānihetudukaṃ navipākaṃ nahetuṃ dhammaṃ paṭicca…pe… navipākadhammadhammaṃ nahetuṃ"
+     ],
+     [
+      261,
+      261,
+      162,
+      "Paṭṭh III.1/134",
+      "18. āsavaāsavasampayuttadukaṃ 1. paṭiccavāro 1. paccayānulomaṃ 1. vibhaṅgavāro"
+     ],
+     [
+      258,
+      258,
+      176,
+      "Paṭṭh III.1/131",
+      "hetupaccayā kāmāsavaṃ paṭicca diṭṭhāsavo avijjāsavo (cakkaṃ bandhitabbaṃ) bhavāsavaṃ"
+     ],
+     [
+      237,
+      186,
+      237,
+      "Paṭṭh VI.5/15",
+      "6-21-1. vitakkādittikānikusalattikaṃ nasavitakkasavicāraṃ nakusalaṃ dhammaṃ paṭicca…pe… naavitakkavicāramattaṃ nakusalaṃ"
+     ],
+     [
+      220,
+      178,
+      220,
+      "Paṭṭh VI.5/8",
+      "1-6. kusalattikapītittikaṃ nakusalaṃ napītisahagataṃ dhammaṃ paṭicca…pe… nakusalaṃ nasukhasahagataṃ"
+     ],
+     [
+      183,
+      183,
+      124,
+      "Paṭṭh VI.11/14",
+      "dhammaṃ paṭicca nakusalo naāsavavippayutto dhammo…pe… naabyākato naāsavavippayutto dhammo…pe…"
+     ],
+     [
+      181,
+      155,
+      181,
+      "Paṭṭh V.3/50",
+      "83-1. piṭṭhidukahetudukaṃ dassanena pahātabbaṃ hetuṃ dhammaṃ paṭicca…pe… nadassanena"
+     ],
+     [
+      174,
+      155,
+      174,
+      "Paṭṭh VI.3/13",
+      "83-1. piṭṭhidukakusalattikaṃ nadassanena pahātabbaṃ nakusalaṃ dhammaṃ paṭicca…pe… nanadassanena"
+     ],
+     [
+      174,
+      149,
+      174,
+      "Paṭṭh VI.6/13",
+      "83-1. piṭṭhidukahetudukaṃ nadassanena pahātabbaṃ nahetuṃ dhammaṃ paṭicca…pe… nanadassanena"
+     ],
+     [
+      173,
+      148,
+      173,
+      "Paṭṭh VI.4/9",
+      "1-83. kusalattikapiṭṭhidukaṃ nakusalaṃ nadassanena pahātabbaṃ dhammaṃ paṭicca…pe… nakusalaṃ"
+     ]
+    ],
+    "total": 67248,
+    "up to": {
+     "10": 12512,
+     "100": 312,
+     "20": 4883,
+     "200": 33,
+     "201": 7,
+     "5": 47247,
+     "50": 2254
+    },
+    "words of the base in them": {
+     "10": 91237,
+     "100": 18617,
+     "20": 67367,
+     "200": 4139,
+     "201": 1585,
+     "5": 121581,
+     "50": 66398
+    }
+   },
+   "edition": "se",
+   "kinds": {
+    "condition": 29455,
+    "condition, sure": 23330,
+    "count": 30464,
+    "count, sure": 27599,
+    "question": 14831,
+    "question, sure": 13150,
+    "sum": 1077,
+    "sum, sure": 1017
+   },
+   "units": {
+    "Paṭṭh I.1": {
+     "base": 24,
+     "base, as in phase 0": 0,
+     "said": 24,
+     "said, as in phase 0": 0,
+     "sure": 22
+    },
+    "Paṭṭh I.2": {
+     "base": 178,
+     "base, as in phase 0": 154,
+     "said": 175,
+     "said, as in phase 0": 151,
+     "sure": 157
+    },
+    "Paṭṭh I.3": {
+     "base": 19521,
+     "base, as in phase 0": 2957,
+     "said": 18835,
+     "said, as in phase 0": 2885,
+     "sure": 18218
+    },
+    "Paṭṭh II.1": {
+     "base": 11414,
+     "base, as in phase 0": 3955,
+     "said": 10467,
+     "said, as in phase 0": 3814,
+     "sure": 9682
+    },
+    "Paṭṭh III.1": {
+     "base": 8562,
+     "base, as in phase 0": 3281,
+     "said": 7949,
+     "said, as in phase 0": 3257,
+     "sure": 7467
+    },
+    "Paṭṭh IV.1": {
+     "base": 10556,
+     "base, as in phase 0": 3929,
+     "said": 9932,
+     "said, as in phase 0": 3904,
+     "sure": 9400
+    },
+    "Paṭṭh V.1": {
+     "base": 9275,
+     "base, as in phase 0": 1688,
+     "said": 8536,
+     "said, as in phase 0": 1663,
+     "sure": 7764
+    },
+    "Paṭṭh V.2": {
+     "base": 5095,
+     "base, as in phase 0": 1269,
+     "said": 4723,
+     "said, as in phase 0": 1223,
+     "sure": 4263
+    },
+    "Paṭṭh V.3": {
+     "base": 460,
+     "base, as in phase 0": 65,
+     "said": 416,
+     "said, as in phase 0": 58,
+     "sure": 358
+    },
+    "Paṭṭh V.5": {
+     "base": 876,
+     "base, as in phase 0": 134,
+     "said": 762,
+     "said, as in phase 0": 124,
+     "sure": 631
+    },
+    "Paṭṭh VI.10": {
+     "base": 884,
+     "base, as in phase 0": 174,
+     "said": 571,
+     "said, as in phase 0": 50,
+     "sure": 328
+    },
+    "Paṭṭh VI.11": {
+     "base": 1226,
+     "base, as in phase 0": 223,
+     "said": 1018,
+     "said, as in phase 0": 185,
+     "sure": 891
+    },
+    "Paṭṭh VI.12": {
+     "base": 436,
+     "base, as in phase 0": 87,
+     "said": 385,
+     "said, as in phase 0": 81,
+     "sure": 339
+    },
+    "Paṭṭh VI.13": {
+     "base": 581,
+     "base, as in phase 0": 119,
+     "said": 500,
+     "said, as in phase 0": 115,
+     "sure": 394
+    },
+    "Paṭṭh VI.15": {
+     "base": 326,
+     "base, as in phase 0": 49,
+     "said": 304,
+     "said, as in phase 0": 43,
+     "sure": 259
+    },
+    "Paṭṭh VI.16": {
+     "base": 410,
+     "base, as in phase 0": 52,
+     "said": 397,
+     "said, as in phase 0": 52,
+     "sure": 360
+    },
+    "Paṭṭh VI.17": {
+     "base": 778,
+     "base, as in phase 0": 152,
+     "said": 671,
+     "said, as in phase 0": 134,
+     "sure": 549
+    },
+    "Paṭṭh VI.18": {
+     "base": 734,
+     "base, as in phase 0": 171,
+     "said": 624,
+     "said, as in phase 0": 153,
+     "sure": 489
+    },
+    "Paṭṭh VI.19": {
+     "base": 595,
+     "base, as in phase 0": 157,
+     "said": 545,
+     "said, as in phase 0": 148,
+     "sure": 528
+    },
+    "Paṭṭh VI.2": {
+     "base": 1155,
+     "base, as in phase 0": 116,
+     "said": 1038,
+     "said, as in phase 0": 104,
+     "sure": 909
+    },
+    "Paṭṭh VI.20": {
+     "base": 556,
+     "base, as in phase 0": 107,
+     "said": 481,
+     "said, as in phase 0": 96,
+     "sure": 328
+    },
+    "Paṭṭh VI.3": {
+     "base": 247,
+     "base, as in phase 0": 28,
+     "said": 213,
+     "said, as in phase 0": 26,
+     "sure": 182
+    },
+    "Paṭṭh VI.4": {
+     "base": 263,
+     "base, as in phase 0": 4,
+     "said": 229,
+     "said, as in phase 0": 3,
+     "sure": 180
+    },
+    "Paṭṭh VI.5": {
+     "base": 254,
+     "base, as in phase 0": 5,
+     "said": 233,
+     "said, as in phase 0": 4,
+     "sure": 223
+    },
+    "Paṭṭh VI.6": {
+     "base": 159,
+     "base, as in phase 0": 11,
+     "said": 151,
+     "said, as in phase 0": 11,
+     "sure": 134
+    },
+    "Paṭṭh VI.8": {
+     "base": 772,
+     "base, as in phase 0": 97,
+     "said": 733,
+     "said, as in phase 0": 97,
+     "sure": 697
+    },
+    "Paṭṭh VI.9": {
+     "base": 490,
+     "base, as in phase 0": 52,
+     "said": 427,
+     "said, as in phase 0": 50,
+     "sure": 344
+    }
+   },
+   "words of the base": 370924
+  }
+ },
+ "wrong": [
+  {
+   "base": "khandhā saññojanasampayuttakānaṃ khandhānaṃ upanissayapaccayena paccayo saññojanasampayutto dhammo saññojanavippayuttassa dhammassa upanissayapaccayena paccayo",
+   "edition": "Ce",
+   "milestone": "sanojanasaṃpayuto|sanojanavipayutasa",
+   "printed": "saññojanasampayuttakānaṃ khandhānaṃ upanissayapaccayena paccayo saññojanasampayutto dhammo saññojanavippayuttassa upanissayapaccayena paccayo anantarūpanissayo pakatūpanissayo",
+   "unit": "Paṭṭh III.1"
+  },
+  {
+   "base": "sahajātavāro paṭiccavārasadiso paccayavāro paccayānulomaṃ vibhaṅgavāro sappaccayaṃ dhammaṃ paccayā sappaccayo dhammo uppajjati hetupaccayā",
+   "edition": "Ce",
+   "milestone": "sapacayaṃ|pacaya|sapacayo",
+   "printed": "mahābhūtaṃ vatthuṃ paccayā sappaccayā khandhā sappaccayaṃ dhammaṃ paccayā sappaccayo dhammo uppajjati hetupaccayā",
+   "unit": "Paṭṭh III.1"
+  },
+  {
+   "base": "nahetu dhammo uppajjati hetupaccayā sammattaniyataṃ nahetuṃ dhammaṃ paṭicca aniyato nahetu dhammo uppajjati",
+   "edition": "Se",
+   "milestone": "samataniyataṃ nahetuṃ|patica|aniyatonahetu",
+   "printed": "nahetu ca aniyato nahetu …pe… nahetuṃ dhammaṃ paṭicca aniyato nahetu dhammo uppajjati",
+   "unit": "Paṭṭh V.2"
+  },
+  {
+   "base": "vedanāya sampayutto nakusalo ca dhammā uppajjanti hetupaccayā sukhāya vedanāya sampayuttaṃ kusalaṃ",
+   "edition": "Ms",
+   "milestone": "hetu",
+   "printed": "nakusalo ca naadukkhamasukhāya vedanāya sampayutto nakusalo hetupaccayā tīṇi ca dhammā uppajjanti",
+   "unit": "Paṭṭh VI.12"
+  },
+  {
+   "base": "vedanāya sampayutto nakusalo ca dhammā uppajjanti hetupaccayā sukhāya vedanāya sampayuttaṃ kusalaṃ",
+   "edition": "Se",
+   "milestone": "hetu",
+   "printed": "vedanāya sampayutto nakusalo ca dhammā uppajjanti hetupaccayā sukhāya vedanāya sampayuttaṃ kusalaṃ",
+   "unit": "Paṭṭh VI.12"
+  },
+  {
+   "base": "ārammaṇapaccayena paccayo naakusalo ca naabyākato ca dhammā akusalassa dhammassa ārammaṇapaccayena paccayo",
+   "edition": "Ms",
+   "milestone": "naakusalo ca naabyakato ca|akusalasa",
+   "printed": "paccayo tīṇi naakusalo ca naabyākato ca dhammā akusalassa dhammassa ārammaṇapaccayena paccayo",
+   "unit": "Paṭṭh VI.15"
+  }
+ ]
+}

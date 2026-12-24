@@ -1,6 +1,6 @@
 # Plan: un algoritmo de colación propio para el Paṭṭhāna
 
-Estado: propuesto el 2026-12-24. **Fases 0 y 1 hechas ese día; del algoritmo, nada implementado.**
+Estado: propuesto el 2026-12-24. **Fases 0, 1 y 2 hechas ese día; el alineador no está escrito.**
 Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. De la fase 1 falta que Jorge
 revise la lista de secciones dudosas.
 
@@ -181,6 +181,7 @@ Dónde está cada cosa en el código:
 | Exclusión de Eᵉ | `alignment/collate.py`: `EE_OUT_OF_SCOPE`, `ee_out_of_scope`; `verification/ee_validators.py`: `out_of_scope` |
 | Palabras con ° | `alignment/collate.py`: `TRUNCATED_OUT`, `TRUNCATED_TOKEN`. `sources/gretil.py` recupera el signo como `º`; `pali_norm.normalize` lo pasa a `°` |
 | Páginas de la PTS | `sources/gretil.py`: `paginas('Tikap I' … 'Dukap')`; `alignment/collate.py`: `_patth_page` (marcas impresas en Sᵉ); `editorial/pts/tikap-paginas-sin-texto.csv` |
+| Hitos, emparejamiento y casillas | `alignment/patthana_milestones.py`: `milestones`, `pair`, `cells` |
 | Unidades | `data/units/tipitaka.json`: 32 filas `Paṭṭh`, 26 con texto de la VRI |
 | Pruebas que hoy exigen que Eᵉ no entre | `tests/test_engine.py` |
 
@@ -348,6 +349,66 @@ vio ninguno en la sección equivocada, pero ningún título los respalda.
 **Hecho cuando:** ninguna fórmula movida del banco se acepta en la casilla equivocada; Sᵉ y Mᵉ no bajan de las
 cifras de arriba; se conoce el tamaño de la mayor casilla sin hitos.
 
+#### Resultado (2026-12-24)
+
+Las tres condiciones se cumplen. El código está en `alignment/patthana_milestones.py`; el motor no lo usa aún. Las
+cifras las rehace `research/precision/measure_patthana_milestones.py` en unos 25 s y quedan en
+`research/precision/patthana_hitos.json`; dos ejecuciones dan el mismo archivo.
+
+Un hito emparejado no es lo mismo que un **punto fijo**. Emparejado: las dos ediciones dicen lo mismo en ese orden.
+Punto fijo: además casan los vecinos por los dos lados, ninguna otra colocación puntúa casi igual y no hay cerca
+una fórmula gemela sin pareja. Solo los puntos fijos cortan casillas. Una duda agranda la casilla; no la corta mal.
+
+**En el banco abierto** se sabe dónde va cada palabra:
+
+| Edición fabricada | Puntos fijos | Mal puestos | Fórmulas intercambiadas en casilla ajena | Fórmulas trasladadas dadas por fijas | Palabras fuera de su casilla |
+|---|---|---|---|---|---|
+| Sᵉ | 26.897 | 2 | 0 de 562 | 0 | 31 de 151.736 |
+| Kᵉ | 27.092 | 0 | 0 de 580 | 0 | 1 de 151.864 |
+| Cᵉ | 27.179 | 2 | 0 de 570 | 0 | 19 de 151.347 |
+| Mᵉ | 26.940 | 2 | 0 de 578 | 0 | 26 de 151.877 |
+| Eᵉ | 25.868 | 0 | 0 de 564 | 0 | 1 de 150.748 |
+
+- Los 6 mal puestos están junto a un `…pe…` o una omisión fabricados.
+- Las reglas se ajustaron con este mismo banco. El cero no es una medida independiente: esa la dará la parte
+  reservada en la fase 5, que no se ha abierto.
+- El banco da unidades enteras, sin secciones ni números. No fabrica las preguntas sin «dhammo… dhammassa» de Cᵉ.
+
+**En las ediciones**, primero los mismos hitos que contó la fase 0 (respuestas y parte de las cuentas), y después los
+puntos fijos entre todos los hitos, preguntas incluidas:
+
+| Unidad | Sᵉ fase 0 → ahora | Mᵉ | Cᵉ fase 0 → ahora | Puntos fijos Sᵉ | Mᵉ | Cᵉ |
+|---|---|---|---|---|---|---|
+| I.3 | 97 → 97,6 % | 100 % | 94 → 97,1 % | 93 % | 97 % | 92 % |
+| II.1 | 96 → 96,4 % | 100 % | 39 → 94,2 % | 85 % | 94 % | 69 % |
+| III.1 | 99 → 99,3 % | 100 % | 15 → 86,6 % | 87 % | 92 % | 55 % |
+| IV.1 | 99 → 99,4 % | 100 % | 7 → 80,9 % | 89 % | 93 % | 53 % |
+| V.1 | 98 → 98,5 % | 100 % | 91 → 96,1 % | 84 % | 92 % | 78 % |
+| V.2 | 94 → 96,4 % | 100 % | 93 → 95,7 % | 84 % | 89 % | 77 % |
+
+La fase 0 exigía además el mismo número en la cuenta; ahora un número distinto es una lectura y no impide
+emparejar. IV.1 creció en la fase 1 con el tramo de `abh03m10`. Kᵉ da en I.3 97,5 % y 93 % de puntos fijos. Cuántos
+puntos fijos son correctos en las ediciones reales: no medido.
+
+**Casillas:**
+
+| Edición | Casillas | Parejas distintas | Con 10 palabras o menos | Mayor casilla | Palabras de la base en casillas de más de 50 |
+|---|---|---|---|---|---|
+| Sᵉ | 67.248 | 28.242 | 89 % | 302 | 7 % |
+| Mᵉ | 71.792 | 29.073 | 89 % | 512 | 5 % |
+| Cᵉ | 55.982 | 24.571 | 87 % | 566 | 25 % |
+| Kᵉ (I.2 y I.3) | 18.432 | 4.955 | 95 % | 227 | 8 % |
+| Eᵉ | 2.629 | 2.234 | 49 % | 5.338 | 77 % |
+
+- La hipótesis del ahorro se confirma en parte: sobran el 56–60 % de las alineaciones en Sᵉ, Mᵉ y Cᵉ, el 73 % en
+  Kᵉ y solo el 15 % en Eᵉ. Es ahorro en número de casillas; en tiempo no está medido.
+- Las doce mayores de Mᵉ, y diez de las de Sᵉ, están en V.3 y VI, donde enumeran muchas matrices sin fórmula que casar. Las cuatro mayores
+  de Cᵉ, en II.1 y IV.1.
+
+**La PTS** casa el 36,0 % de aquellos hitos en I.3 y el 51,8 % en III.1 (en la fase 0, 301 de 2.988 y 866 de 3.310),
+pero solo el 6 % y el 13 % de todos llegan a punto fijo. Resume secciones enteras, y sus casillas quedan grandes.
+Propuesta para la fase 4, sin probar: acotarlas además por página o por el número de la pregunta.
+
 ### Fase 3. Alineador y clasificación, sin la PTS
 
 1. Alinear Sᵉ, Kᵉ, Cᵉ y Mᵉ por casillas.
@@ -425,7 +486,7 @@ marcar menos.
 | La PTS abrevia y se cuenta como omisión | Omisión solo entre dos hitos seguros y sin marca; prueba con el caso de I.3 |
 | Un ° perdido en GRETIL se toma por palabra | Comparación con el escaneo en la fase 4 |
 | Una ventana errónea queda fijada en el archivo | Palabras de control, huella y revisión de las dudosas |
-| Las casillas de Cᵉ quedan grandes donde corta la fórmula | Se mide en la fase 2, antes de escribir el alineador |
+| Las casillas de Cᵉ quedan grandes donde corta la fórmula | Medido en la fase 2: la mayor tiene 566 palabras; 948 pasan de 50 |
 | Los números de nota cambian en los archivos del Paṭṭhāna | Se avisa en el README; no se reutilizan referencias antiguas |
 
 ## Fuera del plan
