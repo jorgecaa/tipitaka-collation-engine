@@ -1,0 +1,153 @@
+unit	position	lemma	full	words	from	to	start of the passage	as it is	moved 3 on	moved 3 back
+Vin II.132	847	asañcicca	true	5	vp-pct-1-2:540	vp-pct-1-2:540	asatiyā ajānantassa gilānassa āpadāsu ummattakassa	start order	none	none
+Vin V.32	1201	dānakathaṃ	true	62	vp-mv-6:592	vp-mv-6:592	sīlakathaṃ saggakathaṃ kāmānaṃ ādīnavaṃ okāraṃ saṅkilesaṃ nekkhamme ānisaṃsaṃ	start order resume	resume	none
+Vin VI.41	60	garahati	partial	4	vp-cv:122	vp-cv:122	imehi kho aparehipi bhikkhave	start order resume	none	none
+Vin VI.41	68	sādiyati	partial	4	vp-cv:122	vp-cv:122	imehi kho aparehipi bhikkhave	start order resume	none	none
+Vin VI.41	78	sādiyati	partial	4	vp-cv:122	vp-cv:122	imehi kho aparehipi bhikkhave	start order resume	none	none
+Vin VI.41	103	sikkhati	partial	4	vp-cv:122	vp-cv:122	imehi kho aparehipi bhikkhave	start order resume	none	none
+Vin VI.59	66	upasaṅkamitvā	true	11	vp-cv-3:204	vp-cv-3:204	ekaṃsaṃ uttarāsaṅgaṃ karitvā buḍḍhānaṃ bhikkhūnaṃ pāde vanditvā ukkuṭikaṃ	start order resume	none	none
+Vin VI.60	80	upasaṅkamitvā	true	11	vp-cv-3:208	vp-cv-3:208	ekaṃsaṃ uttarāsaṅgaṃ karitvā buḍḍhānaṃ bhikkhūnaṃ pade vanditvā ukkuṭikaṃ	start order resume	none	none
+Vin VI.63	114	upasaṅkamitvā	true	11	vp-cv-3:216	vp-cv-3:216	ekaṃsaṃ uttarāsaṅgaṃ karitvā buḍḍhānaṃ bhikkhūnaṃ pāde vanditvā ukkuṭikaṃ	start resume	none	none
+Vin VI.94	129	bhagavāti	partial	3	vp-cv-3:350	vp-cv-3:350	vigarahi buddho bhagavā	start order resume	none	none
+Vin VIII.14	259	dukkaṭaṃ	true	18	vp-pv:98	vp-pv:98	kattha paññattanti sāvatthiyaṃ paññattaṃ kaṃ ārabbhāti chabbaggiye bhikkhū	start	none	none
+DN 33	1359	vivaditabbaṃ	true	8	dn-3-10:372	dn-3-10:372	yathayidaṃ brahmacariyaṃ addhaniyaṃ assa ciraṭṭhitikaṃ tadassa bahujanahitāya bahujanasukhāya	start order resume	none	none
+DN 33	2873	saṅgāyitabbaṃ	true	11	dn-3-10:394	dn-3-10:394	na vivaditabbaṃ yathayidaṃ brahmacariyaṃ addhaniyaṃ assa ciraṭṭhitikaṃ tadassa	start order resume	resume	none
+DN 33	4333	sāraṇīyo	true	6	dn-3-10:416	dn-3-10:416	piyakaraṇo garukaraṇo saṅgahāya vivādāya avihesāya sāmaggiyā	start order resume	none	none
+DN 33	7292	caparaṃ	true	17	dn-3-10:452	dn-3-10:452	āvuso tathāgato ca loke uppanno hoti arahaṃ sammāsambuddho	start order resume	none	none
+DN 33	7346	caparaṃ	true	17	dn-3-10:454	dn-3-10:454	āvuso tathāgato ca loke uppanno hoti arahaṃ sammāsambuddho	resume	none	none
+DN 33	7805	hoti	true	5	dn-3-10:460	dn-3-10:460	udayatthagāminiyā paññāya samannāgato ariyāya nibbedhikāya	start order resume	none	resume
+MN 25	249	nevāpikassa	true	23	mn-1-3:376	mn-1-3:376	anupakhajja mucchitā bhojanāni bhuñjiṃsu te tattha anupakhajja mucchitā	start resume	resume	resume
+MN 25	272	nevāpikassa	true	21	mn-1-3:376	mn-1-3:376	anupakhajja mucchitā bhojanāni bhuñjiṃsu te tattha anupakhajja mucchitā	start resume	resume	resume
+MN 25	523	migajātā	true	27	mn-1-3:378	mn-1-3:378	amuṃ nivāpaṃ nivuttaṃ nevāpikassa anupakhajja mucchitā bhojanāni bhuñjiṃsu	start order resume	resume	resume
+MN 25	542	migajātā	true	27	mn-1-3:378	mn-1-3:378	amuṃ nivāpaṃ nivuttaṃ nevāpikassa anupakhajja mucchitā bhojanāni bhuñjiṃsu	start resume	resume	resume
+MN 25	564	paṭiviramiṃsu	true	51	mn-1-3:378	mn-1-3:378	bhayabhogā paṭiviratā araññāyatanāni ajjhogahetvā vihariṃsu tesaṃ gimhānaṃ pacchime	start resume	resume	none
+MN 25	583	migajātā	true	27	mn-1-3:380	mn-1-3:380	amuṃ nivāpaṃ nivuttaṃ nevāpikassa anupakhajja mucchitā bhojanāni bhuñjiṃsu	start resume	resume	resume
+MN 25	624	paṭiviramiṃsu	true	51	mn-1-3:380	mn-1-3:380	bhayabhogā paṭiviratā araññāyatanāni ajjhogahetvā vihariṃsu tesaṃ gimhānaṃ pacchime	start resume	resume	none
+MN 25	1339	ahesuṃ	true	20	mn-1-3:386	mn-1-3:386	sāmākabhakkhāpi ahesuṃ nīvārabhakkhāpi ahesuṃ daddulabhakkhāpi ahesuṃ haṭabhakkhāpi ahesuṃ	resume	none	none
+MN 25	1608	samaṇabrāhmaṇā	true	8	mn-1-3:388	mn-1-3:388	amuṃ nivāpaṃ nivuttaṃ mārassa amūni ca lokāmisāni anupakhajja	resume	start	resume
+MN 25	1651	samaṇabrāhmaṇā	true	8	mn-1-3:388	mn-1-3:388	amuṃ nivāpaṃ nivuttaṃ mārassa amūni ca lokāmisāni anupakhajja	resume	start	resume
+MN 25	2020	bhikkhave	true	8	mn-1-3:390	mn-1-3:390	bhikkhu andhamakāsi māraṃ apadaṃ vadhitvā māracakkhuṃ adassanaṃ gato	resume	none	none
+MN 25	2043	bhikkhave	true	8	mn-1-3:390	mn-1-3:390	bhikkhu andhamakāsi māraṃ apadaṃ vadhitvā māracakkhuṃ adassanaṃ gato	resume	none	none
+MN 25	2063	bhikkhave	true	8	mn-1-3:392	mn-1-3:392	bhikkhu andhamakāsi māraṃ apadaṃ vadhitvā māracakkhuṃ adassanaṃ gato	resume	none	none
+MN 25	2079	bhikkhave	true	8	mn-1-3:392	mn-1-3:392	bhikkhu andhamakāsi māraṃ apadaṃ vadhitvā māracakkhuṃ adassanaṃ gato	resume	none	none
+MN 25	2095	bhikkhave	true	8	mn-1-3:392	mn-1-3:392	bhikkhu andhamakāsi māraṃ apadaṃ vadhitvā māracakkhuṃ adassanaṃ gato	resume	none	none
+MN 25	2109	bhikkhave	true	8	mn-1-3:392	mn-1-3:392	bhikkhu andhamakāsi māraṃ apadaṃ vadhitvā māracakkhuṃ adassanaṃ gato	resume	none	none
+MN 61	232	karoti	true	17	mn-2-2:130	mn-2-2:130	purimenapi kāyena kammaṃ karoti pacchimenapi kāyena kammaṃ karoti	start resume	none	none
+SN 12.48	9	bhagavā	partial	5	sn-2-1-5:118	sn-2-1-5:118	tenupasaṅkami upasaṅkamitvā bhagavatā saddhiṃ sammodi	start resume	resume	none
+SN 12.61	12	ārāme	partial	2	sn-2-1-5:148	sn-2-1-5:148	tatra avoca	start order resume	none	none
+SN 14.8	98	rūpasaññā	partial	8	sn-2-2:228	sn-2-2:228	no rūpasaññaṃ paṭicca uppajjati rūpadhātu saddadhātuṃ bhikkhave paṭicca	start	none	none
+SN 16.7	336	vaṇṇena	true	4	sn-2-2:316	sn-2-2:316	hāyati maṇḍalena hāyati ābhāya	start resume	none	none
+SN 22.36	8	bhagavā	partial	1	sn-3:64	sn-3:64	tenupasaṅkami	start order resume	resume	none
+SN 22.36	231	daṭṭhabboti	partial	24	sn-3:66	sn-3:66	atha kho so bhikkhu bhagavato bhāsitaṃ abhinanditvā anumoditvā	start order resume	none	none
+SN 22.48	140	atītānāgatapaccuppannaṃ	true	12	sn-3:86	sn-3:86	ajjhattaṃ vā bahiddhā vā oḷārikaṃ vā sukhumaṃ vā	start resume	none	none
+SN 22.61	21	vedanāyapi	true	1	sn-3-1-2:122	sn-3-1-2:122	nibbindati	start order resume	resume	none
+SN 22.65	114	daṭṭhabboti	partial	17	sn-3-1-2:130	sn-3-1-2:130	atha kho so bhikkhu bhagavato bhāsitaṃ abhinanditvā bhagavantaṃ	start order resume	none	none
+SN 22.72	33	atītānāgatapaccuppannaṃ	true	12	sn-3-1-2:140	sn-3-1-2:140	ajjhattaṃ vā bahiddhā vā oḷārikaṃ vā sukhumaṃ vā	start order resume	none	none
+SN 22.82	115	chandamūlakāti	true	13	sn-3-1-2:170	sn-3-1-2:172	sādhu bhanteti kho so bhikkhu bhagavato bhāsitaṃ abhinanditvā	start order resume	none	none
+SN 22.82	152	bhikkhu	true	5	sn-3-1-2:172	sn-3-1-2:172	bhagavato bhāsitaṃ abhinanditvā anumoditvā bhagavantaṃ	start order resume	none	none
+SN 22.82	528	paṭicca	true	21	sn-3-1-2:174	sn-3-1-2:174	uppajjati sukhaṃ somanassaṃ ayaṃ vedanāya assādo yā vedanā	start order resume	none	resume
+SN 22.82	534	paṭicca	true	21	sn-3-1-2:174	sn-3-1-2:174	uppajjati sukhaṃ somanassaṃ ayaṃ saṅkhārānaṃ assādo ye saṅkhārā	start order resume	start	none
+SN 22.82	692	vedanā	true	1	sn-3-1-2:176	sn-3-1-2:176	anattā	start order resume	resume	none
+SN 22.82	731	vedanā	true	1	sn-3-1-2:176	sn-3-1-2:176	anattā	start order resume	resume	none
+SN 22.82	797	tasmātiha	partial	74	sn-3-1-2:178	sn-3-1-2:178	bhikkhave yaṃ kiñci rūpaṃ atītānāgatapaccuppannaṃ ajjhattaṃ vā bahiddhā	resume	none	none
+SN 22.111	25	vedanāya	true	20	sn-3-1-3:280	sn-3-1-3:280	yo chando yo rāgo yā nandī yā taṇhā	start order resume	resume	resume
+SN 22.124	9	tenupasaṅkami	true	5	sn-3-1-3:298	sn-3-1-3:298	upasaṅkamitvā bhagavantaṃ abhivādetvā ekamantaṃ nisīdi	start order resume	resume	none
+SN 24.8	278	akaṭavidhā	true	191	sn-3-2:400	sn-3-2:400	animmitā animmātā vañjhā kūṭaṭṭhā esikaṭṭhāyiṭṭhitā te na iñjanti	start resume	none	resume
+SN 25.10	12	saññā	true	3	sn-3-2:448	sn-3-2:448	aniccā vipariṇāmī aññathābhāvī	start order resume	resume	resume
+SN 29.21-50	24	nāgānaṃ	partial	5	sn-3-7:488	sn-3-7:488	sahabyataṃ upapajjatīti idha bhikkhu ekacco	start order resume	resume	none
+SN 35.52	29	upassaṭṭhaṃ	partial	1	sn-4:64	sn-4:64	sotaṃ	start	none	none
+SN 35.83	5	phagguno	partial	3	sn-4:118	sn-4:118	yena bhagavā tenupasaṅkami	start order resume	resume	resume
+SN 35.111	29	dukkhakkhayāya	partial	2	sn-4:188	sn-4:188	sotaṃ ghānaṃ	start order resume	none	none
+SN 35.135	106	amanāparūpaṃ	partial	10	sn-4-1-12:254	sn-4-1-12:254	yaṃ kiñci sotena saddaṃ suṇāti yaṃ kiñci ghānena	start order resume	none	none
+SN 35.227	12	passaṃ	partial	5	sn-4-1-12:310	sn-4-1-12:310	bhikkhave sutavā ariyasāvako rūpesupi nibbindati	start order resume	none	none
+SN 35.236	29	dukkhaṃ	true	14	sn-4-1-12:336	sn-4-1-12:336	sotasmiṃ sati sotasamphassapaccayā uppajjati ajjhattaṃ sukhaṃ dukkhaṃ ghānasmiṃ	start order resume	none	none
+SN 35.236	36	dukkhaṃ	true	7	sn-4-1-12:336	sn-4-1-12:336	kāyasmiṃ sati kāyasamphassapaccayā uppajjati ajjhattaṃ sukhaṃ dukkhaṃ	start resume	none	none
+SN 35.236	75	dukkhaṃ	partial	4	sn-4-1-12:336	sn-4-1-12:336	sotasmiṃ asati ghānasmiṃ asati	start order resume	none	none
+SN 35.236	79	nuppajjati	partial	5	sn-4-1-12:336	sn-4-1-12:336	ajjhattaṃ sukhaṃ dukkhaṃ kāyasmiṃ asati	start order resume	resume	resume
+SN 51.20	653	vīmaṃsā	partial	173	sn-5-7:42	sn-5-7:44	kathañca bhikkhave bhikkhu pacchāpuresaññī viharati yathā pure tathā	start order resume	resume	none
+SN 55.4	21	vuṭṭhito	true	14	sn-5-11:144	sn-5-11:144	yenāyasmā sāriputto tenupasaṅkami upasaṅkamitvā āyasmatā sāriputtena saddhiṃ sammodi	start order resume	resume	none
+SN 55.16	39	dhamme	partial	8	sn-5-11:172	sn-5-11:174	aveccappasāde samādapetabbā svākkhāto bhagavatā dhammo paccattaṃ veditabbo viññūhīti	start order resume	none	none
+SN 55.17	74	dhamme	partial	2	sn-5-11:174	sn-5-11:174	aveccappasāde samādapetabbā	start order resume	none	none
+SN 55.26	338	sīlāni	partial	1	sn-5-11:202	sn-5-11:202	akhaṇḍāni	start order resume	resume	none
+SN 55.48	26	buddhe	partial	10	sn-5-11:240	sn-5-11:240	aveccappasādena samannāgato hoti itipi so bhagavā satthā devamanussānaṃ	start order resume	none	none
+AN 4.163	110	saddhābalaṃ	true	3	an-4-4:292	an-4-4:292	hiribalaṃ ottappabalaṃ viriyabalaṃ	start resume	none	none
+AN 4.163	116	saddhindriyaṃ	true	3	an-4-4:292	an-4-4:292	viriyindriyaṃ satindriyaṃ samādhindriyaṃ	start order resume	none	none
+AN 4.163	214	saddhābalaṃ	true	3	an-4-4:292	an-4-4:292	hiribalaṃ ottappabalaṃ viriyabalaṃ	start order resume	none	none
+AN 4.163	220	saddhindriyaṃ	true	3	an-4-4:292	an-4-4:292	viriyindriyaṃ satindriyaṃ samādhindriyaṃ	start order resume	none	none
+AN 4.226	9	hoti	partial	9	an-4-5:442	an-4-5:442	imehi bahuñca apuññaṃ pasavati catuhi bhikkhave dhammehi samannāgato	start order resume	none	none
+AN 4.271	16	bhāsati	partial	10	an-4-5:490	an-4-5:490	imehi kho yathābhataṃ nikkhitto evaṃ niraye catuhi bhikkhave	start order resume	none	none
+AN 7.4	29	sammāsambuddho	true	5	an-7:282	an-7:282	vijjācaraṇasampanno sugato lokavidū anuttaro purisadammasārathi	start order resume	none	none
+AN 8.54	515	bhagavā	true	7	an-8-2:240	an-8-2:240	arahaṃ sammāsambuddho vijjācaraṇasampanno sugato lokavidū anuttaro purisadammasārathi	start order resume	none	none
+AN 9.2	10	bhagavantaṃ	true	3	an-9:370	an-9:370	abhivādetvā ekamantaṃ nisīdi	start order resume	resume	none
+AN 10.87	528	dhammo	partial	1	an-10-2:300	an-10-2:300	piyattāya	start order resume	none	none
+AN 10.87	547	dhammo	partial	1	an-10-2:300	an-10-2:300	piyattāya	start order resume	none	none
+AN 10.87	566	dhammo	partial	1	an-10-2:300	an-10-2:300	piyattāya	start order resume	none	none
+AN 10.87	585	dhammo	partial	1	an-10-2:300	an-10-2:300	piyattāya	start order resume	none	none
+AN 10.87	604	dhammo	partial	1	an-10-2:300	an-10-2:300	piyattāya	start order resume	none	none
+AN 10.87	625	dhammo	partial	1	an-10-2:300	an-10-2:300	piyattāya	start order resume	none	none
+AN 10.87	644	dhammo	partial	1	an-10-2:300	an-10-2:300	piyattāya	start order resume	none	none
+AN 10.115	181	ca	true	19	an-10-3:408	an-10-3:408	bhikkhave veditabbo dhammo ca anattho ca veditabbo attho	start resume	none	none
+AN 10.115	206	ca	true	19	an-10-3:408	an-10-3:408	bhikkhave veditabbo dhammo ca anattho ca veditabbo attho	start order resume	none	none
+AN 10.115	578	ca	true	15	an-10-3:412	an-10-3:412	anattho ca veditabbo attho ca adhammañca viditvā dhammañca	start order resume	none	none
+AN 10.115	653	veditabbo	true	17	an-10-3:414	an-10-3:414	dhammo ca anattho ca veditabbo attho ca adhammañca	start resume	none	none
+AN 10.115	680	veditabbo	true	17	an-10-3:414	an-10-3:414	dhammo ca anattho ca veditabbo attho ca adhammañca	start order resume	none	none
+AN 10.211	299	māturakkhitā	true	9	an-10-5:522	an-10-5:522	piturakkhitā mātāpiturakkhitā bhāturakkhitā bhaginirakkhitā ñātirakkhitā gottarakkhitā dhammarakkhitā sassāmikā	start order resume	none	none
+Snp 3.10	58	kho	true	36	kn-snp-3:202	kn-snp-3:202	kokāliko bhikkhu bhagavantaṃ etadavoca kiñcāpi me bhante bhagavā	start order resume	none	resume
+Vv 56	33	vaṇṇo	true	21	kn-vv:136	kn-vv:136	kena te idhamijjhati uppajjanti ca te bhogā ye	start order resume	resume	none
+Vv 56	41	attamano	true	5	kn-vv:136	kn-vv:136	moggallānena pucchito pañhaṃ puṭṭho viyākāsi	start order resume	resume	none
+Thag 1.100	6	parinibbissatyanāsavoti	true	3	kn-thag:42	kn-thag:42	itthaṃ sudaṃ āyasmā	start order resume	none	none
+Thag 2.20	27	susamāhitoti	true	3	kn-thag:62	kn-thag:62	itthaṃ sudaṃ āyasmā	start order resume	none	none
+Thag 2.20	29	thero	true	3	kn-thag:62	kn-thag:62	gāthāyo abhāsitthāti sirimāttheragāthā	none	none	none
+Thag 2.49	22	āsavakkhayoti	true	3	kn-thag:80	kn-thag:80	itthaṃ sudaṃ āyasmā	start order resume	none	none
+Thag 2.49	24	thero	true	3	kn-thag:80	kn-thag:80	gāthāyo abhāsitthāti sandhitattheragāthā	none	none	none
+Thag 9.1	132	vindatīti	true	3	kn-thag:150	kn-thag:150	itthaṃ sudaṃ āyasmā	start order resume	none	none
+Thig 12.5	286	kammāradhītaranti	true	2	kn-thig:78	kn-thig:78	itthaṃ sudaṃ	start order resume	none	none
+Tha-ap 120	44	catasso	true	5	kn-ap-1-5:262	kn-ap-1-5:262	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 176	21	catasso	true	5	kn-ap-1-5:324	kn-ap-1-5:324	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 179	30	catasso	true	5	kn-ap-1-5:326	kn-ap-1-5:326	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 184	47	catasso	true	5	kn-ap-1-19:330	kn-ap-1-19:330	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 196	50	catasso	true	5	kn-ap-1-19:342	kn-ap-1-19:342	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 241	22	catasso	true	5	kn-ap-1-19:386	kn-ap-1-19:386	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 266	32	catasso	true	5	kn-ap-1-19:406	kn-ap-1-19:406	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 267	39	catasso	true	5	kn-ap-1-19:406	kn-ap-1-19:406	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 285	38	catasso	true	5	kn-ap-1-19:422	kn-ap-1-19:422	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 309	59	catasso	true	5	kn-ap-1-19:446	kn-ap-1-19:446	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 328	39	catasso	true	5	kn-ap-1-33:466	kn-ap-1-33:466	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 338	195	catasso	true	5	kn-ap-1-33:486	kn-ap-1-33:486	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 359	31	catasso	true	5	kn-ap-1-33:514	kn-ap-1-33:514	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 372	44	catasso	true	5	kn-ap-1-33:524	kn-ap-1-33:524	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 416	91	mayhaṃ	true	6	kn-ap-1-41:74	kn-ap-1-41:74	bhavā sabbe samūhatā nāgova bandhanaṃ chetvā	start order resume	none	none
+Tha-ap 416	97	āsi	true	5	kn-ap-1-41:74	kn-ap-1-41:74	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 416	102	catasso	true	5	kn-ap-1-41:74	kn-ap-1-41:74	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 420	176	mayhaṃ	true	7	kn-ap-1-41:82	kn-ap-1-41:82	bhavā sabbe samūhatā nāgo va bandhanaṃ chetvā	start order resume	none	none
+Tha-ap 420	182	āsi	true	5	kn-ap-1-41:82	kn-ap-1-41:82	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 420	187	catasso	true	6	kn-ap-1-41:82	kn-ap-1-41:82	vimokkhā pi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 424	180	mayhaṃ	true	6	kn-ap-1-41:92	kn-ap-1-41:92	bhavā sabbe samūhatā nāgova bandhanaṃ chetvā	start order resume	none	none
+Tha-ap 424	186	āsi	true	5	kn-ap-1-41:92	kn-ap-1-41:92	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 424	191	catasso	true	5	kn-ap-1-41:92	kn-ap-1-41:92	vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	none	none
+Tha-ap 447	20	mayhaṃ	true	6	kn-ap-1-45:136	kn-ap-1-45:136	bhavā sabbe samūhatā nāgova bandhanaṃ chetvā	start order resume	resume	none
+Tha-ap 447	26	āsi	true	5	kn-ap-1-45:136	kn-ap-1-45:136	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 447	31	catasso	true	6	kn-ap-1-45:136	kn-ap-1-45:136	ca vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	resume	none
+Tha-ap 466	23	mayhaṃ	true	6	kn-ap-1-45:160	kn-ap-1-45:160	bhavā sabbe samūhatā nāgova bandhanaṃ chetvā	start order resume	none	none
+Tha-ap 466	29	āsi	true	5	kn-ap-1-45:160	kn-ap-1-45:160	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 466	34	catasso	true	6	kn-ap-1-45:160	kn-ap-1-45:160	ca vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	resume	none
+Tha-ap 495	72	mayhaṃ	true	6	kn-ap-1-45:222	kn-ap-1-45:222	bhavā sabbe samūhatā nāgova bandhanaṃ chetvā	start resume	none	none
+Tha-ap 495	78	āsi	true	5	kn-ap-1-45:224	kn-ap-1-45:224	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 495	83	catasso	true	6	kn-ap-1-45:224	kn-ap-1-45:224	ca vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	resume	none
+Tha-ap 497	62	mayhaṃ	true	6	kn-ap-1-45:226	kn-ap-1-45:226	bhavā sabbe samūhatā nāgova bandhanaṃ chetvā	start order resume	none	none
+Tha-ap 497	68	āsi	true	5	kn-ap-1-45:226	kn-ap-1-45:226	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 497	73	catasso	true	6	kn-ap-1-45:226	kn-ap-1-45:226	ca vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	resume	none
+Tha-ap 499	30	mayhaṃ	true	6	kn-ap-1-45:228	kn-ap-1-45:228	bhavā sabbe samūhatā nāgova bandhanaṃ chetvā	start order resume	none	none
+Tha-ap 499	36	āsi	true	5	kn-ap-1-45:228	kn-ap-1-45:228	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 499	41	catasso	true	6	kn-ap-1-45:228	kn-ap-1-45:228	ca vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	resume	none
+Tha-ap 519	39	mayhaṃ	true	6	kn-ap-1-45:262	kn-ap-1-45:262	bhavā sabbe samūhatā nāgova bandhanaṃ chetvā	start order resume	none	none
+Tha-ap 519	45	āsi	true	5	kn-ap-1-45:262	kn-ap-1-45:262	buddhaseṭṭhassa santike tisso vijjā anuppattā	start order resume	none	none
+Tha-ap 519	50	catasso	true	6	kn-ap-1-45:262	kn-ap-1-45:262	ca vimokkhāpi ca aṭṭhime chaḷabhiññā sacchikatā	start order resume	resume	none
+Bv 15	113	padahitvāna	true	120	kn-bv:148	kn-bv:148	katvā dukkarakārikaṃ ajapālarukkhamūlasmiṃ nisīditvā tathāgato tattha pāyāsamaggayha nerañjaramupehiti	resume	none	none
+Ja 521	482	ca	true	6	kn-jat-15:172	kn-jat-15:172	idha dhammaṃ caritvāna rāja saggaṃ gamissasi	start resume	none	none
+Ja 521	488	ca	true	6	kn-jat-15:172	kn-jat-15:172	idha dhammaṃ caritvāna rāja saggaṃ gamissasi	start resume	none	none
+Ja 521	494	ca	true	6	kn-jat-15:172	kn-jat-15:172	idha dhammaṃ caritvāna rāja saggaṃ gamissasi	resume	none	none
+Nidd I 3	2503	ca	true	18	kn-mn:108	kn-mn:108	sandhotā ca niddhotā ca sammāsaṅkappena micchāsaṅkappo dhuto ca	resume	resume	none
+Kv I.1	3196	upalabbhati	true	1	ap-kvu:58	ap-kvu:58	saccikaṭṭhaparamatthena	start resume	resume	start resume
+Kv I.1	3237	upalabbhati	true	1	ap-kvu:60	ap-kvu:60	saccikaṭṭhaparamatthena	start resume	resume	start resume
+Kv I.123	165	doso	partial	1	ap-kvu-15:258	ap-kvu-15:258	akusalo	start resume	start	none

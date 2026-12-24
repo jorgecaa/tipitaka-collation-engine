@@ -1,0 +1,299 @@
+unit	edition	mark	distance	outcome	words	text
+Vin I.27	Se	26	0	not said	3	bhagavato etamatthaṃ ārocesi
+Vin I.27	Se	202	0	said	10	kacci nu kho ahaṃ saṅghādisesaṃ āpattiṃ āpannoti bhagavato etamatthaṃ ārocesi
+Vin I.33	Se	1248	0	said	12	atha kho bhagavā etasmiṃ nidāne etasmiṃ pakaraṇe bhikkhusaṅghaṃ sannipātāpetvā mettiyabhummajake bhikkhū paṭipucchi
+Vin I.33	Se	1585	0	not said	14	pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa assutassa hoti pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Se	1589	0	not said	14	pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa assutassa hoti pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Se	1614	0	not said	14	pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa aparisaṅkitassa hoti pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Se	1618	0	not said	15	pārājikaṃ pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa aparisaṅkitassa hoti pārājikaṃ dhammaṃ
+Vin I.33	Se	1661	0	not said	2	tañce codeti
+Vin I.33	Se	1685	0	not said	2	tañce codeti
+Vin I.33	Se	1690	0	not said	2	tañce codeti
+Vin I.33	Se	1714	0	not said	2	tañce codeti
+Vin I.33	Se	1719	0	not said	2	tañce codeti
+Vin I.33	Se	1728	0	said	9	natthi tayā saddhiṃ uposatho vā pavāraṇā vā saṅghakammaṃ vāti
+Vin I.33	Se	1747	1	not said	21	hoti tañce codeti diṭṭho mayā suto ca diṭṭho mayā parisaṅkito ca diṭṭho
+Vin I.33	Se	1747	0	not said	3	pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Se	1757	1	not said	21	hoti tañce codeti suto mayā parisaṅkito ca suto mayā diṭṭho ca suto
+Vin I.33	Se	1757	0	not said	3	pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Se	1832	0	not said	10	tañce codāpeti sutosi pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa
+Vin I.33	Se	1869	0	not said	16	tañce codāpeti sutosi parisaṅkitosi sutosi diṭṭhosi sutosi parisaṅkitosi diṭṭhosi pārājikaṃ dhammaṃ ajjhāpannosi
+Vin I.33	Se	1919	0	not said	17	tañce codāpeti parisaṅkitosi tañce codāpeti diṭṭhosi tañce codāpeti parisaṅkitosi diṭṭhosi pārājikaṃ dhammaṃ
+Vin I.33	Se	1926	1	not said	1	codāpeti
+Vin I.33	Se	1926	0	not said	3	pārājikaṃ dhammaṃ ajjhāpannosi
+Vin I.33	Se	1929	1	not said	1	diṭṭhosi
+Vin I.33	Ke	1248	0	said	12	atha kho bhagavā etasmiṃ nidāne etasmiṃ pakaraṇe bhikkhusaṅghaṃ sannipātāpetvā mettiyabhummajake bhikkhū paṭipucchi
+Vin I.33	Ke	1585	0	not said	14	pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa asutassa hoti pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Ke	1589	0	not said	14	pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa asutassa hoti pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Ke	1614	0	not said	14	pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa aparisaṅkitassa hoti pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Ke	1618	0	not said	14	pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa aparisaṅkitassa hoti pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Ke	1661	0	not said	2	tañce codeti
+Vin I.33	Ke	1685	0	not said	2	tañce codeti
+Vin I.33	Ke	1690	0	not said	2	tañce codeti
+Vin I.33	Ke	1714	0	not said	2	tañce codeti
+Vin I.33	Ke	1719	0	not said	2	tañce codeti
+Vin I.33	Ke	1728	0	said	9	natthi tayā saddhiṃ uposatho vā pavāraṇā vā saṅghakammaṃ vāti
+Vin I.33	Ke	1747	1	not said	21	hoti tañce codeti diṭṭho mayā suto ca diṭṭho mayā parisaṅkito ca diṭṭho
+Vin I.33	Ke	1747	0	not said	3	pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Ke	1757	1	not said	21	hoti tañce codeti suto mayā parisaṅkito ca suto mayā diṭṭho ca suto
+Vin I.33	Ke	1757	0	not said	3	pārājikaṃ dhammaṃ ajjhāpannoti
+Vin I.33	Ke	1832	0	not said	10	tañce codāpeti sutosi pārājikaṃ dhammaṃ ajjhāpannosi āpatti vācāya vācāya saṅghādisesassa
+Vin I.33	Ke	1864	0	not said	4	āpatti vācāya vācāya saṅghādisesassa
+Vin I.33	Ke	1869	0	not said	16	tañce codāpeti sutosi parisaṅkitosi sutosi diṭṭhosi sutosi parisaṅkitosi diṭṭhosi pārājikaṃ dhammaṃ ajjhāpannosi
+Vin I.33	Ke	1919	0	not said	17	tañce codāpeti parisaṅkitosi tañce codāpeti diṭṭhosi tañce codāpeti parisaṅkitosi diṭṭhosi pārājikaṃ dhammaṃ
+Vin I.33	Ke	1926	1	not said	1	codāpeti
+Vin I.33	Ke	1926	0	not said	3	pārājikaṃ dhammaṃ ajjhāpannosi
+Vin I.33	Ke	1929	1	not said	1	diṭṭhosi
+Vin I.33	Ce	1530	0	not said	10	asakyaputtiyosi natthi tayā saddhiṃ uposatho vā pavāraṇā vā saṅghakammaṃ vāti
+Vin I.33	Ce	1549	0	not said	1	asakyaputtiyosi
+Vin I.33	Ce	1843	0	not said	1	assamaṇosi
+Vin I.33	Ce	1869	0	not said	9	tañce codāpeti sutosi parisaṅkitosi sutosi diṭṭhosi sutosi parisaṅkitosi diṭṭhosi
+Vin I.33	Ce	1926	1	not said	1	codāpeti
+Vin I.33	Ms	1926	1	not said	1	codāpeti
+Vin II.81	Se	407	0	not said	3	pasannānaṃ vā bhiyyobhāvāya
+Vin II.81	Ke	407	0	not said	3	pasannānaṃ vā bhiyyobhāvāya
+Vin III.18	Se	140	0	not said	8	kathañhi nāma ayyā thullanandā aññaṃ viññāpetvā aññaṃ viññāpessatīti
+Vin III.18	Ke	140	0	not said	8	kathañhi nāma ayyā thullanandā aññaṃ viññāpetvā aññaṃ viññāpessatīti
+DN 1	Se	5445	0	not said	6	etesaṃ vā aññatarena natthi ito bahiddhā
+DN 1	Se	5983	0	not said	1	p
+DN 1	Ke	5445	0	not said	6	etesaṃ vā aññatarena natthi ito bahiddhā
+DN 1	Ee	726	0	not said	3	paṭivirato samaṇo gotamo
+DN 1	Ee	4613	3	not said	1	hoti
+DN 1	Ee	4736	0	said	58	tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā evaṅgahitā evaṃparāmaṭṭhā evaṅgatikā bhavissanti evaṃabhisamparāyāti tañca
+DN 1	Ee	4934	0	said	58	tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā evaṅgahitā evaṃparāmaṭṭhā evaṅgatikā bhavissanti evaṃabhisamparāyāti tañca
+DN 1	Ee	5213	0	said	58	tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā evaṅgahitā evaṃparāmaṭṭhā evaṅgatikā bhavissanti evaṃabhisamparāyāti tañca
+DN 1	Ee	5335	0	said	58	tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā evaṅgahitā evaṃparāmaṭṭhā evaṅgatikā bhavissanti evaṃabhisamparāyāti tañca
+DN 1	Ee	5445	0	said	64	etesaṃ vā aññatarena natthi ito bahiddhā tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā
+DN 1	Ee	5983	0	said	64	etesaṃ vā aññatarena natthi ito bahiddhā tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā
+DN 1	Ee	6352	0	said	64	etesaṃ vā aññatarena natthi ito bahiddhā tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā
+DN 1	Ee	6393	0	said	64	etesaṃ vā aññatarena natthi ito bahiddhā tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā
+DN 1	Ee	7360	0	said	4	yepi te samaṇabrāhmaṇā pubbantakappikā
+DN 1	Ce	4613	3	not said	1	hoti
+DN 1	Ce	4736	0	said	57	tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā evaṅgahitā evaṃparāmaṭṭhā evaṅgatikā bhavissanti evaṃabhisamparāyāti tañca
+DN 1	Ce	4934	0	not said	4	tayidaṃ bhikkhave tathāgato pajānāti
+DN 1	Ce	5141	2	not said	1	ca
+DN 1	Ce	5213	0	said	57	tayidaṃ bhikkhave tathāgato pajānāti ime diṭṭhiṭṭhānā evaṅgahitā evaṃparāmaṭṭhā evaṅgatikā bhavissanti evaṃabhisamparāyāti tañca
+DN 1	Ce	5335	0	not said	4	tayidaṃ bhikkhave tathāgato pajānāti
+DN 1	Ce	5381	0	said	6	arogo paraṃ maraṇā nevasaññīnāsaññīti naṃ paññāpenti
+DN 1	Ce	5387	0	said	6	arogo paraṃ maraṇā nevasaññīnāsaññīti naṃ paññāpenti
+DN 1	Ce	5391	0	said	6	arogo paraṃ maraṇā nevasaññīnāsaññīti naṃ paññāpenti
+DN 1	Ce	5394	0	not said	6	arogo paraṃ maraṇā nevasaññīnāsaññīti naṃ paññāpenti
+DN 1	Ce	5397	0	not said	6	arogo paraṃ maraṇā nevasaññīnāsaññīti naṃ paññāpenti
+DN 1	Ce	5403	0	said	6	arogo paraṃ maraṇā nevasaññīnāsaññīti naṃ paññāpenti
+DN 1	Ce	5445	0	not said	10	etesaṃ vā aññatarena natthi ito bahiddhā tayidaṃ bhikkhave tathāgato pajānāti
+DN 1	Ce	5983	0	not said	10	etesaṃ vā aññatarena natthi ito bahiddhā tayidaṃ bhikkhave tathāgato pajānāti
+DN 1	Ce	6352	0	not said	10	etesaṃ vā aññatarena natthi ito bahiddhā tayidaṃ bhikkhave tathāgato pajānāti
+DN 1	Ce	6393	0	not said	10	etesaṃ vā aññatarena natthi ito bahiddhā tayidaṃ bhikkhave tathāgato pajānāti
+DN 8	Se	1978	2	not said	1	sā
+DN 8	Se	2299	2	not said	1	pasannā
+DN 8	Ke	1978	2	not said	1	sā
+DN 8	Ke	2299	2	not said	1	pasannā
+DN 8	Ee	1065	0	not said	4	cepi kassapa hoti nīvārabhakkho
+DN 8	Ee	1978	2	not said	1	sā
+DN 8	Ee	1985	3	not said	64	so imam eva kāyaṃ vivekajena pītisukhena abhisandeti parisandeti paripūreti parippharati nāssa kiñci
+DN 8	Ee	2004	4	not said	16	so evaṃ samāhite citte parisuddhe pariyodāte anaṅgaṇe vigatūpakkilese mudubhūte kammaniye ṭhite ānejjappatte
+DN 8	Ee	2004	3	said	51	evaṃ pajānāti ayaṃ kho me kāyo rūpī cātummahābhūtiko mātāpettikasambhavo odātakummāsūpacayo aniccucchādanaparimaddanabhedanaviddhaṃsanadhammo idañ
+DN 8	Ee	2004	0	said	8	parisuddhe pariyodāte anaṅgaṇe vigatūpakkilese mudubhūte kammaniye ṭhite ānejjappatte
+DN 8	Ee	2008	0	not said	22	so evaṃ pajānāti ayaṃ kho me kāyo rūpī cātummahābhūtiko mātāpettikasambhavo odātakummāsūpacayo aniccucchādanaparimaddanabhedanaviddhaṃsanadhammo
+DN 8	Ee	2014	5	not said	1	sā
+DN 8	Ee	2284	1	not said	1	assa
+DN 8	Ee	2299	2	not said	1	pasannā
+DN 8	Ee	2299	0	not said	1	pasannā
+DN 8	Ce	1012	0	not said	3	sattāhikampi āhāraṃ āhāreti
+DN 8	Ce	1065	0	not said	3	cepi kassapa hoti
+DN 8	Ce	1626	0	not said	3	cepi kassapa hoti
+DN 8	Ce	1666	0	not said	1	vā
+DN 8	Ce	1978	0	not said	342	kathañca kassapa bhikkhu indriyesu guttadvāro hoti idha kassapa bhikkhu cakkhunā rūpaṃ disvā
+DN 8	Ce	2014	5	not said	1	sā
+DN 8	Ce	2263	2	not said	21	puṭṭho byākarotīti te mā hevantissu vacanīyā sīhanādañca samaṇo gotamo nadati parisāsu ca
+DN 8	Ce	2274	4	not said	12	pañhassa veyyākaraṇena cittaṃ ārādhetīti te mā hevantissu vacanīyā sīhanādañca samaṇo gotamo nadati
+DN 8	Ce	2274	3	not said	1	ca
+DN 8	Ce	2291	2	not said	13	sutvā cassa pasīdantīti te mā hevantissu vacanīyā sīhanādañca samaṇo gotamo nadati sotabbañcassa
+DN 8	Ce	2299	2	not said	16	pasannā pasannākāraṃ karontīti te mā hevantissu vacanīyā sīhanādañca samaṇo gotamo nadati sutvā
+DN 8	Ce	2306	2	not said	14	tathattāya paṭipajjantīti te mā hevantissu vacanīyā sīhanādañca samaṇo gotamo nadati pasannā ca
+DN 30	Se	674	0	said	7	so tattha aññe deve dasahi ṭhānehi adhigaṇhāti
+DN 30	Ke	674	0	said	7	so tattha aññe deve dasahi ṭhānehi adhigaṇhāti
+DN 30	Ee	250	0	not said	1	hoti
+DN 30	Ee	867	0	said	8	kāyassa bhedā param maraṇā sugatiṃ saggaṃ lokaṃ uppajjati
+DN 30	Ee	1309	5	not said	1	ahu
+DN 30	Ee	2482	0	not said	10	ussannattā vipulattā kāyassa bhedā param maraṇā sugatiṃ saggaṃ lokaṃ uppajjati
+DN 30	Ee	2949	0	not said	2	ussannattā vipulattā
+DN 30	Ee	3299	0	not said	10	ussannattā vipulattā kāyassa bhedā param maraṇā sugatiṃ saggaṃ lokaṃ uppajjati
+DN 30	Ce	2142	5	not said	1	pure
+MN 31	Se	281	5	not said	1	idha
+MN 31	Ke	281	5	not said	1	idha
+MN 31	Ee	1280	0	said	11	ete tayo kulaputte pasannacittā anussareyyuṃ sabbesānaṃ passa brāhmaṇānaṃ dīgharattaṃ hitāya sukhāya
+MN 31	Ee	1284	0	said	11	ete tayo kulaputte pasannacittā anussareyyuṃ sabbesānaṃ passa vessānaṃ dīgharattaṃ hitāya sukhāya
+MN 31	Ce	1280	0	said	10	ete tayo kulaputte pasannacittā anussareyyuṃ sabbesānampassa brāhmaṇānaṃ dīgharattaṃ hitāya sukhāya
+MN 31	Ce	1284	0	said	10	ete tayo kulaputte pasannacittā anussareyyuṃ sabbesānampassa vessānaṃ dīgharattaṃ hitāya sukhāya
+MN 72	Se	1442	3	not said	3	abhikkantaṃ bho gotama
+MN 72	Se	1442	2	not said	3	bho gotama seyyathāpi
+MN 72	Se	1442	0	not said	30	nikkujjitaṃ vā ukkujjeyya paṭicchannaṃ vā vivareyya mūḷahassa vā maggaṃ ācikkheyya andhakāre vā
+MN 72	Ke	1442	3	not said	3	abhikkantaṃ bho gotama
+MN 72	Ke	1442	2	not said	3	bho gotama seyyathāpi
+MN 72	Ke	1442	0	not said	30	nikkujjitaṃ vā ukkujjeyya paṭicchannaṃ vā vivareyya mūḷhassa vā maggaṃ ācikkheyya andhakāre vā
+MN 72	Ee	1442	3	not said	3	abhikkantaṃ bho gotama
+MN 72	Ee	1442	2	not said	3	bho gotama seyyathāpi
+MN 72	Ee	1442	0	not said	30	nikujjitaṃ vā ukkujjeyya paṭicchannaṃ vā vivareyya mūḷhassa vā maggaṃ ācikkheyya andhakāre vā
+MN 72	Ce	1442	3	not said	3	abhikkantaṃ bho gotama
+MN 78	Se	991	0	said	7	vivicca akusalehi dhammehi savitakkaṃ savicāraṃ vivekajaṃ pītisukhaṃ
+MN 78	Ke	991	0	said	7	vivicca akusalehi dhammehi savitakkaṃ savicāraṃ vivekajaṃ pītisukhaṃ
+MN 99	Se	1357	0	not said	3	vivicca akusalehi dhammehi
+MN 99	Ke	1357	0	not said	3	vivicca akusalehi dhammehi
+MN 107	Se	549	5	not said	1	te
+MN 107	Ke	549	5	not said	1	te
+MN 107	Ee	549	2	not said	3	ca pahānā dukkhassa
+MN 107	Ce	535	0	said	6	cetaso ekodibhāvaṃ avitakkaṃ avicāraṃ samādhijaṃ pītisukhaṃ
+MN 107	Ce	542	0	said	17	upekkhako ca viharati sato ca sampajāno sukhañca kāyena paṭisaṃvedeti yaṃ taṃ ariyā
+MN 107	Ce	549	2	not said	3	ca pahānā dukkhassa
+MN 107	Ce	549	0	not said	5	pubbeva somanassadomanassānaṃ atthaṅgamā adukkhamasukhaṃ upekkhāsatipārisuddhiṃ
+MN 113	Ee	135	0	not said	2	heṭṭhimanayena vitthāretabbaṃ
+MN 144	Ee	464	0	said	1	sotaviññāṇaṃ
+MN 144	Ee	467	0	said	1	ghānaviññāṇaṃ
+MN 144	Ee	470	0	said	1	jivhāviññāṇaṃ
+MN 144	Ee	473	0	said	1	kāyaviññāṇaṃ
+MN 144	Ce	464	0	not said	1	sotaviññāṇaṃ
+MN 144	Ce	467	0	not said	1	ghānaviññāṇaṃ
+MN 144	Ce	470	0	not said	1	jivhāviññāṇaṃ
+MN 144	Ce	473	0	not said	1	kāyaviññāṇaṃ
+SN 12.25	Se	529	2	not said	1	vā
+SN 22.19	Ce	43	0	not said	1	bhikkhave
+SN 22.29	Ce	25	3	not said	1	so
+SN 23.3	Se	42	0	not said	2	yo chando
+SN 23.3	Se	44	0	said	2	yo chando
+SN 23.3	Se	47	0	not said	9	yo rāgo yā nandi yā taṇhā ye upāyupādānā cetaso
+SN 23.3	Ke	42	0	not said	2	yo chando
+SN 23.3	Ke	44	0	said	2	yo chando
+SN 23.3	Ke	47	0	not said	9	yo rāgo yā nandi yā taṇhā ye upāyupādānā cetaso
+SN 23.3	Ce	42	0	not said	2	yo chando
+SN 23.3	Ce	43	0	not said	2	yo chando
+SN 23.3	Ce	44	0	not said	2	yo chando
+SN 23.3	Ce	47	0	not said	9	yo rāgo yā nandī yā taṇhā ye upayupādānā cetaso
+SN 35.140	Se	58	1	not said	2	nibbindati manasmiṃpi
+SN 35.140	Ke	58	1	not said	2	nibbindati manasmiṃpi
+SN 35.140	Ee	18	0	said	2	sotaṃ ghānaṃ
+SN 35.140	Ee	58	1	not said	3	nibbindati manasmim pi
+SN 35.140	Ce	18	0	not said	2	sotaṃ ghānaṃ
+SN 35.140	Ce	34	0	not said	1	kāyo
+SN 35.140	Ce	58	0	not said	2	sotasmimpi ghānasmimpi
+SN 35.140	Ce	58	1	not said	2	kāyasmimpi manasmimpi
+SN 35.140	Ms	58	1	not said	2	nibbindati manasmimpi
+SN 35.143	Se	40	0	said	19	bhikkhave sutavā ariyasāvako rūpesu nibbindati saddesu gandhesu rasesu phoṭṭhabbesu dhammesu nibbindati nibbindaṃ
+SN 35.143	Ke	40	0	said	19	bhikkhave sutavā ariyassāvako rūpesu nibbindati saddesu gandhesu rasesu phoṭṭhabbesu dhammesu nibbindati nibbindaṃ
+SN 35.143	Ee	40	3	not said	88	bhavissanti evam passam nāparam itthattāyāti pajānātīti hetunā bāhira rūpā bhikkhave dukkhā yopi
+SN 35.143	Ee	40	2	not said	977	evam passam nāparam itthattāyāti pajānātīti devadahavaggo catuttho tassuddānaṃ devadahakhaṇo saṅgayha agayha dve
+SN 46.55	Se	466	0	not said	6	tasmiṃ samaye yathābhūtaṃ nappajānāti na passati
+SN 46.55	Se	627	0	not said	1	passati
+SN 46.55	Ke	466	0	not said	6	tasmiṃ samaye yathābhūtaṃ nappajānāti na passati
+SN 46.55	Ke	627	0	not said	1	passati
+SN 46.55	Ee	701	0	said	5	tasmiṃ samaye yathābhūtam jānāti passati
+SN 46.55	Ee	732	0	not said	5	tasmiṃ samaye yathābhūtam jānāti passati
+SN 46.55	Ee	777	0	said	5	tasmiṃ samaye yathābhūtam jānāti passati
+SN 46.55	Ee	808	0	not said	5	tasmiṃ samaye yathābhūtam jānāti passati
+SN 46.55	Ee	859	0	said	5	tasmiṃ samaye yathābhūtam jānāti passati
+SN 46.55	Ce	465	0	not said	7	tasmiṃ samaye yathābhūtaṃ na jānāti na passati
+SN 46.55	Ce	466	0	not said	7	tasmiṃ samaye yathābhūtaṃ na jānāti na passati
+SN 46.55	Ce	777	0	said	5	tasmiṃ samaye yathābhūtaṃ pajānāti passati
+SN 46.55	Ce	778	0	not said	5	tasmiṃ samaye yathābhūtaṃ pajānāti passati
+SN 46.55	Ce	778	4	not said	7	pageva sajjhāyakatā seyyathāpi brāhmaṇa udapatto na sevālapaṇakapariyonaddho
+SN 46.55	Ce	808	0	not said	5	tasmiṃ samaye yathābhūtaṃ pajānāti passati
+SN 46.55	Ce	809	0	not said	5	tasmiṃ samaye yathābhūtaṃ pajānāti passati
+SN 55.2	Ce	35	0	not said	9	aveccappasādena samannāgato hoti svākkhāto bhagavatā dhammo paccattaṃ veditabbo viññūhīti
+SN 55.2	Ce	36	0	not said	9	aveccappasādena samannāgato hoti supaṭipanno bhagavato sāvakasaṅgho anuttaraṃ puññakkhettaṃ lokassāti
+AN 4.90	Se	144	0	not said	8	yañhi taṃ bhikkhave sammā vadamāno vadeyya samaṇesu samaṇasukhumāloti
+AN 4.90	Ke	144	0	not said	8	yañhi taṃ bhikkhave sammā vadamāno vadeyya samaṇesu samaṇasukhumāloti
+AN 4.90	Ee	144	0	not said	9	yaṃ hi taṃ bhikkhave sammā vadamāno vadeyya samaṇesu samaṇasukhumāloti
+AN 4.90	Ce	57	0	said	6	iti vedanāya samudayo iti vedanāya atthagamo
+AN 4.90	Ce	59	0	said	6	iti saññāya samudayo iti saññāya atthagamo
+AN 4.90	Ce	61	0	said	6	iti saṅkhārānaṃ samudayo iti saṅkhārānaṃ atthagamo
+AN 4.90	Ce	144	0	not said	9	yaṃ hi taṃ bhikkhave sammā vadamāno vadeyya samaṇesu samaṇasukhumāloti
+AN 4.105	Se	62	2	not said	8	yathābhūtaṃ nappajānāti ayaṃ dukkhasamudayoti yathābhūtaṃ nappajānāti ayaṃ dukkhanirodhoti
+AN 4.105	Se	110	2	not said	8	yathābhūtaṃ pajānāti ayaṃ dukkhasamudayoti yathābhūtaṃ pajānāti ayaṃ dukkhanirodhoti
+AN 4.105	Se	158	2	not said	8	yathābhūtaṃ nappajānāti ayaṃ dukkhasamudayoti yathābhūtaṃ nappajānāti ayaṃ dukkhanirodhoti
+AN 4.190	Se	147	0	not said	5	upasampajja viharati pītiyā ca virāgā
+AN 4.190	Se	149	0	not said	8	upasampajja viharati sukhassa ca pahānā dukkhassa ca pahānā
+AN 4.190	Ke	147	0	not said	5	upasampajja viharati pītiyā ca virāgā
+AN 4.190	Ke	149	0	not said	8	upasampajja viharati sukhassa ca pahānā dukkhassa ca pahānā
+AN 4.190	Ce	291	2	not said	8	yathābhūtaṃ pajānāti ayaṃ dukkhasamudayoti yathābhūtaṃ pajānāti ayaṃ dukkhanirodhoti
+AN 8.47	Se	12	0	not said	2	ekamantaṃ nisīdi
+AN 8.47	Ke	12	0	not said	2	ekamantaṃ nisīdi
+AN 9.36	Ce	286	3	not said	3	nissāya ākāsānañcāyatanampahaṃ bhikkhave
+AN 10.15	Ee	111	0	not said	3	ye keci kusalā
+AN 10.62	Se	436	4	not said	2	deve gaḷagaḷāyante
+AN 10.62	Se	436	0	said	23	pabbatakandarapadarasākhā paripūreti pabbatakandarapadarasākhā paripūrā kusubbhe paripūrenti kusubbhā paripūrā mahākusubbhe paripūrenti mahākusubbhā paripūrā
+AN 10.62	Se	450	2	not said	2	saddhammassavanaṃ paripūreti
+AN 10.62	Se	450	1	said	19	paripūraṃ saddhaṃ paripūreti saddhā paripūrā yonisomanasikāraṃ paripūreti yonisomanasikāro paripūro satisampajaññaṃ paripūreti satisampajaññaṃ
+AN 10.62	Se	450	0	said	17	tīṇi sucaritāni paripūrāni cattāro satipaṭṭhāne paripūrenti cattāro satipaṭṭhānā paripūrā satta bojjhaṅge paripūrenti
+AN 10.62	Ke	436	4	not said	2	deve gaḷagaḷāyante
+AN 10.62	Ke	436	0	said	23	pabbatakandarapadarasākhā paripūreti pabbatakandarapadarasākhā paripūrā kusubbhe paripūrenti kusubbhā paripūrā mahākusubbhe paripūrenti mahākusubbhā paripūrā
+AN 10.62	Ke	450	2	not said	2	saddhammassavanaṃ paripūreti
+AN 10.62	Ke	450	1	said	19	paripūraṃ saddhaṃ paripūreti saddhā paripūrā yonisomanasikāraṃ paripūreti yonisomanasikāro paripūro satisampajaññaṃ paripūreti satisampajaññaṃ
+AN 10.62	Ke	450	0	said	17	tīṇi sucaritāni paripūrāni cattāro satippaṭṭhāne paripūrenti cattāro satippaṭṭhānā paripūrā satta bojjhaṅge paripūrenti
+AN 10.62	Ee	436	4	not said	2	deve galagalāyante
+AN 10.62	Ee	436	0	said	23	pabbatakandarapadarasākhā paripūreti pabbatakandarapadarasākhā paripūrā kussubbhe paripūrenti kussubbhā paripūrā mahāsobbhe paripūrenti mahāsobbhā paripūrā
+AN 10.62	Ce	436	4	not said	2	deve galagalāyante
+AN 10.62	Ce	436	0	said	23	pabbatakandarapadarasākhā paripūreti pabbatakandarapadarasākhā paripūrā kussubbhe paripūrenti kussubbhā paripūrā mahāsobbhe paripūrenti mahāsobbhā paripūrā
+AN 10.62	Ce	450	3	not said	20	paripūro saddhammasavanaṃ paripūreti saddhammasavanaṃ paripūraṃ saddhaṃ paripūreti saddhā paripūrā yonisomanasikāraṃ paripūreti yonisomanasikāro
+AN 10.62	Ce	450	0	not said	17	tīṇi sucaritāni paripūrāni cattāro satipaṭṭhāne paripūrenti cattāro satipaṭṭhānā paripūrā satta bojjhaṅge paripūrenti
+Ud 6.2	Se	304	1	said	17	veditabbaṃ tañca kho dīghena addhunā na ittarena manasikarotā no amanasikarotā paññavatā no
+Ud 6.2	Se	304	0	said	30	tañca kho dīghena addhunā na ittarena manasikarotā no amanasikarotā paññavatā no duppaññena
+Vv 60	Ee	65	0	said	22	tena me idhamijjhati uppajjanti ca me bhogā ye keci manaso piyā akkhāmi
+Vv 60	Ce	65	0	said	21	tena me idhamijjhati uppajjanti ca me bhogā ye keci manaso piyā akkhāmi
+Nidd I 7	Se	1460	0	said	10	vitakkavicārānaṃ vūpasamā ajjhattaṃ sampasādanaṃ cetaso ekodibhāvaṃ avitakkaṃ avicāraṃ samādhijaṃ pītisukhaṃ
+Nidd I 7	Se	1525	5	not said	1	methunanti
+Nidd I 7	Se	2951	0	not said	3	yā paññā pajānanā
+Nidd I 7	Ke	1460	0	said	10	vitakkavicārānaṃ vūpasamā ajjhattaṃ sampasādanaṃ cetaso ekodibhāvaṃ avitakkaṃ avicāraṃ samādhijaṃ pītisukhaṃ
+Nidd I 7	Ke	2951	0	not said	3	yā paññā pajānanā
+Nidd I 7	Ee	1460	0	said	9	vitakkavicārānaṃ vūpasamā ajjhattaṃ sampasādanaṃ cetaso ekodibhāvaṃ avitakkaṃ avicāraṃ samādhijaṃ
+Nidd I 7	Ee	2951	0	not said	3	yā paññā pajānanā
+Nidd I 7	Ce	944	0	not said	1	dvayaṃdvayasamāpatti
+Nidd I 7	Ce	1525	0	not said	1	dvayaṃdvayasamāpatti
+Nidd I 7	Ce	2230	0	not said	1	vasaladhammo
+Nidd I 7	Ce	2920	0	said	3	rittassa vivittassa pavivittassa
+Nidd I 7	Ce	2921	0	not said	3	rittassa vivittassa pavivittassa
+Nidd I 12	Se	427	0	said	16	te dvāsaṭṭhiyā diṭṭhigatānaṃ aññataraññataraṃ diṭṭhigataṃ gahetvā uggahetvā gaṇhitvā parāmasitvā abhinivisitvā sakāya sakāya
+Nidd I 12	Se	2651	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Nidd I 12	Ke	427	0	said	16	te dvāsaṭṭhiyā diṭṭhigatānaṃ aññataraññataraṃ diṭṭhigataṃ gahetvā uggahetvā gaṇhitvā parāmasitvā abhinivisitvā sakāya sakāya
+Nidd I 12	Ke	2651	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Nidd I 12	Ee	427	0	said	16	te dvāsaṭṭhiyā diṭṭhigatānaṃ aññataraññataraṃ diṭṭhigataṃ gahetvā uggahetvā gaṇhitvā parāmasitvā abhinivisitvā sakāya sakāya
+Nidd I 12	Ee	2651	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Ps 2.5	Ee	286	0	said	57	virāgagocaro virāge samudāgato virāge ṭhito virāge patiṭṭhito virāgoti dve virāgā nibbānañca virāgo
+Ps 2.5	Ee	804	0	said	12	abhiropanavimutti sammāsaṅkappo pariggahavimutti sammāvācā samuṭṭhānavimutti sammākammanto vodānavimutti sammāājīvo paggahavimutti sammāvāyāmo upaṭṭhānavimutti sammāsati
+Ps 2.5	Ee	804	4	not said	10	pavicayavimutti dhammavicayasambojjhaṅgo paggahavimutti viriyasambojjhaṅgo pharaṇavimutti pītisambojjhaṅgo upasamavimutti passaddhisambojjhaṅgo avikkhepavimutti samādhisambojjhaṅgo
+Ps 2.5	Ee	813	0	said	9	kosajje akampiyavimutti viriyabalaṃ pamāde akampiyavimutti satibalaṃ uddhacce akampiyavimutti samādhibalaṃ
+Ps 2.5	Ee	818	0	said	6	paggahavimutti virindriyaṃ upaṭṭhānavimutti satindriyaṃ avikkhepavimutti samādhindriyaṃ
+Ps 2.5	Ce	752	0	not said	5	vimuttīti dve vimuttiyo vimutti phalaṃ
+Vibh I.13	Se	315	0	not said	2	iriyati viharati
+Vibh I.13	Se	508	0	not said	2	iriyati viharati
+Vibh I.13	Se	596	0	not said	2	iriyati viharati
+Vibh I.13	Se	695	0	not said	2	iriyati viharati
+Vibh I.13	Se	785	0	not said	2	iriyati viharati
+Vibh I.13	Se	884	0	not said	2	iriyati viharati
+Vibh I.13	Ke	315	0	not said	2	iriyati viharati
+Vibh I.13	Ke	508	0	not said	2	iriyati viharati
+Vibh I.13	Ke	596	0	not said	2	iriyati viharati
+Vibh I.13	Ke	695	0	not said	2	iriyati viharati
+Vibh I.13	Ke	785	0	not said	2	iriyati viharati
+Vibh I.13	Ke	884	0	not said	2	iriyati viharati
+Vibh I.13	Ee	315	0	not said	2	iriyati viharati
+Vibh I.13	Ee	508	0	not said	2	iriyati viharati
+Vibh I.13	Ee	596	0	not said	2	iriyati viharati
+Vibh I.13	Ee	695	0	not said	2	iriyati viharati
+Vibh I.13	Ee	785	0	not said	2	iriyati viharati
+Vibh I.13	Ee	884	0	not said	2	iriyati viharati
+Vibh I.13	Ee	1642	1	not said	6	jhānaṃ tatiyaṃ jhānaṃ paṭhamaṃ jhānaṃ catutthaṃ
+Vibh I.13	Ee	1760	1	not said	6	jhānaṃ tatiyaṃ jhānaṃ paṭhamaṃ jhānaṃ catutthaṃ
+Vibh I.13	Ee	1878	1	not said	6	jhānaṃ tatiyaṃ jhānaṃ paṭhamaṃ jhānaṃ catutthaṃ
+Vibh I.13	Ce	884	0	not said	7	irīyati vattati pāleti yapeti yāpeti carati viharati
+Vibh I.13	Ms	2464	2	not said	1	saṃyojanagocchakādi
+Vibh I.13	Ms	2474	0	not said	1	mahantaraduka
+Vibh I.13	Ms	2495	2	not said	1	upādānagocchakādi
+Vibh I.15	Ee	1964	0	not said	20	kiriyaṃ neva kusalaṃ nākusalaṃ na ca kammavipākaṃ diṭṭhadhammasukhavihāraṃ vivicceva kāmehi paṭhamaṃ dutiyaṃ
+Vibh I.15	Ms	2390	2	not said	1	saṃyojanagocchakādi
+Vibh I.15	Ms	2400	0	not said	1	mahantaraduka
+Vibh I.15	Ms	2418	2	not said	1	upādānagocchakādi
+Kv I.25	Se	470	0	not said	2	atthi viriyaṃ
+Kv I.25	Ke	470	0	not said	2	atthi vīriyaṃ
+Kv I.25	Ee	470	0	not said	2	atthi viriyaṃ
+Kv I.25	Ce	197	0	not said	1	abhāvita
+Kv I.25	Ce	214	0	not said	1	sammappadhānā

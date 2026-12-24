@@ -1,0 +1,25 @@
+{
+ "qué es": "PROPUESTA, sin poner en vigor: casilla propia para «in full in part» de Cᵉ (docs/PLAN-peyyalas-ce.md, fase 4). data/manifests/fiabilidad.json no cambia.",
+ "edición": "Ce",
+ "fuente": "in_full_truth_{fresh,judging,setting}.tsv",
+ "celdas": {
+  "in full in part|pasa los tres caminos": [
+   225,
+   225
+  ],
+  "in full in part|no los pasa": [
+   52,
+   49
+  ],
+  "in full in part|todos": [
+   277,
+   274
+  ]
+ },
+ "puntajes": {
+  "pasa los tres caminos": 0.997,
+  "no los pasa": 0.947,
+  "todos": 0.987
+ },
+ "nota": "El puntaje vigente de los 689 «en parte» ya supera 0.93; la verificación es lo que decide. La casilla solo haría más exacto el número."
+}

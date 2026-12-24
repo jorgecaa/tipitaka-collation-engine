@@ -1,0 +1,116 @@
+unit	mark	comparison	words A	words B	edition A	edition B	kind	before	A reads	B reads	after	page A	page B	places of the VRI
+Vin VI.59	66	between editions	11	11	Ce	Se	reads	ekaṃsaṃ uttarāsaṅgaṃ karitvā	buḍḍhānaṃ	vuḍḍhānaṃ	bhikkhūnaṃ pāde vanditvā ukkuṭikaṃ	vp-cv-3:204	6:168	
+Vin VI.59	66	between editions	11	11	Ce	Ke	reads	ekaṃsaṃ uttarāsaṅgaṃ karitvā	buḍḍhānaṃ	vuḍḍhānaṃ	bhikkhūnaṃ pāde vanditvā ukkuṭikaṃ	vp-cv-3:204	Kh 9:260	
+Vin VI.60	80	between editions	11	11	Ce	Se	reads	ekaṃsaṃ uttarāsaṅgaṃ karitvā	buḍḍhānaṃ	vuḍḍhānaṃ	bhikkhūnaṃ pade vanditvā ukkuṭikaṃ	vp-cv-3:208	6:171	
+Vin VI.60	80	between editions	11	11	Ce	Se	reads	uttarāsaṅgaṃ karitvā buḍḍhānaṃ bhikkhūnaṃ	pade	pāde	vanditvā ukkuṭikaṃ nisīditvā añjaliṃ	vp-cv-3:208	6:171	
+Vin VI.60	80	between editions	11	11	Ce	Ke	reads	ekaṃsaṃ uttarāsaṅgaṃ karitvā	buḍḍhānaṃ	vuḍḍhānaṃ	bhikkhūnaṃ pade vanditvā ukkuṭikaṃ	vp-cv-3:208	Kh 9:265	
+Vin VI.60	80	between editions	11	11	Ce	Ke	reads	uttarāsaṅgaṃ karitvā buḍḍhānaṃ bhikkhūnaṃ	pade	pāde	vanditvā ukkuṭikaṃ nisīditvā añjaliṃ	vp-cv-3:208	Kh 9:265	
+Vin VI.63	114	between editions	11	11	Ce	Se	reads	ekaṃsaṃ uttarāsaṅgaṃ karitvā	buḍḍhānaṃ	vuḍḍhānaṃ	bhikkhūnaṃ pāde vanditvā ukkuṭikaṃ	vp-cv-3:216	6:181	
+Vin VI.63	114	between editions	11	11	Ce	Ke	reads	ekaṃsaṃ uttarāsaṅgaṃ karitvā	buḍḍhānaṃ	vuḍḍhānaṃ	bhikkhūnaṃ pāde vanditvā ukkuṭikaṃ	vp-cv-3:216	Kh 9:279 … Kh 9:280	
+DN 33	1359	with the VRI	8	9	Ce	VRI, borrowed	lacks, at the edge	ciraṭṭhitikaṃ tadassa bahujanahitāya bahujanasukhāya		lokānukampāya		dn-3-10:372	s0103m:302 (M 3.0177)	4
+DN 33	4246	between editions	12	12	Se	Ee	reads	sotena	saddaṃ	saddhaṃ	sutvā ghānena gandhaṃ ghāyitvā	11:257	DN III 245	
+DN 33	4333	between editions	6	5	Ce	Ee	reads	piyakaraṇo garukaraṇo saṅgahāya	vivādāya avihesāya	avivādāya	sāmaggiyā	dn-3-10:416	DN III 245	
+DN 33	7292	between editions	17	17	Ce	Ee	reads	arahaṃ sammāsambuddho dhammo ca	desīyati	desiyati	opasamiko parinibbāniko sambodhagāmī sugatappavedito	dn-3-10:452	DN III 264	
+DN 33	7346	between editions	17	17	Ce	Ee	reads	arahaṃ sammāsambuddho dhammo ca	desīyati	desiyati	opasamiko parinibbāniko sambodhagāmī sugatappavedito	dn-3-10:454	DN III 265	
+MN 25	564	with the VRI	51	51	Ce	VRI, borrowed	reads	bhayabhogā paṭiviratā araññāyatanāni	ajjhogahetvā	ajjhogāhetvā	vihariṃsu tesaṃ gimhānaṃ pacchime	mn-1-3:378	s0201m:264 (M 1.0206)	1
+MN 25	564	with the VRI	51	51	Ce	VRI, borrowed	reads	hoti tesaṃ adhimattakasimānaṃ pattakāyānaṃ	balaviriyaṃ	balavīriyaṃ	parihāyi balaviriye parihīne tameva	mn-1-3:378	s0201m:264 (M 1.0206)	1
+MN 25	564	with the VRI	51	51	Ce	VRI, borrowed	reads	adhimattakasimānaṃ pattakāyānaṃ balaviriyaṃ parihāyi	balaviriye	balavīriye	parihīne tameva nivāpaṃ nivuttaṃ	mn-1-3:378	s0201m:264 (M 1.0206)	1
+MN 25	624	with the VRI	51	51	Ce	VRI, borrowed	reads	bhayabhogā paṭiviratā araññāyatanāni	ajjhogahetvā	ajjhogāhetvā	vihariṃsu tesaṃ gimhānaṃ pacchime	mn-1-3:380	s0201m:264 (M 1.0206)	1
+MN 25	624	with the VRI	51	51	Ce	VRI, borrowed	reads	hoti tesaṃ adhimattakasimānaṃ pattakāyānaṃ	balaviriyaṃ	balavīriyaṃ	parihāyi balaviriye parihīne tameva	mn-1-3:380	s0201m:264 (M 1.0206)	1
+MN 25	624	with the VRI	51	51	Ce	VRI, borrowed	reads	adhimattakasimānaṃ pattakāyānaṃ balaviriyaṃ parihāyi	balaviriye	balavīriye	parihīne tameva nivāpaṃ nivuttaṃ	mn-1-3:380	s0201m:264 (M 1.0206)	1
+SN 22.36	231	between editions	24	25	Ce	Ee	lacks, written in part			ti	atha kho so bhikkhu	sn-3:66	SN III 37	
+SN 22.36	231	between editions	24	25	Ce	Ee	reads	bhagavantaṃ abhivādetvā padakkhiṇaṃ katvā	pakkami	pakkāmi	atha kho so bhikkhu	sn-3:66	SN III 37	
+SN 22.61	21	with the VRI	1	3	Ce	VRI, borrowed	lacks, at the edge	nibbindati		saññāyapi nibbindati		sn-3-1-2:122	s0203m:90 (M 3.0069)	12
+SN 22.82	528	with the VRI	21	21	Ce	VRI, borrowed	reads	somanassaṃ ayaṃ vedanāya assādo	yā	yaṃ	vedanā aniccā dukkhā vipariṇāmadhammā	sn-3-1-2:174	s0303m:26 (M 2.0023)	1
+SN 22.82	534	with the VRI	21	21	Ce	VRI, borrowed	reads	somanassaṃ ayaṃ saṅkhārānaṃ assādo	ye	yaṃ	saṅkhārā aniccā dukkhā vipariṇāmadhammā	sn-3-1-2:174	s0303m:26 (M 2.0023)	1
+SN 22.82	692	with the VRI	1	3	Ce	VRI, borrowed	lacks, at the edge	anattā		saññā anattā		sn-3-1-2:176	s0203m:90 (M 3.0069)	1
+SN 22.82	731	with the VRI	1	3	Ce	VRI, borrowed	lacks, at the edge	anattā		saññā anattā		sn-3-1-2:176	s0203m:90 (M 3.0069)	1
+SN 48.6	7	between editions	3	3	Se	Ke	reads		viriyindriyaṃ	vīriyindriyaṃ	satindriyaṃ samādhindriyaṃ	19:257	Kh 38:133	
+SN 55.4	21	between editions	14	6	Ce	Se	reads	yenāyasmā	sāriputto	sārīputto	tenupasaṅkami upasaṅkamitvā āyasmatā sāriputtena	sn-5-11:144	19:433	
+SN 55.4	21	between editions	14	6	Ce	Se	lacks	yenāyasmā sāriputto tenupasaṅkami upasaṅkamitvā	āyasmatā sāriputtena saddhiṃ sammodi sammodanīyaṃ kathaṃ sārāṇīyaṃ vītisāretvā		ekamantaṃ nisīdi	sn-5-11:144	19:433	
+SN 55.4	21	between editions	14	6	Ce	Ke	reads	yenāyasmā	sāriputto	sārīputto	tenupasaṅkami upasaṅkamitvā āyasmatā sāriputtena	sn-5-11:144	Kh 39:71	
+SN 55.4	21	between editions	14	6	Ce	Ke	lacks	yenāyasmā sāriputto tenupasaṅkami upasaṅkamitvā	āyasmatā sāriputtena saddhiṃ sammodi sammodanīyaṃ kathaṃ sārāṇīyaṃ vītisāretvā		ekamantaṃ nisīdi	sn-5-11:144	Kh 39:71	
+AN 4.163	110	between editions	3	3	Ce	Se	reads		hiribalaṃ	hirībalaṃ	ottappabalaṃ viriyabalaṃ	an-4-4:292	21:202	
+AN 4.163	110	between editions	3	3	Ce	Ke	reads	hiribalaṃ ottappabalaṃ	viriyabalaṃ	vīriyabalaṃ		an-4-4:292	Kh 43:23	
+AN 4.163	116	between editions	3	3	Ce	Ke	reads		viriyindriyaṃ	vīriyindriyaṃ	satindriyaṃ samādhindriyaṃ	an-4-4:292	Kh 43:23	
+AN 4.163	214	between editions	3	3	Ce	Se	reads		hiribalaṃ	hirībalaṃ	ottappabalaṃ viriyabalaṃ	an-4-4:292	21:203	
+AN 4.163	214	between editions	3	3	Ce	Ke	reads	hiribalaṃ ottappabalaṃ	viriyabalaṃ	vīriyabalaṃ		an-4-4:292	Kh 43:25	
+AN 4.163	220	between editions	3	3	Ce	Ke	reads		viriyindriyaṃ	vīriyindriyaṃ	satindriyaṃ samādhindriyaṃ	an-4-4:292	Kh 43:25	
+AN 10.115	653	between editions	17	18	Ce	Ee	reads	attho ca adhammañca viditvā	dhammañca	dhamañ ca	anatthañca viditvā atthañca yathā	an-10-3:414	AN V 228	
+AN 10.211	299	between editions	9	7	Ce	Ee	lacks	piturakkhitā	mātāpiturakkhitā		bhāturakkhitā bhaginirakkhitā ñātirakkhitā gottarakkhitā	an-10-5:522	AN V 284	
+AN 10.211	299	between editions	9	7	Ce	Ee	lacks	mātāpiturakkhitā bhāturakkhitā bhaginirakkhitā ñātirakkhitā	gottarakkhitā		dhammarakkhitā sassāmikā saparidaṇḍā	an-10-5:522	AN V 284	
+Snp 3.10	58	between editions	36	36	Ce	Se	reads	paccayiko atha kho pāpicchāva	sāriputtamoggallānā	sārīputtamoggallānā	pāpikānaṃ icchānaṃ vasaṃ gatāti	kn-snp-3:202	25:458 … 25:459	
+Snp 3.10	58	between editions	36	36	Ce	Se	reads	hevaṃ kokālika pasādehi kokālika	sāriputtamoggallānesu	sārīputtamoggallānesu	cittaṃ pesalā sāriputtamoggallānāti	kn-snp-3:202	25:458 … 25:459	
+Snp 3.10	58	between editions	36	36	Ce	Se	reads	kokālika sāriputtamoggallānesu cittaṃ pesalā	sāriputtamoggallānāti	sārīputtamoggallānāti		kn-snp-3:202	25:458 … 25:459	
+Snp 3.10	58	between editions	36	36	Ce	Ke	reads	paccayiko atha kho pāpicchāva	sāriputtamoggallānā	sārīputtamoggallānā	pāpikānaṃ icchānaṃ vasaṃ gatāti	kn-snp-3:202	Kh 54:223	
+Snp 3.10	58	between editions	36	36	Ce	Ke	reads	hevaṃ kokālika pasādehi kokālika	sāriputtamoggallānesu	sārīputtamoggallānesu	cittaṃ pesalā sāriputtamoggallānāti	kn-snp-3:202	Kh 54:223	
+Snp 3.10	58	between editions	36	36	Ce	Ke	reads	kokālika sāriputtamoggallānesu cittaṃ pesalā	sāriputtamoggallānāti	sārīputtamoggallānāti		kn-snp-3:202	Kh 54:223	
+Snp 3.10	58	between editions	36	37	Ce	Ee	reads		kokāliko	kokāliyo	bhikkhu bhagavantaṃ etadavoca kiñcāpi	kn-snp-3:202	Sn 124	
+Snp 3.10	58	between editions	36	37	Ce	Ee	reads	gatāti dutiyampi kho bhagavā	kokālikaṃ	kokāliyaṃ	bhikkhuṃ etadavoca mā hevaṃ	kn-snp-3:202	Sn 124	
+Snp 3.10	58	between editions	36	37	Ce	Ee	reads	bhikkhuṃ etadavoca mā hevaṃ	kokālika	kokāliya	mā hevaṃ kokālika pasādehi	kn-snp-3:202	Sn 124	
+Snp 3.10	58	between editions	36	37	Ce	Ee	reads	hevaṃ kokālika mā hevaṃ	kokālika	kokāliya	pasādehi kokālika sāriputtamoggallānesu cittaṃ	kn-snp-3:202	Sn 124	
+Snp 3.10	58	between editions	36	37	Ce	Ee	reads	mā hevaṃ kokālika pasādehi	kokālika	kokāliya	sāriputtamoggallānesu cittaṃ pesalā sāriputtamoggallānāti	kn-snp-3:202	Sn 124	
+Snp 3.10	58	between editions	36	37	Ce	Ee	reads	kokālika sāriputtamoggallānesu cittaṃ pesalā	sāriputtamoggallānāti	sāriputtamoggallān ti		kn-snp-3:202	Sn 124	
+Vv 56	41	between editions	5	2	Ce	Se	lacks, written in part	moggallānena pucchito	pañhaṃ puṭṭho viyākāsi			kn-vv:136	26:101	
+Vv 56	41	between editions	5	2	Ce	Ke	lacks, written in part	moggallānena pucchito	pañhaṃ puṭṭho viyākāsi			kn-vv:136	Kh 55:124	
+Tha-ap 42	55	between editions	4	6	Se	Ee	reads		vimokkhāpica	vimokhā pi ca	aṭṭhime chaḷabhiññā sacchikatā	32:130	Ap 91	
+Tha-ap 49	38	between editions	4	6	Se	Ee	reads		vimokkhāpica	vimokhā pi ca	aṭṭhime chaḷabhiññā sacchikatā	32:142	Ap 99	
+Tha-ap 50	67	between editions	4	6	Se	Ee	reads		vimokkhāpica	vimokhā pi ca	aṭṭhime chaḷabhiññā sacchikatā	32:143	Ap 99	
+Tha-ap 67	63	between editions	4	6	Se	Ee	reads		vimokkhāpica	vimokhā pi ca	aṭṭhime chaḷabhiññā sacchikatā	32:165	Ap 114	
+Tha-ap 72	51	between editions	4	6	Se	Ee	reads		vimokkhāpica	vimokhā pi ca	aṭṭhime chaḷabhiññā sacchikatā	32:170	Ap 118	
+Tha-ap 120	44	between editions	5	6	Ce	Ee	reads		vimokkhāpi	vimokhā pi	ca aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-5:262	Ap 153	
+Tha-ap 120	44	between editions	5	6	Ce	Ee	reads	vimokkhāpi ca aṭṭhime	chaḷabhiññā	chaḍabhiññā	sacchikatā	kn-ap-1-5:262	Ap 153	
+Tha-ap 416	97	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-41:74	33:13	
+Tha-ap 416	97	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-41:74	Kh 75:21	
+Tha-ap 420	182	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-41:82	33:19	
+Tha-ap 420	182	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-41:82	Kh 75:31	
+Tha-ap 424	186	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-41:92	33:27	
+Tha-ap 424	186	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-41:92	Kh 75:44	
+Tha-ap 447	26	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:136	33:60	
+Tha-ap 447	26	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:136	Kh 75:97	
+Tha-ap 447	31	between editions	6	4	Ce	Ke	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:136	Kh 75:97	
+Tha-ap 466	29	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:160	33:79	
+Tha-ap 466	29	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:160	Kh 75:124	
+Tha-ap 466	34	between editions	6	4	Ce	Se	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:160	33:79	
+Tha-ap 466	34	between editions	6	4	Ce	Ke	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:160	Kh 75:124	
+Tha-ap 495	78	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:224	33:127	
+Tha-ap 495	78	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:224	Kh 75:203	
+Tha-ap 495	83	between editions	6	4	Ce	Se	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:224	33:128	
+Tha-ap 495	83	between editions	6	4	Ce	Ke	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:224	Kh 75:203	
+Tha-ap 497	68	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:226	33:129	
+Tha-ap 497	68	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:226	Kh 75:206	
+Tha-ap 497	73	between editions	6	4	Ce	Se	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:226	33:130	
+Tha-ap 497	73	between editions	6	4	Ce	Ke	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:226	Kh 75:207	
+Tha-ap 499	36	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:228	33:131	
+Tha-ap 499	36	between editions	5	6	Ce	Se	reads	buddhaseṭṭhassa santike tisso vijjā	anuppattā	anupattā		kn-ap-1-45:228	33:131	
+Tha-ap 499	36	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:228	Kh 75:210	
+Tha-ap 499	41	between editions	6	4	Ce	Se	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:228	33:132	
+Tha-ap 499	41	between editions	6	4	Ce	Ke	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:228	Kh 75:210	
+Tha-ap 519	45	between editions	5	6	Ce	Se	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:262	33:157	
+Tha-ap 519	45	between editions	5	6	Ce	Ke	reads		buddhaseṭṭhassa	mama buddhassa	santike tisso vijjā anuppattā	kn-ap-1-45:262	Kh 75:250	
+Tha-ap 519	50	between editions	6	4	Ce	Se	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:262	33:157	
+Tha-ap 519	50	between editions	6	4	Ce	Ke	reads		ca vimokkhāpi ca	vimokkhāpica	aṭṭhime chaḷabhiññā sacchikatā	kn-ap-1-45:262	Kh 75:250	
+Bv 15	113	between editions	120	127	Ce	Se	reads	ajapālarukkhamūlasmiṃ nisīditvā tathāgato tattha	pāyāsamaggayha	pāyāsaṃ paggayha	nerañjaramupehiti nerañjarāya tīramhi pāyāsaṃ	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	reads	nerañjaramupehiti nerañjarāya tīramhi pāyāsaṃ	ādāya	adi	so jino paṭiyattavaramaggena bodhimūlaṃ	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	reads	ādāya so jino paṭiyattavaramaggena	bodhimūlaṃ hi	bodhimūlamhi	ehiti tato padakkhiṇaṃ katvā	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	reads	tato padakkhiṇaṃ katvā bodhimaṇḍaṃ	anuttaro	anuttaraṃ	assattharukkhamūlamhi bujjhissati mahāyaso imassa	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	lacks	nāma ayaṃ hessati gotamo		anāsavā vītarāgā santacittā samāhitā	kolito upatisso ca aggā	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	reads	hessanti sāvakā ānando nāmupaṭṭhāko	upaṭṭhissati taṃ	upaṭṭhissatimaṃ	jinaṃ khemā uppalavaṇṇā ca	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	lacks	ca aggā hessanti sāvikā		anāsavā vītarāgā santacittā samāhitā	bodhi tassa bhagavato assatthoti	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	lacks	ca hatthāḷavako aggā hessantupaṭṭhakā	uttarā		nandamātā ca aggā hessantupaṭṭhikā	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	lacks	hessantupaṭṭhakā uttarā nandamātā ca		uttarā	aggā hessantupaṭṭhikā āyu vassasataṃ	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	reads	asamassa mahesino āmoditā naramarū	buddhabījaṅkuro	buddhavījaṅkuro	ayaṃ ukkuṭṭhisaddaṃ vattenti apphoṭenti	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	reads	āmoditā naramarū buddhabījaṅkuro ayaṃ	ukkuṭṭhisaddaṃ vattenti	ukkuṭṭhisaddā vattanti	apphoṭenti hasanti ca katañjalī	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Se	reads	nadiṃ tarantā paṭititthaṃ virajjhiya	heṭṭhātitthe	heṭṭhātitthaṃ	gahetvāna uttaranti mahānadiṃ evameva	kn-bv:148	33:492 … 33:493	
+Bv 15	113	between editions	120	127	Ce	Ke	reads	ajapālarukkhamūlasmiṃ nisīditvā tathāgato tattha	pāyāsamaggayha	pāyāsaṃ paggayha	nerañjaramupehiti nerañjarāya tīramhi pāyāsaṃ	kn-bv:148	Kh 77:146	
+Bv 15	113	between editions	120	127	Ce	Ke	reads	nerañjaramupehiti nerañjarāya tīramhi pāyāsaṃ	ādāya	adi	so jino paṭiyattavaramaggena bodhimūlaṃ	kn-bv:148	Kh 77:146	
+Bv 15	113	between editions	120	127	Ce	Ke	reads	ādāya so jino paṭiyattavaramaggena	bodhimūlaṃ hi	bodhimūlamhi	ehiti tato padakkhiṇaṃ katvā	kn-bv:148	Kh 77:146	
+Bv 15	113	between editions	120	127	Ce	Ke	reads	tato padakkhiṇaṃ katvā bodhimaṇḍaṃ	anuttaro	anuttaraṃ	assattharukkhamūlamhi bujjhissati mahāyaso imassa	kn-bv:148	Kh 77:146	
+Bv 15	113	between editions	120	127	Ce	Ke	lacks	nāma ayaṃ hessati gotamo		anāsavā vītarāgā santacittā samāhitā	kolito upatisso ca aggā	kn-bv:148	Kh 77:146	
+Bv 15	113	between editions	120	127	Ce	Ke	reads	hessanti sāvakā ānando nāmupaṭṭhāko	upaṭṭhissati taṃ	upaṭṭhissatimaṃ	jinaṃ khemā uppalavaṇṇā ca	kn-bv:148	Kh 77:146	
+Bv 15	113	between editions	120	127	Ce	Ke	lacks	ca aggā hessanti sāvikā		anāsavā vītarāgā santacittā samāhitā	bodhi tassa bhagavato assatthoti	kn-bv:148	Kh 77:145 … Kh 77:148	
+Bv 15	113	between editions	120	127	Ce	Ke	lacks	ca hatthāḷavako aggā hessantupaṭṭhakā	uttarā		nandamātā ca aggā hessantupaṭṭhikā	kn-bv:148	Kh 77:147	
+Bv 15	113	between editions	120	127	Ce	Ke	lacks	hessantupaṭṭhakā uttarā nandamātā ca		uttarā	aggā hessantupaṭṭhikā āyu vassasataṃ	kn-bv:148	Kh 77:147	
+Bv 15	113	between editions	120	127	Ce	Ke	reads	asamassa mahesino āmoditā naramarū	buddhabījaṅkuro	buddhavījaṅkuro	ayaṃ ukkuṭṭhisaddaṃ vattenti apphoṭenti	kn-bv:148	Kh 77:147	
+Bv 15	113	between editions	120	127	Ce	Ke	reads	āmoditā naramarū buddhabījaṅkuro ayaṃ	ukkuṭṭhisaddaṃ vattenti	ukkuṭṭhisaddā vattanti	apphoṭenti hasanti ca katañjalī	kn-bv:148	Kh 77:147	
+Bv 15	113	between editions	120	127	Ce	Ke	reads	nadiṃ tarantā paṭititthaṃ virajjhiya	heṭṭhātitthe	heṭṭhātitthaṃ	gahetvāna uttaranti mahānadiṃ evameva	kn-bv:148	Kh 77:147	

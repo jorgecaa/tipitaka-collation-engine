@@ -1,0 +1,160 @@
+{
+ "list": "declared",
+ "errors": [],
+ "units": {
+  "Ce": {
+   "units": 135,
+   "marks of the base": 1624,
+   "marks with more text": 208,
+   "said": 94,
+   "not said": 133,
+   "not said, words": 943,
+   "not said, 8 words or more": 20,
+   "claims in full": 39,
+   "claims in part": 46,
+   "engine": {
+    "adiciones": 250,
+    "añadido junto a la marca de la base": 37,
+    "añadido que el testigo calla al lado": 25,
+    "escrito en parte donde la base abrevia": 49,
+    "escrito entero donde la base abrevia": 39,
+    "in full con sitio ambiguo": 36,
+    "in full donde el testigo también abrevia": 60,
+    "in full situado por el contexto": 41
+   }
+  },
+  "Se": {
+   "units": 81,
+   "marks of the base": 1457,
+   "marks with more text": 142,
+   "said": 73,
+   "not said": 74,
+   "not said, words": 219,
+   "not said, 8 words or more": 3,
+   "claims in full": 52,
+   "claims in part": 21,
+   "engine": {
+    "adiciones": 150,
+    "añadido junto a la marca de la base": 17,
+    "añadido que el testigo calla al lado": 3,
+    "escrito en parte donde la base abrevia": 21,
+    "escrito entero donde la base abrevia": 52,
+    "in full con sitio ambiguo": 21,
+    "in full donde el testigo también abrevia": 36,
+    "in full situado por el contexto": 12
+   }
+  },
+  "Ke": {
+   "units": 71,
+   "marks of the base": 1420,
+   "marks with more text": 140,
+   "said": 73,
+   "not said": 71,
+   "not said, words": 203,
+   "not said, 8 words or more": 3,
+   "claims in full": 53,
+   "claims in part": 19,
+   "engine": {
+    "adiciones": 156,
+    "añadido junto a la marca de la base": 16,
+    "añadido que el testigo calla al lado": 4,
+    "escrito en parte donde la base abrevia": 19,
+    "escrito entero donde la base abrevia": 54,
+    "in full con sitio ambiguo": 20,
+    "in full donde el testigo también abrevia": 35,
+    "in full situado por el contexto": 13
+   }
+  },
+  "Ee": {
+   "units": 128,
+   "marks of the base": 1342,
+   "marks with more text": 55,
+   "said": 29,
+   "not said": 29,
+   "not said, words": 389,
+   "not said, 8 words or more": 4,
+   "claims in full": 15,
+   "claims in part": 10,
+   "engine": {
+    "adiciones": 119,
+    "añadido junto a la marca de la base": 15,
+    "añadido que el testigo calla al lado": 13,
+    "escrito en parte donde la base abrevia": 12,
+    "escrito entero donde la base abrevia": 16,
+    "in full con sitio ambiguo": 6,
+    "in full donde el testigo también abrevia": 8,
+    "in full situado por el contexto": 7
+   }
+  },
+  "Ms": {
+   "units": 135,
+   "marks of the base": 1624,
+   "marks with more text": 9,
+   "said": 3,
+   "not said": 6,
+   "not said, words": 19,
+   "not said, 8 words or more": 1,
+   "claims in full": 1,
+   "claims in part": 2,
+   "engine": {
+    "adiciones": 36,
+    "añadido junto a la marca de la base": 5,
+    "añadido que el testigo calla al lado": 1,
+    "escrito en parte donde la base abrevia": 2,
+    "escrito entero donde la base abrevia": 1,
+    "in full donde el testigo también abrevia": 1,
+    "texto delante de un in full, sin imprimir": 485
+   }
+  }
+ },
+ "added for the window": [],
+ "window cut before the next unit": {
+  "SN 23.46": {
+   "read to": "sn-3-2:376",
+   "next unit": 378,
+   "cap first": true
+  },
+  "SN 24.19": {
+   "read to": "sn-3-2:426",
+   "next unit": 428,
+   "cap first": true
+  },
+  "SN 33.11": {
+   "read to": "sn-3-7:532",
+   "next unit": 538,
+   "cap first": true
+  },
+  "SN 33.6-10": {
+   "read to": "sn-3-7:534",
+   "next unit": 538,
+   "cap first": true
+  },
+  "SN 43.44": {
+   "read to": "sn-4-8:666",
+   "next unit": 668,
+   "cap first": true
+  },
+  "SN 45.160": {
+   "read to": "sn-5:128",
+   "next unit": 132,
+   "cap first": true
+  },
+  "SN 45.162": {
+   "read to": "sn-5:130",
+   "next unit": 132,
+   "cap first": true
+  },
+  "SN 48.83-92": {
+   "read to": "sn-5-4:424",
+   "next unit": 426,
+   "cap first": true
+  },
+  "SN 48.93-104": {
+   "read to": "sn-5-4:424",
+   "next unit": 426,
+   "cap first": true
+  }
+ },
+ "fragments sha256": "f9b7a905fbb6c2ea",
+ "claims sha256": "beeced67f5c094e1"
+}

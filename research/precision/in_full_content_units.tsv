@@ -1,0 +1,121 @@
+unit	mark	comparison	words A	words B	edition A	edition B	kind	before	A reads	B reads	after	page A	page B	places of the VRI
+Vin VI.23	59	between editions	19	19	Se	Ke	reads	aparehipi bhikkhave tīhaṅgehi samannāgataṃ	paṭisāraṇīyakammaṃ	pasāraṇīyakammaṃ	adhammakammañceva hoti avinayakammañca duvūpasantañca	6:64	Kh 9:97	
+Vin VI.62	293	between editions	80	80	Se	Ke	reads	ekaṃ āpattiṃ āpajji sañcetanikaṃ	sukkavisaṭṭhiṃ pañcāhapaṭicchannaṃ	sukkavissaṭṭhiṃ pañcāhappaṭicchannaṃ	so saṅghaṃ ekissā āpattiyā	6:179 … 6:180	Kh 9:277 … Kh 9:278	
+Vin VI.62	293	between editions	80	80	Se	Ke	reads	saṅghaṃ ekissā āpattiyā sañcetanikāya	sukkavisaṭṭhiyā pañcāhapaṭicchannāya	sukkavissaṭṭhiyā pañcāhappaṭicchannāya	pañcāhaparivāsaṃ yāci saṅgho udāyissa	6:179 … 6:180	Kh 9:277 … Kh 9:278	
+Vin VI.62	293	between editions	80	80	Se	Ke	reads	bhikkhuno ekissā āpattiyā sañcetanikāya	sukkavisaṭṭhiyā pañcāhapaṭicchannāya	sukkavissaṭṭhiyā pañcāhappaṭicchannāya	pañcāhaparivāsaṃ adāsi so parivasanto	6:179 … 6:180	Kh 9:277	
+Vin VI.62	293	between editions	80	80	Se	Ke	reads	ekaṃ āpattiṃ āpajji sañcetanikaṃ	sukkavisaṭṭhiṃ	sukkavissaṭṭhiṃ	appaṭicchannaṃ so saṅghaṃ antarā	6:179 … 6:180	Kh 9:277 … Kh 9:278	
+Vin VI.62	293	between editions	80	80	Se	Ke	reads	antarā ekissā āpattiyā sañcetanikāya	sukkavisaṭṭhiyā	sukkavissaṭṭhiyā	appaṭicchannāya mūlāya paṭikassanaṃ yācati	6:179 … 6:180	Kh 9:277 … Kh 9:278	
+Vin VI.62	293	between editions	80	80	Se	Ke	reads	antarā ekissā āpattiyā sañcetanikāya	sukkavisaṭṭhiyā	sukkavissaṭṭhiyā	appaṭicchannāya mūlāya paṭikassati yassāyasmato	6:179 … 6:180	Kh 9:277 … Kh 9:278	
+Vin VI.62	293	between editions	80	80	Se	Ke	reads	antarā ekissā āpattiyā sañcetanikāya	sukkavisaṭṭhiyā	sukkavissaṭṭhiyā	appaṭicchannāya mūlāyapaṭikassanā so tuṇhassa	6:179 … 6:180	Kh 9:277	
+Vin VII.19	93	between editions	13	13	Ce	Ee	reads	atha kho bhagavā etasmiṃ	nidāne	nidane	etasmiṃ pakaraṇe bhikkhusaṅghaṃ sannipātāpetvā	vp-cv-5:196	Vin II 168	
+DN 2	1153	between editions	2	2	Ce	Ee	reads		seyyathidaṃ	seyyathīdaṃ	hatthārohā	dn-1:92	DN I 53	
+DN 2	1893	between editions	2	2	Ce	Ee	reads		seyyathidaṃ	seyyathīdaṃ	hatthārohā	dn-1:100	DN I 57	
+DN 2	2153	between editions	21	22	Se	Ke	reads	kammānaṃ phalaṃ vipāko iti	tena	te naṃ	byākareyyaṃ	9:76 … 9:77	Kh 14:144	
+DN 11	970	between editions	72	66	Ce	Ee	reads	cattāro mahābhūtā aparisesā nirujjhanti	seyyathidaṃ	seyyathīdaṃ	paṭhavīdhātu āpodhātu tejodhātu vāyodhātūti	dn-1-11:528	DN I 217	
+DN 11	970	between editions	72	66	Ce	Ee	lacks, written in part	aparisesā nirujjhanti seyyathidaṃ paṭhavīdhātu	āpodhātu tejodhātu		vāyodhātūti atha kho so	dn-1-11:528	DN I 217	
+DN 11	970	between editions	72	66	Ce	Ee	reads	vāyodhātūti atha kho so	kevaḍḍha	kevaddha	bhikkhu yena yāmā devā	dn-1-11:528	DN I 217	
+DN 11	970	between editions	72	66	Ce	Ee	reads	cattāro mahābhūtā aparisesā nirujjhanti	seyyathidaṃ	seyyathīdaṃ	paṭhavīdhātu āpodhātu tejodhātu vāyodhātūti	dn-1-11:528	DN I 217	
+DN 11	970	between editions	72	66	Ce	Ee	lacks, written in part	aparisesā nirujjhanti seyyathidaṃ paṭhavīdhātu	āpodhātu tejodhātu		vāyodhātūti evaṃ vutte kevaḍḍha	dn-1-11:528	DN I 217	
+DN 11	970	between editions	72	66	Ce	Ee	reads	tejodhātu vāyodhātūti evaṃ vutte	kevaḍḍha	kevaddha	yāmā devā taṃ bhikkhuṃ	dn-1-11:528	DN I 217	
+DN 11	970	between editions	72	66	Ce	Ee	reads	cattāro mahābhūtā aparisesā nirujjhanti	seyyathidaṃ	seyyathīdaṃ	paṭhavīdhātu āpodhātu tejodhātu vāyodhātūti	dn-1-11:528	DN I 217	
+DN 11	970	between editions	72	66	Ce	Ee	reads	aparisesā nirujjhanti seyyathidaṃ paṭhavīdhātu	āpodhātu tejodhātu vāyodhātūti	vāyodhātu	atthi kho bhikkhu	dn-1-11:528	DN I 217	
+DN 11	973	between editions	72	66	Ce	Ee	reads	cattāro mahābhūtā aparisesā nirujjhanti	seyyathidaṃ	seyyathīdaṃ	paṭhavīdhātu āpodhātu tejodhātu vāyodhātūti	dn-1-11:528 … dn-1-11:530	DN I 217 … DN I 218	
+DN 11	973	between editions	72	66	Ce	Ee	lacks, written in part	aparisesā nirujjhanti seyyathidaṃ paṭhavīdhātu	āpodhātu tejodhātu		vāyodhātūti atha kho so	dn-1-11:528 … dn-1-11:530	DN I 217 … DN I 218	
+DN 11	973	between editions	72	66	Ce	Ee	reads	vāyodhātūti atha kho so	kevaḍḍha	kevaddha	bhikkhu yena suyāmo devaputto	dn-1-11:528 … dn-1-11:530	DN I 217 … DN I 218	
+DN 11	973	between editions	72	66	Ce	Ee	reads	cattāro mahābhūtā aparisesā nirujjhanti	seyyathidaṃ	seyyathīdaṃ	paṭhavīdhātu āpodhātu tejodhātu vāyodhātūti	dn-1-11:528 … dn-1-11:530	DN I 217 … DN I 218	
+DN 11	973	between editions	72	66	Ce	Ee	lacks, written in part	aparisesā nirujjhanti seyyathidaṃ paṭhavīdhātu	āpodhātu tejodhātu		vāyodhātūti evaṃ vutte kevaḍḍha	dn-1-11:528 … dn-1-11:530	DN I 217 … DN I 218	
+DN 11	973	between editions	72	66	Ce	Ee	reads	tejodhātu vāyodhātūti evaṃ vutte	kevaḍḍha	kevaddha	suyāmo devaputto taṃ bhikkhuṃ	dn-1-11:528 … dn-1-11:530	DN I 217 … DN I 218	
+DN 11	973	between editions	72	66	Ce	Ee	reads	cattāro mahābhūtā aparisesā nirujjhanti	seyyathidaṃ	seyyathīdaṃ	paṭhavīdhātu āpodhātu tejodhātu vāyodhātūti	dn-1-11:528 … dn-1-11:530	DN I 217 … DN I 218	
+DN 11	973	between editions	72	66	Ce	Ee	reads	aparisesā nirujjhanti seyyathidaṃ paṭhavīdhātu	āpodhātu tejodhātu vāyodhātūti	vāyodhātu	atthi kho bhikkhu	dn-1-11:528 … dn-1-11:530	DN I 217 … DN I 218	
+DN 12	960	between editions	12	12	Ce	Se	reads	bandhanaṃ kareyya evaṃ sampadamidaṃ	pāpakaṃ	pāpakammaṃ	lobhadhammaṃ vadāmi	dn-1-11:548	9:290	
+DN 12	960	between editions	12	12	Ce	Ke	reads	bandhanaṃ kareyya evaṃ sampadamidaṃ	pāpakaṃ	pāpakammaṃ	lobhadhammaṃ vadāmi	dn-1-11:548	Kh 15:233	
+DN 23	3209	between editions	5	5	Ce	Se	reads	cammañca maṃsañca	nhāruñca	nahāruñca	aṭṭhiñca aṭṭhimiñjañca	dn-2-7:534	10:373	
+DN 23	3209	between editions	5	5	Ce	Ke	reads	cammañca maṃsañca	nhāruñca	nahāruñca	aṭṭhiñca aṭṭhimiñjañca	dn-2-7:534	Kh 17:342	
+DN 23	3209	between editions	5	6	Ce	Ee	reads	cammañca maṃsañca	nhāruñca	nahāruñ ca	aṭṭhiñca aṭṭhimiñjañca	dn-2-7:534	DN II 336	
+MN 9	773	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:118	s0201m:90 (M 1.0058)	4
+MN 9	885	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:118	s0201m:90 (M 1.0058)	4
+MN 9	985	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:120	s0201m:90 (M 1.0058)	4
+MN 9	1086	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:122	s0201m:90 (M 1.0058)	4
+MN 9	1189	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:122	s0201m:90 (M 1.0058)	4
+MN 9	1298	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:124	s0201m:90 (M 1.0058)	4
+MN 9	1401	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:124	s0201m:90 (M 1.0058)	4
+MN 9	1504	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:126	s0201m:90 (M 1.0058)	4
+MN 9	1623	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:128	s0201m:90 (M 1.0058)	4
+MN 9	1726	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:128	s0201m:90 (M 1.0058)	4
+MN 9	1838	with the VRI	5	14	Ce	VRI, borrowed	lacks, written in part	aññopi pariyāyo		yathā ariyasāvako sammādiṭṭhi hoti ujugatāssa diṭṭhi dhamme aveccappasādena samannāgato	āgato imaṃ saddhammanti	mn-1:130	s0201m:90 (M 1.0058)	4
+MN 10	516	between editions	28	28	Ce	Ee	reads	dantā taco maṃsaṃ nahāru	aṭṭhi aṭṭhimiñjaṃ	aṭṭhī aṭṭhimiñjā	vakkaṃ hadayaṃ yakanaṃ kilomakaṃ	mn-1:138	MN I 57	
+MN 10	633	with the VRI	40	40	Ce	VRI, borrowed	reads	paccupaṭṭhitā hoti yāvadeva ñāṇamattāya	patissatimattāya	paṭissatimattāya	anissito ca viharati na	mn-1:138	s0102m:374 (M 2.0231)	5
+MN 18	367	between editions	14	12	Ce	Se	lacks	esevanto paṭighānusayānaṃ	esevanto diṭṭhānusayānaṃ		esevanto vicikicchānusayānaṃ esevanto mānānusayānaṃ	mn-1-2:276	12:223	
+MN 18	367	between editions	14	12	Ce	Se	reads	bhavarāgānusayānaṃ esevanto avijjānusayānaṃ esevanto	daṇḍādānasatthādānakalahaviggahavivādatuvaṃtuvaṃpesuññamusāvādānaṃ	daṇḍādānasatthādānakalahaviggahavivādatuvaṃtuvapesuññamusāvādānaṃ		mn-1-2:276	12:223	
+MN 18	367	between editions	14	12	Ce	Ke	lacks	esevanto paṭighānusayānaṃ	esevanto diṭṭhānusayānaṃ		esevanto vicikicchānusayānaṃ esevanto mānānusayānaṃ	mn-1-2:276	Kh 20:412	
+MN 18	367	between editions	14	12	Ce	Ke	reads	bhavarāgānusayānaṃ esevanto avijjānusayānaṃ esevanto	daṇḍādānasatthādānakalahaviggahavivādatuvaṃtuvaṃpesuññamusāvādānaṃ	daṇḍādānasatthādānakalahaviggahavādatuvaṃtuvapesuññamusāvādānaṃ		mn-1-2:276	Kh 20:412	
+MN 22	2217	between editions	36	33	Ce	Ee	lacks, written in part	taṃ samanupassituṃ etaṃ mama	esohamasmi eso me		attāti no hetaṃ bhante	mn-1-3:344 … mn-1-3:346	MN I 138	
+MN 36	3348	between editions	50	61	Ce	Ee	lacks	anekepi saṃvaṭṭavivaṭṭakappe amutrāsiṃ evaṃnāmo		evaṅgotto	evaṃvaṇṇo evamāhāro evaṃsukhadukkhapaṭisaṃvedī evamāyupariyanto	mn-1-4:586	MN I 248	
+MN 36	3348	between editions	50	61	Ce	Ee	reads	so tato cuto amutra	upapādiṃ	uppādiṃ	tatrāpāsiṃ evaṃnāmo evaṅgotto evaṃ	mn-1-4:586	MN I 248	
+MN 36	3348	between editions	50	61	Ce	Ee	lacks	upapādiṃ tatrāpāsiṃ evaṃnāmo evaṅgotto		evaṃvaṇṇo evamāhāro	evaṃ vaṇṇo evamāhāro evaṃsukhadukkhapaṭisaṃvedī	mn-1-4:586	MN I 248	
+MN 36	3348	between editions	50	61	Ce	Ee	reads	tatrāpāsiṃ evaṃnāmo evaṅgotto evaṃ	vaṇṇo evamāhāro evaṃsukhadukkhapaṭisaṃvedī	sukhadukkhapaṭisaṃvedī	evamāyupariyanto so tato cuto	mn-1-4:586	MN I 248	
+MN 44	239	between editions	19	19	Ce	Ee	reads	attani vā vedanaṃ vedanāya	vā	yā	attānaṃ saññaṃ attato samanupassati	mn-1-5:704	MN I 300	
+MN 44	298	between editions	22	18	Ce	Ee	lacks	attato samanupassati na vedanāvantaṃ	vā		attānaṃ na attani vā	mn-1-5:704	MN I 300	
+MN 44	298	between editions	22	18	Ce	Ee	lacks	vā attānaṃ na attani	vā		vedanaṃ na vedanāya vā	mn-1-5:704	MN I 300	
+MN 44	298	between editions	22	18	Ce	Ee	lacks	vā vedanaṃ na vedanāya	vā		attānaṃ na saññaṃ attato	mn-1-5:704	MN I 300	
+MN 44	298	between editions	22	18	Ce	Ee	lacks	attato samanupassati na saññāvantaṃ	vā		attānaṃ	mn-1-5:704	MN I 300	
+MN 44	300	between editions	22	18	Ce	Ee	lacks	attato samanupassati na saññāvantaṃ	vā		attānaṃ na attani vā	mn-1-5:704	MN I 300	
+MN 44	300	between editions	22	18	Ce	Ee	lacks	vā attānaṃ na attani	vā		saññaṃ na saññāya vā	mn-1-5:704	MN I 300	
+MN 44	300	between editions	22	18	Ce	Ee	lacks	vā saññaṃ na saññāya	vā		attānaṃ na saṅkhāre attato	mn-1-5:704	MN I 300	
+MN 44	300	between editions	22	18	Ce	Ee	lacks	attato samanupassati na saṅkhāravantaṃ	vā		attānaṃ	mn-1-5:704	MN I 300	
+MN 44	302	between editions	14	11	Ce	Ee	lacks	attato samanupassati na saṅkhāravantaṃ	vā		attānaṃ na attani vā	mn-1-5:704	MN I 300	
+MN 44	302	between editions	14	11	Ce	Ee	lacks	vā attānaṃ na attani	vā		saṅkhāre na saṅkhāresu vā	mn-1-5:704	MN I 300	
+MN 44	302	between editions	14	11	Ce	Ee	lacks	vā saṅkhāre na saṅkhāresu	vā		attānaṃ	mn-1-5:704	MN I 300	
+MN 59	556	between editions	15	16	Ce	Ee	reads		upekkhakoca	upekhako ca	viharati satoca sampajāno sukhañca	mn-2:104	MN I 399	
+MN 59	556	between editions	15	16	Ce	Ee	reads	paṭisaṃvedeti yantaṃ ariyā ācikkhanti	upekkhako	upekhako	satimā sukha vihārīti taṃ	mn-2:104	MN I 399	
+MN 59	556	between editions	15	16	Ce	Ee	reads	ariyā ācikkhanti upekkhako satimā	sukha vihārīti taṃ	sukhavihārī ti		mn-2:104	MN I 399	
+MN 59	586	between editions	9	10	Ce	Ee	reads	ca pahānā pubbeva somanassadomanassānaṃ	atthaṅgamā	atthagamā	adukkhaṃ asukhaṃ upekkhāsatipārisuddhiṃ	mn-2:104	MN I 399	
+MN 59	586	between editions	9	10	Ce	Ee	reads	somanassadomanassānaṃ atthaṅgamā adukkhaṃ asukhaṃ	upekkhāsatipārisuddhiṃ	upekhāsatipārisuddhiṃ		mn-2:104	MN I 399	
+MN 64	876	between editions	62	62	Se	Ke	reads	etaṃ paṇītaṃ yadidaṃ sabbasaṅkhārasamatho	sabbūpadhipaṭinissaggo	sabbūpadhippaṭinissaggo	taṇhakkhayo virāgo nirodho nibbānanti	13:160 … 13:161	Kh 23:272	
+MN 85	321	between editions	22	22	Ce	Se	reads	abhirūhatu sugato dussāni yaṃ	mamaṃ	mama	assa dīgharattaṃ hitāya sukhāyāti	mn-2-4:482	13:442	
+MN 85	321	between editions	22	22	Ce	Se	reads	assa dīgharattaṃ hitāya sukhāyāti	dutiyampi kho	evaṃ vutte	bhagavā tuṇhī ahosi	mn-2-4:482	13:442	
+MN 85	321	between editions	22	22	Ce	Ke	reads	abhirūhatu sugato dussāni yaṃ	mamaṃ	mama	assa dīgharattaṃ hitāya sukhāyāti	mn-2-4:482	Kh 24:357 … Kh 24:358	
+MN 85	321	between editions	22	22	Ce	Ke	reads	assa dīgharattaṃ hitāya sukhāyāti	dutiyampi kho	evaṃ vutte	bhagavā tuṇhī ahosi	mn-2-4:482	Kh 24:357	
+MN 85	619	between editions	7	7	Se	Ke	reads	mayhaṃpatthi	viriyaṃ	vīriyaṃ	na kho āḷārasseva kālāmassa	13:444	Kh 24:361	
+MN 137	416	between editions	25	25	Ce	Ke	reads	iṭṭhānaṃ kantānaṃ manāpānaṃ manoramānaṃ	lokāmisapaṭisaṃyuttānaṃ	lokāmisappaṭisaṃyuttānaṃ	appaṭilābhaṃ vā appaṭilābhato samanupassato	mn-3-4:462	Kh 28:102 … Kh 28:103	
+SN 22.112	24	between editions	4	4	Ce	Se	reads	tālāvatthukataṃ	anabhāvakataṃ	anabhāvaṅkataṃ	āyatiṃ anuppādadhammaṃ	sn-3-1-3:280	17:197	
+SN 22.112	24	between editions	4	4	Ce	Ke	reads	tālāvatthukataṃ	anabhāvakataṃ	anabhāvaṅkataṃ	āyatiṃ anuppādadhammaṃ	sn-3-1-3:280	Kh 34:11	
+SN 22.155	54	with the VRI	11	11	Ce	VRI, borrowed	reads	bhante yaṃ panāniccaṃ dukkhaṃ	viparināmadhammaṃ	vipariṇāmadhammaṃ		sn-3-1-3:332	s0303m:150 (M 2.0148)	9
+SN 22.155	75	with the VRI	11	11	Ce	VRI, borrowed	reads	bhante yaṃ panāniccaṃ dukkhaṃ	viparināmadhammaṃ	vipariṇāmadhammaṃ		sn-3-1-3:332	s0303m:150 (M 2.0148)	9
+AN 4.185	202	between editions	32	20	Ce	Ee	lacks, written in part	tena na samaṇoti maññati	na brāhmaṇoti maññati na seyyohamasmīti maññati na sadisohamasmīti maññati na hīnohamasmīti maññati		api ca yadeva tattha	an-4-4:344	AN II 177	
+AN 5.253	19	with the VRI	2	6	Ce	VRI, borrowed	lacks, at the edge	samannāgato hoti		asekhena paññākkhandhena samannāgato hoti		an-5-5:444	s0403m1:108 (M 2.0118)	3
+AN 5.253	21	with the VRI	2	4	Ce	VRI, borrowed	lacks, at the edge	samannāgato hoti		asekhena vimuttikkhandhena		an-5-5:444	s0403m1:108 (M 2.0118)	3
+AN 6.2	147	between editions	52	48	Ce	Se	reads	vīsampi jātiyo tiṃsampi jātiyo	cattālīsampi	cattāḷīsampi	jātiyo paññāsampi jātiyo jāti	an-6:4	22:312 … 22:313	
+AN 6.2	147	between editions	52	48	Ce	Se	reads	evannāmo evaṅgotto evaṃvaṇṇo evamāhāro	evaṃ sukhadukkhapaṭisaṃvedī	evaṃsukhadukkhappaṭisaṃvedī	evamāyupariyanto so tato cuto	an-6:4	22:312 … 22:313	
+AN 6.2	147	between editions	52	48	Ce	Se	reads	so tato cuto amutra	upapādiṃ tatrāpāsiṃ	udapādiṃ tatrapāsiṃ	evaṃnāmo evaṅgotto evaṃvaṇṇo evamāhāro	an-6:4	22:312 … 22:313	
+AN 6.2	147	between editions	52	48	Ce	Se	reads	evaṃnāmo evaṅgotto evaṃvaṇṇo evamāhāro	evaṃ sukhadukkhapaṭisaṃvedī	evaṃsukhadukkhappaṭisaṃvedī	evamāyupariyanto so tato cuto	an-6:4	22:312 … 22:313	
+AN 6.2	147	between editions	52	49	Ce	Ke	reads	vīsampi jātiyo tiṃsampi jātiyo	cattālīsampi	cattāḷīsampi	jātiyo paññāsampi jātiyo jāti	an-6:4	Kh 46:4	
+AN 6.2	147	between editions	52	49	Ce	Ke	reads	evannāmo evaṅgotto evaṃvaṇṇo evamāhāro	evaṃ sukhadukkhapaṭisaṃvedī	evaṃsukhadukkhappaṭisaṃvedī	evamāyupariyanto so tato cuto	an-6:4	Kh 46:4	
+AN 6.2	147	between editions	52	49	Ce	Ke	reads	so tato cuto amutra	upapādiṃ	udapādiṃ	tatrāpāsiṃ evaṃnāmo evaṅgotto evaṃvaṇṇo	an-6:4	Kh 46:4	
+AN 6.2	147	between editions	52	49	Ce	Ke	reads	evaṃnāmo evaṅgotto evaṃvaṇṇo evamāhāro	evaṃ sukhadukkhapaṭisaṃvedī	evaṃsukhadukkhappaṭisaṃvedī	evamāyupariyanto so tato cuto	an-6:4	Kh 46:4	
+AN 6.60	333	with the VRI	3	7	Ce	VRI, borrowed	lacks, written in part	vivicca akusalehi dhammehi		savitakkaṃ savicāraṃ vivekajaṃ pītisukhaṃ		an-6-2:180	s0402m3:123 (M 1.0441)	1
+AN 8.29	93	with the VRI	6	6	Ce	VRI, borrowed	reads	ayaṃ bhikkhave	tatiyo	paṭhamo	akkhaṇo asamayo brahmacariyavāsāya	an-8:130	s0404m1:29 (M 3.0059)	1
+AN 8.29	103	with the VRI	6	6	Ce	VRI, borrowed	reads	ayaṃ bhikkhave	catuttho	paṭhamo	akkhaṇo asamayo brahmacariyavāsāya	an-8:130	s0404m1:29 (M 3.0059)	1
+AN 8.29	124	with the VRI	2	1	Ce	VRI, borrowed	lacks, at the edge	ayaṃ	bhikkhave			an-8:130	s0103m:342 (M 3.0219)	2
+AN 10.92	166	between editions	10	9	Ce	Se	reads	vijjācaraṇasampanno sugato lokavidū anuttaro	purisadammasārathī	purisadammasārathi	satthā devamanussānaṃ	an-10-2:328	24:196	
+AN 10.92	166	between editions	10	9	Ce	Ke	reads	vijjācaraṇasampanno sugato lokavidū anuttaro	purisadammasārathī	purisadammasārathi	satthā devamanussānaṃ	an-10-2:328	Kh 50:399	
+AN 10.92	166	between editions	10	9	Ce	Ee	reads	vijjācaraṇasampanno sugato lokavidū anuttaro	purisadammasārathī	purisadammasārathi	satthā devamanussānaṃ	an-10-2:328	AN V 183	
+Vv 72	44	between editions	5	2	Ce	Se	lacks, written in part	moggallānena pucchito	pañhaṃ puṭṭho viyākāsi			kn-vv:174	26:123	
+Vv 72	44	between editions	5	2	Ce	Ke	lacks, written in part	moggallānena pucchito	pañhaṃ puṭṭho viyākāsi			kn-vv:174	Kh 55:152	
+Vv 74	31	between editions	5	2	Ce	Se	lacks, written in part	moggallānena pucchito	pañhaṃ puṭṭho viyākāsi			kn-vv:178	26:125	
+Dhs I.2	3437	with the VRI	5	15	Ce	VRI, borrowed	lacks, written in part	tasmiṃ samaye cetasikaṃ sātaṃ		cetasikaṃ sukhaṃ cetosamphassajaṃ sātaṃ sukhaṃ vedayitaṃ cetosamphassajā sātā sukhā vedanā		ap-dhs:62	abh01m:60	1
+Vibh I.8	737	between editions	15	15	Se	Ke	reads	asithilaparakkamatā anikkhittacchandatā anikkhittadhuratā dhurasampaggāho	viriyaṃ viriyindriyaṃ viriyabalaṃ	vīriyaṃ vīriyindriyaṃ vīriyabalaṃ		35:285	Kh 81:176	
+Vibh I.8	737	between editions	15	15	Se	Ee	reads	parakkamo uyyāmo vāyāmo ussāho	ussoḷhī	ussoḷhi	thāmo ṭhiti asithilaparakkamatā anikkhittacchandatā	35:285	Vibh 211	
+Vibh I.8	737	between editions	15	15	Se	Ee	reads	vāyāmo ussāho ussoḷhī thāmo	ṭhiti	dhiti	asithilaparakkamatā anikkhittacchandatā anikkhittadhuratā dhurasampaggāho	35:285	Vibh 211	
+Vibh I.8	737	between editions	15	15	Se	Ee	reads	ussoḷhī thāmo ṭhiti asithilaparakkamatā	anikkhittacchandatā	anikkhittachandatā	anikkhittadhuratā dhurasampaggāho viriyaṃ viriyindriyaṃ	35:285	Vibh 211	
+Vibh I.8	1232	between editions	8	8	Se	Ke	reads	chandaṃ janeti vāyamati	viriyaṃ	vīriyaṃ	ārabhati cittaṃ paggaṇhāti padahati	35:289	Kh 81:183	
+Vibh I.8	1236	between editions	8	8	Se	Ke	reads	chandaṃ janeti vāyamati	viriyaṃ	vīriyaṃ	ārabhati cittaṃ paggaṇhāti padahati	35:289	Kh 81:183	
+Vibh I.12	1860	between editions	5	5	Ce	Se	reads		yaṃ	yā	cittassa akalyatā thīyitattaṃ cittassa	ap-vbh-10:50	35:343	
+Vibh I.12	1860	between editions	5	5	Ce	Ke	reads		yaṃ	yā	cittassa akalyatā thīyitattaṃ cittassa	ap-vbh-10:50	Kh 81:269	
+Vibh I.12	1860	between editions	5	5	Ce	Ee	reads		yaṃ	yā	cittassa akalyatā thīyitattaṃ cittassa	ap-vbh-10:50	Vibh 254	
+Vibh I.12	1872	between editions	4	5	Ce	Se	lacks, written in part	yaṃ cittaṃ mano		mānasaṃ	tajjāmanoviññāṇadhātu	ap-vbh-10:50	35:343	
+Vibh I.12	1872	between editions	4	5	Ce	Ke	lacks, written in part	yaṃ cittaṃ mano		mānasaṃ	tajjāmanoviññāṇadhātu	ap-vbh-10:50	Kh 81:270	
+Vibh I.12	1872	between editions	4	5	Ce	Ee	lacks, written in part	yaṃ cittaṃ mano		mānasaṃ	tajjāmanoviññāṇadhātu	ap-vbh-10:50	Vibh 254	
+Vibh I.12	3073	between editions	2	2	Se	Ee	reads	iriyati	viharati	viharatīti		35:353	Vibh 261	
+Vibh I.16	2414	between editions	2	2	Ce	Ee	reads		aniccāti	aniccanti	vā	ap-vbh-14:162	Vibh 324	
+Kv I.53	448	between editions	7	7	Ce	Ee	reads	nīlaṃ pītakaṃ lohitakaṃ	odātakaṃ	odātaṃ	cakkhuviññeyyaṃ cakkhusmiṃ paṭihaññati	ap-kvu-5:272	Kv 332	

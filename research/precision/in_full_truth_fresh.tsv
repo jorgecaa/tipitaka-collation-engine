@@ -1,0 +1,374 @@
+set	unit	seed	position	said	written	true	why	words said	words written	alone	formula	routes	start of the passage
+fresh	AN 1.563-599	11	40	partial	head	yes		1	1	yes	no	start resume	satisampajaññāya
+fresh	AN 1.563-599	11	84	true	whole	yes		7	7	yes	yes	start resume	bahulīkate kāyopi passambhati cittampi passambhati vitakkavicārāpi vūpasammanti
+fresh	AN 1.61-70	11	54	true	whole	yes		5	5	yes	yes	start order resume	ceva akusalā dhammā uppajjanti uppannā
+fresh	AN 1.61-70	11	106	true	whole	yes		8	8	yes	yes	start order resume	parihāyanti yathayidaṃ bhikkhave asantuṭṭhitā asantuṭṭhassa bhikkhave anuppannā ceva
+fresh	AN 10.20	11	73	partial	inside	yes		5	5	no	no	start order resume	bhikkhu chaḷaṅgasamannāgato hoti idha bhikkhu
+fresh	AN 10.218	11	104	true	head	no	the passage begins otherwise	2	15	yes	yes	start resume	bhikkhave sattā
+fresh	AN 11.16	11	421	true	whole	yes		19	19	yes	no	start resume	tadaniccaṃ nirodhadhammanti pajānāti so tattha ṭhito āsavānaṃ khayaṃ
+fresh	AN 11.19	11	47	true	whole	yes		33	33	yes	no	start resume	pariyesitaṃ anuvicaritaṃ manasā tatrāpi na saññī assa saññī
+fresh	AN 11.8	11	49	partial	head	yes		2	2	yes	no	start resume	gandhaṃ manasi
+fresh	AN 11.8	11	298	partial	head	yes		2	2	yes	no	start resume	manasā tampi
+fresh	AN 2.11-20	11	148	true	whole	yes		6	6	yes	no	start order resume	vacīduccaritaṃ pahāya vacīsucaritaṃ bhāveti manoduccaritaṃ pahāya
+fresh	AN 2.11-20	11	562	true	whole	yes		172	173	yes	no	start resume	passeyyaṃ akusalaṃ āpajjamānaṃ kiñcideva desaṃ kāyena yasmā ca
+fresh	AN 2.11-20	11	708	true	whole	yes		5	5	yes	no	start order resume	duggatiṃ vinipātaṃ nirayaṃ upapajjantīti ko
+fresh	AN 2.11-20	11	797	partial	inside	yes		3	3	yes	no	start order resume	akataṃ hoti kataṃ
+fresh	AN 3.129	11	51	partial	head	yes		13	13	yes	yes	start order resume	nānvāssavissantīti netaṃ ṭhanaṃ vijjatīti atha kho so bhikkhu
+fresh	AN 3.141	11	131	true	whole	yes		18	74	yes	yes	start order resume	abhidhamme kho pana abhivinaye pañhaṃ puṭṭho saṃsādeti no
+fresh	AN 3.30	11	64	true	whole	yes		20	20	yes	yes	start order resume	ādiṃ manasi karoti na majjhaṃ manasi karoti na
+fresh	AN 3.59	11	407	true	whole	yes		5	5	yes	yes	start order resume	viharato so evaṃ samāhite citte
+fresh	AN 4.127	11	119	true	whole	yes		52	121	no	yes	start resume	devānaṃ devānubhāvaṃ yepi tattha sattā upapannā tepi tenobhāsena
+fresh	AN 4.193	11	160	true	whole	yes		8	8	yes	no	start order resume	bhaṇati parampi tathattāya samādapeti yaṃsa hoti dīgharattaṃ ahitāya
+fresh	AN 4.193	11	256	true	whole	yes		25	25	no	yes	start order resume	taṃ te avocumhā etha tumhe bhaddiya mā anussavena
+fresh	AN 4.193	11	273	partial	head	yes		208	208	yes	yes	start order resume	ime dhammā samattā samādinnā ahitāya dukkhāya saṃvattantīti atha
+fresh	AN 5.162	11	188	true	whole	yes		60	60	yes	no	start resume	āgaccheyya ghammābhitatto ghammapareto kilanto tasito pipāsito so taṃ
+fresh	AN 5.167	11	123	true	whole	yes		11	11	yes	yes	start order resume	adhammacuditassa āvuso bhikkhuno imehi pañcahākārehi avippaṭisāro upadahātabbo adhammacodakassa
+fresh	AN 5.26	11	69	true	whole	yes		5	5	yes	yes	start order resume	passaddhakāyo sukhaṃ vedeti sukhino cittaṃ
+fresh	AN 5.88	11	19	partial	head	yes		33	33	yes	no	start order resume	thero hotī rattaññū cirapabbajito ñāto hoti yasassī sagahaṭṭhapabbajitānaṃ
+fresh	AN 5.88	11	49	true	whole	yes		5	5	yes	yes	start order resume	bahujanaparivāro lābhī hoti cīvarapiṇḍapātasenāsanagilānappaccayabhesajjaparikkhārānaṃ bahussuto
+fresh	AN 7.35	11	123	true	whole	yes		4	19	yes	no	start order resume	ahaṃ bhante bhagavatā saṅkhittena
+fresh	AN 8.49	11	199	true	whole	yes		6	6	yes	yes	start order resume	hoṭi katamehi catūhi idha visākhe mātugāmo
+fresh	AN 8.51	11	22	partial	head	yes		1	1	yes	no	start order resume	mahāpajāpaṭī
+fresh	AN 8.51	11	742	partial	inside	yes		5	5	yes	no	start order resume	suppadhaṃsiyāni honti corehi kumbhatthenakehi kho
+fresh	AN 8.72	11	56	partial	head	yes		4	4	no	no	start order resume	no ca parisāvacaro parisāvacaro
+fresh	AN 8.72	11	121	true	head	no	whole and part confused	11	58	yes	yes	start resume	ca dhammakathiko ca parisāvacaro ca visārado ca parisāya
+fresh	AN 8.76	11	313	partial	head	yes		7	7	yes	no	start resume	kulaputto pāṇātipātā paṭivirato hoti surāmerayamajjapamādaṭṭhānā paṭīvirato hoti
+fresh	DN 3	11	599	true	whole	no	the passage begins otherwise	16	6	yes	no	start resume	gotama nisinnena brāhmaṇo brāhmaṇena saddhiṃ sallapitumarahati sayāno vā
+fresh	DN 3	11	1059	true	whole	yes		15	15	yes	no	start order resume	ahosi sā kaṇhaṃ nama janesi jāto kaṇho pabyāhāsi
+fresh	DN 3	11	1408	true	whole	yes		691	692	yes	yes	start order resume	yāvatatiyakaṃ sahadhammikaṃ pañhaṃ puṭṭho na byākaroti etthevassa sattadhā
+fresh	DN 3	11	3193	true	whole	yes		5	5	yes	yes	start order resume	atha kho brāhmaṇo pokkharasāti bhagavantaṃ
+fresh	DN 6	11	850	true	whole	yes		6	6	yes	no	start order resume	mahāli bhikkhuno puratthimāya disāya ubhayaṃsabhāvito samādhi
+fresh	Ja 447	11	25	true	whole	yes		5	5	no	no	start order resume	bhaṇāma pāpāni kammāni parivajjayāma anariyaṃ
+fresh	Kv I.42	11	26	true	whole	yes		10	22	no	no	start resume	niyāmagamanāya atthi ñāṇanti āmantā niyatassa niyāmagamanāya atthi ñāṇanti
+fresh	Kv I.81	11	175	partial	head	yes		5	5	yes	no	start order resume	mā jīriṃsūti byādhidhammā sattā mā
+fresh	Kv I.81	11	281	true	whole	yes		17	17	yes	yes	start resume	koci pāṭibhogo samaṇo vā brāhmaṇo vā devo vā
+fresh	MN 112	11	367	partial	inside	yes		4	4	yes	yes	start order resume	adhiṭṭhānābhinivesānusayā tesaṃ virāgā nirodhā
+fresh	MN 112	11	906	true	whole	yes		4	4	yes	yes	start order resume	kho ahaṃ ābuso santuṭṭho
+fresh	MN 125	11	140	partial	head	yes		4	4	yes	yes	start order resume	iccetaṃ kusalaṃ no ce
+fresh	MN 125	11	158	true	whole	yes		27	27	yes	no	start order resume	sace ahaṃ bhoto aggivessanassa bhāsitassa atthaṃ ājānissāmi iccetaṃ
+fresh	MN 125	11	1094	true	whole	yes		13	13	yes	no	start order resume	hoti etthagedhā hi aggivessana devamanussā yadidaṃ pañca kāmaguṇā
+fresh	MN 130	11	34	partial	head	yes		4	4	yes	no	start order resume	ṭhito passeyya manusse gehaṃ
+fresh	MN 130	11	333	true	whole	yes		22	22	yes	no	start order resume	devadūtaṃ samanuyuñjati samanugāhati samanubhāsati ambho purisa na tvaṃ
+fresh	MN 130	11	471	true	whole	yes		5	5	yes	yes	start order resume	devadūtaṃ pātubhūtanti so evamāha nāddasaṃ
+fresh	MN 130	11	1184	true	whole	yes		8	8	no	yes	start order resume	javena dhāvato chavimpi ḍayhati cammampī ḍayhati maṃsampi ḍayhati
+fresh	MN 130	11	1566	partial	head	yes		5	5	yes	no	start order resume	mukhe pakkhipanti ādittaṃ sampajjaliṭaṃ sajotibhūtaṃ
+fresh	MN 135	11	1077	true	whole	yes		4	4	no	yes	start order resume	hitāya sukhāya hotīti idha
+fresh	MN 16	11	42	true	head	no	whole and part confused	14	17	yes	yes	start order resume	netaṃ ṭhānaṃ vijjati katamāssa pañca cetokhilā appahīnā honti
+fresh	MN 16	11	97	true	whole	yes		4	4	yes	yes	start order resume	caparaṃ bhikkhave bhikkhu sikkhāya
+fresh	MN 74	11	338	partial	head	yes		9	9	yes	no	start resume	tatraggivessana ye te samaṇabrāhmaṇā evaṃvādino evaṃdiṭṭhino sabbaṃ me
+fresh	MN 74	11	647	partial	inside	yes		5	5	yes	yes	start order resume	aniccā khayadhammā vayadhammā virāgadhammā nirodhadhammā
+fresh	Mil 6.1.4	11	104	true	whole	yes		14	14	yes	no	start order resume	ṭena dubbalyena nāsakkhi sabbaññutaṃ pāpuṇituṃ so mattamattaṃ kabaḷīkārāhāraṃ
+fresh	Mil 7.1	11	237	true	whole	yes		5	5	no	no	start order resume	aṅgāṇi gahetabbāni rukkhassa ṭīṇi aṅgāni
+fresh	Nidd I 6	11	302	true	whole	yes		611	693	yes	yes	start resume	devānaṃ jīvitaṃ upādāya manussānaṃ appakaṃ jīvitaṃ parittaṃ jīvitaṃ
+fresh	Nidd I 6	11	558	true	whole	yes		5	5	yes	no	start order resume	passati hatthiṃ passati assaṃ passati
+fresh	Nidd I 6	11	1090	true	whole	yes		23	41	yes	no	start resume	dassaye patilīnacarassa bhikkhunoti patilīnacarā vuccanti satta sekkhā arahā
+fresh	Nidd I 6	11	1393	true	whole	yes		5	5	yes	no	start order resume	bhavane na dāssaye tenāha bhagavā
+fresh	Nidd I 6	11	1884	partial	head	yes		1	1	yes	yes	start order resume	vuccati
+fresh	Ps 1.10	11	10	partial	head	yes		8	8	no	no	start order resume	paṭiggahamaṇḍo brahmacariyamaṇḍo katamo desanāmaṇḍo catunnaṃ ariyasaccānaṃ ācikkhanā desanā
+fresh	Ps 1.10	11	117	true	whole	yes		315	326	no	yes	start resume	avijjā kasaṭo avijjaṃ kasaṭaṃ chaḍḍetvā paññābalassa avijjāya akampiyamaṇḍaṃ
+fresh	Ps 2.1	11	1257	true	whole	yes		5	5	no	no	start order resume	hoti nirodhagocaro avijjaṃ pajahato anupassanaṭṭhena
+fresh	Ps 2.1	11	1284	true	whole	yes		19	23	no	yes	start resume	kathaṃ maggo sañjāyati evaṃ maggo sañjāyati evaṃ saññojanāni
+fresh	Ps 2.1	11	1315	true	whole	no	the passage begins otherwise	1	5	no	yes	start order resume	tena
+fresh	SN 11.22	11	103	true	whole	yes		6	6	no	no	start order resume	nisīditvā deve tāvatiṃse anunayamāno tāyaṃ velāyaṃ
+fresh	SN 12.10	11	77	true	whole	yes		17	17	no	yes	start order resume	vedanā phasso saḷāyaṭanaṃ nāmarupaṃ viññāṇaṃ saṅkhārā honti kiṃpaccayā
+fresh	SN 12.68	11	275	true	whole	yes		6	6	no	no	start order resume	etaṃ pañhaṃ pucchāmahaṃ āyasmantaṃ nāradaṃ etaṃ
+fresh	SN 22.35	11	150	true	whole	yes		4	4	yes	yes	start order resume	anuseti tena saṅkhaṃ gacchati
+fresh	SN 22.99	11	36	true	whole	yes		13	13	yes	yes	start order resume	so bhikkhave samayo yaṃ sineru pabbaṭarājā ḍayhati vinassati
+fresh	SN 24.5	11	141	true	whole	yes		5	5	yes	no	start order resume	sati saññāya sati saṅkhāresu sati
+fresh	SN 24.5	11	202	true	whole	yes		22	22	no	no	start order resume	vati aniccaṃ bhante api nu taṃ anupādāya evaṃ
+fresh	SN 3.25	11	367	true	whole	yes		5	5	yes	no	start order resume	sagge pamodatīti tatiyo vaggo tassuddānaṃ
+fresh	SN 41.9	11	68	partial	inside	yes		19	19	no	yes	start order resume	koci uttarimanussadhammā alamariyañāṇadassanaviseso adhigato phāsuvihāroti imehi kho me
+fresh	SN 41.9	11	222	true	whole	yes		21	21	yes	yes	start order resume	bho abbhutaṃ vata bho dhammassa svākkhātatā yatra hi
+fresh	SN 47.3	11	100	true	whole	yes		11	11	yes	no	start order resume	bhavissati diṭṭhi ca ujuka tato tvaṃ bhikkhu sīlaṃ
+fresh	SN 47.3	11	201	partial	inside	yes		21	21	yes	no	start order resume	ime cattāro satipaṭṭhāne evaṃ tividhena bhāvessasi tato tuyhaṃ
+fresh	SN 51.11	11	517	partial	head	yes		6	6	yes	yes	start order resume	cakkhunā visuddhena atikkantamānusakena satte passati cavamāne
+fresh	SN 56.40	11	19	true	whole	yes		19	19	no	no	start resume	samaṇo va brāhmaṇo vā vādatthiko vādagavesī vādamassa āropessāmīti
+fresh	SN 56.40	11	140	true	whole	yes		9	9	yes	yes	start resume	vijjati pacchimāya cepi disāya uttarāya cepi disāya dakkhiṇāya
+fresh	Tha-ap 25	11	32	partial	head	yes		11	11	yes	yes	start order resume	buddho loke samuppanno dippati dāni sāsanaṃ sakkā uddharituṃ
+fresh	Tha-ap 3	11	388	true	whole	yes		5	5	yes	yes	start order	mama sissā durāsadā pallaṅkena nisajjāya
+fresh	Tha-ap 3	11	772	partial	head	yes		2	2	yes	yes	start order resume	tava sabbaññu
+fresh	Tha-ap 3	11	1327	partial	inside	yes		2	2	no	no	start order resume	kathessati piṇḍapātaṃ
+fresh	Tha-ap 3	11	1550	partial	head	yes		1	1	yes	no	start order resume	te
+fresh	Tha-ap 3	11	1622	true	whole	yes		5	5	yes	yes	start order resume	tevijjā chaḷabhiññā ca iddhiyā pāramiṃ
+fresh	Tha-ap 399	11	171	partial	head	yes		31	31	no	no	start order resume	vimatiṃ dveḷhakaṃ vāpi sañchindasi mahāmune paṭipādesi me maggaṃ
+fresh	Ud 6.5	11	206	true	whole	yes		17	17	no	yes	start order resume	vitudantā viharanti ediso dhammo nediso dhammo nediso dhammo
+fresh	Vin I.2	11	223	true	head	no	whole and part confused	21	141	no	no	start resume	anagāriyaṃ pabbajjāyāti evaṃ vutte sudinnassa kalandaputtassa mātāpitaro sudinnaṃ
+fresh	Vin I.2	11	449	partial	head	yes		19	19	yes	no	start order resume	sudinnaṃ kalandaputtaṃ etadavocuṃ tvaṃ khosi samma sudinna mātāpitūnaṃ
+fresh	Vin I.2	11	1862	true	whole	yes		11	11	no	yes	start order resume	anupādānāya dhāmmo desito no saupādānāya tattha nāma tvaṃ
+fresh	Vin II.46	11	155	true	whole	yes		61	61	yes	yes	resume	pīṭhassa vā pavisantassa vā nikkhamantassa vā upacāre seyyaṃ
+fresh	Vin II.50	11	177	partial	inside	yes		4	4	no	no	start order resume	dasamaṃ bhūtagāmavaggo dutiyo bhūtaṃ
+fresh	Vin II.69	11	16	true	whole	yes		15	15	no	yes	start order resume	paṇītabhojanāni attano atthāya viññāpetvā bhuñjanti manussā ujjhāyanti khīyyanti
+fresh	Vin II.69	11	111	true	whole	no	the passage begins otherwise	55	157	no	no	start resume	yāni kho pana tāni paṇītabhojanānīti sappi nāma gosappi
+fresh	Vin III.24	11	128	partial	head	yes		8	8	yes	yes	start resume	aññadatthikena parikkhārena aññuddisikena puggalikena saññācikena aññaṃ cetāpeyya nissaggiyaṃ
+fresh	Vin III.59	11	176	true	whole	yes		4	4	yes	yes	start resume	uddisāpeti vā sajjhāyaṃ vā
+fresh	Vin IV.138	11	371	partial	inside	yes		3	3	yes	no	start order resume	ekavācikaṃ samānavassikaṃ idha
+fresh	Vin IV.58	11	165	true	whole	yes		11	11	no	no	start resume	bhikkhave andho pabbājetabbo na bhikkhave mūgo pavbājetabbo na
+fresh	Vin VI.32	11	29	true	whole	yes		12	12	yes	yes	start order resume	kho bhikkhave tīhaṅgehi samannāgatassa bhikkhuno ākaṅkhamāno saṅgho āpaṭtiyā
+fresh	Vin VI.32	11	106	true	whole	yes		5	5	yes	no	start order resume	bhassakārako saṅghe adhikaraṇakārako eko bālo
+fresh	Vin VI.34	11	62	true	whole	yes		6	6	no	yes	start order resume	bhikkhave pañcahaṅgehi samannāgatassa bhikkhuno āpattiyā adassane
+fresh	Vin VI.79	11	178	true	whole	yes		6	6	no	no	start resume	yāciṃ tassa me saṅgho tassā āpattiyā
+fresh	Vin VI.79	11	421	partial	inside	yes		2	2	yes	yes	start order resume	māsā saṅghādisesā
+fresh	Vin VI.79	11	1421	true	whole	yes		5	5	yes	no	start order resume	tena bhikkhave bhikkhunā purimaṃ upādāya
+fresh	Vin VI.79	11	1626	true	whole	yes		5	5	yes	no	start resume	dbemāsappaṭicchannānaṃ yaṃ māsaṃ jāniṃ taṃ
+fresh	Vin VI.79	11	2273	true	whole	yes		6	6	no	no	start order resume	māsassa parivāsadānaṃ adhammattā na ruhati ekassa
+fresh	Vin VI.95	11	86	partial	head	yes		4	4	yes	no	start order resume	hoti paṭiññātakaraṇaṃ bhikkhu pārājikaṃ
+fresh	Vin VI.95	11	145	partial	inside	yes		4	4	no	no	start order resume	taṃ saṅgho dubbhāsitena adhammīkaṃ
+fresh	Vin VII.49	11	221	true	whole	yes		17	17	yes	no	start order resume	ācamanasarāvakepi udakaṃ sesessantīti atha kho te bhikkhū bhagavato
+fresh	Vin VIII.38	11	1605	true	whole	yes		8	8	no	yes	start order resume	samuṭṭhāti catunnaṃ adhikaraṇānaṃ katamaṃ adhikaraṇaṃ sattannaṃ samathānaṃ katihi
+fresh	AN 1.563-599	12	14	partial	inside	yes		3	3	no	no	start order resume	yassa kassaci bhāvitā
+fresh	AN 1.61-70	12	245	true	head	no	the passage begins otherwise	1	20	yes	no	start resume	ceva
+fresh	AN 10.114	12	126	partial	inside	yes		119	119	yes	yes	start resume	aneke kusalā dhammā bhāvanāpāripūriṃ gacchanti ayaṃ attho micchāājīvo
+fresh	AN 10.20	12	35	true	whole	yes		6	6	yes	no	start order resume	caturāpasseno paṇunnapaccekasacco samavayasaṭṭhesano anāvilasaṅkappo passaddhakāyasaṅkhāro suvimuttacitto
+fresh	AN 11.16	12	224	true	whole	yes		5	5	yes	yes	start order resume	orambhāgiyānaṃ saṃyojanānaṃ parikkhayā opapātiko hoti
+fresh	AN 11.16	12	614	partial	head	yes		3	3	yes	no	start order resume	samatikkamma anantaṃ viññāṇanti
+fresh	AN 11.19	12	32	partial	inside	yes		4	4	yes	no	start order resume	ākiñcaññāyatanasaññī assa na nevasaññānāsaññāyatanasaññī
+fresh	AN 11.8	12	192	true	whole	yes		8	8	yes	no	start resume	viññāṇañcāyatanaṃ manasi kāreyya na ākiñcaññāyatanaṃ manasi kareyya na
+fresh	AN 11.8	12	251	partial	inside	yes		2	2	yes	yes	start resume	ca bhikkhu
+fresh	AN 2.11-20	12	282	partial	head	yes		2	2	no	yes	start order resume	vāḷattāya saṃvattissati
+fresh	AN 2.11-20	12	806	true	whole	no	the passage begins otherwise	13	28	no	yes	start order resume	na kho ahaṃ imassa bhoto gotamassa saṅkhittena bhāsitassa
+fresh	AN 2.11-20	12	1133	partial	head	yes		2	2	yes	yes	start order resume	saṃvaṭteyya nāhaṃ
+fresh	AN 3.129	12	146	partial	head	yes		6	6	yes	no	start order resume	vitakkā makkhikā taṃ vata bhikkhu kaṭuviyakataṃ
+fresh	AN 3.141	12	74	true	whole	yes		21	21	yes	no	start order resume	bhikkhave ekācco purisakhaḷuṅko javasampanno hoti na vaṇṇasampanno na
+fresh	AN 3.141	12	250	true	whole	yes		5	5	yes	yes	start order resume	cā hoti vaṇṇasampanno ca ārohapariṇāhasampanno
+fresh	AN 3.30	12	331	partial	inside	yes		4	4	no	no	start resume	manasi karoti manasi karoti
+fresh	AN 3.59	12	290	true	whole	yes		55	55	yes	yes	start order resume	pariyodate anaṅgaṇe vigatūpakkilese mudubhūte kammaniye ṭhite āneñjappatte sattānaṃ
+fresh	AN 4.127	12	90	partial	inside	yes		12	12	yes	no	start order resume	sadebake loke samārake sabrahmake sassamaṇabrāhmaṇiyā pajāya sadevamanussāya appamāṇo
+fresh	AN 4.193	12	182	partial	inside	yes		3	3	yes	no	start order resume	uppajjamāno vā ahitāya
+fresh	AN 4.94	12	20	partial	inside	yes		12	12	no	no	start order resume	idha pana bhikkhave ekacco puggalo lābhī adhipaññādhammavipassanāya na
+fresh	AN 4.94	12	283	true	whole	yes		14	14	yes	no	start resume	bhikkhave puggalena tesu ceva kusalesu dhammesu patīṭṭhāya uttari
+fresh	AN 5.162	12	287	partial	head	yes		3	3	yes	no	start resume	yaṃnūnāhaṃ catukkuṇḍiko nipatitvā
+fresh	AN 5.167	12	537	partial	head	yes		4	4	yes	yes	start order resume	bhojane mattaññuno jāgariyaṃ anuyuttā
+fresh	AN 5.88	12	92	true	whole	yes		6	6	no	yes	start resume	imehi kho bhikkhave pañcahi dhammehi samannāgato
+fresh	AN 7.35	12	111	true	whole	yes		4	4	yes	yes	start order resume	te ca kalyāṇamittatāya samādapeti
+fresh	AN 7.35	12	152	true	whole	yes		8	8	yes	no	start order resume	satthugāravo hoti satthugāravatāya ca vaṇṇavādī ye caññe bhikkhū
+fresh	AN 8.49	12	264	partial	head	yes		3	3	no	no	start order resume	sīlasampanno hoti kathañca
+fresh	AN 8.51	12	807	true	whole	yes		6	6	yes	yes	start resume	dhāmmavinaye labhati mātugāmo agārasmā anagāriyaṃ pabbajjaṃ
+fresh	AN 8.51	12	827	true	whole	yes		6	6	yes	yes	start resume	kho ānanda yasmiṃ dhammavinaye labhati mātugāmo
+fresh	AN 8.76	12	186	true	whole	yes		5	5	yes	yes	start order resume	jīvikaṃ kappeti nāccogāḷhaṃ nātihīnaṃ evaṃ
+fresh	DN 3	12	136	true	whole	yes		5	5	no	yes	start order resume	bhavaṃ gotamo tādiso yadi vā
+fresh	DN 3	12	1034	true	whole	yes		36	36	no	yes	start order resume	atha kho bhagavā te māṇavake etadavoca sace kho
+fresh	DN 3	12	1618	partial	head	yes		7	7	yes	no	start order resume	saṃvāsaṃ kappeyya tesaṃ saṃvāsamanvāya putto jāyetha yo
+fresh	DN 3	12	2066	true	whole	yes		4	6	yes	yes	start order resume	na vā maṃ tvaṃ
+fresh	DN 3	12	3760	partial	head	yes		1	1	yes	no	start order resume	brāhmaṇaṃ
+fresh	DN 3	12	3812	true	whole	yes		5	5	yes	yes	start order resume	abhikkantaṃ bho gotāma abhikkantaṃ bho
+fresh	DN 6	12	931	true	whole	yes		5	5	yes	no	start resume	piyarūpānaṃ kāmūpasaṃhitānaṃ rajanīyānaṃ puna caparaṃ
+fresh	DN 6	12	1403	true	whole	yes		17	17	yes	no	start resume	taṃ sarīraṇti vā āññaṃ jīvaṃ aññaṃ sarīranti vāti
+fresh	Ja 447	12	116	true	whole	yes		5	5	no	no	start order resume	mahantaṃ viya vassakāle dhammena gutto
+fresh	Kv I.81	12	50	partial	head	yes		2	2	yes	yes	start order resume	samannāgato kāppaṃ
+fresh	Kv I.81	12	212	true	whole	yes		5	5	no	yes	start order resume	samannāgato kappaṃ tiṭṭheyyāti iddhibalena samannāgato
+fresh	MN 112	12	411	true	whole	yes		6	6	yes	yes	start resume	khayā virāgā nirodhā cāgā paṭinissaggā vimuttaṃ
+fresh	MN 112	12	964	true	whole	yes		5	5	yes	yes	start order resume	dhammā anvāssaveyyuṃ tassa saṃvarāya paṭipajjiṃ
+fresh	MN 125	12	40	true	whole	yes		10	10	no	yes	start order resume	nisīdi ekamantaṃ nisinno kho jayaseno rājakumāro aciravataṃ samaṇuddesaṃ
+fresh	MN 125	12	259	true	whole	yes		13	13	yes	yes	order resume	yaṃ tāṃ nekkhammena ñātabbaṃ nekkhammena daṭṭhabbaṃ nekkhammena pattabbaṃ
+fresh	MN 125	12	726	true	whole	yes		23	23	yes	no	start order resume	sīlesu samādapaṇāyāti evaṃ devāti kho aggivessana hatthidamako rañño
+fresh	MN 130	12	347	partial	head	yes		2	2	yes	no	start resume	purisa na
+fresh	MN 130	12	459	true	head	no	whole and part confused	11	11	yes	no	start order resume	kataṃ na ñātisālohitehi kataṃ na samaṇabrāhmaṇehi kataṃ na
+fresh	MN 130	12	871	partial	head	yes		15	15	yes	yes	start resume	evamāha ambho purisa tassa te viññussa sāto mahallakassa
+fresh	MN 130	12	901	true	whole	yes		4	4	yes	yes	start resume	taṃ kho pana te
+fresh	MN 130	12	945	true	whole	yes		8	8	yes	no	start order resume	bhikkhave nirayapālā pañcavidhabandhanaṃ nāma kammakāraṇaṃ karonti tattaṃ ayokhilaṃ
+fresh	MN 135	12	390	true	whole	yes		20	20	no	no	start order resume	no ce kāyassa bhedā paraṃ maraṇā sugatiṃ saggaṃ
+fresh	MN 135	12	449	true	whole	yes		5	5	no	no	start order resume	vinipātaṃ nirayaṃ upapajjati sace mānussattaṃ
+fresh	MN 135	12	1000	true	whole	yes		18	18	no	yes	start order resume	anatimānī abhivādetabbaṃ abhivādeti paccuṭṭhātabbaṃ paccuṭṭheti āsanārahassa āsanaṃ deti
+fresh	MN 135	12	1181	partial	head	yes		4	4	no	yes	start resume	saggaṃ lokaṃ upapajjati no
+fresh	MN 74	12	27	true	whole	yes		10	10	no	no	start order resume	ekamantaṃ aṭṭhāsi ekamantaṃ ṭhito kho dīghanakho paribbājako bhagavaṇtaṃ
+fresh	MN 74	12	223	partial	head	yes		2	2	no	yes	start order resume	santike anabhinandanāya
+fresh	MN 74	12	354	partial	inside	yes		37	37	yes	yes	start resume	vā brāhmaṇo vā evaṃvādī evaṃdiṭṭhi sabbaṃ me khamatīti
+fresh	Mil 6.1.4	12	165	true	whole	yes		6	6	yes	yes	start order resume	paṭiyattā yevesā paṭipadā yathā mahārāja puriso
+fresh	Mil 6.1.4	12	280	partial	head	yes		1	1	yes	yes	start order resume	sāvake
+fresh	Mil 7.1	12	331	true	whole	yes		4	4	yes	no	start order resume	aṅgāni gahetabbāni kapotikāya tīṇi
+fresh	Nidd I 6	12	646	true	whole	yes		693	693	yes	yes	start order resume	santi niccā pariggahā vinābhāvaṃ santamevidanti nānābhāve vinābhāve aññathābhāve
+fresh	Nidd I 6	12	1172	true	whole	yes		8	8	yes	yes	start order resume	bhavane na dassayeti sāmaggiyoti tisso sāmaggiyo gaṇasāmaggī dhammasāmaggī
+fresh	Nidd I 6	12	1342	true	whole	yes		17	17	yes	no	start order resume	sabbaṃ vuccati dvādasāyatanāni cakkhuñceva rūpā cā sotañca saddā
+fresh	Ps 2.1	12	580	true	whole	yes		5	5	yes	no	start resume	sacchikātabbaṃ sacchikaronto bhāveti evaṃ bhāveti
+fresh	Ps 2.1	12	891	partial	inside	yes		17	17	yes	no	start order resume	maggo sañjāyatīti kathaṃ maggo sañjāyati evaṃ maggo sañjāyati
+fresh	Ps 2.1	12	985	true	whole	yes		4	4	no	yes	start order resume	yuganaddha hontī aññamaññaṃ nātivattantīti
+fresh	Ps 2.1	12	1354	true	whole	yes		8	8	yes	yes	start order resume	hoti nirodhagocarā iti suññataṭṭhena samathavipassanā ekarasā honti yuganaddhā
+fresh	Ps 2.1	12	1432	true	whole	yes		21	21	no	no	start order resume	so samayo yaṃ taṃ cittaṃ ajjhattameva santiṭṭhati sannisīdaṭi
+fresh	SN 12.10	12	111	partial	head	yes		3	3	yes	yes	start order resume	bhikkhave puvbe ananussutesu
+fresh	SN 12.70	12	74	partial	head	yes		8	8	no	no	start order	pariyāpunitvā amhe vāceyyāsi taṃ mayaṃ dhammaṃ pariyāpuṇitvā gihīnaṃ
+fresh	SN 12.70	12	519	true	whole	yes		8	8	yes	yes	start order resume	sugate duggate yathākammūpage satte pajānātha ime vata bhonto
+fresh	SN 12.70	12	671	true	whole	yes		4	4	yes	yes	start order resume	nisīdi ekamantaṃ nisinno kho
+fresh	SN 22.99	12	100	true	whole	yes		6	6	no	no	start order resume	ariyānaṃ adassāvī sappurisadhamme avinīto rūpaṃ attato
+fresh	SN 24.5	12	58	partial	head	yes		108	108	no	no	start resume	pathavīkāyaṃ anupeti anupagacchati āpo āpokāyaṃ anupeti anupagacchati tejo
+fresh	SN 24.5	12	87	true	whole	yes		5	5	yes	no	start resume	bhante apī nu taṃ anupādāya
+fresh	SN 3.25	12	144	partial	head	yes		4	4	no	yes	start order resume	karaṇīyaṃ aññatra dhammacariyāya aññatra
+fresh	SN 35.30	12	44	partial	inside	yes		4	4	no	yes	start order resume	meti na maññati na
+fresh	SN 41.9	12	100	true	whole	yes		4	4	no	yes	start order resume	accharīyaṃ vata bho abbhutaṃ
+fresh	SN 47.3	12	263	true	whole	yes		5	5	yes	no	start order resume	sayaṃ abhiññā sacchikatvā upasampajja viharati
+fresh	SN 51.11	12	87	partial	inside	yes		32	32	no	yes	start order resume	na cā atilīnaṃ bhavissati na ca atippaggahitaṃ bhavissati
+fresh	Tha-ap 25	12	29	true	whole	yes		19	19	yes	no	start order resume	natthi koci vināyako buddho loke samuppanno dippati dāni
+fresh	Tha-ap 25	12	169	partial	head	yes		2	2	no	no	start order resume	padaṃ yesaṃ
+fresh	Tha-ap 3	12	98	true	whole	yes		6	6	yes	yes	start order resume	sampavantā sobhayanti mamassamaṃ kaṇikārā kaṇṇikā ca
+fresh	Tha-ap 3	12	274	partial	inside	yes		5	5	yes	yes	start resume	phalāni dhārenti kolā bhallātakā billā
+fresh	Tha-ap 3	12	636	true	whole	yes		4	4	no	yes	start order resume	bhagavā lokajeṭṭho narāsabho vivekakāmo
+fresh	Tha-ap 3	12	719	partial	inside	yes		3	3	no	no	start order resume	ñāṇaṃ bhāsato samuddharasimaṃ
+fresh	Tha-ap 3	12	1477	true	whole	yes		4	4	no	no	start order resume	na sameyya anomadassissa bhagavato
+fresh	Tha-ap 399	12	115	partial	head	yes		4	4	no	yes	start order resume	mātā pitā tuyhaṃ ṭattha
+fresh	Tha-ap 399	12	232	true	whole	yes		6	6	no	no	start order resume	padhānaṃ padahitvāna tosayitvā mahāmuniṃ candovabbhaghana mutto
+fresh	Thī-ap 30	12	300	true	whole	yes		8	8	yes	yes	start order resume	homa tuyhatthāya mahāmune anumaggena sambuddho yaṃ dhammaṃ abhinīhari
+fresh	Ud 6.5	12	80	true	whole	yes		4	4	yes	no	start resume	samaṇabrāhmaṇā evaṃvādino evaṃdiṭṭhino sayaṅkato
+fresh	Vin I.2	12	165	partial	head	yes		17	17	yes	no	start order resume	pana tvaṃ sudinna mātāpitūhi agārasmā anagāriyaṃ pabbajjāyāti na
+fresh	Vin I.2	12	178	true	whole	yes		9	9	yes	yes	start order resume	agārasmā anagāriyaṃ pabbajjāyāti atha kho sudinno kalandaputto vesāliyaṃ
+fresh	Vin I.2	12	314	true	whole	yes		5	5	no	yes	start order resume	maraṇenapi mayaṃ te akāmakā vinā
+fresh	Vin I.2	12	1223	true	whole	yes		5	5	yes	yes	start order resume	sudinnassa purāṇadutiyikaṃ āmantesi tena hi
+fresh	Vin I.2	12	1560	true	whole	yes		174	174	yes	yes	start resume	nā visahāmi abhirato ahaṃ brahmacariyaṃ carāmīti dutiyampi kho
+fresh	Vin II.46	12	172	true	whole	yes		12	12	no	no	start order resume	vā santharāpeti vā āpatti dukkaṭassa abhinisīdati vā abhinipajjati
+fresh	Vin II.46	12	233	partial	inside	yes		30	30	yes	no	start resume	vā rukkhamūle vā ajjhokāse vā seyyaṃ santharati vā
+fresh	Vin II.69	12	247	true	whole	yes		5	5	no	no	start order resume	nama tesaññeva navanītaṃ telaṃ nāma
+fresh	Vin III.17	12	254	true	whole	yes		5	5	yes	no	start order resume	acchindati vā acchindāpeti vā nissaggiyaṃ
+fresh	Vin III.59	12	116	partial	inside	yes		3	3	yes	no	start order resume	bhikkhave bhikkhunī bhaddāya
+fresh	Vin IV.138	12	265	partial	head	yes		3	3	no	no	start order resume	parittañca anovassikaṃ mahā
+fresh	Vin IV.58	12	88	true	whole	yes		18	18	no	yes	start resume	pabbājetabbo na bhikkhave nāsacchinno pabbājetabbo na bhikkhave kaṇṇanāsacchinno
+fresh	Vin V.72	12	229	true	whole	yes		6	6	no	yes	start order resume	muṭṭhassatissa asampajānassa niddaṃ okkamato pañcime bhikkhave
+fresh	Vin VI.32	12	104	true	whole	yes		9	9	yes	no	start resume	adassane ukkhepanīyakammaṃ kareyya eko bhaṇḍanakārako hoti kalahakārako vivādakārako
+fresh	Vin VI.34	12	177	true	whole	yes		6	6	yes	yes	start order resume	ukkhepanīyakammaṃ nappaṭippassambhetabbaṃ aparehipi bhikkhave pañcahaṅgehi samannāgatassa
+fresh	Vin VI.79	12	203	true	whole	yes		5	5	yes	no	start order resume	āpattiṃ sarati ekaṃ āpattiṃ nassarati
+fresh	Vin VI.79	12	339	partial	head	yes		27	27	yes	no	order resume	dvemāsappaṭicchannāyo ekāya āpattiyā nibbematiko ekāya āpattiyā vematiko sohaṃ
+fresh	Vin VI.79	12	1488	true	whole	yes		18	27	yes	no	start	purimaṃ upādāya dve māsā parivasitavbā idha pana bhikkhave
+fresh	Vin VI.79	12	1816	true	whole	yes		27	27	yes	no	start order resume	deti tena bhikkhave bhikkhunā purimaṃ upādāya dve māsā
+fresh	Vin VII.23	12	171	true	whole	yes		11	11	yes	yes	start resume	āpatti dukkaṭassāti tena kho pana samayena bhikkhū allehi
+fresh	Vin VII.49	12	219	partial	head	yes		12	12	no	no	start order resume	atha kho te bhikkhū bhagavato etamatthaṃ ārocesuṃ sāccaṃ
+fresh	Vin VIII.38	12	234	true	whole	yes		5	5	yes	yes	start order resume	vipattīnaṃ kati vipattiyo bhajati anādariyaṃ
+fresh	Vin VIII.38	12	584	true	whole	yes		8	8	yes	yes	start order resume	āpattikkhandhānaṃ tīhi āpattikkhandhehi saṅgahitā siyā pārājikāpattikkhandhena siyā thullaccayāpattikkhandhena
+fresh	Vin VIII.38	12	2173	partial	head	yes		2	2	yes	no	start order resume	paññattanti sāvatthiyaṃ
+fresh	Vin VIII.38	12	2625	partial	inside	yes		3	3	yes	no	start order resume	paññattoti kaṃ arabbhāti
+fresh	Vin VIII.38	12	2713	partial	inside	yes		19	19	no	no	start resume	ekena samuṭṭhānena dhūranikkhepe kismiñcideva adhikaraṇe paccākatāya bhikkhuniyā yāvatatiyaṃ
+fresh	AN 1.563-599	13	51	true	whole	yes		5	5	no	no	start order resume	sati ayaṃ kho bhikkhave ekadhammo
+fresh	AN 1.61-70	13	177	true	whole	yes		5	5	yes	no	start order resume	bhikkhave ayonisomanasikāro ayoniso bhikkhave manasi
+fresh	AN 1.61-70	13	287	true	whole	yes		4	4	yes	yes	start order resume	nāhaṃ bhikkhave aññaṃ ekadhammampi
+fresh	AN 10.114	13	79	true	inside	no	whole and part confused	14	50	yes	yes	start order resume	kusalā dhammā bhāvanāpāripūriṃ gacchanti ayaṃ attho micchāvācā bhikkhave
+fresh	AN 10.20	13	122	true	whole	yes		4	4	no	no	start order resume	bhikkhave bhikkhu ekārakkho hoti
+fresh	AN 10.218	13	141	true	whole	yes		4	4	no	yes	start resume	kathañca bhikkhave catubbidhā vacīkammantasampatti
+fresh	AN 11.16	13	216	partial	inside	yes		2	2	yes	no	start order resume	so khayaṃ
+fresh	AN 11.16	13	294	true	whole	yes		18	23	yes	no	start order	kho catutthaṃ jhānaṃ abhisaṅkhataṃ abhisañcetayitaṃ yaṃ kho pana
+fresh	AN 11.16	13	579	partial	inside	yes		7	7	no	yes	start order resume	anāvattidhammo tasmā lokā āyampi jānatā ananuppattaṃ vā
+fresh	AN 11.19	13	94	true	whole	yes		5	80	no	no	start order resume	bhikkhave bhikkhuno tathārūpo samādhipaṭilābho yathā
+fresh	AN 2.11-20	13	39	true	whole	yes		5	5	no	yes	start resume	paṭisaṅkhāya kāyaduccaritaṃ pahāya kāyasucaritaṃ bhāveti
+fresh	AN 2.11-20	13	701	true	whole	yes		5	5	yes	yes	start order resume	kho brāhmaṇa evamidhekacce sattā kāyassa
+fresh	AN 2.11-20	13	1304	true	whole	yes		6	6	no	no	start order resume	bhāvethāti dveme bhikkhave dhammā saddhammassa sammosāya
+fresh	AN 3.129	13	72	partial	inside	yes		7	7	yes	yes	start order resume	nivāsetvā pattacīvaramādāya bārāṇasiṃ piṇḍāya asampajānaṃ asamāhitaṃ vibbhantacittaṃ
+fresh	AN 3.141	13	200	true	whole	yes		13	13	no	no	start order resume	kathañca bhikkhave purisakhaḷuṅko javasampanno ca hoti vaṇṇasampanno ca
+fresh	AN 3.30	13	111	true	whole	yes		10	10	yes	yes	start order resume	parisuddhaṃ brahmacariyaṃ pakāsenti so tasmiṃ āsane nisinno tassā
+fresh	AN 3.30	13	314	true	whole	yes		5	5	yes	no	start order resume	so tasmiṃ āsane nisinno tassā
+fresh	AN 3.59	13	308	true	whole	yes		36	36	no	yes	start resume	dibbena cakkhunā visuddhena atikkantamānusakena satte passati cavamāne upapajjamāne
+fresh	AN 3.59	13	539	partial	head	yes		2	2	no	yes	start order resume	pana bho
+fresh	AN 4.127	13	48	true	whole	yes		5	5	yes	yes	start order resume	evaṃmahānubhāvānaṃ ābhā nānubhonti tatthapi appamāṇo
+fresh	AN 4.127	13	269	true	whole	yes		11	11	yes	yes	start order resume	sañjānanti aññepi kira bho santi saṭtā idhūpapannāti tathāgatassa
+fresh	AN 4.193	13	35	true	whole	yes		5	5	no	no	start resume	jānāti yāya aññatitthiyānaṃ sāvake āvaṭṭetīti
+fresh	AN 4.193	13	496	true	whole	yes		23	27	no	no	start order	vā ettha hotīti samaṭtā bhante samādinnā hitāya sukhāya
+fresh	AN 4.94	13	147	partial	head	yes		2	2	yes	yes	start order resume	cittaṃ saṇṭhapetabbaṃ
+fresh	AN 5.162	13	296	true	whole	yes		5	5	no	yes	start order resume	āvuso yvāyaṃ puggalo aparisuddhakāyasamācāro aparisuddhavacīsamācāro
+fresh	AN 5.167	13	204	true	whole	yes		10	10	no	no	start order resume	kālena codiyamānaṃ no akālena kupiṭaṃ bhūtena codiyamānaṃ no
+fresh	AN 5.26	13	454	partial	head	yes		3	3	yes	yes	start order resume	pahitattassa viharato avimuttaṃ
+fresh	AN 5.26	13	473	true	whole	yes		5	5	yes	yes	start resume	pahitattassa viharato avimuttaṃ vā cittaṃ
+fresh	AN 5.88	13	133	true	whole	yes		9	9	yes	no	start order resume	bahujanaparivāro lābhī hoti cīvarapiṇḍapātasenāsanagilānappaccayabhesajjaparikkhārānaṃ bahussuto hoti sutadharo sutasannicayo
+fresh	AN 6.14	13	45	true	whole	no	the passage begins otherwise	4	95	yes	yes	start order resume	kappayato bhaddakaṃ maraṇaṃ hoti
+fresh	AN 7.35	13	71	true	whole	yes		5	5	no	no	start order resume	caññe bhikkhū na satthugāravā te
+fresh	AN 7.35	13	149	true	whole	yes		5	5	yes	yes	start order resume	attanā ca satthugāravo hoti satthugāravatāya
+fresh	AN 8.49	13	204	true	whole	yes		6	6	no	yes	start order resume	āraddho hoti katamehi catūhi idha visākhe
+fresh	AN 8.49	13	307	partial	inside	yes		16	16	yes	yes	start order resume	visākhe catūhi dhāmmehi samannāgato mātugāmo paralokavijayāya paṭipanno hoti
+fresh	AN 8.51	13	82	partial	inside	yes		4	4	no	yes	start resume	tathāgatappavedite dhammavinaye agārasmā alaṃ
+fresh	AN 8.51	13	275	true	whole	yes		275	351	yes	yes	start order resume	mātugāmassa tathāgatappavedite dhammavinaye agārasmā anagāriyaṃ pabbajjanti sādhū bhante
+fresh	AN 8.51	13	505	partial	head	yes		3	3	no	no	start order resume	bandheyya yāvadeva udakassa
+fresh	DN 3	13	824	partial	inside	yes		546	547	no	yes	start resume	bho gotama nacchannaṃ tayidaṃ nappatirūpaṃ yadime sakyā ibbhā
+fresh	DN 3	13	1044	true	whole	yes		5	5	yes	no	start order resume	vassissatīti sotthi bhaddante hotu rañño
+fresh	DN 3	13	1057	true	whole	yes		10	10	yes	yes	start order resume	api ca rājā jeṭṭhakumāre khurappaṃ patiṭṭhāpetu sotthi kumāro
+fresh	DN 3	13	1081	partial	head	yes		3	3	no	no	start order resume	samabhavi atha kho
+fresh	DN 3	13	1157	partial	inside	yes		3	3	no	yes	start order resume	bho gotama vāceyyuṃ
+fresh	DN 3	13	1907	true	whole	yes		8	8	no	yes	start order resume	evaṃ vutte brāhmāṇo pokkharasāti bhagavantaṃ etadavoca bālo bho
+fresh	DN 3	13	1932	true	whole	yes		11	11	yes	yes	start order resume	bhagavato kāye dvattiṃsamahāpurisalakkhaṇāni yebhuyyena ṭhapetvā dve dvīsu mahāpurisalakkhaṇesu
+fresh	DN 6	13	634	partial	inside	yes		4	4	yes	yes	start order resume	kāmūpasaṃhitānaṃ rajanīyānaṃ uddhamadho dibbāni
+fresh	DN 6	13	856	true	whole	yes		10	10	yes	no	start order resume	dibbānañca rūpānaṃ dassanāya piyarūpānaṃ kāmūpasaṃhitānaṃ rajanīyānaṃ dibbānañca saddānaṃ
+fresh	DN 6	13	973	true	whole	yes		11	11	yes	yes	start order resume	rajanīyani taṃ kissa hetu evañhetaṃ mahāli hotī bhikkhūno
+fresh	DN 6	13	1485	true	whole	yes		17	17	yes	no	start resume	āvuso bhikkhu evaṃ jānāti evaṃ passati kallaṃ tassetaṃ
+fresh	Ja 447	13	138	true	whole	yes		24	24	yes	no	start resume	mātā pitā ca bhaginī bhātaro ca puttā ca
+fresh	Kv I.26	13	95	partial	head	yes		25	25	yes	no	start resume	arūpāvacaraṃ hotīti na hevaṃ vattabbe rūpāvacaraṃ hutvā arūpāvacaraṃ
+fresh	Kv I.42	13	17	true	whole	no	the passage begins otherwise	1	8	no	no	start resume	āmantā
+fresh	Kv I.81	13	180	true	whole	yes		5	5	yes	no	start order resume	iddhiyā paggahetunti na hevaṃ vattabbe
+fresh	MN 112	13	33	true	whole	yes		5	5	no	yes	start order resume	brahmacariyaṃ kataṃ karaṇīyaṃ nāparaṃ itthattāyāti
+fresh	MN 112	13	190	partial	head	yes		5	5	yes	no	start order resume	sammāsambuddhena sammadakkhātā kathaṃ jānato panāyasmato
+fresh	MN 112	13	822	true	whole	yes		5	5	yes	no	start order resume	yā sā vācā nelā kaṇṇasukhā
+fresh	MN 125	13	1359	true	whole	yes		5	5	yes	yes	start order resume	citte parisuddhe pariyodāte anaṅgane vigatūpakkilese
+fresh	MN 130	13	772	true	whole	yes		4	4	no	yes	start order resume	pamādavatāya na kalyāṇamakāsi kāyena
+fresh	MN 130	13	1417	partial	inside	yes		3	3	yes	no	start order resume	samanantarā sahitameva uddhaṃ
+fresh	MN 130	13	1627	true	whole	yes		27	27	yes	yes	start resume	vedanā vedeti na ca tāva kālaṅkaroti yāva na
+fresh	MN 135	13	943	true	whole	yes		5	5	no	yes	start order resume	bhedā paraṃ maraṇā sugatiṃ saggaṃ
+fresh	MN 135	13	968	true	whole	yes		8	8	no	no	start order resume	maggārahassa maggaṃ deti sakkātabbaṃ sakkaroti garukātabbaṃ garukaroti mānetabbaṃ
+fresh	MN 135	13	1183	partial	inside	yes		3	3	yes	no	start order resume	hoti akusalaṃ kiṃ
+fresh	MN 16	13	8	partial	inside	yes		3	3	no	no	start order resume	viharati anāthapiṇḍikassa ārāme
+fresh	MN 74	13	470	partial	inside	yes		4	4	yes	yes	start order resume	vohareyyaṃ idameva saccaṃ dvīhi
+fresh	MN 74	13	566	partial	head	yes		24	24	yes	no	start order resume	sā pahīyati tisso kho imā aggivessana vedanā sukhā
+fresh	Mil 6.1.4	13	7	true	whole	yes		72	72	no	no	start order resume	aññatra ārambho ahosi nikkamo kilesayuddhaṃ maccusenaṃ vidhamanaṃ āhārapariggaho
+fresh	Mil 6.1.4	13	121	true	whole	yes		8	8	yes	no	start order resume	pakkhahato ahosīti na hi bhante sadā paṭiyattā bhante
+fresh	Mil 7.1	13	92	partial	inside	yes		4	4	yes	no	start order resume	pāñca gahetabbāni samuddavaggo dutiyo
+fresh	Mil 7.1	13	137	true	whole	yes		19	19	yes	no	start order resume	gahetabbaṃ biḷārassa dve aṅgāni gahetabbāni undūrassa ekaṃ aṅgaṃ
+fresh	Nidd I 6	13	453	true	whole	yes		4	4	yes	no	start order resume	marati antaradhāyati vippalujjatīti oraṃ
+fresh	Nidd I 6	13	723	true	whole	yes		4	4	no	no	start order resume	pavuccati kathīyati bhaṇīyati dīpīyati
+fresh	Nidd I 6	13	773	true	whole	yes		8	8	yes	yes	start order resume	yesaṃ nāmamidaṃ pavuccati nāmaṃyevāvasissati ākkheyyaṃ petassa jantunoti sokapparidevamaccharaṃ
+fresh	Nidd I 6	13	937	true	whole	yes		20	20	no	no	start order resume	jahanti nappajahanti na vīnodenti na byantiṃ karonti na
+fresh	Nidd I 6	13	1125	partial	inside	yes		4	4	yes	yes	start order resume	viharanti iriyanti vattenti yathā
+fresh	Nidd I 6	13	1174	partial	whole	no	whole and part confused	1173	1152	yes	yes	start resume	rakkhantā gopentā caranti vicaranti viharanti iriyanti vattenti pālenti
+fresh	Ps 1.10	13	331	true	whole	yes		12	12	yes	yes	start order resume	pivatīti maṇḍapeyyaṃ avikkhepamaṇḍo sammāsamādhi micchāsamādhi kasaṭo micchāsamādhiṃ kasaṭaṃ
+fresh	Ps 1.10	13	602	true	whole	yes		6	6	no	yes	start order resume	attharaso dhammaraso vimuttiraso idaṃ peyyaṃ avikkhepamaṇḍo
+fresh	Ps 2.1	13	241	true	whole	yes		32	32	no	yes	start resume	maggo sañjāyati avikkhepaṭṭhena sammāsamādhi maggo sañjāyati evaṃ maggo
+fresh	SN 11.22	13	49	true	whole	yes		7	7	yes	yes	start order resume	tathā so yakkho abhirūpataro ceva hoti dassanīyataro
+fresh	SN 12.10	13	121	true	whole	yes		6	6	yes	yes	start resume	udapādi ñāṇaṃ udapādi paññā udapādi vijjā
+fresh	SN 12.10	13	169	true	whole	yes		17	17	no	no	start order resume	phasso saḷāyatanaṃ nāmarūpaṃ viññāṇaṃ saṅkhārā na honti kissa
+fresh	SN 12.68	13	137	true	whole	yes		9	9	yes	yes	start order resume	aññatra ruciyā aññaṭra anussavā aññatra ākāraparivitakkā aññatra diṭṭhinijjhānakkhantiyā
+fresh	SN 12.68	13	335	true	whole	yes		9	9	yes	no	start order resume	saṅkhārāti aññatreva āvuso paviṭṭha saddhāya aññatra ruciyā aññatra
+fresh	SN 12.70	13	104	partial	head	yes		2	2	no	no	start order resume	āyasmatā ānandena
+fresh	SN 12.70	13	715	true	whole	yes		8	8	yes	no	start order resume	nibbāne ñāṇanti na khvāhaṃ bhante imassa bhagavatā saṅkhittena
+fresh	SN 12.70	13	1113	true	whole	yes		4	4	yes	no	start order resume	saḷāyatananirodhoti viññāṇanirodhā nāmarūpanirodhoti saṅkhāranirodhā
+fresh	SN 12.70	13	1177	true	whole	yes		10	10	yes	yes	start order resume	hetaṃ bhante api pana tvaṃ sūsima evaṃ jānanto
+fresh	SN 22.102	13	8	true	whole	yes		18	18	yes	yes	start order resume	pariyāḍiyati sabbaṃ rūparāgaṃ pariyādiyati sabbaṃ bhavarāgaṃ pariyādiyati sabbaṃ
+fresh	SN 22.35	13	36	true	whole	yes		11	11	yes	no	start order resume	pahitatto vihareyyanti yaṃ kho bhikkhu anuseti tena saṅkhaṃ
+fresh	SN 22.35	13	157	true	whole	yes		18	18	yes	yes	start order resume	vedanaṃ ce saññaṃ ce saṅkhāre ce viññāṇaṃ ce
+fresh	SN 22.99	13	24	true	whole	yes		6	6	yes	yes	start order resume	na tvevāhaṃ bhikkhave avijjānīvaraṇānaṃ sattānaṃ taṇhāsaṃyojanānaṃ
+fresh	SN 22.99	13	97	true	whole	yes		5	5	yes	no	start order resume	avinīto rūpaṃ attato samanupassati vedanaṃ
+fresh	SN 24.5	13	187	partial	inside	yes		3	3	yes	no	start order resume	vinassanti na bhante
+fresh	SN 3.25	13	104	true	whole	yes		154	154	yes	yes	start order resume	abbhasamaṃ sabbe pāṇe nippothento āgacchati yaṃ te mahārāja
+fresh	SN 41.9	13	55	true	whole	yes		62	62	yes	no	start order resume	tiṃsamattāni kho me gahapati vassāni pabbajītassāti imehi pana
+fresh	SN 47.3	13	93	true	whole	yes		51	51	no	no	start order resume	ujukā yato kho te bhikkhu sīlañca suvisuddhaṃ bhavissati
+fresh	SN 47.3	13	181	true	whole	yes		18	18	no	no	start order resume	parihānīti atha kho so bhikkhu bhagavato bhāsitaṃ abhinanditvā
+fresh	SN 51.11	13	107	true	whole	yes		25	83	yes	yes	start resume	viharati yathā pure tathā pacchā yathā pacchā tathā
+fresh	SN 51.11	13	438	partial	inside	yes		9	9	yes	yes	start order resume	dibbena cakkhunā visuddhena atikkantamānusakena satte passati cavamāne dubbaṇṇe
+fresh	SN 56.40	13	109	true	whole	yes		4	4	no	no	start order resume	sampakampeyya nā sampacāleyya taṃ
+fresh	Tha-ap 25	13	29	true	whole	yes		111	111	no	no	start order resume	natthi koci vināyako buddho loke samuppanno dippati dāni
+fresh	Tha-ap 3	13	657	partial	head	yes		4	4	yes	no	start order resume	ajjhogāhetvā himavantaṃ āggo kāruṇiko
+fresh	Tha-ap 3	13	768	true	whole	yes		5	5	yes	yes	start resume	na tveva tava sabbaññu ñāṇaṃ
+fresh	Tha-ap 3	13	1083	true	whole	yes		5	5	no	no	start order resume	gaṅgā himavantā pabhāvitā mahāsamuddamappetī tappayantī
+fresh	Tha-ap 3	13	1209	true	whole	yes		83	83	no	no	resume	pabbajiṃ isipabbajaṃ jaṭābhārena bharito ajinuttaranivāsano abhiññāpāramiṃ gantvā brahmalokaṃ
+fresh	Tha-ap 3	13	1885	true	whole	yes		17	17	yes	no	order resume	kathentova vimatiṃ chindasi pāṇinaṃ upatissasadiseheva vasudhā pūritā bhave
+fresh	Tha-ap 399	13	107	partial	inside	yes		59	59	no	yes	start order resume	tuyhaṃ tattha kā paridevanā āgantukā pāhunakā caliteritakampitā evaṃ
+fresh	Tha-ap 399	13	128	true	whole	yes		83	83	yes	no	start order resume	parivārenti tāvade paṭipannā ca sekhā ca phalaṭṭhā santi
+fresh	Ud 6.5	13	38	true	whole	yes		5	5	no	yes	start order resume	samaṇabrāhmaṇā evaṃvādino evaṃdiṭṭhiṇo asassaṭo attā
+fresh	Vin I.2	13	265	true	whole	yes		6	6	no	yes	start resume	tvaṃ tāta sudinna kiñci dukkhassa jānāsi
+fresh	Vin I.2	13	295	true	whole	yes		5	5	no	yes	start resume	agāraṃ ajjhāvasatā ekantaparipuṇṇaṃ ekantaparisuddhaṃ saṅkhalikhitaṃ
+fresh	Vin I.2	13	415	partial	inside	yes		30	30	yes	no	start resume	akāmakā vinā bhavissāma kiṃ pana mayaṃ taṃ jīvantaṃ
+fresh	Vin I.2	13	948	partial	inside	yes		4	4	yes	yes	start order resume	kho pana samayena sudinnassa
+fresh	Vin I.2	13	1015	partial	inside	yes		7	7	yes	no	start order resume	pana samayena āyasmā sudinno taṃ kummāsaṃ aññataraṃ
+fresh	Vin I.2	13	1408	partial	head	yes		4	4	no	no	start order resume	appasannānaṃ pasādāya pasannānaṃ bhiyyobhāvāya
+fresh	Vin II.46	13	235	partial	head	yes		1	1	yes	yes	start order resume	vā
+fresh	Vin II.50	13	18	partial	inside	yes		7	7	yes	yes	start order resume	sappāṇakaṃ udakaṃ tiṇampi mattikampi siñcantipi siñcāpentipi te
+fresh	Vin II.50	13	67	true	whole	yes		27	27	yes	yes	start order resume	sappāṇakaṃ uḍakaṃ tiṇampi mattikampi siñcissathapi siñcāpessathapi netaṃ moghapurisā
+fresh	Vin II.69	13	198	true	whole	yes		5	5	yes	yes	start order resume	paṇītabhojanāni seyyathidaṃ sappi navanītaṃ telaṃ
+fresh	Vin III.17	13	164	true	whole	yes		6	6	yes	no	start order resume	metaṃ cīvaraṃ yaṃ tuyhaṃ tuyhamevetaṃ yaṃ
+fresh	Vin III.24	13	108	true	whole	yes		4	4	yes	yes	start order resume	aññuddisikena puggalikena saññācikena aññaṃ
+fresh	Vin IV.138	13	121	partial	head	yes		5	5	no	yes	start resume	khepitā sace saṅgho tevācikaṃ pavāressati
+fresh	Vin IV.58	13	124	partial	head	yes		14	14	no	yes	start order resume	pabbājetabbo na bhikkhave lakkhaṇāhato pabbājetabbo na bhikkhave kasāhato
+fresh	Vin V.45	13	277	true	whole	yes		14	14	yes	no	start resume	ādāya pakkamati paccessanti tassa bahisīmagatassa evaṃ hoti idhevimaṃ
+fresh	Vin V.45	13	331	true	whole	yes		4	4	yes	no	start resume	sīmātikkantiko kathinuddhāro bhikkhu atthatakathino
+fresh	Vin V.72	13	53	true	whole	yes		13	13	no	no	start order resume	niddaṃ okkamanti tesaṃ muṭṭhassatīnaṃ asampajānānaṃ niddaṃ okkamantānaṃ supinantena
+fresh	Vin V.72	13	268	partial	head	yes		2	2	yes	no	start order resume	anujānāmi bhikkhave
+fresh	Vin VI.79	13	388	true	whole	yes		20	20	no	no	start order resume	tassā āpattiyā dvemāsappaṭicchannāya dvemāsaparivāsaṃ yāciṃ tassa me saṅgho
+fresh	Vin VI.79	13	637	true	whole	yes		21	21	no	yes	start resume	parivāsadānaṃ dhammattā ruhati yā ca khvāyaṃ āvuso āpatti
+fresh	Vin VI.79	13	1236	partial	head	yes		1	1	yes	yes	start order resume	bhante
+fresh	Vin VI.79	13	1853	true	whole	yes		8	8	no	yes	start order resume	saṅghaṃ dvinnaṃ āpattīnaṃ ḍvemāsappaṭicchannānaṃ itarampi māsaṃ parivāsaṃ yācati
+fresh	Vin VI.95	13	236	true	whole	yes		5	5	no	no	start order resume	bhikkhave dhammikaṃ hoti paṭiññātakaraṇaṃ bhikkhu
+fresh	Vin VI.95	13	248	partial	inside	yes		5	5	no	no	start order resume	āyasmā ajjhāpannoti so vadeti āma
+fresh	Vin VII.49	13	58	partial	head	yes		15	15	yes	yes	start order resume	etamatthaṃ ārocesuṃ saccaṃ kira tvaṃ bhikkhu vaccaṃ kaṭvā
+fresh	Vin VII.49	13	248	true	whole	yes		5	5	yes	no	start order resume	ṭhitena paṭicchādetabbaṃ sace vaccakuṭi uhatā
+fresh	Vin VIII.38	13	132	partial	inside	yes		20	20	yes	yes	start order resume	karonto ekāṃ āpattiṃ āpajjati dukkaṭaṃ anādariyaṃ paṭicca hārite
+fresh	Vin VIII.38	13	365	true	whole	yes		10	10	yes	yes	start resume	pañcamo adhikaraṇavāro methunaṃ dhammaṃ paṭisevantassa āpattiyo catunnaṃ adhikaraṇānaṃ
+fresh	Vin VIII.38	13	1256	true	whole	yes		10	10	yes	yes	start order resume	āpattisamuṭṭhānānaṃ ekena samuṭṭhānena samuṭṭhanti kāyato ca cittato ca
+fresh	Vin VIII.38	13	1642	true	whole	yes		10	10	yes	no	start order resume	katthogadhaṃ kattha pariyāpannanti nidānogadhaṃ nidānapariyāpannaṃ katameṇa uddesena uddesaṃ

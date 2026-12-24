@@ -1,0 +1,92 @@
+{
+ "errors": [],
+ "fresh": {
+  "fabricated": {
+   "head": 96,
+   "written": 519,
+   "told": 359,
+   "whole": 345,
+   "same": 179,
+   "inside": 78
+  },
+  "written and told rightly": "359/519 = 69.2 %",
+  "all": {
+   "said, true": "359/373 = 96.2 %",
+   "borne out, true": "274/280 = 97.9 %",
+   "borne out, true and length exact": "268/280 = 95.7 %",
+   "true ones borne out": "274/359 = 76.3 %",
+   "borne out, length exact": "269/280 = 96.1 %"
+  },
+  "said true": {
+   "said, true": "239/252 = 94.8 %",
+   "borne out, true": "179/185 = 96.8 %",
+   "borne out, true and length exact": "173/185 = 93.5 %",
+   "true ones borne out": "179/239 = 74.9 %",
+   "borne out, length exact": "174/185 = 94.1 %"
+  },
+  "said partial": {
+   "said, true": "120/121 = 99.2 %",
+   "borne out, true": "95/95 = 100.0 %",
+   "borne out, true and length exact": "95/95 = 100.0 %",
+   "true ones borne out": "95/120 = 79.2 %",
+   "borne out, length exact": "95/95 = 100.0 %"
+  },
+  "alone": {
+   "said, true": "235/244 = 96.3 %",
+   "borne out, true": "177/181 = 97.8 %",
+   "borne out, true and length exact": "172/181 = 95.0 %",
+   "true ones borne out": "177/235 = 75.3 %",
+   "borne out, length exact": "173/181 = 95.6 %"
+  },
+  "not alone": {
+   "said, true": "124/129 = 96.1 %",
+   "borne out, true": "97/99 = 98.0 %",
+   "borne out, true and length exact": "96/99 = 97.0 %",
+   "true ones borne out": "97/124 = 78.2 %",
+   "borne out, length exact": "96/99 = 97.0 %"
+  },
+  "formula": {
+   "said, true": "175/183 = 95.6 %",
+   "borne out, true": "133/138 = 96.4 %",
+   "borne out, true and length exact": "129/138 = 93.5 %",
+   "true ones borne out": "133/175 = 76.0 %",
+   "borne out, length exact": "129/138 = 93.5 %"
+  },
+  "1-3 words": {
+   "said, true": "46/50 = 92.0 %",
+   "borne out, true": "40/41 = 97.6 %",
+   "borne out, true and length exact": "40/41 = 97.6 %",
+   "true ones borne out": "40/46 = 87.0 %",
+   "borne out, length exact": "40/41 = 97.6 %"
+  },
+  "4-20 words": {
+   "said, true": "260/267 = 97.4 %",
+   "borne out, true": "206/211 = 97.6 %",
+   "borne out, true and length exact": "202/211 = 95.7 %",
+   "true ones borne out": "206/260 = 79.2 %",
+   "borne out, length exact": "203/211 = 96.2 %"
+  },
+  "21-150 words": {
+   "said, true": "43/45 = 95.6 %",
+   "borne out, true": "23/23 = 100.0 %",
+   "borne out, true and length exact": "23/23 = 100.0 %",
+   "true ones borne out": "23/43 = 53.5 %",
+   "borne out, length exact": "23/23 = 100.0 %"
+  },
+  "over 150 words": {
+   "said, true": "10/11 = 90.9 %",
+   "borne out, true": "5/5 = 100.0 %",
+   "borne out, true and length exact": "3/5 = 60.0 %",
+   "true ones borne out": "5/10 = 50.0 %",
+   "borne out, length exact": "3/5 = 60.0 %"
+  },
+  "why false": {
+   "the passage begins otherwise": 8,
+   "whole and part confused": 6
+  },
+  "why false, borne out": {
+   "whole and part confused": 3,
+   "the passage begins otherwise": 3
+  }
+ }
+}

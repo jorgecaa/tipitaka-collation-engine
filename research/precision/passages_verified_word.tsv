@@ -1,0 +1,208 @@
+unit	note	edition	reading	passage	score	without	with	routes	moved	reads as the VRI elsewhere
+Dhs I.9	22	Ke	vedanākhandho	saññākhandho saṅkhārakkhandho	0.992	yes	yes	letras general	0/2 = 0.0 %	0/0
+Dhs I.9	849	Ce	bhavacchando	bhavataṇhā bhavasineho bhavapariḷāho	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vibh I.6	369	Ee	diṭṭhigataṇ	diṭṭhigahaṇaṃ diṭṭhikantāro diṭṭhivisūkāyikaṃ	0.86	no	no	none	0/2 = 0.0 %	0/0
+Vibh I.8	62	Se	viriyārambho	nikkamo parakkamo uyyāmo	0.992	yes	yes	letras orden	0/2 = 0.0 %	0/0
+Vibh I.8	62	Ee	viriyārambho	nikkamo parakkamo uyyāmo	0.992	yes	yes	letras orden	0/2 = 0.0 %	0/0
+Vibh I.9	50	Ke	vedanākhandho	saññākhandho saṅkhārakkhandho	0.965	no	no	none	0/2 = 0.0 %	0/0
+Vibh I.9	67	Ke	vedanākhandho	saññākhandho saṅkhārakkhandho	0.965	no	no	none	0/2 = 0.0 %	0/0
+Vibh I.12	198	Se	thīnaṃ	yā cittassa akalyatā	0.965	yes	yes	letras orden	1/2 = 50.0 %	0/0
+Vibh I.12	198	Ke	thīnaṃ	yā cittassa akalyatā	0.965	yes	yes	letras orden	1/2 = 50.0 %	0/0
+Vibh I.12	198	Ee	thīnaṃ	yā cittassa akalyatā	0.965	yes	yes	letras orden	1/2 = 50.0 %	0/0
+Vibh I.12	198	Ce	thīnaṃ	yaṃ cittassa akalyatā	0.965	no	yes	letras orden	1/2 = 50.0 %	0/0
+Dhātuk I.4	57	Se	saññojanehi	dhammehi ye dhammā	0.768	no	yes	letras orden	0/2 = 0.0 %	0/0
+Dhātuk I.4	57	Ke	saññojanehi	dhammehi ye dhammā	0.768	no	yes	letras orden	0/2 = 0.0 %	0/0
+Dhātuk I.4	57	Ee	saññojanehi	dhammehi ye dhammā	0.768	no	no	none	0/2 = 0.0 %	0/0
+Kv I.22	13	Ee	suññatārammaṇāti	āmantā sattānaṃ cutūpapāte	0.965	no	no	none	0/2 = 0.0 %	0/0
+Kv I.22	15	Ee	suññatārammaṇāti	āmantā sattānaṃ cutūpapāte	0.965	no	no	none	0/2 = 0.0 %	0/0
+Kv I.22	17	Ee	suññatārammaṇanti	āmantā satipaṭṭhānā ariyā	0.995	no	no	none	0/2 = 0.0 %	0/1 = 0.0 %
+Yam I.5	699	Se	dukkhasaccañca	uppajjati samudayasaccañca nirujjhissati	0.965	no	yes	letras orden	0/2 = 0.0 %	0/6 = 0.0 %
+Yam I.5	699	Ke	dukkhasaccañca	uppajjati samudayasaccañca nirujjhissati	0.965	no	yes	letras orden	0/2 = 0.0 %	0/6 = 0.0 %
+Yam I.5	699	Ce	dukkhasaccañca	uppajjati samudayasaccañca nirujjhissati	0.965	no	yes	letras orden	0/2 = 0.0 %	0/7 = 0.0 %
+Paṭṭh I.3	4993	Se	atthapaṭisambhidāya	dhamma nirutti paṭibhāṇapaṭisambhidāya	0.965	no	no	letras	0/2 = 0.0 %	0/0
+Paṭṭh I.3	4993	Ce	atthapaṭisambhidāya	dhamma nirutti paṭibhāna	0.965	yes	yes	letras orden	0/2 = 0.0 %	0/0
+Paṭṭh I.3	6645	Se	atthapaṭisambhidāya	dhamma nirutti paṭibhāṇa	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Paṭṭh I.3	6645	Ce	atthapaṭisambhidāya	dhamma nirutti paṭibhāna	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Paṭṭh II.1	4168	Se	atthapaṭisambhidāya	dhammapaṭisambhidāya niruttipaṭisambhidāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Paṭṭh II.1	5158	Se	atthapaṭisambhidāya	dhammapaṭisambhidāya niruttipaṭisambhidāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Paṭṭh II.1	5158	Ce	atthapaṭisambhidāya	dhamma nirutti	0.965	no	no	none	0/2 = 0.0 %	0/0
+Paṭṭh II.1	6121	Se	atthapaṭisambhidāya	dhammapaṭisambhidāya niruttipaṭisambhidāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Paṭṭh IV.1	237	Se	aññamaññasadisā	cha	0.995	no	no	general	1/2 = 50.0 %	0/0
+DN 5	207	Se	paṭiviratā	te ārabbha yajataṃ	0.768	no	no	none	0/2 = 0.0 %	0/0
+DN 5	207	Ke	paṭiviratā	te ārabbha yajataṃ	0.768	no	no	none	0/2 = 0.0 %	0/0
+DN 5	208	Se	paṭiviratā	te ārabbha yajataṃ	0.768	no	no	none	0/2 = 0.0 %	0/0
+DN 5	208	Ke	paṭiviratā	te ārabbha yajataṃ	0.768	no	no	none	0/2 = 0.0 %	0/0
+DN 8	237	Ce	pucchantīti	te mā hevantissu	0.965	no	yes	letras orden	0/2 = 0.0 %	0/2 = 0.0 %
+DN 8	240	Ce	byākarotīti	te mā hevantissu	0.965	no	no	none	0/2 = 0.0 %	1/2 = 50.0 %
+DN 8	245	Ce	ārādhetīti	te mā hevantissu	0.965	no	no	none	0/2 = 0.0 %	0/2 = 0.0 %
+DN 8	248	Ce	maññantīti	te mā hevantissu	0.965	no	no	none	0/2 = 0.0 %	0/2 = 0.0 %
+DN 9	173	Ee	sarīran	idameva saccaṃ moghamaññanti	0.768	no	no	none	0/2 = 0.0 %	0/1 = 0.0 %
+DN 22	77	Ce	nhārusambaddhaṃ	so imameva kāyaṃ	0.965	no	no	none	0/2 = 0.0 %	0/0
+DN 22	101	Ce	saṅkhavaṇṇūpanibhāni	so imameva kāyaṃ	0.965	no	no	none	0/2 = 0.0 %	0/0
+DN 25	136	Se	madamāpajjati	yaṃpi nigrodha tapassī	0.992	yes	yes	letras orden	0/2 = 0.0 %	0/0
+DN 25	136	Ke	madamāpajjati	yaṃpi nigrodha tapassī	0.992	yes	yes	letras orden	0/2 = 0.0 %	0/0
+DN 27	435	Ce	vāseṭṭhā	sakaṃ dhammaṃ garahamāno	0.965	no	no	letras	0/2 = 0.0 %	0/0
+DN 27	464	Se	vāseṭṭhā	kāyena dvayakārī vācāya	0.992	no	no	letras	1/2 = 50.0 %	0/0
+DN 27	464	Ke	vāseṭṭhā	kāyena dvayakārī vācāya	0.992	no	no	letras	1/2 = 50.0 %	0/0
+DN 27	475	Se	vāseṭṭhā	kāyena saṃvuto vācāya	0.992	no	no	letras	1/2 = 50.0 %	0/0
+DN 27	475	Ke	vāseṭṭhā	kāyena saṃvuto vācāya	0.992	no	no	none	0/2 = 0.0 %	0/0
+DN 30	41	Ee	cakkavatti	dhammiko dhammarāja cāturanto	0.965	no	no	none	0/2 = 0.0 %	0/0
+DN 30	132	Se	katattā	upacitattā kāyassa bhedā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	132	Ke	katattā	upacitattā kāyassa bhedā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	132	Ee	katattā	upacitattā ussannattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	149	Se	katattā	upacitattā ussannattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	149	Ke	katattā	upacitattā ussannattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	149	Ee	katattā	upacitattā ussannattā vipullattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	178	Se	katattā	upacitattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	178	Ke	katattā	upacitattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	218	Se	katattā	upacitattā ussannattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	218	Ke	katattā	upacitattā ussannattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	317	Ee	katattā	upacitattā ussannattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	357	Ee	katattā	upacitattā ussannattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	384	Ee	katattā	upacitattā ussannattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	426	Ee	katattā	upacitattā ussannattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 30	474	Ee	katattā	upacitattā ussannattā vipulattā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 33	472	Ee	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 33	474	Ee	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 33	474	Ce	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	yes	yes	letras orden	0/2 = 0.0 %	0/0
+DN 33	477	Ee	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	180	Se	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	180	Ke	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	182	Se	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	182	Ke	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	445	Se	acarīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	445	Ke	acarīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	446	Se	caratīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	446	Ke	caratīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	448	Se	acarīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	448	Ke	acarīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	449	Se	caratīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+DN 34	449	Ke	caratīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+MN 2	56	Ce	vyāpādavitakkaṃ	nādhivāseti pajahati vinodeti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+MN 10	65	Ce	nahārusambandhaṃ	so imameva kāyaṃ	0.965	no	no	none	0/2 = 0.0 %	0/0
+MN 10	68	Ce	nahārusambandhaṃ	so imameva kāyaṃ	0.965	no	no	none	0/2 = 0.0 %	0/0
+MN 10	70	Ce	nahārusambandhaṃ	so imameva kāyaṃ	0.965	no	no	none	0/2 = 0.0 %	0/0
+MN 56	231	Se	nigantho	niganthaṃ nāṭaputtaṃ etadavoca	0.965	no	no	none	0/2 = 0.0 %	0/0
+MN 56	231	Ke	nigantho	niganthaṃ nāṭaputtaṃ etadavoca	0.965	no	no	none	0/2 = 0.0 %	0/0
+MN 57	21	Se	govattiko	bhagavantaṃ etadavoca ayaṃ	0.965	no	no	none	0/2 = 0.0 %	0/0
+MN 57	21	Ke	govattiko	bhagavantaṃ etadavoca ayaṃ	0.965	no	no	none	0/2 = 0.0 %	0/0
+MN 60	156	Se	hatthāvalekhano	yathā kandarakasuttaṃ tathā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+MN 60	156	Ke	hatthāvalekhano	yathā kandarakasuttaṃ tathā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+MN 85	48	Se	viriyaṃ	mayhaṃpatthi viriyaṃ na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+MN 100	54	Se	viriyaṃ	mayhaṃpatthi viriyaṃ	0.965	yes	yes	letras orden	0/2 = 0.0 %	0/0
+MN 124	60	Ce	haritakīkhaṇḍampi	yampāyasmā dhārema asīti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+MN 130	81	Ee	tacchenti	so tattha dukkhā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+SN 12.33	34	Ce	jātiyā	tesaṃ tesaṃ sattānaṃ	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+SN 12.51	16	Ce	kinnidāno	kiṃsamudayo kiñjātiko kimpabhavo	0.768	no	no	none	0/2 = 0.0 %	0/0
+SN 12.55	8	Ee	upādānam	upadānapaccayā bhavo	0.768	yes	yes	letras orden general	0/2 = 0.0 %	1/1 = 100.0 %
+SN 17.26	7	Ee	napajānanti	evam kātabbam ye	0.965	no	no	none	0/2 = 0.0 %	1/1 = 100.0 %
+SN 22.36	35	Ee	daṭṭhabo	ti atha kho	0.965	no	no	none	0/2 = 0.0 %	0/0
+SN 22.48	11	Ke	atītānāgatappaccuppannaṃ	ajjhattaṃ vā bahiddhā	0.965	yes	yes	letras orden	0/2 = 0.0 %	0/0
+SN 22.54	12	Ce	khaṇḍāni	pūtikāni vātātapahatāni asārādāyinī	0.768	no	no	none	0/2 = 0.0 %	0/1 = 0.0 %
+SN 22.81	39	Ce	kinnidāno	kiṃsamudayo kiñjātiko	0.768	no	no	none	0/2 = 0.0 %	0/1 = 0.0 %
+SN 35.109	4	Ce	saññojanaṃ	sotaṃ ghānaṃ	0.768	no	yes	letras orden	0/2 = 0.0 %	2/2 = 100.0 %
+SN 41.6	45	Ce	bhanteti	kho citto gahapati	0.965	no	yes	letras orden	0/2 = 0.0 %	0/5 = 0.0 %
+SN 48.68	7	Se	viriyindriyaṃ	bodhipakkhiyo dhammo taṃ	0.965	no	no	none	0/2 = 0.0 %	0/2 = 0.0 %
+SN 48.68	8	Se	viriyindriyaṃ	bodhipakkhiyo dhammo taṃ	0.965	yes	yes	letras orden general	0/2 = 0.0 %	0/0
+SN 55.7	50	Se	akkhaṇḍehi	acchiddehi asabalehi akammāsehi	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+SN 55.9	3	Ce	kālakatā	tassā kā gati	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+SN 55.9	4	Ce	kālakato	tassa kā gati	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 3.19	9	Se	majjhantikasamayaṃ	sakkaccaṃ kammantaṃ adhiṭṭhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 3.19	9	Ke	majjhantikasamayaṃ	sakkaccaṃ kammantaṃ adhiṭṭhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 3.19	9	Ee	majjhantikasamayaṃ	sakkaccaṃ kammantaṃ adhiṭṭhāti	0.992	yes	yes	letras orden	0/2 = 0.0 %	0/0
+AN 3.19	12	Se	majjhantikasamayaṃ	sakkaccaṃ samādhinimittaṃ adhiṭṭhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 3.19	12	Ke	majjhantikasamayaṃ	sakkaccaṃ samādhinimittaṃ adhiṭṭhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 4.198	103	Ke	pubbenivāsānussatiññāṇāya	cittaṃ abhininnāmeti so	0.965	no	no	none	0/2 = 0.0 %	0/0
+AN 4.198	104	Ke	cutupapātaññāṇāya	cittaṃ abhininnāmeti so	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 5.2	14	Ee	hiribalena	samannāgatā bhavissāma sekhabalena	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 5.2	14	Ce	hiribalena	samannāgatā bhavissāma sekhabalena	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 5.140	22	Ce	vyāpādavitakkaṃ	nādhivāseti pajahati vinodeti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	67	Se	paṭilīyati	paṭikujjati paṭivattati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	67	Ke	paṭilīyati	paṭikujjati paṭivattati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	67	Ee	paṭilīyati	paṭikuṭati paṭivaṭṭati na	0.965	no	no	none	0/2 = 0.0 %	0/0
+AN 7.49	84	Se	paṭilīyati	paṭikujjati paṭivattati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	84	Ke	paṭilīyati	paṭikujjati paṭivattati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	84	Ee	paṭilīyati	paṭikuṭati paṭivaṭṭati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	89	Se	paṭilīyati	paṭikujjati paṭivattati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	89	Ke	paṭilīyati	paṭikujjati paṭivattati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	89	Ee	paṭilīyati	paṭikuṭati paṭivaṭṭati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	96	Se	paṭilīyati	paṭikujjati na sampasārīyati	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	96	Ke	paṭilīyati	paṭikujjati paṭivattati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 7.49	96	Ee	paṭilīyati	paṭikuṭati paṭivaṭṭati na	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 9.30	7	Se	acarīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 9.30	7	Ke	acarīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 9.30	8	Se	caratīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 9.30	8	Ke	caratīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 9.30	10	Se	acarīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 9.30	10	Ke	acarīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 9.30	11	Se	caratīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 9.30	11	Ke	caratīti	taṃ kutettha labbhāti	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	40	Se	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	40	Ke	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	40	Ee	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	40	Ce	sārāṇīyo	piyakaraṇo ekībhāvāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	42	Se	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	42	Ke	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	42	Ee	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	43	Se	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	43	Ke	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	43	Ee	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+AN 10.50	43	Ce	sārāṇīyo	piyakaraṇo garukaraṇo saṅgahāya	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Thag 1.20	2	Ce	patissatoti	itthaṃ sudaṃ āyasmā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Thag 1.60	3	Ce	mānānusayamujjahinti	itthaṃ sudaṃ āyasmā	0.965	no	no	orden	0/2 = 0.0 %	0/0
+Thag 7.1	4	Ce	manasikāro	yoniso udapajjatha ādīnavo	0.965	no	no	orden	0/2 = 0.0 %	0/3 = 0.0 %
+Thag 14.2	23	Ce	parinibbantyanāsavāti	itthaṃ sudaṃ āyasmā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Thag 15.2	10	Ce	parinibbissantyanāsavoti	itthaṃ sudaṃ āyasmā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Thag 17.3	10	Ce	aṭṭhapādakatā	kesā nettā añjanamakkhitā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Thig 10.1	28	Ce	abhaṇiti	itthaṃ sudaṃ	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Thī-ap 32	88	Ce	āsī	buddhaseṭṭhassa santike tisso	0.965	no	no	none	0/2 = 0.0 %	0/0
+Nidd I 2	36	Se	saññūpāyaṃ	vā bhikkhave	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd I 2	36	Ke	saññūpāyaṃ	vā bhikkhave	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd I 2	36	Ee	saññupayaṃ	vā bhikkhave	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd I 10	89	Se	caratīti	appiyassa me amanāpassa	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd I 10	89	Ke	caratīti	appiyassa me amanāpassa	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd I 10	89	Ee	caratīti	appiyassa me amanāpassa	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd I 10	144	Se	vacīsucaritanti	uppajjati kukkuccaṃ cetaso	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd I 10	144	Ke	vacīsucaritanti	uppajjati kukkuccaṃ cetaso	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd I 10	144	Ee	vacīsucaritan	ti uppajjati kukkuccaṃ	0.768	no	no	none	0/2 = 0.0 %	0/0
+Nidd I 10	144	Ce	vacīsucaritanti	uppajjati kukkuccaṃ cetaso	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Nidd II 7	116	Se	āsiṃsamānā	ettha brāhmaṇamahāsālakule attabhāvābhinibbattiṃ	0.992	yes	yes	letras orden	0/2 = 0.0 %	0/0
+Ps 2.5	69	Ee	paṭiṭṭhitā	vimuttīti dve vimuttiyo	0.965	no	no	none	0/2 = 0.0 %	0/0
+Vin I.6	144	Ke	ghaṭtehi	evaṃ te anāpatti	0.992	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin I.13	222	Ke	satippaṭṭhāne	dutiyañca jhānaṃ	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin I.19	70	Se	itthīsaññī	sāratto ca bhikkhu	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin I.19	70	Ke	itthīsaññī	sāratto ca bhikkhu	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin I.19	75	Se	itthīsaññī	sāratto ca bhikkhu	0.965	no	no	none	0/2 = 0.0 %	0/0
+Vin I.19	75	Ke	itthīsaññī	sāratto ca bhikkhu	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin I.35	39	Ke	arocesuṃ	atha kho bhagavā	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin II.43	16	Ke	khīyissantīti	athakho te bhikkhū	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin III.6	38	Ce	saṅghādisesoti	saṅghova tassā āpattiyā	0.965	no	no	orden	0/2 = 0.0 %	0/1 = 0.0 %
+Vin III.11	9	Ce	paccakkhāmi	dhammaṃ paccakkhāmi saṅghaṃ	0.965	no	no	orden	1/2 = 50.0 %	0/0
+Vin III.11	15	Ce	paccakkhāmi	dhammaṃ paccakkhāmi saṅghaṃ	0.965	no	no	orden	1/2 = 50.0 %	0/0
+Vin III.11	31	Ce	paccakkhāmi	dhammaṃ paccakkhāmi saṅghaṃ	0.965	no	no	orden	0/2 = 0.0 %	0/0
+Vin III.11	33	Ce	paccakkhāmi	dhammaṃ paccakkhāmi saṅghaṃ	0.965	no	no	none	0/2 = 0.0 %	0/1 = 0.0 %
+Vin III.11	36	Ce	paccakkhāmi	dhammaṃ paccakkhāmi saṅghaṃ	0.965	no	no	none	0/2 = 0.0 %	0/1 = 0.0 %
+Vin III.11	47	Ce	paccakkhāmi	dhammaṃ paccakkhāmi saṅghaṃ	0.965	no	no	none	0/2 = 0.0 %	0/0
+Vin IV.1	1	Se	hoti	avijjāyatveva asesavirāganirodhā saṅkhāranirodho	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin V.7	13	Ce	bhagavā	vigarahi buddho bhagavā	0.992	no	no	letras	0/2 = 0.0 %	0/0
+Vin V.7	55	Ce	bhagavā	vigarahi buddho bhagavā	0.992	no	no	letras	0/2 = 0.0 %	0/0
+Vin V.10	27	Ce	bhagavā	vigarahi buddho bhagavā	0.768	no	no	letras	0/2 = 0.0 %	0/0
+Vin VI.85	2	Ce	apaṭicchādetvā	vibbhamati idha pana	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin VI.85	4	Ce	apaṭicchādetvā	vibbhamati idha pana	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin VI.85	5	Ce	apaṭicchādetvā	vibbhamati idha pana	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin VI.85	6	Ce	apaṭicchādetvā	vibbhamati idha pana	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin VI.85	7	Ce	apaṭicchādetvā	vibbhamati idha pana	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin VI.85	8	Ce	apaṭicchādetvā	vibbhamati idha pana	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin VI.85	9	Ce	apaṭicchādetvā	vibbhamati idha pana	0.965	no	yes	letras orden	0/2 = 0.0 %	0/0
+Vin VI.93	139	Ce	bhagavā	vigarahi buddho bhagavā	0.992	no	no	letras	0/2 = 0.0 %	0/0
+Vin VI.94	11	Ce	bhagavā	vigarahi buddho bhagavā	0.992	no	no	letras	0/2 = 0.0 %	0/0
+Vin VII.1	20	Ce	bhagavā	vigarahi buddho bhagavā	0.768	no	no	letras	0/2 = 0.0 %	0/0
+Vin VII.1	409	Se	otthariyati	bhagavato etamatthaṃ ārocesuṃ	0.965	yes	yes	letras orden general	0/2 = 0.0 %	0/0
+Vin VII.1	409	Ke	otthariyati	bhagavato etamatthaṃ ārocesuṃ	0.965	yes	yes	letras orden	0/2 = 0.0 %	0/0
+Vin VII.1	582	Ce	bhagavā	vigarahi buddho bhagavā	0.992	no	no	letras	0/2 = 0.0 %	0/0
+Vin VII.1	598	Ce	bhagavā	vigarahi buddho bhagavā	0.768	no	no	none	0/2 = 0.0 %	0/0
+Vin VII.22	10	Se	kuḍḍalepanamattenapi	navakammaṃ dassanti	0.965	no	no	none	0/2 = 0.0 %	0/0
+Vin VII.22	10	Ke	kuḍḍalepanamattenapi	navakammaṃ dassanti	0.965	no	no	none	0/2 = 0.0 %	0/1 = 0.0 %
+Vin VII.37	6	Ce	bhagavā	vigarahi buddho bhagavā	0.992	no	no	letras	0/2 = 0.0 %	0/0
+Vin VII.44	12	Ce	bhagavā	vigarahi buddho bhagavā	0.992	no	no	letras	0/2 = 0.0 %	0/0
+Vin VII.49	7	Ee	bhagavā	vigarahitvā dhammiṃ kathaṃ	0.768	no	no	none	0/2 = 0.0 %	0/0

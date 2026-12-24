@@ -1,0 +1,20 @@
+{
+ "source": "build/regeneracion-peyyalas-2",
+ "word": {
+  "without": {
+   "as it is": "18/207 = 8.7 %",
+   "moved 3 words": "10/414 = 2.4 %",
+   "where the edition reads as the VRI": "4/49 = 8.2 %"
+  },
+  "with": {
+   "as it is": "140/207 = 67.6 %",
+   "moved 3 words": "10/414 = 2.4 %",
+   "where the edition reads as the VRI": "5/49 = 10.2 %"
+  }
+ },
+ "in part": {
+  "no claim could be made": 0,
+  "as it is": "528/689 = 76.6 %",
+  "moved 3 words": "0/1378 = 0.0 %"
+ }
+}

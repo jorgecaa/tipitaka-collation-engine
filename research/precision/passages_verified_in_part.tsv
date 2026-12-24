@@ -1,0 +1,690 @@
+unit	note	edition	reading	words	from	to	score	routes	moved 3 on	moved 3 back
+Dhs I.2	241	Ce	hoti yaṃ tasmiṃ samaye	5	ap-dhs:62	ap-dhs:62	0.952	start order resume	none	resume
+Dhs I.2	245	Ce	hoti phasso cetanā paggāho	20	ap-dhs:62	ap-dhs:62	0.972	start order resume	none	resume
+Dhs I.2	248	Ce	hoti yaṃ tasmiṃ samaye	4	ap-dhs:64	ap-dhs:64	0.952	start order resume	none	resume
+Dhs I.2	250	Ce	hoti yaṃ tasmiṃ samaye	4	ap-dhs:64	ap-dhs:64	0.952	start order resume	none	resume
+Dhs I.3	266	Ce	jhānaṃ upasampajja viharati	2	ap-dhs:102	ap-dhs:102	0.952	start order resume	resume	none
+Dhs I.3	724	Ce	hoti ekā vedanā hoti	3	ap-dhs:172	ap-dhs:172	0.952	start resume	none	none
+Dhs I.3	1385	Ce	ñāṇasampayuttā rūpārammaṇaṃ vā yaṃ	39	ap-dhs:250	ap-dhs:252	0.952	start order resume	none	resume
+Dhs I.3	1386	Ce	sasaṅkhārena rūpārammaṇaṃ vā	2	ap-dhs:252	ap-dhs:252	0.952	start order resume	none	resume
+Dhs I.9	77	Ce	sakkāyadiṭṭhi idha assutavā puthujjano	6	ap-dhs-3:390	ap-dhs-3:390	0.972	start resume	none	none
+Vibh I.5	43	Ce	pajānanā vicayo pavicayo	2	ap-vbh-2:224	ap-vbh-2:224	0.952	start order resume	none	none
+Vibh I.6	1073	Ce	saṅkhāro tattha katamaṃ saṅkhārapaccayā	46	ap-vbh-6:306	ap-vbh-6:306	0.972	start order resume	none	none
+Vibh I.6	1094	Ce	viññāṇaṃ tattha katamaṃ viññāṇapaccayā	33	ap-vbh-6:306	ap-vbh-6:308	0.972	start order resume	none	none
+Vibh I.6	1233	Ce	rūpārammaṇaṃ tasmiṃ samaye saṅkhārapaccayā	63	ap-vbh-6:314	ap-vbh-6:314	0.952	start resume	resume	resume
+Vibh I.6	1486	Ce	phoṭṭhabbārammaṇaṃ tasmiṃ samaye kusalamūlapaccayā	38	ap-vbh-6:328	ap-vbh-6:328	0.972	start order resume	resume	none
+Vibh I.6	1507	Ce	ñāṇasampayuttā rūpārammaṇaṃ vā dhammārammaṇaṃ	53	ap-vbh-6:330	ap-vbh-6:330	0.952	start resume	none	resume
+Vibh I.6	1593	Ce	phoṭṭhabbārammaṇaṃ tasmiṃ samaye akusalamūlapaccayā	88	ap-vbh-6:334	ap-vbh-6:336	0.972	start order resume	none	none
+Vibh I.9	127	Ce	phasso vedanā	1	ap-vbh-6:392	ap-vbh-6:392	0.952	start order resume	none	none
+Vibh I.9	142	Ce	phasso vedanā	1	ap-vbh-6:394	ap-vbh-6:394	0.952	start order resume	none	none
+Vibh I.12	200	Ce	middhaṃ yā kāyassa akalyatā	4	ap-vbh-10:50	ap-vbh-10:50	0.972	start resume	resume	none
+Vibh I.12	201	Ce	cittaṃ yaṃ cittaṃ mano	4	ap-vbh-10:50	ap-vbh-10:50	0.972	start order resume	none	none
+Vibh I.12	212	Ce	kukkuccaṃ akappiye kappiyasaññitā vajje	12	ap-vbh-10:50	ap-vbh-10:50	0.972	start order resume	none	none
+Kv I.6	297	Ce	āyatanaṃ anāgataṃ natthiti āmantā	10	ap-kvu-1-2:378	ap-kvu-1-2:380	0.952	start resume	resume	resume
+Kv I.6	298	Ce	dhātu anāgataṃ natthīti āmantā	10	ap-kvu-1-2:380	ap-kvu-1-2:380	0.972	start resume	none	none
+Kv I.13	109	Ce	pahīnaṃ atthī tassa paravitaraṇāti	27	ap-kvu-2:488	ap-kvu-2:488	0.972	start resume	none	none
+Kv I.13	124	Ce	bhāvitā natthī tassa paravitaraṇāti	15	ap-kvu-2:490	ap-kvu-2:490	0.972	start resume	none	resume
+Kv I.17	10	Ce	vedanā kāyikaṃ sukhaṃ	2	ap-kvu-2:532	ap-kvu-2:532	0.952	start order resume	resume	none
+Kv I.61	13	Ce	rūpāvacaraṃ kusalaṃ	1	ap-kvu-5:330	ap-kvu-5:330	0.952	start order resume	resume	resume
+Kv I.61	14	Ce	rūpāvacaraṃ kusalaṃ	1	ap-kvu-5:330	ap-kvu-5:330	0.952	start order resume	resume	resume
+Kv I.61	15	Ce	rūpāvacaraṃ kusalaṃ	1	ap-kvu-5:330	ap-kvu-5:330	0.952	start order resume	resume	resume
+Kv I.65	8	Ce	rūpā iṭṭhā kantā manāpā	12	ap-kvu-8:364	ap-kvu-8:366	0.952	start resume	none	none
+Kv I.76	175	Ce	vanaropā ye janā setukārakā	3	ap-kvu-8:554	ap-kvu-8:554	0.952	start order resume	resume	none
+Kv I.79	5	Ce	nirodhoti vācaṃ bhāsato na	22	ap-kvu-11:28	ap-kvu-11:28	0.972	start resume	resume	resume
+Kv I.90	3	Ce	phoṭṭhabbe rajjeyya	1	ap-kvu-11:84	ap-kvu-11:84	0.952	start order resume	none	none
+Kv I.96	7	Ce	citte parisuddhe	1	ap-kvu-11:108	ap-kvu-11:108	0.952	start order resume	none	none
+Kv I.123	22	Ce	doso akusalo	1	ap-kvu-15:258	ap-kvu-15:258	0.952	start resume	start	none
+Kv I.131	35	Ce	kāmehi paṭhamaṃ jhānaṃ	2	ap-kvu-15:350	ap-kvu-15:350	0.952	start order resume	none	none
+Kv I.139	22	Ce	maggo aniyyāniko saṅkilesiko	2	ap-kvu-19:406	ap-kvu-19:406	0.952	start resume	none	none
+Kv I.147	22	Ce	adhippāyaiddhi buddhānaṃ vā sāvakānaṃ	7	ap-kvu-19:460	ap-kvu-19:460	0.972	start resume	none	none
+Kv I.147	24	Ce	atthi adhippāyaiddhi	1	ap-kvu-19:460	ap-kvu-19:460	0.952	start order resume	none	none
+Yam I.3	745	Ce	ti āmantā manāyatanamūlakaṃpaccanīkapuggalāvakāsa anāgatavāro	6621	ap-yam-3:204	ap-yam-3:280	0.952	resume	none	resume
+Yam I.5	62	Ce	pana samudayasaccaṃ	1	ap-yam-4:446	ap-yam-4:446	0.952	start order resume	resume	resume
+Yam I.5	152	Ce	pana maggasaccaṃ	1	ap-yam-4:452	ap-yam-4:452	0.952	start order resume	resume	resume
+Yam I.5	200	Ce	pana samudayasaccaṃ	1	ap-yam-4:456	ap-yam-4:456	0.952	start order	resume	resume
+Yam I.5	471	Ce	pana maggasaccaṃ	1	ap-yam-4:482	ap-yam-4:482	0.952	start order	resume	resume
+Yam I.5	472	Ce	pana maggasaccaṃ	1	ap-yam-4:482	ap-yam-4:482	0.952	start order	resume	resume
+Yam I.5	536	Ce	pana samudayasaccaṃ	1	ap-yam-4:492	ap-yam-4:492	0.952	start order	resume	resume
+Yam I.5	617	Ce	pana samudayasaccaṃ	1	ap-yam-4:520	ap-yam-4:520	0.952	start order	resume	resume
+Yam I.5	618	Ce	pana maggasaccaṃ	1	ap-yam-4:520	ap-yam-4:520	0.952	start order	resume	resume
+Yam I.5	619	Ce	pana maggasaccaṃ	1	ap-yam-4:520	ap-yam-4:520	0.952	start order	none	resume
+Yam I.5	665	Ce	pana samudayasaccaṃ	1	ap-yam-4:530	ap-yam-4:530	0.952	start order	resume	resume
+Yam I.7	2032	Ce	bhavarāgānusayo ca	1	ap-yam-7-5:526	ap-yam-7-5:526	0.952	start order resume	resume	start resume
+Yam II.5	474	Ce	āmantā yattha itthindriyaṃ manindriyaṃ	3	ap-yam-10-3:106	ap-yam-10-3:106	0.952	start order resume	resume	none
+Yam II.5	662	Ce	āmantā yattha itthindriyaṃ uppajjissati	125	ap-yam-10-3:238	ap-yam-10-3:240	0.952	start order resume	resume	resume
+Paṭṭh I.3	589	Ce	khandhā paccayā	1	ap-pat:68	ap-pat:68	0.952	start order resume	resume	start
+Paṭṭh I.3	956	Ce	dhammaṃ naadhipatiādimūlakaṃ	1	ap-pat:98	ap-pat:98	0.952	start order resume	resume	none
+Paṭṭh I.3	962	Ce	dhammaṃ saṃsaṭṭho	1	ap-pat:99	ap-pat:99	0.952	start order resume	resume	resume
+Paṭṭh II.1	951	Ce	parikammaṃ pubbenivāsā	1	ap-pat:453	ap-pat:453	0.952	resume	none	none
+Paṭṭh II.1	1863	Ce	nevadassanena na	1	ap-pat:510	ap-pat:510	0.952	start resume	order resume	start
+Paṭṭh II.1	2621	Ce	adhipatipaccayā tīṇi bhāvanāya tīṇi	13	ap-pat-1-12:541	ap-pat-1-12:541	0.952	start resume	none	none
+Paṭṭh III.1	510	Ce	khandhe paṭicca	1	ap-pat-2:756	ap-pat-2:756	0.952	start order resume	none	none
+DN 1	555	Ce	vatthūhi etesaṃ vā aññatarena	10	dn-1:58	dn-1:58	0.972	start order resume	none	none
+DN 1	587	Ce	vatthūhi etesaṃ vā aññatarena	10	dn-1:62	dn-1:62	0.972	start order resume	none	none
+DN 1	623	Ce	vatthūhi etesaṃ vā aññatarena	10	dn-1:66	dn-1:66	0.972	start order resume	none	none
+DN 1	629	Ce	vatthūhi etesaṃ vā aññatarena	10	dn-1:66	dn-1:66	0.972	start order resume	none	none
+DN 2	144	Ce	puthusippāyatanāni seyyathidaṃ hatthārohā	2	dn-1:92	dn-1:92	0.952	start order resume	none	none
+DN 2	196	Ce	puthusippāyatanāni seyyathīdaṃ hatthārohā	2	dn-1:94	dn-1:94	0.952	start order resume	none	none
+DN 2	225	Ce	puthusippāyatanāni seyyathīdaṃ hatthārohā	2	dn-1:98	dn-1:98	0.952	start order resume	none	none
+DN 2	251	Ce	puthusippāyatanāni seyyathidaṃ hatthārohā	2	dn-1:100	dn-1:100	0.952	start order resume	resume	none
+DN 5	409	Ce	hoti mahāsīlaṃ niṭṭhitaṃ kathañca	677	dn-1-3:296	dn-1-3:302	0.972	none	none	none
+DN 7	8	Ce	hoti kathaṃ ca āvuso	138	dn-1-6:348	dn-1-6:350	0.972	start order resume	none	none
+DN 8	119	Ce	sāmākabhakkho cepi kassapa hoti	3	dn-1-6:368	dn-1-6:368	0.952	start order resume	none	resume
+DN 8	177	Ce	sāmākabhakkho cepi kassapa hoti	3	dn-1-6:372	dn-1-6:372	0.952	start order resume	none	resume
+DN 8	181	Ce	sāmākabhakkho vā	1	dn-1-6:372	dn-1-6:372	0.952	start order resume	none	start resume
+DN 9	54	Ce	sammāsambuddho vijjācaraṇasampanno sugato lokavidū	537	dn-1-6:392	dn-1-6:398	0.972	start	none	none
+DN 9	55	Ce	hoti kathañca poṭṭhapāda bhikkhu	289	dn-1-6:398	dn-1-6:400	0.972	start order resume	resume	none
+DN 10	217	Ce	abhininnāmeti so imamhā kāyā	24	dn-1-6:470	dn-1-6:470	0.972	start order resume	none	none
+DN 10	283	Ce	pajānāti vītarāgaṃ vā cittaṃ	73	dn-1-6:474	dn-1-6:476	0.952	start order resume	resume	start
+DN 11	78	Ce	hoti kathañca kevaḍḍha bhikkhu	693	dn-1-11:502	dn-1-11:510	0.972	start resume	none	none
+DN 12	108	Ce	hoti kathañca lohicca bhikkhu	692	dn-1-11:566	dn-1-11:572	0.972	start resume	resume	none
+DN 13	327	Ce	hoti kathañca vāseṭṭha bhikkhu	586	dn-1-11:630	dn-1-11:636	0.972	start order resume	resume	none
+DN 14	784	Ce	bhagavā loke udapādi	2	dn-2:78	dn-2:78	0.952	start order resume	none	none
+DN 14	788	Ce	bhagavā loke udapādi	2	dn-2:78	dn-2:78	0.952	start order resume	none	none
+DN 14	790	Ce	bhagavati brahmacariyaṃ caritvā idhūpapannā	3	dn-2:78	dn-2:78	0.952	start order resume	none	none
+DN 14	793	Ce	bhagavā loke udapādi	2	dn-2:78	dn-2:78	0.972	order resume	none	none
+DN 16	143	Ce	paccupaṭṭhāpessanti sabrahmacārīsu	1	dn-2-3:124	dn-2-3:124	0.952	start order resume	start	resume
+DN 29	26	Ce	nigaṇṭhā dvedhikajātā	1	dn-3-5:196	dn-3-5:196	0.952	start order	resume	none
+DN 29	119	Ce	honti vinītā	1	dn-3-5:206	dn-3-5:206	0.952	start order resume	none	resume
+DN 29	123	Ce	honti vyattā	1	dn-3-5:206	dn-3-5:206	0.952	start order resume	none	resume
+DN 29	125	Ce	honti vyattā	1	dn-3-5:206	dn-3-5:206	0.952	start order resume	none	resume
+DN 29	126	Ce	honti vyattā	1	dn-3-5:206	dn-3-5:206	0.952	start order resume	none	resume
+DN 29	127	Ce	brahmacārino vyattā	1	dn-3-5:206	dn-3-5:206	0.952	start order resume	none	none
+DN 29	129	Ce	kāmabhogino vyattā	1	dn-3-5:206	dn-3-5:206	0.952	start order resume	none	none
+DN 29	132	Ce	brahmacāriniyo vyattā	1	dn-3-5:206	dn-3-5:206	0.952	start order resume	none	none
+DN 29	136	Ce	kāmabhoginiyo vyattā	1	dn-3-5:206	dn-3-5:206	0.952	start order resume	none	none
+DN 34	231	Ce	jātiṃ dve pi jātiyo	3	dn-3-10:496	dn-3-10:496	0.952	start order resume	none	none
+DN 34	379	Ce	caparaṃ āvuso	1	dn-3-10:516	dn-3-10:516	0.952	resume	none	none
+DN 34	381	Ce	caparaṃ āvuso	1	dn-3-10:516	dn-3-10:516	0.952	start order resume	none	none
+DN 34	383	Ce	caparaṃ āvuso	1	dn-3-10:516	dn-3-10:516	0.952	start order resume	resume	none
+DN 34	390	Ce	caparaṃ āvuso	1	dn-3-10:516	dn-3-10:516	0.952	start order resume	resume	none
+DN 34	392	Ce	caparaṃ āvuso dhammo ca	5	dn-3-10:516	dn-3-10:516	0.972	start order resume	none	none
+DN 34	483	Ce	bhikkhu dhammakāmo hoti piyasamudāhāro	5	dn-3-10:532	dn-3-10:532	0.972	start order resume	none	resume
+MN 9	96	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:118	mn-1:118	0.972	start resume	none	none
+MN 9	112	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:118	mn-1:118	0.972	start order resume	none	none
+MN 9	126	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:120	mn-1:120	0.972	start order resume	none	none
+MN 9	144	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:122	mn-1:122	0.972	start resume	none	none
+MN 9	158	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:122	mn-1:122	0.972	start order resume	none	none
+MN 9	173	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:124	mn-1:124	0.972	start order resume	none	none
+MN 9	187	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:124	mn-1:124	0.972	start order resume	none	none
+MN 9	202	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:126	mn-1:126	0.972	start order resume	none	none
+MN 9	218	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:128	mn-1:128	0.972	start resume	none	none
+MN 9	232	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:128	mn-1:128	0.972	start order resume	none	none
+MN 9	250	Ce	panāvuso aññopi pariyāyo āgato	5	mn-1:130	mn-1:130	0.972	start order resume	none	none
+MN 18	64	Ce	sati sotaviññāṇe sati	2	mn-1-2:282	mn-1-2:282	0.952	start order resume	resume	none
+MN 18	65	Ce	sati ghānaviññāṇe sati	2	mn-1-2:282	mn-1-2:282	0.952	start resume	resume	none
+MN 18	66	Ce	sati jivhāviññāṇe sati	2	mn-1-2:282	mn-1-2:282	0.952	start order resume	resume	none
+MN 18	67	Ce	sati kāyaviññāṇe sati	2	mn-1-2:282	mn-1-2:282	0.952	start resume	none	none
+MN 18	79	Ce	asati sotaviññāṇe asati	2	mn-1-2:282	mn-1-2:282	0.952	start order resume	resume	none
+MN 18	80	Ce	asati ghānaviññāṇe asati	2	mn-1-2:282	mn-1-2:282	0.952	start resume	resume	none
+MN 18	81	Ce	asati jivhāviññāṇe asati	2	mn-1-2:282	mn-1-2:282	0.952	start order resume	resume	none
+MN 18	82	Ce	asati kāyaviññāṇe asati	2	mn-1-2:282	mn-1-2:282	0.952	start resume	none	none
+MN 28	136	Ce	hoti bāhirā ca saddā	8	mn-1-3:460	mn-1-3:460	0.972	start order resume	none	none
+MN 28	137	Ce	hoti bāhirā ca rasā	9	mn-1-3:460	mn-1-3:460	0.972	start order resume	none	none
+MN 28	138	Ce	hoti bāhirā ca phoṭṭhabbā	9	mn-1-3:460	mn-1-3:460	0.972	start order resume	none	none
+MN 38	245	Ce	jhānaṃ upasampajja viharati pītiyāca	5	mn-1-4:630	mn-1-4:630	0.972	start order resume	resume	none
+MN 38	246	Ce	jhānaṃ upasampajja viharati sukhassaca	6	mn-1-4:630	mn-1-4:630	0.972	start order resume	none	resume
+MN 38	252	Ce	sutvā piyarūpe sadde	2	mn-1-4:632	mn-1-4:632	0.952	start order resume	none	none
+MN 38	253	Ce	ghāyitvā piyarūpe gandhe	2	mn-1-4:632	mn-1-4:632	0.952	start order resume	none	none
+MN 38	254	Ce	sāyitvā piyarūpe rase	2	mn-1-4:632	mn-1-4:632	0.952	start order resume	none	none
+MN 38	255	Ce	phusitvā piyarūpe phoṭṭhabbe	2	mn-1-4:632	mn-1-4:632	0.952	start order resume	none	none
+MN 50	72	Ce	cetasā ekaṃ disaṃ pharitvā	4	mn-1-5:782	mn-1-5:782	0.972	start order resume	resume	resume
+MN 50	73	Ce	cetasā ekaṃ disaṃ pharitvā	4	mn-1-5:782	mn-1-5:782	0.972	start order resume	start	resume
+MN 50	81	Ce	cetasā ekaṃ disaṃ pharitvā	4	mn-1-5:782	mn-1-5:782	0.972	start order resume	resume	resume
+MN 50	82	Ce	cetasā ekaṃ disaṃ pharitvā	4	mn-1-5:782	mn-1-5:782	0.972	start order resume	start	resume
+MN 52	19	Ce	abhisañcetayitaṃ yaṃ kho pana	12	mn-2:22	mn-2:22	0.972	start order resume	none	none
+MN 54	190	Ce	jātiyo tissopi jātiyo	2	mn-2:50	mn-2:50	0.952	start resume	none	none
+MN 75	89	Ce	rūpehi iṭṭhehi kantehi manāpehi	13	mn-2-3:292	mn-2-3:292	0.972	start resume	none	none
+MN 76	194	Ce	bhagavā so imaṃ lokaṃ	22	mn-2-3:324	mn-2-3:324	0.972	start order resume	none	none
+MN 86	15	Ce	gopālakā pasupālakā kassakā pathāvino	20	mn-2-4:516	mn-2-4:516	0.972	start order resume	start resume	resume
+MN 94	54	Ce	dvālopiko vā	1	mn-2-5:634	mn-2-5:634	0.952	start order resume	resume	start resume
+MN 104	30	Ce	dvedhikajātā bhaṇḍanajātā kalahajātā vivādāpannā	7	mn-3:52	mn-3:52	0.972	start order resume	none	none
+MN 120	13	Ce	brāhmaṇamahāsālānaṃ vā	1	mn-3-2:256	mn-3-2:256	0.952	start order resume	resume	none
+MN 124	37	Ce	sibbitā yampāyasmā dhārema asīti	4	mn-3-3:298	mn-3-3:298	0.952	start order resume	none	none
+MN 124	39	Ce	rajitā yampāyasmā dhārema asīti	3	mn-3-3:298	mn-3-3:298	0.952	start order resume	none	resume
+MN 124	41	Ce	sibbitā yampāyasmā dhārema asīti	3	mn-3-3:298	mn-3-3:298	0.952	start order resume	none	resume
+MN 124	44	Ce	sāditā yampāyasmā dhārema asīti	4	mn-3-3:298	mn-3-3:298	0.952	order resume	none	order
+MN 124	45	Ce	nimanteyyāti yampāyasmā dhārema asīti	3	mn-3-3:298	mn-3-3:298	0.952	start order resume	none	none
+MN 124	48	Ce	gāthaṃ yampāyasmā dhārema asīti	7	mn-3-3:298	mn-3-3:298	0.972	start order resume	start order	resume
+MN 124	54	Ce	upaṭṭhāpetā yampāyasmā dhārema asīti	7	mn-3-3:298	mn-3-3:300	0.972	start order resume	start order	none
+MN 124	58	Ce	gaddūhanamattampi yampāyasmā dhārema asīti	7	mn-3-3:300	mn-3-3:300	0.972	start order resume	none	resume
+MN 125	143	Ce	duggate yathākammūpage satte pajānāti	10	mn-3-3:316	mn-3-3:316	0.952	start resume	none	none
+MN 130	78	Ce	tacchanti so tattha dukkhā	3	mn-3-3:390	mn-3-3:390	0.952	start order resume	resume	none
+MN 130	81	Ce	tacchanti so tattha dukkhā	3	mn-3-3:390	mn-3-3:390	0.952	start order resume	resume	none
+MN 130	84	Ce	paccāsārentipi so tattha dukkhā	3	mn-3-3:390	mn-3-3:390	0.952	start order resume	resume	none
+MN 130	86	Ce	oropentipi so tattha dukkhā	3	mn-3-3:390	mn-3-3:390	0.952	start order resume	resume	none
+MN 133	44	Ce	saddāti tattha chandarāgapaṭibaddhaṃ hoti	3	mn-3-4:416	mn-3-4:416	0.952	start order resume	none	none
+MN 134	37	Ce	nānvāgameti evaṃrūpo ahosiṃ atītamaddhānanti	22	mn-3-4:428	mn-3-4:428	0.972	start order resume	resume	resume
+MN 134	38	Ce	paṭikaṅkhati evaṃrūpo siyaṃ anāgatamaddhānanti	20	mn-3-4:428	mn-3-4:428	0.972	start order resume	none	resume
+MN 134	39	Ce	nappaṭikaṅkhati evaṃrūpo siyaṃ anāgatamaddhānanti	22	mn-3-4:428	mn-3-4:428	0.972	start resume	resume	resume
+MN 144	66	Ce	sāriputta ghānaviññāṇaṃ	1	mn-3-5:540	mn-3-5:540	0.952	start order resume	start	resume
+MN 144	67	Ce	sāriputta jivhāviññāṇaṃ	1	mn-3-5:540	mn-3-5:540	0.952	start order resume	none	none
+MN 144	68	Ce	sāriputta kāyaviññāṇaṃ	1	mn-3-5:540	mn-3-5:540	0.952	start order resume	none	none
+MN 146	101	Ce	jivhā niccā vā aniccā	6	mn-3-5:564	mn-3-5:564	0.972	start order resume	none	none
+SN 4.22	19	Ce	paṭisallīnassa evaṃ cetaso parivitakko	15	sn-1-3:218	sn-1-3:218	0.972	start order resume	none	none
+SN 4.25	48	Ce	abhinimminitvā yena bhagavā	2	sn-1-3:228	sn-1-3:228	0.952	start order resume	none	none
+SN 12.27	9	Ce	jāti yā tesaṃ tesaṃ	35	sn-2:66	sn-2:66	0.972	start order resume	resume	none
+SN 12.29	4	Ce	bhavaṃ na parijānanti	2	sn-2:70	sn-2:70	0.952	start order resume	none	start resume
+SN 12.32	174	Ce	tīṇi rattindivāni cepi maṃ	4	sn-2:86	sn-2:86	0.972	start order resume	start	resume
+SN 12.41	37	Ce	viññāṇaṃ viññāṇapaccayā nāmarūpaṃ	2	sn-2-1-5:108	sn-2-1-5:108	0.952	start order resume	none	none
+SN 12.42	12	Ce	buddhe aveccappasādena samannāgato hoti	3	sn-2-1-5:110	sn-2-1-5:110	0.952	start order resume	resume	none
+SN 12.42	13	Ce	saṅghe aveccappasādena samannāgato hoti	3	sn-2-1-5:110	sn-2-1-5:110	0.952	start order resume	none	none
+SN 12.47	4	Ce	saddhiṃ sammodi	1	sn-2-1-5:118	sn-2-1-5:118	0.952	start order resume	resume	none
+SN 12.48	3	Ce	bhagavā tenupasaṅkami upasaṅkamitvā bhagavatā	5	sn-2-1-5:118	sn-2-1-5:118	0.972	start order resume	resume	none
+SN 12.51	17	Ce	vedanā panāyaṃ kinnidānā	2	sn-2-1-5:128	sn-2-1-5:128	0.952	start order resume	resume	start resume
+SN 12.51	18	Ce	panidaṃ kinnidānaṃ	1	sn-2-1-5:128	sn-2-1-5:128	0.952	start order resume	resume	start resume
+SN 12.51	19	Ce	panidaṃ kinnidānaṃ	1	sn-2-1-5:128	sn-2-1-5:128	0.952	start order resume	none	resume
+SN 12.58	5	Ce	hoti nāmarūpapaccayā saḷāyatanaṃ evametassa	7	sn-2-1-5:142	sn-2-1-5:142	0.972	start order resume	none	none
+SN 12.59	4	Ce	mūlāni adhogamāni dīghamaddhānaṃ tiṭṭheyya	3	sn-2-1-5:142	sn-2-1-5:142	0.972	start order resume	none	none
+SN 12.59	7	Ce	hoti viññāṇapaccayā nāmarūpaṃ evametassa	7	sn-2-1-5:142	sn-2-1-5:142	0.972	start	none	none
+SN 12.61	2	Ce	ārāme tatra avoca	2	sn-2-1-5:148	sn-2-1-5:148	0.952	start order resume	none	none
+SN 12.66	66	Ce	piyarūpaṃ sātarūpaṃ taṃ niccato	38	sn-2-1-5:172	sn-2-1-5:172	0.972	start resume	resume	none
+SN 12.66	90	Ce	pajahissanti te	1	sn-2-1-5:172	sn-2-1-5:172	0.952	start order resume	none	resume
+SN 12.66	125	Ce	anāgatamaddhānaṃ samaṇā vā brāhmaṇā	28	sn-2-1-5:174	sn-2-1-5:174	0.972	start resume	none	none
+SN 12.67	89	Ce	ce āvuso bhikkhu	2	sn-2-1-5:180	sn-2-1-5:180	0.952	start order resume	resume	none
+SN 12.67	92	Ce	ce nibbidāya diṭṭhadhammanibbānappatto bhikkhūti	5	sn-2-1-5:180	sn-2-1-5:180	0.972	start order resume	none	resume
+SN 12.70	156	Ce	cavamāne uppajjamāne	1	sn-2-1-5:198	sn-2-1-5:198	0.952	start order resume	none	none
+SN 14.7	6	Ce	rūpapariyesanā saddadhātuṃ bhikkhave paṭicca	3	sn-2-2:226	sn-2-2:226	0.952	start order resume	none	none
+SN 14.8	11	Ce	rūpasaññā no rūpasaññaṃ paṭicca	8	sn-2-2:228	sn-2-2:228	0.972	start	none	none
+SN 14.33	15	Ce	tejodhātuyā assādo abhavissa nissaranti	3	sn-2-2:268	sn-2-2:268	0.952	start order resume	none	resume
+SN 14.35	4	Ce	tejodhātuṃ abhinandati	1	sn-2-2:272	sn-2-2:272	0.952	start order resume	resume	start resume
+SN 15.6	3	Ce	bhagavā tenupasaṅkami	1	sn-2-2:282	sn-2-2:282	0.952	start resume	resume	none
+SN 15.7	3	Ce	bhagavā tenupasaṅkamiṃsu	1	sn-2-2:282	sn-2-2:282	0.952	start order resume	resume	none
+SN 16.9	22	Ce	pahānā dukkhassa ca pahāṇā	3	sn-2-2:322	sn-2-2:322	0.952	start order resume	none	none
+SN 16.9	59	Ce	sotadhātuyā ubho sadde suṇāti	4	sn-2-2:324	sn-2-2:324	0.952	start order resume	resume	none
+SN 18.12-20	3	Ce	dhammā niccā vā aniccā	17	sn-2-5:382	sn-2-5:382	0.972	start order resume	none	none
+SN 18.12-20	5	Ce	manoviññāṇaṃ niccaṃ vā aniccaṃ	17	sn-2-5:382	sn-2-5:384	0.972	start resume	none	none
+SN 18.12-20	6	Ce	manosamphasso nicco vā anicco	17	sn-2-5:384	sn-2-5:384	0.972	start resume	resume	none
+SN 18.12-20	7	Ce	vedanā niccā vā aniccā	6	sn-2-5:384	sn-2-5:384	0.972	start resume	resume	none
+SN 18.12-20	8	Ce	vedanā niccā vā aniccā	17	sn-2-5:384	sn-2-5:384	0.972	start resume	none	resume
+SN 18.12-20	10	Ce	dhammasaññā niccā vā aniccā	17	sn-2-5:384	sn-2-5:384	0.972	start resume	none	none
+SN 18.12-20	12	Ce	dhammasañcetanā niccā vā aniccā	17	sn-2-5:384	sn-2-5:384	0.972	start resume	none	none
+SN 18.12-20	15	Ce	viññāṇadhātu niccā vā aniccā	17	sn-2-5:384	sn-2-5:386	0.972	start order resume	start	none
+SN 18.12-20	16	Ce	rāhula sutavā ariya sāvako	3	sn-2-5:386	sn-2-5:386	0.952	start order resume	none	none
+SN 22.13	3	Ce	passaṃ bhikkhave	1	sn-3:38	sn-3:38	0.952	start order resume	none	none
+SN 22.18	7	Ce	passaṃ bhikkhave	1	sn-3:40	sn-3:40	0.952	start order resume	none	none
+SN 22.19	3	Ce	passaṃ bhikkhave	1	sn-3:42	sn-3:42	0.952	start order resume	none	none
+SN 22.24	6	Ce	saññaṃ abhijānaṃ	1	sn-3:48	sn-3:48	0.952	start order resume	resume	none
+SN 22.27	3	Ce	bhikkhave assādapariyesanaṃ acariṃ	2	sn-3:52	sn-3:52	0.952	start order resume	resume	none
+SN 22.27	4	Ce	bhikkhave assādapariyesanaṃ acariṃ	2	sn-3:52	sn-3:52	0.952	start order resume	resume	resume
+SN 22.27	5	Ce	bhikkhave assādapariyesanaṃ acariṃ	2	sn-3:52	sn-3:52	0.952	start order resume	resume	resume
+SN 22.28	5	Ce	vedanāya assādo abhavissa	2	sn-3:54	sn-3:54	0.952	start order resume	none	none
+SN 22.28	6	Ce	saññāya assādo abhavissa	2	sn-3:54	sn-3:54	0.952	start order resume	none	resume
+SN 22.30	3	Ce	vedanāya uppādo	1	sn-3:56	sn-3:56	0.952	start order resume	resume	none
+SN 22.30	4	Ce	saññāya uppādo	1	sn-3:56	sn-3:56	0.972	start order resume	resume	none
+SN 22.30	5	Ce	saṅkhārānaṃ uppādo	1	sn-3:56	sn-3:56	0.972	start order resume	resume	resume
+SN 22.30	9	Ce	vedanāya nirodho	1	sn-3:56	sn-3:56	0.952	start order resume	resume	none
+SN 22.30	10	Ce	saññāya nirodho	1	sn-3:56	sn-3:56	0.972	start order resume	resume	none
+SN 22.30	11	Ce	saṅkhārānaṃ nirodho	1	sn-3:56	sn-3:56	0.972	start order resume	resume	resume
+SN 22.36	3	Ce	bhagavā tenupasaṅkami	1	sn-3:64	sn-3:64	0.952	start order resume	resume	none
+SN 22.36	35	Ce	daṭṭhabboti atha kho so	24	sn-3:66	sn-3:66	0.972	start order resume	none	none
+SN 22.37	11	Ce	vedanāya uppādo	1	sn-3:68	sn-3:68	0.952	start order resume	start	none
+SN 22.40	4	Ce	vihareyya vedanāya saññāya saṅkhāresu	48	sn-3:72	sn-3:72	0.972	start resume	none	none
+SN 22.41	4	Ce	vihareyya vedanāya saññāya saṅkhāresu	47	sn-3:72	sn-3:72	0.972	start resume	none	resume
+SN 22.42	5	Ce	viharanto vedanāya saññāya saṅkhāresu	6	sn-3:74	sn-3:74	0.952	start resume	none	start resume
+SN 22.43	19	Ce	saññāya tveva bhikkhave	2	sn-3:78	sn-3:78	0.952	start order resume	resume	none
+SN 22.44	9	Ce	attato samanupassati	1	sn-3:80	sn-3:80	0.952	start order resume	none	none
+SN 22.49	9	Ce	saññāya dukkhāya vipariṇāmadhammāya	2	sn-3:86	sn-3:86	0.952	start order resume	resume	none
+SN 22.49	15	Ce	vedanāya dukkhāya vipariṇāmadhammāya	2	sn-3:86	sn-3:86	0.952	start order resume	resume	none
+SN 22.53	25	Ce	bhikkhave bhikkhuno	1	sn-3-1-2:94	sn-3-1-2:94	0.952	start order resume	start order	none
+SN 22.53	26	Ce	bhikkhave bhikkhuno	1	sn-3-1-2:94	sn-3-1-2:94	0.952	start order resume	start	order resume
+SN 22.54	32	Ce	ce bhikkhave bhikkhuno	2	sn-3-1-2:96	sn-3-1-2:96	0.952	start order resume	start resume	none
+SN 22.54	33	Ce	ce bhikkhave bhikkhuno	2	sn-3-1-2:96	sn-3-1-2:96	0.952	start order resume	start resume	start resume
+SN 22.55	37	Ce	vedanaṃ aniccā vedanāti	2	sn-3-1-2:100	sn-3-1-2:100	0.952	start order resume	none	none
+SN 22.55	38	Ce	saṅkhāre aniccā saṅkhārāti	2	sn-3-1-2:100	sn-3-1-2:100	0.952	start order resume	none	none
+SN 22.55	39	Ce	rūpaṃ dukkhaṃ rūpanti yathābhūtaṃ	10	sn-3-1-2:100	sn-3-1-2:100	0.972	start resume	none	none
+SN 22.55	41	Ce	rūpaṃ anattaṃ rūpanti yathābhūtaṃ	10	sn-3-1-2:100	sn-3-1-2:100	0.972	start resume	none	resume
+SN 22.55	43	Ce	rūpaṃ saṅkhataṃ rūpanti yathābhūtaṃ	10	sn-3-1-2:100	sn-3-1-2:100	0.972	start order resume	none	resume
+SN 22.55	45	Ce	vedanā vibhavissatīti	1	sn-3-1-2:100	sn-3-1-2:100	0.952	start order resume	start	resume
+SN 22.56	22	Ce	vedanaṃ abbhaññāsiṃ	1	sn-3-1-2:104	sn-3-1-2:104	0.952	start order resume	resume	resume
+SN 22.56	49	Ce	sammāsamādhi ye hi keci	11	sn-3-1-2:106	sn-3-1-2:106	0.972	start order resume	resume	none
+SN 22.57	7	Ce	saññaṃ pajānāti	1	sn-3-1-2:108	sn-3-1-2:108	0.972	start order resume	resume	resume
+SN 22.64	10	Ce	daṭṭhabboti atha kho so	17	sn-3-1-2:128	sn-3-1-2:128	0.972	start order resume	none	none
+SN 22.65	12	Ce	daṭṭhabboti atha kho so	17	sn-3-1-2:130	sn-3-1-2:130	0.972	start order resume	none	none
+SN 22.66	4	Ce	vedanā aniccā	1	sn-3-1-2:132	sn-3-1-2:132	0.972	start order resume	resume	none
+SN 22.66	8	Ce	daṭṭhabboti atha kho so	7	sn-3-1-2:132	sn-3-1-2:132	0.972	start order resume	none	none
+SN 22.67	3	Ce	vedanā dukkhā	1	sn-3-1-2:132	sn-3-1-2:132	0.952	start order resume	resume	none
+SN 22.67	5	Ce	vedanā dukkhā	1	sn-3-1-2:134	sn-3-1-2:134	0.952	start order resume	resume	none
+SN 22.67	6	Ce	daṭṭhabboti atha kho so	7	sn-3-1-2:134	sn-3-1-2:134	0.972	start order resume	none	none
+SN 22.68	3	Ce	vedanā anattā	1	sn-3-1-2:134	sn-3-1-2:134	0.952	start order resume	resume	resume
+SN 22.68	7	Ce	daṭṭhabboti atha kho so	7	sn-3-1-2:134	sn-3-1-2:134	0.972	start order resume	none	none
+SN 22.69	9	Ce	vedanā anattaniyā	1	sn-3-1-2:136	sn-3-1-2:136	0.972	start order resume	start	resume
+SN 22.69	11	Ce	daṭṭhabboti atha kho so	7	sn-3-1-2:136	sn-3-1-2:136	0.972	start order resume	none	none
+SN 22.81	36	Ce	saññaṃ attato samanupassati api	20	sn-3-1-2:166	sn-3-1-2:166	0.952	start order resume	resume	none
+SN 22.81	54	Ce	anicco saṅkhato paṭiccasampanno sāpi	13	sn-3-1-2:168	sn-3-1-2:168	0.972	start order resume	none	none
+SN 22.82	72	Ce	tasmātiha bhikkhave yaṃ kiñci	74	sn-3-1-2:178	sn-3-1-2:178	0.972	resume	none	none
+SN 22.83	9	Ce	tasmātiha āvuso ānanda yaṃ	76	sn-3-1-2:182	sn-3-1-2:182	0.972	resume	none	none
+SN 22.83	10	Ce	passaṃ āvuso ānanda sutavā	18	sn-3-1-2:182	sn-3-1-2:182	0.972	start resume	none	none
+SN 22.84	9	Ce	vedanāya avigatarāgassa avigatataṇhassa vedanāya	18	sn-3-1-2:184	sn-3-1-2:184	0.972	start order resume	none	none
+SN 22.84	22	Ce	tasmātiha tissa yaṃ kiñci	74	sn-3-1-2:186	sn-3-1-2:186	0.972	order resume	none	none
+SN 22.84	23	Ce	passaṃ tissa sutavā ariyasāvako	9	sn-3-1-2:186	sn-3-1-2:186	0.972	start order resume	none	none
+SN 22.85	29	Ce	passaṃ āvuso yamaka sutavā	6	sn-3-1-2:192	sn-3-1-2:192	0.972	start order resume	none	none
+SN 22.85	98	Ce	vedanaṃ na upeti	2	sn-3-1-2:198	sn-3-1-2:198	0.972	start order resume	resume	none
+SN 22.86	46	Ce	tasmātiha anurādha yaṃ kiñci	74	sn-3-1-2:204	sn-3-1-2:204	0.972	start order resume	resume	none
+SN 22.86	47	Ce	passaṃ ariyasāvako rūpasmimpi nibbindati	3	sn-3-1-2:204	sn-3-1-2:204	0.952	start order resume	none	none
+SN 22.90	26	Ce	aniccaṃ vedanā saññā saṅkhārā	3	sn-3-1-2:230	sn-3-1-2:230	0.952	start order resume	none	none
+SN 22.93	17	Ce	vedanaṃ attato samanupassati vedanāya	13	sn-3-1-2:236	sn-3-1-2:236	0.972	start order resume	none	none
+SN 22.94	12	Ce	aniccā dukkhā viparināmadhammaṃ atthisammatā	21	sn-3-1-2:238	sn-3-1-2:238	0.972	start order resume	none	none
+SN 22.94	26	Ce	bhikkhave loke lokadhammo	2	sn-3-1-2:240	sn-3-1-2:240	0.952	start order resume	resume	resume
+SN 22.94	27	Ce	bhikkhave loke lokadhammo	2	sn-3-1-2:240	sn-3-1-2:240	0.952	start order resume	resume	resume
+SN 22.95	20	Ce	saññā atītānāgatapaccuppannā yā dūre	28	sn-3-1-2:242	sn-3-1-2:242	0.972	start	none	none
+SN 22.97	27	Ce	tasmātiha bhikkhu	1	sn-3-1-2:254	sn-3-1-2:254	0.952	start order resume	none	none
+SN 22.97	29	Ce	passaṃ bhikkhu sutavā ariyasāvako	3	sn-3-1-2:254	sn-3-1-2:254	0.952	start order resume	none	none
+SN 22.100	10	Ce	vedanaṃ etaṃ mama	2	sn-3-1-2:258	sn-3-1-2:258	0.972	start order resume	resume	resume
+SN 22.100	34	Ce	viññāṇaṃ niccaṃ vā aniccaṃ	6	sn-3-1-2:260	sn-3-1-2:260	0.972	start order resume	none	resume
+SN 22.113	5	Ce	saññaṃ nappajānāti	1	sn-3-1-3:284	sn-3-1-3:284	0.952	start order resume	resume	resume
+SN 22.114	5	Ce	vedanaṃ pajānāti	1	sn-3-1-3:284	sn-3-1-3:284	0.972	start order resume	none	resume
+SN 22.117	18	Ce	saṅkhāre attato samanupassati saṅkhāresu	24	sn-3-1-3:288	sn-3-1-3:288	0.952	start order resume	none	none
+SN 22.117	31	Ce	attato samanupassati na vedanāya	20	sn-3-1-3:288	sn-3-1-3:288	0.972	start	none	none
+SN 22.117	33	Ce	attato samanupassati na saṅkhāresu	20	sn-3-1-3:290	sn-3-1-3:290	0.972	start resume	none	none
+SN 22.119	3	Ce	vedanaṃ netaṃ mama	2	sn-3-1-3:290	sn-3-1-3:290	0.952	start order resume	start	none
+SN 22.119	5	Ce	evaṃ passaṃ bhikkhave sutavā	6	sn-3-1-3:292	sn-3-1-3:292	0.972	start resume	none	none
+SN 22.122	18	Ce	aniccato dukkhato	1	sn-3-1-3:294	sn-3-1-3:294	0.952	start order resume	none	none
+SN 22.122	25	Ce	aniccato dukkhato	1	sn-3-1-3:294	sn-3-1-3:294	0.952	start order resume	none	none
+SN 22.122	32	Ce	aniccato dukkhato	1	sn-3-1-3:294	sn-3-1-3:294	0.952	start order resume	none	none
+SN 22.122	37	Ce	aniccato dukkhato	1	sn-3-1-3:294	sn-3-1-3:294	0.952	start order resume	none	none
+SN 22.122	42	Ce	aniccato dukkhato	1	sn-3-1-3:296	sn-3-1-3:296	0.952	start resume	none	none
+SN 22.122	45	Ce	aniccato dukkhato	1	sn-3-1-3:296	sn-3-1-3:296	0.952	start resume	none	none
+SN 22.123	13	Ce	aniccato dukkhato	1	sn-3-1-3:296	sn-3-1-3:296	0.952	start resume	none	none
+SN 22.123	14	Ce	aniccato dukkhato	1	sn-3-1-3:296	sn-3-1-3:296	0.952	start resume	none	none
+SN 22.137	3	Ce	saññā aniccā	1	sn-3-1-3:314	sn-3-1-3:314	0.952	start order resume	resume	none
+SN 22.147	3	Ce	vihareyya so rūpe aniccānupassī	43	sn-3-1-3:320	sn-3-1-3:320	0.972	start order resume	none	none
+SN 22.148	5	Ce	vihareyya so rūpe dukkhānupassī	49	sn-3-1-3:322	sn-3-1-3:322	0.972	resume	none	none
+SN 22.150	8	Ce	passaṃ bhikkhave sutavā ariyasāvako	9	sn-3-1-3:324	sn-3-1-3:324	0.972	start order resume	none	none
+SN 22.151	4	Ce	abhinivissa etaṃ mama esohamasmi	13	sn-3-1-3:326	sn-3-1-3:326	0.972	start order resume	none	none
+SN 22.157	4	Ce	panāniccaṃ dukkhaṃ vā taṃ	43	sn-3-1-3:334	sn-3-1-3:334	0.972	start resume	resume	none
+SN 22.158	7	Ce	panāniccaṃ dukkhaṃ vā taṃ	43	sn-3-1-3:336	sn-3-1-3:336	0.972	start resume	resume	resume
+SN 23.1	7	Ce	sati māro vā assa	26	sn-3-2:340	sn-3-2:340	0.972	start order resume	resume	none
+SN 23.1	8	Ce	sati māro vā assa	26	sn-3-2:340	sn-3-2:340	0.972	start order resume	none	resume
+SN 23.2	6	Ce	vedanāya yo chando yo	4	sn-3-2:342	sn-3-2:342	0.952	start order resume	start	none
+SN 23.3	14	Ce	vedanāya yo chando	2	sn-3-2:344	sn-3-2:344	0.952	start order resume	resume	none
+SN 23.12	3	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:352	sn-3-2:352	0.952	start order resume	none	none
+SN 23.13	6	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:352	sn-3-2:352	0.952	start order resume	none	none
+SN 23.14	6	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:354	sn-3-2:354	0.952	start order resume	none	none
+SN 23.15	5	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:354	sn-3-2:354	0.952	start order resume	none	none
+SN 23.16	5	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:354	sn-3-2:354	0.952	start order resume	none	none
+SN 23.17	5	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:356	sn-3-2:356	0.952	start order resume	none	none
+SN 23.18	4	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:356	sn-3-2:356	0.952	start order resume	none	none
+SN 23.19	5	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:356	sn-3-2:356	0.952	start order resume	none	none
+SN 23.20	4	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:358	sn-3-2:358	0.952	start order resume	none	none
+SN 23.21	4	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:358	sn-3-2:358	0.952	start order resume	none	none
+SN 23.22	6	Ce	passaṃ rādha sutavā ariyasāvako	3	sn-3-2:358	sn-3-2:358	0.952	start order resume	none	none
+SN 24.7	9	Ce	paccayo sattānaṃ saṅkilesāya chasvevābhijātisu	3	sn-3-2:396	sn-3-2:396	0.952	start resume	none	none
+SN 24.7	12	Ce	paccayo sattānaṃ saṅkilesāya chasvevābhijātisu	3	sn-3-2:396	sn-3-2:396	0.952	start resume	resume	none
+SN 24.10	3	Ce	sati rūpaṃ upādāya rūpaṃ	19	sn-3-2:404	sn-3-2:404	0.972	start order	none	none
+SN 27.2	3	Ce	saddesu chandarāgo	1	sn-3-2:458	sn-3-2:458	0.952	start order resume	resume	resume
+SN 27.2	4	Ce	gandhesu chandarāgo	1	sn-3-2:458	sn-3-2:458	0.972	start order resume	resume	none
+SN 27.2	5	Ce	rasesu chandarāgo	1	sn-3-2:458	sn-3-2:458	0.972	start order resume	resume	resume
+SN 27.2	6	Ce	phoṭṭhabbesu chandarāgo	1	sn-3-2:458	sn-3-2:458	0.972	start order resume	resume	resume
+SN 27.3	2	Ce	sotaviññāṇasmiṃ chandarāgo	1	sn-3-2:458	sn-3-2:458	0.952	start order resume	resume	resume
+SN 27.3	3	Ce	ghānaviññāṇasmiṃ chandarāgo	1	sn-3-2:458	sn-3-2:458	0.972	start order resume	resume	resume
+SN 27.3	4	Ce	jivhāviññāṇasmiṃ chandarāgo	1	sn-3-2:458	sn-3-2:458	0.972	start order resume	resume	resume
+SN 27.3	5	Ce	kāyaviññāṇasmiṃ chandarāgo	1	sn-3-2:458	sn-3-2:458	0.972	start order resume	resume	resume
+SN 27.4	4	Ce	sotasamphassasmiṃ chandarāgo	1	sn-3-2:460	sn-3-2:460	0.952	start order resume	resume	resume
+SN 27.4	5	Ce	ghānasamphassasmiṃ chandarāgo	1	sn-3-2:460	sn-3-2:460	0.972	start order resume	resume	resume
+SN 27.4	6	Ce	jivhāsamphassasmiṃ chandarāgo	1	sn-3-2:460	sn-3-2:460	0.972	start order resume	resume	resume
+SN 27.4	7	Ce	kāyasamphassasmiṃ chandarāgo	1	sn-3-2:460	sn-3-2:460	0.972	start order resume	resume	resume
+SN 27.5	4	Ce	vedanāya chandarāgo	1	sn-3-2:460	sn-3-2:460	0.952	start order resume	start order	resume
+SN 27.5	5	Ce	vedanāya chandarāgo	1	sn-3-2:460	sn-3-2:460	0.952	start order resume	start order	order resume
+SN 27.5	6	Ce	vedanāya chandarāgo	1	sn-3-2:460	sn-3-2:460	0.952	start order resume	start order	order resume
+SN 27.5	7	Ce	vedanāya chandarāgo	1	sn-3-2:460	sn-3-2:460	0.952	start order resume	resume	order resume
+SN 27.6	4	Ce	saddasaññāya chandarāgo	1	sn-3-2:460	sn-3-2:460	0.952	start order resume	resume	resume
+SN 27.6	5	Ce	gandhasaññāya chandarāgo	1	sn-3-2:460	sn-3-2:460	0.972	start order resume	resume	none
+SN 27.6	6	Ce	rasasaññāya chandarāgo	1	sn-3-2:460	sn-3-2:460	0.972	start order resume	resume	resume
+SN 27.6	7	Ce	phoṭṭhabbasaññāya chandarāgo	1	sn-3-2:460	sn-3-2:460	0.972	start order resume	resume	resume
+SN 27.7	3	Ce	saddasañcetanāya chandarāgo	1	sn-3-2:462	sn-3-2:462	0.952	start order resume	resume	resume
+SN 27.7	4	Ce	gandhasañcetanāya chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	resume
+SN 27.7	5	Ce	rasasañcetanāya chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	resume
+SN 27.7	6	Ce	phoṭṭhabbasañcetanāya chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	resume
+SN 27.8	3	Ce	saddataṇhāya chandarāgo	1	sn-3-2:462	sn-3-2:462	0.952	start order resume	resume	resume
+SN 27.8	4	Ce	gandhataṇhāya chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	none
+SN 27.8	5	Ce	rasataṇhāya chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	resume
+SN 27.8	6	Ce	phoṭṭhabbataṇhāya chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	resume
+SN 27.9	4	Ce	āpodhātuyā chandarāgo	1	sn-3-2:462	sn-3-2:462	0.952	start order resume	resume	resume
+SN 27.9	5	Ce	tejodhātuyā chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	none
+SN 27.9	7	Ce	vāyodhātuyā chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	resume
+SN 27.9	9	Ce	ākāsadhātuyā chandarāgo	1	sn-3-2:462	sn-3-2:462	0.972	start order resume	resume	resume
+SN 27.10	3	Ce	upakkileso yo vedanāya chandarāgo	9	sn-3-2:464	sn-3-2:464	0.972	start order resume	resume	resume
+SN 35.29	38	Ce	nibbindati yampidaṃ cakkhusamphassapaccayā uppajjati	20	sn-4:44	sn-4:44	0.952	start resume	none	none
+SN 35.32	16	Ce	bhante yaṃ panāniccaṃ dukkhaṃ	60	sn-4:52	sn-4:52	0.972	start resume	resume	resume
+SN 35.33	23	Ce	nirodhadhammaṃ kiñca bhikkhave sabbaṃ	67	sn-4:60	sn-4:60	0.972	start	none	none
+SN 35.34	5	Ce	aniccaṃ sotaṃ	1	sn-4:62	sn-4:62	0.952	start order resume	none	none
+SN 35.35	5	Ce	upassaṭṭhaṃ sotaṃ	1	sn-4:64	sn-4:64	0.952	start	none	none
+SN 35.44	10	Ce	jivhāviññāṇaṃ tiṇṇaṃ saṅgati phasso	29	sn-4:76	sn-4:76	0.972	start order resume	none	none
+SN 35.45	11	Ce	bhante yaṃ panāniccaṃ dukkhaṃ	34	sn-4:78	sn-4:78	0.972	start	none	none
+SN 35.46	20	Ce	rasā iṭṭhā kantā manāpā	36	sn-4:82	sn-4:82	0.972	start order resume	resume	resume
+SN 35.51	4	Ce	jivhā natthi rasā	2	sn-4:90	sn-4:90	0.952	start resume	none	none
+SN 35.104	9	Ce	vuccati santi bhikkhave sotaviññeyyā	12	sn-4:180	sn-4:180	0.952	start order resume	none	none
+SN 35.108	3	Ce	hoti sotasmiṃ sati ghānasmiṃ	4	sn-4:186	sn-4:186	0.952	start order resume	none	none
+SN 35.108	6	Ce	bhante sotaṃ niccaṃ vā	14	sn-4:186	sn-4:186	0.972	start order resume	resume	none
+SN 35.108	7	Ce	jivhā niccā vā aniccā	6	sn-4:186	sn-4:186	0.972	start order resume	resume	none
+SN 35.109	5	Ce	dhammo yo tattha chandarāgo	7	sn-4:188	sn-4:188	0.972	start resume	resume	resume
+SN 35.110	4	Ce	upādānaṃ sotaṃ ghānaṃ	2	sn-4:188	sn-4:188	0.952	start order resume	none	none
+SN 35.111	3	Ce	dukkhakkhayāya sotaṃ ghānaṃ	2	sn-4:188	sn-4:188	0.952	start order resume	none	none
+SN 35.113	20	Ce	hoti sotañca paṭicca ghānañca	4	sn-4:190	sn-4:190	0.972	start order	none	none
+SN 35.121	24	Ce	bhante kāyo	1	sn-4-1-12:222	sn-4-1-12:222	0.952	start order resume	resume	none
+SN 35.121	31	Ce	nibbindati sotasmimpi nibbindati ghānasmimpi	4	sn-4-1-12:222	sn-4-1-12:222	0.972	start order resume	none	none
+SN 35.121	34	Ce	nibbindati kāyasmimpi nibbindati	2	sn-4-1-12:222	sn-4-1-12:222	0.952	start resume	none	none
+SN 35.129	6	Ce	vedanā saṃvijjati kho gahapati	8	sn-4-1-12:236	sn-4-1-12:236	0.952	start order resume	none	none
+SN 35.129	11	Ce	vedanā saṃvijjati kho gahapati	4	sn-4-1-12:236	sn-4-1-12:236	0.952	start order resume	resume	none
+SN 35.134	15	Ce	vadāmi santi bhikkhave sotaviññeyyā	24	sn-4-1-12:252	sn-4-1-12:252	0.952	start resume	none	none
+SN 35.135	6	Ce	amanāparūpaṃ yaṃ kiñci sotena	10	sn-4-1-12:254	sn-4-1-12:254	0.972	start order resume	none	none
+SN 35.138	3	Ce	bhavissati kāyo na tumhākaṃ	3	sn-4-1-12:258	sn-4-1-12:258	0.952	start order resume	none	none
+SN 35.140	3	Ce	bhavissati sotaṃ ghānaṃ	2	sn-4-1-12:260	sn-4-1-12:260	0.952	start order resume	none	none
+SN 35.140	4	Ce	bhavissati kāyo	1	sn-4-1-12:260	sn-4-1-12:260	0.952	start order resume	none	none
+SN 35.140	9	Ce	nibbindati sotasmimpi ghānasmimpi	2	sn-4-1-12:260	sn-4-1-12:260	0.952	start order	none	none
+SN 35.141	3	Ce	bhavissati sotaṃ ghānaṃ	2	sn-4-1-12:262	sn-4-1-12:262	0.952	start order resume	none	none
+SN 35.141	5	Ce	bhavissati kāyo	1	sn-4-1-12:262	sn-4-1-12:262	0.952	start order resume	none	none
+SN 35.148	6	Ce	passati sotaṃ ghānaṃ	2	sn-4-1-12:268	sn-4-1-12:268	0.952	start order resume	none	none
+SN 35.150	5	Ce	cakkhuviññāṇaṃ niccaṃ vā aniccaṃ	6	sn-4-1-12:270	sn-4-1-12:270	0.972	start order resume	none	none
+SN 35.150	10	Ce	nibbindati yampidaṃ cakkhusamphassapaccayā uppajjati	12	sn-4-1-12:272	sn-4-1-12:272	0.952	start resume	none	none
+SN 35.151	12	Ce	vuccati puna caparaṃ bhikkhave	14	sn-4-1-12:272	sn-4-1-12:272	0.952	start resume	none	none
+SN 35.188	3	Ce	paccuppannaṃ sotaṃ ghānaṃ	2	sn-4-1-12:300	sn-4-1-12:300	0.952	start order resume	none	none
+SN 35.188	4	Ce	paccuppannā kāyo	1	sn-4-1-12:300	sn-4-1-12:300	0.952	start order resume	none	none
+SN 35.188	5	Ce	passaṃ bhikkhave sutavā ariyasāvako	5	sn-4-1-12:300	sn-4-1-12:300	0.972	start order resume	none	none
+SN 36.16	9	Ce	phassasamudayā vedanāsamudayo phassanirodhā vedanānirodho	58	sn-4-2:420	sn-4-2:420	0.972	start resume	none	none
+SN 36.20	12	Ce	kāmaguṇā katame pañca cakkhuviññeyyā	144	sn-4-2:432	sn-4-2:434	0.972	start order resume	resume	none
+SN 36.22	6	Ce	vedanā sota ghāna jivhā	4	sn-4-2:438	sn-4-2:438	0.952	start order resume	resume	none
+SN 36.26	4	Ce	phassanirodhā vedanānirodho	1	sn-4-2:442	sn-4-2:442	0.952	start order resume	none	none
+SN 40.10	215	Ce	upapajjanti te aññe deve	10	sn-4-2:512	sn-4-2:512	0.952	start resume	none	none
+SN 41.6	17	Ce	sādhu bhanteti kho citto	4	sn-4-2:538	sn-4-2:538	0.972	start order resume	none	none
+SN 41.6	20	Ce	sādhu bhanteti kho citto	4	sn-4-2:538	sn-4-2:538	0.972	start order resume	none	none
+SN 41.6	24	Ce	sādhu bhanteti kho citto	4	sn-4-2:538	sn-4-2:538	0.972	start order resume	none	none
+SN 41.6	38	Ce	sādhu bhanteti kho citto	4	sn-4-2:538	sn-4-2:538	0.972	start order resume	none	none
+SN 41.6	52	Ce	sādhu bhanteti kho citto	4	sn-4-2:540	sn-4-2:540	0.972	start order resume	none	none
+SN 41.6	57	Ce	sādhu bhanteti kho citto	4	sn-4-2:540	sn-4-2:540	0.972	start order resume	none	none
+SN 43.12	44	Ce	bhāveti vivekanissitaṃ	1	sn-4-8:648	sn-4-8:648	0.952	start resume	none	none
+SN 43.12	46	Ce	bhāveti vivekanissitaṃ	1	sn-4-8:648	sn-4-8:648	0.952	start resume	none	none
+SN 43.12	53	Ce	bhāveti vivekanissitaṃ	1	sn-4-8:650	sn-4-8:650	0.952	start resume	none	none
+SN 43.12	55	Ce	bhāveti vivekanissitaṃ	1	sn-4-8:650	sn-4-8:650	0.952	start resume	none	none
+SN 43.12	59	Ce	bhāveti vivekanissitaṃ	1	sn-4-8:650	sn-4-8:650	0.952	start resume	none	none
+SN 43.12	62	Ce	bhāveti vivekanissitaṃ ayaṃ vuccati	15	sn-4-8:652	sn-4-8:652	0.972	start resume	resume	resume
+SN 43.12	63	Ce	bhāveti vivekanissitaṃ ayaṃ vuccati	15	sn-4-8:652	sn-4-8:652	0.972	start resume	none	resume
+SN 43.12	72	Ce	bhāveti vivekanissitaṃ ayaṃ vuccati	16	sn-4-8:654	sn-4-8:654	0.972	start resume	resume	resume
+SN 43.12	73	Ce	bhāveti vivekanissitaṃ ayaṃ vuccati	16	sn-4-8:654	sn-4-8:654	0.972	start resume	resume	resume
+SN 43.12	74	Ce	bhāveti vivekanissitaṃ ayaṃ vuccati	16	sn-4-8:654	sn-4-8:654	0.972	start resume	resume	resume
+SN 43.12	75	Ce	bhāveti vivekanissitaṃ ayaṃ vuccati	16	sn-4-8:654	sn-4-8:654	0.972	start resume	resume	resume
+SN 43.12	76	Ce	bhāveti vivekanissitaṃ ayaṃ vuccati	16	sn-4-8:654	sn-4-8:654	0.972	start resume	none	resume
+SN 43.12	77	Ce	bhāveti vivekanissitaṃ ayaṃ vuccati	8	sn-4-8:654	sn-4-8:656	0.972	start resume	resume	none
+SN 44.4	7	Ce	vedanaṃ ajānato apassato yathābhūtaṃ	5	sn-4-8:684	sn-4-8:684	0.972	start order resume	start resume	none
+SN 44.4	12	Ce	vedanaṃ jānato passato yathābhūtaṃ	5	sn-4-8:684	sn-4-8:684	0.972	start order resume	start resume	none
+SN 44.5	9	Ce	vedanāya avigatarāgassa avigatacchandassa avigatapemassa	6	sn-4-8:686	sn-4-8:686	0.952	start order resume	start	none
+SN 44.5	12	Ce	vigatarāgassa vigatachandassa vigatapemassa vigatapipāsassa	21	sn-4-8:686	sn-4-8:686	0.952	start order resume	none	resume
+SN 44.7	40	Ce	samanupassanti sotaṃ ghānaṃ	2	sn-4-8:692	sn-4-8:692	0.952	start order resume	none	none
+SN 44.7	42	Ce	samanupassanti kāyaṃ	1	sn-4-8:692	sn-4-8:692	0.952	start order resume	none	none
+SN 44.7	44	Ce	samanupassati sotaṃ ghānaṃ	2	sn-4-8:694	sn-4-8:694	0.952	start resume	none	none
+SN 44.7	45	Ce	samanupassati kāyaṃ	1	sn-4-8:694	sn-4-8:694	0.952	start resume	none	none
+SN 44.7	56	Ce	samanupassanti sotaṃ ghānaṃ	2	sn-4-8:694	sn-4-8:694	0.952	start order resume	none	none
+SN 44.7	57	Ce	samanupassanti kāyaṃ	1	sn-4-8:694	sn-4-8:694	0.952	start order resume	none	none
+SN 45.3	17	Ce	vossaggapariṇāmiṃ sammāsaṅkappaṃ bhāveti sammāvācaṃ	12	sn-5:6	sn-5:6	0.952	start order resume	none	none
+SN 45.42-47	3	Ce	vussatīti sace pana vo	73	sn-5:44	sn-5:44	0.972	start	none	none
+SN 45.78-82	2	Ce	sīlasampadā sīlasampannassetaṃ bhikkhave bhikkhuno	26	sn-5:70	sn-5:70	0.952	start resume	start	resume
+SN 45.78-82	3	Ce	chandasampadā chandasampannassetaṃ bhikkhave bhikkhuno	26	sn-5:70	sn-5:70	0.952	start resume	start	resume
+SN 45.78-82	4	Ce	attasampadā attasampannassetaṃ bhikkhave bhikkhuno	26	sn-5:70	sn-5:70	0.952	start resume	none	resume
+SN 45.78-82	5	Ce	diṭṭhisampadā diṭṭhisampannassetaṃ bhikkhave bhikkhuno	26	sn-5:70	sn-5:70	0.952	start resume	start	none
+SN 45.85-89	2	Ce	sīlasampadā sīlasampannassetaṃ bhikkhave bhikkhuno	26	sn-5:70	sn-5:70	0.952	start order resume	start order	resume
+SN 45.85-89	3	Ce	chandasampadā chandasampannassetaṃ bhikkhave bhikkhuno	26	sn-5:70	sn-5:70	0.952	start order resume	start order	order resume
+SN 45.85-89	4	Ce	attasampadā attasampannassetaṃ bhikkhave bhikkhuno	26	sn-5:70	sn-5:70	0.952	start order resume	none	order resume
+SN 45.85-89	5	Ce	diṭṭhisampadā diṭṭhisampannassetaṃ bhikkhave bhikkhuno	26	sn-5:70	sn-5:70	0.952	start order resume	start	none
+SN 45.92-95	3	Ce	bhikkhave bhikkhu nibbāna pabbhāroti	5	sn-5:76	sn-5:76	0.972	start	none	none
+SN 45.92-95	5	Ce	bhikkhave bhikkhu nibbāna pabbhāroti	94	sn-5:76	sn-5:76	0.972	start	none	resume
+SN 45.92-95	8	Ce	bhikkhave bhikkhu nibbāna pabbhāroti	108	sn-5:76	sn-5:76	0.972	start resume	none	resume
+SN 47.8	9	Ce	ajja bhattu	1	sn-5-3:272	sn-5-3:272	0.952	start order resume	none	resume
+SN 47.8	10	Ce	ajja bhattu	1	sn-5-3:272	sn-5-3:272	0.952	start order resume	none	resume
+SN 47.8	11	Ce	ajja bhattu	1	sn-5-3:272	sn-5-3:272	0.952	start order resume	none	resume
+SN 47.8	12	Ce	ajja bhattu	1	sn-5-3:272	sn-5-3:272	0.952	start order resume	none	resume
+SN 47.8	13	Ce	ajja bhattu	1	sn-5-3:272	sn-5-3:272	0.952	start order resume	resume	resume
+SN 47.8	43	Ce	ajja bhattu	1	sn-5-3:274	sn-5-3:274	0.952	start order resume	none	resume
+SN 47.8	44	Ce	ajja bhattu	1	sn-5-3:274	sn-5-3:274	0.952	start order resume	none	resume
+SN 47.8	45	Ce	ajja bhattu	1	sn-5-3:274	sn-5-3:274	0.952	start order resume	none	resume
+SN 47.8	46	Ce	ajja bhattu	1	sn-5-3:274	sn-5-3:274	0.952	start order resume	none	resume
+SN 47.8	47	Ce	ajja bhattu	1	sn-5-3:274	sn-5-3:274	0.952	start order resume	resume	resume
+SN 47.10	41	Ce	vedanāsu vedanānupassī viharati ātāpī	32	sn-5-3:282	sn-5-3:282	0.972	start resume	none	none
+SN 47.43	27	Ce	vā bhante bhikkhu vedanānupassī	4	sn-5-3:332	sn-5-3:332	0.972	start order resume	resume	none
+SN 47.43	28	Ce	vā bhante bhikkhu cittānupassī	4	sn-5-3:332	sn-5-3:332	0.972	start order resume	none	resume
+SN 48.30	4	Ce	sotindriyaṃ nappajānanti	1	sn-5-4:368	sn-5-4:368	0.952	start order resume	start order	start
+SN 48.44	9	Ce	saddhindriyaṃ bhāvitaṃ bahulīkataṃ amatogadhaṃ	6	sn-5-4:390	sn-5-4:390	0.972	start resume	none	none
+SN 48.44	15	Ce	saddhindriyaṃ bhāvitaṃ bahulīkataṃ amatogadhaṃ	6	sn-5-4:390	sn-5-4:390	0.972	start order resume	none	none
+SN 48.44	21	Ce	saddhindriyaṃ bhāvitaṃ bahulīkataṃ amatogadhaṃ	6	sn-5-4:390	sn-5-4:390	0.972	start order resume	none	none
+SN 48.44	26	Ce	saddhindriyaṃ bhāvitaṃ bahulīkataṃ amatogadhaṃ	6	sn-5-4:390	sn-5-4:390	0.972	start order resume	none	none
+SN 49.23-34	6	Ce	padahati uppannānaṃ akusalaṃ dhammānaṃ	8	sn-5-4:430	sn-5-4:430	0.952	start order resume	none	resume
+SN 51.10	25	Ce	bhagavā āyasmantaṃ ānandaṃ bhagavā	7	sn-5-7:12	sn-5-7:12	0.972	start order resume	start	resume
+SN 51.10	79	Ce	upāsakā na sāvakā bhavissanti	3	sn-5-7:14	sn-5-7:14	0.952	start resume	start resume	resume
+SN 51.13	10	Ce	anuppannānaṃ pāpakānaṃ akusalānaṃ dhammānaṃ	4	sn-5-7:24	sn-5-7:24	0.952	start order resume	resume	none
+SN 51.13	17	Ce	pāpakānaṃ akusalānaṃ dhammānaṃ anuppādāya	3	sn-5-7:26	sn-5-7:26	0.952	none	resume	none
+SN 51.20	64	Ce	vīmaṃsā kathañca bhikkhave bhikkhu	173	sn-5-7:42	sn-5-7:44	0.972	start order resume	resume	none
+SN 52.1	45	Ce	dhammesu samudayadhammānupassī viharati ajjhattaṃ	18	sn-5-7:66	sn-5-7:66	0.972	resume	resume	none
+SN 52.2	13	Ce	viharati ātāpī	1	sn-5-7:68	sn-5-7:68	0.952	start order resume	none	resume
+SN 52.14	5	Ce	pajānāmi vītarāgaṃ vā cittaṃ	6	sn-5-7:80	sn-5-7:80	0.952	start order resume	resume	start
+SN 55.2	7	Ce	dhamme aveccappasādena samannāgato hoti	9	sn-5-11:140	sn-5-11:140	0.972	start order resume	resume	resume
+SN 55.7	47	Ce	bhagavā arahaṃ	1	sn-5-11:160	sn-5-11:160	0.952	start order resume	none	none
+SN 55.17	11	Ce	dhamme aveccappasāde samādapetabbā	2	sn-5-11:174	sn-5-11:174	0.952	start order resume	none	none
+SN 55.18	14	Ce	dhamme aveccappasādena samannāgamanaṃ hoti	37	sn-5-11:176	sn-5-11:176	0.972	start resume	none	none
+SN 55.26	34	Ce	sīlāni akhaṇḍāni	1	sn-5-11:202	sn-5-11:202	0.952	start order resume	resume	none
+SN 55.28	14	Ce	adinnādāyī adinnādānapaccayā	1	sn-5-11:212	sn-5-11:212	0.952	start order resume	none	none
+SN 55.28	15	Ce	kāmesumicchācārī kāmesumicchācārapaccayā	1	sn-5-11:212	sn-5-11:212	0.952	start order resume	none	none
+SN 55.28	16	Ce	musāvādī musāvādapaccayā	1	sn-5-11:212	sn-5-11:212	0.952	start order resume	none	none
+SN 55.34	5	Ce	dhamme aveccappasādena samannāgato hoti	23	sn-5-11:220	sn-5-11:220	0.952	start order resume	resume	resume
+SN 55.48	3	Ce	buddhe aveccappasādena samannāgato hoti	10	sn-5-11:240	sn-5-11:240	0.972	start resume	none	none
+SN 55.49	8	Ce	buddhe aveccappasādena samannāgato hoti	10	sn-5-11:240	sn-5-11:240	0.972	start resume	none	none
+SN 55.54	11	Ce	dhamme aveccappasādo svākkhāto bhagavatā	9	sn-5-11:248	sn-5-11:248	0.972	start order resume	none	resume
+SN 56.11	22	Ce	pubbe ananussutesu dhammesu cakkhuṃ	5	sn-5-12:272	sn-5-12:272	0.952	start order resume	resume	none
+SN 56.11	27	Ce	pubbe ananussutesu dhammesu cakkhuṃ	5	sn-5-12:272	sn-5-12:272	0.952	start order resume	resume	none
+SN 56.11	30	Ce	pubbe ananussutesu dhammesu cakkhuṃ	5	sn-5-12:272	sn-5-12:272	0.952	none	resume	none
+SN 56.11	45	Ce	devā saddamanussāvesuṃ	1	sn-5-12:274	sn-5-12:274	0.952	start order resume	resume	none
+AN 1.382-562	5	Ce	bhāveti ayaṃ vuccati bhikkhave	17	an-1:80	an-1:80	0.972	start order resume	none	none
+AN 1.382-562	39	Ce	catutthajjhānasahagataṃ paññābalaṃ bhāveti	2	an-1:86	an-1:86	0.952	start order resume	none	none
+AN 3.56	14	Ce	brāhmaṇa dosena	1	an-3-2:286	an-3-2:286	0.952	start order resume	none	none
+AN 3.59	44	Ce	samannāgatā vacī	1	an-3-2:294	an-3-2:294	0.952	start order resume	none	none
+AN 3.66	9	Ce	bhagavā arahaṃ sammāsambuddho	2	an-3-2:336	an-3-2:336	0.952	start order resume	resume	none
+AN 3.66	47	Ce	uppajjati hitāya vā ahitāya	34	an-3-2:340	an-3-2:340	0.972	start order resume	resume	resume
+AN 3.152	2	Ce	bhikkhave dhammehi	1	an-3-3:530	an-3-3:530	0.952	start order resume	none	none
+AN 3.153	4	Ce	bhikkhave dhammehi	1	an-3-3:530	an-3-3:530	0.952	start order resume	none	none
+AN 3.154	2	Ce	bhikkhave dhammehi	1	an-3-3:530	an-3-3:530	0.952	start order resume	none	none
+AN 4.100	21	Ce	cattāro idha pana potaliya	20	an-4-2:192	an-4-2:192	0.972	start order resume	none	none
+AN 4.100	27	Ce	cattāro idha bho gotamo	14	an-4-2:194	an-4-2:194	0.972	start order resume	resume	none
+AN 4.103	8	Ce	nappajānāti ayaṃ dukkha samudayoti	6	an-4-3:202	an-4-3:202	0.952	start order resume	none	none
+AN 4.227	3	Ce	hoti imehi bahuñca apuññaṃ	9	an-4-5:442	an-4-5:442	0.972	start order resume	none	none
+AN 4.228	5	Ce	hoti imehi bahuñca apuññaṃ	9	an-4-5:442	an-4-5:442	0.972	start order resume	none	none
+AN 4.229	4	Ce	hoti imehi bahuñca apuññaṃ	9	an-4-5:444	an-4-5:444	0.972	start order resume	none	none
+AN 4.230	3	Ce	hoti imehi bahuñca apuññaṃ	9	an-4-5:444	an-4-5:444	0.972	start order resume	none	none
+AN 4.235	19	Ce	kaṇhavipākaṃ tassa pahāṇāya yā	4	an-4-5:452	an-4-5:452	0.972	start order resume	none	none
+AN 4.236	26	Ce	kaṇhavipākaṃ tassa pahāṇāya yā	4	an-4-5:454	an-4-5:454	0.972	start resume	none	none
+AN 4.269	6	Ce	bhāsati imehi kho yathābhataṃ	10	an-4-5:490	an-4-5:490	0.972	start resume	none	none
+AN 4.272	6	Ce	imehi kho yathābhataṃ nikkhitto	9	an-4-5:492	an-4-5:492	0.972	start resume	none	none
+AN 4.273	3	Ce	imehi kho bhikkhave catūhi	13	an-4-5:492	an-4-5:492	0.972	none	resume	none
+AN 5.47	3	Ce	bhagavā arahaṃ	1	an-5:82	an-5:82	0.952	start order resume	none	none
+AN 5.47	7	Ce	hoti ye te dhammā	8	an-5:82	an-5:82	0.972	start order resume	none	none
+AN 5.193	45	Ce	viharati na kāmarāgaparetena uppannassa	22	an-5-4:378	an-5-4:378	0.972	start order resume	resume	none
+AN 5.193	47	Ce	viharati na vyāpādaparetena uppannassa	22	an-5-4:378	an-5-4:378	0.972	start resume	resume	none
+AN 5.193	51	Ce	viharati na vyāpādaparetena uppannassa	22	an-5-4:378	an-5-4:378	0.972	start resume	resume	none
+AN 5.250	7	Ce	hoti tassa evaṃ hoti	27	an-5-5:442	an-5-5:442	0.972	start order resume	start	none
+AN 5.250	8	Ce	hoti tassa evaṃ hoti	15	an-5-5:442	an-5-5:442	0.972	start order resume	start	none
+AN 6.6	7	Ce	āhuneyyo hoti	1	an-6:8	an-6:8	0.952	start resume	none	none
+AN 6.25	3	Ce	bhagavā arahaṃ	1	an-6:54	an-6:54	0.952	start order resume	none	none
+AN 6.26	6	Ce	bhagavā arahaṃ	1	an-6:58	an-6:58	0.952	start order resume	none	none
+AN 6.53	13	Ce	brāhmaṇa appamādo	1	an-6:138	an-6:138	0.952	start order resume	none	none
+AN 6.53	17	Ce	brāhmaṇa appamādo	1	an-6:138	an-6:138	0.952	start order resume	none	none
+AN 6.53	20	Ce	brāhmaṇa appamādo	1	an-6:138	an-6:138	0.952	start order resume	none	none
+AN 6.53	25	Ce	brāhmaṇa appamādo	1	an-6:138	an-6:138	0.952	start order resume	resume	none
+AN 6.55	45	Ce	saddā sotassa āpāthaṃ āgacchanti	3	an-6-2:156	an-6-2:156	0.952	start order resume	none	none
+AN 6.55	46	Ce	gandhā ghānassa āpāthaṃ āgacchanti	3	an-6-2:156	an-6-2:156	0.952	start order resume	none	none
+AN 6.55	47	Ce	rasā jivhāya āpāthaṃ āgacchanti	3	an-6-2:156	an-6-2:156	0.952	start order resume	none	none
+AN 6.60	43	Ce	kāmehi vivicca akusalehi dhammehi	3	an-6-2:180	an-6-2:180	0.952	start order resume	none	none
+AN 6.60	45	Ce	vūpasamā ajjhattaṃ	1	an-6-2:180	an-6-2:180	0.952	start order resume	none	none
+AN 6.70	7	Ce	khayā anāsavaṃ cetovimuttiṃ	2	an-6-2:224	an-6-2:224	0.952	start order resume	none	none
+AN 6.118	2	Ce	kāye kāyānupassī viharituṃ	2	an-6-2:268	an-6-2:268	0.952	start order resume	resume	none
+AN 7.16	3	Ce	khayā anāsavaṃ cetovimuttiṃ paññāvimuttiṃ	3	an-7:298	an-7:298	0.952	start order resume	none	none
+AN 7.16	6	Ce	hoti ayaṃ tatiyo puggalo	3	an-7:298	an-7:298	0.952	start order resume	resume	none
+AN 7.16	7	Ce	hoti ayaṃ catuttho puggalo	3	an-7:298	an-7:298	0.952	start order resume	resume	resume
+AN 7.16	8	Ce	hoti ayaṃ pañcamo puggalo	3	an-7:298	an-7:298	0.952	start order resume	none	resume
+AN 7.16	9	Ce	hoti ayaṃ chaṭṭhamo puggalo	3	an-7:298	an-7:298	0.952	start order resume	none	resume
+AN 7.70	37	Ce	kho sāriputta bhikkhu	2	an-7-2:456	an-7-2:456	0.972	order resume	resume	none
+AN 7.70	38	Ce	kho sāriputta bhikkhu	2	an-7-2:456	an-7-2:456	0.952	start order resume	resume	resume
+AN 7.70	39	Ce	kho sāriputta bhikkhu	2	an-7-2:456	an-7-2:456	0.952	start order resume	resume	resume
+AN 7.70	40	Ce	kho sāriputta bhikkhu	2	an-7-2:456	an-7-2:456	0.952	start order resume	resume	resume
+AN 7.72	22	Ce	vālarajjuyā ubho jaṅghā veṭhetvā	3	an-7-2:466	an-7-2:466	0.952	start order resume	none	none
+AN 7.95	10	Ce	hoti ayaṃ bhikkhave tatiyo	8	an-7-2:494	an-7-2:494	0.972	start order resume	resume	none
+AN 7.95	11	Ce	hoti ayaṃ bhikkhave catuttho	8	an-7-2:494	an-7-2:494	0.972	start order resume	resume	resume
+AN 7.95	12	Ce	hoti ayaṃ bhikkhave pañcamo	8	an-7-2:494	an-7-2:494	0.972	start order resume	none	resume
+AN 7.95	13	Ce	hoti ayaṃ bhikkhave chaṭṭho	8	an-7-2:494	an-7-2:494	0.972	start order resume	none	resume
+AN 8.8	41	Ce	paravipattiṃ paccavekkhitā hoti	2	an-8:28	an-8:28	0.952	start order resume	resume	none
+AN 8.9	23	Ce	saññā uppajjanti	1	an-8:34	an-8:34	0.952	start order resume	none	none
+AN 8.29	13	Ce	bhikkhave tathāgato ca loke	8	an-8:130	an-8:130	0.972	start order resume	none	none
+AN 8.29	17	Ce	bhikkhave tathāgato ca loke	8	an-8:130	an-8:130	0.972	start order resume	none	none
+AN 8.29	21	Ce	bhikkhave tathāgato ca loke	8	an-8:132	an-8:132	0.972	start resume	none	none
+AN 8.58	12	Ce	āhuneyyo hoti	1	an-8-2:254	an-8-2:254	0.952	start order resume	none	none
+AN 9.26	39	Ce	pacchimāya cepi disāya	2	an-9:456	an-9:456	0.952	start resume	resume	none
+AN 9.26	40	Ce	uttarāya cepi disāya	2	an-9:456	an-9:456	0.952	start resume	resume	none
+AN 9.38	28	Ce	disāya ṭhito puriso evaṃ	4	an-9:498	an-9:498	0.972	start order resume	start order	none
+AN 9.38	29	Ce	disāya ṭhito puriso evaṃ	4	an-9:498	an-9:498	0.972	start order resume	start	order resume
+AN 9.63	4	Ce	vedanāsu vedanānupassī viharati	2	an-9:552	an-9:552	0.972	start order resume	resume	none
+AN 9.64	7	Ce	vedanāsu vedanānupassī viharati	2	an-9:552	an-9:552	0.972	start resume	resume	none
+AN 10.23	9	Ce	moho bhikkhave	1	an-10:74	an-10:74	0.972	start order resume	start order	none
+AN 10.71	9	Ce	sīlesvevassa paripūrakārī	1	an-10-2:236	an-10-2:236	0.952	start order resume	none	none
+AN 10.71	12	Ce	sīlesvevassa paripūrakārī	1	an-10-2:236	an-10-2:236	0.952	start order resume	none	none
+AN 10.71	14	Ce	sīlesvevassa paripūrakārī	1	an-10-2:236	an-10-2:236	0.952	start order	none	none
+AN 10.71	17	Ce	sīlesvevassa paripūrakārī	1	an-10-2:238	an-10-2:238	0.952	start order resume	none	none
+AN 10.71	19	Ce	sīlesvevassa paripūrakārī	1	an-10-2:238	an-10-2:238	0.952	start order resume	none	none
+AN 10.71	22	Ce	sīlesvevassa paripūrakārī	1	an-10-2:238	an-10-2:238	0.952	start order resume	none	none
+AN 10.71	24	Ce	sīlesvevassa paripūrakārī	1	an-10-2:238	an-10-2:238	0.952	start order resume	none	none
+AN 10.87	35	Ce	dhammo piyattāya	1	an-10-2:300	an-10-2:300	0.952	start order resume	none	none
+AN 10.87	36	Ce	dhammo piyattāya	1	an-10-2:300	an-10-2:300	0.952	start order resume	none	none
+AN 10.87	37	Ce	dhammo piyattāya	1	an-10-2:300	an-10-2:300	0.952	start order resume	none	none
+AN 10.87	38	Ce	dhammo piyattāya	1	an-10-2:300	an-10-2:300	0.952	start order resume	none	none
+AN 10.87	39	Ce	dhammo piyattāya	1	an-10-2:300	an-10-2:300	0.952	start order resume	none	none
+AN 10.87	42	Ce	dhammo piyattāya	1	an-10-2:300	an-10-2:300	0.952	start order resume	none	none
+AN 10.87	45	Ce	dhammo piyattāya	1	an-10-2:300	an-10-2:300	0.952	start order resume	none	none
+AN 10.90	16	Ce	pañcindriyāni bhāvitāni honti subhāvitāni	3	an-10-2:314	an-10-2:314	0.952	start resume	resume	resume
+AN 10.96	31	Ce	sarīraṃ idameva saccaṃ	2	an-10-2:354	an-10-2:354	0.952	start order resume	none	none
+AN 10.120	6	Ce	kho pāpako vipāko	2	an-10-3:430	an-10-3:430	0.952	start order resume	resume	resume
+AN 10.120	7	Ce	kho pāpako vipāko	2	an-10-3:430	an-10-3:430	0.952	start order resume	resume	resume
+AN 10.120	8	Ce	kho pāpako vipāko	2	an-10-3:430	an-10-3:430	0.952	start order resume	resume	resume
+AN 10.120	9	Ce	kho pāpako vipāko	2	an-10-3:430	an-10-3:430	0.952	start order resume	resume	resume
+AN 10.120	10	Ce	kho pāpako vipāko	2	an-10-3:430	an-10-3:430	0.952	start order resume	resume	resume
+AN 10.120	11	Ce	kho pāpako vipāko	2	an-10-3:430	an-10-3:430	0.952	start order resume	resume	resume
+AN 10.120	12	Ce	kho pāpako vipāko	2	an-10-3:430	an-10-3:430	0.952	start order resume	resume	resume
+AN 10.135	3	Ce	suṇātha sādhukaṃ manasikarotha	2	an-10-3:440	an-10-3:440	0.952	start order resume	none	none
+AN 10.177	12	Ce	pāṇātipātī hoti	1	an-10-4:492	an-10-4:492	0.952	start order resume	resume	none
+AN 11.16	13	Ce	jhānaṃ upasampajja viharati	2	an-11:648	an-11:648	0.952	start order resume	none	none
+Ud 7.9	15	Ce	kho bhagavā āyasmantaṃ ānandaṃ	6	kn-ud:286	kn-ud:286	0.972	start order resume	none	resume
+Ud 8.5	25	Ce	kho bhagavā āyasmantaṃ ānandaṃ	17	kn-ud:298	kn-ud:298	0.972	start order resume	none	resume
+Ud 8.7	4	Ce	dutiyampi kho	1	kn-ud:310	kn-ud:310	0.952	start order resume	resume	none
+Tha-ap 557	4	Ce	catasso ca	1	kn-ap-1-53:406	kn-ap-1-53:406	0.952	start order resume	none	none
+Tha-ap 558	27	Ce	catasso ca	1	kn-ap-1-53:412	kn-ap-1-53:412	0.952	start order resume	none	none
+Tha-ap 559	4	Ce	catasso ca	1	kn-ap-1-53:412	kn-ap-1-53:412	0.952	start order resume	none	none
+Tha-ap 560	15	Ce	catasso ca	1	kn-ap-1-53:416	kn-ap-1-53:416	0.952	start order resume	none	none
+Thī-ap 3	10	Ce	catasso ca	1	kn-ap-2:6	kn-ap-2:6	0.952	start	resume	none
+Thī-ap 4	14	Ce	catasso ca	1	kn-ap-2:8	kn-ap-2:8	0.952	start resume	none	none
+Thī-ap 5	17	Ce	catasso ca	1	kn-ap-2:10	kn-ap-2:10	0.952	start order resume	none	none
+Thī-ap 12	13	Ce	catasso ca	1	kn-ap-2:30	kn-ap-2:30	0.952	start order resume	none	none
+Nidd I 1	257	Ce	doso bhikkhave	1	kn-mn:22	kn-mn:22	0.952	start order resume	resume	none
+Nidd I 2	36	Ce	saññūpayaṃ vā bhikkhave	2	kn-mn:34	kn-mn:34	0.952	start order resume	resume	start resume
+Nidd I 2	482	Ce	taṇhāmamattaṃ diṭṭhimamattañca	1	kn-mn:72	kn-mn:72	0.952	start order resume	resume	resume
+Nidd I 3	314	Ce	ca sandhotā ca niddhotā	18	kn-mn:108	kn-mn:108	0.972	start order resume	resume	resume
+Nidd I 10	747	Ce	evarūpaṃ macchariyaṃ	1	kn-mn-6:340	kn-mn-6:340	0.952	start order	resume	none
+Nidd I 13	363	Ce	loko sassato loko	2	kn-mn-6:448	kn-mn-6:448	0.952	start order resume	resume	none
+Nidd I 15	781	Ce	moho bhayakaro	1	kn-mn-14:624	kn-mn-14:624	0.952	start order resume	resume	resume
+Nidd I 15	790	Ce	ñāṇaṃ yā paññā pajānanā	3	kn-mn-14:624	kn-mn-14:624	0.952	start order resume	resume	none
+Nidd II 5	108	Ce	iccāti āyasmāti piyavacanaṃ ajitoti	7	kn-nc:64	kn-nc:64	0.972	start order resume	none	none
+Nidd II 8	60	Ce	saddarataṃ saddasammuditaṃ	1	kn-nc:142	kn-nc:142	0.952	start order resume	none	none
+Nidd II 8	61	Ce	gandharataṃ gandhasammuditaṃ	1	kn-nc:142	kn-nc:142	0.952	start order resume	none	none
+Nidd II 16	91	Ce	aniccāti jānanto pajānanto ājānanto	9	kn-nc-5:324	kn-nc-5:324	0.972	start order resume	none	none
+Nidd II 19	297	Ce	sato vedanāsu	1	kn-nc-5:392	kn-nc-5:392	0.952	start order resume	none	none
+Nidd II 21	142	Ce	tissametteyyapañhassa ekamekassa	1	kn-nc-5:422	kn-nc-5:422	0.952	start resume	resume	resume
+Nidd II 22	296	Ce	rūpataṇhā saddataṇhā	1	kn-nc-5:454	kn-nc-5:454	0.952	start order resume	resume	none
+Nidd II 22	513	Ce	upanāho khilo	1	kn-nc-5:472	kn-nc-5:472	0.952	start order resume	resume	resume
+Nidd II 23	1499	Ce	satipaṭṭhānā cattāro sammappadhānā	2	kn-nc-18:616	kn-nc-18:616	0.952	start order resume	none	none
+Ps 1.1	412	Ce	pahānāya chandaṃ janeti	2	kn-ps:76	kn-ps:76	0.952	start order resume	none	resume
+Ps 1.1	416	Ce	vedanāsu vedanānupassī	1	kn-ps:78	kn-ps:78	0.972	start order resume	none	none
+Ps 1.1	503	Ce	adinnādānassa pahānaṃ	1	kn-ps:88	kn-ps:88	0.952	start order resume	none	none
+Ps 1.1	645	Ce	asati saṅkhāresu	1	kn-ps:102	kn-ps:102	0.952	start order resume	none	none
+Ps 1.1	1288	Ce	manasikaroto pāmojjaṃ jāyati rūpaṃ	7	kn-ps-1-1-17:164	kn-ps-1-1-17:164	0.972	start order resume	none	none
+Ps 1.2	26	Ce	vedanaṃ etaṃ mama	2	kn-ps-1-2:252	kn-ps-1-2:252	0.952	resume	resume	none
+Ps 1.2	60	Ce	āpokasiṇaṃ etaṃ mama	2	kn-ps-1-2:252	kn-ps-1-2:252	0.952	start order resume	start order	start resume
+Ps 1.2	357	Ce	diṭṭhivipatti tāya diṭṭhivipatti	2	kn-ps-1-2:272	kn-ps-1-2:272	0.952	start resume	resume	none
+Ps 1.2	367	Ce	micchādiṭṭhi micchādiṭṭhi	1	kn-ps-1-2:274	kn-ps-1-2:274	0.952	start order resume	resume	none
+Ps 1.2	452	Ce	maraṇāti antaggāhikāya diṭṭhiyā	2	kn-ps-1-2:286	kn-ps-1-2:286	0.952	start order resume	resume	resume
+Ps 1.3	354	Ce	paṭivijjhati balāni bojjhaṅge	2	kn-ps-1-3:338	kn-ps-1-3:338	0.952	start order	resume	none
+Ps 1.3	576	Ce	anupassati aniccato anupassati	2	kn-ps-1-3:358	kn-ps-1-3:358	0.952	start resume	none	resume
+Ps 1.3	601	Ce	anupassati aniccato anupassati	2	kn-ps-1-3:360	kn-ps-1-3:360	0.952	start resume	none	resume
+Ps 1.5	59	Ce	cetasā ekaṃ disaṃ	2	kn-ps-1-5:444	kn-ps-1-5:444	0.952	start order resume	none	none
+Ps 1.5	60	Ce	cetasā ekaṃ disaṃ	2	kn-ps-1-5:444	kn-ps-1-5:444	0.952	start order resume	none	none
+Ps 2.1	176	Ce	sañjāyati dassanaṭṭhena sammādiṭṭhi maggo	4	kn-ps-2:18	kn-ps-2:18	0.952	start resume	start	start
+Ps 2.3	197	Ce	pajānāmi dhammavicayasambojjhaṅgo	1	kn-ps-2:58	kn-ps-2:58	0.952	start order resume	none	none
+Ps 2.3	232	Ce	pajānāmi kathaṃ dhammavicayasambojjhaṅgo	2	kn-ps-2:60	kn-ps-2:60	0.952	start resume	none	none
+Ps 2.5	69	Ce	patiṭṭhitā vimuttīti dve vimuttiyo	5	kn-ps-2:88	kn-ps-2:88	0.972	start order resume	none	none
+Ps 2.7	49	Ce	citte cittā	1	kn-ps-2:118	kn-ps-2:118	0.952	start order resume	none	none
+Vin I.4	76	Ce	viññāpeti evampi bhikkhave dubbalyāvīkammaṃ	11	vp-prj:60	vp-prj:60	0.972	start order resume	resume	none
+Vin I.4	79	Ce	viññāpeti evampi bhikkhave dubbalyāvīkammaṃ	11	vp-prj:60	vp-prj:60	0.972	start order resume	resume	none
+Vin I.4	80	Ce	viññāpeti evampi bhikkhave dubbalyāvīkammaṃ	11	vp-prj:60	vp-prj:60	0.972	start order resume	resume	none
+Vin I.4	154	Ce	viññāpeti evampi sikkhā ca	7	vp-prj:64	vp-prj:64	0.972	start order resume	resume	none
+Vin I.4	155	Ce	viññāpeti evampi sikkhā ca	7	vp-prj:64	vp-prj:64	0.972	start order resume	none	none
+Vin I.4	305	Ce	thullaccayassa bhikkhupaccatthikā bhikkhuṃ	2	vp-prj:76	vp-prj:76	0.952	start order resume	start	none
+Vin I.4	309	Ce	pārājikassa bhikkhupaccatthikā bhikkhuṃ	2	vp-prj:76	vp-prj:76	0.952	start order resume	start	none
+Vin I.4	315	Ce	thullaccayassa bhikkhupaccatthikā bhikkhuṃ	2	vp-prj:76	vp-prj:76	0.952	start order resume	start	none
+Vin I.6	31	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj:84	vp-prj:84	0.952	start order resume	none	none
+Vin I.6	145	Ce	vippaṭipādesuṃ ubho sādiyiṃsu ubho	17	vp-prj:92	vp-prj:92	0.972	start order resume	none	none
+Vin I.6	150	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj:94	vp-prj:94	0.952	start order resume	none	none
+Vin I.7	89	Ce	bhikkhūti bhikkhakoti bhikkhu	2	vp-prj:104	vp-prj:104	0.952	start resume	none	none
+Vin I.12	25	Ce	kālamakāsi tassa kukkuccaṃ ahosi	9	vp-prj-2-3:178	vp-prj-2-3:178	0.972	start order resume	resume	resume
+Vin I.15	3	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj-2-3:236	vp-prj-2-3:236	0.952	start order resume	none	none
+Vin I.15	4	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj-2-3:238	vp-prj-2-3:238	0.952	start order resume	none	none
+Vin I.15	11	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj-2-3:238	vp-prj-2-3:238	0.952	start order resume	none	none
+Vin I.15	13	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj-2-3:238	vp-prj-2-3:238	0.952	start order resume	none	none
+Vin I.15	14	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj-2-3:238	vp-prj-2-3:238	0.952	start order resume	none	none
+Vin I.15	27	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj-2-3:240	vp-prj-2-3:240	0.952	start order resume	none	none
+Vin I.15	31	Ce	ahosi bhagavato etamatthaṃ ārocesi	3	vp-prj-2-3:240	vp-prj-2-3:240	0.952	none	resume	none
+Vin I.30	12	Ce	ahosi kacci nu kho	10	vp-prj-3-4:374	vp-prj-3-4:374	0.972	start order resume	none	none
+Vin I.32	46	Ce	cāti no ce sāmaṃ	10	vp-prj-3-4:412	vp-prj-3-4:412	0.952	start order resume	start	none
+Vin I.33	155	Ce	assamaṇosi asakyaputtiyosi	1	vp-prj-3-4:428	vp-prj-3-4:428	0.952	start order resume	none	none
+Vin I.33	197	Ce	ajjhāpannoti tañce codāpeti sutosi	9	vp-prj-3-4:430	vp-prj-3-4:430	0.952	start order resume	none	resume
+Vin I.34	83	Ce	assamaṇosi asakyaputtiyosi	1	vp-prj-3-4:444	vp-prj-3-4:444	0.952	start order resume	none	none
+Vin I.34	93	Ce	assamaṇosi asakyaputtiyosi	1	vp-prj-3-4:446	vp-prj-3-4:446	0.952	start order resume	none	none
+Vin II.22	89	Ce	pattaṃ nissaggiyaṃ	1	vp-prj-4:602	vp-prj-4:602	0.952	resume	start	resume
+Vin II.31	45	Ce	meti sampajānamusā bhaṇantassa āpatti	56	vp-pct:10	vp-pct:10	0.952	start resume	none	none
+Vin II.31	53	Ce	hoti diṭṭhaṃ me sutañcāti	16	vp-pct:12	vp-pct:12	0.972	start order resume	none	none
+Vin IV.87	11	Ce	vibbhamati kālaṃ karoti	2	vp-mv-2:290	vp-mv-2:290	0.952	start order resume	none	none
+Vin IV.88	12	Ce	vibbhamati kālaṅkaroti	1	vp-mv-2:292	vp-mv-2:292	0.952	start order resume	none	none
+Vin IV.88	13	Ce	vibbhamati kālaṅkaroti	1	vp-mv-2:292	vp-mv-2:292	0.952	start order resume	none	none
+Vin IV.122	7	Ce	dutiyampi ahaṃ āvuso āyasmante	4	vp-mv-4:408	vp-mv-4:408	0.972	start order resume	resume	none
+Vin IV.122	11	Ce	dutiyampi ahaṃ bhante āyasmante	4	vp-mv-4:408	vp-mv-4:408	0.972	start order resume	resume	none
+Vin IV.122	20	Ce	dutiyampi ahaṃ āvuso āyasmante	4	vp-mv-4:410	vp-mv-4:410	0.972	start order resume	resume	none
+Vin IV.140	2	Ce	hoti ekacce bhikkhū pāṭidesanīyadiṭṭhino	122	vp-mv-4:460	vp-mv-4:462	0.972	start resume	none	none
+Vin V.2	65	Ce	disāya āgaccheyya bhusā vātavuṭṭhi	3	vp-mv-4:484	vp-mv-4:484	0.952	start order resume	start	resume
+Vin V.36	5	Ce	abbhuggato itipi so bhagavā	27	vp-mv-6:612	vp-mv-6:612	0.972	start order resume	resume	none
+Vin V.88	41	Ce	kareyya akammaṃ na ca	4	vp-mv-9:776	vp-mv-9:776	0.952	start resume	none	none
+Vin V.126	37	Ce	mahāmoggallāno te kira kosambakā	9	vp-mv-9:880	vp-mv-9:880	0.972	start order resume	resume	none
+Vin VI.1	61	Ce	bhaṇḍanakārakā kalahakārakā	1	vp-cv:6	vp-cv:6	0.952	start order resume	none	none
+Vin VI.15	80	Ce	ananucchavikaṃ bhikkhave tesaṃ moghapurisānaṃ	3	vp-cv:46	vp-cv:46	0.952	start order resume	none	none
+Vin VI.41	3	Ce	garahati imehi kho aparehipi	4	vp-cv:122	vp-cv:122	0.972	start order resume	none	none
+Vin VI.41	4	Ce	sādiyati imehi kho aparehipi	4	vp-cv:122	vp-cv:122	0.972	start order resume	none	none
+Vin VI.41	7	Ce	sādiyati imehi kho aparehipi	4	vp-cv:122	vp-cv:122	0.972	start order resume	none	none
+Vin VI.41	11	Ce	sikkhati imehi kho aparehipi	4	vp-cv:122	vp-cv:122	0.972	start order resume	none	none
+Vin VI.42	3	Ce	sādiyati imehi kho aparehipi	4	vp-cv:124	vp-cv:124	0.972	start order resume	none	none
+Vin VI.42	7	Ce	sādiyati imehi kho aparehipi	4	vp-cv:124	vp-cv:124	0.972	start order resume	none	none
+Vin VI.42	9	Ce	bhedeti imehi kho aparehipi	4	vp-cv:124	vp-cv:126	0.972	start order resume	none	none
+Vin VI.42	12	Ce	sikkhati imehi kho aparehipi	4	vp-cv:126	vp-cv:126	0.972	start order resume	none	none
+Vin VI.51	30	Ce	gantabbo yatthassu bhikkhū nānāsaṃvāsakā	8	vp-cv:172	vp-cv:172	0.952	start order resume	start	resume
+Vin VI.51	32	Ce	gantabbo yatthassu bhikkhū nānāsaṃvāsakā	7	vp-cv:172	vp-cv:172	0.952	start order resume	start	resume
+Vin VI.51	37	Ce	gantabbo yatthassu bhikkhū nānāsaṃvāsakā	7	vp-cv:172	vp-cv:172	0.952	start order resume	start	resume
+Vin VI.51	49	Ce	āvāso yatthassu bhikkhū samānasaṃvāsakā	8	vp-cv:174	vp-cv:174	0.952	start order resume	none	resume
+Vin VI.51	72	Ce	abhivādanaṃ paccuṭṭhānaṃ	1	vp-cv:176	vp-cv:176	0.952	start order resume	none	none
+Vin VI.53	8	Ce	abhivādanaṃ paccuṭṭhānaṃ	1	vp-cv:182	vp-cv:182	0.952	start order resume	none	none
+Vin VI.53	23	Ce	gantabbo aññatra saṅghena aññatra	4	vp-cv:184	vp-cv:184	0.952	start order resume	start	resume
+Vin VI.53	25	Ce	gantabbo yatthassu bhikkhū nānāsaṃvāsakā	7	vp-cv:184	vp-cv:184	0.952	resume	resume	none
+Vin VI.53	26	Ce	gantabbo yatthassu bhikkhū nānāsaṃvāsakā	7	vp-cv:184	vp-cv:184	0.952	start order resume	start	resume
+Vin VI.53	28	Ce	gantabbo yatthassu bhikkhū nānāsaṃvāsakā	7	vp-cv:184	vp-cv:184	0.952	start order resume	start	resume
+Vin VI.100	14	Ce	bhikkhave tīhi	1	vp-cv-3:368	vp-cv-3:368	0.952	start order resume	resume	none
+Vin VI.100	16	Ce	bhikkhave tīhi	1	vp-cv-3:368	vp-cv-3:368	0.952	start order resume	resume	resume
+Vin VI.100	27	Ce	bhikkhave tiṇṇaṃ	1	vp-cv-3:368	vp-cv-3:368	0.952	start order resume	resume	none
+Vin VI.100	28	Ce	bhikkhave tiṇṇaṃ	1	vp-cv-3:368	vp-cv-3:368	0.952	start order resume	none	resume
+Vin VI.110	27	Ce	vinayasammukhatā puggalasammukhatā	1	vp-cv-3:424	vp-cv-3:424	0.952	start order resume	none	none
+Vin VI.112	52	Ce	athāparesaṃ ekatopakkhikānaṃ bhikkhūnaṃ vyattena	73	vp-cv-3:432	vp-cv-3:434	0.972	start order resume	resume	none
+Vin VII.19	8	Ce	ārocesuṃ atha kho bhagavā	13	vp-cv-5:196	vp-cv-5:196	0.972	start order resume	none	none
+Vin VII.34	21	Ce	purisā cirena āgacchantīti paṭipathaṃ	36	vp-cv-5:284	vp-cv-5:284	0.972	start	none	none
+Vin VII.39	60	Ce	adhammadiṭṭhi vinidhāya diṭṭhiṃ vinidhāya	41	vp-cv-5:328	vp-cv-5:328	0.952	start resume	resume	resume
+Vin VII.46	21	Ce	gantabbaṃ susaṃvutena okkhittacakkhunā na	4	vp-cv-8:360	vp-cv-8:360	0.972	start	none	none
+Vin VII.64	5	Ce	kho mahāpajāpati gotamī bhagavantaṃ	16	vp-cv-8:468	vp-cv-8:468	0.972	start order resume	none	resume
+Vin VII.64	32	Ce	kho āyasmā ānando bhagavantaṃ	16	vp-cv-8:470	vp-cv-8:470	0.972	start order resume	none	resume
+Vin VII.68	49	Ce	animittā nasi nimittamattā	2	vp-cv-8:516	vp-cv-8:516	0.952	start order resume	none	none

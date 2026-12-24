@@ -1,0 +1,29 @@
+{
+ "units": 240,
+ "errors": [],
+ "counts": {
+  "between editions: compared": 225,
+  "between editions: not the same passage": 12,
+  "between editions: passages": 237,
+  "between editions: the same all through": 161,
+  "between editions: words of A": 1804,
+  "with the VRI: Cᵉ alone": 75,
+  "with the VRI: compared": 22,
+  "with the VRI: not the same passage": 13,
+  "with the VRI: not written whole elsewhere in the VRI": 27,
+  "with the VRI: passages": 35,
+  "with the VRI: the VRI writes it with more than one text": 12,
+  "with the VRI: the same all through": 14,
+  "with the VRI: too many places in the VRI": 1,
+  "with the VRI: words of A": 342
+ },
+ "rows": {
+  "between editions: lacks": 12,
+  "between editions: lacks, written in part": 3,
+  "between editions: reads": 88,
+  "with the VRI: lacks, at the edge": 4,
+  "with the VRI: reads": 8
+ },
+ "rows without a page": 0,
+ "rows on several pages": 17
+}

@@ -1,0 +1,205 @@
+set	unit	seed	position	said	written	true	why	words said	words written	alone	formula	routes	start of the passage
+setting	DN 9	1	72	true	whole	yes		4	4	yes	no	start order resume	saññā bhavissati añño attā
+setting	DN 9	1	297	true	whole	yes		15	15	yes	yes	start order resume	hoti na ṇa hoti tathāgato paraṃ maraṇā idameva
+setting	DN 9	1	325	partial	inside	yes		11	11	no	no	start order resume	nirodhāya na na sambodhāya na nibbānāya saṃvattati tasmā
+setting	DN 9	1	1617	true	whole	yes		15	15	yes	no	start order resume	natthīti evaṃ puṭṭho tvaṃ cītta kinti vyākareyyāsīti sace
+setting	DN 11	1	651	true	whole	yes		98	173	yes	no	start order resume	sacchikatvā paveditāni bhūtanirodhesakabhikkhuvatthu bhūtapubbaṃ kevaṭṭa īmasmiññeva bhikkhusaṅghe aññatarassa
+setting	DN 11	1	727	true	whole	yes		24	24	yes	no	start order resume	so kho etaṃ jāneyya yatthime cattāro mahābhūtā aparisesā
+setting	DN 11	1	961	true	whole	yes		4	4	yes	yes	start order resume	kattā nimmātā seṭṭho sajitā
+setting	DN 11	1	1160	partial	head	yes		5	5	yes	yes	start resume	mahābrahmānaṃ etadavoca na khohaṃ taṃ
+setting	DN 11	1	1185	true	whole	yes		21	21	yes	yes	start resume	kho āvuso ime cattāro mahābhūtā aparisesā nirujjhanti seyyathidaṃ
+setting	DN 13	1	38	true	whole	yes		173	173	yes	no	start order resume	brāhmaṇamahāsālā manasākaṭe paṭivasanti seyyathidaṃ caṅkī brāhmaṇo ṭārukkho brāhmāṇo
+setting	DN 13	1	231	true	whole	yes		8	8	yes	no	start resume	kiṃ pana vāseṭṭha atthi koci tevijjānaṃ brāhmaṇānaṃ ekācariyopi
+setting	DN 13	1	535	true	whole	yes		4	4	yes	yes	start order resume	bahujanā yato ca candimasūriyā
+setting	DN 13	1	620	true	whole	yes		10	10	yes	no	start order resume	brāhmanā ye dhammā brāhmaṇakārakā te dhamme pahāya vattamānā
+setting	DN 13	1	1222	partial	head	yes		3	3	no	yes	start order resume	brahmunā saddhiṃ saṃsandati
+setting	DN 21	1	79	true	whole	yes		6	6	yes	yes	start order resume	bhagavantaṃ dassanāya upasaṅkameyyāma arahantaṃ sammāsambuddhanti evaṃ
+setting	DN 21	1	798	true	whole	yes		4	4	yes	yes	start order resume	tena kho pana bhante
+setting	DN 21	1	1032	true	whole	yes		5	5	yes	no	start order resume	sīḷesu paripūrakārinī itthittaṃ virājetvā purisattaṃ
+setting	DN 21	1	1060	true	inside	no	whole and part confused	872	1112	no	no	start resume	brahmacariyaṃ caritvā hīnaṃ gandhabbakāyaṃ upapannā duddiṭṭharūpaṃ vata bho
+setting	DN 21	1	1415	true	whole	yes		13	13	yes	yes	start order resume	pañhe aññe samaṇabrāhmaṇe pucchitāti abhijānāmahaṃ bhante ime pañhe
+setting	DN 21	1	1751	true	whole	yes		8	8	no	yes	start order resume	sampassamāno evarūpaṃ vedapaṭilābhaṃ somanassapaṭilābhaṃ pavedemi ṭe paṇītatarā devā
+setting	DN 21	1	1899	partial	head	yes		6	6	yes	yes	start order resume	pacchā mayaṃ taṃ bhagavantaṃ dassanāya upasaṅkamimhā
+setting	MN 1	1	218	true	whole	yes		6	6	yes	no	start order resume	brahmato saññatvā brahmaṃ maññati brahmasmiṃ maññati
+setting	MN 1	1	788	true	whole	yes		15	15	yes	yes	start resume	nābhinandati taṃ kissa hetu khayā dosassa vītadosattā khīṇāsavavasena
+setting	MN 10	1	582	true	whole	yes		18	18	yes	yes	start order resume	iti ajjhattaṃ vā kāye kāyānupassī viharati evampi kho
+setting	MN 10	1	1262	true	whole	yes		5	5	yes	no	start order resume	ajjhattaṃ thīnamiddhaṃ atthi me ajjhattaṃ
+setting	MN 10	1	2022	true	whole	yes		11	11	yes	yes	start resume	loke rasataṇhā loke phoṭṭhabbataṇhā loke dhammataṇhā loke piyarūpaṃ
+setting	MN 14	1	396	partial	head	yes		3	3	no	yes	start order resume	ādīnavo sandiṭṭhiko dukkhakkhandho
+setting	MN 14	1	684	partial	head	yes		2	2	yes	yes	start order resume	ādīnavo sandiṭṭhiko
+setting	MN 14	1	998	true	whole	yes		10	10	yes	yes	start order resume	vā evarūpaṃ vā pāpakammaṃ akaramhāti no hidaṃ āvuso
+setting	MN 27	1	68	partial	head	yes		4	4	yes	no	start order resume	paññāveyyattiyaṃ jānissāmi sopi nūnassa
+setting	MN 27	1	109	true	whole	yes		46	174	yes	yes	start order resume	nāgavanaṃ paviseyya so passeyya nāgavane mahantaṃ hatthipadaṃ dīghato
+setting	MN 27	1	475	true	whole	yes		8	8	yes	yes	start order resume	passati nāgavane mahanṭaṃ hatthipadaṃ dīghato ca āyataṃ tiriyañca
+setting	MN 27	1	695	partial	inside	yes		4	4	yes	yes	start order resume	vā bhogakkhandhaṃ pahāya vā
+setting	MN 27	1	885	true	whole	yes		6	6	no	yes	start order resume	santuṭṭho hoti kayaparihārikena cībarena kucchiparihārikena piṇḍapātena
+setting	MN 27	1	1376	true	whole	yes		11	11	yes	no	start order resume	abhininnāmeti so idaṃ dukkhanti yathābhūtaṃ pajānāti ayaṃ dukkhasamudayoti
+setting	MN 38	1	142	partial	inside	yes		7	7	yes	yes	start order resume	sāti viññāṇaṃ vuttaṃ bhagavatā aññatra paccayā natthi
+setting	MN 38	1	538	partial	head	yes		4	4	no	no	start order resume	sāti bhikkhu kevaṭṭaputto usmīkatopi
+setting	MN 38	1	557	true	whole	yes		8	8	yes	no	start order resume	atha kho bhagavā sātiṃ bhikkhuṃ kevaṭṭaputtaṃ tuṇhībhūtāṃ maṅkubhūtaṃ
+setting	MN 38	1	574	true	whole	yes		11	11	yes	no	start order resume	idhāhaṃ bhikkhū paṭipucchissāmīti atha kho bhagavā bhikkhū āmantesi
+setting	MN 118	1	685	partial	head	yes		3	3	yes	no	start order resume	hoti dhammavicayasambojjhaṅgaṃ tasmiṃ
+setting	SN 12.2	1	29	true	whole	yes		15	15	yes	yes	start order resume	saṅkhārā saṅkhārapaccayā viññāṇaṃ viññāṇapaccayā nāmarūpaṃ nāmarūpapaccayā saḷāyatanaṃ saḷāyatanapaccayā
+setting	SN 22.59	1	16	true	whole	yes		180	180	yes	no	start order resume	te bhikkhū bhagavato paccassosuṃ bhagavā etadavoca rūpaṃ bhikkhave
+setting	SN 22.59	1	78	partial	head	no	the passage begins otherwise	37	2	yes	no	start resume	yaṃ panāniccaṃ dukkhaṃ vā taṃ sukhaṃ vāti dukkhaṃ
+setting	SN 56.11	1	9	partial	head	yes		1	1	yes	no	start order resume	kho
+setting	SN 56.11	1	54	true	whole	yes		5	5	yes	yes	start order resume	majjhima paṭipadā tathāgatena abhisambuddhā cakkhukaraṇī
+setting	SN 22.1	1	87	true	whole	yes		24	24	yes	yes	start order resume	sato cittaṃ anāturaṃ bhavissatīti evañhi te gahapati sikkhitabbanti
+setting	SN 22.1	1	439	true	whole	yes		12	12	no	yes	start order resume	ahaṃ saṅkhārā mama saṅkhārāti pariyuṭṭhaṭṭhāyino te saṅkhārā vipariṇamanti
+setting	SN 46.55	1	95	true	whole	yes		8	8	yes	yes	order resume	mantā nappaṭibhanti pāgeva asajjhāyakatā seyyathāpi brāhmaṇa udapatto saṃsaṭṭho
+setting	SN 46.55	1	148	true	whole	yes		21	21	yes	yes	start order resume	mantā nappaṭibhanti pageva asajjhāyakatā puna caparaṃ brāhmaṇa yasmiṃ
+setting	SN 46.55	1	877	true	whole	yes		8	8	no	no	start resume	vippasanno anāvilo āloke nikkhitto tattha cakkhumā puriso sakaṃ
+setting	AN 3.65	1	390	true	whole	yes		4	4	yes	yes	start resume	maṃ paribbājakā evaṃ vadeyya
+setting	AN 4.27	1	13	partial	head	yes		1	1	yes	no	start order resume	bhikkhave
+setting	AN 5.57	1	242	true	whole	yes		21	21	yes	yes	start resume	pabbajitena vā atthi bhikkhave sattānaṃ jīvite jīvitamado yena
+setting	AN 8.30	1	131	true	head	no	whole and part confused	7	7	yes	no	start resume	nāyaṃ dhammo asantuṭṭhassa pavivittassāyaṃ dhammo nāyaṃ dhammo
+setting	AN 8.30	1	870	true	whole	yes		55	55	yes	yes	start order resume	dhammo nāyaṃ dhāmmo duppaññassati iti kho panetaṃ vuttaṃ
+setting	AN 10.60	1	93	partial	head	yes		68	68	yes	yes	start order resume	idhānanda bhikkhu araññagato vā rukkhamūlagato vā suññāgāragato vā
+setting	AN 10.60	1	327	partial	head	yes		5	5	yes	yes	start order	atha kho āyasmā ānando bhagavato
+setting	Vin IV.140	1	51	true	whole	yes		52	52	yes	yes	start resume	pana bhīkkhave bhikkhu tadahu pavāraṇāya thullaccayaṃ ajjhāpanno hoti
+setting	Vin IV.140	1	145	true	whole	no	the passage begins otherwise	1	5	no	yes	start resume	honti
+setting	Vin V.85	1	262	partial	head	yes		4	4	no	no	start order resume	paṭisammodituṃ atha kho bhagabā
+setting	Vin II.120	1	16	true	whole	yes		9	9	yes	no	start order resume	kaṇḍuppaṭicchādi anuññātā hoti chabbaggiyā bhikkhū bhagavatā kaṇḍuppaṭicchādi anuññātāti
+setting	Vin II.120	1	147	true	head	no	whole and part confused	6	12	yes	yes	start	pācittiyassa parehi vippakataṃ parehi pariyosāpeti āpatti
+setting	Vin VII.22	1	30	true	inside	no	whole and part confused	5	7	yes	no	start order resume	bhikkhū evarupāni navakammāni denti piṇḍanikkhepanamattenapi
+setting	Vin VII.22	1	267	partial	inside	yes		3	3	yes	yes	start order resume	etamatthaṃ ārocesuṃ bhikkhave
+setting	Vin VI.36	1	124	partial	inside	yes		19	19	yes	no	start order resume	byattena bhikkhunā paṭibalena saṅgho ñāpetabbo suṇātu me bhante
+setting	Vin VI.36	1	145	partial	inside	yes		5	5	yes	yes	start order resume	na icchati āpattiṃ paṭikātuṃ channassa
+setting	Vin II.67	1	69	true	whole	yes		21	21	yes	yes	start resume	bhikkhū vikāle bhojanaṃ bhuñjissantīti atha kho chabbaggiyā bhikkhū
+setting	Vin I.6	1	73	true	whole	yes		6	6	yes	no	start order resume	mocehi bahi ghaṭṭetvā abbhantaraṃ mocehi evaṃ
+setting	Vin I.6	1	177	partial	inside	yes		3	3	yes	yes	start order resume	yā methunaṃ sā
+setting	Vin I.6	1	256	true	whole	yes		8	8	no	yes	start order resume	asādiyantassāti tena kho pāna sāmayena aññataro bhikkhu araññe
+setting	Vin I.16	1	419	true	whole	yes		5	5	no	no	start resume	niddaṃ okkamanti tesaṃ muṭṭhassatīnaṃ asampajānānaṃ
+setting	Vin I.16	1	887	partial	head	yes		1	1	yes	no	start order resume	ārogyatthañca
+setting	Vin I.16	1	1073	partial	inside	yes		30	30	yes	yes	start order resume	saṅghādisesassa dumūlakassa khaṇḍacakkaṃ sukhatthañca bhesajjatthañca dānatthañca ceteti upakkamati
+setting	Vin I.16	1	1441	partial	inside	yes		3	3	yes	no	start order resume	āpatti baddhacakkaṃ saṅkhittaṃ
+setting	Vin I.16	1	1690	true	whole	yes		10	10	yes	yes	start resume	āpatti saṅghādisesassa piṭṭhicakkassa tatiyaṃ gamanaṃ niṭṭhitaṃ takkavaṇṇaṃ mocessāmīti
+setting	Vin I.16	1	1715	partial	head	yes		2	2	yes	yes	start order resume	ceteti upakkamati
+setting	Vin II.98	1	144	partial	head	yes		4	4	no	yes	start order resume	vuttā bhagavatā alañca pana
+setting	Vin VII.29	1	107	true	whole	yes		21	21	yes	yes	start order resume	natthi koci agārasmā anagāriyaṃ pabbajito tena hi tvaṃ
+setting	Vin VII.29	1	349	true	whole	yes		17	17	no	yes	start order resume	samma pabbajja mama paṭibaddhā vā appaṭibaddhā vā sā
+setting	Vin VII.29	1	451	true	whole	yes		4	4	yes	no	start order resume	tīṇi vassāni dve vassāni
+setting	Vin VII.29	1	1007	true	whole	yes		6	6	no	yes	start order resume	aho sukhanti atha kho bhagavā etamatthaṃ
+setting	Ja 524	1	418	partial	inside	yes		5	5	yes	no	start order resume	kiṃ pana brahmacariyaṃ kissa āyaṃ
+setting	Ja 543	1	138	true	whole	yes		4	4	yes	yes	start order resume	bāhā paggayha pakkanduṃ dhītaraṃ
+setting	Ja 543	1	391	true	whole	yes		8	8	yes	no	start order resume	janā pesitā bhūridattena khippaṃ pāpesu brāhmaṇaṃ maṇiṃ paggayha
+setting	Ja 543	1	1335	partial	head	yes		7	7	yes	no	start order resume	ittarasampayuttā yaññā ca vedā ca subhogaloke tadaggarayhañhi
+setting	Ja 543	1	1602	partial	head	yes		15	15	yes	yes	start order resume	naro dhūmasikhiṃ patāpavaṃ aṅgārikā loṇakarā ca sūdā sarīradāhāpi
+setting	Mil 6.1.9	1	335	true	whole	yes		41	41	yes	yes	start resume	natthi udake jīvo vā satto vāti evametaṃ mahārāja
+setting	Ps 2.3	1	451	true	whole	yes		22	22	yes	yes	start order resume	bojjhaṅgā vimuttaṭṭhaṃ bujjhantīti bojjhaṅga anāsavaṭṭhaṃ vujjhantīti bojjhaṅgā taraṇaṭṭhaṃ
+setting	Ps 2.3	1	553	true	whole	yes		36	36	yes	no	start order resume	bujjhantīti bojjhaṅgā indriyānaṃ ādhipateyyaṭṭhaṃ bujjhantīti bojjhaṅgā balāṇaṃ akampiyaṭṭhaṃ
+setting	Ps 2.3	1	589	true	whole	yes		17	17	yes	no	start resume	bojjhaṅgā ekodaṭṭhaṃ bujjhantīti bojjhaṅgā abhiññāya ñātaṭṭhaṃ bujjhantīti bojjhaṅgā
+setting	Ps 2.3	1	1176	partial	inside	yes		35	35	no	yes	start order resume	ñāṇaṃ bujjhantīti bojjhaṅgā paṭippassaḍdhaṭṭhena anuppāde ñāṇaṃ bujjhantīti bojjhaṅgā
+setting	Tha-ap 546	1	261	partial	inside	yes		4	4	no	no	start order resume	abhavī lokasammataṃ yadāhaṃ patto
+setting	Nett 13	1	67	partial	head	yes		5	5	yes	no	start order resume	anekadhātūti cakkhudhātu rūpadhātu cakkhuviññāṇadhātu sotadhātu
+setting	Nett 13	1	133	true	whole	no	the passage begins otherwise	2	8	yes	no	order resume	manindriyaṃ manodhātu
+setting	Snp 1.4	1	371	true	whole	yes		22	22	yes	no	start order resume	appamatto ātāpī pahitatto viharanto nacirasseva yassatthāya kulaputtā sammadeva
+setting	Thag 21.1	1	314	partial	head	yes		4	4	no	yes	start order resume	sāvakā payirupāsanti tevijjā maccuhāyino
+setting	Dhs I.1	1	24	partial	head	yes		4	4	yes	no	start order resume	anūpādiṇṇupādāniyā dhammā anupādiṇṇaanupādāniyā dhammā
+setting	Dhs I.1	1	387	partial	head	yes		2	2	yes	no	start order resume	dhammā oghaniyāpi
+setting	Dhs I.1	1	596	partial	inside	yes		3	3	yes	yes	start order resume	upādānā dhammā upādānasampayuttā
+setting	Vibh I.10	1	573	partial	inside	yes		9	9	no	yes	start resume	katame satta idha bhikkhu yasmiṃ samaye lokuttaraṃ jhānaṃ
+setting	Vibh I.10	1	593	true	whole	yes		11	11	yes	yes	start order resume	avikkhepo hoti ime dhammā kusalā tasseva lokuttarassa kusalassa
+setting	Vibh I.14	1	617	true	whole	yes		5	5	no	yes	start order resume	idaṃ vuccati pāṇātīpātā veramaṇī sikkhāpadaṃ
+setting	Vibh I.14	1	735	true	whole	yes		5	5	yes	yes	start resume	vīriyādhipateyyaṃ hīnaṃ mājjhimaṃ paṇītaṃ cittādhipateyyaṃ
+setting	Kv I.48	1	150	true	whole	yes		19	19	yes	no	start order resume	niyāmo asaṅkhato nibbānaṃ asaṅkhatanti āmantā dve asaṅkhatānīti na
+setting	Kv I.48	1	186	true	whole	yes		32	32	yes	no	start order resume	niyāmaṃ okkamanti paṭilabhanti uppādenti samuppādenti uṭṭhāpenti samuṭṭhāpenti nibbattenti
+setting	DN 9	2	250	partial	inside	yes		4	4	no	no	start order resume	sannisinnānaṃ sannipatitānaṃ abhisaññānirodhe udapādi
+setting	DN 9	2	1223	true	whole	yes		6	6	yes	no	start order resume	poṭṭhapāda mayā dhammā desitā paññattā kaṭame
+setting	DN 9	2	1355	partial	inside	yes		6	6	no	yes	start resume	poṭṭhapāda mayā ekaṃsiko ayaṃ dukkhasamudayoti kho
+setting	DN 9	2	2177	true	whole	yes		21	21	no	yes	start order resume	arūpo attapaṭilābho tveva tasmiṃ samaye saṅkhaṃ gacchati imā
+setting	DN 11	2	339	true	whole	yes		8	8	yes	no	start order resume	bho gandhārī nāma vijjā tāya so bhikkhu ānekavihitaṃ
+setting	DN 11	2	616	true	whole	yes		610	683	no	no	start order resume	imasmiññeva bhikkhusaṅghe aññatarassa bhikkhūno evaṃ cetaso parivitakko udapādi
+setting	DN 13	2	149	true	whole	yes		4	4	yes	no	start order resume	sammāsambuddho vijjācaraṇasampanno sugato lokavidū
+setting	DN 13	2	477	true	whole	yes		55	55	yes	yes	start resume	yaṃ tvaṃ na jānāsi ṇa passasi taṃ tvaṃ
+setting	DN 13	2	497	true	whole	yes		5	5	yes	no	start order resume	mantānaṃ kattāro manṭānaṃ pavattāro yesamidaṃ
+setting	DN 13	2	749	partial	inside	yes		4	4	no	no	start order resume	nu kho sapariggahānaṃ brāhmaṇānaṃ
+setting	DN 13	2	800	true	whole	yes		4	4	no	no	start order resume	api nu kho avasavattīnaṃ
+setting	DN 21	2	952	true	whole	yes		876	1152	yes	yes	start resume	pasannā dhamme pasannā saṅghe pasannā sīlesu paripūrakārinī sā
+setting	DN 21	2	1180	true	whole	yes		4	4	no	yes	start order resume	sevato akusalā dhammā parihāyanti
+setting	DN 21	2	1289	true	whole	yes		13	13	yes	yes	start order resume	kasmā pana mārisa na sabbe samaṇabrāhmaṇā accantanitṭhā accantayogakkhemī
+setting	MN 1	2	739	true	whole	yes		19	19	yes	yes	start order resume	pajāpatiṃ brahmaṃ ābhassare subhakiṇhe vehapphale abhibhuṃ ākāsānañcāyatanaṃ viññāṇañcāyatanaṃ
+setting	MN 1	2	785	partial	inside	yes		9	9	no	yes	start order resume	pathavito abhiññāya pathaviṃ maññati pathaviyā na maññati pathavito
+setting	MN 1	2	929	true	head	no	whole and part confused	4	40	yes	yes	start	meti na maññati nibbānaṃ
+setting	MN 1	2	1137	true	whole	yes		8	8	yes	no	start resume	na maññati nibbānaṃ nābhinandati taṃ kissa hetu nandī
+setting	MN 10	2	523	partial	head	yes		1	1	yes	yes	start order resume	paṭicca
+setting	MN 10	2	827	true	whole	yes		5	5	yes	yes	start order resume	pajānāti yathā ca uppannassa vīriyasambojjhaṅgassa
+setting	MN 10	2	1394	true	whole	yes		5	5	yes	yes	start order resume	na kho panetaṃ icchāya pattabbaṃ
+setting	MN 10	2	1762	partial	head	yes		4	4	yes	yes	start order resume	rūpavitakko loke saddavitakko loke
+setting	MN 14	2	228	true	whole	yes		5	5	no	yes	start order resume	anāvaṭṭī kāmesu hoti mayhampi kho
+setting	MN 14	2	584	true	whole	yes		6	6	no	no	start order resume	ayampi mahānāma kāmānaṃ ādīnavo sandiṭṭhiko dukkhakkhandho
+setting	MN 14	2	632	true	whole	yes		6	6	no	no	start resume	kāmanidānaṃ kāmādhikaraṇaṃ kāmānameva hetu puna caparaṃ
+setting	MN 14	2	1159	partial	head	yes		5	5	yes	yes	start order resume	sukhaṃ adhigantabbaṃ dukkhena kho sukhaṃ
+setting	MN 27	2	472	true	whole	yes		10	10	no	yes	start order resume	pāpakā akusalā dhammā anvāssaveyyuṃ tassa saṃvarāya paṭipajjati rakkhati
+setting	MN 27	2	642	partial	inside	yes		7	7	no	no	start order resume	sampasādanaṃ cetaso ekodibhāvaṃ avitakkaṃ avicāraṃ samādhijaṃ viharati
+setting	MN 27	2	773	true	whole	yes		11	11	yes	no	start order resume	suppaṭipanno bhagavato sābakasaṅghoti so evaṃ samāhite citte parisuddhe
+setting	MN 27	2	807	partial	inside	yes		10	10	yes	yes	start order resume	bhagavatā dhammo suppaṭipanno bhagavato sāvakasaṅghoti so evaṃ samāhite
+setting	MN 38	2	279	true	whole	yes		72	72	yes	yes	start order resume	pāpakaṃ diṭṭhigataṃ uppannaṃ tathāhaṃ bhagavatā dhammaṃ desitaṃ ājānāmi
+setting	MN 38	2	320	true	whole	yes		4	4	yes	yes	start order resume	kho mayaṃ bhante nāsakkhimha
+setting	MN 38	2	977	true	whole	yes		8	8	yes	no	start order resume	pariyodātaṃ allīyetha kelāyetha dhanāyetha mamāyetha api nu me
+setting	MN 38	2	1498	partial	inside	yes		5	5	yes	yes	start order resume	bhavo bhavapaccayā jāti jātipaccayā sokaparidevadukkhadomanassupāyāsā
+setting	MN 38	2	1703	partial	head	yes		4	4	yes	yes	start order resume	kathaṃ vā ettha hotīti
+setting	MN 118	2	352	partial	head	yes		19	19	yes	no	start resume	santi bhikkhū imasmiṃ bhikkhusaṅghe santi bhikkhave bhikkhū imasmiṃ
+setting	MN 118	2	981	true	inside	no	the passage begins otherwise	7	15	yes	no	start order resume	pavicayato parivīmaṃsaṃ āpajjato āraddhaṃ hoti vīriyaṃ asallīnaṃ
+setting	SN 12.2	2	133	true	whole	yes		4	4	yes	yes	start order resume	katamo ca bhikkhave bhavo
+setting	SN 22.59	2	170	true	whole	yes		5	5	yes	no	start order resume	attā abhavissa nayidaṃ viññāṇaṃ ābādhāya
+setting	SN 35.28	2	158	true	whole	yes		5	5	yes	no	start order resume	virajjati virāgā vimuccati vimuttasmiṃ vimuttamiti
+setting	SN 56.11	2	110	partial	inside	yes		3	3	no	no	start order resume	dukkhaṃ appiyehi piyehi
+setting	SN 46.55	2	452	partial	inside	yes		4	4	yes	yes	start order resume	vicikicchāya nissaraṇaṃ yathābhūtaṃ na
+setting	SN 46.55	2	820	true	whole	yes		10	10	yes	no	start resume	anāvilo āloke nikkhitto tattha cakkhumā puriso sakaṃ mukhanimittaṃ
+setting	AN 3.65	2	206	true	whole	yes		5	5	yes	no	start resume	aññāto samaṇānaṃ sakyaputtikānaṃ dhammo sace
+setting	AN 4.27	2	4	partial	head	yes		2	2	yes	yes	start order resume	ca sulabhāni
+setting	AN 4.27	2	35	true	whole	yes		10	10	no	yes	start order resume	ca tāni ca anavajjāni yato kho bhikkhave bhikkhu
+setting	AN 5.57	2	122	partial	head	yes		1	1	yes	no	start order resume	duccaritaṃ
+setting	AN 5.57	2	379	true	whole	yes		5	5	yes	no	start order resume	atthi bhikkhave sattānaṃ kāyaduccaritaṃ vacīduccaritaṃ
+setting	AN 5.57	2	602	true	whole	yes		6	6	no	no	start order resume	tassa taṃ ṭhānaṃ abhiṇhaṃ paccavekkhato maggo
+setting	AN 8.30	2	200	true	whole	yes		5	5	yes	yes	start order resume	viharissasi yato kho tvaṃ anuruddha
+setting	AN 8.30	2	346	true	whole	yes		13	13	no	no	start order resume	kho tvaṃ anuruddha ime cā aṭṭha mahāpurisavitakke vitakkessasi
+setting	AN 8.30	2	781	true	whole	yes		6	6	yes	no	start order resume	kusalesu dhammesu āraddhavīriyassāyaṃ bhikkhave dhammo nāyaṃ
+setting	AN 10.60	2	233	partial	inside	yes		7	7	yes	yes	start order resume	vā rukkhamūlagato vā iti paṭisañcikkhati bahudukkho kho
+setting	AN 10.60	2	389	partial	inside	yes		2	2	yes	yes	start order resume	paṭisañcikkhati etaṃ
+setting	Vin V.85	2	170	true	whole	yes		51	51	yes	yes	start resume	etadahosi pubbe khvāyaṃ āvuso āvāsiko bhikkhu nahāne ussukkaṃ
+setting	Vin V.85	2	389	true	whole	yes		11	11	yes	yes	start order resume	yāguyā khādanīye bhattasmiṃ handa māyaṃ āvuso idheva vāsabhagāme
+setting	Vin II.120	2	88	true	whole	yes		21	21	no	yes	start resume	tiriyaṃ dve vidatthiyo taṃ atikkāmayato chedanakaṃ pācittiyanti kaṇḍuppaṭicchādi
+setting	Vin II.120	2	103	true	whole	yes		7	7	no	yes	start resume	tīriyaṃ dve vidatthiyo taṃ atikkāmetvā karoti vā
+setting	Vin VII.22	2	35	true	whole	yes		5	5	no	no	start order resume	navakammaṃ denti kuṭṭalepanamattenapi navakammaṃ denti
+setting	Vin VI.36	2	63	true	whole	yes		6	6	no	yes	start order resume	āpattiṃ āpajjitvā na icchati āpattiṃ paṭikātunti
+setting	Vin I.6	2	418	true	whole	yes		5	5	no	no	start resume	bhikkhu matasarīraṃ passi tasmiñca sarīre
+setting	Vin I.6	2	633	true	whole	yes		5	5	yes	yes	start resume	passitvā etadavoca ehi bhante methunaṃ
+setting	Vin I.6	2	1345	true	whole	yes		21	21	yes	yes	start resume	ehi bhante hatthena upakkamitvā mocessāmi evaṃ te anāpatti
+setting	Vin I.6	2	1415	true	whole	yes		4	4	no	no	start order resume	sāmaṇeriyā vippaṭipādesuṃ ubho sādiyiṃsu
+setting	Vin I.16	2	756	true	whole	yes		5	5	yes	yes	start order resume	davatthañca ceteti upakkamati muccati āpatti
+setting	Vin I.16	2	1531	true	whole	yes		5	5	yes	no	start order resume	saṅghādisesassa khaṇḍacakkaṃ niṭṭhitaṃ pītakaṃ mocessamīti
+setting	Vin I.16	2	1772	true	whole	yes		37	37	yes	no	start resume	khīravaṇṇaṃ muccati āpatti saṅghādisesassa sappivaṇṇaṃ nīlaṃ pītakaṃ lohitakaṃ
+setting	Vin I.16	2	1816	true	whole	yes		5	5	no	yes	start resume	muccati āpatti saṅghādisesassa ceteti upakkamati
+setting	Vin II.98	2	290	true	whole	yes		4	4	yes	no	start resume	kusalaṃ no ce paṭinissajjati
+setting	Vin II.98	2	423	partial	inside	yes		6	6	no	no	start order resume	bhagavatā te samanubhāsati tassā diṭṭhiyā paṭinissaggāya
+setting	Vin VII.29	2	43	true	whole	yes		5	5	yes	no	start order resume	gimhiko eko vassiko so vassike
+setting	Vin VII.29	2	391	true	whole	yes		17	17	yes	no	start order resume	kātuṃ kyāhaṃ karissāmi tvaṃ pavbajāhīti mātā kho maṃ
+setting	Ja 524	2	504	true	whole	yes		8	8	no	yes	start order resume	kimeva dāṭhāvudha kiṃ paṭicca hatthatta māgacchi vanibbakānaṃ bhayaṃ
+setting	Ja 524	2	718	true	whole	yes		4	4	no	yes	start order resume	bahussutā ye bahuṭhānacintino nāgañca
+setting	Ja 543	2	111	true	whole	yes		32	32	yes	yes	start order resume	ca rukkhaggesu ca lambiṃsu vitatā toraṇesu ca tesu
+setting	Ja 543	2	478	true	whole	yes		4	4	yes	no	start order resume	garuḷo maya āsīvisena vittoti
+setting	Ja 543	2	657	partial	head	yes		2	2	yes	yes	start order resume	sāvaṃ jātaṃ
+setting	Ja 543	2	926	true	whole	yes		25	25	yes	yes	start order resume	hotu ṇo abbhutaṃ tattha āsahassehi pañcahi ahañhi vasumā
+setting	Ja 543	2	1991	true	whole	yes		8	8	no	yes	start order resume	mahantā cityā katā yaññakarehi māhu yathāpakārāni hi iṭṭhakāni
+setting	Bv 27	2	42	true	whole	yes		5	5	no	no	start order resume	bhikkhūnāsi samāgamo virocamāno vimalo bhikkhusaṅghassa
+setting	Mil 6.1.9	2	452	true	whole	yes		5	5	no	yes	start order resume	satto vā aggisantāpavegassa mahantatāya udakaṃ
+setting	Mil 6.1.9	2	486	true	whole	yes		27	27	no	no	start order resume	ekaccehi yeva bhājanehi udakaṃ tappamānaṃ saddāyatīti tena hi
+setting	Ps 2.3	2	659	true	head	no	whole and part confused	16	21	yes	no	start	bhāvanāya ekarasaṭṭhaṃ bujjhantīti bojjhaṅgā sacchikiriyāya phassanaṭṭhaṃ bujjhantīti bojjhaṅgā
+setting	Ps 2.3	2	1387	true	whole	yes		5	5	no	yes	start resume	hoti tiṭṭhantañca naṃ tiṭṭhatīti pajanāmi
+setting	Ps 2.3	2	1728	true	whole	yes		11	11	yes	no	start order resume	upekkhāsambojjhaṅgo tiṭṭhati katihākārehi upekkhāsambojjhaṅgo cavati aṭṭhahākārehi upekkhāsambojjhaṅgo tiṭṭhati
+setting	Ps 2.3	2	1746	true	whole	yes		4	40	yes	no	start	upekkhāsambojjhaṅgo tiṭṭhati animittaṃ āvajjitattā
+setting	Ud 8.8	2	36	partial	inside	yes		12	12	no	no	start order resume	ekamantaṃ nisīdi ekamantaṃ nisinnaṃ visākhaṃ migāramātaraṃ bhagabā etadavoca
+setting	Tha-ap 546	2	302	true	whole	yes		21	21	yes	yes	start order resume	nipacca sirasā pāde pabbājehīti maṃ bravi ṭato maṃ
+setting	Nett 13	2	313	partial	inside	yes		12	12	yes	yes	start order resume	nibbānametaṃ sūgatena desitaṃ ajātaṃ abhutaṃ anupaddavañca akataṃ asokañca
+setting	Snp 1.4	2	126	true	whole	yes		5	5	yes	no	start order resume	kasitvā ca vapitvā ca bhuñjāmīti
+setting	Vibh I.10	2	506	true	whole	yes		51	51	yes	yes	start resume	paṭhamaṃ jhānaṃ upasampajja viharati dukkhapaṭipadaṃ dandhābhiññaṃ yā tasmiṃ
+setting	Vibh I.10	2	745	partial	head	yes		3	3	no	no	start resume	katattā bhābitattā vipākaṃ
+setting	Vibh I.14	2	84	partial	head	yes		5	5	no	no	start resume	katamaṃ pāṇātipātā veramaṇī sikkhāpadaṃ yasmiṃ
+setting	Vibh I.14	2	418	true	whole	yes		21	21	no	yes	start resume	pañca sikkhāpadāni pāṇātipātā veramaṇī sikkhāpadaṃ adinnādānā veramaṇī sikkhāpadaṃ
+setting	Kv I.48	2	62	true	whole	yes		6	6	no	no	start order resume	āmantā sāvako anuppannassa maggassa uppādetā asañjātassa
+setting	Kv I.48	2	241	true	whole	yes		5	5	yes	yes	start order resume	hevaṃ vattabbe sotāpattiniyāmo asaṅkhatoti amantā
+setting	Kv I.19	2	342	partial	inside	yes		3	3	yes	no	start order resume	maggaṃ bhāventīti vattabbe
+setting	Kv I.35	2	68	partial	inside	yes		13	13	no	no	start order resume	āmantā satataṃ samitaṃ abbokiṇṇaṃ chahi upekkhāhi samannāgato samohito
+setting	Kv I.35	2	226	partial	head	yes		6	6	yes	yes	start resume	buddho tāya bodhiyā bodhikaraṇīyaṃ karoṭīti na

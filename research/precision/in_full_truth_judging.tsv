@@ -1,0 +1,319 @@
+set	unit	seed	position	said	written	true	why	words said	words written	alone	formula	routes	start of the passage
+judging	DN 26	3	167	partial	head	yes		14	14	yes	yes	start order resume	passeyyāsi dibbaṃ cakkaratanaṃ osakkitaṃ ṭhānā cutaṃ atha me
+judging	DN 26	3	796	partial	inside	yes		4	4	yes	no	start resume	saddhiṃ caturaṅginiyā ye kho
+judging	DN 26	3	940	partial	inside	yes		16	16	yes	yes	start order resume	bahunnaṃ vassasatānaṃ bahunnaṃ vassasahassānaṃ accayena dibbaṃ cakkaratanaṃ osakkitaṃ
+judging	DN 26	3	1138	true	whole	yes		14	14	yes	no	start order resume	vijite amaccā pārisajjā gaṇakamahāmattā anīkaṭṭhā dovārikā mantassājīvino mayañceva
+judging	DN 26	3	1332	true	whole	no	the passage begins otherwise	564	677	yes	yes	start resume	kho bhikkhave rañño khattiyassa muddhābhisittassa etadahosi sace kho
+judging	DN 27	3	62	true	whole	yes		17	17	yes	no	resume	appeva nāma labheyyāma bhagavato santikā dhammiṃ kathaṃ savanāyāti
+judging	DN 27	3	191	partial	head	yes		591	590	yes	no	start order resume	vāseṭṭha brāhmāṇā porāṇaṃ assarantā evamāhaṃsu brāhmaṇova seṭṭho vaṇṇo
+judging	DN 27	3	386	partial	inside	yes		5	5	yes	yes	start order resume	dīghamaddhānaṃ aṭṭhaṃsu yathā kho te
+judging	DN 27	3	645	true	whole	yes		12	12	yes	no	start order resume	itthī ca purisaṃ atibelaṃ upanijjhāyati purīso ca itthiṃ
+judging	DN 27	3	886	partial	inside	yes		5	5	yes	yes	start order resume	so seṭṭho devamānuseti sā brahmunā
+judging	DN 8	3	372	true	whole	yes		17	17	yes	yes	start order resume	kaṇhasaṅkhātā ko ime dhamme anavasesaṃ pahāya vattati sāmaṇo
+judging	DN 8	3	409	true	whole	yes		20	20	yes	no	start order resume	pare gaṇācariyāṭi itiha kassapa viññū samanuyuñjantā samanugāhantā samanubhāsantā
+judging	DN 8	3	592	partial	inside	yes		11	11	yes	yes	start order resume	vacanāya dujjāno samaṇo brāhmaṇoti yato kho kassapa bhikkhu
+judging	DN 8	3	735	true	whole	yes		5	5	yes	no	start order resume	loke uppajjati arahaṃ sammāsambuddho yathā
+judging	MN 151	3	110	true	whole	yes		8	8	yes	no	start order resume	vā doso vā moho vā paṭighaṃ vāpi cetasoti
+judging	MN 151	3	350	true	whole	yes		11	11	no	no	start order resume	vāyamitabbaṃ sace pāna sariputta bhikkhu paccavekkhamāno evaṃ jānāti
+judging	MN 151	3	457	true	whole	yes		11	11	yes	yes	start order resume	ahorattānusikkhinā kusalesu dhammesu puna caparaṃ sāriputta bhikkhunā iti
+judging	MN 75	3	1322	true	whole	yes		8	8	no	no	start order resume	assādamattā yadidaṃ pañcakāmaguṇe paṭicca taṃ kiṃ maññasi māgaṇḍiya
+judging	MN 75	3	1877	true	whole	yes		5	5	yes	yes	start order resume	gotamo tathā dhammaṃ desetuṃ yathāhaṃ
+judging	MN 75	3	1938	partial	head	yes		26	26	yes	yes	start resume	ambho purisa odātaṃ vatthaṃ abhirūpaṃ nimmalaṃ sucīti so
+judging	MN 75	3	1950	true	whole	yes		11	11	no	yes	start order resume	dhammaṃ deseyyaṃ idantaṃ ārogyaṃ idantaṃ nibbānanti so tvaṃ
+judging	MN 75	3	2041	partial	head	yes		5	5	no	no	start order resume	māgaṇḍiya saddhammaṃ sossasi tato tvaṃ
+judging	MN 75	3	2141	true	whole	yes		8	8	yes	yes	start order resume	māsānaṃ accayena āraddhacittā bhikkhū pabbājenti upasampādenti bhikkhubhāvāya api
+judging	MN 70	3	148	partial	head	yes		69	188	yes	yes	start order resume	mayaṃ sāyañceva bhuñjamānā pāto ca divā ca vīkāle
+judging	MN 70	3	484	true	whole	yes		4	4	no	no	start order resume	abhavissāti no hetaṃ bhante
+judging	MN 70	3	1018	partial	inside	yes		4	4	yes	yes	start order resume	ahaṃ bhikkhave bhikkhuno vadāmi
+judging	MN 146	3	1208	partial	head	yes		2	2	yes	yes	start order resume	bhagavā āyasmantaṃ
+judging	MN 146	3	1879	true	whole	yes		173	173	no	yes	start resume	vā adukkhamasukhaṃ vā taṃ niccaṃ dhuvāṃ sassataṃ avipariṇāmadhammanti
+judging	MN 146	3	2017	partial	head	yes		7	7	yes	yes	start order resume	kho tā bhikkhuniyo āyasmato nandakassa bhāsitaṃ abhinanditvā
+judging	MN 137	3	884	true	whole	yes		72	72	no	no	start order resume	ayaṃ bhikkhave upekkhā ekattā ekattasitā tatra bhikkhave yāyaṃ
+judging	MN 137	3	1069	partial	inside	yes		23	23	no	no	start order resume	viharati sato sampajāno idaṃ vuccati bhikkhave tatiyaṃ satipaṭṭhāṇaṃ
+judging	MN 137	3	1211	true	whole	yes		11	11	yes	yes	start order resume	sammāsambuddhena purisadammo sārito imā aṭṭha disā vidhāvati so
+judging	SN 55.21	3	40	true	whole	yes		52	52	yes	no	start resume	bhante bhagavantaṃ vā payirupāsitvā manobhāvanīye vā bhikkhū sāyanhasamayaṃ
+judging	SN 55.21	3	160	true	whole	yes		4	4	yes	yes	start resume	cātumahābhūtiko mātāpettikasambhavo odanakummāsūpacayo aniccucchādanaparimaddanabhedanaviddhaṃsanadhammo
+judging	SN 35.26	3	227	partial	inside	yes		5	5	yes	no	start order resume	uppajjati vedayitaṃ sukhaṃ abhijānaṃ parijānaṃ
+judging	SN 12.65	3	57	true	whole	yes		5	5	yes	yes	start order resume	paññāya abhisamayo jātiyā kho sati
+judging	SN 12.65	3	214	true	whole	yes		20	20	no	yes	start order resume	tassa mayhaṃ bhikkhave etadahosi kimhi nu kho asati
+judging	SN 24.8	3	13	true	whole	yes		17	17	no	yes	start order resume	uppajjati sattime kāyā akaṭā akaṭavidhā animmitā animmātā vañjhā
+judging	SN 24.8	3	215	true	whole	yes		24	24	no	no	start resume	sati saññāya sati saṅkhāresu sati viññāṇe sati viññāṇaṃ
+judging	SN 3.21	3	388	partial	head	yes		7	7	no	no	start order resume	samannāgato lābhī annassa pānassa vatthassa yānassa mālāgandhavilepanassa
+judging	SN 35.241	3	87	true	whole	yes		8	8	no	yes	start resume	na orimaṃ tīraṃ upagacchatha na pārimaṃ tīraṃ upagacchatha
+judging	AN 10.23	3	120	true	whole	no	the passage begins otherwise	31	22	yes	no	resume	vacīsucaritaṃ bhāvetūti so anuvicca viññūhi sabrahmacārīhi vuccamāno vaciduccaritaṃ
+judging	AN 10.23	3	214	partial	head	yes		129	129	no	yes	start resume	evaṃ hoti aho vata ayamāyasmā nā lābhī assa
+judging	AN 2.1	3	47	partial	head	yes		4	4	yes	no	start resume	kārente kasāhipi tāḷente vettehipi
+judging	AN 2.1	3	269	true	whole	yes		15	15	yes	yes	start order resume	bhikkhave samparāyikaṃ vajjaṃ imāni kho bhikkhave dve vajjāni
+judging	AN 10.21	3	420	true	whole	yes		5	5	yes	no	start order resume	sammādiṭṭhikā sammāditṭhikammasamādānā te kāyassa bhedā
+judging	AN 10.8	3	138	true	whole	yes		8	8	yes	yes	start order	ca parisāya dhammaṃ deseyyaṃ vinayadharo ca āraññiko ca
+judging	AN 5.45	3	62	partial	inside	yes		36	63	yes	no	start order resume	upasampajja viharati appamāṇo tassa puññābhisando kusalābhisando sukhāssāhāro sukhāya
+judging	AN 5.45	3	80	true	whole	yes		9	9	yes	yes	start order resume	puññassa pamānaṃ gahetuṃ ettako puññābhisando kusalābhisando sukhassāhāro sovaggiko
+judging	AN 7.53	3	338	true	whole	yes		21	21	yes	yes	start order resume	abbhuto dhammo atthi me aññopi acchariyo ābbhuto dhammo
+judging	Vin IV.73	3	89	partial	inside	yes		25	25	yes	yes	start order resume	bhante saṅgho yāvatā samantā nimittā kittitā yadi saṅghassa
+judging	Vin II.16	3	97	true	whole	yes		19	19	no	no	start order resume	ujjhāyanti khiyyanti vipacenti kathañhi nāma bhikkhu atirekatiyojanaṃ eḷakalomāni
+judging	Vin II.16	3	134	true	whole	yes		10	10	yes	no	start order resume	bhikkhunā paṭiggahetabbāni paṭiggahetvā tiyojanaparamaṃ sahatthā haritabbāni āsante hārake
+judging	Vin V.33	3	67	partial	inside	yes		6	6	no	yes	start order resume	sāmaṃ pakkaṃ uggahitapaṭiggahitakaṃ tato paṭiggahitaṃ vanaṭṭhaṃ
+judging	Vin V.126	3	653	partial	head	yes		6	6	yes	no	start order resume	bhagavā tenupasaṅkami upasaṅkamītvā bhagavantaṃ abhivādetvā ekamantaṃ
+judging	Vin VIII.5	3	147	true	whole	yes		5	5	no	yes	start order resume	paññattanti sāvatthiyaṃ paññattaṃ kaṃ ārabbhāti
+judging	Ja 529	3	204	true	whole	yes		7	7	no	no	start order resume	aṭṭhamampi bhadramadhanassa anāgārassa bhikkhuno yaṃ yaṃ disaṃ
+judging	Ja 529	3	613	partial	head	yes		4	4	yes	no	start order resume	taṃ disvā avacuṃ kaññā
+judging	Bv 25	3	61	partial	inside	yes		4	4	no	no	start order resume	tiṃsabhikkhusahassānaṃ tadā āsi oghānamatikkantānaṃ
+judging	Mil 5.3.2	3	462	true	whole	yes		4	4	no	yes	start order resume	kho mahārāja tathāgato dasasahassiyā
+judging	Ud 4.5	3	115	true	whole	yes		5	125	yes	no	start order resume	kho etarahi ākiṇṇo viharāmi hatthīhi
+judging	Dhs I.8	3	705	true	whole	yes		23	24	yes	no	start order resume	phoṭṭhabbāyatanaṃ idaṃ taṃ rūpaṃ anupādiṇṇupādāniyaṃ oḷārikaṃ katamaṃ taṃ
+judging	Dhs I.8	3	794	true	same	no	it abbreviates there	12	0	no	yes	start resume	vā panaññampi atthi rūpaṃ na kammassa katattā ākāsadhātu
+judging	Vibh I.11	3	668	partial	inside	yes		16	16	yes	no	start order resume	bhāveti niyyānikaṃ apacayagāmiṃ diṭṭhigatānaṃ pahānāya paṭhamāya bhūmiyā pattiya
+judging	Vibh I.11	3	799	true	whole	yes		19	19	no	yes	start resume	dandhābhiññaṃ suññataṃ tasmiṃ samaye pañcaṅgiko maggo hoti sammādiṭṭhi
+judging	Kv I.77	3	354	true	whole	yes		5	5	yes	no	start order resume	hevaṃ vattabbe vicikicchā vicikicchāpariyuṭṭhānaṃ vicikicchāsaṃyojanaṃ
+judging	Kv I.125	3	102	partial	head	yes		2	2	no	no	start order resume	nanu atthi
+judging	DN 26	4	161	true	whole	yes		19	19	yes	yes	start order resume	purisaṃ āmantesi yadā tvaṃ āmbho purisa passeyyāsi dibbaṃ
+judging	DN 26	4	298	partial	inside	yes		3	3	yes	yes	start order resume	puriso yena khaṭtiyo
+judging	DN 26	4	802	true	whole	yes		5	5	yes	yes	start order	dibbaṃ te cakkaratanaṃ osakkitaṃ ṭhānā
+judging	DN 26	4	1798	true	head	no	whole and part confused	51	73	yes	no	start	maṇussesu abhijjhābyāpādā vepullamagamaṃsu abhijjhābyāpādesu vepullaṃ gatesu tesaṃ saṭtānaṃ
+judging	DN 27	4	321	true	whole	yes		8	8	yes	yes	start order resume	brāhmaṇopi kho vāseṭṭha vessopi kho vāseṭṭha suddopi kho
+judging	DN 27	4	515	true	whole	yes		52	52	yes	no	start order resume	diṭṭhe ceva dhamme abhīsamparāyañca jānāti kho vāseṭṭha rājā
+judging	DN 27	4	767	true	whole	yes		1128	1128	no	yes	start order resume	sā ahosi vaṇṇasampannā gandhasampannā rasasampannā seyyathāpi nāma sampaṇnaṃ
+judging	DN 27	4	987	true	whole	yes		13	13	no	yes	start resume	bho dhamma sattesu pātubhūtā yatra hi nāma adinnādānaṃ
+judging	DN 27	4	1247	true	whole	yes		5	5	yes	no	start order resume	tesaṃyeva sattānaṃ anaññesaṃ sadisānaṃyeva ṇo
+judging	DN 8	4	219	partial	inside	yes		3	3	yes	no	start resume	sameti ekaccesu na
+judging	MN 75	4	223	true	whole	yes		6	6	yes	yes	start order resume	yena bhagavā tenupasaṅkami upasaṅkamitbā bhagavatā saddhiṃ
+judging	MN 75	4	1067	true	whole	yes		4	4	no	no	start order resume	māgaṇḍiya kuṭṭhī puriso arugatto
+judging	MN 75	4	1300	true	whole	yes		5	5	yes	no	start resume	kāmataṇhāhi khajjamānā kāmapariḷāhena ca pariḍayhamānā
+judging	MN 75	4	1372	partial	head	yes		3	3	yes	yes	start order resume	kāmaguṇehi samappito samaṅgībhūto
+judging	MN 70	4	147	partial	inside	yes		3	3	yes	no	start order resume	bhuñjāma pāto ca
+judging	MN 70	4	786	true	whole	yes		5	5	yes	yes	start order resume	paññāya idhekaccassa evarūpaṃ dukkhaṃ vedanaṃ
+judging	MN 70	4	1045	partial	inside	yes		3	3	yes	yes	start order resume	sayaṃ abhiññā vihareyyunti
+judging	MN 70	4	1476	true	whole	yes		5	5	no	yes	start order resume	ahaṃ bhikkhave bhikkhuno appamādena karaṇiyanti
+judging	MN 146	4	213	true	whole	yes		4	4	yes	yes	start order resume	pavāretīti taṃ kiṃ maññatha
+judging	MN 146	4	1469	partial	inside	yes		4	4	yes	no	start order resume	sādhu sādhu bhaginiyo hoti
+judging	MN 146	4	1608	true	whole	yes		4	4	no	yes	start resume	vāti aniccaṃ bhante sotaviññāṇaṃ
+judging	MN 146	4	1733	true	whole	yes		10	10	no	no	start order resume	sassatā avipariṇāmadhammāti sammā nu kho so bhaginiyo vadamāno
+judging	MN 146	4	2249	true	whole	yes		5	5	yes	yes	start order resume	etadavoca gacchatha bhikkhuniyo kāloti atha
+judging	MN 137	4	268	true	whole	yes		5	5	yes	yes	start order resume	cha nekkhammasitāni somanassāni cha gehasitāni
+judging	MN 137	4	467	true	whole	yes		10	10	no	no	start order resume	aniccā dukkhā vipariṇāmadhammāti evametaṃ yathābhūtaṃ sammappaññāya disvā anuttaresu
+judging	SN 55.21	4	225	true	whole	yes		6	6	yes	no	start order resume	yañca khvassa cittaṃ dīgharattaṃ saddhāparibhāvitaṃ paññāparibhāvitaṃ
+judging	SN 12.65	4	178	true	whole	yes		5	5	no	yes	start order resume	dhammesu cakkhuṃ udapādi ñāṇaṃ udapādi
+judging	SN 12.65	4	271	partial	inside	yes		8	8	no	yes	start order resume	kho asati viññāṇaṃ na hoti kissa nirodhā tassa
+judging	SN 35.241	4	142	partial	head	yes		75	75	no	no	start order resume	tīraṃ ko majjhe saṃsādo ko thale ussādo ko
+judging	SN 35.241	4	286	partial	inside	yes		5	5	yes	no	start order resume	alattha upasampadaṃ acirūpasampanno panāyasmā nando
+judging	AN 10.23	4	435	partial	inside	yes		5	5	no	no	start order resume	hoti moho paḷāso macchariyaṃ pāpikā
+judging	AN 2.1	4	160	true	whole	yes		13	13	no	no	start resume	palālapīṭhakampi karonti tattenapi telena osiñcanti sunakhehipi khādāpenti jīvantampi
+judging	AN 10.21	4	356	partial	whole	no	the passage begins otherwise	31	5	yes	yes	resume	anekavihitaṃ pubbenivāsaṃ dvepī jātiyo iti sākāraṃ sauddesaṃ anekavihitaṃ
+judging	AN 10.8	4	98	partial	inside	yes		25	25	yes	no	start order resume	nikāmalābhī hoti akicchalābhī akasiralābhī no ca āsavānaṃ khayā
+judging	AN 5.45	4	29	true	whole	yes		10	10	yes	no	start order resume	kusalābhisando sukhassāhāro sovaggiko sukhavipāko saggasaṃvattaniko iṭṭhāya kantāya manāpāya
+judging	AN 7.53	4	582	true	whole	yes		15	15	no	no	start order resume	na kho me bhante eseva acchariyo abbhuto dhammo
+judging	Vin IV.73	4	42	true	whole	yes		11	11	yes	no	start order resume	uposatho akato nu khoti bhagavato etamatthaṃ ārocesuṃ sammatāya
+judging	Vin IV.73	4	96	true	whole	yes		5	5	yes	no	start resume	bhante saṅgho yāvatā samantā nimittā
+judging	Vin V.126	4	20	partial	inside	yes		23	23	yes	yes	start order resume	kalahakārakā vivādakārakā bhassakārakā saṅghe adhikaraṇakārakā sāvatthiṃ āgacchantīti atha
+judging	Vin V.126	4	657	true	whole	yes		5	5	no	no	start resume	hi tvaṃ gahapati ubhayattha dānaṃ
+judging	Vin VIII.5	4	219	partial	inside	yes		9	9	yes	yes	start resume	paññattanti sāvatthiyaṃ paññattaṃ kaṃ ārabbhāti chabbaggiye bhikkhū ārabbha
+judging	Ja 529	4	291	true	whole	yes		303	303	no	no	start order resume	khādaṃ nāgassa maṃsāni pivaṃ bhāgīrathodakaṃ sampassaṃ vanacetyāni na
+judging	Bv 25	4	21	partial	inside	yes		3	3	yes	no	start resume	tiṃsakoṭisahassānaṃ paṭhamābhisamayo pāṭihīraṃ
+judging	Bv 25	4	236	true	whole	yes		8	8	no	no	start order resume	dhammacetiṃ samussetvā dhammadussavibhūsitaṃ dhammapupphaguḷaṃ katvā nibbuto so sasāvako
+judging	Mil 5.3.2	4	191	partial	head	yes		4	4	no	yes	start order resume	yevā tattha adhikāro tesaṃ
+judging	Mil 5.3.2	4	216	true	whole	yes		227	227	yes	no	start resume	purisassa ambaṃ vā jambuṃ vā madhukaṃ vā cālayamānassa
+judging	Tha-ap 37	4	63	true	whole	yes		5	5	no	no	start order resume	dhammaṃ suṇitvāna kaṅkhāsotaṃ taranti te
+judging	Ud 4.5	4	130	true	whole	yes		18	22	yes	yes	start order	ahaṃ kho etarahi ākiṇṇo viharāmi hatthīhi haṭthinīhi hatthikalabhehi
+judging	Dhs I.8	4	142	true	whole	yes		5	5	no	no	start order resume	idaṃ taṃ rūpaṃ upādā anupādiṇṇupādāniyaṃ
+judging	Dhs I.8	4	1356	true	whole	yes		6	6	yes	yes	start order resume	rūpaṃ sappaṭighaṃ indriyaṃ cakkhundriyaṃ kāyindriyaṃ idaṃ
+judging	Dhs I.8	4	1796	true	whole	yes		6	6	no	yes	start resume	rūpaṃ rasāyatanaṃ jivhāviññeyyaṃ rūpaṃ phoṭṭhabbāyatanaṃ kāyaviññeyyaṃ
+judging	Vibh I.11	4	420	true	whole	yes		13	13	yes	no	start order resume	hoti ime dhammā kusalā tasseva lokuttarassa kusalassa jhānassa
+judging	Vibh I.11	4	506	partial	inside	yes		57	57	no	no	start order resume	sīyā savitakkasavicārā siyā avitakkavicāramattā siyā avitakkaavicārā sammāsaṅkappo pītisahagato
+judging	Kv I.77	4	180	true	whole	yes		6	6	no	yes	start order resume	kaṇhasukkasappaṭibhāgā dhammā sammukhībhābaṃ āgacchantīti na vattabbaṃ
+judging	Kv I.77	4	383	true	whole	yes		4	4	yes	yes	start order resume	avijjogho avijjāyogo avijjāpariyuṭṭhānaṃ avijjāsaṃyojanaṃ
+judging	Kv I.125	4	81	true	whole	yes		23	23	no	yes	start order resume	atthānanda dakkhiṇā dāyakato ceva visujjhati paṭiggāhakato ca atthānanda
+judging	DN 26	5	266	partial	inside	yes		3	3	no	no	start order	dibbe ehi tvaṃ
+judging	DN 26	5	663	true	whole	yes		12	12	no	yes	start order resume	kho mahārāja svāgataṃ te mahārāja sākaṃ te mahārāja
+judging	DN 26	5	801	partial	head	yes		11	11	yes	yes	start resume	saddhiṃ caturaṅginiyā senāya yasmiṃ kho pana bhikkhave padese
+judging	DN 26	5	2263	true	whole	yes		32	32	no	no	start order resume	appamatto ātāpī pahitatto viharanto nacirasseva yassatthāya kulaputtā sammadeva
+judging	DN 27	5	591	true	whole	yes		15	15	yes	no	start order resume	appesakkhohamasmīti atha kho naṃ dhammaṃyeva sakkaronto dhammaṃ garuṃ
+judging	DN 27	5	813	true	whole	yes		6	6	yes	yes	start order resume	taṃ sattaṃ etadavoca ehi bho satta
+judging	DN 8	5	284	true	whole	yes		5	21	yes	no	start	sādhūti yaṃ mayaṃ ekaccaṃ vadema
+judging	DN 8	5	332	partial	head	yes		395	395	yes	yes	start order resume	satthāraṃ saṅghena vā saṅghaṃ ye imesaṃ bhavataṃ dhammā
+judging	DN 8	5	707	true	whole	yes		4	4	no	yes	start resume	panetaṃ abhavissa kātuṃ gahapatinā
+judging	DN 8	5	1331	true	whole	yes		5	5	yes	no	start order resume	kuto bhiyyo atha kho ahameva
+judging	DN 8	5	1448	true	whole	yes		19	19	yes	no	start order resume	samaṇo gotamo nadati parisāsū ca nadatīti evamassu kassapa
+judging	MN 151	5	504	true	inside	no	whole and part confused	23	43	yes	yes	start order	bhikkhunā iti paṭisañcikkhitabbaṃ bhāvitā nu kho me cattāro
+judging	MN 151	5	783	true	whole	yes		8	8	no	no	start order resume	kusalesu dhammesu puna caparaṃ sāriputta bhikkhunā iti paṭisañcikkhitabbaṃ
+judging	MN 75	5	10	partial	head	yes		42	42	yes	no	start order resume	nāma kurūnaṃ nigamo bhāradvājagottassa brāhmaṇassa agyāgāre tiṇasanthārake atha
+judging	MN 75	5	759	true	whole	yes		8	8	yes	yes	start order resume	kāmūpasaṃhitehi rajanīyehi sotaviññeyyehi saddehi ghānaviññeyyehi gandhehi jivhāviññeyyehi rasehi
+judging	MN 75	5	928	partial	head	yes		3	3	no	no	start resume	agārīyabhūto samāno pañcahi
+judging	MN 75	5	950	partial	inside	yes		8	8	yes	no	start order resume	piyarūpehi kāmūpasaṃhitehi rajanīyehi so aparena samudayañca atthaṅgamañca assādañca
+judging	MN 75	5	2158	true	whole	yes		5	5	yes	no	start order resume	bhavantaṃ gotamaṃ saraṇaṃ gacchāmi dhammañca
+judging	MN 70	5	253	true	whole	yes		5	5	yes	yes	start order resume	lahuṭṭhanañca balañca phāsuvihārañcāti evaṃ vutte
+judging	MN 70	5	638	true	whole	yes		9	9	yes	yes	start order resume	aviditaṃ asacchikataṃ aphassitaṃ paññaya idhekaccassa evarūpaṃ sukhaṃ vedanaṃ
+judging	MN 70	5	1237	true	whole	yes		5	5	yes	no	start order resume	te santā vimokkhā atikkamma rūpe
+judging	MN 70	5	1535	partial	inside	yes		7	7	no	no	start resume	satindriyaṃ samādhindriyaṃ imassapi kho ahaṃ bhikkhabe bhikkhuno
+judging	MN 146	5	898	true	whole	yes		11	11	no	no	start order resume	ariyasāvakassa yathābhūtaṃ sammappaññāya passato seyyathāpi bhaginiyo mahato rukkhassa
+judging	MN 146	5	952	partial	head	yes		22	22	yes	no	start order resume	hi bhante mahato rukkhassa tiṭṭhato sāravaṭo mūlampi aniccaṃ
+judging	MN 146	5	966	partial	inside	yes		12	12	yes	no	start order resume	dhuvaṃ sassataṃ avipariṇāmadhammanti sammā nu kho so bhaginiyo
+judging	MN 146	5	1048	true	whole	yes		5	5	yes	no	start order resume	saṃyuttā imināva cammeṇāti samma nu
+judging	MN 146	5	1161	partial	head	yes		2	2	yes	no	start order resume	govikantananti kho
+judging	MN 137	5	509	true	whole	yes		4	4	yes	no	start order resume	rūpaṃ disvā uppajjati upekkhā
+judging	MN 137	5	701	true	whole	yes		9	9	no	yes	start order resume	yāni cha gehasitāni domanassāni tāni pajahatha tāni samatikkamatha
+judging	MN 137	5	1056	true	whole	yes		21	20	yes	no	start order resume	vo hitāya idaṃ vo sukhāyāti tassa sāvakā sussūsanti
+judging	MN 137	5	1176	true	whole	yes		7	7	yes	no	start order resume	ayaṃ tatiyā disā sabbaso rūpasaññānaṃ samatikkamā paṭighasaññānaṃ
+judging	SN 55.21	5	127	true	whole	yes		9	9	yes	yes	start resume	kāyo rūpī cātumahābhūtiko mātāpettikasambhavo odanakummāsūpacayo aniccucchādanaparimaddanabhedanaviddhaṃsanadhammo taṃ idheva
+judging	SN 12.65	5	141	partial	head	yes		11	11	yes	no	start order resume	viññāṇaṃ nāmarūpamhā na paraṃ gacchati ettāvatā jāyetha vā
+judging	SN 12.65	5	156	partial	head	yes		3	3	no	no	start order resume	hoti samudayo samudayoti
+judging	SN 24.8	5	78	true	whole	yes		7	7	yes	no	start order resume	sīsaṃ chindati na sopi kañci jīvitā voropeti
+judging	SN 24.8	5	163	partial	head	yes		11	11	yes	no	start order resume	vatena vā tapena vā brahmacariyena vā aparipakkaṃ vā
+judging	AN 10.23	5	23	true	whole	yes		4	4	yes	yes	start order resume	paññāya disvā pahātabbā katame
+judging	AN 10.23	5	258	true	whole	yes		5	5	yes	yes	start order resume	ca bhikkhave pāpikā icchā idha
+judging	AN 2.1	5	41	partial	inside	yes		6	6	no	yes	start order resume	coraṃ āgucāriṃ rājāno gahetvā vividhā chindante
+judging	AN 2.1	5	65	true	whole	yes		6	6	yes	no	start order resume	baḷisamaṃsikampi karonte kahāpaṇikampi karonte khārāpatacchikampi karonte
+judging	AN 10.21	5	94	true	whole	yes		5	5	no	no	start order resume	tathāgato āsabhaṃ ṭhānaṃ paṭijānāti parīsāsu
+judging	AN 10.21	5	258	partial	head	yes		13	13	no	no	start order resume	caparaṃ bhikkhave tathāgato anekavihitaṃ pubbenivāsaṃ anussarati seyyathidaṃ ekampi
+judging	AN 10.8	5	182	true	whole	yes		8	8	no	yes	start order resume	diṭṭheva dhamme sayaṃ abhiññā sacchikatvā upasampajja viharati evaṃ
+judging	AN 5.45	5	116	true	whole	yes		8	8	yes	yes	start order resume	kantāya manāpāya hitāya sukhāya saṃvattatīti atha kho asaṅkheyyo
+judging	AN 5.45	5	166	true	whole	yes		10	10	no	yes	start order resume	sukhavipāko saggasaṃvattaniko iṭṭhāya kantāya manāpāya hitāya sukhāya saṃvattatīti
+judging	AN 7.53	5	188	true	whole	yes		4	4	yes	yes	start order resume	kho sāriputtamoggallānappamukho bhikkhusaṅgho puvbaṇhasamayaṃ
+judging	Vin IV.73	5	70	partial	head	yes		55	55	no	yes	start order resume	yāvatā samantā nimittā kittitā yādi saṅghassa pattakallaṃ saṅgho
+judging	Vin V.33	5	269	true	whole	yes		21	21	no	no	start order resume	suṇātu me bhante saṅgho saṅgho itthannāmaṃ vihāraṃ kappiyabhūmiṃ
+judging	Vin V.33	5	325	true	whole	yes		52	52	yes	no	start resume	yāguyo pacanti bhattāni pacanti sūpāni sampādenti maṃsāni koṭṭenti
+judging	Vin VIII.5	5	30	true	whole	yes		4	4	yes	no	start order resume	kattha paññattanti kosambiyaṃ paññattaṃ
+judging	Ja 529	5	193	true	whole	yes		6	6	yes	no	start order resume	bhikkhuno corehi rakkhitaṃ maggaṃ ye caññe
+judging	Ja 529	5	267	true	whole	yes		83	83	no	no	start order resume	paṇḍitā gaṅgāya kuṇapaṃ disvā vuyhamānaṃ mahaṇṇave vāyaso samacintesi
+judging	Ja 529	5	425	partial	head	yes		3	3	no	no	start order resume	te ajjeva pabbajissāmi
+judging	Bv 25	5	28	true	whole	yes		7	7	no	no	start order resume	vīsatikoṭisahassanaṃ dutiyābhisamayo ahu tato vikubbanaṃ katvā jino
+judging	Bv 25	5	161	partial	inside	yes		13	13	yes	no	start order resume	satthavāho nāma atrajo nimitte caturo disvā hatthiyānena nikkhami
+judging	Mil 5.3.2	5	531	true	whole	yes		5	5	yes	no	start resume	devamanussānaṃ amataṃ dhammadānaṃ deti ye
+judging	Dhs I.8	5	352	true	whole	yes		6	6	no	yes	start order resume	atthi rūpaṃ na kammassa katattā rūpāyatanaṃ
+judging	Dhs I.8	5	424	true	whole	yes		5	5	yes	yes	start order resume	vā panaññampi atthi rūpaṃ kammassa
+judging	Dhs I.8	5	1065	true	whole	yes		11	11	yes	no	start order resume	idaṃ taṃ rūpaṃ pathavīdhātu katamaṃ taṃ rūpaṃ āpodhātu
+judging	Vibh I.11	5	85	true	whole	no	the passage begins otherwise	2	27	yes	no	start order resume	dhammānaṃ anuppādāya
+judging	Vibh I.11	5	381	true	whole	yes		4	4	yes	yes	start resume	anajjhāpatti velāanatikkamo setughāto sammākammanto
+judging	Vibh I.11	5	1001	partial	head	yes		2	2	yes	no	start order resume	kūsalā siyā
+judging	Kv I.77	5	500	partial	head	yes		11	11	yes	yes	start order resume	avijjāpariyuṭṭhānaṃ avijjāsaṃyojanaṃ avijjānīvaraṇaṃ ahetukanti na hevaṃ vattabbe avijjā
+judging	Kv I.77	5	525	true	whole	yes		33	33	no	no	start order resume	hevaṃ vattabbe tena hi rāgo ahetukoti anusayā cittavippayuttāti
+judging	Kv I.125	5	14	true	whole	yes		8	8	yes	yes	start order resume	añjalikaraṇīyā anuttaraṃ puññakkhettaṃ lokassāti āmantā hañci ātthi keci
+judging	Kv I.125	5	160	true	whole	yes		7	7	yes	yes	start order resume	atthānanda dakkhiṇā dāyakato visujjhati no paṭiggāhakato atthānanda
+judging	DN 26	6	594	true	whole	yes		21	21	yes	yes	start order resume	rājā khattiyo muddhābhisitto uṭṭhāyāsanā ekaṃsaṃ uttarāsaṅgaṃ karitvā vāmena
+judging	DN 26	6	842	true	whole	yes		1151	1150	yes	yes	start resume	kho pana bhikkhave uttarāya disāya paṭirājāno te rañño
+judging	DN 26	6	1295	true	whole	yes		5	5	yes	no	start order resume	amhe koci yaṃnūna mayaṃ tiṇagahanaṃ
+judging	DN 26	6	1487	true	whole	yes		5	8	yes	no	start	vaḍḍhissanti vaṇṇenapi vaḍḍhissanti tesaṃ āyunāpi
+judging	DN 26	6	1586	true	whole	yes		4	4	yes	no	start order resume	asītivassasahassayukesu bhikkhave manussesu ayaṃ
+judging	DN 27	6	829	true	whole	yes		1128	1128	yes	no	start resume	cassa okkami aññepi kho vāseṭṭha sattā tassa sattassa
+judging	DN 27	6	1005	true	whole	yes		10	10	yes	no	start order resume	atha kho tesaṃ vāseṭṭha sattānaṃyeva ekaccānaṃ etadahosi pāpakā
+judging	DN 27	6	1323	partial	head	yes		18	18	no	no	start order resume	imehi kho vāseṭṭha catūhi maṇḍalehi samaṇamaṇḍalassa abhinibbatti ahosi
+judging	DN 8	6	51	true	whole	yes		10	10	no	no	start order resume	bho gotama evamāhaṃsu samaṇo gotamo sabbaṃ tapaṃ garahaṭi
+judging	DN 8	6	417	true	whole	yes		25	25	no	no	start resume	saṅghaṃ ye imesaṃ bhavataṃ dhammā kusalā kusalasaṅkhātā anavajjā
+judging	MN 151	6	212	true	whole	yes		5	5	yes	yes	start order resume	dhammesu puna caparaṃ sāriputta bhikkhunā
+judging	MN 151	6	826	partial	head	yes		5	5	yes	yes	start order resume	bhikkhunā iti paṭisañcikkhitabbaṃ bhāvitā nu
+judging	MN 151	6	858	true	whole	yes		4	40	no	yes	start order resume	samatho ca vipassanā cāti
+judging	MN 75	6	663	true	whole	yes		12	12	yes	yes	start order resume	rati aññatreva kāmehi aññatra akusalehi dhammehi api dibbaṃ
+judging	MN 75	6	890	true	whole	yes		5	5	yes	yes	start order resume	vaṇamukhāni vippatacchamāno aṅgārakāsuyā kāyaṃ paritāpeyya
+judging	MN 75	6	975	true	whole	yes		6	6	yes	no	start order resume	samāno pañcahi kāmaguṇehi samappito samaṅgībhūto paricāresiṃ
+judging	MN 75	6	1153	true	whole	yes		5	5	yes	no	start order resume	pubbepi so aggi dukkhasamphasso ceva
+judging	MN 75	6	1825	true	whole	yes		51	51	yes	yes	start order resume	bhisakko sallakatto bhesajjaṃ kareyya so taṃ bhesajjaṃ āgamma
+judging	MN 75	6	1895	partial	inside	yes		3	3	yes	yes	start order resume	aññataro puriso vatthaṃ
+judging	MN 70	6	100	partial	inside	yes		4	4	no	yes	start order resume	upasaṅkamitvā bhikkhu etadavocuṃ bhagavā
+judging	MN 70	6	629	partial	inside	yes		36	36	yes	yes	start resume	akusala dhammā abhivaḍḍhanti kusalā dhammā parihāyantīti tasmāhaṃ evarūpaṃ
+judging	MN 70	6	811	true	whole	yes		8	8	yes	no	start order resume	adiṭṭhaṃ aviditaṃ asacchikataṃ aphassitaṃ paññāya idhekaccassa evarūpaṃ adukkhamasukhaṃ
+judging	MN 70	6	967	true	whole	yes		5	5	yes	yes	start order resume	appamādena karaṇīyanti vadāmi taṃ kissa
+judging	MN 70	6	1329	true	whole	yes		14	14	yes	yes	start order resume	kāyena phusitvā viharati paññāya cassa disvā ekacce āsavā
+judging	MN 146	6	299	partial	head	yes		8	8	no	yes	start order resume	yaṃ panāniccaṃ dukkhaṃ vipariṇāmadhammaṃ kāllaṃ nu ṭaṃ samanupassituṃ
+judging	MN 146	6	1074	true	whole	yes		4	4	yes	yes	start order resume	yesaṃ bhāvitattā bahulīkatattā bhikkhu
+judging	MN 146	6	1123	partial	head	yes		3	3	yes	no	start order resume	ṭhitā kho tā
+judging	MN 146	6	2228	true	whole	no	the passage begins otherwise	7	8	yes	no	start order resume	bahunojanassa kaṅkhā vā vimati vā ūno nu
+judging	MN 137	6	575	true	whole	yes		5	5	yes	no	start order resume	mūḷhassa puthujjanassa anodhijinassa avipākajinassa anādīnavadassāvino
+judging	MN 137	6	666	true	whole	yes		4	4	yes	yes	start order resume	gandhānaṃtveva rasānaṃtveva phoṭṭhabbānaṃtveva dhammānaṃtveva
+judging	SN 55.21	6	17	true	whole	yes		21	21	yes	no	start order resume	tenupasaṅkami upasaṅkamitvā bhagabantaṃ abhivādetvā ekamantaṃ nisīdi ekamantaṃ nisinno
+judging	SN 35.26	6	176	partial	inside	yes		6	6	no	no	start order resume	vā tampi virājayaṃ pajahaṃ bhabbo dukkhakkhayāya
+judging	SN 12.65	6	188	true	whole	yes		4	4	no	no	start order resume	udapādi tassa mayhaṃ bhikkhave
+judging	SN 24.8	6	279	partial	head	yes		11	11	yes	yes	start resume	bā aniccaṃ vāti aniccaṃ bhante api nu taṃ
+judging	SN 3.21	6	174	true	whole	yes		4	4	no	no	start order resume	ca kho hoti dubbaṇṇo
+judging	SN 35.241	6	333	true	whole	yes		11	11	no	yes	start order resume	atha kho nāndo gopālako sāmikānaṃ gāvo niyyātetvā yena
+judging	AN 2.1	6	174	partial	inside	yes		4	4	yes	no	start order resume	evañhi vo vajjabhīruno bhikkhave
+judging	AN 10.21	6	197	true	whole	yes		8	8	yes	no	start order resume	puna caparaṃ bhikkhave tathāgato sattānaṃ nānādhimuttikataṃ yathabhūtaṃ pajānāti
+judging	AN 10.8	6	173	true	whole	yes		4	4	no	yes	start order resume	ca parisāya dhammaṃ deseti
+judging	AN 5.45	6	50	true	whole	yes		22	22	yes	yes	start order resume	yassa bhikkhave bhikkhu mañcapīṭhaṃ paribhuñjamāno yassa bhikkhave bhikkhu
+judging	AN 7.53	6	82	true	whole	yes		74	258	yes	yes	start order resume	sādhu bhadramukha tena hi yo me ayaṃ dhammaparīyāyo
+judging	Vin IV.73	6	88	partial	head	yes		1	1	yes	no	start order resume	me
+judging	Vin IV.73	6	175	true	whole	yes		10	10	yes	yes	start order resume	vivadanti amhākaṃ āvāse uposatho karīyatu amhākaṃ āvāse uposatho
+judging	Vin II.16	6	109	true	whole	yes		9	9	yes	yes	start order resume	bhikkhū taṃ bhikkhuṃ anekapariyāyena vigarahitvā bhagavato etamatthaṃ ārocesuṃ
+judging	Vin II.16	6	189	partial	head	yes		11	11	yes	no	start order resume	sahatthā haritabbāni asante hāraketi nāñño koci hārako hoti
+judging	Vin V.33	6	336	partial	inside	yes		3	3	no	yes	start order resume	bhagavā etasmiṃ pakaraṇe
+judging	Vin V.126	6	144	true	whole	yes		5	5	no	yes	start resume	dīpeti garukaṃ āpattiṃ lahukā āpattīti
+judging	Vin V.126	6	230	true	whole	yes		21	21	yes	yes	start order resume	dīpeti āpaṭtiṃ āpattīti dīpeti lahukaṃ āpattiṃ lahukā āpattīti
+judging	Vin VIII.5	6	32	partial	head	yes		15	15	yes	yes	start order resume	kosambiyaṃ paññattaṃ kaṃ ārabbhāti āyasmantaṃ channaṃ ārabbha kismiṃ
+judging	Vin VIII.5	6	141	true	whole	yes		20	20	yes	yes	start order resume	samuṭṭhānehi samuṭṭhāti kāthinake saṅghike vihāre jānaṃ pubbupagataṃ bhikkhuṃ
+judging	Ja 529	6	404	true	whole	yes		57	83	yes	yes	start order resume	sube māhaṃ kakova dummedho kāmānaṃ vasamanvagaṃ atthi te
+judging	Ja 529	6	491	true	whole	yes		5	5	no	yes	start order resume	paṭipajjassu rajjaṃ niyyāḍayāmi te ajjeva
+judging	Bv 25	6	96	true	whole	yes		10	10	yes	no	start order resume	buddho byākāsi saṅghamajjhe nisīdiya imamhi bhaddake kappe ayaṃ
+judging	Tha-ap 37	6	36	true	whole	yes		5	5	yes	yes	start order resume	ñāṇamhi anto honti samogadhā sukhumacchikajālena
+judging	Tha-ap 37	6	62	true	whole	yes		21	21	no	yes	start order resume	tava dhammaṃ suṇitvāna kaṅkhāsotaṃ taranti te avijjānivute loke
+judging	Ud 4.5	6	171	true	whole	yes		12	12	yes	yes	start order resume	eko gaṇasmā vūpakaṭṭho vihareyyanti atha kho so hatthināgo
+judging	Dhs I.8	6	192	true	whole	yes		4	4	yes	yes	start order resume	idaṃ taṃ rūpaṃ upādiṇṇupādāniyaṃ
+judging	Dhs I.8	6	374	true	whole	yes		6	6	no	no	start order resume	vā panaññampi atthi rūpaṃ na kammassa
+judging	Dhs I.8	6	557	true	whole	yes		4	4	yes	yes	start order resume	kammassa katattā rūpāyatanaṃ gandhāyatanaṃ
+judging	Dhs I.8	6	578	true	whole	yes		7	7	no	yes	start order resume	jaratā rūpassa aniccatā yaṃ va panaññampi atthi
+judging	Dhs I.8	6	1204	true	whole	yes		10	10	no	no	start order resume	manodhātuviññeyyaṃ rūpaṃ sabbaṃ rūpaṃ manoviññāṇadhātuviññeyyaṃ rūpaṃ evaṃ aṭṭhavidhena
+judging	Vibh I.11	6	48	partial	inside	yes		3	3	yes	yes	start order resume	veramaṇī ayaṃ sammāvācā
+judging	Vibh I.11	6	163	true	whole	yes		8	8	yes	yes	start order resume	sampajāno saṭimā vineyya loke abhijjhādomanassaṃ dhammesu dhammānupassī viharati
+judging	Vibh I.11	6	444	true	whole	yes		5	5	yes	no	start resume	sammāsati satisambojjhaṅgo maggaṅgaṃ maggapariyāpannaṃ ayaṃ
+judging	Vibh I.11	6	488	true	whole	yes		8	8	no	yes	start order resume	diṭṭhigatānaṃ pahānāya paṭhamāya bhūmiyā pattiyā vivicceva kāmehi paṭhamaṃ
+judging	Kv I.77	6	676	partial	head	yes		3	3	yes	yes	start order resume	na hevaṃ vattabbe
+judging	Kv I.125	6	37	partial	inside	yes		36	36	no	no	start order resume	visujjhati no paṭiggāhakatoti dayakatova dānaṃ visujjhati no paṭiggāhakatoti
+judging	DN 26	7	183	true	whole	yes		4	4	yes	yes	start order resume	osakkitaṃ ṭhānā cutaṃ sutaṃ
+judging	DN 26	7	226	true	inside	no	whole and part confused	253	717	yes	yes	start order resume	vatthāni acchādetvā agārasmā anagārīyaṃ pabbajissāmīti atha kho bhikkhave
+judging	DN 26	7	711	partial	head	yes		2	2	no	yes	start order resume	tesaṃ sattānaṃ
+judging	DN 26	7	1750	true	whole	yes		6	6	yes	no	start order resume	bhikkhabe bhikkhu chandasamādhipadhānasaṅkhārasamannāgataṃ iddhipādaṃ bhāveti vīriyasamādhipadhānasaṅkhārasamannāgataṃ
+judging	DN 27	7	102	true	whole	yes		18	18	yes	no	start order resume	bo vāseṭṭha brāhmaṇā na akkosanti na paribhāsantīti taggha
+judging	DN 27	7	463	true	whole	yes		11	11	yes	yes	start order resume	puttā orasā mukhato jātā brahmajā brahmanimmitā brahmadāyādāti taṃ
+judging	DN 27	7	891	partial	inside	yes		19	19	yes	no	start order resume	aññataro satto yena so satto tenupasaṅkami upasaṅkamitvā taṃ
+judging	DN 27	7	985	true	whole	yes		5	5	yes	yes	start order resume	evampi kira bho sādhūti yato
+judging	DN 27	7	1075	true	whole	yes		586	586	yes	yes	start order resume	tārakarūpesu pātubhūtesu rattindivā paññāyiṃsu rattindivesu paññāyamānesu māsaḍḍhamāsā paññāyiṃsu
+judging	DN 8	7	60	true	whole	yes		22	22	no	yes	start order resume	tāpassiṃ lūkhājīviṃ ekaṃsena upakkosati upavadatīti kacci te bhoto
+judging	DN 8	7	436	true	whole	yes		5	5	yes	yes	start resume	abhiññā sacchikatvā upasampajja viharati ayaṃ
+judging	MN 151	7	195	true	whole	yes		8	8	no	yes	start order resume	moho vā paṭighaṃ vāpi cetasoti tena sāriputta bhikkhunā
+judging	MN 151	7	879	partial	inside	yes		4	4	no	no	start order resume	tena bhikkhunā samathavipassanānaṃ bhāvanāya
+judging	MN 75	7	258	true	whole	yes		6	6	yes	no	start order resume	brāhmaṇo saṃviggo lomahaṭṭhajāto bhagavantaṃ etadavoca etadeva
+judging	MN 75	7	472	true	whole	yes		5	5	yes	yes	start order resume	kāmūpasaṃhitehi rajanīyehi so aparena samayena
+judging	MN 75	7	553	true	whole	yes		6	6	yes	no	start order resume	kaṇtehi manāpehi piyarūpehi kāmūpasaṃhītehi rajanīyehi sotaviññeyyehi
+judging	MN 75	7	923	true	whole	yes		5	5	no	yes	start	maññasi māgaṇḍiya api nu so
+judging	MN 75	7	1376	true	whole	yes		21	21	no	no	start order resume	kāmataṇhaṃ appahāya kāmapariḷāhaṃ appaṭivinodetvā vigatapipāso ajjhattaṃ vūpasantacitto vihāsi
+judging	MN 70	7	481	true	whole	yes		20	20	yes	no	start order resume	sukhaṃ vā dukkhaṃ vā adukkhamasukhaṃ vā tassa akusalā
+judging	MN 70	7	847	true	whole	yes		524	692	yes	no	start resume	ñātaṃ diṭṭhaṃ viditaṃ sacchikataṃ phassitaṃ paññāya idhekaccassa evarūpaṃ
+judging	MN 70	7	898	true	whole	yes		99	5	yes	no	start resume	vihareyyāti imaṃ kho ahaṃ bhikkhave imassa bhikkhuno appamādaphalaṃ
+judging	MN 146	7	22	true	whole	yes		20	20	yes	yes	start order resume	bhagavantaṃ abhivādetvā ekamantaṃ aṭṭhāsi ekamantaṃ ṭhitā kho mahāpajāpatigotamī
+judging	MN 146	7	334	partial	inside	yes		10	10	no	yes	start resume	dukkhaṃ vā taṃ sukhaṃ vāti dukkhaṃ bhānte yaṃ
+judging	MN 146	7	437	true	whole	yes		21	21	yes	no	start order resume	aniccaṃ vāti aniccaṃ bhante yaṃ panāniccaṃ dukkhaṃ vā
+judging	MN 146	7	2082	partial	inside	yes		7	7	yes	no	start order resume	maṃsakāyoti kho bhaginiyo channetaṃ ajjhattikānaṃ āyatanānaṃ bāhiro
+judging	MN 146	7	2203	true	whole	yes		5	5	yes	no	start order resume	tā bhikkhuniyo āyasmato nandakassa bhāsiṭaṃ
+judging	MN 137	7	1116	true	whole	yes		32	32	no	no	start order resume	ca viharati sato sampajāno idaṃ vuccati bhikkhave tatiyaṃ
+judging	SN 55.21	7	142	true	whole	yes		22	22	no	no	start order resume	vā khādanti sunakhā vā khādanti siṅgālā vā khādanti
+judging	SN 35.26	7	200	true	whole	yes		8	8	yes	yes	start order resume	dukkhaṃ vā adukkhamasukhaṃ vā tampi abhijānaṃ parijānaṃ virājayaṃ
+judging	SN 12.65	7	176	partial	inside	yes		4	4	no	yes	start order resume	ñāṇaṃ paññā udapādi vijjā
+judging	SN 24.8	7	254	true	whole	yes		4	36	yes	no	start order resume	kāyā akaṭā akaṭavidhā nibbeṭhiyamānā
+judging	SN 3.21	7	415	true	whole	yes		22	22	yes	yes	start order resume	maraṇā sugatiṃ saggaṃ lokaṃ upapajjati seyyathāpi mahārāja puriso
+judging	SN 35.241	7	311	true	whole	yes		5	5	no	yes	start order resume	bhante bhagavato santike pabbajjaṃ labheyyaṃ
+judging	AN 10.23	7	71	true	whole	yes		5	5	no	yes	start order resume	vuccanti bhikkhave dhammā kāyena pahātabbā
+judging	AN 2.1	7	187	true	whole	yes		20	20	yes	no	start order resume	so diṭṭhadhammikassa vajjassa bhīto na paresaṃ pābhataṃ vilumpanto
+judging	AN 10.21	7	159	true	whole	yes		40	8	no	no	start resume	tathāgatabalaṃ hoti yaṃ balaṃ āgamma tathāgato āsabhaṃ ṭhāṇaṃ
+judging	AN 10.21	7	460	true	whole	yes		5	5	no	no	start order resume	āsabhaṃ ṭhānaṃ paṭijānāti parisāsu sīhanādaṃ
+judging	AN 10.8	7	89	true	whole	yes		10	10	yes	yes	start resume	catunnañca jhānānaṃ ābhicetasikānaṃ diṭṭhadhammasukhavihārānaṃ nikāmalābhī hoti akicchalābhī akasiralābhī
+judging	AN 5.45	7	63	partial	head	yes		8	8	no	yes	start order resume	viharati appamāṇo tassa puññābhisando kusalābhisando sukhassāhāro sovaggiko sukhavipāko
+judging	AN 5.45	7	160	true	whole	yes		20	20	yes	no	start order resume	kantāya manāpāya hitāya sukhāya saṃvattatīti atha kho asaṅkheyyo
+judging	AN 7.53	7	271	true	whole	yes		8	8	no	yes	start order resume	mahārājāti sādhu bhadramukha tena hi yo me ayaṃ
+judging	Vin IV.73	7	178	partial	inside	yes		2	2	no	yes	start order resume	honti amhākaṃ
+judging	Vin IV.73	7	190	true	whole	yes		8	8	yes	no	start order resume	bhikkhave sambahulā āvāsā samānasīmā honti tattha bhikkhū vivādanti
+judging	Vin V.33	7	49	true	whole	yes		4	4	yes	no	start order resume	paribhuñjantīti atha kho bhagavā
+judging	Vin V.33	7	226	true	whole	yes		6	6	yes	no	start order resume	sammannitvā tattha vāsetu yaṃ saṅgho ākaṅkhati
+judging	Vin V.126	7	609	true	whole	yes		21	21	yes	no	start order resume	kira bhante kosambakā bhikkhū bhaṇḍanakārakā kalahakārakā vivādakārakā bhassakarakā
+judging	Vin V.126	7	681	true	whole	yes		6	6	no	yes	start order resume	āgacchanti kāthāhaṃ bhante tesu bhikkhūsu paṭipajjāmīti
+judging	Vin VIII.5	7	295	partial	head	yes		1	1	yes	no	start order resume	kāyato
+judging	Ja 529	7	215	partial	head	yes		7	7	yes	no	start order resume	bhadrā etesaṃ yo tvaṃ bhikkhu pasaṃsasi ahañca
+judging	Ja 529	7	554	partial	inside	yes		24	7	yes	yes	start resume	ko jaññā maraṇaṃ suve māhaṃ kākova dummedho kāmānaṃ
+judging	Mil 5.3.2	7	217	true	whole	yes		4	4	no	yes	start order resume	te patanti yathā mahārāja
+judging	Tha-ap 37	7	35	true	whole	yes		5	5	no	yes	start order resume	tava ñāṇamhi anto honti samogadhā
+judging	Tha-ap 37	7	47	true	whole	yes		10	10	yes	no	start order resume	cetanā atthi rūpino cā arūpino sabbe te tava
+judging	Dhs I.8	7	455	true	whole	yes		5	5	yes	no	start resume	upādiṇṇaṃ appaṭighaṃ itthindriyaṃ purisindriyaṃ jīvitindriyaṃ
+judging	Dhs I.8	7	657	true	whole	yes		7	7	no	yes	start order resume	gandhāyatanaṃ rasāyatanaṃ phoṭṭhabbāyatanaṃ idaṃ taṃ rūpaṃ upādiṇṇaṃ
+judging	Dhs I.8	7	1020	true	whole	no	the passage begins otherwise	2	36	yes	yes	start order resume	panaññampi atthi
+judging	Dhs I.8	7	1169	true	whole	yes		5	5	yes	yes	start order resume	yaṃ vā panaññampi aṭthi rūpaṃ
+judging	Vibh I.11	7	513	true	whole	yes		11	41	yes	yes	start order	jhānaṃ upasampajja vihārati dukkhapaṭipadaṃ dandhābhiññaṃ tasmiṃ samaye pañcaṅgiko
+judging	Vibh I.11	7	700	partial	inside	yes		4	4	yes	yes	start resume	jhānaṃ upasampajja dukkhapaṭipadaṃ dandhābhiññaṃ
+judging	Vibh I.11	7	723	true	whole	yes		8	8	no	no	start resume	sammāsamādhi tattha katamo pañcaṅgiko maggo idha bhikkhu yasmiṃ
+judging	Kv I.125	7	4	true	whole	yes		5	5	no	yes	start order resume	no paṭiggāhakatoti āmantā nanu atthi
+judging	Kv I.125	7	16	true	whole	yes		5	5	yes	no	start order resume	keci paṭiggāhakā āhuneyyā pāhuneyyā dakkhiṇeyyā

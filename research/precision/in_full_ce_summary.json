@@ -1,0 +1,155 @@
+{
+ "errors": [],
+ "passages": 208,
+ "bar": "2.5 %",
+ "all": {
+  "as it is": {
+   "two of three": "169/208 = 81.2 %",
+   "all three": "128/208 = 61.5 %",
+   "start": "178/208 = 85.6 %",
+   "order": "131/208 = 63.0 %",
+   "resume": "179/208 = 86.1 %"
+  },
+  "moved 3": {
+   "two of three": "10/208 = 4.8 %",
+   "all three": "0/208 = 0.0 %",
+   "start": "13/208 = 6.2 %",
+   "order": "7/208 = 3.4 %",
+   "resume": "80/208 = 38.5 %"
+  },
+  "moved -3": {
+   "two of three": "8/208 = 3.8 %",
+   "all three": "0/208 = 0.0 %",
+   "start": "7/208 = 3.4 %",
+   "order": "4/208 = 1.9 %",
+   "resume": "67/208 = 32.2 %"
+  },
+  "control, two of three": "18/416 = 4.3 %",
+  "control, all three": "0/416 = 0.0 %"
+ },
+ "full=partial": {
+  "as it is": {
+   "two of three": "77/91 = 84.6 %",
+   "all three": "64/91 = 70.3 %",
+   "start": "78/91 = 85.7 %",
+   "order": "65/91 = 71.4 %",
+   "resume": "79/91 = 86.8 %"
+  },
+  "moved 3": {
+   "two of three": "5/91 = 5.5 %",
+   "all three": "0/91 = 0.0 %",
+   "start": "6/91 = 6.6 %",
+   "order": "4/91 = 4.4 %",
+   "resume": "30/91 = 33.0 %"
+  },
+  "moved -3": {
+   "two of three": "5/91 = 5.5 %",
+   "all three": "0/91 = 0.0 %",
+   "start": "2/91 = 2.2 %",
+   "order": "3/91 = 3.3 %",
+   "resume": "26/91 = 28.6 %"
+  },
+  "control, two of three": "10/182 = 5.5 %",
+  "control, all three": "0/182 = 0.0 %"
+ },
+ "1-3 words": {
+  "as it is": {
+   "two of three": "61/74 = 82.4 %",
+   "all three": "55/74 = 74.3 %",
+   "start": "62/74 = 83.8 %",
+   "order": "56/74 = 75.7 %",
+   "resume": "65/74 = 87.8 %"
+  },
+  "moved 3": {
+   "two of three": "4/74 = 5.4 %",
+   "all three": "0/74 = 0.0 %",
+   "start": "5/74 = 6.8 %",
+   "order": "4/74 = 5.4 %",
+   "resume": "38/74 = 51.4 %"
+  },
+  "moved -3": {
+   "two of three": "3/74 = 4.1 %",
+   "all three": "0/74 = 0.0 %",
+   "start": "4/74 = 5.4 %",
+   "order": "1/74 = 1.4 %",
+   "resume": "24/74 = 32.4 %"
+  },
+  "control, two of three": "7/148 = 4.7 %",
+  "control, all three": "0/148 = 0.0 %"
+ },
+ "full=true": {
+  "as it is": {
+   "two of three": "92/117 = 78.6 %",
+   "all three": "64/117 = 54.7 %",
+   "start": "100/117 = 85.5 %",
+   "order": "66/117 = 56.4 %",
+   "resume": "100/117 = 85.5 %"
+  },
+  "moved 3": {
+   "two of three": "5/117 = 4.3 %",
+   "all three": "0/117 = 0.0 %",
+   "start": "7/117 = 6.0 %",
+   "order": "3/117 = 2.6 %",
+   "resume": "50/117 = 42.7 %"
+  },
+  "moved -3": {
+   "two of three": "3/117 = 2.6 %",
+   "all three": "0/117 = 0.0 %",
+   "start": "5/117 = 4.3 %",
+   "order": "1/117 = 0.9 %",
+   "resume": "41/117 = 35.0 %"
+  },
+  "control, two of three": "8/234 = 3.4 %",
+  "control, all three": "0/234 = 0.0 %"
+ },
+ "4-20 words": {
+  "as it is": {
+   "two of three": "80/93 = 86.0 %",
+   "all three": "57/93 = 61.3 %",
+   "start": "82/93 = 88.2 %",
+   "order": "58/93 = 62.4 %",
+   "resume": "82/93 = 88.2 %"
+  },
+  "moved 3": {
+   "two of three": "4/93 = 4.3 %",
+   "all three": "0/93 = 0.0 %",
+   "start": "4/93 = 4.3 %",
+   "order": "0/93 = 0.0 %",
+   "resume": "23/93 = 24.7 %"
+  },
+  "moved -3": {
+   "two of three": "2/93 = 2.2 %",
+   "all three": "0/93 = 0.0 %",
+   "start": "3/93 = 3.2 %",
+   "order": "0/93 = 0.0 %",
+   "resume": "27/93 = 29.0 %"
+  },
+  "control, two of three": "6/186 = 3.2 %",
+  "control, all three": "0/186 = 0.0 %"
+ },
+ "over 20 words": {
+  "as it is": {
+   "two of three": "28/41 = 68.3 %",
+   "all three": "16/41 = 39.0 %",
+   "start": "34/41 = 82.9 %",
+   "order": "17/41 = 41.5 %",
+   "resume": "32/41 = 78.0 %"
+  },
+  "moved 3": {
+   "two of three": "2/41 = 4.9 %",
+   "all three": "0/41 = 0.0 %",
+   "start": "4/41 = 9.8 %",
+   "order": "3/41 = 7.3 %",
+   "resume": "19/41 = 46.3 %"
+  },
+  "moved -3": {
+   "two of three": "3/41 = 7.3 %",
+   "all three": "0/41 = 0.0 %",
+   "start": "0/41 = 0.0 %",
+   "order": "3/41 = 7.3 %",
+   "resume": "16/41 = 39.0 %"
+  },
+  "control, two of three": "5/82 = 6.1 %",
+  "control, all three": "0/82 = 0.0 %"
+ }
+}
