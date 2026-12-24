@@ -1,1 +1,1 @@
-github.com/pathnirvana/tipitaka.lk, public/static/text, commit ff1c05c46833b1f7df34bb1cd7204f4b8bbe38bc 2026-12-08 19:07:34 +0530 e2e: the forum link on the welcome page (both flavors and the Android app)
+github.com/pathnirvana/tipitaka.lk, public/static/text, commit 0e53332d94648a5a9a57c2cf54fa3dfd22556486 2026-12-16 19:30:32 +0530 The visitor's country comes from Cloudflare; the DB-IP country database is gone
