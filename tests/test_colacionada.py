@@ -1103,3 +1103,20 @@ def test_una_ausencia_falsa_no_se_publica():
     assert c.PRESENT.startswith(unknown.FALSE_ABSENCE)
     assert unknown.cause_of(c.PRESENT, 'omisión') == 'base'
     assert unknown.unreliable_of('Ee', 'base', {}, '') is None
+
+
+def test_the_pe_half_of_a_note_keeps_the_mark_of_a_passage():
+    """AN 4.273 (2026-12-24): Eᵉ abbreviates where Cᵉ writes part of the passage, and the note is split
+    in two. The half `inserts …pe…` also carries Cᵉ's reading, and must say it is a passage."""
+    import re
+    import foureditions.apparatus.collated as col
+    note = {'lema': 'imehi', 'posicion': 17, 'testigos': {
+        'Ee': {'silencio': 'abbr.', 'lectura': ''},
+        'Ce': {'lectura': 'imehi kho bhikkhave catūhi', 'completa': True, 'parcial': True,
+                'extension': {'words': 13, 'from': 'an-4-5:492', 'to': 'an-4-5:492'}}}}
+    for mark in (True, False):
+        xml = col.entry_note(3, note, 'Eᵉ inserts …pe…', {}, mark=mark, tras='bhāsati')
+        rdg, = re.findall(r'<rdg wit="Ce"[^>]*/>', xml)
+        assert 'full="partial" full-words="13" full-from="an-4-5:492" full-to="an-4-5:492"' in rdg
+    note['testigos']['Ce'] = {'lectura': 'imehi ca'}
+    assert 'full' not in col.entry_note(3, note, 'Eᵉ inserts …pe…', {}, mark=True, tras='bhāsati')

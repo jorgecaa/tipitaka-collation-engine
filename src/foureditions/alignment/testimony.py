@@ -174,8 +174,7 @@ def _pieces(units: list, i: int, edicion: str):
         if not pb:
             return []
         tope = C.limit('bjt', _measure(units, i))
-        end = C._until_the_next(units, i, C._bjt_page, tope,
-                                skip_quarantine=C.BJT_WINDOW_SKIPS_QUARANTINE)
+        end = C._bjt_end(units, i, _measure(units, i))
         if end is None:
             return []
         for f, n in C._bjt_window(units, i, pb, end, tope):

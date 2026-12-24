@@ -229,7 +229,7 @@ def population_of(name: str, raw: str) -> list:
         # controls nearly the same, `PLAN-kn-alineacion.md` phase 3). By that siglum only
         # in readings: in an addition the `<rdg>` carries the word before plus what is
         # added (`maṃ bhante` for `inserts bhante`).
-        completas, direcciones = {}, {}
+        completas, direcciones, pasajes = {}, {}, {}
         for r_ in re.finditer(r'<rdg ([^>]*)/>', m.group(0)):
             a_ = _attributes(r_.group(1))
             if a_.get('unreliable') == 'true' or 'set-aside' in a_:
@@ -242,6 +242,10 @@ def population_of(name: str, raw: str) -> list:
             if a_.get('at'):
                 direcciones.setdefault(html.unescape(a_.get('wit') or ''), {
                     k: html.unescape(a_[k]) for k in ('at', 'at-check', 'raw') if k in a_})
+            if a_.get('full'):          # a passage written out: what `verify.passage_routes` asks
+                pasajes[html.unescape(a_.get('wit') or '')] = {
+                    k: html.unescape(a_[k]) for k in ('reading', 'full', 'full-words', 'full-from', 'full-to')
+                    if k in a_}
         # the `°…°` clauses speak of a subsegment: they are matched in order with
         # those of the note, each with the witnesses its `wit` says
         subs, si, used = subs_de.get(m.start(), []), 0, set()
@@ -274,6 +278,8 @@ def population_of(name: str, raw: str) -> list:
                                       or direcciones.get(siglum_)
                                       or direcciones.get(ed + ('-vl' if vl else '')) or {}),
                         '_ini': m.start(), '_fin': m.end()})
+            if out[-1]['clase'] == 'in full' and pasajes.get(ed):
+                out[-1]['pasaje'] = pasajes[ed]
             if inside:
                 # the claim belongs to the subsegment: its lemma is its words, and
                 # its site (`_site`), where it ends, like that of a note after its

@@ -497,7 +497,9 @@ def unreliable_of(e: str, cause: str, entry: dict, text: str, lemma: str = '') -
         return {'silence': 'abbreviates'}
     if ALL_SET_ASIDE and cause == 'infull':
         got = unreliable_of(e, 'variant', entry, text, lemma)
-        return {**got, 'full': 'true'} if got and 'reading' in got else got
+        que = ((entry.get('apartan') or {}).get(e) or {}).get('que') or {}
+        from foureditions.apparatus import collated as cl
+        return {**got, **cl.full_attributes(que)} if got and 'reading' in got else got
     if ALL_SET_ASIDE and cause in FORM_CAUSES:
         cause = 'variant'
     if cause != 'variant':
@@ -609,6 +611,24 @@ def with_unreliable(value: str, readings: dict, texts: dict, entry: dict, a: dic
         rdgs.append(f'<rdg wit="{e}" {inner} set-aside="{kind}"/>' if kind
                     else f'<rdg wit="{e}" {inner} unreliable="true"/>')
     return ' '.join(keep), ''.join(rdgs)
+
+
+def unfolded_of(entry: dict, facs: str = '') -> str:
+    """The `<rdg>` of each passage written out after a marked word that is itself another reading
+    (`collate.HEAD_WORD_APART`): beside that word's own claim, cited or not, and never reliable,
+    since no method proves an `in full` in its place."""
+    from foureditions.apparatus import collated as cl
+    out = []
+    for e in sorted(entry.get('desplegados') or {}, key=lambda s: ORDER.index(s) if s in ORDER else len(ORDER)):
+        x = entry['desplegados'][e]
+        got = {'reading': x['lectura'], **cl.full_attributes(x)}
+        if e == 'Ee' and facs:
+            got['facs'] = facs
+        elif e in ADDRESSED and x.get('direccion'):
+            got.update(cl.word_address_attrs({'direcciones': {e: x['direccion']}}, e))
+        inner = ' '.join(f'{k}="{html.escape(v, quote=True)}"' for k, v in got.items())
+        out.append(f'<rdg wit="{e}" {inner} unreliable="true"/>')
+    return ''.join(out)
 
 
 #: Table flags saying an edition does not contain the unit at all (`pts:ausente`: the PTS
@@ -760,8 +780,10 @@ def values_of(raw: str, notes: dict, told: collections.Counter,
         value = with_silence(value, place_of(unit, position), lemma, cited, told, readings)
         value = with_refuted(value, entry, set_aside, told)
         app = _APP.search(m.group(0))
-        value, rdgs = with_unreliable(value, readings, texts, entry, a, unit, lemma,
-                                      page_of_unreliable(app.group(0) if app else '', nikaya))
+        facs = page_of_unreliable(app.group(0) if app else '', nikaya)
+        value, rdgs = with_unreliable(value, readings, texts, entry, a, unit, lemma, facs)
+        if lemma and UNRELIABLE:        # not on the note after a mark, which has no lemma
+            rdgs += unfolded_of(entry, facs)
         out[m.start()] = (with_unavailable(value, cited, concord, entry, unit), nothing,
                           reading_value(readings), rdgs)
         for e in out[m.start()][1]:
@@ -889,6 +911,7 @@ _SHOWN = {'Ce': 'Cᵉ', 'Ee': 'Eᵉ', 'Se': 'Sᵉ', 'Ke': 'Kᵉ', 'Ms': 'Mᵉ', 
 def visible_of(rdgs: str) -> str:
     """The visible clauses of the readings `with_unreliable` wrote, bare: editions with the same
     reading together, in their order."""
+    from foureditions.alignment import collate
     from foureditions.apparatus import xml_notes
     groups = {}
     for r_ in _RDG.finditer(rdgs):
@@ -896,8 +919,8 @@ def visible_of(rdgs: str) -> str:
         what = html.unescape(a.get('reading') or a.get('silence') or '')
         if not what:
             continue
-        if a.get('full') == 'true':
-            what += ' in full'
+        if a.get('full'):
+            what += ' ' + collate.in_full_text(a['full'] == 'partial', a.get('full-words'))
         if a.get('for'):
             what += f" (for {html.unescape(a['for'])})"
         groups.setdefault(what, []).append(_SHOWN.get(a.get('wit'), a.get('wit') or ''))

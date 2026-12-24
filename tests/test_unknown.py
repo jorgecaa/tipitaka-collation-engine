@@ -171,3 +171,41 @@ def test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml():
         if n:
             twice.append((os.path.basename(f), n))
     assert not twice, twice
+
+
+def test_a_passage_written_out_in_part_is_told_apart_from_one_in_full():
+    """docs/PLAN-peyyalas-ce.md, 2b: `full="partial"`, and «in full in part» in the visible text."""
+    from foureditions.apparatus import unknown, xml_notes
+    from foureditions.verification import verify
+    size = {'extension': {'words': 677, 'from': 'dn-1:266', 'to': 'dn-1:284', 'marks': 4}}
+    pages = {'full-words': '677', 'full-from': 'dn-1:266', 'full-to': 'dn-1:284'}
+    for more, full, said in (({}, {'full': 'true'}, 'in full'),
+                             ({'parcial': True}, {'full': 'partial'}, 'in full in part'),
+                             (size, {'full': 'true', **pages}, 'in full (677 words)'),
+                             ({'parcial': True, **size}, {'full': 'partial', **pages},
+                              'in full in part (677 words)'),
+                             ({'extension': {'words': 1}}, {'full': 'true', 'full-words': '1'},
+                              'in full (1 word)')):
+        entry = {'apartan': {'Ce': {'que': {'lectura': 'hoti so evaṃ', 'completa': True, **more}}}}
+        got = unknown.unreliable_of('Ce', 'infull', entry, 'hoti so evaṃ', 'hoti')
+        assert got == {'reading': 'hoti so evaṃ', **full}
+        attributes = ' '.join(f'{k}="{v}"' for k, v in got.items())
+        assert unknown.visible_of(f'<rdg wit="Ce" {attributes} unreliable="true"/>') == \
+            f'Cᵉ hoti so evaṃ {said}'
+        assert xml_notes._kind(f'Cᵉ {said}', False) == 'in full'
+        assert verify._reading(f'Cᵉ {said}') == ''
+
+
+def test_a_passage_after_a_word_that_is_a_reading_of_its_own_goes_beside_it():
+    """AN 7.49, Eᵉ «paṭilīyati paṭikuṭati…» (docs/PLAN-peyyalas-ce.md, phase 6): the word is cited
+    as any reading, and the passage goes in after «‖», never reliable."""
+    from foureditions.apparatus import unknown
+    entry = {'desplegados': {'Se': {'lectura': 'b c', 'completa': True, 'parcial': True},
+                             'Ee': {'lectura': 'paṭilīyati paṭikuṭati', 'completa': True,
+                                    'extension': {'words': 4}}}}
+    rdgs = unknown.unfolded_of(entry, 'pts:AN:IV:51')
+    assert rdgs == ('<rdg wit="Ee" reading="paṭilīyati paṭikuṭati" full="true" full-words="4" '
+                    'facs="pts:AN:IV:51" unreliable="true"/>'
+                    '<rdg wit="Se" reading="b c" full="partial" unreliable="true"/>')
+    assert unknown.visible_of(rdgs) == 'Eᵉ paṭilīyati paṭikuṭati in full (4 words); Sᵉ b c in full in part'
+    assert unknown.UNRELIABLE_RDG.sub('', rdgs) == '' and not unknown.unfolded_of({})

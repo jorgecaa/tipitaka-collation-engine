@@ -268,6 +268,31 @@ where the edition's own mark was found:
 A count of omissions must leave out the notes with `after`. Among the readings marked
 `unreliable="true"` in a note with a lemma, some are abbreviations, and the XML does not say which.
 
+### `full` in the full XML
+
+`full` in a `<rdg>` says that the edition writes out a passage the VRI abbreviates with its mark, from
+the marked word on.
+
+| Attribute | What it says |
+|---|---|
+| `full="true"` | the whole passage, with no abbreviation mark of the edition's own |
+| `full="partial"` | only part of it: the edition has a mark of its own inside the passage or at its end |
+| `full-words` | how many words it writes there, without the marked word |
+| `full-from`, `full-to` | the pages where the passage begins and ends, written as in `at` (`dn-1-3:282`, `9:176`, `Kh 15:28`); one is left out when it is not known |
+
+`reading` holds only the beginning: the marked word and three more. The visible text gives the same
+beginning and the number of words: `‖ Cᵉ sammāsambuddho vijjācaraṇasampanno sugato lokavidū in full
+(1150 words)`, or `in full in part (677 words)`. `raw`, where there is one, copies the whole passage. How many marks of its own a partial passage has is
+kept in the collation's record (`extension`), not in the XML.
+
+A passage in full is `unreliable`, with one exception: `full="partial"` in Cᵉ, where the page bears it
+out by three routes (`verification/in_full.py`). No other edition has been measured.
+
+Where the edition writes the marked word itself in another form, the word and the passage are two
+claims, so the note has two `<rdg>` of that edition: the word, a reading like any other, and the passage,
+with `full` and always `unreliable`, in Cᵉ too (AN 7.49: `Eᵉ paṭilīyati ‖ Eᵉ paṭilīyati paṭikuṭati paṭivaṭṭati na in
+full (9 words)`). The PDF shows only the word.
+
 ### `for` in the full XML
 
 The collation may compare several words together. When an edition is set aside, the note's lemma is

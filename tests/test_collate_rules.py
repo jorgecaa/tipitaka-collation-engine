@@ -281,6 +281,152 @@ def test_a_passage_in_full_inside_the_lemma_of_another_is_a_reading_there():
         (4, ' '.join(base), {'Ee': 'sj', 'Ce': 'sahajāte ekaṃ saṅkhittaṃ avigate ekaṃ'})]
 
 
+def test_the_text_a_witness_has_over_the_base_is_counted_by_edition():
+    """docs/PLAN-peyyalas-ce.md, S10: Cᵉ writes the passage in full, Sᵉ abbreviates it too, and
+    Eᵉ writes part of it before its own mark; the totals are the sum of the editions."""
+    from foureditions.alignment import collate as c
+    start = BEFORE + 'cakkhuṃ aniccaṃ sotaṃ'
+    whole, end = ' aniccaṃ dukkhaṃ vipariṇāmadhammaṃ', ' mano niccaṃ' + AFTER
+    report = {}
+    vs = c.variantes({'vri': start + '…pe…' + end, 'bjt': start + whole + end,
+                      'se': start + ' …pe…' + end,
+                      'pts': start + ' aniccaṃ dukkhaṃ …pe…' + end}, report)
+    assert [(set(v.complete), v.partial) for v in vs if v.complete] == [({'Ce', 'Ee'}, ('Ee',))]
+    assert report[c.BY_EDITION] == {
+        'Ce|escrito entero donde la base abrevia': 1,
+        'Ee|escrito en parte donde la base abrevia': 1}
+    for key in c.COUNTED_BY_EDITION:
+        assert report.get(key, 0) == sum(
+            n for k, n in report[c.BY_EDITION].items() if k.split('|', 1)[1] == key)
+
+
+PHRASE = 'puna caparaṃ bhikkhu seyyathāpi passeyya sarīraṃ sivathikāya chaḍḍitaṃ aṭṭhikasaṅkhalikaṃ '
+
+
+def _aligned_again(first_copy: str) -> tuple:
+    """The rows CollateX gives where Cᵉ prints the phrase twice and the base is paired with the
+    second (MN 10); the base's mark goes after its 16th word, «nhārusambandhaṃ»."""
+    from foureditions.alignment import collate as c
+    rows = [[c.Text(x.split()), c.Text(y.split()) if y else ''] for x, y in (
+        ('dīpīhi vā khajjamānaṃ siṅgālehi vā', first_copy), (PHRASE, PHRASE),
+        ('samaṃsalohitaṃ nhārusambandhaṃ aṭṭhikasaṅkhalikaṃ', ''),
+        ('nimaṃsalohitaṃ aṭṭhikāni disā', 'nimaṃsalohitaṃ aṭṭhikāni disā'))]
+    report = {}
+    c._repeated_after_mark(rows, 0, ['Be', 'Ce'], 0, {5 + len(PHRASE.split()) + 2}, report)
+    return [(str(x), str(y)) for x, y in rows], report
+
+
+def test_a_phrase_repeated_after_a_mark_does_not_leave_its_words_absent():
+    """docs/PLAN-peyyalas-ce.md, S7: the words before the mark are there, in another spelling."""
+    rows, report = _aligned_again(PHRASE + 'samaṃsalohitaṃ nahārusambandhaṃ so imameva kāyaṃ')
+    assert report == {'frase repetida tras la marca, alineada de nuevo': 1}
+    assert rows == [
+        ('dīpīhi vā khajjamānaṃ siṅgālehi vā', ''), (PHRASE + 'samaṃsalohitaṃ',) * 2,
+        ('nhārusambandhaṃ', 'nahārusambandhaṃ'),
+        ('', 'so imameva kāyaṃ ' + PHRASE.rsplit(' ', 2)[0]),
+        ('aṭṭhikasaṅkhalikaṃ',) * 2, ('nimaṃsalohitaṃ aṭṭhikāni disā',) * 2]
+
+
+def test_an_absence_at_a_mark_stays_when_the_words_are_not_there():
+    rows, report = _aligned_again(PHRASE + 'so imameva kāyaṃ upasaṃharati')
+    assert not report and rows[2] == ('samaṃsalohitaṃ nhārusambandhaṃ aṭṭhikasaṅkhalikaṃ', '')
+
+
+def _over_a_mark(rest: str):
+    """The base abbreviates after «nhārusambandhaṃ»; the witness writes on."""
+    from foureditions.alignment import collate as c
+    end = 'nimaṃsalohitaṃ aṭṭhikāni disā' + AFTER
+    vs = c.variantes({
+        'vri': BEFORE + PHRASE + 'samaṃsalohitaṃ nhārusambandhaṃ…pe… aṭṭhikasaṅkhalikaṃ ' + end,
+        'bjt': BEFORE + PHRASE + 'samaṃsalohitaṃ nahārusambandhaṃ ' + rest + PHRASE + end}, {})
+    return next(v for v in vs if v.base == 'nhārusambandhaṃ')
+
+
+def test_a_passage_after_the_marked_word_in_another_spelling_is_in_full():
+    note = _over_a_mark('so imameva kāyaṃ upasaṃharati ')
+    assert note.readings['Ce'] == 'nahārusambandhaṃ' and not note.complete
+    assert note.unfolded['Ce']['reading'].startswith('nahārusambandhaṃ so imameva kāyaṃ')
+    assert not note.unfolded['Ce']['partial'] and note.unfolded['Ce']['extent']['words'] > 3
+
+
+def test_a_marked_word_in_another_spelling_is_a_reading_apart_from_its_passage(monkeypatch):
+    """AN 7.49, Eᵉ Sᵉ Kᵉ «paṭilīyati paṭikuṭati…» (docs/PLAN-peyyalas-ce.md, phase 6)."""
+    from foureditions.alignment import collate as c
+    text = 'so imameva kāyaṃ upasaṃharati '
+    note = _over_a_mark(text)
+    assert c.written_out(note)['Ce'][0] == note.unfolded['Ce']['reading']
+    monkeypatch.setattr(c, 'HEAD_WORD_APART', False)
+    whole = _over_a_mark(text)
+    assert whole.complete == ('Ce',) and not whole.unfolded
+    assert c.written_out(whole) == c.written_out(note)
+    same = c.Variant(1, 'patilīyati', {'Ce': 'patilīyati patikuṭati'}, {}, complete=('Ce',))
+    other = c.Variant(1, 'sāvatthinidānaṃ', {'Ee': 'ekaṃ samayaṃ'}, {}, complete=('Ee',))
+    assert c._head_word_apart([same, other], {}) == [same, other]
+
+
+def test_a_passage_with_the_witness_own_mark_is_in_full_in_part(monkeypatch):
+    """MN 10, Cᵉ «… viharati -pe- evampi …» (docs/PLAN-peyyalas-ce.md, 2b)."""
+    from foureditions.alignment import collate as c
+    text = 'so imameva kāyaṃ …pe… upasaṃharati '
+    note = _over_a_mark(text)
+    assert note.unfolded['Ce']['reading'].startswith('nahārusambandhaṃ so imameva kāyaṃ')
+    assert note.unfolded['Ce']['partial'] and not note.complete and not note.partial
+    assert not _over_a_mark('so imameva kāyaṃ upasaṃharati ').unfolded['Ce']['partial']
+    monkeypatch.setattr(c, 'WRITTEN_IN_PART', False)
+    note = _over_a_mark(text)
+    assert note.readings['Ce'] == 'nahārusambandhaṃ' and not c.written_out(note)
+
+
+def test_a_passage_after_the_witness_own_mark_at_the_same_place_is_not_said():
+    note = _over_a_mark('…pe… so imameva kāyaṃ upasaṃharati ')
+    assert note.readings['Ce'] == 'nahārusambandhaṃ' and not note.complete and not note.unfolded
+
+
+def test_the_marks_of_a_passage_are_counted_from_its_first_word():
+    from foureditions.alignment import collate as c
+    own = lambda text: c._own_marks([c._SENTINEL if w == '-' else w for w in text.split()],   # noqa: E731
+                                    'eko dve'.split(), 'tayo cattāro'.split())
+    assert own('eko dve tayo cattāro pañca') == []
+    assert own('eko dve tayo - cattāro - pañca') == [1, 2]
+    assert own('eko dve - tayo cattāro') == [0]
+    assert own('eko tayo cattāro') is None
+    assert own('eko dve tayo cattāro eko dve tayo - cattāro') is None       # two places, two answers
+
+
+def _to_the_mark(rows: list, marks: set) -> tuple:
+    from foureditions.alignment import collate as c
+    rows, report = [[c.Text(x.split()) if x else '' for x in r] for r in rows], {}
+    c._moved_to_mark(rows, 0, ['Be', 'Ce'], 0, False, False, marks, report)
+    return [tuple(str(x) for x in r) for r in rows], report
+
+
+START = ('eko dve tayo cattāro', 'eko dve tayo cattāro')
+
+
+def test_a_passage_a_few_words_from_the_mark_is_taken_to_it():
+    """DN 5: VRI «ñāṇadassanāya cittaṃ abhinīharati…pe… ayampi», Cᵉ with that phrase twice."""
+    moved = [START, ('cittaṃ', 'cittaṃ'), ('abhinīharati', 'abhinīharati')]
+    end = ('ayampi kho brāhmaṇa', 'ayampi kho brāhmaṇa')
+    rows, report = _to_the_mark([START, ('', 'cittaṃ abhinīharati so evaṃ pajānāti'),
+                                 ('cittaṃ abhinīharati', 'cittaṃ abhinīharati'), end], {6})
+    assert rows == [*moved, ('', 'so evaṃ pajānāti cittaṃ abhinīharati'), end]
+    assert report == {'pasaje llevado a la marca de al lado': 1}
+    # the other way: the passage was left after the words that follow the mark
+    rows, _ = _to_the_mark([START, end, ('', 'so evaṃ ayampi kho brāhmaṇa'), START], {4})
+    assert rows == [START, ('', 'ayampi kho brāhmaṇa so evaṃ'),
+                    ('ayampi', 'ayampi'), ('kho', 'kho'), ('brāhmaṇa', 'brāhmaṇa'), START]
+
+
+def test_a_passage_is_not_taken_over_words_that_differ_nor_between_two_marks():
+    end = ('ayampi kho brāhmaṇa', 'ayampi kho brāhmaṇa')
+    near = ('', 'so evaṃ pajānāti')
+    for rows, marks in (([START, near, ('cittaṃ', 'cittaṃ'), end], {5}),
+                        ([START, ('', 'cittaṃ so evaṃ'), ('cittaṃ', 'cittañca'), end], {5}),
+                        ([START, ('', 'cittaṃ cittaṃ so'), ('cittaṃ cittaṃ', 'cittaṃ cittaṃ'), end],
+                         {5, 6})):
+        assert _to_the_mark(rows, marks)[0] == rows
+
+
 def test_two_witnesses_in_full_on_one_lemma_make_one_note():
     """AN 9.29, Sᵉ and Kᵉ: with two notes on one word the XML keeps only one of them."""
     from foureditions.alignment import collate as c
@@ -494,3 +640,100 @@ def test_the_report_names_an_end_the_witness_does_not_reach():
         base, report = BEFORE + 'khemo maggo' + AFTER + ' ' + lost.strip(), {}
         vs = c.variantes({'vri': base, 'se': BEFORE + 'khemo maggo' + AFTER}, report)
         assert not vs and report.get('final sin alcanzar') == told
+
+
+def test_a_passage_written_out_says_how_much_and_where():
+    """docs/PLAN-peyyalas-ce.md, 3a: words without the marked one, pages, marks of its own."""
+    from foureditions.alignment import collate as c
+    words = [c.Word(w, ((ref, n),)) for w, ref, n in (
+        ('hoti', 'dn-1:266', 9), ('so', 'dn-1:266', 10), ('evaṃ', 'dn-1:267', 1),
+        ('pajānāti', 'dn-1:268', 1))]
+    assert c._extent('hoti', c.Text(words), 0) == {'words': 3, 'from': 'dn-1:266', 'to': 'dn-1:268'}
+    assert c._extent('hoti', c.Text(words), 2)['marks'] == 2
+    assert c._extent('hoti', c.Text(['hoti', c.Word('so', ()), words[3]]), 0) == \
+        {'words': 2, 'to': 'dn-1:268'}                              # no origin: no page, not a guess
+    note = _over_a_mark('so imameva kāyaṃ …pe… upasaṃharati ')
+    reading, partial, extent = c.written_out(note)['Ce']
+    assert partial and (extent['words'], extent['marks']) == (len(reading.split()) - 1, 1)
+    assert 'marks' not in _over_a_mark('so imameva kāyaṃ upasaṃharati ').unfolded['Ce']['extent']
+
+
+def test_the_extent_follows_its_witness_when_notes_are_joined():
+    from foureditions.alignment import collate as c
+    parts = {t: [c.Variant(2, 'caratīti', {t: 'caratīti āghātaṃ bandhati'}, {}, complete=(t,),
+                           extent={t: {'words': 2, 'from': t}})] for t in ('Se', 'Ke')}
+    (note,) = c._join_apart(parts, 'anatthaṃ caratīti'.split(), {})
+    assert {t: x['from'] for t, x in note.extent.items()} == {'Se': 'Se', 'Ke': 'Ke'}
+
+
+VITTHARE = 'yathā rūpakkhandhe vitthāro evaṃ upari cattāro khandhā vitthāretabbā'
+
+
+@pytest.mark.parametrize('base, text, out', [
+    # Cᵉ alone declares: a mark
+    ('vedanaṃ attato samanupassati saññaṃ', f'vedanaṃ attato samanupassati. ({VITTHARE}.) saññaṃ',
+     'vedanaṃ attato samanupassati.  …pe…  saññaṃ'),
+    # beside a mark of its own: one abbreviation, not two
+    ('āpajjitvā sāmaṇero hoti ummattako', f'āpajjitvā sāmaṇero hoti. ({VITTHARE}) -…pe…- ummattako',
+     'āpajjitvā sāmaṇero hoti.   -…pe…- ummattako'),
+    # the VRI declares there too, in other words (DN 4): text, as before
+    ('sammāsambuddho yathā anucchedesu tathā vitthāretabbaṃ evaṃ kho brāhmaṇa',
+     'sammāsambuddho (yathā sāmaññaphale evaṃ vitthāretabbaṃ.) evaṃ kho brāhmaṇa', None),
+    # the VRI declares four words further on, of another case (Vin VI.83): a mark
+    ('āpajjitvā sāmaṇero hoti ummattako hoti khittacitto hoti (yathā heṭṭhā tathā vitthāretabbaṃ) vedanāṭṭo hoti tassa honti',
+     'āpajjitvā sāmaṇero hoti. (yathāpubbe tathā vitthāretabbaṃ) ummattako hoti khittacitto hoti vedanaṭṭo hoti tassa honti',
+     'āpajjitvā sāmaṇero hoti.  …pe…  ummattako hoti khittacitto hoti vedanaṭṭo hoti tassa honti'),
+    # and there in the same words, after the same word
+    ('jhānā bhāvetabbāti vitthāretabbaṃ dasamaṃ', 'oghā bhāvetabbāti (vitthāretabbaṃ) suttaṃ', None),
+    # «saṅkhitta», and the word outside brackets: not in the step
+    ('ekaṃ dve tīṇi', 'ekaṃ (saṅkhittaṃ) dve tīṇi', None),
+    ('ekaṃ dve tīṇi', 'ekaṃ evaṃ vitthāretabbaṃ dve tīṇi', None),
+])
+def test_a_declaration_in_brackets_is_a_mark_where_the_base_has_none(base, text, out):
+    from foureditions.alignment import collate as c
+    report = {}
+    assert c._declared(base, text, report) == (text if out is None else out)
+    assert ('declaración de Cᵉ tomada por marca' in report) == (out is not None)
+
+
+@pytest.mark.parametrize('uid, stays', [('SN 22.81', False), ('Vin VI.83', False), ('DN 4', True),
+                                        ('AN 9.74', True)])
+def test_the_declarations_of_the_corpus(uid, stays):
+    from foureditions.alignment import collate as c
+    U = c._units()
+    assert ('vitthāretabb' in c.texts(U, c.locate(U, uid), {})['bjt']) is stays
+
+
+def test_the_patthana_keeps_its_declarations(monkeypatch):
+    """Jorge, 2026-12-23: the step is not for the Paṭṭhāna."""
+    from foureditions.alignment import collate as c
+    asked = []
+    monkeypatch.setattr(c, '_declared', lambda base, text, report: asked.append(1) or text)
+    U = c._units()
+    c.texts(U, c.locate(U, 'Paṭṭh VI.11'), {})
+    assert not asked
+    c.texts(U, c.locate(U, 'SN 22.81'), {})
+    assert asked
+
+
+WHOLE = 'dhammo santuṭṭhassa nāyaṃ asantuṭṭhassa pavivittassa āraddhavīriyassa nāyaṃ kusītassa samāhitassa'
+
+
+@pytest.mark.parametrize('here, partial', [
+    (WHOLE, False),
+    (f'{WHOLE} …pe…', True),
+    (WHOLE.replace('kusītassa ', 'kusītassa …pe… '), True)])
+def test_a_passage_with_its_own_mark_is_not_whole_though_it_is_written_whole_elsewhere(
+        here, partial, monkeypatch):
+    """docs/PLAN-peyyalas-ce.md, phase 4: the same words, whole further on, made it `in full`."""
+    from foureditions.alignment import collate as c
+    base = f'{BEFORE}appicchassāyaṃ bhikkhave…pe… iti kho panetaṃ vuttaṃ kiñcetaṃ paṭicca vuttaṃ' + AFTER
+    ce = (f'{BEFORE}appicchassāyaṃ bhikkhave {here} iti kho panetaṃ vuttaṃ kiñcetaṃ paṭicca vuttaṃ'
+          f'{AFTER} appicchassāyaṃ bhikkhave {WHOLE}')
+
+    def said():
+        return [(v.complete, v.partial) for v in c.variantes({'vri': base, 'bjt': ce}, {}, None)
+                if v.complete]
+    assert said() == [(('Ce',), ('Ce',) if partial else ())]
+    monkeypatch.setattr(c, 'MARKED_IS_NOT_WHOLE', False)
+    assert said() == [(('Ce',), ())]

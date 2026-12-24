@@ -514,6 +514,65 @@ def test_the_ce_window_crosses_into_the_following_files_of_its_book():
     assert {r.split(':')[0] for r, _x in sheets['bjt']} == {'vp-prj-4'}
 
 
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+@pytest.mark.lento
+@pytest.mark.parametrize('unit, cap, closing', [
+    ('DN 11', 'dn-1-11:522', 'dn-1-11:538'),        # Cᵉ writes out what the VRI abbreviates
+    ('DN 12', 'dn-1-11:578', 'dn-1-11:592'),
+    ('SN 35.86', 'sn-4:132', None),                 # the next unit's page is far, p. 176
+    ('DN 13', None, None)])                         # not cut by the cap
+def test_the_ce_window_goes_on_to_the_closing_of_the_unit(monkeypatch, unit, cap, closing):
+    """`BJT_WINDOW_REACHES_CLOSING` (docs/PLAN-peyyalas-ce.md, S1 and S2): past the cap only
+    where the pages left out bring the closing, and the report says when the cap cuts."""
+    from foureditions.alignment import collate, testimony
+    units = collate._units()
+    i = collate.locate(units, unit)
+
+    def read(report):
+        sheets = {}
+        collate.texts(units, i, report, sheets=sheets)
+        return [r for r, _x in sheets['bjt']]
+    report = {}
+    pages = read(report)
+    notice = report.get(collate.BJT_CAP_NOTICE)
+    if cap is None:
+        assert notice is None
+        return
+    assert notice['tope'] == cap and notice['cierre'] == (closing or 'no encontrado')
+    assert pages[-1] == (closing or cap)
+    assert [c for c, _t, _n in testimony._pieces(units, i, 'bjt')] == pages
+    monkeypatch.setattr(collate, 'BJT_WINDOW_REACHES_CLOSING', False)
+    assert read({})[-1] == cap
+
+
+@pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
+                    reason='needs the derived units table')
+@pytest.mark.lento
+@pytest.mark.parametrize('unit, siglum, words, spelled', [
+    ('MN 10', 'Ce', range(711, 714), {712: 'nahārusambandhaṃ', 715: 'nahārusambandhaṃ',
+                                      718: 'nahārusambandhaṃ'}),
+    ('AN 3.34', 'Ee', range(171, 174), {166: 'uppajje'})])
+def test_the_words_before_a_mark_are_not_absent_where_the_phrase_is_repeated(
+        unit, siglum, words, spelled):
+    """`REPEATED_AFTER_MARK` (docs/PLAN-peyyalas-ce.md, S7), read in the editions: Cᵉ p. 140."""
+    from foureditions.alignment import collate
+    units = collate._units()
+    sheets, report = {}, {}
+    text = collate.texts(units, collate.locate(units, unit), report, sheets=sheets)
+    mine = {v.position: v for v in collate.variantes(text, report, sheets, agree={}, quiet={},
+                                                     collated=[]) if siglum in v.readings}
+    assert not any(p in mine and not mine[p].readings[siglum] for p in words)
+    # the marked word in the edition's spelling, a reading of its own (`HEAD_WORD_APART`), and after
+    # it in MN 10 the passage, which has a mark of its own («-pe-»): written out in part (2b)
+    assert {p: mine[p].readings[siglum] for p in spelled} == spelled
+    passages = {p: collate.written_out(mine[p])[siglum] for p in spelled
+                if siglum in collate.written_out(mine[p])}
+    assert set(passages) == (set(spelled) if unit == 'MN 10' else set())
+    assert all(partial and len(reading.split()) == 33 and reading.split()[0] == spelled[p]
+               for p, (reading, partial, _) in passages.items())
+
+
 def test_the_base_spelling_of_a_canonical_form_does_not_depend_on_the_hash_seed(monkeypatch):
     """DN 27 (2026-12-09): the base prints `tesaṃyeva` six times and `tesaññeva` twice, and
     Eᵉ `tesaṃ ñeva`. The word the set iteration met last won, and a set is walked in an

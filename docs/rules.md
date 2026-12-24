@@ -409,7 +409,9 @@ SN 56.11 and SN 1.20 builds; other units can produce more.
 | `exención CE abstenida` | CE exemption not applied |
 | `in full donde el testigo también abrevia` | “in full” where the witness also abbreviates |
 | `in full situado por el contexto` | “in full” located by its context |
+| `frase repetida tras la marca, alineada de nuevo` | the witness repeats a phrase after a mark of the base and the first copy was read as other words: rows aligned again |
 | `junturas de sandhi` | sandhi junctions split |
+| `pasaje separado de la palabra marcada` | the marked word, in the witness's spelling, parted from the passage after it |
 | `lecturas de la PTS donde estaba una palabra con °, no afirmadas, recortadas` | PTS readings at a word with `°`, cut or not asserted |
 | `lecturas desalineadas` | misaligned readings removed |
 | `marcas con inserts …pe…` | marks recorded as `inserts …pe…` |
@@ -420,3 +422,11 @@ SN 56.11 and SN 1.20 builds; other units can produce more.
 | `palabras de ventana recortadas` | words trimmed from the window |
 | `peyyāla` | abbreviation marks counted |
 | `sandhi externo` | junctions between words |
+| `ventana de Cᵉ cortada por el tope` | the cap on the pages came before the page that bounds the unit in Cᵉ: page of the cap, that page, and page of the closing if it was found (the window then goes on to it) |
+| `palabra marcada con otra grafía, aparte de su pasaje` | the edition writes the marked word in another form and the passage after it: two claims, the word as any reading and the passage `in full` (`Variant.unfolded`) |
+| `escrito en parte donde la base abrevia` | written out in part where the base abbreviates: the edition has a mark of its own further on (`full="partial"`) |
+| `pasaje llevado a la marca de al lado` | a passage a few words from a mark of the base, taken to it over words equal in the two editions |
+| `pasaje con dos marcas a su alcance` | the same, with two marks it could be taken to: left where it was, and not said |
+| `declaración de Cᵉ tomada por marca` | words in brackets with which Cᵉ abbreviates («(… vitthāretabbaṃ)»), taken for a mark; not in the Paṭṭhāna |
+| `declaración de Cᵉ donde la base también declara` | the same words where the base has a declaration of its own at that place: collated as text |
+| `texto de más por edición` | text a witness has where the base has none, by edition (`siglum\|key`): the counts of additions, `in full` and text not said, each under its own key |

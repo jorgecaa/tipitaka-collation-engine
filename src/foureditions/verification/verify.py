@@ -76,12 +76,13 @@ Measured against fabricated ground truth (`calidad-aparato/mide_metodos.py`,
                   and the two exact preceding words before the mark.
     in full       NOT demonstrated: no method distinguishes the location
                   (shifting the note three words still gave VERDAD in 44 %).
+                  Except `in full in part` in Cᵉ: the three routes of `in_full`.
     throughout    beyond its own location, the reading must occur at EVERY
                   occurrence of the lemma in the unit.
 
 **What still does NOT satisfy the definition**, as the output reports:
 
-- `in full`: no method; every such claim receives NO.
+- `in full`: no method; every such claim receives NO, but `in part` in Cᵉ (`IN_PART`).
 - `throughout` for additions, `inserts …pe…` and subvariants: this occurrence only.
 - At the other occurrences of a `throughout`, the reading is sought by just
   one route (letters), not two.
@@ -320,7 +321,7 @@ def _reading(clause: str) -> str:
     c = _TAIL.sub('', _SIGLUM.sub('', clause.strip() + ' ').strip())
     # a subsegment encloses its reading in degree signs (`°x°`, `omits °lema°`)
     c = elementary.remove(re.sub(r'^(omits?|absent) °.*°$', r'\1', c), '°')
-    if re.fullmatch(r'omits?|absent|in full|inserts? …pe…', c):
+    if re.fullmatch(r'omits?|absent|in full(?: in part)?(?: \(\d+ words?\))?|inserts? …pe…', c):
         return ''
     return re.sub(r'^inserts?\s+', '', c)
 
@@ -453,7 +454,7 @@ def claims() -> list:
             guardadas = _FILE_CLAIMS[file] = (
                 fingerprint, _enrich(xml_notes.population_of(name, raw_)))
         population += [Claim(p) for p in guardadas[1]]
-    return population
+    return put_passages(population)
 
 
 #: claims for each file, with the fingerprint of its bytes (`claims`)
@@ -775,6 +776,9 @@ def caminos(p: dict):
     r = carried(Bp, ia, ip, p['clase'], p.get('lectura') or _reading(p['clausula']), list(T),
                 anchor_chain, p['edicion'])
     r['general'] = general
+    if p.get('tras') and r['orden'] and not r['letras']:        # `PASSAGE_CONTEXT`
+        r['letras'] = letter_route('lectura', B[ia - 1], lemma, reading, letters(p['tras']),
+                                   anchor_chain)
     p.pop('_otra_repeticion', None)
     if REPETITION_CHECK and sum(r.values()) >= 2:
         from foureditions.verification import repetition
@@ -1337,6 +1341,47 @@ def put_readings(population: list, notas: dict = None, *, replace: bool = False)
                 break
 
 
+#: **A marked word that is a reading of its own, with its passage as context** (Jorge, 2026-12-24;
+#: docs/PLAN-peyyalas-ce.md). Where an edition writes out what the VRI abbreviates and spells the
+#: marked word otherwise (`collate.HEAD_WORD_APART`), what follows the word on the page is the
+#: passage, not the words the VRI has after its mark, so the letters route could never hold. It
+#: holds here too if «previous word + reading + the passage's first words» is on the page **and
+#: the order route places it**: the passage was read on that page, so it proves the word and not
+#: the place. Measured on the 207 of the second regeneration (`measure_passages_verified`): 18 → 140
+#: carried; of 413 moved three words, 10 before and after; of 48 at another repetition where the
+#: edition reads as the VRI, 4 → 5. Without asking for the order, 15 of 413 moved ones passed.
+PASSAGE_CONTEXT = True
+
+
+@functools.lru_cache(maxsize=2)
+def _passages(stamp) -> dict:
+    """`{'unit|note': {siglum: the word and the first words of its passage}}`, from the sidecar."""
+    try:
+        notes = _notes()
+    except SystemExit:
+        return {}
+    return {k: {e: x.get('lectura') or '' for e, x in v['desplegados'].items()}
+            for k, v in notes.items() if v.get('desplegados')}
+
+
+def put_passages(population: list) -> list:
+    """In each reading of a marked word whose passage goes apart, the passage's first words
+    (`tras`)."""
+    try:
+        stamp = os.path.getmtime(NOTES)
+    except OSError:
+        return population
+    known = _passages(stamp) if PASSAGE_CONTEXT else {}
+    for p in population if known else ():
+        if p['clase'] != 'lectura' or p['aparato'] or p.get('dentro') is not None:
+            continue
+        written = (known.get(f"{p['unidad']}|{p['nota']}") or {}).get(p['edicion'], '').split()
+        said = (p.get('lectura') or _reading(p['clausula'])).split()
+        if said and written[:len(said)] == said and len(written) > len(said):
+            p['tras'] = ' '.join(written[len(said):])
+    return population
+
+
 def put_reviewer(population: list, notas: dict = None) -> None:
     """For each claim, the result from `revision.py`: `confirmada`,
     `desmentida`, `no concluyente` or `''` (not examined)."""
@@ -1559,6 +1604,66 @@ def _nidana_route(p: dict) -> bool:
     return False
 
 
+#: **Editions whose `in full in part` is verified** (Jorge, 2026-12-24: «hay que decidir por
+#: clases»), by the three routes of `in_full`, all three asked for. Fabricated and passing them, 170
+#: of 170 outside the units they were set on; a passage `in full` without a mark of the edition's own
+#: stays without a method (357 of 367). Measured only on Cᵉ, whose pages the routes read.
+IN_PART = ('Ce',)
+
+
+@functools.lru_cache(maxsize=8)
+def _abbreviations(file: str) -> tuple:
+    """Before which words of the file (`_index`) the VRI abbreviates, in order."""
+    import bisect
+    _, before, _, raw = _index(file)
+    points = sorted(before)
+    noted = sorted((m.start(), m.end()) for x in (_OURS, _THEIRS) for m in x.finditer(raw))
+    out = []
+    for m in _TXT_MARK.finditer(raw):
+        i = bisect.bisect_right(noted, (m.start(), len(raw))) - 1
+        if i >= 0 and m.start() < noted[i][1]:
+            continue                    # inside a note, ours or the VRI's
+        k = bisect.bisect_right(points, m.start()) - 1
+        out.append(before[points[k]] + len(_words(raw[points[k]:m.start()])) if k >= 0
+                   else len(_words(raw[:m.start()])))
+    return tuple(out)
+
+
+def passage_claim(p: dict) -> dict | None:
+    """The claim `in_full.routes` asks about, from a claim `in full` of the XML; `None` where the
+    edition or the class has no method (`IN_PART`) or the note does not say the passage's pages."""
+    import bisect
+    from foureditions.verification import in_full
+    said = p.get('pasaje') or {}
+    if p['edicion'] not in IN_PART or said.get('full') != 'partial' or not (
+            said.get('full-words') and said.get('full-from') and said.get('full-to')):
+        return None
+    k = _lemma(p['texto'], 'lectura', p['_antes'])
+    start = (said.get('reading') or '').split()[k:]
+    if not k or not start:
+        return None
+    W, wi, marks = p['_W'], p['_wi'], _abbreviations(p['archivo'])
+    side = 2 * in_full.SPAN
+
+    def marked(lo: int, hi: int) -> list:
+        out, here = [], marks[bisect.bisect_left(marks, lo):bisect.bisect_right(marks, hi)]
+        for n in range(lo, hi):
+            if n > lo and n in here:
+                out.append(MARK)
+            out.append(letters(W[n]))
+        return out
+    return {'before': marked(max(0, wi - side), wi), 'after': marked(wi, min(len(W), wi + side)),
+            'start': [letters(w) for w in start[:in_full.SIDE]], 'words': int(said['full-words']),
+            'from': said['full-from'], 'to': said['full-to']}
+
+
+def passage_routes(p: dict) -> dict | None:
+    """What each route of `in_full` says of a passage written out, or `None` without a method."""
+    from foureditions.verification import in_full
+    claim = passage_claim(p)
+    return in_full.routes(claim) if claim else None
+
+
 def verdict(p: dict, con_revisor: bool = False) -> tuple:
     """`(VERDAD?, reason for failure, number of accepting routes)`. Here
     VERDAD is the internal name for acceptance by two or more routes (double
@@ -1575,7 +1680,7 @@ def verdict(p: dict, con_revisor: bool = False) -> tuple:
     among those rated VERDAD, recovering 91.7 % / 75.6 % / 97.8 % of faithful ones.
 
     **Subvariants**: both form and order (`vl_routes`). **`inserts …pe…`**:
-    two of three (`pe_routes`). **`in full`**: no method, so NO
+    two of three (`pe_routes`). **`in full`**: `passage_routes`, or no method and NO
     (`informe.md`, §31). `throughout` is checked by `verdicts`, which
     has the entire population.
 
@@ -1600,7 +1705,12 @@ def verdict(p: dict, con_revisor: bool = False) -> tuple:
                     'la llamada solo se sitúa en el lema por '
                     + ('la forma' if r['forma'] else 'el orden')), routes
         elif kind == 'in full':
-            return False, 'no hay método que demuestre «escribe entero» en su sitio', 0
+            r = passage_routes(p)
+            if r is None:
+                return False, 'no hay método que demuestre «escribe entero» en su sitio', 0
+            routes = sum(r.values())
+            if not all(r.values()):
+                return False, 'no pasa los tres caminos del pasaje escrito en parte', routes
         else:                               # inserts …pe…
             r = pe_routes(p)
             routes = sum(r.values())
@@ -1815,6 +1925,7 @@ def memoized_verdicts(population: list, con_revisor: bool = False) -> list:
                            hashlib.sha1(repr([(population[n]['unidad'], population[n]['nota'],
                                                population[n]['edicion'], population[n]['aparato'],
                                                population[n]['clausula'], population[n].get('lectura'),
+                                               population[n].get('tras'),
                                                population[n].get('revisor') if con_revisor else None) for n in ns]
                                              ).encode()).hexdigest())
     # distribute remaining work across cores, one file per task, largest
@@ -2255,7 +2366,7 @@ def main(argv: list) -> int:
     print('lectura, omisión y adición: dos de tres caminos. Subvariantes: la '
           'llamada de la nota al pie, en el lema por forma y por orden. '
           'inserts …pe…: dos de tres.', file=out)
-    print('in full: sale NO entera, no hay método que la demuestre en su sitio. '
+    print('in full: sale NO, salvo «en parte» en Cᵉ (tres caminos). '
           'throughout (lecturas y omisiones): además, en todas las apariciones '
           'del lema, y ahí por un solo camino.', file=out)
     print('Las rutas comparten fuentes de error: concordancia no es verdad demostrada.',

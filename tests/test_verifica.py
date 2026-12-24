@@ -224,3 +224,65 @@ def test_marking_keeps_the_app_block_with_the_complete_reading(tmp_path, monkeyp
     out = (tmp_path / 'sx.mul.xml').read_text(encoding='utf-16')
     assert '<rdg wit="Se" reading="dantavaṇṇakapārutā"/></app></note>' in out
     assert 'agree3="Se"' in out
+
+
+# ------------------------------------------------ passages written out
+def _on_a_page(monkeypatch, base, page, **claim):
+    """A claim at the word before `¶` in `base`, checked on the text `page`."""
+    from foureditions.verification import in_full
+    before, after = base.split('¶')
+    W = ve.words(before) + ve.words(after)
+    monkeypatch.setattr(ve, '_page', lambda *a: (ve.letters(page), (), '', tuple(ve.words(page))))
+    monkeypatch.setattr(ve, '_abbreviations', lambda file: (len(ve.words(before)),))
+    monkeypatch.setattr(ve, 'tramo', lambda p: (W, p['_wi'] - 1, p['_wi']))
+    monkeypatch.setattr(in_full, 'page_words', lambda *a: in_full.words_of(page))
+    return ve.Claim({'texto': '', 'aparato': False, 'edicion': 'Ce', 'nikaya': 'DN', 'archivo': 'x',
+                     'unidad': 'x', 'referencias': {'Ce': '1.1'}, '_W': W, '_pie_vri': '',
+                     '_wi': len(ve.words(before)), **claim})
+
+
+BASE = 'tattha katamā bhavataṇhā yo bhavesu bhavachando ¶ bhavajjhosānaṃ ayaṃ vuccati bhavataṇhā'
+PAGE = ('tattha katamā bhavataṇhā yo bhavesu bhavacchando bhavarāgo bhavanandī bhavasineho '
+        'bhavajjhosānaṃ ayaṃ vuccati bhavataṇhā')
+
+
+def test_a_marked_word_is_verified_with_its_passage_as_context(monkeypatch):
+    """Dhs 1319: what follows the word on the page is the passage, not the VRI's next word. The
+    passage holds the letters route only where the order places the word."""
+    claim = dict(clase='lectura', clausula='Cᵉ bhavacchando', lectura='bhavacchando')
+    monkeypatch.setattr(ve, 'check', lambda p, site=None: False)
+    alone = _on_a_page(monkeypatch, BASE, PAGE, **claim)
+    assert ve.caminos(alone) == {'letras': False, 'orden': True, 'general': False}
+    with_it = _on_a_page(monkeypatch, BASE, PAGE, tras='bhavarāgo bhavanandī', **claim)
+    assert ve.caminos(with_it)['letras'] and ve.verdict(with_it)[0]
+    other = _on_a_page(monkeypatch, BASE, PAGE, tras='bhavanandī bhavarāgo', **claim)
+    assert not ve.caminos(other)['letras']
+    monkeypatch.setattr(ve, 'order_route', lambda *a: False)
+    assert not ve.caminos(with_it)['letras']
+
+
+@pytest.mark.parametrize('edition, full, page, passes', [
+    ('Ce', 'partial', PAGE, True),
+    ('Ce', 'true', PAGE, False),                    # no method for a whole passage
+    ('Se', 'partial', PAGE, False),                 # nor for the other editions
+    ('Ce', 'partial', BASE.replace('¶', ''), False)])
+def test_in_full_in_part_is_verified_by_its_three_routes_in_ce(monkeypatch, edition, full, page, passes):
+    p = _on_a_page(monkeypatch, BASE.replace('bhavachando', 'bhavacchando'),
+                   page.replace('bhavachando', 'bhavacchando'), clase='in full',
+                   clausula='Cᵉ bhavacchando bhavarāgo bhavanandī bhavasineho in full in part (3 words)',
+                   lectura=None, pasaje={'reading': 'bhavacchando bhavarāgo bhavanandī bhavasineho', 'full': full, 'full-words': '3', 'full-from': 'x:1', 'full-to': 'x:1'})
+    p['edicion'] = edition
+    got = ve.verdict(p)
+    assert got[0] is passes and (got[2] == 3 if passes else got[1])
+
+
+def test_the_pages_of_a_passage_reach_its_claim():
+    from foureditions.apparatus import xml_notes
+    raw = ('<note type="collation-unit" status="collated" unit="DN 1"></note>'
+           '<seg type="collation" n="1">bhavacchando</seg><note type="collation" n="1" Ce="1.1">'
+           'Cᵉ bhavacchando bhavarāgo in full in part (1 word)<app lemma="bhavacchando">'
+           '<rdg wit="Ce" reading="bhavacchando bhavarāgo" full="partial" full-words="1" '
+           'full-from="dn-1:3" full-to="dn-1:3"/></app></note>')
+    got, = xml_notes.population_of('s0101m.mul.xml', raw)
+    assert got['clase'] == 'in full' and got['pasaje'] == {
+        'reading': 'bhavacchando bhavarāgo', 'full': 'partial', 'full-words': '1', 'full-from': 'dn-1:3', 'full-to': 'dn-1:3'}

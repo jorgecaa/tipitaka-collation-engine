@@ -3211,6 +3211,7 @@ def trimmed_variant(v, keep: list):
     # stop the others' trim: only what stays counts)
     if (not TRIM_LEMMA or not keep
             or any(s in (v.always or ()) or s in (v.mark or ()) or s in (v.complete or ())
+                   or s in (v.unfolded or {})
                    or not v.readings[s] for s in keep)):
         return v, 0, 0
     front, back = lemma_trim(v.base, [v.readings[s] for s in keep])
@@ -3230,6 +3231,8 @@ def trimmed_variant(v, keep: list):
         v, position=v.position - back, base=trim_words(v.base, front, back),
         readings={s: trim_words(v.readings[s], front, back) for s in keep},
         always=only(v.always), mark=only(v.mark), complete=only(v.complete),
+        partial=only(v.partial),
+        extent={s: x for s, x in (v.extent or {}).items() if s in keep} or None,
         abbreviate=only(v.abbreviate), address=address), front, back
 
 
@@ -4162,6 +4165,18 @@ def address_text(start: tuple, end: tuple) -> str:
     return f'{r1}#{o1}..{r2}#{o2}'
 
 
+def full_attributes(t: dict) -> dict:
+    """The attributes of a passage written out where the base abbreviates, from a witness's claim:
+    `full` (`true`, or `partial` with a mark of the edition's own further on) and, where they are
+    known, `full-words`, `full-from` and `full-to` (docs/PLAN-peyyalas-ce.md, 3b), the pages as
+    `at` writes them."""
+    out, extent = {'full': 'partial' if t.get('parcial') else 'true'}, t.get('extension') or {}
+    for key in ('words', 'from', 'to'):
+        if extent.get(key):
+            out[f'full-{key}'] = str(extent[key])
+    return out
+
+
 def word_address_attrs(nota: dict, s: str) -> dict:
     """The `at`, `at-check` and `raw` attributes of witness `s`'s reading, or
     `{}` when the collation did not check the address (see `WORD_ADDRESS`)."""
@@ -4468,7 +4483,7 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
             attribute['silence'] = {'om.': 'absent', 'abbr.': 'absent'}.get(
                 t.get('silencio'), t.get('silencio', ''))
         if t.get('completa'):
-            attribute['full'] = 'true'
+            attribute.update(full_attributes(t))
         citation = (nota.get('citas') or {}).get(s)
         if citation:
             attribute['source'] = citation
@@ -4487,7 +4502,10 @@ def entry_note(n: int, nota: dict, text: str, pags: dict,
         if not EMPTY_READING_IS_READING and not (t['lectura'] or '').strip():
             lect.append(f'<rdg wit={quoteattr(sigla(s))} silence="absent"/>')
             continue
-        lect.append(f'<rdg wit={quoteattr(sigla(s))} reading={quoteattr(t["lectura"] or "")}/>')
+        # a passage written out keeps saying so here (AN 4.273, 2026-12-24): without `full`, the
+        # `inserts …pe…` half of a note gave it as an ordinary reading
+        full = ''.join(f' {k}={quoteattr(v)}' for k, v in full_attributes(t).items()) if t.get('completa') else ''
+        lect.append(f'<rdg wit={quoteattr(sigla(s))} reading={quoteattr(t["lectura"] or "")}{full}/>')
     location = ''.join(f' page-{e}={quoteattr(pags[e])}' for e in 'MVPT' if e in pags)
     if mark:
         where = (f'after={quoteattr(tras)} '
@@ -5504,6 +5522,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                         'callan_texto': dict(note.get('callan_texto') or {}),
                         'pasaje_remitido': list(note.get('pasaje_remitido') or ()),
                         'apartan': {sigla(s): x for s, x in (note.get('apartan') or {}).items()},
+                        'desplegados': {sigla(s): x for s, x in (note.get('desplegados') or {}).items()},
                         'puntajes': {sigla(s): q for s, q in (note.get('puntajes') or {}).items()},
                         # the editions the unit collates: of each, `unknown` says what became
                         # of it at the note (`apparatus/unknown.py`)
@@ -5549,6 +5568,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     # each witness's reliability score (`puntaje`): the verification lets a reading
                     # with a literal address and this score at the threshold in without its routes
                     # (`verify.DETERMINISTIC`)
+                    'desplegados': {sigla(s): x for s, x in (note.get('desplegados') or {}).items()},
                     'puntajes': {sigla(s): q for s, q in (note.get('puntajes') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),
                     'revisor': note.get('revisor') or {}}
@@ -5575,6 +5595,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     'callan_texto': dict(s_['nota'].get('callan_texto') or {}),
                     'pasaje_remitido': list(s_['nota'].get('pasaje_remitido') or ()),
                     'apartan': {sigla(s): x for s, x in (s_['nota'].get('apartan') or {}).items()},
+                    'desplegados': {sigla(s): x for s, x in (s_['nota'].get('desplegados') or {}).items()},
                     'puntajes': {sigla(s): q for s, q in (s_['nota'].get('puntajes') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),
                     'revisor': s_['nota'].get('revisor') or {}}

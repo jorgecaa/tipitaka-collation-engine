@@ -176,6 +176,21 @@ class Variant:
     #: as `Y passage` for the record and reviewer; `tex` prints
     #: only `in full`, following the model.
     complete: tuple = ()
+    #: Those of `complete` that write out only PART of the passage: a mark of their own stands
+    #: inside it or at its end (`WRITTEN_IN_PART`; docs/PLAN-peyyalas-ce.md, 2b). The note says
+    #: `in full in part`, and the XML `full="partial"`.
+    partial: tuple = ()
+    #: siglum → how much a witness of `complete` writes there (docs/PLAN-peyyalas-ce.md, 3a):
+    #: `{'words': 677, 'from': 'dn-1:266', 'to': 'dn-1:284', 'marks': 4}`. `words` counts the
+    #: passage without the marked word; `from` and `to` are the sheets of its first and last word,
+    #: as `address` names them, left out when the word has no known origin; `marks`, its own
+    #: abbreviation marks, only of those in `partial`.
+    extent: dict = None
+    #: siglum → the passage it writes out where the marked word itself is another reading
+    #: (`HEAD_WORD_APART`): `{'reading': 'paṭilīyati paṭikuṭati…', 'partial': False, 'extent': {…},
+    #: 'address': {…}}`. Its `readings` then hold that word alone, a reading like any other, and it
+    #: is not in `complete`.
+    unfolded: dict = None
     #: Sigla whose OWN abbreviation mark immediately precedes this lemma:
     #: the witness prints the preceding word, marks abbreviation, then falls
     #: silent. Print `inserts …pe…` only here (see `witness_marks`).
@@ -781,6 +796,74 @@ def _bjt_next_row(units: list, i: int):
         if _bjt_page(v) is not None:
             return v
     return None
+
+
+#: **The Cᵉ window goes on to the unit's closing** (docs/PLAN-peyyalas-ce.md, S1; 2026-12-23).
+#: The cap on the pages (`limit`) is counted from the words of the base, and where the base
+#: abbreviates and Cᵉ writes out it falls short: DN 11, 1,714 words in the VRI, was read to
+#: p. 522 of a text that closes on p. 538, and DN 12 to p. 578 of one that closes on p. 592. Where
+#: the cap comes before the next unit's page (or the end of the file, if the next unit is not in
+#: it), the last `CLOSING_WORDS` words of the base are looked for in the pages left out: the
+#: window goes on to the page that brings `CLOSING_GAIN` or more of their three-word sequences,
+#: none of them read before. Measured over the whole table: 48 units with the cap first; five gain
+#: from 0.40 up (DN 11, DN 12, AN 4.100, AN 5.10, AN 10.197) and the other 43, 0.14 at most —the
+#: next page can be far, SN 35.86: 132 → 176—, and keep their window.
+#: `False`: the cap cuts always, as before.
+BJT_WINDOW_REACHES_CLOSING = True
+CLOSING_WORDS = 40
+CLOSING_GAIN = 1 / 3
+#: **Notice of the cap** (S2): report key → last page read, the page that bounds the unit and
+#: the page of the closing, if it was found.
+BJT_CAP_NOTICE = 'ventana de Cᵉ cortada por el tope'
+
+
+def _closing_sequences(text: str, edicion: str, last: int = 0) -> set:
+    """Three-word sequences of a text —of its `last` words, if given— in the comparison
+    spelling, without the marks of abbreviation."""
+    ws = [canonical_sandhi(w) for w in _for_collation(pn.normalize(text, edicion)).split()
+          if '…' not in w]
+    ws = ws[-last:] if last else ws
+    return {tuple(ws[k:k + 3]) for k in range(len(ws) - 2)}
+
+
+def _closing_page(file: str, start: int, end: int, bound: int, base: str) -> Optional[int]:
+    """The page after `end`, up to `bound`, that brings the closing of `base`; None if none."""
+    closing = _closing_sequences(base, 'vri', CLOSING_WORDS)
+    if not closing:
+        return None
+
+    def of(n: int) -> set:
+        # `crudo`, not `text`: `text` declares the page's corrections, and this one may not be read
+        p = _bjt.page(file, n)
+        return _closing_sequences(_bjt.clean(p.crudo), 'bjt') & closing if p else set()
+    left = closing.difference(*(of(n) for n in range(start, end + 1)))
+    if len(left) < CLOSING_GAIN * len(closing):
+        return None                     # what is not read is too little to go on for
+    best, page = max(((len(of(n) & left), n) for n in range(end + 1, bound + 1)), default=(0, 0))
+    return page if best >= CLOSING_GAIN * len(closing) else None
+
+
+def _bjt_end(units: list, i: int, words: int, report: Optional[dict] = None) -> Optional[int]:
+    """Last page number of unit `i`'s BJT window in its own file: the next unit's page or the
+    cap, whichever comes first, and past the cap to the unit's closing
+    (`BJT_WINDOW_REACHES_CLOSING`). The collation and `testimony` read the same window."""
+    end = _until_the_next(units, i, _bjt_page, limit('bjt', words),
+                          skip_quarantine=BJT_WINDOW_SKIPS_QUARANTINE)
+    if end is None:
+        return None
+    file, start = _bjt_page(units[i])
+    row = _bjt_next_row(units, i)
+    there = _bjt_page(row) if row else None
+    bound = there[1] if there and there[0] == file and there[1] >= start \
+        else _bjt.book(file).last_page
+    if end >= bound:
+        return end
+    found = _closing_page(file, start, end, bound, complete_vri_text(units, i) or '') \
+        if BJT_WINDOW_REACHES_CLOSING else None
+    if report is not None:
+        report[BJT_CAP_NOTICE] = {'tope': f'{file}:{end}', 'límite de la unidad': f'{file}:{bound}',
+                                  'cierre': f'{file}:{found}' if found else 'no encontrado'}
+    return found or end
 
 
 def _bjt_window(units: list, i: int, pb: tuple, end_b: int, tope: int) -> list:
@@ -1394,6 +1477,92 @@ def ms_pieces(units: list, i: int, vri_raw: str, report: dict) -> list:
     return None
 
 
+#: **Cᵉ abbreviates with words in brackets** (docs/PLAN-peyyalas-ce.md, 1c; Jorge, 2026-12-23):
+#: SN 22.81 «…samanupassati. (yathā rūpakkhandhe vitthāro evaṃ upari cattāro khandhā
+#: vitthāretabbā.)». The words were collated as a reading. They are a mark now, **only where the
+#: VRI has no declaration of its own at that place**: DN 4, VRI «yathā … anucchedesu tathā
+#: vitthāretabbaṃ», Cᵉ «yathā sāmaññaphale evaṃ vitthāretabbaṃ», is a difference of words and stays.
+#: Not in the Paṭṭhāna (in Paṭṭh V.1 the VRI declares at 280 of Cᵉ's 301) nor for «saṅkhitta».
+#: `False`: the words are collated, as before.
+BJT_DECLARATIONS = True
+DECLARATIONS_NOT_IN = 'Paṭṭh'
+_DECLARATION = re.compile(r'\([^()]{0,200}?(?:vitthār|gaṇetabb)[^()]{0,200}?\)', re.I)
+#: What the VRI declares with, in brackets or not: «iminā peyyālena dasa dasa suttantā kātabbā»
+#: (SN 29), «catuvīsati suttāni pūretabbāni» (SN 24.45), «vitthārena kātabbaṃ» (Peṭ 17.8).
+_DECLARES = re.compile(r'vitthār|gaṇetabb|gaṇitabb|peyyāl|pūretabb')
+_OWN_DECLARATION = re.compile(r'\([^()]{0,200}?(?:' + _DECLARES.pattern + r')[^()]{0,200}?\)', re.I)
+DECLARED_BACK = 14        # words of a declaration of the VRI before the one that tells it (Vin VI.84: 13)
+DECLARED_SIDE = 8         # words beside a declaration by which its place is known:
+DECLARED_RUN = 3          # …this many in a row, the same in the two editions
+DECLARED_GAP = 2          # and as far from the two declarations, this many words more or less
+_BESIDE_MARK = re.compile(r'[\s.,;:\-–]*…\s*pe\s*…')
+_MARK_BESIDE = re.compile(r'…\s*pe\s*…[\s.,;:\-–]*$')
+
+
+def _declarations_of(text: str, rx) -> tuple:
+    """(the words of a text, `[(start, end)]` of its declarations in brackets, in words)."""
+    words, at, last = [], [], 0
+    for m in rx.finditer(text):
+        words += _for_collation(text[last:m.start()]).split()
+        start = len(words)
+        words += _for_collation(m.group(0)).split()
+        at.append((start, len(words)))
+        last = m.end()
+    words += _for_collation(text[last:]).split()
+    return [canonical_sandhi(w) for w in words], at
+
+
+def _declared_too(a: list, start: int, end: int, b: list, own: list) -> bool:
+    """Does the VRI (`b`) declare where Cᵉ (`a`) does, at `start:end`? `DECLARED_RUN` words in a
+    row are the same in the two, before or in the declaration, or after it, and stand as far from
+    it in both, `DECLARED_GAP` words more or less; or it is the same declaration after the same
+    word (SN 49.45-54, «bhāvetabbāti (vitthāretabbā)»). In Vin VI.83 the VRI declares four words
+    further on, after another case of the list: another place. `own`: `[(start, end)]` of the
+    VRI's; without brackets the start is not known (`None`), and any distance is good before it."""
+    def runs(x, i, j):
+        return [(n, tuple(x[n:n + DECLARED_RUN])) for n in range(max(0, i), min(j, len(x)) - DECLARED_RUN + 1)]
+    before, after = runs(a, start - DECLARED_SIDE, end), runs(a, end, end + DECLARED_SIDE)
+    alike = a[max(0, start - 1):end]
+    for x, y in own:
+        if b[max(0, y - len(alike)):y] == alike:
+            return True
+        back = DECLARED_SIDE + (DECLARED_BACK if x is None else y - x)
+        # inside the two declarations, also as far from their ends: AN 9.74, the VRI «yathā …
+        # tathā … vitthāretabbā», Cᵉ «dutiyasuttato paṭṭhāya yāva navamā yathā … tathā …»
+        if any(r == q and (x is None or abs((n - start) - (m - x)) <= DECLARED_GAP
+                           or n >= start and m >= x and abs((n - end) - (m - y)) <= DECLARED_GAP)
+               for n, r in before for m, q in runs(b, y - back, y)) \
+                or any(r == q and abs((n - end) - (m - y)) <= DECLARED_GAP
+                       for n, r in after for m, q in runs(b, y, y + DECLARED_SIDE)):
+            return True
+    return False
+
+
+def _declared(base_txt: str, text: str, report: dict) -> str:
+    """Cᵉ's text with its declarations in brackets turned into marks where the VRI has none of its
+    own (`BJT_DECLARATIONS`, `_declared_too`)."""
+    found = list(_DECLARATION.finditer(text))
+    if not found:
+        return text
+    a, at = _declarations_of(text, _DECLARATION)
+    b, closed = _declarations_of(base_txt, _OWN_DECLARATION)
+    own = closed + [(None, n + 1) for n, w in enumerate(b) if _DECLARES.search(w)
+                    and not any(x <= n < y for x, y in closed)]
+    alone = {k for k, (start, end) in enumerate(at) if not _declared_too(a, start, end, b, own)}
+    out, last = [], 0
+    for k, m in enumerate(found):
+        if k in alone:
+            out.append(text[last:m.start()])
+            beside = _BESIDE_MARK.match(text, m.end()) or _MARK_BESIDE.search(text[last:m.start()])
+            out.append(' ' if beside else ' …pe… ')
+            last = m.end()
+    if alone:
+        report['declaración de Cᵉ tomada por marca'] = len(alone)
+    if len(alone) < len(found):
+        report['declaración de Cᵉ donde la base también declara'] = len(found) - len(alone)
+    return ''.join(out) + text[last:]
+
+
 def texts(units: list, i: int, report: dict = None,
            sheets: dict = None) -> dict:
     """A unit's four texts, normalized to base notation.
@@ -1538,8 +1707,7 @@ def texts(units: list, i: int, report: dict = None,
             pts_window = (pg[0], [n for n, p in ps if p])
 
     pb = _bjt_page(u)
-    end_b = _until_the_next(units, i, _bjt_page, limit('bjt', medida),
-                            skip_quarantine=BJT_WINDOW_SKIPS_QUARANTINE)
+    end_b = _bjt_end(units, i, medida, report)
     if pb and end_b is not None:
         tope = limit('bjt', medida)
         ps = [(f, n, p) for f, n in _bjt_window(units, i, pb, end_b, tope)
@@ -1724,6 +1892,9 @@ def texts(units: list, i: int, report: dict = None,
             if len(labels) == len(con):
                 sheets[ADDRESS_SHEETS + 'pts'] = [(f'{r}/{lb}', x)
                                                   for (r, x), lb in zip(con, labels)]
+    if BJT_DECLARATIONS and out.get(BASE) and out.get('bjt') and BASE != 'bjt' \
+            and u.get('book') != DECLARATIONS_NOT_IN:
+        out['bjt'] = _declared(out[BASE], out['bjt'], report)
     return out
 
 
@@ -6343,8 +6514,9 @@ def _junta_ms(vs: list, ms_variants: list) -> list:
             v, readings={**v.readings, **m.readings}, lectura=join(v.lectura, m.lectura),
             abbreviate=tuple(v.abbreviate) + tuple(x for x in m.abbreviate if x not in v.abbreviate),
             citations=join(v.citations, m.citations), complete=tuple(v.complete) + tuple(m.complete),
+            partial=tuple(v.partial) + tuple(m.partial), extent=join(v.extent, m.extent),
             mark=tuple(v.mark) + tuple(m.mark), page=join(v.page, m.page),
-            address=join(v.address, m.address))
+            address=join(v.address, m.address), unfolded=join(v.unfolded, m.unfolded))
     return sorted(out, key=lambda v: v.position)
 
 
@@ -6744,6 +6916,8 @@ def variantes(txt: dict, report: dict = None,
             quiet.setdefault(p, {})[ee] = 'abbr.'
         report['pts: la PTS abrevia toda la unidad'] = n
     out = _reading_exceptions(out, sheets)
+    if HEAD_WORD_APART:
+        out = _head_word_apart(out, report)
     if own_agree:
         _ends_not_reached(quiet, len(base_txt.split()), collated, report)
     return _with_concord(out, agree, quiet, collated, report) if own_agree and CONCORD else out
@@ -7023,6 +7197,8 @@ def _fuse_cells(v, w, t, fused, keep_from, report, agree=None, quiet=None, block
                        lectura=None, address=address or None, page=page or None,
                        mark=tuple(dict.fromkeys(tuple(v.mark or ()) + tuple(w.mark or ()))),
                        complete=tuple(dict.fromkeys(tuple(v.complete or ()) + tuple(w.complete or ()))),
+                       partial=tuple(dict.fromkeys(tuple(v.partial or ()) + tuple(w.partial or ()))),
+                       extent={**(w.extent or {}), **(v.extent or {})} or None,
                        abbreviate=tuple(dict.fromkeys(tuple(v.abbreviate or ()) + tuple(w.abbreviate or ()))))
 
 
@@ -7739,6 +7915,44 @@ def _written_without_mark(words, anchor: list, passage: list) -> bool:
 
 SIDE_AT_SITE = 6   # witness words on either side of the passage start
 
+#: **A passage written out in part** (docs/PLAN-peyyalas-ce.md, 2b; 2026-12-23): where the VRI has
+#: its mark, the edition writes on, and puts a mark of its own further on (MN 10, Cᵉ «nahārusambandhaṃ
+#: so imameva kāyaṃ… -pe- evampi…»; DN 3, 1,073 words). It was left out whole, as an edition that
+#: abbreviates too. Said now `in full in part` (`Variant.partial`). An edition with its mark where
+#: the VRI has its own abbreviates as the VRI does: nothing is said, as before.
+WRITTEN_IN_PART = True
+#: **A passage with a mark of the edition's own is never `in full`** (docs/PLAN-peyyalas-ce.md,
+#: phase 4; Jorge, 2026-12-24). `_without_mark_at_site` looks no further than the passage's first
+#: words, and `_written_without_mark` is content with the same words written whole anywhere: a
+#: formula written twice, once with its mark, was told as written whole where it is not. Where the
+#: marks of this place are known (`_own_marks`), they decide: `in full in part`, or nothing if the
+#: mark is where the VRI has its own.
+MARKED_IS_NOT_WHOLE = True
+
+
+def _own_marks(words, previous: list, passage: list) -> Optional[list]:
+    """The witness's own marks in `passage`, each as the number of its words before the mark; None
+    if the marked text does not have it after `previous`, or has it twice with other marks."""
+    if not isinstance(words, _WithMarks):
+        words = _WithMarks(words)
+    before = [canonical_sandhi(w) for w in previous[-SIDE_AT_SITE:]]
+    c, t = before + [canonical_sandhi(w) for w in passage], words.c
+    found = set()
+    for i in (words.donde.get(c[0], ()) if c else ()):
+        j, q, marks = i, 0, []
+        while j < len(t):
+            if t[j] == _SENTINEL:
+                if q >= len(before):
+                    marks.append(q - len(before))
+            elif q == len(c) or t[j] != c[q]:
+                break
+            else:
+                q += 1
+            j += 1
+        if q == len(c):
+            found.add(tuple(marks))
+    return list(found.pop()) if len(found) == 1 else None
+
 
 def _without_mark_at_site(words, previous: list, passage: list,
                         siguiente: list) -> bool:
@@ -8059,6 +8273,323 @@ def _free_moved_words(rows: list, jb: int, witnesses: list, report: dict) -> Non
             report.get('palabra movida, separada de otra lectura', 0) + 1
 
 
+#: **The phrase repeated after a mark of the base** (docs/PLAN-peyyalas-ce.md, S7; 2026-12-23).
+#: Where the base abbreviates and the witness writes the passage out, the witness prints the same
+#: phrase twice, and CollateX may pair the base with the second: the first copy, with the words
+#: before the mark, was left some rows before as a reading of other words, and those words were
+#: said to be absent. MN 10, Cᵉ: «samaṃsalohitaṃ nhārusambandhaṃ…pe…» absent, printed «samaṃsalohitaṃ
+#: nahārusambandhaṃ so imameva kāyaṃ…»; AN 3.34, Eᵉ: «yaṃ dosapakataṃ kammaṃ». Rare: in 206 units
+#: and five editions, those two. Three steps, for a table of one witness:
+#: `_repeated_after_mark` aligns those rows again, `_open_at_mark` parts a cell that holds the
+#: marked word and the passage, and `_additions` takes the marked word in another spelling.
+#: `False`: as before.
+REPEATED_AFTER_MARK = True
+REPEATED_CONTEXT = 5        # words before the silence the earlier copy must repeat
+REPEATED_ZONE = 400         # words of either side in the rows aligned again, at most
+ALIKE = 0.8                 # likeness of two words of over three letters at the same place
+
+
+@functools.lru_cache(maxsize=100_000)
+def _alike(a: str, b: str) -> bool:
+    """The same word, or the same in another spelling (`nhāru-`/`nahāru-`). Only where the words
+    around already say that it is the same place."""
+    if a == b or canonical_sandhi(a) == canonical_sandhi(b) or _spelling(a) == _spelling(b):
+        return True
+    return min(len(a), len(b)) > 3 and \
+        difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= ALIKE
+
+
+def _pairs_free_at_marks(base: list, witness: list, marks: set) -> list:
+    """Pairs (base word, witness word) of the best alignment in order, where the words the witness
+    has over the base cost next to nothing at a mark of the base (`marks`: how many base words
+    precede it) and as a gap anywhere else."""
+    less, n, m = float('-inf'), len(base), len(witness)
+    #: states: 0 a pair, 1 base word alone, 2 witness word alone
+    best = [[[less] * 3 for _ in range(m + 1)] for _ in range(n + 1)]
+    came = [[[0] * 3 for _ in range(m + 1)] for _ in range(n + 1)]
+    best[0][0][0] = 0.0
+    for i in range(n + 1):
+        for k in range(m + 1):
+            if i and k and _alike(base[i - 1], witness[k - 1]):
+                s = max(range(3), key=lambda x: best[i - 1][k - 1][x])
+                best[i][k][0] = best[i - 1][k - 1][s] + (3.0 if base[i - 1] == witness[k - 1] else 2.0)
+                came[i][k][0] = s
+            if i:
+                v = [best[i - 1][k][x] - (0.5 if x == 1 else 1.5) for x in range(3)]
+                s = max(range(3), key=lambda x: v[x])
+                best[i][k][1], came[i][k][1] = v[s], s
+            if k:
+                free = i in marks
+                v = [best[i][k - 1][x] - ((0.0 if free else 0.5) if x == 2 else (0.5 if free else 1.5))
+                     for x in range(3)]
+                s = max(range(3), key=lambda x: v[x])
+                best[i][k][2], came[i][k][2] = v[s], s
+    pairs, i, k = [], n, m
+    s = max(range(3), key=lambda x: best[n][m][x])
+    while i or k:
+        t = came[i][k][s]
+        if s == 0:
+            pairs.append((i - 1, k - 1))
+            i, k = i - 1, k - 1
+        elif s == 1:
+            i -= 1
+        else:
+            k -= 1
+        s = t
+    return pairs[::-1]
+
+
+def _rows_of_pairs(base: list, witness: list, pairs: list, marks: set, jb: int) -> list:
+    """The rows those pairs make: equal words together; a word in another spelling, alone; what
+    neither pairs, one against the other, except after a mark, where the witness's words
+    have a row without base. A base word the witness writes as several keeps them all
+    (`evaṃanatītoti`, «etaṃ anatītoti»)."""
+    rows = []
+
+    def like(a, b):
+        return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+
+    def add(b, w):
+        row = ['', '']
+        row[jb], row[1 - jb] = Text(b) if b else '', Text(w) if w else ''
+        rows.append(row)
+    i0 = k0 = 0
+    equal = [[], []]
+    for i, k in pairs + [(len(base), len(witness))]:
+        gap, extra = base[i0:i], witness[k0:k]
+        if equal[0] and (gap or extra or i == len(base) or base[i] != witness[k] or i0 in marks):
+            add(*equal)
+            equal = [[], []]
+        if extra and i0 in marks:
+            add([], extra)
+            extra = []
+        joined = []
+        if extra and not gap and i < len(base) and base[i] != witness[k] and \
+                like(base[i], ''.join(extra) + witness[k]) > like(base[i], witness[k]):
+            joined, extra = extra, []
+        if extra and i in marks and gap:
+            add(gap, [])
+            add([], extra)
+        elif gap and extra and len(gap) > len(extra):
+            # fewer words than the base: against the most alike, and silence on either side
+            n = len(extra)
+            x = max(range(len(gap) - n + 1),
+                    key=lambda y: sum(like(b, w) for b, w in zip(gap[y:y + n], extra)))
+            for part, words in ((gap[:x], []), (gap[x:x + n], extra), (gap[x + n:], [])):
+                if part:
+                    add(part, words)
+        elif gap or extra:
+            add(gap, extra)
+        if i < len(base):
+            if base[i] == witness[k]:
+                equal[0].append(base[i])
+                equal[1].append(witness[k])
+            else:
+                add([base[i]], joined + [witness[k]])
+        i0, k0 = i + 1, k + 1
+    return rows
+
+
+def _repeated_after_mark(rows: list, jb: int, witnesses: list, shift: int, marks: set,
+                         report: dict) -> None:
+    """Aligns again the rows between an earlier copy of the phrase and a silence at a mark of
+    the base (`REPEATED_AFTER_MARK`). Kept only if more base words find their own, and all the
+    silent ones up to the mark do (Vin I.13, Sᵉ: a silence set by hand, which stays)."""
+    if len(witnesses) != 2 or not marks:
+        return
+    j, e = 1 - jb, len(rows) - 1
+    while e >= 0:                               # backwards: new rows do not move those before
+        if not rows[e][jb] or rows[e][j]:
+            e -= 1
+            continue
+        a = e
+        while a and rows[a - 1][jb] and not rows[a - 1][j]:
+            a -= 1
+        found = _repeated_from(rows, jb, j, a, e, shift, marks)
+        if found is not None:
+            start, n = found
+            first = sum(len(r[jb].split()) for r in rows[start:a])
+            base = [w for r in rows[start:e + 1] for w in r[jb].split()]
+            witness = [w for r in rows[start:e + 1] for w in r[j].split()]
+            ahead = shift + sum(len(r[jb].split()) for r in rows[:start])
+            here = {m - ahead for m in marks if 0 < m - ahead <= len(base)}
+            if max(len(base), len(witness)) <= REPEATED_ZONE:
+                pairs = _pairs_free_at_marks(base, witness, here)
+                had = sum(len(_pairs_free_at_marks(r[jb].split(), r[j].split(), set()))
+                          for r in rows[start:e + 1] if r[jb] and r[j])
+                if len(pairs) > had and set(range(first, first + n)) <= {i for i, _k in pairs}:
+                    rows[start:e + 1] = _rows_of_pairs(base, witness, pairs, here, jb)
+                    report['frase repetida tras la marca, alineada de nuevo'] = \
+                        report.get('frase repetida tras la marca, alineada de nuevo', 0) + 1
+                    a = start
+        e = a - 1
+
+
+def _repeated_from(rows: list, jb: int, j: int, a: int, e: int, shift: int, marks: set):
+    """First row to align again for the silence of rows `a`–`e`, and how many of its words come
+    before the mark; None if the witness does not
+    print, before it, the same context followed by the silent words up to the mark."""
+    before = shift + sum(len(r[jb].split()) for r in rows[:a])
+    silent = [w for r in rows[a:e + 1] for w in r[jb].split()]
+    n = min((m - before for m in marks if 0 < m - before <= len(silent)), default=0)
+    if not n:
+        return None
+    words, row_of = [], []
+    for x in range(a - 1, -1, -1):              # the witness's words, last first
+        ws = rows[x][j].split()
+        words += ws[::-1]
+        row_of += [x] * len(ws)
+        if len(words) > REPEATED_ZONE:
+            break
+    context = words[:REPEATED_CONTEXT]
+    if len(context) < REPEATED_CONTEXT:
+        return None
+    ahead = silent[:n][::-1]
+    for q in range(1, len(words) - n - REPEATED_CONTEXT + 1):
+        if all(_alike(x, y) for x, y in zip(words[q:q + n], ahead)) and \
+                all(_alike(x, y) for x, y in zip(words[q + n:], context)):
+            k = q + n                           # as far back as both copies go on alike
+            while k < len(words) and _alike(words[k], words[k - q - n]):
+                k += 1
+            x, seen = row_of[k - 1], 0
+            while x and seen < REPEATED_ZONE // 4:      # and on to the last sure agreement
+                r = rows[x - 1]
+                if r[jb] and r[j] == r[jb] and len(r[jb].split()) >= EDGE_ANCHOR:
+                    break
+                seen += len(r[jb].split())
+                x -= 1
+            return x, n
+    return None
+
+
+def _open_at_mark(rows: list, jb: int, witnesses: list, shift: int, marks: set) -> list:
+    """A cell with the marked word in the witness's spelling and the passage after it is parted at
+    the mark (`REPEATED_AFTER_MARK`): MN 10, Cᵉ «nahārusambandhaṃ so imameva kāyaṃ…» on
+    «nhārusambandhaṃ…pe…». `_additions` then judges the passage as any other. Returns the pairs of
+    rows, for `_close_at_mark`."""
+    opened = []
+    if len(witnesses) != 2 or not marks:
+        return opened
+    j, x, position = 1 - jb, 0, shift
+    while x < len(rows):
+        base, words = rows[x][jb].split(), rows[x][j].split()
+        position += len(base)
+        n = len(base)
+        if n and position in marks and len(words) >= n + 2 \
+                and all(_alike(b, w) for b, w in zip(base, words)):
+            rest = ['', '']
+            rest[j] = Text(words[n:])
+            rows[x][j] = Text(words[:n])
+            rows.insert(x + 1, rest)
+            opened.append((rows[x], rest))
+            x += 1
+        x += 1
+    return opened
+
+
+def _close_at_mark(rows: list, jb: int, opened: list, report: dict) -> set:
+    """What `_additions` did not say `in full` goes back to its cell, as it was: no text is lost.
+    Returns those rows: a reading too long for its lemma keeps there the marked word."""
+    j, closed = 1 - jb, set()
+    for row, rest in opened:
+        if rest[j]:
+            row[j], rest[j] = _tjoin((row[j], rest[j])), ''
+            closed.add(id(row))
+        else:
+            report['pasaje separado de la palabra marcada'] = \
+                report.get('pasaje separado de la palabra marcada', 0) + 1
+    return closed
+
+
+def _marked_word(base: str, reading: str) -> str:
+    """The words of a row closed again that stand for the base's, if they are not the same."""
+    words = reading.split()[:len(base.split())]
+    return Text(words) if ' '.join(words) != ' '.join(base.split()) else ''
+
+
+#: **A passage a few words from the mark, taken to it** (docs/PLAN-peyyalas-ce.md, 2c; 2026-12-23).
+#: Where a passage begins with the words it is followed by, the aligner may pair either copy, and
+#: leaves the passage before or after the words it belongs with: DN 5, VRI «cittaṃ abhinīharati
+#: abhininnāmeti…pe…», Cᵉ those words, 1,119 more and the same words again. The passage moves to the
+#: mark only over words equal in the two editions, copy for copy, so that no pair of words changes
+#: its text; with two marks it could be taken to, it stays where it was and nothing is said.
+MOVED_TO_MARK = True
+
+
+def _words_beside(rows: list, jb: int, j: int, x: int, step: int, count: int) -> tuple:
+    """`count` base words from row `x` on, by `step`, if the witness has the same: (words, last
+    row, words of that row not taken); (None, …) if it does not or its text is not continuous."""
+    words = []
+    while 0 <= x < len(rows) and len(words) < count:
+        base, own = rows[x][jb].split(), rows[x][j].split()
+        if not base or base != own:
+            return None, x, []
+        n = min(len(base), count - len(words))
+        words = words + own[:n] if step > 0 else own[-n:] + words
+        if len(words) == count:
+            return words, x, own[n:] if step > 0 else own[:-n]
+        x += step
+    return None, x, []
+
+
+def _moved_to_mark(rows: list, jb: int, witnesses: list, shift: int, first: bool, last: bool,
+                   marks: set, report: dict) -> None:
+    """Takes each passage without base that is up to `NEAR_MARK` words from a mark to that mark,
+    where the text allows it (`MOVED_TO_MARK`)."""
+    if len(witnesses) != 2 or not marks:
+        return
+    j = 1 - jb
+    start, end = _edge_anchors(rows, jb, j)
+    if start is None:
+        return
+    groups, position, x = [], shift, 0
+    while x < len(rows):
+        if rows[x][jb]:
+            position += len(rows[x][jb].split())
+        elif rows[x][j]:
+            a = x
+            while x + 1 < len(rows) and not rows[x + 1][jb]:
+                x += 1
+            if not (first and a < start) and not (last and x > end) and position not in marks:
+                groups.append((a, x, position))
+        x += 1
+    for a, b, k in reversed(groups):            # backwards: the rows before keep their number
+        passage = [w for x in range(a, b + 1) for w in rows[x][j].split()]
+        places = []
+        for m in sorted(marks):
+            d = abs(m - k)
+            if not 0 < d <= NEAR_MARK:
+                continue
+            step = 1 if m > k else -1
+            beside, x, rest = _words_beside(rows, jb, j, b + 1 if m > k else a - 1, step, d)
+            if beside is None:
+                continue
+            text = passage + beside if m > k else beside + passage
+            if (text[:d] if m > k else text[-d:]) == beside:
+                places.append((m > k, d, text, x, rest))
+        if len(places) != 1:
+            if places:
+                report['pasaje con dos marcas a su alcance'] = \
+                    report.get('pasaje con dos marcas a su alcance', 0) + 1
+            continue
+        after, d, text, x, rest = places[0]
+
+        def row(own, base):
+            r = ['', '']
+            r[j], r[jb] = Text(own), Text(base) if base else ''
+            return r
+        if after:
+            new = [row([w], [w]) for w in text[:d]] + [row(text[d:], None)]
+            new += [row(rest, rest)] if rest else []
+            rows[a:x + 1] = new
+        else:
+            new = [row(rest, rest)] if rest else []
+            new += [row(text[:-d], None)] + [row([w], [w]) for w in text[-d:]]
+            rows[x:b + 1] = new
+        report['pasaje llevado a la marca de al lado'] = \
+            report.get('pasaje llevado a la marca de al lado', 0) + 1
+
+
 def _split_order(rows: list, jb: int, witnesses: list) -> dict:
     """Silences forming half a reordering: `{id(row): {siglum}}`.
 
@@ -8192,11 +8723,25 @@ def _class_b(rows: list, jb: int, witnesses: list, split_order: dict, primero: b
     return out
 
 
+#: **What `_additions` does with a witness's text without base, by edition**
+#: (docs/PLAN-peyyalas-ce.md, S10; 2026-12-23): the counts it adds to the report are of all the
+#: witnesses together, and did not say whose text was left out. `BY_EDITION` keeps the same
+#: counts as `siglum|key`; the totals stay as they were (the headnote reads them). No note changes.
+BY_EDITION = 'texto de más por edición'
+COUNTED_BY_EDITION = (
+    'escrito entero donde la base abrevia', 'in full situado por el contexto',
+    'in full con sitio ambiguo', 'in full donde el testigo también abrevia',
+    'escrito en parte donde la base abrevia', 'texto delante de un in full, sin imprimir', 'en la marca, con otra lectura delante',
+    'añadido junto a la marca de la base', 'añadido junto a un silencio',
+    'añadido que el testigo calla al lado', 'añadido sin palabra delante', 'adiciones')
+
+
 def _additions(rows: list, jb: int, witnesses: list, shift: int,
                primero: bool, postrero: bool, marcas: set, report: dict,
                con_marcas=None, apart: bool = False) -> tuple:
     """Attach witness additions to the preceding base row as `Y X` (N18),
-    returning addition cells: `{(id(row), siglum)}`.
+    returning addition cells: `{(id(row), siglum)}`, those at a mark, and those written
+    in part, with the number of the witness's own marks in each.
 
     Previously discarded baseless CollateX material (`if not base: continue`)
     is classified as in the phase 1 census:
@@ -8228,10 +8773,11 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
     when it does not need it (AN 9.29: each of two marks in a row has its own passage).
     """
     sb = SIGLUM[BASE]
-    añadidas, completas = set(), set()
+    añadidas, completas, partial = set(), set(), {}
     for j, t in enumerate(witnesses):
         if t == sb:
             continue
+        already = {key: report.get(key, 0) for key in COUNTED_BY_EDITION}
         desde, hasta = _edge_anchors(rows, jb, j)
         groups, i = [], 0
         while i < len(rows):
@@ -8261,7 +8807,12 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
             # A different preceding reading leaves its end/passage start ambiguous:
             # count without printing.
             en_marca = k in marcas
-            if en_marca and (p < 0 or rows[p][j] != rows[p][jb]):
+            # …or in the witness's own spelling (`REPEATED_AFTER_MARK`): one word against one
+            spelled = (REPEATED_AFTER_MARK and apart and en_marca and p >= 0
+                       and rows[p][j] != rows[p][jb]
+                       and len(rows[p][j].split()) == len(rows[p][jb].split()) == 1
+                       and _alike(rows[p][jb].split()[0], rows[p][j].split()[0]))
+            if en_marca and not spelled and (p < 0 or rows[p][j] != rows[p][jb]):
                 report['en la marca, con otra lectura delante'] = \
                     report.get('en la marca, con otra lectura delante', 0) + 1
                 continue
@@ -8301,7 +8852,7 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
             # text baseless immediately before it. The witness reading
             # then consists of its continuous preceding text,
             # matched word and following text.
-            sin_partir = False
+            sin_partir = in_part = False
             if en_marca:
                 # **Do not trust which repetition CollateX matched to the marked word**
                 # (Jorge, 2026-10-09, option b). Read CONTINUOUS witness text in the
@@ -8323,6 +8874,12 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
                 base_words = rows[p][jb].split()
                 anchor = (base_words[-2:] if len(base_words) > 1 else
                          (rows[r][jb].split()[-1:] if r >= 0 else []) + base_words)
+                if spelled:
+                    # the word before it too, if it is that word in the witness's spelling (MN 10,
+                    # Cᵉ «nimmaṃsalohitamakkhitaṃ nahārusambandhaṃ»)
+                    first_word = ahead if ahead and anchor[:-1] and _alike(anchor[0], ahead[0]) \
+                        else anchor[:-1]
+                    anchor = first_word + rows[p][j].split()
                 c_anchor = [canonical_sandhi(w) for w in anchor]
                 c_segment = [canonical_sandhi(w) for w in followed]
                 n_a = len(c_anchor)
@@ -8374,17 +8931,24 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
                 # contain preceding context followed by the complete unmarked passage.
                 siguiente = next((rows[x][j].split() for x in range(b + 1, len(rows))
                                   if rows[x][j]), [])
-                if con_marcas is None or not _written_without_mark(
-                        con_marcas(t), c_anchor, text.split()) \
-                        or not _without_mark_at_site(con_marcas(t), previous,
-                                                   text.split(), siguiente):
+                whole = con_marcas is not None and _written_without_mark(
+                    con_marcas(t), c_anchor, text.split()) \
+                    and _without_mark_at_site(con_marcas(t), previous, text.split(), siguiente)
+                if con_marcas is not None and (MARKED_IS_NOT_WHOLE if whole else WRITTEN_IN_PART):
+                    # …or it does further on, and what it writes until then is told (2b)
+                    own = _own_marks(con_marcas(t), previous, text.split())
+                    whole = whole and not own
+                if not whole and WRITTEN_IN_PART and con_marcas is not None:
+                    in_part = bool(own) and own[0] > 0
+                if not whole and not in_part:
                     report['in full donde el testigo también abrevia'] = \
                         report.get('in full donde el testigo también abrevia',
                                     0) + 1
                     continue
                 for x in previas:
                     rows[x][j] = ''
-                rows[p][j] = rows[p][jb]
+                if not spelled:
+                    rows[p][j] = rows[p][jb]
                 # preceding text already distributed: exclude from reading, but
                 # prevent row splitting (not all witnesses share the junction)
                 sin_partir = bool(previas)
@@ -8404,11 +8968,18 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
             añadidas.add((id(rows[p]), t))
             if en_marca:
                 completas.add((id(rows[p]), t))
-                report['escrito entero donde la base abrevia'] = \
-                    report.get('escrito entero donde la base abrevia', 0) + 1
+                key = 'escrito entero donde la base abrevia'
+                if in_part:
+                    partial[id(rows[p]), t] = len(own)
+                    key = 'escrito en parte donde la base abrevia'
+                report[key] = report.get(key, 0) + 1
             else:
                 report['adiciones'] = report.get('adiciones', 0) + 1
-    return añadidas, completas
+        for key, n in already.items():
+            if report.get(key, 0) > n:
+                d = report.setdefault(BY_EDITION, {})
+                d[f'{t}|{key}'] = d.get(f'{t}|{key}', 0) + report[key] - n
+    return añadidas, completas, partial
 
 
 def witness_marks(raw: str, base_txt: str, preparado: str) -> list:
@@ -8881,6 +9452,78 @@ def _addresses(disagree: dict, sheet_words: dict, report: dict) -> dict:
     return out
 
 
+def in_full_text(partial: bool, words) -> str:
+    """What the note says of a passage written out: `in full (1150 words)`, `in full in part (1
+    word)`; without the number where it was not counted (docs/PLAN-peyyalas-ce.md, 3b)."""
+    text = 'in full in part' if partial else 'in full'
+    return text + (f" ({words} word{'' if int(words) == 1 else 's'})" if words else '')
+
+
+#: **The marked word is a reading of its own, and the passage after it another claim** (Jorge,
+#: 2026-12-24; docs/PLAN-peyyalas-ce.md, phase 6). AN 7.49, «patilīyati …pe…»: Eᵉ Sᵉ Kᵉ write
+#: «paṭilīyati paṭikuṭati…». Told whole as `in full`, which is never reliable, the variant
+#: «paṭilīyati» was not reliable either: 80 readings in 38 units of the XML of that day.
+HEAD_WORD_APART = True
+
+
+def _head_word_apart(vs: list, report: dict) -> list:
+    """`vs` with each passage written out after a word that is not the base's in `Variant.unfolded`,
+    and that word as the reading (`HEAD_WORD_APART`). Only another spelling of the marked word:
+    what answers to it in another way (`_nidana_reading`) stays as it is."""
+    out = []
+    for v in vs:
+        base, apart = v.base.split(), {}
+        for t in v.complete or ():
+            words = v.readings[t].split()
+            head = words[:len(base)]
+            if len(words) > len(base) and head != base \
+                    and all(a == b or _alike(a, b) for a, b in zip(base, head)):
+                apart[t] = {'reading': v.readings[t], 'partial': t in v.partial,
+                            'extent': (v.extent or {}).get(t), 'address': (v.address or {}).get(t)}
+        if not apart:
+            out.append(v)
+            continue
+        readings, measure, address = dict(v.readings), dict(v.lectura or {}), dict(v.address or {})
+        for t, x in apart.items():
+            readings[t] = ' '.join(x['reading'].split()[:len(base)])
+            measure[t] = _measure(v.base, readings[t])
+            if t in address:            # the passage's address begins with the word's
+                ref, first = address[t]['start']
+                address[t] = {**address[t], 'end': type(address[t]['start'])(
+                    (ref, first + len(base) - 1))}
+        report['palabra marcada con otra grafía, aparte de su pasaje'] = \
+            report.get('palabra marcada con otra grafía, aparte de su pasaje', 0) + len(apart)
+        out.append(dataclasses.replace(
+            v, readings=readings, lectura=measure, address=address or None, unfolded=apart,
+            complete=tuple(t for t in v.complete if t not in apart),
+            partial=tuple(t for t in v.partial if t not in apart),
+            extent={t: x for t, x in (v.extent or {}).items() if t not in apart} or None))
+    return out
+
+
+def written_out(v) -> dict:
+    """siglum → `(reading, partial, extent)` of every passage a note says is written out where the
+    base abbreviates, the marked word apart or not (`HEAD_WORD_APART`)."""
+    return {**{t: (v.readings[t], t in v.partial, (v.extent or {}).get(t) or {})
+               for t in v.complete or ()},
+            **{t: (x['reading'], x['partial'], x['extent'] or {})
+               for t, x in (v.unfolded or {}).items()}}
+
+
+def _extent(base: str, reading, marks: int) -> dict:
+    """How much of its own a witness writes at the base's mark (`Variant.extent`): `reading` is
+    the marked word, as many words as `base`, and the passage."""
+    passage = reading.split()[len(base.split()):]
+    out = {'words': len(passage)}
+    for key, origins in (('from', origin_of(passage[0])[:1]), ('to', origin_of(passage[-1])[-1:])) \
+            if passage else ():
+        if origins:
+            out[key] = origins[0][0]
+    if marks:
+        out['marks'] = marks
+    return out
+
+
 def _sheet_span(sheet_words, start: tuple, end: tuple):
     """The sheet words from `start` to `end` (1-based ordinals, inclusive),
     across sheets when the reading crosses a page or segment; `None` if
@@ -8980,11 +9623,20 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
         _free_moved_words(rows, jb, witnesses, report)
         if postrero:
             _free_edge(rows, jb, witnesses)
+    opened, closed = [], set()
+    if free and REPEATED_AFTER_MARK:
+        _repeated_after_mark(rows, jb, witnesses, shift, marcas or set(), report)
+    if free and MOVED_TO_MARK:
+        _moved_to_mark(rows, jb, witnesses, shift, primero, postrero, marcas or set(), report)
+    if free and REPEATED_AFTER_MARK:
+        opened = _open_at_mark(rows, jb, witnesses, shift, marcas or set())
     split_order = _split_order(rows, jb, witnesses) if SPLIT_ORDER else {}
     class_b = _class_b(rows, jb, witnesses, split_order, primero, postrero, report)
-    añadidas, completas = _additions(rows, jb, witnesses, shift,
-                                     primero, postrero, marcas or set(), report,
-                                     con_marcas, apart=free)
+    añadidas, completas, partial = _additions(rows, jb, witnesses, shift,
+                                              primero, postrero, marcas or set(), report,
+                                              con_marcas, apart=free)
+    if opened:
+        closed = _close_at_mark(rows, jb, opened, report)
 
     # **Row after which each witness places its mark** (2026-10-10). Word `m-1`
     # immediately precedes it; that word's row locates the mark in base text.
@@ -9362,6 +10014,8 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
                             base, v, position, t, report,
                             sum(len(str(dict(zip(witnesses, r_)).get(t, '')).split()) for r_ in rows[:i]))):
                     no_match[t] = v
+                    if id(row) in closed and (word := _marked_word(base, v)):
+                        cuadran[t] = word
                 else:
                     cuadran[t] = v
             if no_match:
@@ -9383,6 +10037,8 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
                         report.get('pts: lecturas sobre palabras desarrolladas de Feer (abbr.)', 0) + len(dev)
             reading = {t: _measure(str(base), str(v)) for t, v in disagree.items()}
             address = _addresses(disagree, sheet_words, report)
+            extent = {t: _extent(base, v, partial.get((id(row), t), 0))
+                      for t, v in disagree.items() if v and (id(row), t) in completas}
             disagree = {t: str(v) for t, v in disagree.items()}
             out.append(Variant(position, str(base), disagree, reading, tuple(abbreviate),
                                 mark=tuple(t for t in con_marca if t in disagree),
@@ -9390,7 +10046,9 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
                                         if t in aqui} or None,
                                 address=address or None,
                                 complete=tuple(t for t in disagree
-                                               if (id(row), t) in completas)))
+                                               if (id(row), t) in completas),
+                                partial=tuple(t for t in disagree if (id(row), t) in partial),
+                                extent=extent or None))
             if abbreviate:
                 report['abreviaciones no llamadas om.'] = \
                     report.get('abreviaciones no llamadas om.', 0) + len(abbreviate)
@@ -9453,6 +10111,8 @@ def _without_pts_in_prose(units: list, i: int, txt: dict, vs: list, report: dict
                                     abbreviate=tuple(s for s in v.abbreviate if s != sig),
                                     always=tuple(s for s in v.always if s != sig),
                                     complete=tuple(s for s in v.complete if s != sig),
+                                    partial=tuple(s for s in v.partial if s != sig),
+                                    extent=sin(v.extent) or None,
                                     mark=tuple(s for s in v.mark if s != sig))
         out.append(v)
     if removed:

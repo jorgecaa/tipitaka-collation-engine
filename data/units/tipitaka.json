@@ -196465,9 +196465,9 @@
    "lines": "4630-4761"
   },
   "bjt": {
-   "id": "an 4. 2. 5. 1.",
+   "id": "an 4. 2. 5. 10.",
    "file": "an-4-2",
-   "page": 174
+   "page": 190
   },
   "sc": {
    "id": "an4.100",
@@ -196493,7 +196493,8 @@
   ],
   "flags": [
    "name-differs",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -209441,9 +209442,9 @@
    "lines": "287-328"
   },
   "bjt": {
-   "id": "an 5. 1. 1. 1.",
+   "id": "an 5. 1. 1. 10.",
    "file": "an-5",
-   "page": 2
+   "page": 14
   },
   "sc": {
    "id": "an5.10",
@@ -209469,7 +209470,8 @@
   ],
   "flags": [
    "name-differs",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -267109,9 +267111,9 @@
    "lines": "7631-7631"
   },
   "bjt": {
-   "id": "an 10. 3. 5. 10.",
+   "id": "an 10. 4. 3. 2.",
    "file": "an-10-4",
-   "page": 508
+   "page": 500
   },
   "sc": {
    "id": "an10.179",
@@ -267132,7 +267134,8 @@
    "ke:ausente",
    "bjt:índice",
    "se:solape",
-   "quarantine"
+   "quarantine",
+   "bjt:corregida"
   ]
  },
  {
@@ -267232,9 +267235,9 @@
    "ref": "A v 275"
   },
   "bjt": {
-   "id": "an 10. 4. 1. 2-12.",
+   "id": "an 10. 4. 3. 4.",
    "file": "an-10-4",
-   "page": 508
+   "page": 502
   },
   "sc": {
    "id": "an10.181",
@@ -267252,7 +267255,8 @@
   "flags": [
    "ke:ausente",
    "bjt:índice",
-   "quarantine"
+   "quarantine",
+   "bjt:corregida"
   ]
  },
  {
@@ -267287,9 +267291,9 @@
    "ref": "A v 275,5"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 1.",
+   "id": "an 10. 4. 3. 5.",
    "file": "an-10-4",
-   "page": 510
+   "page": 502
   },
   "sc": {
    "id": "an10.182",
@@ -267307,7 +267311,8 @@
   "flags": [
    "ke:ausente",
    "bjt:índice",
-   "quarantine"
+   "quarantine",
+   "bjt:corregida"
   ]
  },
  {
@@ -267342,9 +267347,9 @@
    "ref": "A v 275,7"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 2.",
+   "id": "an 10. 4. 3. 6.",
    "file": "an-10-4",
-   "page": 510
+   "page": 504
   },
   "sc": {
    "id": "an10.183",
@@ -267362,7 +267367,8 @@
   "flags": [
    "ke:ausente",
    "bjt:índice",
-   "quarantine"
+   "quarantine",
+   "bjt:corregida"
   ]
  },
  {
@@ -267407,9 +267413,9 @@
    "lines": "2666-2678"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 3.",
+   "id": "an 10. 4. 3. 7.",
    "file": "an-10-4",
-   "page": 510
+   "page": 504
   },
   "sc": {
    "id": "an10.184",
@@ -267429,7 +267435,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "bjt:índice"
+   "bjt:índice",
+   "bjt:corregida"
   ]
  },
  {
@@ -267474,9 +267481,9 @@
    "lines": "2679-2685"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 4.",
+   "id": "an 10. 4. 3. 8.",
    "file": "an-10-4",
-   "page": 512
+   "page": 504
   },
   "sc": {
    "id": "an10.185",
@@ -267496,7 +267503,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "bjt:índice"
+   "bjt:índice",
+   "bjt:corregida"
   ]
  },
  {
@@ -267541,9 +267549,9 @@
    "lines": "2686-2698"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 5.",
+   "id": "an 10. 4. 3. 9.",
    "file": "an-10-4",
-   "page": 512
+   "page": 506
   },
   "sc": {
    "id": "an10.186",
@@ -267563,7 +267571,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "bjt:índice"
+   "bjt:índice",
+   "bjt:corregida"
   ]
  },
  {
@@ -267608,9 +267617,9 @@
    "lines": "2699-2712"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 6.",
+   "id": "an 10. 4. 3. 10.",
    "file": "an-10-4",
-   "page": 512
+   "page": 506
   },
   "sc": {
    "id": "an10.187",
@@ -267631,7 +267640,8 @@
    "name-differs",
    "se:relocalizada",
    "ke:parcial",
-   "bjt:índice"
+   "bjt:índice",
+   "bjt:corregida"
   ]
  },
  {
@@ -267676,9 +267686,9 @@
    "lines": "2713-2727"
   },
   "bjt": {
-   "id": "an 10. 4. 2. 7.",
+   "id": "an 10. 4. 3. 11.",
    "file": "an-10-4",
-   "page": 514
+   "page": 506
   },
   "sc": {
    "id": "an10.188",
@@ -267698,7 +267708,8 @@
   "flags": [
    "name-differs",
    "bjt:índice",
-   "enlace:corregido"
+   "enlace:corregido",
+   "bjt:corregida"
   ]
  },
  {
@@ -268015,9 +268026,9 @@
    "lines": "2766-2773"
   },
   "bjt": {
-   "id": "an 10. 4. 3. 1.",
+   "id": "an 10. 4. 4. 5.",
    "file": "an-10-4",
-   "page": 500
+   "page": 510
   },
   "sc": {
    "id": "an10.193",
@@ -268037,7 +268048,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -268082,9 +268094,9 @@
    "lines": "2774-2791"
   },
   "bjt": {
-   "id": "an 10. 4. 3. 2.",
+   "id": "an 10. 4. 4. 6.",
    "file": "an-10-4",
-   "page": 500
+   "page": 510
   },
   "sc": {
    "id": "an10.194",
@@ -268104,7 +268116,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -268149,9 +268162,9 @@
    "lines": "2792-2798"
   },
   "bjt": {
-   "id": "an 10. 4. 3. 3.",
+   "id": "an 10. 4. 4. 7.",
    "file": "an-10-4",
-   "page": 502
+   "page": 512
   },
   "sc": {
    "id": "an10.195",
@@ -268171,7 +268184,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -268216,9 +268230,9 @@
    "lines": "2799-2810"
   },
   "bjt": {
-   "id": "an 10. 4. 3. 4.",
+   "id": "an 10. 4. 4. 8.",
    "file": "an-10-4",
-   "page": 502
+   "page": 512
   },
   "sc": {
    "id": "an10.196",
@@ -268238,7 +268252,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -268283,9 +268298,9 @@
    "lines": "2811-2822"
   },
   "bjt": {
-   "id": "an 10. 4. 3. 5.",
+   "id": "an 10. 4. 4. 9.",
    "file": "an-10-4",
-   "page": 502
+   "page": 512
   },
   "sc": {
    "id": "an10.197",
@@ -268305,7 +268320,8 @@
   "flags": [
    "name-differs",
    "se:relocalizada",
-   "ke:parcial"
+   "ke:parcial",
+   "bjt:corregida"
   ]
  },
  {
@@ -268350,9 +268366,9 @@
    "lines": "2823-2835"
   },
   "bjt": {
-   "id": "an 10. 4. 3. 6.",
+   "id": "an 10. 4. 4. 10.",
    "file": "an-10-4",
-   "page": 504
+   "page": 514
   },
   "sc": {
    "id": "an10.198",
@@ -268381,7 +268397,8 @@
    "se:relocalizada",
    "ke:parcial",
    "se:solape",
-   "quarantine"
+   "quarantine",
+   "bjt:corregida"
   ]
  },
  {

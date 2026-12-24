@@ -374,7 +374,7 @@ def _not_harmonized(group: list, cross: set) -> str:
     for _, _, v in group:
         if id(v) in cross:
             return 'el lema empieza antes del bloque'
-        if v.mark or v.complete:
+        if v.mark or v.complete or v.unfolded:
             return 'una es `inserts …pe…` o `in full`'
         if v.always:
             return 'una dice `throughout`'
@@ -460,7 +460,7 @@ def _merge(group: list, tokens: list):
         quiet=quiet or None,
         position=end + 1, base=' '.join(base), readings=readings,
         lectura=None, abbreviate=tuple(abbreviate), always=(), reach=(),
-        run=False, citations=None, complete=(), mark=(), page=page or None,
+        run=False, citations=None, complete=(), partial=(), extent=None, unfolded=None, mark=(), page=page or None,
         filled=filled or None)
 
 
@@ -1710,7 +1710,8 @@ def _note(v, clave: str = None, n: int = None, first: bool = False) -> str:
         insert = bool(l) and l.startswith(lemma + ' ') and not is_vl(s)
         # …and the one that writes in full what the base abbreviates (N16, phase 4) is said
         # `in full`, without copying the passage, like the model.
-        whole = s in (v.complete or ())
+        whole = s in (v.complete or ()) and co.in_full_text(
+            s in (v.partial or ()), ((v.extent or {}).get(s) or {}).get('words'))
         by_reading.setdefault((l, '' if l else v.silent(s), todas,
                                todas and EXCEPT_IN_NOTE and excepto.get(sigla(s), False),
                                insert, whole),
@@ -1749,7 +1750,7 @@ def _note(v, clave: str = None, n: int = None, first: bool = False) -> str:
         # like the model. The verb of the silence goes in italics, because it is the
         # editorial, and agrees with how many witnesses sign it (N6).
         if whole:
-            parts.append(f'{mark} \\emph{{in full}}{reach}')
+            parts.append(f'{mark} \\emph{{{whole}}}{reach}')
         elif insert:
             # **An addition** (N18, N7; PLAN-collate-norma.md, phase 3): the
             # witness reads the base's word and something more, and `collate`
@@ -2310,6 +2311,8 @@ def _record_of(v, unit_id, n, anchor: str, repeat: bool, posicion: int = None,
         'testigos': {s: ({'lectura': _claimed(v, s, l)} if l
                          else {'silencio': v.silent(s)})
                         | ({'completa': True} if s in (v.complete or ()) else {})
+                        | ({'parcial': True} if s in (v.partial or ()) else {})
+                        | ({'extension': dict(v.extent[s])} if s in (v.extent or {}) else {})
                         | ({'relleno': list(v.filled[s])} if s in (getattr(v, 'filled', None) or {}) else {})
                      for s, l in v.readings.items()},
         # **Where each `v.l.` clause says it from**, so that the reviewer can go
@@ -2323,6 +2326,14 @@ def _record_of(v, unit_id, n, anchor: str, repeat: bool, posicion: int = None,
         # Word address of each reading in its witness (`collate._addresses`):
         # `{'Ce': {'start': ('mn-1:136', 4), 'end': ('mn-1:136', 5), 'check': 'literal'}}`.
         'direcciones': {k: c for k, c in (v.address or {}).items() if k in v.readings},
+        # The passage written out after a marked word that is itself another reading
+        # (`Variant.unfolded`), in the terms of `testigos`: the card adds it, never reliable.
+        'desplegados': {s: {'lectura': ' '.join(x['reading'].split()
+                                                [:len(v.base.split()) + START_IN_FULL]),
+                            'completa': True} | ({'parcial': True} if x['partial'] else {})
+                        | ({'extension': dict(x['extent'])} if x['extent'] else {})
+                        | ({'direccion': x['address']} if x['address'] else {})
+                        for s, x in (v.unfolded or {}).items()},
         # Witnesses that read the lemma as the base (`Variant.concord`;
         # PLAN-concordancia-con-la-base.md): collation's claim, not yet verified.
         'concuerda': [s for s in (v.concord or ()) if s not in v.readings],

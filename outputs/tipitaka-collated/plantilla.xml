@@ -111,6 +111,10 @@
   <!-- 2f · in full: la base abrevia con su marca y el testigo lo escribe entero -->
   <note type="collation" n="12" Be="1.77" Ce="1.140">Cᵉ in full</note>
 
+  <!-- 2f' · en parte: escribe entero desde la marca de la base y abrevia más
+       adelante, con una marca suya. Entre paréntesis, cuántas palabras escribe -->
+  <note type="collation" n="13" Be="1.78" Ce="1.140">Cᵉ in full in part (32 words)</note>
+
   <!-- 2h · `unknown`: de cada edición que la nota no cita ni da como lectura de la
        base, por qué no dice nada de ella. Aquí: la tailandesa omite esa palabra y
        la omisión se apartó; de la Mahāsaṅgīti no se leyó texto hasta ese sitio.
@@ -302,7 +306,7 @@
     siglas  delante de la lectura y en orden alfabético; `Xᵉ ᵛ·ˡ·` = lo que el
             aparato de esa edición (Ee, Ce) declara de testigos que no se cotejan
     lectura la palabra ENTERA (no es para el papel); `omits` / `inserts X` / `inserts …pe…`
-            / `in full` / `throughout` (la lectura vale para todas las apariciones
+            / `in full (N words)` / `in full in part (N words)` / `throughout` (la lectura vale para todas las apariciones
             del tramo en la unidad; las que leen otra cosa llevan su nota)
     freq    en cada <rdg> con `reading` de Cᵉ, Eᵉ, Kᵉ, Sᵉ y Mᵉ (`Ms`): cuántas veces
             está esa lectura en todo el corpus de esa edición (nuestra copia), para
@@ -366,6 +370,15 @@
       reading    la lectura ENTERA, en la notación del cotejo
       silence    en vez de `reading`, cuando la edición no trae texto ahí:
                  `omits` u `abbreviates`
+      full       la edición escribe el pasaje que la base abrevia con su marca:
+                 `true`, entero; `partial`, solo hasta una marca suya, que
+                 está dentro del pasaje o a su final (2026-12-23). `reading`
+                 trae solo el comienzo: la palabra marcada y tres más
+      full-words cuántas palabras escribe ahí, sin contar la marcada
+      full-from full-to  la página donde empieza el pasaje y la página donde
+                 acaba, escritas como en `at` y sin número de palabra
+                 (`dn-1-3:282`, `9:176`, `Kh 15:28`, `DN II 328`). Falta la
+                 que el cotejo no conoce
       at         dónde está la lectura en la copia digital de esa edición:
                  archivo o página, `#` y el número de palabra (`mn-1:2#62-63`,
                  `12:1#38`, `Kh 20:1#30`, `ds1.1:10.0#2..ds1.1:10.1#1`)
