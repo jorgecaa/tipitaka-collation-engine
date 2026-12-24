@@ -1,0 +1,210 @@
+{
+ "part": "abierto",
+ "editions": {
+  "Se": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4380,
+   "told": 4337,
+   "told, %": 99.02,
+   "told elsewhere": 37,
+   "notes": 5035,
+   "notes by verdict": {
+    "abreviatura": 1,
+    "cierta": 4980,
+    "equivalente": 43,
+    "inventada": 7,
+    "otra lectura": 4
+   },
+   "false notes, %": 0.24,
+   "changes": {
+    "grafia": {
+     "callada": 2,
+     "dicha": 963
+    },
+    "termino": {
+     "dicha": 964
+    },
+    "omision": {
+     "dicha": 643,
+     "en otro sitio": 1
+    },
+    "omision_larga": {
+     "dicha": 156,
+     "en parte": 1,
+     "mal dicha": 1
+    },
+    "adicion": {
+     "dicha": 802,
+     "mal dicha": 1
+    },
+    "movida": {
+     "dicha": 562
+    },
+    "trasladada": {
+     "callada": 1,
+     "dicha": 247,
+     "en otro sitio": 36
+    },
+    "pe": {
+     "mal dicha": 1,
+     "respetada": 643
+    },
+    "cortada": {}
+   }
+  },
+  "Ke": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4399,
+   "told": 4354,
+   "told, %": 98.98,
+   "told elsewhere": 43,
+   "notes": 5044,
+   "notes by verdict": {
+    "cierta": 4998,
+    "equivalente": 45,
+    "inventada": 1
+   },
+   "false notes, %": 0.02,
+   "changes": {
+    "grafia": {
+     "dicha": 965
+    },
+    "termino": {
+     "dicha": 964,
+     "en otro sitio": 1
+    },
+    "omision": {
+     "callada": 1,
+     "dicha": 643
+    },
+    "omision_larga": {
+     "dicha": 158
+    },
+    "adicion": {
+     "callada": 1,
+     "dicha": 801,
+     "en otro sitio": 1
+    },
+    "movida": {
+     "dicha": 580
+    },
+    "trasladada": {
+     "dicha": 243,
+     "en otro sitio": 41
+    },
+    "pe": {
+     "respetada": 644
+    },
+    "cortada": {}
+   }
+  },
+  "Ce": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4393,
+   "told": 4330,
+   "told, %": 98.57,
+   "told elsewhere": 61,
+   "notes": 5665,
+   "notes by verdict": {
+    "abreviatura": 1,
+    "cierta": 5596,
+    "equivalente": 65,
+    "inventada": 2,
+    "otra lectura": 1
+   },
+   "false notes, %": 0.07,
+   "changes": {
+    "grafia": {
+     "dicha": 965
+    },
+    "termino": {
+     "dicha": 965
+    },
+    "omision": {
+     "dicha": 644
+    },
+    "omision_larga": {
+     "dicha": 157,
+     "en parte": 1
+    },
+    "adicion": {
+     "dicha": 800,
+     "en otro sitio": 3
+    },
+    "movida": {
+     "dicha": 569,
+     "mal dicha": 1
+    },
+    "trasladada": {
+     "dicha": 230,
+     "en otro sitio": 58
+    },
+    "pe": {
+     "mal dicha": 1,
+     "respetada": 643
+    },
+    "cortada": {
+     "respetada": 622
+    }
+   }
+  },
+  "Ms": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4402,
+   "told": 4354,
+   "told, %": 98.91,
+   "told elsewhere": 41,
+   "notes": 5051,
+   "notes by verdict": {
+    "abreviatura": 3,
+    "cierta": 4999,
+    "equivalente": 45,
+    "inventada": 2,
+    "otra lectura": 2
+   },
+   "false notes, %": 0.14,
+   "changes": {
+    "grafia": {
+     "callada": 3,
+     "dicha": 962
+    },
+    "termino": {
+     "dicha": 961,
+     "mal dicha": 1
+    },
+    "omision": {
+     "dicha": 643,
+     "en otro sitio": 1
+    },
+    "omision_larga": {
+     "dicha": 156,
+     "en otro sitio": 1,
+     "en parte": 1
+    },
+    "adicion": {
+     "dicha": 797,
+     "en otro sitio": 5,
+     "mal dicha": 1
+    },
+    "movida": {
+     "dicha": 578
+    },
+    "trasladada": {
+     "dicha": 257,
+     "en otro sitio": 34,
+     "en parte": 1
+    },
+    "pe": {
+     "mal dicha": 2,
+     "respetada": 642
+    },
+    "cortada": {}
+   }
+  }
+ },
+ "rows sha256": "64bdf07c4d8391796ca7510135c834eb299a642b5a69f1ef3617e88b07722b2f"
+}

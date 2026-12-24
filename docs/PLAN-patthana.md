@@ -1,6 +1,7 @@
 # Plan: un algoritmo de colación propio para el Paṭṭhāna
 
-Estado: propuesto el 2026-12-24. **Fases 0, 1 y 2 hechas ese día; el alineador no está escrito.**
+Estado: propuesto el 2026-12-24. **Fases 0 a 3 hechas ese día; falta la PTS (fase 4). El motor no usa aún
+nada de esto y el XML publicado no ha cambiado.**
 Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. La lista de secciones dudosas
 está revisada, por encargo de Jorge, y los cortes entre secciones corregidos (fase 1, «Revisión de los cortes»).
 
@@ -182,6 +183,7 @@ Dónde está cada cosa en el código:
 | Palabras con ° | `alignment/collate.py`: `TRUNCATED_OUT`, `TRUNCATED_TOKEN`. `sources/gretil.py` recupera el signo como `º`; `pali_norm.normalize` lo pasa a `°` |
 | Páginas de la PTS | `sources/gretil.py`: `paginas('Tikap I' … 'Dukap')`; `alignment/collate.py`: `_patth_page` (marcas impresas en Sᵉ); `editorial/pts/tikap-paginas-sin-texto.csv` |
 | Hitos, emparejamiento y casillas | `alignment/patthana_milestones.py`: `milestones`, `pair`, `cells` |
+| Alineador y notas | `alignment/patthana_align.py`: `collate` (una sección, una edición), `of_edition` (una unidad), `variantes` (todas las ediciones, en el formato del motor) |
 | Unidades | `data/units/tipitaka.json`: 32 filas `Paṭṭh`, 26 con texto de la VRI |
 | Pruebas que hoy exigen que Eᵉ no entre | `tests/test_engine.py` |
 
@@ -389,11 +391,11 @@ una fórmula gemela sin pareja. Solo los puntos fijos cortan casillas. Una duda 
 |---|---|---|---|---|---|
 | Sᵉ | 26.897 | 2 | 0 de 562 | 0 | 31 de 151.736 |
 | Kᵉ | 27.092 | 0 | 0 de 580 | 0 | 1 de 151.864 |
-| Cᵉ | 27.179 | 2 | 0 de 570 | 0 | 19 de 151.347 |
+| Cᵉ | 27.175 | 1 | 0 de 570 | 0 | 18 de 151.347 |
 | Mᵉ | 26.940 | 2 | 0 de 578 | 0 | 26 de 151.877 |
 | Eᵉ | 25.868 | 0 | 0 de 564 | 0 | 1 de 150.748 |
 
-- Los 6 mal puestos están junto a un `…pe…` o una omisión fabricados.
+- Los 5 mal puestos están junto a un `…pe…` o una omisión fabricados.
 - Las reglas se ajustaron con este mismo banco. El cero no es una medida independiente: esa la dará la parte
   reservada en la fase 5, que no se ha abierto.
 - El banco da unidades enteras, sin secciones ni números. No fabrica las preguntas sin «dhammo… dhammassa» de Cᵉ.
@@ -404,11 +406,11 @@ puntos fijos entre todos los hitos, preguntas incluidas:
 | Unidad | Sᵉ fase 0 → ahora | Mᵉ | Cᵉ fase 0 → ahora | Puntos fijos Sᵉ | Mᵉ | Cᵉ |
 |---|---|---|---|---|---|---|
 | I.3 | 97 → 97,6 % | 100 % | 94 → 97,1 % | 93 % | 97 % | 92 % |
-| II.1 | 96 → 96,4 % | 100 % | 39 → 94,2 % | 85 % | 94 % | 69 % |
-| III.1 | 99 → 99,3 % | 100 % | 15 → 86,6 % | 87 % | 92 % | 55 % |
-| IV.1 | 99 → 99,4 % | 100 % | 7 → 80,9 % | 89 % | 93 % | 53 % |
-| V.1 | 98 → 98,5 % | 100 % | 91 → 96,1 % | 84 % | 92 % | 78 % |
-| V.2 | 94 → 96,4 % | 100 % | 93 → 95,7 % | 84 % | 89 % | 77 % |
+| II.1 | 96 → 96,4 % | 100 % | 39 → 96,2 % | 85 % | 94 % | 71 % |
+| III.1 | 99 → 99,3 % | 100 % | 15 → 91,9 % | 87 % | 92 % | 59 % |
+| IV.1 | 99 → 99,4 % | 100 % | 7 → 94,3 % | 89 % | 93 % | 60 % |
+| V.1 | 98 → 98,5 % | 100 % | 91 → 97,3 % | 84 % | 92 % | 79 % |
+| V.2 | 94 → 96,4 % | 100 % | 93 → 96,2 % | 84 % | 89 % | 77 % |
 
 La fase 0 exigía además el mismo número en la cuenta; ahora un número distinto es una lectura y no impide
 emparejar. IV.1 creció en la fase 1 con el tramo de `abh03m10`. Kᵉ da en I.3 97,5 % y 93 % de puntos fijos. Cuántos
@@ -420,14 +422,16 @@ puntos fijos son correctos en las ediciones reales: no medido.
 |---|---|---|---|---|---|
 | Sᵉ | 67.249 | 28.298 | 89 % | 302 | 7 % |
 | Mᵉ | 71.792 | 29.072 | 89 % | 512 | 5 % |
-| Cᵉ | 55.997 | 24.578 | 87 % | 566 | 25 % |
+| Cᵉ | 57.487 | 25.317 | 87 % | 566 | 22 % |
 | Kᵉ (I.2 y I.3) | 18.433 | 4.956 | 95 % | 227 | 8 % |
 | Eᵉ | 2.639 | 2.240 | 49 % | 5.338 | 77 % |
 
 - La hipótesis del ahorro se confirma en parte: sobran el 56–60 % de las alineaciones en Sᵉ, Mᵉ y Cᵉ, el 73 % en
   Kᵉ y solo el 15 % en Eᵉ. Es ahorro en número de casillas; en tiempo no está medido.
-- Las doce mayores de Mᵉ, y diez de las de Sᵉ, están en V.3 y VI, donde enumeran muchas matrices sin fórmula que casar. Las cuatro mayores
+- Las doce mayores de Mᵉ, y diez de las de Sᵉ, están en V.3 y VI, donde enumeran muchas matrices sin fórmula que casar. Las tres mayores
   de Cᵉ, en II.1 y IV.1.
+- Las cifras de Cᵉ son las de la fase 3: entonces se reconoció como cortada la condición sola con su signo
+  («atthi,» por «atthipaccayena paccayo»), que Cᵉ usa sobre todo en IV.1.
 
 **La PTS** casa el 36,0 % de aquellos hitos en I.3 y el 51,7 % en III.1 (en la fase 0, 301 de 2.988 y 866 de 3.310),
 pero solo el 6 % y el 13 % de todos llegan a punto fijo. Resume secciones enteras, y sus casillas quedan grandes.
@@ -443,6 +447,95 @@ Propuesta para la fase 4, sin probar: acotarlas además por página o por el nú
 
 **Hecho cuando:** en el banco encuentra al menos lo mismo que el motor actual y no inventa más, en cada edición
 por separado; toda nota fiable que se pierda tiene una causa escrita.
+
+#### Resultado (2026-12-24)
+
+Las dos condiciones se cumplen. El código está en `alignment/patthana_align.py`; el motor no lo usa aún. Las cifras las
+rehace `research/precision/measure_patthana_align.py`, y dos ejecuciones dan los mismos archivos:
+
+| Qué | Dónde |
+|---|---|
+| El alineador en el banco abierto | `--banco` (31 s) → `patthana_banco_nuevo.json` y `patthana_banco_nuevo.tsv.gz` |
+| Comparación con el XML publicado | `--ediciones` (57 s) → `patthana_alineador.json` |
+| Cada nota fiable de hoy que no se conserva, con su causa | el mismo → `patthana_perdidas.tsv.gz` |
+| Intercambios de condiciones | el mismo → `patthana_intercambios.tsv` (solo la cabecera: no hay ninguno) |
+| Pruebas | `tests/test_patthana_align.py` |
+
+**En el banco abierto:**
+
+| Edición fabricada | Cambios dichos en su lugar, hoy → ahora | Notas falsas, hoy → ahora |
+|---|---|---|
+| Sᵉ | 88,3 → 99,0 % | 1,2 → 0,2 % |
+| Kᵉ | 88,7 → 99,0 % | 0,9 → 0,0 % |
+| Cᵉ | 87,9 → 98,6 % | 10,6 → 0,1 % |
+| Mᵉ | 85,2 → 98,9 % | 1,2 → 0,1 % |
+
+- De las 2.290 condiciones intercambiadas se dicen 2.289; hoy, 956. Las 622 fórmulas cortadas de Cᵉ se respetan todas.
+- Las reglas se ajustaron con este mismo banco: no es una medida independiente. La dará la parte reservada en la
+  fase 5, que sigue sin abrirse.
+- Al motor se le midió tras el filtro que precede al XML, y a este alineador antes de unir las notas de las ediciones.
+
+**Las notas fiables de hoy** (30.633 en el XML publicado):
+
+| Edición | Fiables hoy | Se conservan | Pasan a abreviatura | Cambian de otra forma |
+|---|---|---|---|---|
+| Sᵉ | 15.566 | 15.186 (97,6 %) | 88 | 292 |
+| Kᵉ | 1.880 | 1.859 (98,9 %) | 0 | 21 |
+| Cᵉ | 12.720 | 9.434 (74,2 %) | 2.559 | 727 |
+| Mᵉ | 467 | 459 (98,3 %) | 3 | 5 |
+
+«Se conservan»: la misma lectura u omisión en el mismo lugar, o el mismo texto repartido en otras notas. Las 3.695
+que no se conservan, por causa:
+
+| Causa | Sᵉ | Kᵉ | Cᵉ | Mᵉ |
+|---|---|---|---|---|
+| Hoy se publica como lectura una palabra cortada («atthi», «upanissaya pacca», «na…pe…hetuko») o texto que la edición abrevia | 56 | 0 | 2.797 | 3 |
+| Hoy omisión; la edición tiene ahí su `…pe…` | 21 | 0 | 44 | 0 |
+| Mismo lugar, con el lema o la lectura delimitados de otro modo | 159 | 17 | 140 | 0 |
+| La omisión queda dentro de una lectura más larga («indriyapaccayā» por «indriyapaccayena paccayo») | 6 | 1 | 188 | 0 |
+| Las palabras de la lectura responden a otras de la base, o son un añadido junto a otra palabra | 47 | 1 | 36 | 2 |
+| Hoy lectura; ahora omisión | 10 | 0 | 8 | 0 |
+| Hoy omisión; la edición sí tiene texto, o falta otro tramo | 52 | 2 | 40 | 0 |
+| La edición lee ahí lo mismo que la base | 27 | 0 | 27 | 3 |
+| Hoy omisión o lectura; ahí no llega el texto de la edición | 0 | 0 | 6 | 0 |
+| Lectura que ya no está en ninguna nota (dos casos, VI.5) | 2 | 0 | 0 | 0 |
+
+**Notas nuevas** en palabras que hoy no tienen ninguna de esa edición:
+
+| Edición | Lecturas | Pasajes que la base abrevia | Omisiones | Abreviaturas |
+|---|---|---|---|---|
+| Sᵉ | 3.595 | 342 | 1.276 | 948 |
+| Kᵉ | 4.022 | 25 | 907 | 63 |
+| Cᵉ | 2.807 | 166 | 1.763 | 2.976 |
+| Mᵉ | 4.776 | 990 | 398 | 66 |
+
+Se leyeron muestras de las causas principales y de cada clase de nota nueva, y se comparó con el texto impreso.
+Entre las nuevas predominan las grafías, los títulos y el texto que hoy no se coteja. **La muestra sirvió para corregir
+el alineador; la proporción de notas correctas en las ediciones reales no está medida** (fase 5).
+
+**Intercambios de condiciones (D7): ninguno en las ediciones reales.** El buscador se probó antes con los
+intercambios plantados en tres unidades del banco y los encuentra. En los casos de duda, revisados aparte en I.3, II.1–IV.1 y V.1–V.3,
+una edición cambia una condición, pero la fórmula vecina no recibe la otra.
+
+**Coste.** Cotejar y unir las 27 unidades: 129 s de cómputo, 45 s con tres procesos y 0,8 GB como máximo por proceso.
+En la fase 0, el motor empleó 535 s y 2,1 GB en 26 unidades.
+
+**Cómo se aplicaron las preguntas del paso 4:**
+
+- D1 vale para las cuatro ediciones: una palabra cortada nunca es una lectura, tampoco si es de otra condición. Cᵉ
+  corta de seis maneras: `hetu…pe….`, `hetu -…pe…-`, `hetupacca,`, `atthi,`, `vatthu pure,` y `na -…pe…- hetuko`.
+- Un tema que podría ser palabra entera y no lleva signo («paṭisandhi» por «paṭisandhikkhaṇe», «kaṭattā») sigue siendo lectura.
+- `(saṅkhittaṃ)` es palabra impresa: entra como lectura, pero no como pasaje escrito entero.
+- La omisión que toca un corte solo estimado no se afirma: 41 casos en total.
+
+**Límites conocidos:**
+
+- Una adición larga puede contener dentro alguna palabra cortada, y se publicaría tal cual: 41 en Cᵉ y otras en Sᵉ no
+  tienen palabra al lado y no salen; el resto sí.
+- Los cambios de orden dentro de una frase (220 bloques en Cᵉ, 30 en Sᵉ, 2 en Kᵉ) se retiran sin nota, como hoy.
+- Donde la base repite un pasaje y la edición lo trae una vez, el lugar de la omisión no está determinado. Se elige
+  la colocación más barata.
+- La fiabilidad de estas notas no está calculada: es la fase 5.
 
 ### Fase 4. La PTS
 

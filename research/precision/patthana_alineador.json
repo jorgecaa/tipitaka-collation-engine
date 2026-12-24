@@ -1,0 +1,385 @@
+{
+ "xml sha256": {
+  "abh03m7": "341b4e38196bbe84ada80b42de805dc314abb5fc0d04cc7f995000f5185eb1dc",
+  "abh03m8": "92646c2d004599a795e894a8c5899b31f299c769900596d775c335de4326902c",
+  "abh03m9": "b9d42f2f31deda8ac41022603315c0b5f515e86452b1b3081b73246dc8cea363",
+  "abh03m10": "65c7e7cf7bee90d71a8a8c254d0723faa2411f0d477b2d1d7bc61e74ab6ce861",
+  "abh03m11": "ce5a5a474caf0d8b81b0f98884d6a8ac22537db0344f6268c1eee0ae508b462d"
+ },
+ "published notes in no unit collated here": {},
+ "acuerdo": {
+  "Ce": {
+   "iguales": 290674,
+   "palabras de la base": 357791
+  },
+  "Ke": {
+   "iguales": 55008,
+   "palabras de la base": 63746
+  },
+  "Ms": {
+   "iguales": 345368,
+   "palabras de la base": 357791
+  },
+  "Se": {
+   "iguales": 315469,
+   "palabras de la base": 357791
+  }
+ },
+ "apartado": {
+  "Ce": {
+   "añadido sin palabra al lado": 41,
+   "cambio de orden": 220,
+   "remite a otro lugar": 35,
+   "silencio en un borde estimado": 36,
+   "solo unión o división": 31
+  },
+  "Ke": {
+   "añadido sin palabra al lado": 1,
+   "cambio de orden": 2,
+   "remite a otro lugar": 7,
+   "silencio en un borde estimado": 3,
+   "solo unión o división": 1
+  },
+  "Ms": {
+   "añadido sin palabra al lado": 4,
+   "remite a otro lugar": 34,
+   "solo unión o división": 1
+  },
+  "Se": {
+   "añadido sin palabra al lado": 39,
+   "cambio de orden": 30,
+   "remite a otro lugar": 46,
+   "silencio en un borde estimado": 2,
+   "solo unión o división": 7
+  }
+ },
+ "causa": {
+  "Ce": {
+   "lectura": {
+    "abreviatura de la edición": 252,
+    "ahora omisión": 8,
+    "fuera del texto de la edición": 1,
+    "la edición lee ahí lo mismo que la base": 22,
+    "mismo lugar, otra extensión": 140,
+    "palabra cortada, hoy dada como lectura": 2545,
+    "sus palabras responden a otras de la base": 28,
+    "sus palabras son un añadido en otra nota": 8
+   },
+   "silencio": {
+    "dentro de una lectura más larga": 188,
+    "fuera del texto de la edición": 5,
+    "la edición lee ahí lo mismo que la base": 5,
+    "la edición tiene texto ahí": 18,
+    "omisión de otra extensión": 22,
+    "silencio por abreviatura, hoy omisión": 44
+   }
+  },
+  "Ke": {
+   "lectura": {
+    "mismo lugar, otra extensión": 17,
+    "sus palabras son un añadido en otra nota": 1
+   },
+   "silencio": {
+    "dentro de una lectura más larga": 1,
+    "la edición tiene texto ahí": 2
+   }
+  },
+  "Ms": {
+   "lectura": {
+    "abreviatura de la edición": 3,
+    "la edición lee ahí lo mismo que la base": 3,
+    "sus palabras son un añadido en otra nota": 2
+   }
+  },
+  "Se": {
+   "lectura": {
+    "abreviatura de la edición": 55,
+    "ahora omisión": 10,
+    "la edición lee ahí lo mismo que la base": 14,
+    "mismo lugar, otra extensión": 159,
+    "palabra cortada, hoy dada como lectura": 1,
+    "sus palabras no están en ninguna nota": 2,
+    "sus palabras responden a otras de la base": 32,
+    "sus palabras son un añadido en otra nota": 15
+   },
+   "silencio": {
+    "dentro de una lectura más larga": 6,
+    "la edición lee ahí lo mismo que la base": 13,
+    "la edición tiene texto ahí": 33,
+    "omisión de otra extensión": 19,
+    "silencio por abreviatura, hoy omisión": 21
+   }
+  }
+ },
+ "hoy": {
+  "Ce": {
+   "en full": {
+    "fiable": {
+     "igual": 4
+    },
+    "no fiable": {
+     "cambiada": 11,
+     "igual": 266,
+     "igual a la base": 2,
+     "mismo texto": 28
+    }
+   },
+   "lectura": {
+    "fiable": {
+     "abreviatura": 2515,
+     "cambiada": 465,
+     "igual": 3617,
+     "igual a la base": 24,
+     "mismo texto": 1032
+    },
+    "no fiable": {
+     "abreviatura": 4759,
+     "cambiada": 690,
+     "igual": 1134,
+     "igual a la base": 127,
+     "mismo texto": 1060
+    }
+   },
+   "silencio": {
+    "fiable": {
+     "abreviatura": 44,
+     "cambiada": 206,
+     "en parte": 22,
+     "igual": 4781,
+     "igual a la base": 10
+    },
+    "no fiable": {
+     "abreviatura": 2781,
+     "cambiada": 254,
+     "en parte": 136,
+     "igual": 5455,
+     "igual a la base": 111
+    }
+   }
+  },
+  "Ke": {
+   "en full": {
+    "no fiable": {
+     "cambiada": 2,
+     "igual": 38,
+     "igual a la base": 1
+    }
+   },
+   "lectura": {
+    "fiable": {
+     "cambiada": 18,
+     "igual": 1723,
+     "mismo texto": 88
+    },
+    "no fiable": {
+     "abreviatura": 5,
+     "cambiada": 19,
+     "igual": 181,
+     "igual a la base": 1,
+     "mismo texto": 37
+    }
+   },
+   "silencio": {
+    "fiable": {
+     "cambiada": 3,
+     "igual": 48
+    },
+    "no fiable": {
+     "abreviatura": 9,
+     "cambiada": 60,
+     "en parte": 11,
+     "igual": 279,
+     "igual a la base": 31
+    }
+   }
+  },
+  "Ms": {
+   "en full": {
+    "no fiable": {
+     "abreviatura": 1,
+     "cambiada": 113,
+     "igual": 217,
+     "igual a la base": 1,
+     "mismo texto": 203
+    }
+   },
+   "lectura": {
+    "fiable": {
+     "abreviatura": 3,
+     "cambiada": 2,
+     "igual": 437,
+     "igual a la base": 3,
+     "mismo texto": 20
+    },
+    "no fiable": {
+     "abreviatura": 15,
+     "cambiada": 33,
+     "igual": 2473,
+     "igual a la base": 44,
+     "mismo texto": 868
+    }
+   },
+   "silencio": {
+    "fiable": {
+     "igual": 2
+    },
+    "no fiable": {
+     "abreviatura": 1,
+     "cambiada": 1,
+     "igual": 6,
+     "igual a la base": 9
+    }
+   }
+  },
+  "Se": {
+   "en full": {
+    "no fiable": {
+     "cambiada": 8,
+     "igual": 263,
+     "igual a la base": 7,
+     "mismo texto": 7
+    }
+   },
+   "lectura": {
+    "fiable": {
+     "abreviatura": 67,
+     "cambiada": 207,
+     "igual": 10555,
+     "igual a la base": 14,
+     "mismo texto": 1194
+    },
+    "no fiable": {
+     "abreviatura": 77,
+     "cambiada": 418,
+     "igual": 1394,
+     "igual a la base": 81,
+     "mismo texto": 950
+    }
+   },
+   "silencio": {
+    "fiable": {
+     "abreviatura": 21,
+     "cambiada": 39,
+     "en parte": 19,
+     "igual": 3437,
+     "igual a la base": 13
+    },
+    "no fiable": {
+     "abreviatura": 653,
+     "cambiada": 115,
+     "en parte": 50,
+     "igual": 3191,
+     "igual a la base": 28
+    }
+   }
+  }
+ },
+ "intercambios": {
+  "Ce": 0,
+  "Ke": 0,
+  "Ms": 0,
+  "Se": 0
+ },
+ "nuevas": {
+  "Ce": {
+   "en full": {
+    "nota hoy en sus palabras": 192,
+    "sin nota hoy": 166
+   },
+   "lectura": {
+    "nota hoy en sus palabras": 8502,
+    "sin nota hoy": 2807
+   },
+   "silencio abbr.": {
+    "nota hoy en sus palabras": 10071,
+    "sin nota hoy": 2976
+   },
+   "silencio om.": {
+    "nota hoy en sus palabras": 9786,
+    "sin nota hoy": 1763
+   }
+  },
+  "Ke": {
+   "en full": {
+    "nota hoy en sus palabras": 22,
+    "sin nota hoy": 25
+   },
+   "lectura": {
+    "nota hoy en sus palabras": 2278,
+    "sin nota hoy": 4022
+   },
+   "silencio abbr.": {
+    "nota hoy en sus palabras": 24,
+    "sin nota hoy": 63
+   },
+   "silencio om.": {
+    "nota hoy en sus palabras": 357,
+    "sin nota hoy": 907
+   }
+  },
+  "Ms": {
+   "en full": {
+    "nota hoy en sus palabras": 125,
+    "sin nota hoy": 990
+   },
+   "lectura": {
+    "nota hoy en sus palabras": 5130,
+    "sin nota hoy": 4776
+   },
+   "silencio abbr.": {
+    "nota hoy en sus palabras": 38,
+    "sin nota hoy": 66
+   },
+   "silencio om.": {
+    "nota hoy en sus palabras": 418,
+    "sin nota hoy": 398
+   }
+  },
+  "Se": {
+   "en full": {
+    "nota hoy en sus palabras": 163,
+    "sin nota hoy": 342
+   },
+   "lectura": {
+    "nota hoy en sus palabras": 15646,
+    "sin nota hoy": 3595
+   },
+   "silencio abbr.": {
+    "nota hoy en sus palabras": 1870,
+    "sin nota hoy": 948
+   },
+   "silencio om.": {
+    "nota hoy en sus palabras": 6621,
+    "sin nota hoy": 1276
+   }
+  }
+ },
+ "palabras": {
+  "Ce": {
+   "en full": 1373,
+   "lectura": 16632,
+   "silencio abbr.": 34736,
+   "silencio om.": 19127
+  },
+  "Ke": {
+   "en full": 196,
+   "lectura": 6821,
+   "silencio abbr.": 510,
+   "silencio om.": 1795
+  },
+  "Ms": {
+   "en full": 7647,
+   "lectura": 19332,
+   "silencio abbr.": 200,
+   "silencio om.": 1172
+  },
+  "Se": {
+   "en full": 1504,
+   "lectura": 23148,
+   "silencio abbr.": 5992,
+   "silencio om.": 13774
+  }
+ },
+ "perdidas sha256": "02e500f2d43164abb9bfaba94c86cb92b47e93846b2dde086813505fdc05ca53",
+ "intercambios sha256": "917e66eb1e847cec2de6e0039ded2aef70a3ebf31cc65d463a2de4bb5a1923d8"
+}

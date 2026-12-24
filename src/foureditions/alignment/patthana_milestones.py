@@ -48,6 +48,11 @@ _ELLIPSIS = re.compile(r'[-–(]*(?:…|\.\.\.)\s*pe\s*(?:…|\.\.\.)[.\-)]*|…
 _DENIED = re.compile(r'n[aā](?=[aā])|nā|n(?=aññamaññ|indriy|upanissay|upādinn)')
 
 
+def _bare(word: str) -> bool:
+    """Whether a word is one of the 24 conditions, affirmed or denied, and nothing else."""
+    return bool(re.fullmatch(f'{_NEG}?(?:{_ALT})', fold(word)))
+
+
 @functools.lru_cache(maxsize=None)
 def _fold_word(word: str, edition: str) -> str:
     """A word without spelling: short vowels, simple letters, one nasal before a stop, `…` for an
@@ -57,6 +62,8 @@ def _fold_word(word: str, edition: str) -> str:
         s = re.sub(r'(?<=[a-zāīū]p)\.(?=\W*$)|(?<=pacc)\.', '°', s)
     elif edition == 'bjt':
         s = re.sub(r'(?<=\w)-(?=[^\w]*$)', '°', s)
+        if re.search(r'\w[,.)]+$', s) and _bare(s):         # `atthi,` for `atthipaccayena paccayo`
+            s += '°'
     s = re.sub(r'[^a-zāīūṃñṅṇṭḍḷ°…]', '', s)
     denied = _DENIED.match(s)                    # `naakusalo` is not `nakusalo`
     if denied:
@@ -148,7 +155,8 @@ def _short_question(words: list, folded: list, starts: list, to: int, ended: int
     subject = [f for f in folded[i:k] if f not in ('dhamo', 'dhama')]
     if not subject:
         return None
-    return starts[k], starts[k] + len(folded[k]), 'question', ' '.join(subject) + '|' + ''.join(folded[k:to]), ''
+    first = k - (folded[k - 1] in ('dhamo', 'dhama'))    # where the full form of the question begins
+    return starts[first], starts[k] + len(folded[k]), 'question', ' '.join(subject) + '|' + ''.join(folded[k:to]), ''
 
 
 def milestones(words: list, edition: str) -> Marked:
