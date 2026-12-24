@@ -1,0 +1,1026 @@
+{
+ "published": {
+  "Ce|reliable": 12720,
+  "Ce|unreliable": 16814,
+  "Ke|reliable": 1880,
+  "Ke|unreliable": 674,
+  "Ms|reliable": 467,
+  "Ms|unreliable": 3985,
+  "Se|reliable": 15566,
+  "Se|unreliable": 7242,
+  "notes": 43840,
+  "units": 26
+ },
+ "outside": {
+  "in more than one unit, paragraphs": 0,
+  "abh03m7": {
+   "words": 65344,
+   "outside": 0,
+   "pages M": []
+  },
+  "abh03m8": {
+   "words": 73008,
+   "outside": 0,
+   "pages M": []
+  },
+  "abh03m9": {
+   "words": 88841,
+   "outside": 0,
+   "pages M": []
+  },
+  "abh03m10": {
+   "words": 85964,
+   "outside": 30217,
+   "pages M": [
+    "4.0001",
+    "4.0194"
+   ]
+  },
+  "abh03m11": {
+   "words": 57837,
+   "outside": 4524,
+   "pages M": [
+    "5.0001",
+    "5.0038"
+   ]
+  },
+  "words": 370994,
+  "outside": 34741
+ },
+ "structure": {
+  "Paṭṭh I.3": {
+   "words": 64093,
+   "different words": 2427,
+   "once, %": {
+    "1": 1.1,
+    "3": 15.5,
+    "5": 33.3
+   },
+   "milestones": 2988,
+   "witness words": {
+    "se": 62684,
+    "ms": 70784,
+    "bjt": 74557,
+    "ke": 41803
+   },
+   "in order": {
+    "se": 2910,
+    "ms": 2988,
+    "bjt": 2797,
+    "ke": 1985,
+    "pts, printed text": 301
+   }
+  },
+  "Paṭṭh II.1": {
+   "words": 73008,
+   "different words": 2254,
+   "once, %": {
+    "1": 1.0,
+    "3": 14.0,
+    "5": 36.3
+   },
+   "milestones": 4055,
+   "witness words": {
+    "se": 68387,
+    "ms": 75827,
+    "bjt": 72309
+   },
+   "in order": {
+    "se": 3889,
+    "ms": 4051,
+    "bjt": 1592
+   }
+  },
+  "Paṭṭh III.1": {
+   "words": 52810,
+   "different words": 1957,
+   "once, %": {
+    "1": 1.2,
+    "3": 15.7,
+    "5": 38.0
+   },
+   "milestones": 3310,
+   "witness words": {
+    "se": 48815,
+    "ms": 54482,
+    "bjt": 45094
+   },
+   "in order": {
+    "se": 3281,
+    "ms": 3310,
+    "bjt": 491,
+    "pts, printed text": 866
+   }
+  },
+  "Paṭṭh IV.1": {
+   "words": 36031,
+   "different words": 1394,
+   "once, %": {
+    "1": 1.2,
+    "3": 15.3,
+    "5": 38.4
+   },
+   "milestones": 2077,
+   "witness words": {
+    "se": 62775,
+    "ms": 37217,
+    "bjt": 58181
+   },
+   "in order": {
+    "se": 2063,
+    "ms": 2077,
+    "bjt": 136
+   }
+  },
+  "Paṭṭh V.1": {
+   "words": 34001,
+   "different words": 1398,
+   "once, %": {
+    "1": 1.6,
+    "3": 17.3,
+    "5": 37.2
+   },
+   "milestones": 1707,
+   "witness words": {
+    "se": 29288,
+    "ms": 35805,
+    "bjt": 34350
+   },
+   "in order": {
+    "se": 1677,
+    "ms": 1704,
+    "bjt": 1555
+   }
+  },
+  "Paṭṭh V.2": {
+   "words": 21746,
+   "different words": 907,
+   "once, %": {
+    "1": 1.6,
+    "3": 17.3,
+    "5": 42.7
+   },
+   "milestones": 1301,
+   "witness words": {
+    "se": 21950,
+    "ms": 26261,
+    "bjt": 24440
+   },
+   "in order": {
+    "se": 1224,
+    "ms": 1300,
+    "bjt": 1214
+   }
+  }
+ },
+ "pts": {
+  "Tikap I": {
+   "pages": 7,
+   "first": 1,
+   "last": 7,
+   "words": 1026,
+   "with º": 1,
+   "cut with a point": 0,
+   "initial and number": 0,
+   "ellipses": 61
+  },
+  "Tikap II": {
+   "pages": 161,
+   "first": 69,
+   "last": 229,
+   "words": 36456,
+   "with º": 28,
+   "cut with a point": 343,
+   "initial and number": 3994,
+   "ellipses": 3258
+  },
+  "Tikap III": {
+   "pages": 28,
+   "first": 317,
+   "last": 344,
+   "words": 4309,
+   "with º": 4,
+   "cut with a point": 74,
+   "initial and number": 163,
+   "ellipses": 201
+  },
+  "Dukap": {
+   "pages": 353,
+   "first": 1,
+   "last": 353,
+   "words": 62850,
+   "with º": 185,
+   "cut with a point": 146,
+   "initial and number": 0,
+   "ellipses": 5369
+  }
+ },
+ "uncollated": {
+  "Ce": {
+   "base words": 324412,
+   "base words without it": 0,
+   "units": 26,
+   "witness words": 374030,
+   "witness words skipped": 0,
+   "witness words trimmed or joined": 56856
+  },
+  "Ke": {
+   "base words": 63721,
+   "base words without it": 40364,
+   "units": 2,
+   "witness words": 39110,
+   "witness words skipped": 16659,
+   "witness words trimmed or joined": -48
+  },
+  "Ms": {
+   "base words": 324412,
+   "base words without it": 0,
+   "units": 26,
+   "witness words": 346758,
+   "witness words skipped": 0,
+   "witness words trimmed or joined": 5008
+  },
+  "Se": {
+   "base words": 324412,
+   "base words without it": 0,
+   "units": 26,
+   "witness words": 330900,
+   "witness words skipped": 0,
+   "witness words trimmed or joined": 25015
+  }
+ },
+ "uncollated by unit": {
+  "Paṭṭh I.1": {
+   "Ce": {
+    "base words": 25,
+    "blocks": 1,
+    "largest block": 25,
+    "base words without it": 0,
+    "witness words": 72,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 35
+   },
+   "Ms": {
+    "base words": 25,
+    "blocks": 1,
+    "largest block": 25,
+    "base words without it": 0,
+    "witness words": 25,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 25,
+    "blocks": 1,
+    "largest block": 25,
+    "base words without it": 0,
+    "witness words": 25,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   }
+  },
+  "Paṭṭh I.2": {
+   "Ce": {
+    "base words": 1221,
+    "blocks": 3,
+    "largest block": 465,
+    "base words without it": 0,
+    "witness words": 1484,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 265
+   },
+   "Ke": {
+    "base words": 1221,
+    "blocks": 3,
+    "largest block": 465,
+    "base words without it": 0,
+    "witness words": 1203,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -1
+   },
+   "Ms": {
+    "base words": 1221,
+    "blocks": 3,
+    "largest block": 465,
+    "base words without it": 0,
+    "witness words": 1218,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 1221,
+    "blocks": 3,
+    "largest block": 465,
+    "base words without it": 0,
+    "witness words": 1203,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -3
+   }
+  },
+  "Paṭṭh I.3": {
+   "Ce": {
+    "base words": 62500,
+    "blocks": 41,
+    "largest block": 10320,
+    "base words without it": 0,
+    "witness words": 73602,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 6616
+   },
+   "Ke": {
+    "base words": 62500,
+    "blocks": 41,
+    "largest block": 10320,
+    "base words without it": 40364,
+    "witness words": 37907,
+    "witness words skipped": 16659,
+    "witness words trimmed or joined": -47
+   },
+   "Ms": {
+    "base words": 62500,
+    "blocks": 48,
+    "largest block": 6694,
+    "base words without it": 0,
+    "witness words": 67762,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 1636
+   },
+   "Se": {
+    "base words": 62500,
+    "blocks": 41,
+    "largest block": 10320,
+    "base words without it": 0,
+    "witness words": 60830,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -776
+   }
+  },
+  "Paṭṭh II.1": {
+   "Ce": {
+    "base words": 70146,
+    "blocks": 71,
+    "largest block": 5074,
+    "base words without it": 0,
+    "witness words": 71518,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 5942
+   },
+   "Ms": {
+    "base words": 70146,
+    "blocks": 76,
+    "largest block": 2660,
+    "base words without it": 0,
+    "witness words": 70148,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 1
+   },
+   "Se": {
+    "base words": 70146,
+    "blocks": 72,
+    "largest block": 2660,
+    "base words without it": 0,
+    "witness words": 65374,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -2282
+   }
+  },
+  "Paṭṭh III.1": {
+   "Ce": {
+    "base words": 50423,
+    "blocks": 59,
+    "largest block": 1814,
+    "base words without it": 0,
+    "witness words": 44902,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 3311
+   },
+   "Ms": {
+    "base words": 50423,
+    "blocks": 68,
+    "largest block": 1700,
+    "base words without it": 0,
+    "witness words": 50316,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 50423,
+    "blocks": 55,
+    "largest block": 2243,
+    "base words without it": 0,
+    "witness words": 46981,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -67
+   }
+  },
+  "Paṭṭh IV.1": {
+   "Ce": {
+    "base words": 34470,
+    "blocks": 36,
+    "largest block": 2623,
+    "base words without it": 0,
+    "witness words": 57916,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 11977
+   },
+   "Ms": {
+    "base words": 34470,
+    "blocks": 43,
+    "largest block": 2574,
+    "base words without it": 0,
+    "witness words": 34447,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 34470,
+    "blocks": 37,
+    "largest block": 2578,
+    "base words without it": 0,
+    "witness words": 60110,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 27073
+   }
+  },
+  "Paṭṭh V.1": {
+   "Ce": {
+    "base words": 33054,
+    "blocks": 35,
+    "largest block": 9956,
+    "base words without it": 0,
+    "witness words": 34005,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 4378
+   },
+   "Ms": {
+    "base words": 33054,
+    "blocks": 39,
+    "largest block": 6049,
+    "base words without it": 0,
+    "witness words": 33531,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 69
+   },
+   "Se": {
+    "base words": 33054,
+    "blocks": 35,
+    "largest block": 9956,
+    "base words without it": 0,
+    "witness words": 28877,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -483
+   }
+  },
+  "Paṭṭh V.2": {
+   "Ce": {
+    "base words": 20815,
+    "blocks": 15,
+    "largest block": 5496,
+    "base words without it": 0,
+    "witness words": 24177,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 5496
+   },
+   "Ms": {
+    "base words": 20815,
+    "blocks": 18,
+    "largest block": 4767,
+    "base words without it": 0,
+    "witness words": 24888,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 3001
+   },
+   "Se": {
+    "base words": 20815,
+    "blocks": 15,
+    "largest block": 5496,
+    "base words without it": 0,
+    "witness words": 21719,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 2989
+   }
+  },
+  "Paṭṭh V.3": {
+   "Ce": {
+    "base words": 2844,
+    "blocks": 6,
+    "largest block": 1045,
+    "base words without it": 0,
+    "witness words": 2773,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 259
+   },
+   "Ms": {
+    "base words": 2844,
+    "blocks": 6,
+    "largest block": 1044,
+    "base words without it": 0,
+    "witness words": 3235,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 2
+   },
+   "Se": {
+    "base words": 2844,
+    "blocks": 5,
+    "largest block": 1055,
+    "base words without it": 0,
+    "witness words": 2521,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -46
+   }
+  },
+  "Paṭṭh VI.2": {
+   "Ce": {
+    "base words": 5566,
+    "blocks": 9,
+    "largest block": 1158,
+    "base words without it": 0,
+    "witness words": 7391,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 2274
+   },
+   "Ms": {
+    "base words": 5566,
+    "blocks": 11,
+    "largest block": 902,
+    "base words without it": 0,
+    "witness words": 6079,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 5566,
+    "blocks": 8,
+    "largest block": 1907,
+    "base words without it": 0,
+    "witness words": 4594,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -158
+   }
+  },
+  "Paṭṭh VI.3": {
+   "Ce": {
+    "base words": 2017,
+    "blocks": 5,
+    "largest block": 598,
+    "base words without it": 0,
+    "witness words": 3772,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 1813
+   },
+   "Ms": {
+    "base words": 2017,
+    "blocks": 4,
+    "largest block": 660,
+    "base words without it": 0,
+    "witness words": 2674,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 56
+   },
+   "Se": {
+    "base words": 2017,
+    "blocks": 5,
+    "largest block": 599,
+    "base words without it": 0,
+    "witness words": 1887,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -28
+   }
+  },
+  "Paṭṭh VI.4": {
+   "Ce": {
+    "base words": 2407,
+    "blocks": 4,
+    "largest block": 737,
+    "base words without it": 0,
+    "witness words": 3427,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 1508
+   },
+   "Ms": {
+    "base words": 2407,
+    "blocks": 4,
+    "largest block": 737,
+    "base words without it": 0,
+    "witness words": 3255,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 119
+   },
+   "Se": {
+    "base words": 2407,
+    "blocks": 4,
+    "largest block": 737,
+    "base words without it": 0,
+    "witness words": 1826,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -33
+   }
+  },
+  "Paṭṭh VI.5": {
+   "Ce": {
+    "base words": 2221,
+    "blocks": 2,
+    "largest block": 2209,
+    "base words without it": 0,
+    "witness words": 2909,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 1074
+   },
+   "Ms": {
+    "base words": 2221,
+    "blocks": 3,
+    "largest block": 1256,
+    "base words without it": 0,
+    "witness words": 2860,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 2221,
+    "blocks": 4,
+    "largest block": 831,
+    "base words without it": 0,
+    "witness words": 2105,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -56
+   }
+  },
+  "Paṭṭh VI.6": {
+   "Ce": {
+    "base words": 1937,
+    "blocks": 4,
+    "largest block": 736,
+    "base words without it": 0,
+    "witness words": 2857,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 1015
+   },
+   "Ms": {
+    "base words": 1937,
+    "blocks": 4,
+    "largest block": 736,
+    "base words without it": 0,
+    "witness words": 2932,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 1937,
+    "blocks": 3,
+    "largest block": 1234,
+    "base words without it": 0,
+    "witness words": 1772,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -29
+   }
+  },
+  "Paṭṭh VI.8": {
+   "Ce": {
+    "base words": 3389,
+    "blocks": 8,
+    "largest block": 561,
+    "base words without it": 0,
+    "witness words": 4466,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 986
+   },
+   "Ms": {
+    "base words": 3389,
+    "blocks": 7,
+    "largest block": 995,
+    "base words without it": 0,
+    "witness words": 3553,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 4
+   },
+   "Se": {
+    "base words": 3389,
+    "blocks": 8,
+    "largest block": 561,
+    "base words without it": 0,
+    "witness words": 3095,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -155
+   }
+  },
+  "Paṭṭh VI.9": {
+   "Ce": {
+    "base words": 2155,
+    "blocks": 5,
+    "largest block": 600,
+    "base words without it": 0,
+    "witness words": 2429,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 516
+   },
+   "Ms": {
+    "base words": 2155,
+    "blocks": 5,
+    "largest block": 596,
+    "base words without it": 0,
+    "witness words": 2495,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 2155,
+    "blocks": 5,
+    "largest block": 638,
+    "base words without it": 0,
+    "witness words": 1760,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -50
+   }
+  },
+  "Paṭṭh VI.10": {
+   "Ce": {
+    "base words": 3868,
+    "blocks": 7,
+    "largest block": 1143,
+    "base words without it": 0,
+    "witness words": 3980,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 869
+   },
+   "Ms": {
+    "base words": 3868,
+    "blocks": 7,
+    "largest block": 987,
+    "base words without it": 0,
+    "witness words": 4613,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 3868,
+    "blocks": 7,
+    "largest block": 1041,
+    "base words without it": 0,
+    "witness words": 3055,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -98
+   }
+  },
+  "Paṭṭh VI.11": {
+   "Ce": {
+    "base words": 6283,
+    "blocks": 9,
+    "largest block": 1134,
+    "base words without it": 0,
+    "witness words": 8089,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 2148
+   },
+   "Ms": {
+    "base words": 6283,
+    "blocks": 11,
+    "largest block": 1107,
+    "base words without it": 0,
+    "witness words": 7561,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 6283,
+    "blocks": 9,
+    "largest block": 1125,
+    "base words without it": 0,
+    "witness words": 5580,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -139
+   }
+  },
+  "Paṭṭh VI.12": {
+   "Ce": {
+    "base words": 2154,
+    "blocks": 5,
+    "largest block": 645,
+    "base words without it": 0,
+    "witness words": 2849,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 819
+   },
+   "Ms": {
+    "base words": 2154,
+    "blocks": 5,
+    "largest block": 689,
+    "base words without it": 0,
+    "witness words": 2785,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 4
+   },
+   "Se": {
+    "base words": 2154,
+    "blocks": 5,
+    "largest block": 645,
+    "base words without it": 0,
+    "witness words": 1839,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -181
+   }
+  },
+  "Paṭṭh VI.13": {
+   "Ce": {
+    "base words": 2591,
+    "blocks": 6,
+    "largest block": 628,
+    "base words without it": 0,
+    "witness words": 3361,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 904
+   },
+   "Ms": {
+    "base words": 2591,
+    "blocks": 6,
+    "largest block": 628,
+    "base words without it": 0,
+    "witness words": 3531,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 3
+   },
+   "Se": {
+    "base words": 2591,
+    "blocks": 6,
+    "largest block": 628,
+    "base words without it": 0,
+    "witness words": 2425,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -52
+   }
+  },
+  "Paṭṭh VI.15": {
+   "Ce": {
+    "base words": 1328,
+    "blocks": 3,
+    "largest block": 554,
+    "base words without it": 0,
+    "witness words": 1812,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 561
+   },
+   "Ms": {
+    "base words": 1328,
+    "blocks": 3,
+    "largest block": 554,
+    "base words without it": 0,
+    "witness words": 1556,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 1328,
+    "blocks": 3,
+    "largest block": 554,
+    "base words without it": 0,
+    "witness words": 1179,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -46
+   }
+  },
+  "Paṭṭh VI.16": {
+   "Ce": {
+    "base words": 1537,
+    "blocks": 4,
+    "largest block": 442,
+    "base words without it": 0,
+    "witness words": 1889,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 453
+   },
+   "Ms": {
+    "base words": 1537,
+    "blocks": 4,
+    "largest block": 441,
+    "base words without it": 0,
+    "witness words": 2035,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 0
+   },
+   "Se": {
+    "base words": 1537,
+    "blocks": 4,
+    "largest block": 442,
+    "base words without it": 0,
+    "witness words": 1502,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -21
+   }
+  },
+  "Paṭṭh VI.17": {
+   "Ce": {
+    "base words": 3465,
+    "blocks": 9,
+    "largest block": 498,
+    "base words without it": 0,
+    "witness words": 4376,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 1072
+   },
+   "Ms": {
+    "base words": 3465,
+    "blocks": 8,
+    "largest block": 498,
+    "base words without it": 0,
+    "witness words": 4668,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 19
+   },
+   "Se": {
+    "base words": 3465,
+    "blocks": 9,
+    "largest block": 498,
+    "base words without it": 0,
+    "witness words": 3291,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -92
+   }
+  },
+  "Paṭṭh VI.18": {
+   "Ce": {
+    "base words": 3209,
+    "blocks": 7,
+    "largest block": 898,
+    "base words without it": 0,
+    "witness words": 4157,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 1256
+   },
+   "Ms": {
+    "base words": 3209,
+    "blocks": 7,
+    "largest block": 573,
+    "base words without it": 0,
+    "witness words": 4213,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 23
+   },
+   "Se": {
+    "base words": 3209,
+    "blocks": 8,
+    "largest block": 665,
+    "base words without it": 0,
+    "witness words": 2906,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -65
+   }
+  },
+  "Paṭṭh VI.19": {
+   "Ce": {
+    "base words": 2494,
+    "blocks": 5,
+    "largest block": 829,
+    "base words without it": 0,
+    "witness words": 3062,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 689
+   },
+   "Ms": {
+    "base words": 2494,
+    "blocks": 5,
+    "largest block": 919,
+    "base words without it": 0,
+    "witness words": 3330,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 68
+   },
+   "Se": {
+    "base words": 2494,
+    "blocks": 6,
+    "largest block": 477,
+    "base words without it": 0,
+    "witness words": 2246,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -164
+   }
+  },
+  "Paṭṭh VI.20": {
+   "Ce": {
+    "base words": 2293,
+    "blocks": 6,
+    "largest block": 474,
+    "base words without it": 0,
+    "witness words": 2755,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 620
+   },
+   "Ms": {
+    "base words": 2293,
+    "blocks": 6,
+    "largest block": 469,
+    "base words without it": 0,
+    "witness words": 3048,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": 3
+   },
+   "Se": {
+    "base words": 2293,
+    "blocks": 5,
+    "largest block": 584,
+    "base words without it": 0,
+    "witness words": 2198,
+    "witness words skipped": 0,
+    "witness words trimmed or joined": -23
+   }
+  }
+ }
+}

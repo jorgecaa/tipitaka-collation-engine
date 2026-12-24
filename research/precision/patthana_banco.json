@@ -1,0 +1,102 @@
+{
+ "seed": 20261224,
+ "changes per 1,000 words": {
+  "Se": {
+   "grafia": 6,
+   "termino": 6,
+   "omision": 4,
+   "omision_larga": 1,
+   "adicion": 5,
+   "movida": 2,
+   "trasladada": 1,
+   "pe": 4
+  },
+  "Ke": {
+   "grafia": 6,
+   "termino": 6,
+   "omision": 4,
+   "omision_larga": 1,
+   "adicion": 5,
+   "movida": 2,
+   "trasladada": 1,
+   "pe": 4
+  },
+  "Ce": {
+   "grafia": 6,
+   "termino": 6,
+   "omision": 4,
+   "omision_larga": 1,
+   "adicion": 5,
+   "movida": 2,
+   "trasladada": 1,
+   "pe": 4,
+   "cortada": 4
+  },
+  "Ms": {
+   "grafia": 6,
+   "termino": 6,
+   "omision": 4,
+   "omision_larga": 1,
+   "adicion": 5,
+   "movida": 2,
+   "trasladada": 1,
+   "pe": 4
+  },
+  "Ee": {
+   "grafia": 6,
+   "termino": 6,
+   "omision": 4,
+   "omision_larga": 1,
+   "adicion": 5,
+   "movida": 2,
+   "trasladada": 1,
+   "pe": 4,
+   "cortada": 4,
+   "grado": 3,
+   "punto": 3,
+   "inicial": 3
+  }
+ },
+ "parts": {
+  "abierto": {
+   "sha256": "6dbe496e1fa54ff9775925d35e895103b0a4acbcfc7c7249b5e50f15f9d76413",
+   "words": 160734,
+   "changes": 27865,
+   "units": {
+    "Paṭṭh I.2": 1221,
+    "Paṭṭh I.3": 62500,
+    "Paṭṭh III.1": 50423,
+    "Paṭṭh V.2": 20815,
+    "Paṭṭh VI.4": 2407,
+    "Paṭṭh VI.5": 2221,
+    "Paṭṭh VI.6": 1937,
+    "Paṭṭh VI.8": 3389,
+    "Paṭṭh VI.11": 6283,
+    "Paṭṭh VI.12": 2154,
+    "Paṭṭh VI.13": 2591,
+    "Paṭṭh VI.15": 1328,
+    "Paṭṭh VI.17": 3465
+   }
+  },
+  "reservado": {
+   "sha256": "74d3240526265742f2c6a1f1d6c17ff735665bc8a3c274eb221446c69ce30d94",
+   "words": 163678,
+   "changes": 28412,
+   "units": {
+    "Paṭṭh I.1": 25,
+    "Paṭṭh II.1": 70146,
+    "Paṭṭh IV.1": 34470,
+    "Paṭṭh V.1": 33054,
+    "Paṭṭh V.3": 2844,
+    "Paṭṭh VI.2": 5566,
+    "Paṭṭh VI.3": 2017,
+    "Paṭṭh VI.9": 2155,
+    "Paṭṭh VI.10": 3868,
+    "Paṭṭh VI.16": 1537,
+    "Paṭṭh VI.18": 3209,
+    "Paṭṭh VI.19": 2494,
+    "Paṭṭh VI.20": 2293
+   }
+  }
+ }
+}

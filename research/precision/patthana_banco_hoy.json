@@ -1,0 +1,283 @@
+{
+ "part": "abierto",
+ "units": [
+  "Paṭṭh I.2",
+  "Paṭṭh I.3",
+  "Paṭṭh III.1",
+  "Paṭṭh V.2",
+  "Paṭṭh VI.11",
+  "Paṭṭh VI.12",
+  "Paṭṭh VI.13",
+  "Paṭṭh VI.15",
+  "Paṭṭh VI.17",
+  "Paṭṭh VI.4",
+  "Paṭṭh VI.5",
+  "Paṭṭh VI.6",
+  "Paṭṭh VI.8"
+ ],
+ "editions": {
+  "Se": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4380,
+   "told": 3867,
+   "told, %": 88.29,
+   "told elsewhere": 135,
+   "notes": 5309,
+   "notes by verdict": {
+    "abreviatura": 17,
+    "cierta": 5057,
+    "equivalente": 188,
+    "inventada": 17,
+    "otra lectura": 30
+   },
+   "false notes, %": 1.21,
+   "changes": {
+    "grafia": {
+     "callada": 2,
+     "dicha": 962,
+     "mal dicha": 1
+    },
+    "termino": {
+     "acuerdo falso": 1,
+     "dicha": 957,
+     "en otro sitio": 2,
+     "retirada por orden": 4
+    },
+    "omision": {
+     "callada": 3,
+     "dicha": 620,
+     "en otro sitio": 18,
+     "en parte": 2,
+     "mal dicha": 1
+    },
+    "omision_larga": {
+     "dicha": 105,
+     "en otro sitio": 47,
+     "en parte": 6
+    },
+    "adicion": {
+     "callada": 9,
+     "dicha": 785,
+     "en otro sitio": 2,
+     "mal dicha": 7
+    },
+    "movida": {
+     "dicha": 242,
+     "en otro sitio": 12,
+     "retirada por orden": 308
+    },
+    "trasladada": {
+     "callada": 11,
+     "dicha": 196,
+     "en otro sitio": 54,
+     "en parte": 3,
+     "mal dicha": 14,
+     "retirada por orden": 6
+    },
+    "pe": {
+     "mal dicha": 11,
+     "respetada": 633
+    },
+    "cortada": {}
+   }
+  },
+  "Ke": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4399,
+   "told": 3902,
+   "told, %": 88.7,
+   "told elsewhere": 133,
+   "notes": 5279,
+   "notes by verdict": {
+    "abreviatura": 11,
+    "cierta": 5052,
+    "equivalente": 180,
+    "inventada": 12,
+    "otra lectura": 24
+   },
+   "false notes, %": 0.89,
+   "changes": {
+    "grafia": {
+     "dicha": 963,
+     "mal dicha": 2
+    },
+    "termino": {
+     "dicha": 963,
+     "en otro sitio": 2
+    },
+    "omision": {
+     "callada": 1,
+     "dicha": 625,
+     "en otro sitio": 16,
+     "mal dicha": 2
+    },
+    "omision_larga": {
+     "dicha": 117,
+     "en otro sitio": 37,
+     "en parte": 4
+    },
+    "adicion": {
+     "callada": 8,
+     "dicha": 792,
+     "en otro sitio": 2,
+     "mal dicha": 1
+    },
+    "movida": {
+     "dicha": 238,
+     "en otro sitio": 13,
+     "mal dicha": 3,
+     "retirada por orden": 326
+    },
+    "trasladada": {
+     "callada": 3,
+     "dicha": 204,
+     "en otro sitio": 63,
+     "en parte": 1,
+     "mal dicha": 9,
+     "retirada por orden": 4
+    },
+    "pe": {
+     "mal dicha": 11,
+     "respetada": 633
+    },
+    "cortada": {}
+   }
+  },
+  "Ce": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4393,
+   "told": 3863,
+   "told, %": 87.94,
+   "told elsewhere": 153,
+   "notes": 6356,
+   "notes by verdict": {
+    "abreviatura": 631,
+    "cierta": 5480,
+    "equivalente": 203,
+    "inventada": 17,
+    "otra lectura": 25
+   },
+   "false notes, %": 10.59,
+   "changes": {
+    "grafia": {
+     "dicha": 964,
+     "mal dicha": 1
+    },
+    "termino": {
+     "dicha": 962,
+     "en otro sitio": 3
+    },
+    "omision": {
+     "callada": 4,
+     "dicha": 615,
+     "en otro sitio": 19,
+     "en parte": 1,
+     "mal dicha": 5
+    },
+    "omision_larga": {
+     "callada": 3,
+     "dicha": 109,
+     "en otro sitio": 40,
+     "en parte": 6
+    },
+    "adicion": {
+     "callada": 7,
+     "dicha": 789,
+     "en otro sitio": 2,
+     "mal dicha": 5
+    },
+    "movida": {
+     "callada": 1,
+     "dicha": 236,
+     "en otro sitio": 17,
+     "retirada por orden": 316
+    },
+    "trasladada": {
+     "callada": 12,
+     "dicha": 188,
+     "en otro sitio": 72,
+     "mal dicha": 10,
+     "retirada por orden": 6
+    },
+    "pe": {
+     "mal dicha": 8,
+     "respetada": 636
+    },
+    "cortada": {
+     "mal dicha": 621,
+     "respetada": 1
+    }
+   }
+  },
+  "Ms": {
+   "words": 160734,
+   "words uncollated": 0,
+   "to be told": 4402,
+   "told": 3752,
+   "told, %": 85.23,
+   "told elsewhere": 88,
+   "notes": 4650,
+   "notes by verdict": {
+    "abreviatura": 4,
+    "cierta": 4491,
+    "equivalente": 105,
+    "inventada": 3,
+    "otra lectura": 47
+   },
+   "false notes, %": 1.16,
+   "changes": {
+    "grafia": {
+     "callada": 3,
+     "dicha": 962
+    },
+    "termino": {
+     "dicha": 956,
+     "en otro sitio": 2,
+     "mal dicha": 2,
+     "retirada por orden": 2
+    },
+    "omision": {
+     "dicha": 624,
+     "en otro sitio": 13,
+     "en parte": 3,
+     "mal dicha": 4
+    },
+    "omision_larga": {
+     "callada": 1,
+     "dicha": 105,
+     "en otro sitio": 47,
+     "en parte": 4,
+     "mal dicha": 1
+    },
+    "adicion": {
+     "callada": 48,
+     "dicha": 746,
+     "en otro sitio": 6,
+     "mal dicha": 3
+    },
+    "movida": {
+     "dicha": 240,
+     "en otro sitio": 10,
+     "retirada por orden": 328
+    },
+    "trasladada": {
+     "callada": 131,
+     "dicha": 119,
+     "en otro sitio": 10,
+     "en parte": 12,
+     "mal dicha": 18,
+     "retirada por orden": 2
+    },
+    "pe": {
+     "mal dicha": 4,
+     "respetada": 640
+    },
+    "cortada": {}
+   }
+  }
+ },
+ "rows sha256": "ac20bd7db741dd9f1dc0da2d94678fc500c707ceb114a9e445ada196fde04be5"
+}

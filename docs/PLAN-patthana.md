@@ -1,0 +1,379 @@
+# Plan: un algoritmo de colación propio para el Paṭṭhāna
+
+Estado: propuesto el 2026-12-24. **Fase 0 hecha ese día, sin commit; del algoritmo, nada implementado.**
+Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. La fase 1 empieza cuando Jorge
+lo pida.
+
+## Objetivo
+
+Pedido de Jorge: «crear un algoritmo de colación dedicado solo para el patthana. Aquí se habilita PTS,
+pero las palabras abreviadas que llevan una ° no deben ser consideradas como variantes. la información
+de referencia/ventana debe ser precocida».
+
+| | Requisito | Cómo se lee en este plan |
+|---|---|---|
+| R1 | Algoritmo dedicado | Actúa solo en las unidades `Paṭṭh`. El motor general no cambia para el resto del canon |
+| R2 | PTS habilitada | Eᵉ entra en el Paṭṭhāna, donde la PTS lo imprime. Yamaka y Cūḷaniddesa siguen fuera |
+| R3 | Las palabras con ° no son variantes | No dan lectura, ni omisión, ni acuerdo: Eᵉ no dice nada de esa palabra |
+| R4 | Referencia y ventana precocidas | Se calculan una vez, se revisan y se guardan en un archivo. El cotejo solo las lee: no busca, no estima y no corrige páginas al ejecutarse |
+
+## Lo medido (2026-12-24)
+
+Mediciones de solo lectura sobre los XML y las fuentes vigentes. Las rehace
+`research/precision/measure_patthana.py`: todas las tablas de esta sección dan las mismas cifras.
+
+### El resultado actual
+
+26 unidades cotejadas, 43.840 notas.
+
+| Edición | Lecturas fiables | No fiables | Parte no fiable |
+|---|---|---|---|
+| Cᵉ | 12.720 | 16.814 | 57 % |
+| Sᵉ | 15.566 | 7.242 | 32 % |
+| Mᵉ | 467 | 3.985 | 90 % |
+| Kᵉ (solo I.2 y I.3) | 1.880 | 674 | 26 % |
+| **Todas** | **30.633** | **28.715** | **48 %** |
+
+En el canon completo la parte no fiable es del 22 %. Cuántas de esas lecturas son correctas: no medido.
+
+Coste actual: 535 s de cotejo y 58 s de montaje, sumando las 26 unidades, y hasta 2,1 GB en un proceso.
+
+### Texto de la base que no está en ninguna unidad
+
+De las 370.994 palabras de la VRI, **34.741 (9,4 %) no pertenecen a ninguna unidad y no se cotejan**.
+
+| Tramo de la VRI | Palabras | Qué es | Dónde está en Sᵉ |
+|---|---|---|---|
+| `abh03m10`, pp. 4.1–4.194 | 30.217 | De los dukas 75 y siguientes al final del Dukapaṭṭhāna | Dentro de Paṭṭh IV.1 |
+| `abh03m11`, pp. 5.1–5.38 | 4.524 | Todo el Tikatikapaṭṭhāna del Anuloma | Dentro de Paṭṭh V.2, líneas 14675–15823 |
+
+La lectura del tramo se detiene donde acaba el archivo. En Paṭṭh IV.1 la base tiene 36.031 palabras y Sᵉ,
+62.775: el testigo trae texto que la base no le ofrece.
+
+### Las repeticiones
+
+En las cinco unidades mayores solo es único el 14–17 % de los grupos de tres palabras y el 33–38 % de los
+de cinco. Paṭṭh II.1 usa 2.254 palabras distintas en 73.008. Las anclas del motor general son palabras
+únicas, y aquí casi no hay (1–2 %).
+
+### La estructura sirve de coordenada
+
+Se buscaron dos clases de «hitos»: la condición que cierra cada respuesta («…paccayena paccayo») y las
+cuentas («hetuyā satta»). Se compararon sin espacios ni diferencias de sandhi y cantidad.
+
+| Unidad | Hitos de la base | Sᵉ en orden | Mᵉ en orden | Cᵉ en orden |
+|---|---|---|---|---|
+| I.3 | 2.988 | 97 % | 100 % | 94 % |
+| II.1 | 4.055 | 96 % | 100 % | 39 % |
+| III.1 | 3.310 | 99 % | 100 % | 15 % |
+| IV.1 | 2.077 | 99 % | 100 % | 7 % |
+| V.1 | 1.707 | 98 % | 100 % | 91 % |
+| V.2 | 1.301 | 94 % | 100 % | 93 % |
+
+- «En orden» no prueba que cada hito caiga en su lugar: con tantas repeticiones puede emparejarse con el
+  vecino. Lo comprueba la fase 2.
+- Kᵉ llega al 66 % en I.3; su texto de la unidad tiene 41.803 palabras, frente a 64.093 de la base.
+- Cᵉ cae en II.1, III.1 y IV.1 porque **corta la fórmula**: imprime «anantara…pe…» o «anantara-» donde la
+  base dice «anantarapaccayena paccayo». Hay que reconocer también esas formas.
+
+### La PTS
+
+| Volumen | Páginas con texto canónico | Palabras | Unidad | Palabras con º |
+|---|---|---|---|---|
+| Tikap I | 1–7 | 1.026 | I.2 | 1 |
+| Tikap II | 69–229 | 36.456 | I.3 (Kusalattika) | 28 |
+| Tikap III | 317–344 | 4.309 | I.3 (Vedanāttika y siguientes); al final, resúmenes | 4 |
+| Dukap | 1–353 | 62.850 | III.1; el final, sin confirmar | 185 |
+
+- **La PTS solo imprime una parte.** Las páginas intermedias del Tikap son el comentario. Las partes V y VI
+  no tienen texto seguido en la PTS, salvo resúmenes.
+- **Es una edición esquemática.** Hay 8.889 elipsis, notas en inglés («as in 4») y tablas de cuentas.
+- **El signo ° aparece en 218 palabras.** GRETIL lo escribe con guion y el lector lo recupera por regla. Al
+  menos un caso es dudoso: «ºnāsaññāyatanakusalaṃ» parece el resto de una palabra partida entre líneas.
+- **Hay otras abreviaturas sin °**, a las que R3 no se refiere:
+  - palabras cortadas con punto: «atthip.», «nissayap.», «ārammaṇap. pacc.»;
+  - iniciales con número: «H 7», «Ā 9», «Avg 7». Son 3.994 en Tikap II y 163 en Tikap III.
+
+## Decisiones
+
+Jorge, 2026-12-24: «Sigue las recomendaciones, y anótalas en el plan, pero no lo inicies».
+
+| | Pregunta | Decidido |
+|---|---|---|
+| D1 | ¿Las abreviaturas de la PTS sin ° («atthip.», «H») reciben el trato de las que llevan °? | Sí, porque también son palabras cortadas. R3 solo nombra las de °, así que sin esta decisión quedarían como lecturas. No dan lectura, ni omisión, ni acuerdo |
+| D2 | En «H 7», ¿se compara el número con «hetuyā satta»? | No en la primera versión. Un número distinto sí sería una variante real: se cuenta aparte y se decide con los casos delante |
+| D3 | ¿Dónde entran las 34.741 palabras sin unidad? | El tramo de `abh03m10`, en Paṭṭh IV.1, que pasaría a leer dos archivos. El Tikatika, en una fila nueva entre V.2 y V.3: **`Paṭṭh V.5`, `anulomatikattikapaṭṭhānaṁ`** (el título de Sᵉ). V.3 y V.4 conservan su nombre |
+| D4 | ¿Qué dice la nota de Eᵉ donde la PTS abrevia y donde no imprime nada? | Dos estados distintos, y ninguno es omisión. Se usan los valores que el XML ya tiene, sin crear otros |
+| D5 | ¿Quién juzga la muestra final? | Jorge. El sistema prepara los casos sin veredicto |
+| D6 | ¿Se autoriza una regeneración completa al final? | Sí, una sola, en carpeta aparte, cuando se cumplan los criterios |
+| D7 | Dos fórmulas vecinas con las condiciones intercambiadas: ¿son dos variantes o un cambio de orden? | Dos variantes, cada una en su lugar: cada condición pertenece a su respuesta. Excepción: en las enumeraciones seguidas («hetupaccayo, ārammaṇapaccayo…») es un cambio de orden, como hoy. Solo en el algoritmo del Paṭṭhāna; el motor general sigue retirándolas |
+
+El nombre de D3 y la D7 se decidieron el mismo día, tras la fase 0. D6 fija cómo será la regeneración; antes de lanzarla
+se confirma con Jorge. Estas decisiones no autorizan commits ni la publicación.
+
+## El algoritmo
+
+    archivo de ventanas ──> 1. leer la sección ya delimitada en cada edición
+                            2. situar los hitos: casillas pequeñas
+                            3. alinear cada casilla, una edición cada vez
+                            4. separar abreviatura, omisión y lectura
+                            5. entregar las notas en el formato del motor actual
+
+**1. Ventanas precocidas.** La unidad de trabajo deja de ser la unidad del XML (hasta 73.000 palabras) y pasa
+a ser la **sección**: un tika o duka y, dentro, un capítulo (Paṭiccavāra, Sahajātavāra… Pañhāvāra) y su modo
+(anuloma, paccanīya y los dos mixtos). El XML conserva sus unidades y su numeración.
+
+**2. Hitos.** Cada fórmula recibe una coordenada: sección, pregunta («kusalaṃ → akusalo») y condición (una de
+las 24, afirmada o negada). Se emparejan coordenadas en orden, no palabras. Un hito repetido solo vale si
+también casan sus vecinos.
+
+**3. Alineación por casillas.** Entre dos hitos quedan pocas palabras, así que cabe una alineación exacta
+palabra por palabra. Cada edición se coteja sola contra la base, sin la tabla conjunta de todas, que es la
+que obliga hoy a apartar testigos en los tramos grandes.
+
+- La misma pareja de textos se alinea una vez y se reutiliza. HIPÓTESIS: con tanta repetición, el ahorro será
+  grande. La prueba es contar parejas distintas frente a parejas totales (fase 2).
+- La reutilización es solo del cálculo. Cada aparición conserva su nota, su página y su puntaje.
+
+**4. Abreviatura, omisión o lectura.** El orden de las preguntas es fijo:
+
+1. ¿La palabra impresa lleva °? Se sustituye por una marca vacía que ocupa su lugar y no casa con nada (R3).
+   El motor ya hace esto en el Saṃyutta (`TRUNCATED_OUT`).
+2. ¿Es otra palabra cortada o una fórmula abreviada («anantara…pe…», «atthip.»)? Es abreviatura y recibe el mismo trato (D1).
+3. ¿El testigo remite a otro lugar («as in 4», «evaṃ vitthāretabbaṃ»)? No se afirma nada de lo remitido.
+4. ¿Falta una casilla entera entre dos hitos seguros, sin marca? Solo entonces puede ser omisión.
+5. Lo demás es lectura. Compuesto frente a frase sigue siendo variante.
+
+Una abreviatura nunca se desarrolla en el texto publicado.
+
+**5. Salida.** El mismo formato que entrega hoy `collate.variantes`. Así la verificación, el XML y el estilo
+nuevo siguen igual. Todo entra en el XML; el umbral 0,93 solo marca.
+
+## El archivo de ventanas
+
+`data/units/patthana-ventanas.json`, versionado en git. Una fila por sección y edición:
+
+| Campo | Contenido |
+|---|---|
+| Sección | Unidad del XML, tika o duka, capítulo y modo |
+| Inicio y fin | VRI: archivo y párrafo. Sᵉ y Kᵉ: archivo y líneas. Cᵉ: archivo, página y entrada. Mᵉ: segmentos. Eᵉ: volumen, página y línea |
+| Referencias | La página de cada edición en cada salto, para citar sin buscar |
+| Control | Primeras y últimas palabras, número de palabras y número de hitos |
+| Origen | Automático o revisado; fecha y motivo de cada corrección a mano |
+| Huella | Suma SHA-256 de cada archivo fuente |
+
+Reglas:
+
+- Si cambia una fuente, su huella no coincide y el cotejo **se detiene con un aviso**. No recalcula solo.
+- Una sección que una edición no tiene se declara «no impresa» o «abreviada». Nunca queda en blanco.
+- Las secciones de una edición no se solapan, y los huecos entre ellas se enumeran.
+- El programa que lo genera es aparte y no forma parte del cotejo. Las correcciones a mano se guardan como
+  excepciones con su motivo y sobreviven a una nueva generación.
+
+## Para empezar en una sesión nueva
+
+Dónde está cada cosa en el código:
+
+| Qué | Dónde |
+|---|---|
+| Textos de una unidad y sus ventanas actuales | `alignment/collate.py`: `texts`, `_vri_span` (se detiene al acabar el archivo), `_until_the_next`, `limit` |
+| Cotejo cuyo formato de salida hay que respetar | `alignment/collate.py`: `variantes`; lo llama `apparatus/collated.py` |
+| Exclusión de Eᵉ | `alignment/collate.py`: `EE_OUT_OF_SCOPE`, `ee_out_of_scope`; `verification/ee_validators.py`: `out_of_scope` |
+| Palabras con ° | `alignment/collate.py`: `TRUNCATED_OUT`, `TRUNCATED_TOKEN`. `sources/gretil.py` recupera el signo como `º`; `pali_norm.normalize` lo pasa a `°` |
+| Páginas de la PTS | `sources/gretil.py`: `paginas('Tikap I' … 'Dukap')`; `alignment/collate.py`: `_patth_page` (marcas impresas en Sᵉ); `editorial/pts/tikap-paginas-sin-texto.csv` |
+| Unidades | `data/units/tipitaka.json`: 32 filas `Paṭṭh`, 26 con texto de la VRI |
+| Pruebas que hoy exigen que Eᵉ no entre | `tests/test_engine.py` |
+
+Las rutas parten de `src/foureditions/`, salvo `data/`, `editorial/` y `tests/`.
+
+Cómo se contaron los hitos: texto sin espacios ni signos, vocales largas como breves, letras dobles como
+simples y nasal ante consonante como ṃ; secuencias comparadas con `difflib`. Límites de esa medición:
+
+- las preguntas («kusalaṃ dhammaṃ paṭicca…») no llegaron a contarse: el patrón no reconoció ninguna;
+- con la PTS solo casaron en orden 866 de 3.310 hitos en III.1 y 301 de 2.988 en I.3, porque el patrón no
+  reconoce sus formas cortadas.
+
+## Fases
+
+Cada fase se prueba en memoria. No se regenera nada hasta la fase 6. Se propone una rama nueva, `patthana`,
+con un commit por fase cuando Jorge lo pida.
+
+### Fase 0. Línea de base
+
+1. Guardar en `research/precision/` los scripts que rehacen las tablas de arriba.
+2. Preparar un banco de cambios fabricados sobre texto real: sustituciones, omisiones, adiciones, fórmulas
+   movidas a la casilla vecina y abreviaturas. Una parte se reserva y no se mira hasta la fase 5.
+3. Medir el motor actual en ese banco: cuánto encuentra y cuánto inventa.
+4. Contar cuánto texto deja hoy sin cotejar en los tramos grandes, por edición.
+
+**Hecho cuando:** dos ejecuciones dan las mismas cifras.
+
+#### Resultado (2026-12-24)
+
+Cumplido: las tablas y el banco salen idénticos en dos ejecuciones, con distinta semilla interna de Python.
+
+| Qué | Dónde |
+|---|---|
+| Tablas del plan y texto sin cotejar | `research/precision/measure_patthana.py` → `patthana_linea_base.json` |
+| Tiempo y memoria del cotejo real | el mismo, con `--coste` → `patthana_coste.json` |
+| Banco | `research/precision/measure_patthana_bench.py` → `patthana_banco.json` y `patthana_banco_{abierto,reservado}.jsonl.gz` |
+| El motor de hoy en el banco | `--medir hoy` → `patthana_banco_hoy.json` y `patthana_banco_hoy.tsv.gz` (un caso por línea) |
+| Pruebas | `tests/test_patthana_bench.py` |
+
+Los programas están en `src/foureditions/research/precision/`; los datos, en `research/precision/`.
+
+**El banco.** El texto de la VRI con cambios fabricados, unos 35 por cada mil palabras en cada edición. La cantidad
+de cada clase se eligió; no está medida en las ediciones. Está congelado, con su suma SHA-256.
+
+| Parte | Unidades | Palabras | Cambios |
+|---|---|---|---|
+| Abierta | 13: I.2, I.3, III.1, V.2 y nueve de VI | 160.734 | 27.865 |
+| Reservada, no se mira hasta la fase 5 | 13: I.1, II.1, IV.1, V.1, V.3 y ocho de VI | 163.678 | 28.412 |
+
+**El motor de hoy, en la parte abierta:**
+
+| Edición | Cambios que debía decir | Dichos en su sitio | Dichos con otro reparto | Retirados como cambio de orden | Notas falsas |
+|---|---|---|---|---|---|
+| Sᵉ | 4.380 | 88,3 % | 135 | 318 | 1,2 % |
+| Kᵉ | 4.399 | 88,7 % | 133 | 330 | 0,9 % |
+| Cᵉ | 4.393 | 87,9 % | 153 | 322 | 10,6 % |
+| Mᵉ | 4.402 | 85,2 % | 88 | 332 | 1,2 % |
+
+- **«Con otro reparto»:** las notas, juntas, dan el texto exacto de la edición, pero dividen o sitúan la
+  diferencia de otra manera.
+- **Condiciones intercambiadas entre dos fórmulas vecinas:** el motor retira más de la mitad (308 de 562 en Sᵉ).
+  Sin contar esa clase, dice en su sitio el 95 % en Sᵉ y Cᵉ, el 96 % en Kᵉ y el 92 % en Mᵉ.
+- **La fórmula cortada de Cᵉ** («anantara…pe…») sale como lectura en 621 de 622 casos. Es casi todo lo falso de
+  Cᵉ. En el XML publicado hay 4.604 lecturas de Cᵉ con esa forma, y 1.001 figuran como fiables; no se
+  comprobaron una a una.
+- **Mᵉ calla más adiciones:** 48 de 803, y 131 de las 292 mitades de cláusulas trasladadas.
+
+**Texto sin cotejar.** Solo ocurre con Kᵉ en I.3: 40.364 de las 62.500 palabras de la base se quedan sin Kᵉ
+(65 %), y 16.659 palabras de Kᵉ no se leen. En Sᵉ, Cᵉ y Mᵉ, ninguna. Aparte, el motor recorta en los bordes
+el texto que no casa con la base: en IV.1, unas 27.000 palabras de Sᵉ y 12.000 de Cᵉ, donde falta el tramo de
+`abh03m10` (D3).
+
+**Tiempo y memoria del cotejo real:** 369 s sumando las 26 unidades, con tres procesos a la vez, y un pico de
+1,7 GB en un proceso (I.3). Solo cuenta el cotejo y la poda, sin leer los textos ni montar el XML. No coincide
+con los 535 s y 2,1 GB de arriba, que venían de otro registro; la causa de la diferencia no se ha medido. Para
+comparar el algoritmo nuevo se usará esta orden, que se puede repetir. El tiempo varía de una ejecución a otra.
+
+**Límites del banco:**
+
+- mide las notas del cotejo antes del puntaje y de la verificación, así que no dice cuáles saldrían como fiables;
+- las ediciones reales difieren de la base mucho más que un texto con 35 cambios por mil palabras: las cifras
+  sirven para comparar dos motores, no para estimar la precisión del XML;
+- no fabrica texto vecino en los bordes, marcas de abreviatura de la VRI, divisiones de palabra ni sandhi;
+- Kᵉ se fabrica en todas las unidades, aunque la edición solo se lee en dos;
+- Eᵉ está fabricada, con sus tres abreviaturas (°, punto e inicial), pero no se midió: hoy está excluida.
+
+### Fase 1. Ventanas precocidas
+
+1. Aplicar D3, para que toda la base tenga sección. Comprobar antes que nada supone que los números de las
+   unidades van en orden: la lectura sería V.2, V.5, V.3.
+2. Generar el archivo con los títulos de cada edición y, donde falten, con los hitos.
+3. Situar la PTS por sus páginas. Sᵉ lleva impresas marcas de página de la PTS: 155 del Tikap y 262 del
+   Dukap. Son un punto de partida, no una prueba: en una medición anterior coincidían 68 de 155 y 192 de 262.
+4. Confirmar dónde termina el Dukap y a qué sección va cada página de los resúmenes.
+5. Entregar a Jorge la lista de secciones dudosas.
+
+**Hecho cuando:** las 370.994 palabras de la base están en una sección y solo en una; cada sección tiene
+inicio y fin, o una ausencia declarada, en las seis ediciones; las primeras y últimas palabras coinciden con
+la fuente en todas; cambiar una letra de una fuente detiene el cotejo.
+
+### Fase 2. Hitos
+
+1. Reconocer las 24 condiciones, sus negaciones, las preguntas y las cuentas, con las grafías de cada
+   edición y las formas cortadas de Cᵉ y de la PTS.
+2. Emparejar en orden dentro de cada sección.
+3. Comprobar con fórmulas movidas que un hito no se empareja con el vecino.
+4. Contar casillas, su tamaño y cuántas parejas son distintas.
+
+**Hecho cuando:** ninguna fórmula movida del banco se acepta en la casilla equivocada; Sᵉ y Mᵉ no bajan de las
+cifras de arriba; se conoce el tamaño de la mayor casilla sin hitos.
+
+### Fase 3. Alineador y clasificación, sin la PTS
+
+1. Alinear Sᵉ, Kᵉ, Cᵉ y Mᵉ por casillas.
+2. Aplicar las cinco preguntas del paso 4 del algoritmo, y D7. Contar cuántos intercambios de condiciones hay en
+   las ediciones reales y listarlos.
+3. Comparar con las notas de hoy: iguales, nuevas, perdidas y cambiadas. Leer una muestra de cada grupo
+   contra la fuente.
+
+**Hecho cuando:** en el banco encuentra al menos lo mismo que el motor actual y no inventa más, en cada edición
+por separado; toda nota fiable que se pierda tiene una causa escrita.
+
+### Fase 4. La PTS
+
+1. Comparar con el escaneo las 218 palabras con ° y corregir las que no lo lleven. Buscar también guiones
+   que la regla no haya convertido.
+2. Separar el inglés, los números de párrafo, las llamadas y las tablas de cuentas.
+3. Aplicar R3 y dar el mismo trato a las abreviaturas sin ° (D1). Contar aparte los números de «H 7» que no
+   coincidan con la base, sin publicarlos (D2).
+4. Abrir Eᵉ **solo por el camino nuevo**. La regla general que lo excluye (`EE_OUT_OF_SCOPE`) sigue vigente en
+   el motor general y para Yamaka y Cūḷaniddesa.
+
+**Hecho cuando:** ninguna nota de Eᵉ, sea lectura, omisión o acuerdo, se apoya en una palabra con °; ni en una abreviatura sin °; ninguna
+nota de Eᵉ cae fuera de las páginas impresas; las elipsis no producen omisiones; Eᵉ no aparece en Yamaka ni en
+Cūḷaniddesa.
+
+El riesgo está documentado: el 2026-12-21, un ensayo dio a Eᵉ 11.554 lecturas en Paṭṭh I.3, y 9.991 eran
+silencios contados como omisiones. Ese caso será una prueba automática.
+
+### Fase 5. Fiabilidad y verificación
+
+1. Medir la fiabilidad en el Paṭṭhāna. La tabla actual se calibró con 22 suttas de DN, MN, SN y AN; ninguna
+   unidad es del Abhidhamma.
+2. Adaptar la verificación: una fórmula que está cien veces en la página no demuestra que esté **en ese
+   lugar**. La prueba debe incluir la coordenada.
+3. Medir con la parte reservada del banco.
+4. Preparar para Jorge 40 casos por edición, sin veredicto (D5).
+
+**Hecho cuando:** hay cifras propias, con su margen, por edición; la tabla nueva solo se aplica al Paṭṭhāna y con
+aprobación.
+
+### Fase 6. Integración y publicación
+
+1. Conectar el algoritmo en un solo punto: si la unidad es `Paṭṭh`, camino nuevo; si no, el de siempre. Un
+   interruptor permite volver atrás.
+2. Actualizar `docs/rules.md` §3, `docs/units.md`, `docs/limitations.md`, el README y las dos pruebas que hoy
+   exigen que Eᵉ no entre en el Paṭṭhāna.
+3. Compilar, pasar la batería completa y componer en memoria todas las unidades del Paṭṭhāna.
+4. Regenerar una vez en carpeta aparte (D6) y comparar con lo publicado.
+5. Medir la cobertura. Eᵉ se da con y sin Paṭṭhāna, para que siga siendo comparable con la anterior.
+
+**Hecho cuando:** fuera del Paṭṭhāna las notas son idénticas a las publicadas; el texto de la base es idéntico;
+dos ejecuciones dan el mismo resultado. Publicar, hacer commit y push se piden aparte.
+
+## Criterios de éxito
+
+| Requisito | Medida | Hoy | Meta |
+|---|---|---|---|
+| R1 | Cambios fuera del Paṭṭhāna | — | 0 |
+| R1 | Base dentro de alguna unidad | 90,6 % | 100 % |
+| R1 | Cambios dichos en su sitio, en el banco (Sᵉ, Kᵉ, Cᵉ, Mᵉ) | 88,3; 88,7; 87,9; 85,2 % | igual o más, por edición |
+| R1 | Notas falsas en el banco (Sᵉ, Kᵉ, Cᵉ, Mᵉ) | 1,2; 0,9; 10,6; 1,2 % | igual o menos, por edición |
+| R1 | Tiempo y memoria del cotejo (`--coste`, tres procesos) | 369 s; 1,7 GB | menos en ambos |
+| R2 | Páginas canónicas de la PTS con sección asignada | 0 de 549 | 549 de 549 |
+| R3 y D1 | Notas de Eᵉ apoyadas en una palabra con ° o en otra abreviatura | — | 0 |
+| R4 | Ventanas o páginas calculadas durante el cotejo | todas | 0 |
+
+La parte no fiable (48 %) se informará, pero **no es una meta**: bajarla sin medir la precisión sería solo
+marcar menos.
+
+## Riesgos
+
+| Riesgo | Cómo se controla |
+|---|---|
+| Una fórmula se empareja con su gemela vecina | Fórmulas movidas en el banco; un hito repetido exige que casen sus vecinos |
+| La PTS abrevia y se cuenta como omisión | Omisión solo entre dos hitos seguros y sin marca; prueba con el caso de I.3 |
+| Un ° perdido en GRETIL se toma por palabra | Comparación con el escaneo en la fase 4 |
+| Una ventana errónea queda fijada en el archivo | Palabras de control, huella y revisión de las dudosas |
+| Las casillas de Cᵉ quedan grandes donde corta la fórmula | Se mide en la fase 2, antes de escribir el alineador |
+| Los números de nota cambian en los archivos del Paṭṭhāna | Se avisa en el README; no se reutilizan referencias antiguas |
+
+## Fuera del plan
+
+- El Yamaka, aunque también es repetitivo.
+- Juicios filológicos: ninguna nota explica qué lectura es mejor.
+- Cambios en el motor general. Si aparece un error suyo, se anota y se propone aparte.

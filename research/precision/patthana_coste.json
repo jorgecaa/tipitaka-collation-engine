@@ -1,0 +1,137 @@
+{
+ "processes": 3,
+ "seconds, all units": 369,
+ "peak MB": 1670,
+ "units": {
+  "Paṭṭh I.1": {
+   "words": 26,
+   "seconds": 0.2,
+   "peak MB": 895
+  },
+  "Paṭṭh I.2": {
+   "words": 1225,
+   "seconds": 1.1,
+   "peak MB": 920
+  },
+  "Paṭṭh I.3": {
+   "words": 64093,
+   "seconds": 65.2,
+   "peak MB": 1670
+  },
+  "Paṭṭh II.1": {
+   "words": 73008,
+   "seconds": 102.5,
+   "peak MB": 1237
+  },
+  "Paṭṭh III.1": {
+   "words": 52810,
+   "seconds": 56.2,
+   "peak MB": 1137
+  },
+  "Paṭṭh IV.1": {
+   "words": 36031,
+   "seconds": 81.4,
+   "peak MB": 1181
+  },
+  "Paṭṭh V.1": {
+   "words": 34001,
+   "seconds": 17.5,
+   "peak MB": 1347
+  },
+  "Paṭṭh V.2": {
+   "words": 21746,
+   "seconds": 8.9,
+   "peak MB": 1095
+  },
+  "Paṭṭh V.3": {
+   "words": 2924,
+   "seconds": 2.0,
+   "peak MB": 934
+  },
+  "Paṭṭh VI.2": {
+   "words": 5850,
+   "seconds": 3.2,
+   "peak MB": 950
+  },
+  "Paṭṭh VI.3": {
+   "words": 2073,
+   "seconds": 2.1,
+   "peak MB": 926
+  },
+  "Paṭṭh VI.4": {
+   "words": 2445,
+   "seconds": 2.4,
+   "peak MB": 929
+  },
+  "Paṭṭh VI.5": {
+   "words": 2249,
+   "seconds": 2.3,
+   "peak MB": 940
+  },
+  "Paṭṭh VI.6": {
+   "words": 1983,
+   "seconds": 2.2,
+   "peak MB": 929
+  },
+  "Paṭṭh VI.8": {
+   "words": 3513,
+   "seconds": 1.9,
+   "peak MB": 927
+  },
+  "Paṭṭh VI.9": {
+   "words": 2284,
+   "seconds": 1.3,
+   "peak MB": 921
+  },
+  "Paṭṭh VI.10": {
+   "words": 3988,
+   "seconds": 2.9,
+   "peak MB": 936
+  },
+  "Paṭṭh VI.11": {
+   "words": 6431,
+   "seconds": 3.9,
+   "peak MB": 949
+  },
+  "Paṭṭh VI.12": {
+   "words": 2199,
+   "seconds": 1.4,
+   "peak MB": 924
+  },
+  "Paṭṭh VI.13": {
+   "words": 2661,
+   "seconds": 1.7,
+   "peak MB": 924
+  },
+  "Paṭṭh VI.15": {
+   "words": 1390,
+   "seconds": 0.8,
+   "peak MB": 916
+  },
+  "Paṭṭh VI.16": {
+   "words": 1591,
+   "seconds": 1.1,
+   "peak MB": 917
+  },
+  "Paṭṭh VI.17": {
+   "words": 3550,
+   "seconds": 2.1,
+   "peak MB": 930
+  },
+  "Paṭṭh VI.18": {
+   "words": 3264,
+   "seconds": 2.0,
+   "peak MB": 929
+  },
+  "Paṭṭh VI.19": {
+   "words": 2583,
+   "seconds": 1.4,
+   "peak MB": 926
+  },
+  "Paṭṭh VI.20": {
+   "words": 2335,
+   "seconds": 1.4,
+   "peak MB": 922
+  }
+ }
+}
