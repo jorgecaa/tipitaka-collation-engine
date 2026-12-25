@@ -399,7 +399,7 @@
    "elisión": 0.0010369249260510423
   },
   "xml_readings": {
-   "reliable": 318360,
+   "reliable": 318364,
    "unreliable": 0
   },
   "xml_unreliable": 0.0
@@ -429,36 +429,36 @@
     "sandhi (canónica del cotejo)": 0.005017293255412378
    },
    "xml_readings": {
-    "reliable": 81376,
+    "reliable": 81373,
     "unreliable": 0
    },
    "xml_unreliable": 0.0
   },
   "Ee": {
-   "p_noise": 0.4874775387325687,
+   "p_noise": 0.48742532333887256,
    "p_noise_95": [
-    0.37155895556232726,
-    0.6091128356006926
+    0.3715230349160189,
+    0.6090532993117672
    ],
-   "recall": 0.8201444868846065,
+   "recall": 0.8201068943749343,
    "recall_95": [
     0.7519444891390953,
-    0.8772963495721023
+    0.8772602250706939
    ],
-   "unreliable_site_share": 0.11429599789391336,
+   "unreliable_site_share": 0.11430063821692477,
    "shares": {
-    "apartada por el filtro": 0.3015934704763176,
-    "abreviación del testigo": 0.21835499910436337,
-    "sin nota compuesta": 0.2109289907911137,
-    "rótulo o colofón": 0.08410227842670667,
-    "nota vecina": 0.06457244821061245,
-    "in full": 0.055967040021501276,
-    "borde de ventana": 0.029287666971770692,
-    "sandhi (canónica del cotejo)": 0.027637363422476732,
-    "unión": 0.0075557425751375355
+    "apartada por el filtro": 0.30156116576369835,
+    "abreviación del testigo": 0.21833161035034324,
+    "sin nota compuesta": 0.2110135108974291,
+    "rótulo o colofón": 0.08409326994276664,
+    "nota vecina": 0.06456553163387332,
+    "in full": 0.05596104519959352,
+    "borde de ventana": 0.029284529869155976,
+    "sandhi (canónica del cotejo)": 0.0276344030895441,
+    "unión": 0.007554933253595761
    },
    "xml_readings": {
-    "reliable": 84090,
+    "reliable": 84102,
     "unreliable": 0
    },
    "xml_unreliable": 0.0
@@ -488,7 +488,7 @@
     "elisión": 0.000493473253766548
    },
    "xml_readings": {
-    "reliable": 76822,
+    "reliable": 76820,
     "unreliable": 0
    },
    "xml_unreliable": 0.0
@@ -517,7 +517,7 @@
     "sandhi (canónica del cotejo)": 0.0021860350765684614
    },
    "xml_readings": {
-    "reliable": 71175,
+    "reliable": 71172,
     "unreliable": 0
    },
    "xml_unreliable": 0.0

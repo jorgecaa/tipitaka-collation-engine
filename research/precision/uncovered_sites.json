@@ -400,10 +400,10 @@
    "elisión": 0.0144025524123759
   },
   "xml_readings": {
-   "reliable": 435884,
-   "unreliable": 123481
+   "reliable": 435913,
+   "unreliable": 123455
   },
-  "xml_unreliable": 0.22075210283088859
+  "xml_unreliable": 0.22070443786559116
  },
  "by_witness": {
   "Se": {
@@ -432,10 +432,10 @@
     "idéntica (lista)": 0.0002164247750929802
    },
    "xml_readings": {
-    "reliable": 113964,
+    "reliable": 113966,
     "unreliable": 25706
    },
-   "xml_unreliable": 0.18404811341018115
+   "xml_unreliable": 0.18404547797697463
   },
   "Ee": {
    "p_noise": 0.7284148237415118,
@@ -462,10 +462,10 @@
     "sandhi (canónica del cotejo)": 0.029673946503063837
    },
    "xml_readings": {
-    "reliable": 108671,
-    "unreliable": 35578
+    "reliable": 108696,
+    "unreliable": 35553
    },
-   "xml_unreliable": 0.24664295766348468
+   "xml_unreliable": 0.2464696462367157
   },
   "Ce": {
    "p_noise": 0.5904603629648174,
@@ -493,9 +493,9 @@
    },
    "xml_readings": {
     "reliable": 100274,
-    "unreliable": 28616
+    "unreliable": 28612
    },
-   "xml_unreliable": 0.22201877570020948
+   "xml_unreliable": 0.22199463091414118
   },
   "Ke": {
    "p_noise": 0.3226298259569776,
@@ -523,10 +523,10 @@
     "elisión": 0.005443253209081175
    },
    "xml_readings": {
-    "reliable": 106264,
-    "unreliable": 17371
+    "reliable": 106266,
+    "unreliable": 17370
    },
-   "xml_unreliable": 0.14050228495167227
+   "xml_unreliable": 0.1404930602737067
   },
   "Ms": {
    "p_noise": 0.4676992853515547,
@@ -551,9 +551,9 @@
    },
    "xml_readings": {
     "reliable": 6711,
-    "unreliable": 16210
+    "unreliable": 16214
    },
-   "xml_unreliable": 0.7072117272370315
+   "xml_unreliable": 0.7072628135223555
   }
  },
  "ee_apart": {

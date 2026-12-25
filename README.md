@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 292,597 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 292,591 notes
 with the readings of the other editions (25 December 2026). A shorter version, the
-*new style*, keeps 165,789 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 165,788 notes: the kinds of data a printed critical apparatus shows.
 
 The source texts are included. The notes are made by a program, and they were
 not all checked by hand. Use them as a guide to the editions, not as proof of
@@ -161,7 +161,7 @@ In a note that stays, the `unknown` field says why an edition is not shown. A no
 left to show is removed, and nothing marks its place: a word without a note does not prove
 that the editions agree there. The published files keep everything.
 
-Two limits. 3,705 readings are always shown because the dictionary gives the two forms
+Two limits. 3,707 readings are always shown because the dictionary gives the two forms
 different meanings; some of them may be only spellings. Three kinds are taken for spellings whatever the
 dictionary says: `by` / `vy`, `kathina` / `kaṭhina`, and `-iya` / `-īya` after two syllables.
 And few notes say «in full», that an edition writes out what Bᵉ abbreviates: 1,486 readings (531 of Cᵉ, 425 of
@@ -233,6 +233,10 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - All 61 files, and the new style, were made again on 25 December 2026, without errors: 292,597 notes. 983 readings
   «in full in part» of Sᵉ, Kᵉ and Eᵉ became reliable, after the check was measured in them. The complete test
   suite was run on that code: 1,282 passed, 6 were skipped and 1 failed as expected.
+- All 61 files, and the new style, were made again later that day with the PTS read from XML made on the fly, without
+  errors: 292,591 notes. Compared note by note with the files before, 180 readings changed, most of them of the
+  PTS in the Apadāna; they were not checked one by one. The complete test suite was run on that code: 1,339 passed,
+  6 were skipped and 1 failed as expected.
 
 ## How much it finds
 
@@ -321,7 +325,7 @@ The second test, by edition:
 - **Unreliable readings.** A place whose only reading is marked unreliable
   (`unreliable="true"`, listed bare after «‖»; 134,110 readings on 12 December, 23% of the XML's;
   111,241 on 13 December, 20%; 147,192 on 14 December, 26%;
-  117,098 on 23 December, 22%; 117,888 on 24 December, 22%; 124,422 with the three works, 22%; 123,481 on 25 December, 22%) counts as missing. On 11 December, 40 such places per edition were
+  117,098 on 23 December, 22%; 117,888 on 24 December, 22%; 124,422 with the three works, 22%; 123,455 on 25 December, 22%) counts as missing. On 11 December, 40 such places per edition were
   judged by an AI model, comparing the reading with what the edition prints there in an
   automatic alignment of its text, not with its pages. Right (half for partly right):
   Sᵉ 94%, Kᵉ 89%, Cᵉ 78%, Eᵉ 65%. Counting those, the share found was then about 88–96%

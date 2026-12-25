@@ -400,10 +400,10 @@
    "elisión": 0.0035598999705539042
   },
   "xml_readings": {
-   "reliable": 435884,
-   "unreliable": 123481
+   "reliable": 435913,
+   "unreliable": 123455
   },
-  "xml_unreliable": 0.22075210283088859
+  "xml_unreliable": 0.22070443786559116
  },
  "by_witness": {
   "Se": {
@@ -432,40 +432,40 @@
     "idéntica (lista)": 0.0005409021248754882
    },
    "xml_readings": {
-    "reliable": 113964,
+    "reliable": 113966,
     "unreliable": 25706
    },
-   "xml_unreliable": 0.18404811341018115
+   "xml_unreliable": 0.18404547797697463
   },
   "Ee": {
-   "p_noise": 0.7034403018975871,
+   "p_noise": 0.7033994269868348,
    "p_noise_95": [
-    0.6149703546593595,
+    0.6149333406149021,
     0.7810163131065386
    ],
-   "recall": 0.8661805327606334,
+   "recall": 0.8661543109924975,
    "recall_95": [
     0.81602270904283,
     0.9084701753356952
    ],
-   "unreliable_site_share": 0.08501622450078888,
+   "unreliable_site_share": 0.08501857944591276,
    "shares": {
-    "idéntica (lista)": 0.3287191423099113,
-    "apartada por el filtro": 0.17835680104761967,
-    "sin nota compuesta": 0.11820289705479327,
-    "abreviación del testigo": 0.1151806693987158,
-    "unión": 0.07115737024474968,
-    "sandhi (canónica del cotejo)": 0.05488453671613403,
-    "rótulo o colofón": 0.04563747191848728,
-    "nota vecina": 0.03727425415573233,
-    "in full": 0.034699593005037485,
-    "borde de ventana": 0.015887264148819136
+    "idéntica (lista)": 0.32870004137758163,
+    "apartada por el filtro": 0.17834643724232557,
+    "sin nota compuesta": 0.11825413577083974,
+    "abreviación del testigo": 0.11517397657834516,
+    "unión": 0.07115323549280232,
+    "sandhi (canónica del cotejo)": 0.05488134753215652,
+    "rótulo o colofón": 0.04563482005508594,
+    "nota vecina": 0.03727208825507543,
+    "in full": 0.03469757671060084,
+    "borde de ventana": 0.015886340985186872
    },
    "xml_readings": {
-    "reliable": 108671,
-    "unreliable": 35578
+    "reliable": 108696,
+    "unreliable": 35553
    },
-   "xml_unreliable": 0.24664295766348468
+   "xml_unreliable": 0.2464696462367157
   },
   "Ce": {
    "p_noise": 0.5134180106531961,
@@ -494,9 +494,9 @@
    },
    "xml_readings": {
     "reliable": 100274,
-    "unreliable": 28616
+    "unreliable": 28612
    },
-   "xml_unreliable": 0.22201877570020948
+   "xml_unreliable": 0.22199463091414118
   },
   "Ke": {
    "p_noise": 0.36103168082619996,
@@ -524,10 +524,10 @@
     "elisión": 0.005666845755124071
    },
    "xml_readings": {
-    "reliable": 106264,
-    "unreliable": 17371
+    "reliable": 106266,
+    "unreliable": 17370
    },
-   "xml_unreliable": 0.14050228495167227
+   "xml_unreliable": 0.1404930602737067
   },
   "Ms": {
    "p_noise": 0.6217281674686398,
@@ -552,9 +552,9 @@
    },
    "xml_readings": {
     "reliable": 6711,
-    "unreliable": 16210
+    "unreliable": 16214
    },
-   "xml_unreliable": 0.7072117272370315
+   "xml_unreliable": 0.7072628135223555
   }
  },
  "ee_apart": {
