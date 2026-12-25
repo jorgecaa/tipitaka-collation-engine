@@ -86,9 +86,10 @@ _SIGNED = re.compile(r'[^\W\d_]+(?:(?:\*|[†‡]|\{(?:dbl)?cross\})[^\W\d_]+)+'
 #: **Where the asterisk of the Apadāna stands for the blank between two words**, among the 466 it sets between
 #: letters (no other volume has any, the Jātaka included). Everywhere else it is inside a word, or a compound.
 #: A list and not a rule: what tells `guttadvāre*susaṃvuto` from `yasa*ppattā` is the grammar, and neither
-#: `guttadvāre` nor its compound is printed elsewhere in the PTS (measured, 2026-12-25). On pp. 596 and 598 the
-#: book prints the blank and GRETIL lost it; on pp. 26, 45, 46 and 241 it does not (seen on the scans); the
-#: other seven were not looked up.
+#: `guttadvāre` nor its compound is printed elsewhere in the PTS (measured, 2026-12-25). All were
+#: seen on the scans: on pp. 137, 274, 345, 514, 569, 596 and 598 the book prints the blank and GRETIL lost it;
+#: on pp. 26, 38, 45, 46 and 241 it does not, and the grammar tells two words. `sattati*cakkavattīnaṃ` (p. 526)
+#: is not here: the line above prints `asītidevarājānaṃ` as one word.
 _TWO_WORDS = frozenset((
     ('dhīrā', 'parivārenti'),            # p. 26
     ('buddho', 'dhammaṃ'),               # 38
@@ -99,7 +100,6 @@ _TWO_WORDS = frozenset((
     ('ham', 'arahattam'),                # 274
     ('nāmena', 'satthā'),                # 345
     ('gharato', 'nikkhamitvāna'),        # 514
-    ('sattati', 'cakkavattīnaṃ'),        # 526, as `tesaṭṭhi cakkavattīnaṃ`
     ('te', 'sabbe'),                     # 569
     ('sahassāni', 'imā'),                # 596
     ('ca', 'māpetvā'),                   # 598

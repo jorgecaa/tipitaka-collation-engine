@@ -68,7 +68,7 @@ def test_cada_par_de_la_lista_esta_una_vez_en_el_apadana():
         for m in pts_strip._SIGNED.finditer(text):
             if pts_strip._two_words(m) != m.group(0):
                 found.append(n)
-    assert found == [26, 38, 45, 46, 137, 241, 274, 345, 514, 526, 569, 596, 598]
+    assert found == [26, 38, 45, 46, 137, 241, 274, 345, 514, 569, 596, 598]
     assert len(found) == len(pts_strip._TWO_WORDS)
 
 
