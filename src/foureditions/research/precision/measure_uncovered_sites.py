@@ -68,9 +68,16 @@ texts collated do. That result is written beside the other, as `.earlier_sample.
 measured on it: each section or paragraph against what the PTS prints for it (`own_ee`). What it does not print
 is no site, nor is a place that touches a word it cuts short: neither is owed a note, and neither counts,
 covered or not. `ee_apart` has all their units, not a sample.
+
+**The new style is measured from all the notes, not from those it keeps** (Jorge, 2026-12-25). A site is first
+classified as in the full XML; then it is left out, told or lost alike, if the site itself or every note on it is
+of what the style does not owe (`outside`). Until that day only the notes kept were read: a title, a note next
+to the site and a spelling joined to other words were lost sites if their note had been removed, one in four of
+those counted, and the shares published for the new style were too low (78.0 % instead of 80.7 %).
 """
 from __future__ import annotations
 
+import collections
 import csv
 import difflib
 import functools
@@ -170,8 +177,25 @@ def own_ee(uid: str, base: list) -> tuple:
     return words, marks, out
 
 
-def near(spans, i1, i2, reach) -> bool:
-    return any(a < i2 + reach and b > i1 - reach for a, b in spans)
+class Spans:
+    """Where the notes of a witness stand, `(first word, the one after the last, …)`, found by word."""
+
+    def __init__(self, spans=()):
+        self.at, self.starts, self.ends = (collections.defaultdict(list) for _ in range(3))
+        for s in spans:
+            self.starts[s[0]].append(s)
+            self.ends[s[1]].append(s)
+            for k in range(s[0], s[1]):
+                self.at[k].append(s)
+
+    def near(self, i1: int, i2: int, reach: int) -> bool:
+        return any(k in self.at for k in range(i1 - reach, i2 + reach))
+
+    def on(self, i1: int, i2: int) -> list:
+        """Those that cover a site, as `measure_coverage_bound.covered` has it."""
+        if i1 == i2:                        # insertion after base word i1-1
+            return self.starts.get(i1, []) + self.ends.get(i1, [])
+        return [s for k in range(i1, i2) for s in self.at.get(k, ())]
 
 
 def outside(lemma: str, reading: str, patthana: bool = False) -> bool:
@@ -186,16 +210,22 @@ def outside(lemma: str, reading: str, patthana: bool = False) -> bool:
     return bool(lemma and reading) and ns.kind_of(lemma, reading) in (ns.SPELLING, ns.JOINING, ns.NASAL)
 
 
-def kept_notes(notes: dict, xml_dir: str) -> dict:
-    """`notes` with the readings the XML of `xml_dir` keeps, and no others."""
+def kept_readings(xml_dir: str) -> dict:
+    """`{unit|n: witnesses}` of the readings that the XML of `xml_dir` shows."""
     from foureditions.apparatus import unknown
     kept = {}
     for f in glob.glob(os.path.join(xml_dir, '*.mul.xml')):
         with open(f, encoding='utf-16', newline='') as fh:
             for m, a, unit in unknown.notes_of(fh.read()):
                 kept[f"{unit}|{a.get('n')}"] = set(re.findall(r'<rdg wit="([^"]+)"', m.group(0)))
-    return {k: {**e, 'lecturas': {w: x for w, x in e['lecturas'].items() if w in kept[k]}}
-            for k, e in notes.items() if k in kept}
+    return kept
+
+
+def _text(x) -> str:
+    """The reading in an entry of the sidecar or of the collation's record."""
+    while isinstance(x, dict):
+        x = x.get('lectura')
+    return x if isinstance(x, str) else ''
 
 
 _FILE_OF = {}
@@ -284,24 +314,33 @@ def aligned(uid: str, folder: str, only: str = '') -> tuple:
     return acta, base, bmarks, bw == base, found
 
 
-def classify(uid: str, folder: str, notes: dict, new_style: bool = False, data: tuple = None) -> tuple:
+def _span(note: dict) -> tuple:
+    """The first base word of a note's lemma, and the one after its last."""
+    return note['posicion'] - max(len((note.get('lema') or '').split()), 1), note['posicion']
+
+
+def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple = None) -> tuple:
+    """The sites of a unit no note tells, each with its class, and those told of each witness. `notes`: all those
+    of the full XML; `kept`: for the new style, the readings it shows (`kept_readings`)."""
     from foureditions.alignment import collate as co
     from foureditions.apparatus import collated
     acta, base, bmarks, marks_ok, found = data or aligned(uid, folder)
     n = len(base)
-    published, composed, entries = {}, {}, []
+    published, composed, entries, unshown = {}, {}, [], {}
     for k, e in notes.items():
         if k.rsplit('|', 1)[0] != uid:
             continue
         note = acta['notas'][e['k']]
-        L = max(len((note.get('lema') or '').split()), 1)
-        entries.append((e, note['posicion'] - L, note['posicion']))
-        for w in e['lecturas']:
-            published.setdefault(w, []).append((note['posicion'] - L, note['posicion']))
-    for note in acta['notas']:
-        L = max(len((note.get('lema') or '').split()), 1)
-        for w in note.get('testigos') or {}:
-            composed.setdefault(w, []).append((note['posicion'] - L, note['posicion']))
+        a, b = _span(note)
+        entries.append((e, a, b))
+        for w, x in e['lecturas'].items():
+            published.setdefault(w, []).append((a, b, note.get('lema') or '', _text(x),
+                                                kept is None or w in kept.get(k, ())))
+        for w, x in (e.get('apartan') or {}).items():
+            unshown[e['k'], w] = _text((x or {}).get('que'))
+    for k, note in enumerate(acta['notas']):
+        for w, x in (note.get('testigos') or {}).items():
+            composed.setdefault(w, []).append((*_span(note), note.get('lema') or '', unshown.get((k, w)) or _text(x)))
     titles, aside = [False] * n, {}
     if collated.HEADINGS_NOT_VARIANTS:
         titles, aside = title_words(uid, base), title_reasons(entries)
@@ -311,23 +350,32 @@ def classify(uid: str, folder: str, notes: dict, new_style: bool = False, data: 
             for i1, i2, j1, j2 in bl:
                 readings.setdefault((i1, i2), {})[w] = ' '.join(ww[j1:j2]).lower()
     editions = [w for w in found if w in ('Se', 'Ee', 'Ce', 'Ke')]
-    rows, counts = [], {}
+    rows, counts, patthana = [], {}, uid.startswith('Paṭṭh')
     for w, (ww, wmarks, bl) in found.items():
-        pub, comp = published.get(w, []), composed.get(w, [])
-        if new_style:
-            bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
-                  if not outside(' '.join(base[i1:i2]), ' '.join(ww[j1:j2]), uid.startswith('Paṭṭh'))]
+        pub, comp = Spans(published.get(w, ())), Spans(composed.get(w, ()))
         bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
-              if not only_title(i1, i2, titles, aside.get(w, ()), cb.covered((i1, i2), pub))]
-        counts[w] = {'S': len(bl), 'T': 0}
+              if not only_title(i1, i2, titles, aside.get(w, ()), bool(pub.on(i1, i2)))]
+        counts[w] = {'S': 0, 'T': 0}
         for i1, i2, j1, j2 in bl:
-            if cb.covered((i1, i2), pub):
+            told = pub.on(i1, i2)
+            if kept is not None:
+                on = told or comp.on(i1, i2)
+                if outside(' '.join(base[i1:i2]), ' '.join(ww[j1:j2]), patthana) or \
+                        on and all(outside(x[2], x[3], patthana) for x in on):
+                    continue
+                shown = [x for x in told if x[4] and not outside(x[2], x[3], patthana)]
+            else:
+                shown = told
+            counts[w]['S'] += 1
+            if shown:
                 counts[w]['T'] += 1
                 continue
             lem, rd = ' '.join(base[i1:i2]), ' '.join(ww[j1:j2])
             same = readings.get((i1, i2), {})
             cls = None
-            if i2 - i1 == 1 and not (len(same) == len(editions) and len(set(same.values())) == 1) \
+            if told:                                    # owed by the new style, and not shown
+                cls = 'apartada por el filtro'
+            elif i2 - i1 == 1 and not (len(same) == len(editions) and len(set(same.values())) == 1) \
                     and cb.spelling_by_rule(base[i1], rd, w == 'Ee'):
                 cls = 'grafía por regla'
             elif lem and rd and co.same_reading(rd, lem, w):
@@ -345,14 +393,14 @@ def classify(uid: str, folder: str, notes: dict, new_style: bool = False, data: 
             # a note composed on the site itself and set aside is a loss before any rule by
             # position (Jorge, 2026-12-11): in 45 Eᵉ sites judged by hand, 8 of the 9 losses
             # had been taken for a neighbouring note, a heading or the window's edge
-            elif near(comp, i1, i2, 0) or (i1 == i2 and near(comp, i1, i1 + 1, 0)):
+            elif comp.near(i1, i2, 0) or (i1 == i2 and comp.near(i1, i1 + 1, 0)):
                 cls = 'apartada por el filtro'
             elif any(HEADING.search(x) for x in base[i1:i2] + ww[j1:j2]) and \
                     (not rd or not lem or i2 - i1 <= 3 or j2 - j1 <= 3):
                 cls = 'rótulo o colofón'
             elif (i1 < 10 or i2 > n - 10) and (j2 - j1) > (i2 - i1):
                 cls = 'borde de ventana'
-            elif near(pub, i1, i2, 3):
+            elif pub.near(i1, i2, 3):
                 cls = 'nota vecina'
             else:
                 cls = 'sin nota compuesta'
@@ -419,9 +467,9 @@ def xml_readings(xml: str = 'tipitaka-collated') -> dict:
 
 
 def _one(task: tuple) -> tuple:
-    uid, folder, notes, only = task
+    uid, folder, notes, kept, only = task
     data = aligned(uid, folder, only)
-    return uid, only, {style: classify(uid, folder, its, style, data) for style, its in notes.items()}
+    return uid, only, {style: classify(uid, folder, notes, its, data) for style, its in kept.items()}
 
 
 def share(T: int, rows: list) -> dict:
@@ -449,17 +497,17 @@ def main(argv=None):
         drawn['.earlier_sample'] = earlier['sample'], earlier['samples']
     with open(sidecar, encoding='utf-8') as fh:
         every = json.load(fh)
-    by_unit = {}
-    for style in styles:
-        notes = kept_notes(every, os.path.join(cb.PUBLISHED, NEW_STYLE)) if style else every
-        by_unit[style] = {}
-        for k, e in notes.items():
-            by_unit[style].setdefault(k.rsplit('|', 1)[0], {})[k] = e
+    by_unit, shown = {}, {}
+    for k, e in every.items():
+        by_unit.setdefault(k.rsplit('|', 1)[0], {})[k] = e
+    if True in styles:
+        for k, wits in kept_readings(os.path.join(cb.PUBLISHED, NEW_STYLE)).items():
+            shown.setdefault(k.rsplit('|', 1)[0], {})[k] = wits
     wanted = list(dict.fromkeys(u for sample, samples in drawn.values()
                                 for u in sample + [u for s_ in samples.values() for u in s_]))
     apart = [u for u in cb.witness_frame(folder, 'Ee') if own_path.covers(u, 'Ee')]
     # the largest first: one left for the end would keep a single worker busy
-    tasks = [(u, folder, {style: by_unit[style].get(u, {}) for style in styles}, only)
+    tasks = [(u, folder, by_unit.get(u, {}), {style: shown.get(u, {}) if style else None for style in styles}, only)
              for us, only in ((wanted, ''), (apart, 'Ee')) for u in us]
     tasks.sort(key=lambda x: -sizes[x[0]])
     got = {}

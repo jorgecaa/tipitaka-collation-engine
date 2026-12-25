@@ -51,3 +51,53 @@ def test_whole_units_are_shared_without_a_sample():
     rows = [{'class': c} for c in (*M.LOSS, M.LOSS[0], 'elisión')]
     got = M.share(7, rows)
     assert got['recall'] == .7 and sum(got['lost'].values()) == 3
+
+
+def test_the_notes_are_found_as_the_first_test_finds_them():
+    import random
+    from foureditions.research.precision import measure_coverage_bound as cb
+    rnd = random.Random(7)
+    for _ in range(300):
+        spans = [(a, a + rnd.randint(1, 4)) for a in (rnd.randint(0, 25) for _ in range(rnd.randint(0, 6)))]
+        found, i1 = M.Spans(spans), rnd.randint(0, 28)
+        i2 = i1 + rnd.randint(0, 3)
+        assert bool(found.on(i1, i2)) == cb.covered((i1, i2), spans)
+        assert found.near(i1, i2, 3) == any(a < i2 + 3 and b > i1 - 3 for a, b in spans)
+
+
+def _unit(monkeypatch, notes, blocks, base, said, kept, titles=()):
+    """`classify` of a unit made up. `notes`: `(after the last word, lemma, reading, None or why it is set aside)`."""
+    monkeypatch.setattr(M, 'title_words', lambda uid, b: [k in titles for k in range(len(b))])
+    acta = {'notas': [{'posicion': p, 'lema': lemma, 'testigos': {'Se': x}} for p, lemma, x, _ in notes]}
+    side = {f'X 1|{k}': {'k': k, 'lecturas': {} if why else {'Se': {'lectura': x}},
+                         'apartan': {'Se': {'que': {'lectura': x}, 'por': why}} if why else {}}
+            for k, (_, _, x, why) in enumerate(notes)}
+    data = acta, base, set(), True, {'Se': (said, set(), blocks)}
+    rows, counts, _ = M.classify('X 1', '', side, kept, data)
+    return counts['Se']['T'], [r['class'] for r in rows]
+
+
+@needs_dpd
+def test_the_new_style_is_measured_from_all_the_notes(monkeypatch):
+    from foureditions.apparatus import collated
+    base = ('w ' * 20).split() + ['titled', 'naaraṇo', 'dhammo', 'w'] + ('w ' * 20).split()
+    said = ('w ' * 20).split() + ['nāraṇo', 'dhammā', 'w'] + ('w ' * 20).split()
+    spelling, other = (22, 'naaraṇo', 'nāraṇo', None), (23, 'dhammo', 'dhammā', None)
+
+    def run(notes, blocks, kept):
+        return _unit(monkeypatch, notes, blocks, base, said, kept)
+
+    # a spelling next to a word that is only a title: told in the full XML, not owed in the new style
+    assert run([spelling], [(20, 22, 20, 21)], None) == (1, [])
+    assert run([spelling], [(20, 22, 20, 21)], {}) == (0, [])
+    # another word: told if shown, lost if set aside in both
+    assert run([other], [(22, 23, 21, 22)], {'X 1|0': {'Se'}}) == (1, [])
+    assert run([other], [(22, 23, 21, 22)], {}) == (0, ['apartada por el filtro'])
+    low = (*other[:3], 'puntaje 0.88, bajo el umbral 0.93')
+    for kept in (None, {}):
+        assert run([low], [(22, 23, 21, 22)], kept) == (0, ['apartada por el filtro'])
+    # a title set aside, and the neighbour of a note removed, are not lost for being out of the new style
+    title = (23, 'dhammo', 'dhammā', f'{collated.TITULO}: x')
+    for kept in (None, {}):
+        assert run([title], [(22, 23, 21, 22)], kept) == (0, [])
+        assert run([spelling], [(23, 24, 22, 22)], kept) == (0, ['nota vecina'])

@@ -240,30 +240,34 @@ reading counts as reliable only by its own score and the verification rounds: th
 ([rules.md](docs/rules.md)).
 
 There are two samples. The figures in «Found» are of a new one, drawn from the texts collated now. The sample of
-23 December, in the last two columns, is the one to compare with the figures published on 24 December: a
+23 December is the one to compare with the figures of the published notes given on 24 December: a
 difference between the two samples is of the texts drawn, not of the program.
 
 Titles, labels and closing formulas do not count, either as found or as missing: since 22 December
 the notes do not give them as variants. The figures published before 23 December counted them, so they
 cannot be compared with these.
 
-**The new style: 78.0% (71.8–83.0%)**. What it leaves out on purpose (spelling, sandhi, word
+**The new style: 80.7% (74.9–85.4%)**. What it leaves out on purpose (spelling, sandhi, word
 division, nasals, declared abbreviations in the Paṭṭhāna) does not count, either as found or as missing. Readings left out because
 they are unreliable do count as missing.
 
-| Edition | Found | 95% interval | Sample of 23 December | The same on 24 December |
-|---|---|---|---|---|
-| All | 78.0% | 71.8–83.0% | 85.9% | 85.4% |
-| Sᵉ | 85.2% | 80.7–88.9% | 87.1% | 85.3% |
-| Kᵉ | 82.7% | 77.7–87.3% | 83.2% | 83.1% |
-| Cᵉ | 80.5% | 75.3–85.7% | 80.9% | 80.4% |
-| Eᵉ | 82.7% | 76.5–87.4% | 79.6% | 79.6% |
-| Mᵉ | 73.9% | 45.5–90.6% | 83.1% | 81.0% |
+| Edition | Found | 95% interval | Sample of 23 December |
+|---|---|---|---|
+| All | 80.7% | 74.9–85.4% | 88.8% |
+| Sᵉ | 88.2% | 84.2–91.4% | 88.9% |
+| Kᵉ | 87.7% | 82.8–91.7% | 86.7% |
+| Cᵉ | 83.4% | 78.2–88.7% | 82.5% |
+| Eᵉ | 85.2% | 78.8–90.1% | 83.8% |
+| Mᵉ | 82.2% | 67.8–93.3% | 91.3% |
 
-Of what is missing, 62% are readings the collation found and the checks set aside; for the
-other 38% it made no note. The sample and the sorting rules are those of the second test
-below, with the same limits. The last column is of the rules before 25 December. The two new rules leave out
-many places that the notes did give, so the share found is lower in the Paṭṭhāna with no reading lost.
+Of what is missing, 57% are readings the collation found and the checks set aside; for the
+other 43% it made no note. The sample and the sorting rules are those of the second test
+below, with the same limits.
+
+The figures of the new style published before (85.4% on 24 December) were too low and cannot be compared with
+these. The program read only the notes that style keeps, so it counted as missing some titles, some
+spellings joined to other words and some places next to a note removed: one in four of those it called missing.
+It was corrected on 25 December; the figures of the published notes did not change.
 
 **The published notes**, all of them, are the subject of the rest of this section. The two
 figures should not be compared as better or worse.
@@ -295,9 +299,11 @@ The second test, by edition:
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
   both tests of that date. The 99% comes from the first test.
 - Eᵉ in the three works collated on their own path, measured in all their units, not in a sample: Yamaka
-  85.2%, Paṭṭhāna 84.4%, Cūḷaniddesa 89.8%; in the new style, 84.4%, 74.4% and 91.6%. Only the text
+  85.2%, Paṭṭhāna 84.4%, Cūḷaniddesa 89.8%; in the new style, 84.7%, 80.1% and 93.2%. Only the text
   that the PTS prints counts: what it abbreviates, and the places that touch a word it cuts short, do not.
   8 of the 60 units of Eᵉ in the new sample are of these works; in that of 23 December, none.
+- In the new style a place where a spelling and a missing word fall together can be left out of the count, so
+  its figures may be a little high. How much was not measured.
 - In the second test a program sorts the places the notes miss by fixed rules: some
   should not be in the notes (headings, spellings declared identical, word division,
   abbreviations of the edition…), the rest are losses. Reading 45 places of Eᵉ it had
