@@ -8514,8 +8514,32 @@ def _open_at_mark(rows: list, jb: int, witnesses: list, shift: int, marks: set) 
             rows.insert(x + 1, rest)
             opened.append((rows[x], rest))
             x += 1
+        elif CE_PEYYALA and n > 1 and position in marks and witnesses[j] == SIGLUM['bjt']:
+            k = _extended_after_silence(base, words)
+            if k:
+                silent, rest = ['', ''], ['', '']
+                silent[jb], rest[j] = Text(base[:-k]), Text(words[k:])
+                rows[x][jb], rows[x][j] = Text(base[-k:]), Text(words[:k])
+                rows[x:x + 1] = [silent, rows[x], rest]
+                opened.append((rows[x + 1], rest))
+                x += 2
         x += 1
     return opened
+
+
+def _extended_after_silence(base: list, words: list) -> int:
+    """How many words of the base stand before its mark and begin what Cᵉ has there, when a marked
+    passage follows them (`CE_PEYYALA`); 0 if none. Tha-ap 111: the base «catupaññāsito kappe …
+    paṭisambhidā catasso …pe…», Cᵉ «paṭisambhidā catasso ca vimokkhāpi ca aṭṭhime …»: some words Cᵉ
+    has not, and a passage written whole, were one reading. The passage must reach the end, and hold
+    none of the words that would be said absent: in Dhātuk I.6 they are further on, in the same text."""
+    for k in range(min(len(base) - 1, len(words) - EXTENDED_WORDS), 1, -1):
+        if words[:k] == base[-k:]:
+            rest = words[k:]
+            silent = {canonical_sandhi(w) for w in base[:-k]}
+            return k if any(a <= EXTENDED_AHEAD and b == len(rest) - 1 for a, b, _ in _extended_in(rest)) \
+                and not silent & {canonical_sandhi(w) for w in rest} else 0
+    return 0
 
 
 def _close_at_mark(rows: list, jb: int, opened: list, report: dict) -> set:
@@ -8764,7 +8788,72 @@ COUNTED_BY_EDITION = (
     'in full con sitio ambiguo', 'in full donde el testigo también abrevia',
     'escrito en parte donde la base abrevia', 'texto delante de un in full, sin imprimir', 'en la marca, con otra lectura delante',
     'añadido junto a la marca de la base', 'añadido junto a un silencio',
-    'añadido que el testigo calla al lado', 'añadido sin palabra delante', 'adiciones')
+    'añadido que el testigo calla al lado', 'añadido sin palabra delante', 'adiciones',
+    'in full situado por su peyyāla extendido')
+
+#: **The extended peyyālas of Cᵉ** (docs/PLAN-peyyalas-extendidos-ce.md, phase 3; Jorge, 2026-12-25):
+#: passages that Cᵉ writes whole where their formula can be abbreviated, found before the collation
+#: by the formulas alone (`sources.ce_peyyala`, `data/support/ce-peyyala.json`). At a mark of the VRI
+#: the text of Cᵉ without base that begins with one of them is what that mark leaves out, also where
+#: the words before the mark are repeated and the place was not known: MN 63, «asassato lokoti vā
+#: …pe…», 36 words. It is said `in full` (D1). **A mark is not a reason to be silent**: a word of Cᵉ
+#: inside a passage that the VRI writes too is a reading as any other («taṃ tatiyaṃ jhānaṃ»), and
+#: where the VRI has no mark a passage is still an addition. `False`: as before.
+CE_PEYYALA = True
+EXTENDED_WORDS = 3          # words of a marked passage, at least
+EXTENDED_AHEAD = 2          # words of the text without base before the passage, at most: «abhikkantaṃ
+                            # bhante [abhikkantaṃ bhante seyyathāpi…]» (Vin V.34)
+EXTENDED_OTHER = 'palabra distinta dentro de un peyyāla extendido de Cᵉ'
+EXTENDED_ALIKE = 0.5        # words two passages of one formula must share to be compared
+
+
+def _extended_in(words: list) -> list:
+    """`[(first, last, ref)]`: the marked passages of Cᵉ that are whole in `words`, by their indexes."""
+    from foureditions.sources import ce_xml
+    at = {}
+    for i, w in enumerate(words):
+        for ref, n in origin_of(w):
+            at.setdefault(ref, {}).setdefault(n, i)
+    first, last = {}, {}
+    for ref, places in at.items():
+        file, _, page = str(ref).rpartition(':')
+        got = ce_xml.page(file, int(page)) if file and page.isdigit() else None
+        for p in got.passages if got else ():
+            if p.part in ('', ce_xml.FIRST) and p.first in places:
+                first[p.ref] = places[p.first]
+            if p.part in ('', ce_xml.LAST) and p.last in places:
+                last[p.ref] = places[p.last]
+    return sorted((first[r], last[r], r) for r in first
+                  if r in last and last[r] - first[r] + 1 >= EXTENDED_WORDS)
+
+
+def _extended_at_mark(rows: list, jb: int, j: int, q: int, words: list) -> bool:
+    """Do these words of Cᵉ, without base at a mark, begin with a marked passage, and do the two
+    editions go on alike after them (row `q`)?"""
+    if q >= len(rows) or not rows[q][j] or not rows[q][jb] \
+            or not _alike(rows[q][jb].split()[0], rows[q][j].split()[0]):
+        return False
+    return any(a <= EXTENDED_AHEAD for a, _, _ in _extended_in(words))
+
+
+def _extended_other_words(words: list) -> list:
+    """`[[ref, word, usual word]]`: where the marked passages in `words` differ from what Cᵉ prints most
+    often for the same formula (`ananucchaviyaṃ`, vp-mv:94; `ananucchavikaṃ`). For the report: the
+    note says that the passage is written whole, not how."""
+    from foureditions.sources import ce_peyyala
+    out = []
+    for _, _, ref in _extended_in(words):
+        here, usual = (_for_collation(x).split() for x in ce_peyyala.usual(ref))
+        if not usual:
+            continue
+        a, b = ([canonical_sandhi(w) for w in x] for x in (here, usual))
+        same = difflib.SequenceMatcher(None, a, b, autojunk=False)
+        if same.ratio() < EXTENDED_ALIKE:
+            continue                    # the same beginning and end, but another text
+        out += [[ref, ' '.join(here[i:k]), ' '.join(usual[m:n])]
+                for kind, i, k, m, n in same.get_opcodes()
+                if kind != 'equal' and ''.join(a[i:k]) != ''.join(b[m:n])]     # not `nāgo va`, `nāgova`
+    return out
 
 
 def _additions(rows: list, jb: int, witnesses: list, shift: int,
@@ -8936,12 +9025,19 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
                     # Phase 4b: decide using LONG preceding context.
                     elegido = _occurrence_by_context(rows, jb, j, k, b,
                                                       shift, c_anchor)
-                    if elegido is None:
+                    if elegido is None and CE_PEYYALA and apart and t == SIGLUM['bjt'] \
+                            and _extended_at_mark(rows, jb, j, q, after):
+                        # …or Cᵉ's own formulas say that the passage begins here
+                        elegido = after, [w for x in range(max(0, p - 2 * SIDE_AT_SITE), p + 1)
+                                          for w in rows[x][j].split()][-SIDE_AT_SITE:]
+                        how = 'in full situado por su peyyāla extendido'
+                    elif elegido is None:
                         report['in full con sitio ambiguo'] = \
                             report.get('in full con sitio ambiguo', 0) + 1
                         continue
-                    report['in full situado por el contexto'] = \
-                        report.get('in full situado por el contexto', 0) + 1
+                    else:
+                        how = 'in full situado por el contexto'
+                    report[how] = report.get(how, 0) + 1
                     text = Text(elegido[0])
                     previous = elegido[1]
                     sobra = 0
@@ -9004,6 +9100,10 @@ def _additions(rows: list, jb: int, witnesses: list, shift: int,
                     partial[id(rows[p]), t] = len(own)
                     key = 'escrito en parte donde la base abrevia'
                 report[key] = report.get(key, 0) + 1
+                if CE_PEYYALA and t == SIGLUM['bjt']:
+                    other = _extended_other_words(text.split())
+                    if other:
+                        report.setdefault(EXTENDED_OTHER, []).extend(other)
             else:
                 report['adiciones'] = report.get('adiciones', 0) + 1
         for key, n in already.items():

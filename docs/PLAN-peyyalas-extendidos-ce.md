@@ -1,7 +1,8 @@
 # Plan: los peyyāla extendidos de Cᵉ, identificados antes del cotejo
 
 Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; fase 1 hecha, con la muestra respondida
-por Claude a petición de Jorge. Fase 2 hecha: el cotejo lee Cᵉ de su XML y da las mismas notas. Rama: `ce`, creada desde
+por Claude a petición de Jorge. Fase 2 hecha: el cotejo lee Cᵉ de su XML y da las mismas notas. Fase 3 escrita,
+sin compilar ni comprobar en su última versión. Rama: `ce`, creada desde
 `main` (`fa279f54`).
 Este archivo basta para ejecutar el trabajo con el contexto vacío. Sustituye al borrador del encargo
 (`/home/jorge/Escritorio/ce.md`); si difieren, vale este.
@@ -317,6 +318,30 @@ con las marcas puestas y `CE_PEYYALA` apagado.
 - ninguna lectura fiable desaparece sin estar explicada una a una;
 - las demás ediciones no cambian, salvo por el reparto de una nota común;
 - las unidades sin pasajes marcados junto a una marca dan las mismas notas.
+
+**Estado (2026-12-25): escrita; faltan las comprobaciones, que Jorge pidió dejar para el final de todo.**
+
+- **Regla** (`CE_PEYYALA`): si el texto sobrante de Cᵉ está en una marca de la VRI y empieza por un pasaje marcado
+  entero (a dos palabras como mucho), y detrás las dos ediciones siguen igual, se dice `in full` aunque las palabras de
+  delante estén repetidas. Tocar un pasaje marcado no basta: «taṃ tatiyaṃ jhānaṃ» sigue saliendo como diferencia.
+- **Omisión y pasaje en una sola lectura** (Tha-ap 111): se separan. La primera versión daba por omitidas once lecturas
+  de Cᵉ en Dhātuk I.6 que estaban más adelante; ahora se exige que esas palabras no aparezcan en el texto que sigue.
+- **Palabras distintas dentro del pasaje:** en el informe de la unidad, frente al texto más parecido entre los más
+  frecuentes de la misma fórmula.
+- **Huellas:** `ce-peyyala.json` entra en `entries_fingerprint` y en «tablas del cotejo».
+
+Medido con la **primera versión**, la del fallo de Dhātuk I.6: apagada, los `claims` y `fragments` de `units` y
+`declared` son iguales byte a byte a los de la fase 0; encendida, se dicen 10 pasajes más; en 1.194 unidades al azar
+cambian 16, leídas una a una. Los archivos `peyyala_ce_ext_after*` son de esa versión: hay que rehacerlos.
+
+**Pendiente, con una sola compilación al final:**
+
+1. Compilar, y `not_compiled()` vacío. Hoy faltan `collate` y `ce_peyyala`: hasta entonces se usa su versión en Python.
+2. `tests/test_ce_extended.py`, `test_ce_peyyala.py` y `test_ce_xml.py`.
+3. `measure_peyyala_ce`: `--off CE_PEYYALA` contra `ext_before`, y `ext_after`, en `units` y `declared`.
+4. Motivo de cada pasaje de ocho palabras o más que siga sin decirse.
+5. Batería completa.
+6. Apadāna y una segunda muestra al azar, con la regla encendida y apagada.
 
 ### Fase 4. La nasal final de la PTS en los bordes de nota
 

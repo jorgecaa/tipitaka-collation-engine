@@ -6497,6 +6497,8 @@ def entries_fingerprint(argv: list) -> dict:
             os.path.join(workspace_root(), 'data', 'units', 'patthana-ventanas.json'),
             os.path.join(workspace_root(), 'data', 'units', 'ee-aparte.json'),
             project_path('editorial', 'cotejo', 'fiabilidad-camino-propio.json')]),
+        # the extended peyyālas of Cᵉ, that the collation takes as what a mark leaves out
+        'peyyāla extendidos de Cᵉ': _fingerprint_of([project_path('data', 'support', 'ce-peyyala.json')]),
         'VRI (vri-xml)': _fingerprint_of(aqui('vri-xml/*.xml')),
         'tailandesa (Canonical)': _fingerprint_of(aqui('Canonical/*')),
         'camboyana (khmer/Canonical)': _fingerprint_of(aqui('khmer/Canonical/*.txt')),
@@ -6623,7 +6625,8 @@ def collation_fingerprint(argv: list) -> str:
         parts['por unidad'] = repr((sorted(_READERS_BY_UNIT), _gretil_transcribed_repr()))
     parts['código del cotejo'] = _fingerprint_of(code)
     parts['tablas del cotejo'] = _fingerprint_of([project_path(x) for x in (
-        'foureditions.json', 'bjt-tree.json', 'ce-apparatus-sigla.json')])
+        'foureditions.json', 'bjt-tree.json', 'ce-apparatus-sigla.json')]
+        + [project_path('data', 'support', 'ce-peyyala.json')])
     parts['interruptores'] = repr((NEST, HARMONIZE, THROUGHOUT, DOUBLE_VYA_SPELLING, CROSS_BLOCK, VRI_VL, SUBVARIANTS,
                                     os.environ.get('FOUREDITIONS_MS', '1'),
                                     os.environ.get('FOUREDITIONS_KE', '1'), own_path.ON,

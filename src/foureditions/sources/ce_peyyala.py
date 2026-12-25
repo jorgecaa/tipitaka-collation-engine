@@ -37,6 +37,7 @@ _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.ce_peyya
 
 import argparse
 import collections
+import difflib
 import functools
 import hashlib
 import json
@@ -381,6 +382,38 @@ def current(file: str, entries: list) -> tuple:
 def passages(file: str) -> tuple:
     """`current` of the marked passages of a file of Cᵉ."""
     return current(file, _table(MARKED).get(file, []))
+
+
+def _plain(text: str) -> str:
+    """The words alone, without capitals nor punctuation."""
+    return ' '.join(re.findall(r'[^\W\d_]+', text.lower()))
+
+
+@functools.lru_cache(maxsize=1)
+def _by_formula() -> tuple:
+    """`({ref: its entry}, {formula: Counter of its texts})` of all the marked passages."""
+    entries, texts = {}, {}
+    for found in _table(MARKED).values():
+        for x in found:
+            entries[x['from']] = x
+            texts.setdefault(x['short'], collections.Counter())[_plain(x['text'])] += 1
+    return entries, texts
+
+
+def usual(ref: str) -> tuple:
+    """`(text, usual)` of the marked passage `ref`: as it is printed there, and the most alike of the texts
+    that Cᵉ prints more often for the same formula; '' if there is none. One formula leaves out
+    several texts (`ananucchaviyaṃ moghapurisa…`, to one monk; `… bhikkhave tesaṃ moghapurisānaṃ…`)."""
+    entries, texts = _by_formula()
+    x = entries.get(ref)
+    if x is None:
+        return '', ''
+    here, times = _plain(x['text']), texts[x['short']]
+    words = here.split()
+
+    def alike(text):
+        return difflib.SequenceMatcher(None, words, text.split(), autojunk=False).ratio(), times[text], text
+    return here, max((t for t in times if times[t] > times[here]), key=alike, default='')
 
 
 def main(argv: list) -> int:
