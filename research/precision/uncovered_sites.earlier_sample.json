@@ -375,97 +375,97 @@
  },
  "units_without_base_marks": [],
  "all": {
-  "p_noise": 0.6719512039185329,
+  "p_noise": 0.6710062894088337,
   "p_noise_95": [
-   0.6159379986516061,
-   0.7280241568046686
+   0.6153745876229942,
+   0.7269961239668493
   ],
-  "recall": 0.9161640929392592,
+  "recall": 0.9165553422366884,
   "recall_95": [
-   0.8912131194399077,
-   0.9366026871006652
+   0.8915727279486467,
+   0.9369000151069545
   ],
-  "unreliable_site_share": 0.05053982423015183,
+  "unreliable_site_share": 0.05045662095944325,
   "shares": {
-   "idéntica (lista)": 0.23935538018715136,
-   "apartada por el filtro": 0.19082647197350674,
-   "sin nota compuesta": 0.13722232410796043,
-   "in full": 0.11369082161691352,
-   "abreviación del testigo": 0.10416750506044956,
-   "sandhi (canónica del cotejo)": 0.06771089374293007,
-   "unión": 0.049915775852610665,
-   "nota vecina": 0.04711577539900367,
-   "rótulo o colofón": 0.03615000996262074,
-   "borde de ventana": 0.010307306982839238,
-   "elisión": 0.00353773511401405
+   "idéntica (lista)": 0.2408550056517246,
+   "apartada por el filtro": 0.19202205085066584,
+   "sin nota compuesta": 0.13697165974050046,
+   "in full": 0.10924825652377099,
+   "abreviación del testigo": 0.10482014233581631,
+   "sandhi (canónica del cotejo)": 0.06813512059927447,
+   "unión": 0.05022851153665494,
+   "nota vecina": 0.04741096833143833,
+   "rótulo o colofón": 0.03637649944216423,
+   "borde de ventana": 0.010371885017435968,
+   "elisión": 0.0035598999705539042
   },
   "xml_readings": {
-   "reliable": 434901,
-   "unreliable": 124422
+   "reliable": 435884,
+   "unreliable": 123481
   },
-  "xml_unreliable": 0.22245107031178765
+  "xml_unreliable": 0.22075210283088859
  },
  "by_witness": {
   "Se": {
-   "p_noise": 0.4986551824748759,
+   "p_noise": 0.48120464640712096,
    "p_noise_95": [
-    0.37821236895634014,
-    0.6146865291367646
+    0.35980597187015756,
+    0.5978735433281546
    ],
-   "recall": 0.9218241835519336,
+   "recall": 0.9223816467633242,
    "recall_95": [
-    0.8896797122103449,
-    0.9483763572835683
+    0.8902889108920284,
+    0.9487537293412064
    ],
-   "unreliable_site_share": 0.05727688237392933,
+   "unreliable_site_share": 0.05695562843783527,
    "shares": {
-    "apartada por el filtro": 0.35917608772017473,
-    "abreviación del testigo": 0.1462481688090332,
-    "sin nota compuesta": 0.14216872980494946,
-    "in full": 0.12464276933911675,
-    "nota vecina": 0.07674307044657495,
-    "unión": 0.05143480030007918,
-    "sandhi (canónica del cotejo)": 0.05082126069284494,
-    "borde de ventana": 0.022632341772529978,
-    "rótulo o colofón": 0.02184778389843021,
-    "elisión": 0.003763217010745231,
-    "idéntica (lista)": 0.000521770205521438
+    "apartada por el filtro": 0.37234611519864724,
+    "abreviación del testigo": 0.15161069840869806,
+    "sin nota compuesta": 0.14644923839423177,
+    "in full": 0.09340106431458772,
+    "nota vecina": 0.07963416686072998,
+    "unión": 0.05332077700192892,
+    "sandhi (canónica del cotejo)": 0.05268474053657227,
+    "borde de ventana": 0.023462209275509797,
+    "rótulo o colofón": 0.02264888376037376,
+    "elisión": 0.003901204123844982,
+    "idéntica (lista)": 0.0005409021248754882
    },
    "xml_readings": {
-    "reliable": 113525,
-    "unreliable": 26132
+    "reliable": 113964,
+    "unreliable": 25706
    },
-   "xml_unreliable": 0.1871155760183879
+   "xml_unreliable": 0.18404811341018115
   },
   "Ee": {
-   "p_noise": 0.7039071513812496,
+   "p_noise": 0.7034403018975871,
    "p_noise_95": [
-    0.6152813139565498,
-    0.7811852133874236
+    0.6149703546593595,
+    0.7810163131065386
    ],
-   "recall": 0.8660852565394647,
+   "recall": 0.8661805327606334,
    "recall_95": [
-    0.815997510252143,
-    0.9083400359439024
+    0.81602270904283,
+    0.9084701753356952
    ],
-   "unreliable_site_share": 0.08508016697517498,
+   "unreliable_site_share": 0.08501622450078888,
    "shares": {
-    "idéntica (lista)": 0.3282016668645312,
-    "apartada por el filtro": 0.17807602863987326,
-    "sin nota compuesta": 0.11801681997887728,
-    "abreviación del testigo": 0.1149993499666394,
-    "unión": 0.07104535306314982,
-    "sandhi (canónica del cotejo)": 0.054798136514788647,
-    "rótulo o colofón": 0.04556562860890364,
-    "nota vecina": 0.03724558747668229,
-    "in full": 0.036189174747902425,
-    "borde de ventana": 0.015862254138652068
+    "idéntica (lista)": 0.3287191423099113,
+    "apartada por el filtro": 0.17835680104761967,
+    "sin nota compuesta": 0.11820289705479327,
+    "abreviación del testigo": 0.1151806693987158,
+    "unión": 0.07115737024474968,
+    "sandhi (canónica del cotejo)": 0.05488453671613403,
+    "rótulo o colofón": 0.04563747191848728,
+    "nota vecina": 0.03727425415573233,
+    "in full": 0.034699593005037485,
+    "borde de ventana": 0.015887264148819136
    },
    "xml_readings": {
-    "reliable": 108552,
-    "unreliable": 35690
+    "reliable": 108671,
+    "unreliable": 35578
    },
-   "xml_unreliable": 0.24743140000831934
+   "xml_unreliable": 0.24664295766348468
   },
   "Ce": {
    "p_noise": 0.5134180106531961,
@@ -494,40 +494,40 @@
    },
    "xml_readings": {
     "reliable": 100274,
-    "unreliable": 28607
+    "unreliable": 28616
    },
-   "xml_unreliable": 0.22196444782396163
+   "xml_unreliable": 0.22201877570020948
   },
   "Ke": {
-   "p_noise": 0.36689573131262204,
+   "p_noise": 0.36103168082619996,
    "p_noise_95": [
-    0.25887235108315326,
-    0.4810438559929884
+    0.2522740635450885,
+    0.47572785022998243
    ],
-   "recall": 0.9143311269610446,
+   "recall": 0.9147364718448168,
    "recall_95": [
-    0.8807042406356683,
-    0.9423192032121275
+    0.8813017028282476,
+    0.9427751159129738
    ],
-   "unreliable_site_share": 0.06348456225010175,
+   "unreliable_site_share": 0.06337492719902231,
    "shares": {
-    "apartada por el filtro": 0.458045774712755,
-    "sin nota compuesta": 0.175058493974623,
-    "in full": 0.11743851760888246,
-    "rótulo o colofón": 0.07158699290819205,
-    "unión": 0.05550551219172676,
-    "nota vecina": 0.053527296648098056,
-    "abreviación del testigo": 0.038909359363070925,
-    "sandhi (canónica del cotejo)": 0.010727478499350806,
-    "borde de ventana": 0.007498148697858452,
-    "idéntica (lista)": 0.006106311339892484,
-    "elisión": 0.0055961140555500595
+    "apartada por el filtro": 0.46383521284902673,
+    "sin nota compuesta": 0.17513310632477327,
+    "in full": 0.10885184530167734,
+    "rótulo o colofón": 0.07249181179242607,
+    "unión": 0.05620707030403027,
+    "nota vecina": 0.05377347572786939,
+    "abreviación del testigo": 0.039401151540601066,
+    "sandhi (canónica del cotejo)": 0.010863067727674381,
+    "borde de ventana": 0.007592921033767546,
+    "idéntica (lista)": 0.006183491643029854,
+    "elisión": 0.005666845755124071
    },
    "xml_readings": {
-    "reliable": 105839,
-    "unreliable": 17783
+    "reliable": 106264,
+    "unreliable": 17371
    },
-   "xml_unreliable": 0.14384980019737587
+   "xml_unreliable": 0.14050228495167227
   },
   "Ms": {
    "p_noise": 0.6217281674686398,
