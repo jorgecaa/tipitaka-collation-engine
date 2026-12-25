@@ -1,7 +1,7 @@
 # Plan: los peyyāla extendidos de Cᵉ, identificados antes del cotejo
 
-Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; fase 1 escrita, a falta de que Jorge
-vea la muestra. El cotejo no se ha tocado. Rama: `ce`, creada desde
+Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; fase 1 hecha, con la muestra respondida
+por Claude a petición de Jorge. El cotejo no se ha tocado. Rama: `ce`, creada desde
 `main` (`fa279f54`).
 Este archivo basta para ejecutar el trabajo con el contexto vacío. Sustituye al borrador del encargo
 (`/home/jorge/Escritorio/ce.md`); si difieren, vale este.
@@ -212,7 +212,7 @@ Cada fase acaba con un resultado escrito aquí y espera la aprobación de Jorge 
 **Hecho cuando:** los ejemplos de arriba salen como dice la tabla, y Jorge ha visto la muestra. Los que faltan
 frente a lo publicado se clasifican con ejemplos; esa lista no se usa para ajustar el detector.
 
-**Resultado (2026-12-25): escrita y probada; falta que Jorge lea la muestra.**
+**Resultado (2026-12-25): hecha. La muestra la respondió Claude, a petición de Jorge; él no la ha revisado.**
 
 `ce_peyyala.py`, compilado, recorre 183 libros de Cᵉ (2,31 millones de palabras) en 30 segundos. Fuera quedan el
 Paṭṭhāna, los comentarios y los dos archivos `anya-vm` (Visuddhimagga), que el plan contaba entre los 192
@@ -269,7 +269,19 @@ pasaje está varias veces en la página cuenta el mejor sitio: son máximos.
 (15 pruebas), `measure_ce_marks.py` y la muestra, `research/precision/ce_peyyala_muestra.md`. `--check` confirma que las
 referencias son las que dan hoy las fuentes.
 
-**No medido:** cuántos marcados son correctos (es lo que dirá la muestra) y cuántos caen donde la VRI abrevia. La batería
+**La muestra.** No es una revisión independiente: el mismo sistema escribió el detector.
+
+| | Sí | Límites mal puestos | No |
+|---|---|---|---|
+| Marcados (40) | 38 | 0 | 2 (`dn-2-3:196`, `dn-3-5:228`) |
+| Dudosos (20) | 10 | 7 | 3 |
+
+Con 40 casos, el acierto de los marcados queda entre el 83 % y el 99 % (intervalo del 95 %). Los diez dudosos correctos se
+apartaron por el comienzo repetido (5), por poco contexto (4) o por las dos cosas (1). El criterio no se cambia. El caso
+negativo, `kn-iti:318`, se da por bueno: Cᵉ no abrevia nunca en el Itivuttaka. `measure_ce_marks --sample` sobrescribe las
+respuestas.
+
+**No medido:** cuántos marcados caen donde la VRI abrevia. La batería
 completa no se ha repetido: pasan las 179 pruebas de los módulos cercanos.
 
 ### Fase 2. El XML al vuelo

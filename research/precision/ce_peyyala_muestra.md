@@ -4,6 +4,17 @@
 
 **Respuesta:** `sí` = es un peyyāla extendido con esos límites; `límites` = lo es, pero empieza o acaba en otra palabra; `no` = no lo es.
 
+**Quién responde:** Claude (Opus 5.6), el 2026-12-25, a petición de Jorge. No son respuestas de Jorge ni las ha
+revisado. Se juzgó con el texto que aquí se ve; en 14, 17, 43, 44, 53 y 54 se leyó además el contexto de la abreviación.
+
+| | sí | límites | no |
+|---|---|---|---|
+| Marcados (40) | 38 | 0 | 2 |
+| Dudosos (20) | 10 | 7 | 3 |
+
+**`kn-iti:318`,** «vuttaṃ hetaṃ bhagavatā vuttamarahatāti me sutaṃ»: no es un peyyāla extendido. Es el encabezamiento de
+cada sutta del Itivuttaka, y Cᵉ no tiene ninguna marca de abreviación en esa obra.
+
 
 ## Marcados
 
@@ -13,7 +24,7 @@
 
 - Abreviado en VRI una vez; `s0402m1:35`: bhagavā tenupasaṅkami; upasaṅkamitvā bhagavatā saddhiṃ sammodi. Sammodanīyaṃ kathaṃ …pe… ekamantaṃ nisinno kho so brāhmaṇo bhagavantaṃ etadavoca kiṃvādī
 
-Respuesta:
+Respuesta: **sí**
 
 ### 2. `an-10:62` — 3 palabras
 
@@ -21,7 +32,7 @@ Respuesta:
 
 - Abreviado en VRI una vez; `s0403m2:64`: saṅkilesaṃ vodānaṃ vuṭṭhānaṃ yathābhūtaṃ pajānāti. Yampi, bhikkhave, tathāgato …pe… idampi, bhikkhave, tathāgatassa tathāgatabalaṃ hoti, yaṃ balaṃ āgamma
 
-Respuesta:
+Respuesta: **sí**
 
 ### 3. `an-10-3:390` — 8 palabras
 
@@ -30,7 +41,7 @@ Respuesta:
 - Abreviado en Cᵉ una vez; `an-10-3:396`: no vipajjati, yaṃ vamanaṃ āgamma jātidhammā sattā jātiyā parimuccanti -…pe…- sokaparidevadukkhadomanassupāyāsadhammā sattā sokaparidevadukkhadomanassupāyāsehi parimuccantī ti. 10. 3. 1.
 - Abreviado en VRI una vez; `s0404m3:109`: vipajjati, yaṃ vamanaṃ āgamma jātidhammā sattā jātiyā parimuccanti …pe… sokaparidevadukkhadomanassupāyāsadhammā sattā sokaparidevadukkhadomanassupāyāsehi parimuccanti? Sammādiṭṭhikassa, bhikkhave, micchādiṭṭhi vantā
 
-Respuesta:
+Respuesta: **sí**
 
 ### 4. `an-8:106` — 5 palabras
 
@@ -39,7 +50,7 @@ Respuesta:
 - Abreviado en Cᵉ 57 veces; `an-3-2:408`: sāvatthinidānaṃ 35. Atha kho aññataro bhikkhu yena bhagavā tenupasaṅkami -…pe…- ekamantaṃ nisinno kho so bhikkhu bhagavantaṃ etadavoca :
 - Abreviado en VRI 28 veces; `s0303m:113`: Sāvatthinidānaṃ. Atha kho aññataro bhikkhu yena bhagavā tenupasaṅkami …pe… ekamantaṃ nisinno kho so bhikkhu bhagavantaṃ etadavoca avijjā
 
-Respuesta:
+Respuesta: **sí**
 
 ### 5. `an-9:486` — 3 palabras
 
@@ -47,7 +58,7 @@ Respuesta:
 
 - Abreviado en Cᵉ una vez; `an-5:30`: āyatane. So sace ākaṅkhati Āsavānaṃ khayā (anāsavaṃ cetovimuttiṃ paññāvimuttiṃ) -…pe…- sacchikatvā upasampajja vihareyyanti, tatra tatreva sakkhibhabbataṃ pāpuṇāti sati
 
-Respuesta:
+Respuesta: **sí**
 
 ### 6. `an-9:512` — 6 palabras
 
@@ -56,7 +67,7 @@ Respuesta:
 - Abreviado en Cᵉ una vez; `sn-4-1-12:234`: viharati ghositārāme. Atha kho ghosito gahapati yenāyasmā ānando tenupasaṅkami -…pe…- ekamantaṃ nisinno kho ghosito gahapati āyasmantaṃ ānandaṃ etadavoca:
 - Abreviado en VRI una vez; `s0304m:129`: ghositārāme. Atha kho ghosito gahapati yenāyasmā ānando tenupasaṅkami …pe… ekamantaṃ nisinno kho ghosito gahapati āyasmantaṃ ānandaṃ etadavoca
 
-Respuesta:
+Respuesta: **sí**
 
 ### 7. `ap-yam-4:494` — 8 palabras
 
@@ -64,7 +75,7 @@ Respuesta:
 
 - Abreviado en VRI una vez; `abh03m4:148`: yassa cittassa anantarā aggamaggaṃ paṭilabhissanti asaññasattānaṃ tesaṃ tattha …pe… itaresaṃ catuvokārānaṃ pañcavokārānaṃ tesaṃ tattha …pe… . (Yassakampi
 
-Respuesta:
+Respuesta: **sí**
 
 ### 8. `ap-yam-6:114` — 5 palabras
 
@@ -73,7 +84,7 @@ Respuesta:
 - Abreviado en Cᵉ 4 veces; `ap-yam-6:48`: kāyasaṅkhāro ca uppajjittha, vacīsaṅkhāro ca uppajjissati. Yassa vā pana -…pe…- āmantā. 92. Yassa kāyasaṅkhāro uppajjittha tassa cittasaṅkhāro uppajjissatīti:
 - Abreviado en VRI 6 veces; `abh03m5:29`: (yassa vā pana …pe… āmantā yassa kāyasaṅkhāro)
 
-Respuesta:
+Respuesta: **sí**
 
 ### 9. `dn-1:54` — 5 palabras
 
@@ -82,7 +93,7 @@ Respuesta:
 - Abreviado en Cᵉ 2 veces; `dn-1:56`: hoti arogo parammaraṇā asaññīti naṃ paññāpenti. Arūpī attā hoti -…pe…- rūpī ca arūpī ca attā hoti -…pe…-. Neva
 - Abreviado en VRI 3 veces; `s0101m:82`: paraṃ maraṇā nevasaññīnāsaññīti naṃ paññapenti arūpī attā hoti …pe… rūpī ca arūpī ca attā hoti …pe… nevarūpī
 
-Respuesta:
+Respuesta: **sí**
 
 ### 10. `dn-1:138` — 3 palabras
 
@@ -91,7 +102,7 @@ Respuesta:
 - Abreviado en Cᵉ 11 veces; `an-3-2:454`: cittaṃ -…pe…- saṅkhittaṃ vā cittaṃ -…pe…- vikkhittaṃ vā cittaṃ -…pe…- mahaggataṃ vā cittaṃ -…pe…- amahaggataṃ vā cittaṃ -…pe…-
 - Abreviado en VRI 8 veces; `s0202m:256`: …pe… saṅkhittaṃ vā cittaṃ …pe… vikkhittaṃ vā cittaṃ …pe… mahaggataṃ vā cittaṃ …pe… amahaggataṃ vā cittaṃ …pe…
 
-Respuesta:
+Respuesta: **sí**
 
 ### 11. `dn-1-11:520` — 3 palabras
 
@@ -100,7 +111,7 @@ Respuesta:
 - Abreviado en Cᵉ 4 veces; `kn-ps-1-1-17:214`: cittaṃ -…pe…- asamāhitaṃ vā cittaṃ -…pe…- vimuttaṃ vā cittaṃ -…pe…- avimuttaṃ vā cittaṃ Avimuttaṃ cittanti pajānāti. Taṃ ñātaṭṭhena
 - Abreviado en VRI 8 veces; `s0203m:159`: …pe… asamāhitaṃ vā cittaṃ …pe… vimuttaṃ vā cittaṃ …pe… avimuttaṃ vā cittaṃ avimuttaṃ cittanti pajānāti. So anekavihitaṃ
 
-Respuesta:
+Respuesta: **sí**
 
 ### 12. `dn-1-11:560` — 35 palabras
 
@@ -109,7 +120,7 @@ Respuesta:
 - Abreviado en Cᵉ 11 veces; `dn-1-6:396`: viggāhikakathaṃ anuyuttā viharanti, seyyathidaṃ: na tvaṃ imaṃ dhammavinayaṃ ājānāsi -…pe…- nibbeṭhehi vā sace pahosīti. Iti vā iti evarūpāya
 - Abreviado en VRI 10 veces; `s0303m:3`: kathaṃ kattā hoti na tvaṃ imaṃ dhammavinayaṃ ājānāsi …pe… nibbeṭhehi vā sace pahosīti. Evaṃ kho, gahapati, kathaṃ
 
-Respuesta:
+Respuesta: **sí**
 
 ### 13. `dn-1-11:588` — 2 palabras
 
@@ -117,7 +128,7 @@ Respuesta:
 
 - Abreviado en Cᵉ una vez; `dn-1-6:344`: -…pe…- sattānaṃ cutūpapātañāṇāya cittaṃ abhinīharati -…pe…- so dibbena cakkhunā -…pe…- satte passati cavamāne upapajjamāne -…pe…- sugate duggate yathākammūpage
 
-Respuesta:
+Respuesta: **sí**
 
 ### 14. `dn-2-3:196` — 34 palabras
 
@@ -125,7 +136,7 @@ Respuesta:
 
 - Abreviado en VRI una vez; `vin02m3:269`: visākhaṃ migāramātaraṃ dhammiyā kathāya sandassesi samādapesi samuttejesi sampahaṃsesi …pe… padakkhiṇaṃ katvā pakkāmi. Atha kho bhagavā etasmiṃ nidāne
 
-Respuesta:
+Respuesta: **no** — la abreviación citada (Visākhā) sustituye solo «atha kho … bhagavatā dhammiyā kathāya sandassitā … uṭṭhāyāsanā bhagavantaṃ abhivādetvā», escrito entero en el mismo párrafo de la VRI. Aquí hay además un hecho propio del relato: la invitación de Cunda a comer y su aceptación.
 
 ### 15. `dn-2-3:202` — 5 palabras
 
@@ -134,7 +145,7 @@ Respuesta:
 - Abreviado en Cᵉ 57 veces; `an-3-2:284`: 4. 4. Atha kho aññataro brāhmaṇaparibbājako yena bhagavā tenupasaṅkami -…pe…- ekamantaṃ nisinno kho so brāhmaṇaparibbājako bhagavantaṃ etadavoca :
 - Abreviado en VRI 28 veces; `s0303m:60`: kūṭāgārasālāyaṃ. Atha kho mahāli licchavi yena bhagavā tenupasaṅkami …pe… ekamantaṃ nisinno kho mahāli licchavi bhagavantaṃ etadavoca Pūraṇo,
 
-Respuesta:
+Respuesta: **sí**
 
 ### 16. `dn-3-10:468` — 9 palabras
 
@@ -142,7 +153,7 @@ Respuesta:
 
 - Abreviado en VRI una vez; `s0404m2:6`: Tatra kho āyasmā sāriputto bhikkhū āmantesi …pe… āyasmā sāriputto etadavoca Puggalopi, āvuso, duvidhena veditabbo sevitabbopi
 
-Respuesta:
+Respuesta: **sí**
 
 ### 17. `dn-3-5:228` — 14 palabras
 
@@ -151,7 +162,7 @@ Respuesta:
 - Abreviado en Cᵉ una vez; `mn-3:38`: evaṃdiṭṭhino: asassato attā ca loko ca, idameva saccaṃ moghamaññanti. -…pe…- sassato ca asassato ca attā ca loko ca
 - Abreviado en VRI una vez; `s0203m:29`: asassato attā ca loko ca, idameva saccaṃ moghamaññanti …pe… sassato ca asassato ca attā ca loko ca
 
-Respuesta:
+Respuesta: **no** — en MN 102 la marca sigue a «asassato …» y ocupa el lugar de lo que se dice de esa opinión. Aquí el pasaje sigue a «sassato …» e incluye la opinión siguiente, «asassato attā ca loko ca», que es otro miembro de la serie y no texto repetido.
 
 ### 18. `kn-ap-1-33:612` — 5 palabras
 
@@ -159,7 +170,7 @@ Respuesta:
 
 - Abreviado en VRI 204 veces; `s0510m1:27`: (sāsanaṃ paṭisambhidā catasso …pe… kataṃ buddhassa sāsanaṃ)
 
-Respuesta:
+Respuesta: **sí**
 
 ### 19. `kn-ap-1-45:158` — 6 palabras
 
@@ -167,7 +178,7 @@ Respuesta:
 
 - Abreviado en VRI 204 veces; `s0510m1:27`: (sāsanaṃ paṭisambhidā catasso …pe… kataṃ buddhassa sāsanaṃ)
 
-Respuesta:
+Respuesta: **sí** — «catasso ca» es lectura de Cᵉ; el «ca» cierra el primer pāda.
 
 ### 20. `kn-ap-1-45:256` — 6 palabras
 
@@ -175,7 +186,7 @@ Respuesta:
 
 - Abreviado en VRI 204 veces; `s0510m1:27`: (sāsanaṃ paṭisambhidā catasso …pe… kataṃ buddhassa sāsanaṃ)
 
-Respuesta:
+Respuesta: **sí** — «catasso ca» es lectura de Cᵉ; el «ca» cierra el primer pāda.
 
 ### 21. `kn-ap-2:116` — 6 palabras
 
@@ -184,7 +195,7 @@ Respuesta:
 - Abreviado en Cᵉ 4 veces; `kn-ap-2:6`: tadā, duggatiṃ nābhijānāmi thūpakārassidaṃ phalaṃ. 23. Kilesā jhāpitā mayhaṃ -…pe…- viharāmi anāsavā. 24. Svāgataṃ vata me āsi -…pe…-
 - Abreviado en VRI 33 veces; `s0510m2:23`: (kilesā jhāpitā mayhaṃ …pe… viharāmi anāsavā svāgataṃ)
 
-Respuesta:
+Respuesta: **sí**
 
 ### 22. `kn-ps-1-2:262` — 14 palabras
 
@@ -193,7 +204,7 @@ Respuesta:
 - Abreviado en Cᵉ una vez; `kn-ps-1-2:266`: hetu: diṭṭhi hissa pāpikā assādadiṭṭhi micchādiṭṭhi, micchādiṭṭhi diṭṭhigataṃ diṭṭhigahanaṃ -…pe…- diṭṭhābhiniveso diṭṭhiparāmāso. Imehi aṭṭhārasahi ākārehi pariyuṭṭhitacittassa saññogo. Atthi
 - Abreviado en VRI una vez; `s0517m:129`: Diṭṭhi hissa pāpikā assādadiṭṭhi micchādiṭṭhi. Micchādiṭṭhi diṭṭhigataṃ diṭṭhigahanaṃ …pe… diṭṭhābhiniveso diṭṭhiparāmāso imehi aṭṭhārasahi ākārehi pariyuṭṭhitacittassa saññogo. Atthi
 
-Respuesta:
+Respuesta: **sí**
 
 ### 23. `kn-ps-2:4` — 20 palabras
 
@@ -202,7 +213,7 @@ Respuesta:
 - Abreviado en Cᵉ una vez; `kn-ps-2:8`: sañjāyati: dassanaṭṭhena sammādiṭṭhi maggo sañjāyati, abhiniropanaṭṭhena sammāsaṅkappo maggo sañjāyati -…pe…- avikkhepaṭṭhena sammāsamādhi maggo sañjāyati. Evaṃ maggo sañjāyati. So
 - Abreviado en VRI una vez; `s0517m:3`: Dassanaṭṭhena sammādiṭṭhi maggo sañjāyati, abhiniropanaṭṭhena sammāsaṅkappo maggo sañjāyati …pe… avikkhepaṭṭhena sammāsamādhi maggo sañjāyati. Evaṃ maggo sañjāyati. So
 
-Respuesta:
+Respuesta: **sí**
 
 ### 24. `mn-1-4:640` — 7 palabras
 
@@ -210,7 +221,7 @@ Respuesta:
 
 - Abreviado en Cᵉ una vez; `dn-1-6:398`: imāya ca ariyāya santuṭṭhiyā samannāgato vivittaṃ senāsanaṃ bhajati araññaṃ -…pe…- palālapuñjaṃ. So pacchābhattaṃ piṇḍapātapaṭikkanto nisīdati pallaṅkaṃ ābhujitvā ujuṃ
 
-Respuesta:
+Respuesta: **sí**
 
 ### 25. `mn-1-4:648` — 8 palabras
 
@@ -218,7 +229,7 @@ Respuesta:
 
 - Abreviado en Cᵉ 3 veces; `mn-2-2:182`: āsavānaṃ khayañāṇāya cittaṃ abhininnāmeti. So idaṃ dukkhanti yathābhūtaṃ pajānāti -…pe…- ayaṃ dukkhanirodhagāminīpaṭipadāti yathābhūtaṃ pajānāti. Ime āsavāti yathābhūtaṃ pajānāti
 
-Respuesta:
+Respuesta: **sí**
 
 ### 26. `mn-2-2:160` — 6 palabras
 
@@ -226,7 +237,7 @@ Respuesta:
 
 - Abreviado en VRI 2 veces; `s0202m:127`: tathāgato paraṃ maraṇāti vā diṭṭhiyā sati attheva jāti …pe… yesāhaṃ diṭṭheva dhamme nighātaṃ paññapemi. Hoti ca na
 
-Respuesta:
+Respuesta: **sí**
 
 ### 27. `mn-2-5:636` — 12 palabras
 
@@ -234,7 +245,7 @@ Respuesta:
 
 - Abreviado en Cᵉ una vez; `dn-1-6:374`: paṭilabhati. So tena saddhāpaṭilābhena samannāgato iti paṭisañcikkhati: sambādho gharāvāso -…pe…- Yannūnāhaṃ kesamassuṃ ohāretvā kāsāyāni vatthāni acchādetvā agārasmā anagāriyaṃ
 
-Respuesta:
+Respuesta: **sí**
 
 ### 28. `mn-3-2:252` — 3 palabras
 
@@ -243,7 +254,7 @@ Respuesta:
 - Abreviado en Cᵉ 11 veces; `an-3-2:454`: cittaṃ -…pe…- mahaggataṃ vā cittaṃ -…pe…- amahaggataṃ vā cittaṃ -…pe…- sauttaraṃ vā cittaṃ -…pe…- anuttaraṃ vā cittaṃ -…pe…-
 - Abreviado en VRI 8 veces; `s0202m:256`: …pe… mahaggataṃ vā cittaṃ …pe… amahaggataṃ vā cittaṃ …pe… sauttaraṃ vā cittaṃ …pe… anuttaraṃ vā cittaṃ …pe…
 
-Respuesta:
+Respuesta: **sí**
 
 ### 29. `mn-3-5:584` — 5 palabras
 
@@ -252,7 +263,7 @@ Respuesta:
 - Abreviado en Cᵉ 6 veces; `sn-2-1-5:112`: jivhañca paṭicca rase ca -…pe…- kāyañca paṭicca phoṭṭhabbe ca -…pe…- manañca paṭicca dhamme ca uppajjati manoviññāṇaṃ. Tiṇṇaṃ saṅgati
 - Abreviado en VRI 6 veces; `s0302m:43`: paṭicca rase ca …pe… kāyañca paṭicca phoṭṭhabbe ca …pe… manañca paṭicca dhamme ca uppajjati manoviññāṇaṃ. Tiṇṇaṃ saṅgati
 
-Respuesta:
+Respuesta: **sí**
 
 ### 30. `sn-1:124` — 7 palabras
 
@@ -260,7 +271,7 @@ Respuesta:
 
 - Abreviado en Cᵉ 3 veces; `sn-1:124`: ca tapate ca virocati ca. Evamevaṃ susīmassa devaputtassa devaputtaparisā -…pe…- uccāvacā vaṇṇanibhā upadaṃseti. Seyyathāpi nāma saradasamaye viddhe vigatavalāhake
 
-Respuesta:
+Respuesta: **sí**
 
 ### 31. `sn-1-3:186` — 5 palabras
 
@@ -268,7 +279,7 @@ Respuesta:
 
 - Abreviado en VRI una vez; `s0301m:136`: karaṇīyaṃ aññatra dhammacariyāya samacariyāya kusalakiriyāya puññakiriyāyāti? Idamavoca bhagavā …pe… satthā Yathāpi selā vipulā, nabhaṃ āhacca pabbatā; Samantānupariyāyeyyuṃ,
 
-Respuesta:
+Respuesta: **sí**
 
 ### 32. `sn-3-1-2:236` — 14 palabras
 
@@ -276,7 +287,7 @@ Respuesta:
 
 - Abreviado en Cᵉ 3 veces; `sn-3-2:436`: Taṃ kiṃ maññatha bhikkhave, rūpaṃ niccaṃ vā aniccaṃ vāti -…pe…- viparināmadhammaṃ, kallaṃ nu taṃ samanupassituṃ Etaṃ mama esohamasmi
 
-Respuesta:
+Respuesta: **sí**
 
 ### 33. `sn-4-1-12:290` — 3 palabras
 
@@ -285,7 +296,7 @@ Respuesta:
 - Abreviado en Cᵉ 57 veces; `an-3-2:408`: sāvatthinidānaṃ 35. Atha kho aññataro bhikkhu yena bhagavā tenupasaṅkami -…pe…- ekamantaṃ nisinno kho so bhikkhu bhagavantaṃ etadavoca :
 - Abreviado en VRI 28 veces; `s0303m:113`: Sāvatthinidānaṃ. Atha kho aññataro bhikkhu yena bhagavā tenupasaṅkami …pe… ekamantaṃ nisinno kho so bhikkhu bhagavantaṃ etadavoca avijjā
 
-Respuesta:
+Respuesta: **sí** — Cᵉ imprime la fórmula sin «bhagavantaṃ abhivādetvā»: diferencia real dentro del pasaje.
 
 ### 34. `sn-5-4:426` — 8 palabras
 
@@ -294,7 +305,7 @@ Respuesta:
 - Abreviado en Cᵉ 6 veces; `an-9:564`: ārabhati cittaṃ paggaṇhāti padahati. Uppannānaṃ pāpakānaṃ akusalānaṃ dhammānaṃ pahānāya -…pe…- anuppannānaṃ kusalānaṃ dhammānaṃ uppādāya -…pe…- uppannānaṃ kusalānaṃ dhammānaṃ
 - Abreviado en VRI 11 veces; `abh02m:427`: cittaṃ paggaṇhāti padahati, uppannānaṃ pāpakānaṃ akusalānaṃ dhammānaṃ pahānāya …pe… anuppannānaṃ kusalānaṃ dhammānaṃ uppādāya …pe… uppannānaṃ kusalānaṃ dhammānaṃ
 
-Respuesta:
+Respuesta: **sí**
 
 ### 35. `vp-cv-5:310` — 3 palabras
 
@@ -303,7 +314,7 @@ Respuesta:
 - Abreviado en Cᵉ una vez; `sn-5-11:214`: Bhikkhusuttaṃ 3797. Atha kho sambahulā bhikkhū yena bhagavā tenupasaṅkamiṃsu. -…pe…- ekamantaṃ nisīdiṃsu. Ekamantaṃ nisinnā kho te bhikkhū bhagavā
 - Abreviado en VRI una vez; `s0305m:5`: Sāvatthinidānaṃ. Atha kho sambahulā bhikkhū yena bhagavā tenupasaṅkamiṃsu …pe… ekamantaṃ nisīdiṃsu. Ekamantaṃ nisinnā kho te bhikkhū bhagavantaṃ
 
-Respuesta:
+Respuesta: **sí**
 
 ### 36. `vp-mv-2:336` — 12 palabras
 
@@ -312,7 +323,7 @@ Respuesta:
 - Abreviado en Cᵉ 8 veces; `vp-cv:172`: nānāsaṃvāsakā, aññatra pakatattena, aññatra antarāyā -…pe…- sabhikkhuko anāvāso gantabbo -…pe…- sabhikkhuko āvāso vā anāvāso vā gantabbo, yatthassu bhikkhū
 - Abreviado en VRI 9 veces; `vin02m3:87`: āvāsā sabhikkhuko āvāso gantabbo …pe… sabhikkhuko anāvāso gantabbo …pe… sabhikkhuko āvāso vā anāvāso vā gantabbo, yatthassu bhikkhū
 
-Respuesta:
+Respuesta: **sí** — cruza un número de párrafo, y la abreviación citada también salta de una regla a la siguiente.
 
 ### 37. `vp-mv-4:494` — 25 palabras
 
@@ -321,7 +332,7 @@ Respuesta:
 - Abreviado en Cᵉ 4 veces; `dn-1-6:394`: samaṇabrāhmaṇā -…pe…- evarūpaṃ tiracchānakathaṃ anuyuttā viharanti, seyyathidaṃ: rājakathaṃ corakathaṃ -…pe…- itibhavābhavakathaṃ. Iti vā iti evarūpāya tiracchānakathāya paṭivirato hoti.
 - Abreviado en VRI 6 veces; `vin02m2:250`: mahāsaddā khaṭakhaṭasaddā anekavihitaṃ tiracchānakathaṃ kathentā, seyyathidaṃ rājakathaṃ, corakathaṃ …pe… itibhavābhavakathaṃ iti vā, kīṭakampi akkamitvā māressanti, bhikkhūpi samādhimhā
 
-Respuesta:
+Respuesta: **sí**
 
 ### 38. `vp-mv-6:570` — 8 palabras
 
@@ -329,7 +340,7 @@ Respuesta:
 
 - Abreviado en VRI una vez; `vin02m2:284`: pasannacittaṃ, atha yā buddhānaṃ sāmukkaṃsikā dhammadesanā, taṃ pakāsesi …pe… evameva belaṭṭhassa kaccānassa tasmiṃyeva āsane virajaṃ vītamalaṃ dhammacakkhuṃ
 
-Respuesta:
+Respuesta: **sí** — Cᵉ lo imprime entre paréntesis.
 
 ### 39. `vp-pct-2-4:240` — 3 palabras
 
@@ -337,7 +348,7 @@ Respuesta:
 
 - Abreviado en Cᵉ 4 veces; `vp-cv-3:350`: kho te bhikkhū bhagavato etamatthaṃ ārocesuṃ. Saccaṃ kira bhikkhave -…pe…- saccaṃ bhagavā vigarahi buddho bhagavā -…pe…-. Vigarahitvā -…pe…-
 
-Respuesta:
+Respuesta: **sí**
 
 ### 40. `vp-pv:64` — 10 palabras
 
@@ -345,7 +356,7 @@ Respuesta:
 
 - Abreviado en Cᵉ una vez; `vp-pv:106`: : sāvatthiyaṃ paññattaṃ. Kaṃ ārabbhāti : chabbaggiye bhikkhū ārabbha. -…pe…- Ekā paññatti, ekā anupaññatti. Channaṃ āpattisamuṭṭhānānaṃ ekena samuṭṭhānena
 
-Respuesta:
+Respuesta: **sí**
 
 
 ## Dudosos (hoy no se marcan)
@@ -359,7 +370,7 @@ Motivo de duda: el comienzo se repite antes del final.
 - Abreviado en Cᵉ 4 veces; `an-5-2:158`: asisūnūpamā kāmā vuttā bhagavatā -…pe…- sattisūlūpamā kāmā vuttā bhagavatā -…pe…- sappasirūpamā kāmā vuttā bhagavatā bahudukkhā bahūpāyāsā, ādīnavo ettha
 - Abreviado en VRI 6 veces; `vin02m3:65`: kāmā vuttā bhagavatā …pe… sattisūlūpamā kāmā vuttā bhagavatā …pe… sappasirūpamā kāmā vuttā bhagavatā, bahudukkhā bahūpāyāsā, ādīnavo ettha
 
-Respuesta:
+Respuesta: **sí**
 
 ### 42. `an-7-2:426` — 22 palabras
 
@@ -369,7 +380,7 @@ Motivo de duda: comparte poco contexto para su largo.
 
 - Abreviado en Cᵉ una vez; `an-6:130`: kho bhikkhave indriya saṃvare asati indriyasaṃvaravipannassa hatūpanisaṃ hoti sīlaṃ -…pe…- (hatūpanisaṃ hoti) vimuttiñāṇadassanaṃ. Indriyasaṃvare bhikkhave sati indriyasaṃvarasampannassa upanisasampannaṃ
 
-Respuesta:
+Respuesta: **sí**
 
 ### 43. `ap-dhk:176` — 7 palabras
 
@@ -379,7 +390,7 @@ Motivo de duda: el comienzo se repite antes del final.
 
 - Abreviado en VRI 8 veces; `abh03m1:190`: …pe… kilesehi ceva saṅkiliṭṭhehi ca dhammehi ye dhammā …pe… kilesehi ceva kilesasampayuttehi ca dhammehi ye dhammā khandhasaṅgahena
 
-Respuesta:
+Respuesta: **no** — es otro miembro de la serie de la mātikā. La VRI lo imprime también y pone la marca después de él; no es lo que la marca sustituye.
 
 ### 44. `ap-dhk:198` — 4 palabras
 
@@ -389,7 +400,7 @@ Motivo de duda: el comienzo se repite antes del final.
 
 - Abreviado en VRI 3 veces; `abh03m1:219`: dhammehi ye dhammā …pe… āsavasampayuttehi dhammehi ye dhammā …pe… āsavasampayuttehi ceva no ca āsavehi dhammehi ye dhammā
 
-Respuesta:
+Respuesta: **no** — como el 43: miembro distinto de la serie, impreso también en la VRI.
 
 ### 45. `ap-yam-10-3:164` — 7 palabras
 
@@ -399,7 +410,7 @@ Motivo de duda: el comienzo se repite antes del final.
 
 - Abreviado en Cᵉ una vez; `ap-yam-6:18`: vacīsaṅkhāro ca nūppajjati, cittasaṅkhāro ca nūppajjati. Yattha vā pana -…pe…- āmantā. (paccanīkaokāsa) 16-18. Yassa yattha kāyasaṅkhāro nūppajjati tassa
 
-Respuesta:
+Respuesta: **sí**
 
 ### 46. `ap-yam-10-3-4:344` — 4 palabras
 
@@ -409,7 +420,7 @@ Motivo de duda: el comienzo se repite antes del final.
 
 - Abreviado en Cᵉ una vez; `ap-yam-8:666`: nirujjhati, nirujjhissati. Na uppajjissati. Itaresaṃ kusala cittassa uppādakkhaṇe tesaṃ -…pe…- yassa vā pana -…pe…- āmantā. -…pe…- Yassa akusalaṃ
 
-Respuesta:
+Respuesta: **sí**
 
 ### 47. `ap-yam-3:232` — 4 palabras
 
@@ -419,7 +430,7 @@ Motivo de duda: el comienzo se repite antes del final.
 
 - Abreviado en VRI una vez; `abh03m4:237`: (upapajjantānaṃ tesaṃ tattha …pe… yassa vā pana)
 
-Respuesta:
+Respuesta: **sí**
 
 ### 48. `ap-yam-3:234` — 4 palabras
 
@@ -429,7 +440,7 @@ Motivo de duda: el comienzo se repite antes del final.
 
 - Abreviado en VRI una vez; `abh03m4:237`: (upapajjantānaṃ tesaṃ tattha …pe… yassa vā pana)
 
-Respuesta:
+Respuesta: **sí**
 
 ### 49. `ap-yam-3:342` — 26 palabras
 
@@ -440,7 +451,7 @@ Motivo de duda: comparte poco contexto para su largo.
 - Abreviado en Cᵉ una vez; `ap-yam-3:320`: cakkhāyatanañca nirujjhati, rūpāyatanañca nirujjhissati. Yassa vā pana yattha rūpāyatanaṃ -…pe…- 336. Yassa yattha cakkhāyatanaṃ nirujjhati tassa tattha manāyatanaṃ
 - Abreviado en VRI una vez; `abh03m4:171`: (pana yattha rūpāyatanaṃ …pe… yassa yattha cakkhāyatanaṃ)
 
-Respuesta:
+Respuesta: **sí**
 
 ### 50. `ap-yam-4:502` — 42 palabras
 
@@ -450,7 +461,7 @@ Motivo de duda: comparte poco contexto para su largo.
 
 - Abreviado en Cᵉ una vez; `ap-yam-8:666`: nirujjhati, nirujjhissati. Na uppajjissati. Itaresaṃ kusala cittassa uppādakkhaṇe tesaṃ -…pe…- yassa vā pana -…pe…- āmantā. -…pe…- Yassa akusalaṃ
 
-Respuesta:
+Respuesta: **límites** — empieza bien, pero la conclusión repetible acaba en «dukkhasaccañca nirujjhati». Lo demás es la pregunta 25 con su respuesta.
 
 ### 51. `ap-yam-6:70` — 31 palabras
 
@@ -460,7 +471,7 @@ Motivo de duda: el comienzo se repite antes del final; comparte poco contexto pa
 
 - Abreviado en Cᵉ una vez; `ap-yam-6:94`: vacīsaṅkhāro uppajjati tassa cittasaṅkhāro nirujjhatīti: no. Yassa vā pana -…pe…- (anulomapuggala) 112-114. Yattha kāyasaṅkhāro uppajjati tattha vacīsaṅkhāro nirujjhatīti:
 
-Respuesta:
+Respuesta: **sí**
 
 ### 52. `ap-yam-6:114` — 22 palabras
 
@@ -470,7 +481,7 @@ Motivo de duda: comparte poco contexto para su largo.
 
 - Abreviado en Cᵉ una vez; `ap-yam-8:666`: nirujjhati, nirujjhissati. Na uppajjissati. Itaresaṃ kusala cittassa uppādakkhaṇe tesaṃ -…pe…- yassa vā pana -…pe…- āmantā. -…pe…- Yassa akusalaṃ
 
-Respuesta:
+Respuesta: **límites** — la conclusión repetible acaba en el primer «na nirujjhissati». «Pacchimacittassa bhaṅgakkhaṇe asaññasattānaṃ …» es el segundo caso de la respuesta, con su propia condición.
 
 ### 53. `kn-nett-3-3:270` — 14 palabras
 
@@ -481,7 +492,7 @@ Motivo de duda: comparte poco contexto para su largo.
 - Abreviado en Cᵉ 2 veces; `ap-kvu-2:526`: cittena manasā dhammaṃ vijānāti, teneva cittena cakkhunā rūpaṃ passati -…pe…- sotena saddaṃ suṇāti -…pe…- ghānena gandhaṃ ghāyati -…pe…-
 - Abreviado en VRI una vez; `abh03m3:336`: manasā dhammaṃ vijānāti, teneva cittena cakkhunā rūpaṃ passati …pe… sotena saddaṃ suṇāti …pe… ghānena gandhaṃ ghāyati …pe…
 
-Respuesta:
+Respuesta: **no** — en el Kathāvatthu la marca sustituye otra cosa. Aquí «iṭṭharūpaṃyeva passati …» es el modelo que se escribe una vez y que las marcas siguientes abrevian.
 
 ### 54. `kn-ps-2:112` — 17 palabras
 
@@ -491,7 +502,7 @@ Motivo de duda: el comienzo se repite antes del final.
 
 - Abreviado en VRI una vez; `s0517m:42`: pāramippatto pavattetīti dhammacakkaṃ. Dhamme pāramiṃ pāpento pavattetīti dhammacakkaṃ …pe… dhammaṃ apacāyamāno pavattetīti dhammacakkaṃ. Dhammaddhajo pavattetīti dhammacakkaṃ. Dhammaketu
 
-Respuesta:
+Respuesta: **límites** — la abreviación citada empieza tras «dhamme pāramiṃ pāpento pavattetīti dhammacakkaṃ»: el pasaje debe empezar en «dhamme vesārajjappatto».
 
 ### 55. `mn-1:150` — 21 palabras
 
@@ -501,7 +512,7 @@ Motivo de duda: el comienzo se repite antes del final; comparte poco contexto pa
 
 - Abreviado en Cᵉ una vez; `ap-vbh-6:350`: Santaṃ vā ajjhattaṃ dhammavicayasambojjhaṅgaṃ -…pe…- santaṃ vā ajjhattaṃ viriyasambojjhaṅgaṃ -…pe…- santaṃ vā ajjhattaṃ pītisambojjhaṅgaṃ -…pe…- santaṃ vā ajjhattaṃ
 
-Respuesta:
+Respuesta: **límites** — la abreviación citada sigue a «santaṃ vā ajjhattaṃ viriyasambojjhaṅgaṃ», no a «asantaṃ vā …»: el pasaje debe empezar en «Atthi me ajjhattaṃ viriyasambojjhaṅgoti».
 
 ### 56. `mn-2-5:584` — 25 palabras
 
@@ -512,7 +523,7 @@ Motivo de duda: comparte poco contexto para su largo.
 - Abreviado en Cᵉ una vez; `kn-mn-14:506`: kantārassa nittharaṇatthāya, evameva bhikkhu paṭisaṅkhāyoniso āhāraṃ āhāreti: neva davāya -…pe…- anavajjatā ca phāsuvihāro cāti. Rasataṇhaṃ pajaheyya vinodeyya byantīkareyya
 - Abreviado en VRI 2 veces; `s0515m:157`: daḍḍhā, so paṭisaṅkhā yoniso āhāraṃ āhāreti neva davāya …pe… anavajjatā ca phāsuvihāro cāti. Yathā vaṇaṃ ālimpeyya yāvadeva
 
-Respuesta:
+Respuesta: **sí**
 
 ### 57. `vp-cv-5:326` — 36 palabras
 
@@ -522,7 +533,7 @@ Motivo de duda: comparte poco contexto para su largo.
 
 - Abreviado en VRI una vez; `vin02m3:355`: adhammadiṭṭhi, bhede dhammadiṭṭhi …pe… tasmiṃ adhammadiṭṭhi, bhede vematiko …pe… tasmiṃ dhammadiṭṭhi, bhede adhammadiṭṭhi …pe… (tasmiṃ dhammadiṭṭhi, bhede
 
-Respuesta:
+Respuesta: **sí**
 
 ### 58. `vp-cv-8:338` — 241 palabras
 
@@ -533,7 +544,7 @@ Motivo de duda: más de 100 palabras.
 - Abreviado en Cᵉ 2 veces; `vp-cv-8:390`: ussahati sodhetabbo. Vihāraṃ sodhentena paṭhamaṃ pattacīvaraṃ nīharitvā ekamantaṃ nikkhipitabbaṃ -…pe…- sace ācamanakumbhiyā udakaṃ na hoti ācamanakumbhiyā udakaṃ āsiñcitabbaṃ.
 - Abreviado en VRI una vez; `vin02m3:378`: sodhetabbo. Vihāraṃ sodhentena paṭhamaṃ pattacīvaraṃ nīharitvā ekamantaṃ nikkhipitabbaṃ …pe… sace ācamanakumbhiyā udakaṃ na hoti, ācamanakumbhiyā udakaṃ āsiñcitabbaṃ.
 
-Respuesta:
+Respuesta: **límites** — la abreviación citada sigue a «paṭhamaṃ pattacīvaraṃ nīharitvā ekamantaṃ nikkhipitabbaṃ»: el pasaje debe empezar tras esa frase, no tras la de «apassenaphalakaṃ».
 
 ### 59. `vp-mv-9:784` — 48 palabras
 
@@ -543,7 +554,7 @@ Motivo de duda: comparte poco contexto para su largo.
 
 - Abreviado en Cᵉ 2 veces; `vp-mv-9:786`: paṭikātabbā -…pe…- hoti āpatti daṭṭhabbā. Hoti pāpikā diṭṭhi paṭinissajetā -…pe…- hoti āpatti paṭikātabbā, hoti pāpikā diṭṭhi paṭinissajetā -…pe…-
 
-Respuesta:
+Respuesta: **límites** — debe acabar antes de «na»: la negación pertenece a «na hoti āpatti paṭikātabbā».
 
 ### 60. `vp-pct-1-1-5:360` — 4 palabras
 
@@ -554,4 +565,4 @@ Motivo de duda: el comienzo se repite antes del final.
 - Abreviado en Cᵉ 2 veces; `vp-pct-1-1-5:372`: bahudukkhā bahūpāyāsā, ādīnavo ettha bhiyyo, aṭṭhikaṅkalūpamā kāmā vuttā mayā -…pe…- sappasirūpamā kāmā vuttā mayā bahudukkhā bahupāyāsā ādīnavo ettha
 - Abreviado en VRI 5 veces; `s0201m:236`: kāmā vuttā mayā …pe… sattisūlūpamā kāmā vuttā mayā …pe… sappasirūpamā kāmā vuttā mayā, bahudukkhā bahupāyāsā, ādīnavo ettha
 
-Respuesta:
+Respuesta: **límites** — es solo el último de los símiles que la abreviación citada omite. El pasaje debe empezar tras «aṭṭhikaṅkalūpamā kāmā vuttā mayā».
