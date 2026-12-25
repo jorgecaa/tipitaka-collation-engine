@@ -1,6 +1,7 @@
 # Plan: los peyyāla extendidos de Cᵉ, identificados antes del cotejo
 
-Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; el motor no se ha tocado. Rama: `ce`, creada desde
+Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; fase 1 escrita, a falta de que Jorge
+vea la muestra. El cotejo no se ha tocado. Rama: `ce`, creada desde
 `main` (`fa279f54`).
 Este archivo basta para ejecutar el trabajo con el contexto vacío. Sustituye al borrador del encargo
 (`/home/jorge/Escritorio/ce.md`); si difieren, vale este.
@@ -210,6 +211,66 @@ Cada fase acaba con un resultado escrito aquí y espera la aprobación de Jorge 
 
 **Hecho cuando:** los ejemplos de arriba salen como dice la tabla, y Jorge ha visto la muestra. Los que faltan
 frente a lo publicado se clasifican con ejemplos; esa lista no se usa para ajustar el detector.
+
+**Resultado (2026-12-25): escrita y probada; falta que Jorge lea la muestra.**
+
+`ce_peyyala.py`, compilado, recorre 183 libros de Cᵉ (2,31 millones de palabras) en 30 segundos. Fuera quedan el
+Paṭṭhāna, los comentarios y los dos archivos `anya-vm` (Visuddhimagga), que el plan contaba entre los 192
+canónicos y no se cotejan.
+
+| | Pasajes |
+|---|---|
+| Marcados | 10.418 (101.890 palabras) |
+| — los demuestra solo Cᵉ / solo la VRI / las dos | 3.103 / 2.760 / 4.555 |
+| — con una sola abreviación como prueba | 3.543 |
+| — que pasan de página | 109 |
+| Dudosos, sin marcar | 3.262 |
+| — comparten poco contexto para su largo | 1.766 |
+| — el comienzo se repite antes del final | 1.585 |
+| — de más de 100 palabras | 151 |
+| — se solapan con otro igual de bueno | 14 |
+
+254 dudosos tienen los dos primeros motivos.
+
+**Cómo se eligió el criterio.** Se midió lo que da el azar: cada comienzo con el final de otra fórmula del mismo
+archivo, ocho sorteos (`measure_ce_marks --chance`). No es un porcentaje de errores; eso solo lo dice la lectura.
+
+| Contexto a cada lado | Pasajes | Por azar |
+|---|---|---|
+| Dos palabras | 20.822 | 16,7 % |
+| Tres palabras (el prototipo) | 11.916 | 21,5 % |
+| Cuatro palabras | 7.206 | 11,3 % |
+| **Tres, y más cuanto más largo el pasaje** | **10.418** | **5,9 %** |
+
+Con tres palabras fijas, de cuarenta en adelante el azar da más pasajes que el texto. La regla adoptada pide
+compartir con una misma abreviación, sumando los dos lados, 6 palabras hasta 10 de largo, 8 hasta 20, 10 hasta 40 y
+12 hasta 100. De ahí el motivo de duda nuevo.
+
+**Entre dos que se solapan** gana la fórmula abreviada más veces y, a igualdad, la más corta. La regla de partida (la
+más corta) partía `vp-cv:4` en «ananulomikaṃ … akaraṇīyaṃ», contra la tabla.
+
+**Los ejemplos de la tabla** salen como dice, con una diferencia: en `an-3:244` el pasaje empieza una palabra antes,
+«[upasaṅkamitvā bhagavantaṃ abhivādetvā ekamantaṃ nisīdi]». Así se abrevia 85 veces; con el comienzo de la tabla, 13.
+
+**Frente a lo publicado** (`measure_ce_marks --published`), `in full` enteros de Cᵉ de tres palabras o más. Si el
+pasaje está varias veces en la página cuenta el mejor sitio: son máximos.
+
+| | Apadāna | Resto |
+|---|---|---|
+| Publicados | 680 | 1.063 |
+| Marcados enteros | 677 | 473 |
+| Marcados en parte | 0 | 140 |
+| Dudosos | 0 | 139 |
+| Sin encontrar: Cᵉ abrevia o tiene un título dentro o al lado (`sn-3-1-3:324`) | 0 | 50 |
+| Sin encontrar: ninguna fórmula lo da (`kn-thag:38`, «itthaṃ sudaṃ āyasmā») | 3 | 229 |
+| No localizados en la página | 0 | 32 |
+
+**Archivos:** `data/support/ce-peyyala.json` (4,2 MB), `ce-peyyala-dudosos.json` (2,1 MB), `tests/test_ce_peyyala.py`
+(15 pruebas), `measure_ce_marks.py` y la muestra, `research/precision/ce_peyyala_muestra.md`. `--check` confirma que las
+referencias son las que dan hoy las fuentes.
+
+**No medido:** cuántos marcados son correctos (es lo que dirá la muestra) y cuántos caen donde la VRI abrevia. La batería
+completa no se ha repetido: pasan las 179 pruebas de los módulos cercanos.
 
 ### Fase 2. El XML al vuelo
 
