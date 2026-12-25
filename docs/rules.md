@@ -406,7 +406,7 @@ each reading by its kind (`kind_of`):
 | sandhi or division | the same words joined or divided; two vowels in contact written apart or as one (`naadhipatiyā`, `nādhipatiyā`) | by the three conditions |
 | declared abbreviation | in the Paṭṭhāna, a reading that only adds `saṅkhittaṃ`, `vitthāretabbaṃ`, `kātabbaṃ`… to the base's words, or has them in their place | never |
 | spelling | `v`/`b`, retroflex or dental, double or single consonant, or a long or short vowel outside the last syllable | by the three conditions |
-| substantive | all the rest; also two forms the DPD gives different meanings, and a compound against a phrase | always |
+| substantive | all the rest; also two forms the DPD gives different meanings, a compound against a phrase, and `vīriya` / `viriya` in any word (Jorge, 2026-12-25) | always |
 
 The three conditions (`SPORADIC`): the first time that edition makes that change in that file;
 beside a reading of another kind in the same note; or when every other collated edition, Mᵉ

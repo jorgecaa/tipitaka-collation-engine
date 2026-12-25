@@ -182,3 +182,18 @@ def test_the_card_of_a_declared_abbreviation():
         return J.cut_note(note, {'Ce', 'Se'}, set(), collections.Counter(), True)
     assert 'unknown="Ms:base"' in card('hetupaccayā saṅkhittaṃ') and 'Mᵉ' not in card('hetupaccayā saṅkhittaṃ')
     assert 'unknown="Ms:abbreviated-passage"' in card('vitthāretabbā')
+
+
+@needs_dpd
+@pytest.mark.parametrize('a, b', [
+    ('āraddhavīriyo', 'āraddhaviriyo'), ('vīriyaṃ', 'viriyaṃ'), ('vīriyindriyaṃ', 'viriyindriyaṃ'),
+    ('vīriyampi', 'viriyam pi'), ('saddhāvīriyaṃ sati', 'saddhāviriyaṃ sati')])
+def test_viriya_is_a_variant_in_every_word(a, b):
+    """Jorge, 2026-12-25."""
+    assert J.kind_of(a, b) == J.kind_of(b, a) == J.SUBSTANTIVE
+
+
+@needs_dpd
+def test_viriya_alike_on_both_sides_is_no_variant():
+    assert J.kind_of('vīriyaṃ', 'vīriyaṅ') == J.NASAL and J.kind_of('vīriyam pi', 'vīriyampi') == J.JOINING
+    assert J.kind_of('sūriyo', 'suriyo') == J.SPELLING

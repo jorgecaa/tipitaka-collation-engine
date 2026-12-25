@@ -5,7 +5,7 @@ by word, and records where they differ. This comparison is called a *collation*.
 
 The result is 61 XML files. They hold the Burmese (VRI) text and 292,584 notes
 with the readings of the other editions (24 December 2026). A shorter version, the
-*new style*, keeps 164,487 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 165,929 notes: the kinds of data a printed critical apparatus shows.
 
 The source texts are included. The notes are made by a program, and they were
 not all checked by hand. Use them as a guide to the editions, not as proof of
@@ -149,6 +149,7 @@ editor's introduction to the revised *Saṃyutta-nikāya IV* (Pali Text Society)
 | Kind of data | In the new style |
 |---|---|
 | Another word, another grammatical form, added words | shown |
+| `vīriya` / `viriya`, in any word | shown |
 | Missing words | shown, as `absent` |
 | An abbreviation where Bᵉ writes in full | shown, as «inserts …pe…» |
 | Spelling (single or double consonants too), sandhi, word division | shown at its first occurrence in the file, beside another variant, or where all the other editions agree against Bᵉ |
@@ -160,7 +161,7 @@ In a note that stays, the `unknown` field says why an edition is not shown. A no
 left to show is removed, and nothing marks its place: a word without a note does not prove
 that the editions agree there. The published files keep everything.
 
-Two limits. 5,729 readings are always shown because the dictionary gives the two forms
+Two limits. 5,092 readings are always shown because the dictionary gives the two forms
 different meanings; some of them are only spellings (`kathinuddhāro` / `kaṭhinuddhāro`).
 And few notes say «in full», that an edition writes out what Bᵉ abbreviates: 531, all of Cᵉ and only
 where Cᵉ writes part of the passage (`in full in part`). The full XML has 9,186 more, still marked unreliable.
@@ -225,7 +226,7 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   expected.
 - All 61 files were made again later that day with Eᵉ in the Yamaka, the Paṭṭhāna and the Cūḷaniddesa, without
   errors: 292,584 notes. The tests were run on that code: 1,233 passed and none failed. The new style was made
-  again on 25 December with two new rules (vowels in contact, declared abbreviations); of the tests, only those
+  again on 25 December with three new rules (vowels in contact, declared abbreviations, `vīriya` / `viriya`); of the tests, only those
   of the new style and some related ones were run on them.
 
 ## How much it finds
@@ -247,17 +248,17 @@ Titles, labels and closing formulas do not count, either as found or as missing:
 the notes do not give them as variants. The figures published before 23 December counted them, so they
 cannot be compared with these.
 
-**The new style: 80.7% (74.9–85.4%)**. What it leaves out on purpose (spelling, sandhi, word
+**The new style: 81.0% (75.4–85.6%)**. What it leaves out on purpose (spelling, sandhi, word
 division, nasals, declared abbreviations in the Paṭṭhāna) does not count, either as found or as missing. Readings left out because
 they are unreliable do count as missing.
 
 | Edition | Found | 95% interval | Sample of 23 December |
 |---|---|---|---|
-| All | 80.7% | 74.9–85.4% | 88.8% |
-| Sᵉ | 88.2% | 84.2–91.4% | 88.9% |
+| All | 81.0% | 75.4–85.6% | 88.9% |
+| Sᵉ | 88.7% | 84.7–91.7% | 89.0% |
 | Kᵉ | 87.7% | 82.8–91.7% | 86.7% |
-| Cᵉ | 83.4% | 78.2–88.7% | 82.5% |
-| Eᵉ | 85.2% | 78.8–90.1% | 83.8% |
+| Cᵉ | 84.1% | 78.9–89.3% | 82.7% |
+| Eᵉ | 85.8% | 79.9–90.6% | 84.0% |
 | Mᵉ | 82.2% | 67.8–93.3% | 91.3% |
 
 Of what is missing, 57% are readings the collation found and the checks set aside; for the

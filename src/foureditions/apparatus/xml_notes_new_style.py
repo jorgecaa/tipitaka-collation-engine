@@ -11,6 +11,7 @@ changes.
 | Kind | The model | Here |
 |---|---|---|
 | another word, grammatical form, words added | collated | shown |
+| `vīriya` / `viriya`, in any word | spelling | shown |
 | words missing | «omits» | shown, as `absent` (fixed criterion) |
 | abbreviation | «inserts pe» | shown as the published XML has it |
 | spelling, sandhi, word division | «sporadically» | shown where `SPORADIC` says |
@@ -176,12 +177,20 @@ def two_words(a: str, b: str) -> bool:
     return a != b and bool(x) and bool(y) and not x & y
 
 
+#: `vīriya` and `viriya` are variants in every word that has them, whatever the dictionary says of the
+#: two forms (Jorge, 2026-12-25).
+_VIRIYA = re.compile(r'[vb]([iī])riy')
+
+
 @functools.lru_cache(maxsize=None)
 def kind_of(lemma: str, reading: str) -> str:
     """The kind of a reading against its lemma, for `SPORADIC` and the table above."""
     a, b = lemma.lower().split(), reading.lower().split()
     if ''.join(a) == ''.join(b):
         return JOINING
+    x, y = _VIRIYA.findall(lemma.lower()), _VIRIYA.findall(reading.lower())
+    if x != y and len(x) == len(y):
+        return SUBSTANTIVE
     if len(a) == len(b):
         x, y = [_nasal(w) for w in a], [_nasal(w) for w in b]
         if x == y:
