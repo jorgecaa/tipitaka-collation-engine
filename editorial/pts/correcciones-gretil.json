@@ -37654,6 +37654,26 @@
    "origen": "signo de abreviatura de Feer copiado por GRETIL como la letra «o» (mismo error que las correcciones aprobadas de SN II 159, SN II 161 y SN V 133); hallado al desarrollar los «°» de Feer; no cotejado aquí con el escaneo",
    "aprobada": true,
    "aprobada_por": "Jorge, 2026-12-07 («algunas han sido corregidas en las capas, son typos»; «Resuelve todo antes de regenerar»)"
+  },
+  {
+   "volumen": "Ap",
+   "pagina": 136,
+   "de": "bāhu*kā*",
+   "a": "pāhu*nā*",
+   "veces": 1,
+   "origen": "visto en el escaneo del libro (Ap1.pdf, hoja 148) al revisar los asteriscos del Apadāna; 2026-12-25",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-25 («si», a la propuesta de añadir las dos correcciones)"
+  },
+  {
+   "volumen": "Ap",
+   "pagina": 591,
+   "de": "pūpitā",
+   "a": "pūjitā",
+   "veces": 1,
+   "origen": "visto en el escaneo del libro (Ap2.pdf, hoja 267) al revisar los asteriscos del Apadāna; 2026-12-25",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-25 («si», a la propuesta de añadir las dos correcciones)"
   }
  ]
 }

@@ -203,7 +203,7 @@ charge. It has no public GitHub download, so it is versioned here and copied by
 
 | Path | Content |
 |---|---|
-| `editorial/pts/correcciones-gretil.json` | 3,466 PTS corrections in 42 volumes; the 3,379 approved ones can be applied |
+| `editorial/pts/correcciones-gretil.json` | 3,482 PTS corrections in 42 volumes; the 3,395 approved ones can be applied |
 | `editorial/pts/capa-caracteres.json` | 55 approved character-level corrections |
 | `editorial/cotejo/excepciones-a.json` | 92 collation exceptions keyed by witness and base/witness stretch |
 
