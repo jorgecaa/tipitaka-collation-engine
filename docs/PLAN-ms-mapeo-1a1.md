@@ -354,7 +354,7 @@ Las ventanas se fijan en los dos extremos de la unidad, no en cada párrafo. Est
 
 | Comprobación | Resultado |
 |---|---|
-| Párrafos de 8 palabras o más emparejados de corrido (56 libros, sin el Paṭṭhāna) | 37.325 de 37.528 = 99,5 % |
+| Párrafos de 8 palabras o más emparejados de corrido (56 libros, sin el Paṭṭhāna) | 37.335 de 37.528 = 99,5 % |
 | Vinaya y Abhidhamma: a 5 palabras o menos de la división de Mᵉ con el mismo número, que el emparejamiento no lee | 9.733 de 9.887 = 98,4 % |
 | Paṭṭhāna: secciones con ventana en Mᵉ | 2.157 de 2.157; 97,3 % de palabras emparejadas, la peor 70,7 % |
 
@@ -363,13 +363,12 @@ Las ventanas se fijan en los dos extremos de la unidad, no en cada párrafo. Est
 **Lejos de su número.** 154 párrafos, 142 de ellos en Dhs. A más de 30 palabras hay 147: en 106 el texto emparejado
 es el del párrafo y lo corrido es la numeración; en 41, todos de Dhs, la comparación automática no decide.
 
-**Los 203 párrafos que no van de corrido:**
+**Los 193 párrafos que no van de corrido** (203 antes de leer las líneas de la cabecera):
 
 | Párrafos | Dónde | Qué son |
 |---|---|---|
 | 170 | Cūḷaniddesa (`s0516m`) | Las estrofas del comienzo: no están en ninguna unidad, y no se cotejan |
 | 16 | MN 10 | Mᵉ no trae la exposición larga de las cuatro verdades: diferencia real |
-| 10 | Vinaya | «Ime kho panāyasmanto … uddesaṃ āgacchanti»: está en Mᵉ y no se lee (abajo) |
 | 1 | Vin III.125 | La copia de Mᵉ se interrumpe en «sammukhāvinayo dātabbo,» |
 | 3 | Dhs I.1 y I.9 | `saṃyojana` / `saññojana`: ventana correcta, otra grafía |
 | 1 | Dhs I.3, párrafo 339 | Todo emparejado; las primeras palabras, con una repetición anterior de la misma unidad |
@@ -377,10 +376,12 @@ es el del párrafo y lo corrido es la numeración; en 41, todos de Dhs, la compa
 
 Ninguno recibe el texto de otra unidad.
 
-**Pendiente de Jorge: las líneas de la cabecera.** `ms.is_text` descarta los segmentos `:0.x`, que son los títulos de la
-colección; con ellos se pierden 10 líneas del Vinaya (`<section class='patimokkha'>`) y 3 «Namo tassa» (`cnd1`, `ps1.0`,
-`ne1`). En el XML del 2026-12-25 hay por ello 5 lecturas falsas de Mᵉ (Vin I.38, II.1, III.27, III.121 y III.123), todas
-no fiables, y ninguna en el estilo nuevo.
+**Las líneas de la cabecera (corregido el 2026-12-25).** `ms.is_text` descartaba todos los segmentos `:0.x`, que son los
+títulos de la colección; con ellos se perdían 10 líneas del Vinaya («Ime kho panāyasmanto … uddesaṃ āgacchanti»,
+`<section class='patimokkha'>`) y 3 «Namo tassa» (`cnd1`, `ps1.0`, `ne1`). Ya se leen (`HEADER_TEXT_TEMPLATES`). Cambia el
+texto de Mᵉ de 11 unidades: Vin I.16, I.38, I.39, II.1, II.123, II.127, III.5, III.15, III.27, III.121 y III.123; las
+«Namo tassa» no entran en ninguna. El XML publicado es anterior: tiene por ello 5 lecturas falsas de Mᵉ (Vin I.38, II.1,
+III.27, III.121 y III.123), todas no fiables, y ninguna en el estilo nuevo. Se irán en la próxima regeneración.
 
 **Sin efecto hoy.** La tabla por libros pone `patthana2.12` al final de `abh03m9`, y su texto de la VRI empieza en
 `abh03m10`: 102 párrafos sin Mᵉ. Solo contaría si se apagara el camino propio del Paṭṭhāna.

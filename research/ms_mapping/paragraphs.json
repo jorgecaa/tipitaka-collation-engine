@@ -1,8 +1,8 @@
 {
  "all": {
   "paragraphs": 37528,
-  "whole": 37325,
-  "not whole, in a unit": 33,
+  "whole": 37335,
+  "not whole, in a unit": 23,
   "marks": 9887,
   "marks: far": 154,
   "marks: near": 9733,
@@ -243,15 +243,14 @@
   },
   "vin01m": {
    "paragraphs": 668,
-   "whole": 665,
-   "not whole, in a unit": 3,
+   "whole": 668,
    "marks": 662,
    "marks: near": 662
   },
   "vin02m1": {
    "paragraphs": 1199,
-   "whole": 1191,
-   "not whole, in a unit": 8,
+   "whole": 1198,
+   "not whole, in a unit": 1,
    "marks": 1241,
    "marks: near": 1241
   },

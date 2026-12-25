@@ -93,3 +93,11 @@ def test_una_cita_de_segmento_se_busca_en_el_archivo_que_la_agrupa():
     assert ms.file_of('dhp1000') == ''
     p = xml_notes.ms_page('dhp1:1')
     assert not p.get('falta') and 'manopubbaṅgamā' in p['texto'].lower()
+
+
+def test_the_text_among_the_header_lines_is_read():
+    line = 'Ime kho panāyasmanto terasa saṅghādisesā dhammā uddesaṃ āgacchanti.'
+    for titles in (False, True):
+        read = dict(ms.segments('pli-tv-bu-vb-ss1', con_rotulos=titles))
+        assert read['pli-tv-bu-vb-ss1:0.5'] == line
+        assert 'pli-tv-bu-vb-ss1:0.3' not in read           # «Saṅghādisesakaṇḍa», a title of the collection

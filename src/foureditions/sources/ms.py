@@ -85,13 +85,18 @@ _EXCLUDED = ('<header', '<li', '<h1', '<h2', '<h3', '<h4', '<h5', '<h6', 'uddana
 #: vagga, division) are still left out: they repeat on every sutta. `False`: as before.
 SUTTA_TITLE_IN = True
 SUTTA_TITLE_TEMPLATES = ("class='sutta-title'", "class='range-title'")
+#: **Text of the edition kept among the header's lines** (Jorge, 2026-12-25): the ten «Ime kho panāyasmanto …
+#: uddesaṃ āgacchanti» that open a part of the Vibhaṅgas, and three «Namo tassa». They are text, not titles.
+HEADER_TEXT_TEMPLATES = ("<section class='patimokkha'>", "<p class='namo'>")
 
 
 def is_text(clave: str, template: str, con_rotulos: bool = False) -> bool:
     """Is this segment text, according to its key and the layout? With `con_rotulos`,
     also the section headings and closings: it is what the VRI collates, which carries its
-    own in its text; the sutta header (`:0.x`) is always left out."""
+    own in its text; the sutta header (`:0.x`) is left out, but for the text it holds."""
     if ':0.' in clave or clave.endswith(':0'):
+        if any(x in (template or '') for x in HEADER_TEXT_TEMPLATES):
+            return True
         # `dhp2:0` is the title of the story of each Dhammapada verse (`Maṭṭhakuṇḍalīvatthu`):
         # the VRI does not carry it in its text
         # …but the sutta's own title (`<h1 class='sutta-title'>`, `mn14:0.2`

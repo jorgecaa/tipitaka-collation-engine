@@ -52,3 +52,8 @@ def test_dhs_i_11_recibe_todo_su_texto():
 
 def test_dos_textos_casi_iguales_no_se_cruzan():
     assert _run('Vv 75')[0] == ['vv75'] and _run('Vv 76')[0] == ['vv76']
+
+
+def test_the_line_that_opens_a_part_of_the_vibhanga_goes_where_the_vri_has_it():
+    _, text, *_ = _run('Vin I.38')                      # the VRI has it at the end of the rule before
+    assert text.endswith('1. Paṭhamaaniyatasikkhāpada Ime kho panāyasmanto dve aniyatā dhammā uddesaṃ āgacchanti.')
