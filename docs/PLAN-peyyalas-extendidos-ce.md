@@ -1,8 +1,8 @@
 # Plan: los peyyāla extendidos de Cᵉ, identificados antes del cotejo
 
 Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; fase 1 hecha, con la muestra respondida
-por Claude a petición de Jorge. Fase 2 hecha: el cotejo lee Cᵉ de su XML y da las mismas notas. Fase 3 escrita,
-sin compilar ni comprobar en su última versión. Rama: `ce`, creada desde
+por Claude a petición de Jorge. Fase 2 hecha: el cotejo lee Cᵉ de su XML y da las mismas notas. Fases 3 y 4
+escritas, sin compilar y con las comprobaciones pendientes. Rama: `ce`, creada desde
 `main` (`fa279f54`).
 Este archivo basta para ejecutar el trabajo con el contexto vacío. Sustituye al borrador del encargo
 (`/home/jorge/Escritorio/ce.md`); si difieren, vale este.
@@ -325,7 +325,8 @@ con las marcas puestas y `CE_PEYYALA` apagado.
   entero (a dos palabras como mucho), y detrás las dos ediciones siguen igual, se dice `in full` aunque las palabras de
   delante estén repetidas. Tocar un pasaje marcado no basta: «taṃ tatiyaṃ jhānaṃ» sigue saliendo como diferencia.
 - **Omisión y pasaje en una sola lectura** (Tha-ap 111): se separan. La primera versión daba por omitidas once lecturas
-  de Cᵉ en Dhātuk I.6 que estaban más adelante; ahora se exige que esas palabras no aparezcan en el texto que sigue.
+  de Cᵉ en Dhātuk I.6 que estaban más adelante; ahora se exige que esas palabras no aparezcan en el texto que sigue
+  (mirado en esa unidad, sin compilar: ya no cambia nada).
 - **Palabras distintas dentro del pasaje:** en el informe de la unidad, frente al texto más parecido entre los más
   frecuentes de la misma fórmula.
 - **Huellas:** `ce-peyyala.json` entra en `entries_fingerprint` y en «tablas del cotejo».
@@ -342,6 +343,8 @@ cambian 16, leídas una a una. Los archivos `peyyala_ce_ext_after*` son de esa v
 4. Motivo de cada pasaje de ocho palabras o más que siga sin decirse.
 5. Batería completa.
 6. Apadāna y una segunda muestra al azar, con la regla encendida y apagada.
+7. Fase 4: `tests/test_same_edges.py`, y las 176 unidades y la muestra al azar con `SAME_AT_EDGES` encendido y apagado. Para
+   comparar la fase 3 con la fase 0 hay que apagar `SAME_AT_EDGES`, que cambia notas por su cuenta.
 
 ### Fase 4. La nasal final de la PTS en los bordes de nota
 
@@ -357,6 +360,23 @@ aparte.
 - **Criterio:** la equivalencia que ya existe, `collate.same_reading`. No se oculta ninguna diferencia real.
 
 **Hecho cuando:** Tha-ap 358 sale bien, y se sabe cuántos de los 261 cambian y por qué no los demás.
+
+**Estado (2026-12-25): escrita; faltan las pruebas.** El fallo no estaba en `lemma_trim` ni en `unknown.py`, sino antes:
+en la tabla del cotejo, las dos palabras quedaban en una sola celda. `collate.SAME_AT_EDGES` (`_free_same_edges`) separa
+la palabra del borde que es la misma según `same_reading`. Sin límite a la PTS: la lista ya dice qué vale en cada edición.
+
+Medido en Python, sin compilar, en las 176 unidades de esos casos:
+
+- Son 261 lecturas con 275 bordes (no 261 bordes en 247 lecturas). **Se arreglan 247 y quedan 14:** 11 acaban en
+  `-ñ` y 1 en `-ṇ`, que la lista de equivalencias no recoge; una es `ayam pi`, con una sola palabra de la base; y otra,
+  «phaliṃ ambaṃ», no se halló en el informe de notas y no se ha mirado.
+- Tha-ap 358 dice `adāpayiṃ` para `adāsahaṃ` en Eᵉ, Sᵉ y Kᵉ.
+- Salen omisiones que estaban escondidas: «navakaṃ katamaṃ → kataman» era la omisión de `navakaṃ`. En SN 55.23 deja de
+  decirse, en falso, que Eᵉ abrevia «avinipātadhammaṃ niyataṃ».
+- Las palabras de más siguen con la de delante: «iman ti» para `imaṃ` (Ja 543).
+
+**No medido:** las unidades sin ninguno de los 261 casos, donde la regla también actúa; ni cuántas de esas lecturas pasan
+a ser fiables. Tras las últimas dos correcciones de la regla solo se repitieron las unidades afectadas, no las 176.
 
 ### Fase 5. Comprobación final y regeneración
 

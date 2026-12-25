@@ -8182,6 +8182,58 @@ def _omission_parts(base: list, words: list, pairs: list) -> list:
     return parts
 
 
+#: **The word at the edge of a row that is the base's by Jorge's list** (`same_reading`; Jorge,
+#: 2026-12-25; docs/PLAN-peyyalas-extendidos-ce.md, phase 4). The aligner pairs only equal words, so
+#: the PTS's final nasal before a vowel or a dental kept the next word inside the difference:
+#: Tha-ap 358, «adāpayiṃ vippasannamanan» on «adāsahaṃ vippasannamanaṃ», which is `adāpayiṃ` for
+#: `adāsahaṃ`. 261 readings of the XML of that day, all of Eᵉ and all unreliable. `False`: as before.
+SAME_AT_EDGES = True
+
+
+def _free_same_edges(rows: list, jb: int, witnesses: list, report: dict) -> None:
+    """`SAME_AT_EDGES`: in a table of ONE witness, part from a row the words at its ends that are the
+    base's though written in another way. What is left keeps one word of the base at least; if the
+    witness has none for it, it is a silence, judged as any other. Before `_free_omissions`."""
+    if len(witnesses) != 2:
+        return
+    j, out = 1 - jb, []
+    t = witnesses[j]
+    for row in rows:
+        base, words = row[jb].split() if row[jb] else [], row[j].split() if row[j] else []
+        if len(base) < 2 or not words or same_reading(row[j], row[jb], t):
+            out.append(row)
+            continue
+
+        def run(b, w, most):
+            """How many words from the start are the same, if the first is not so letter by letter."""
+            n = 0
+            while n < min(most, len(w)) and same_reading(w[n], b[n], t):
+                n += 1
+            return n if n and w[0] != b[0] else 0
+        back = run(base[::-1], words[::-1], len(base) - 1)
+        front = run(base, words[:len(words) - back], len(base) - back - 1)
+        if front and len(words) > len(base):
+            # words the witness has over the base go with the one before them, «iman ti» on `imaṃ`;
+            # a word it writes in two is none, «idam saṅkilesabhāgiyān ca» (Nett 37)
+            after, w = words[front:front + 2], _spelling(base[front])
+            if not after or w[:2] != _spelling(after[0])[:2] or not (
+                    w.startswith(_spelling(after[0]))
+                    or any(_alike(base[front], x) for x in (after[0], ''.join(after)))):
+                front = 0
+        if not front and not back:
+            out.append(row)
+            continue
+        report['palabra igual en el borde, separada'] = \
+            report.get('palabra igual en el borde, separada', 0) + front + back
+        cuts = [0, front, len(base) - back, len(base)], [0, front, len(words) - back, len(words)]
+        for a, b, c, d in zip(cuts[0], cuts[0][1:], cuts[1], cuts[1][1:]):
+            if b > a:
+                new = ['', '']
+                new[jb], new[j] = Text(base[a:b]), Text(words[c:d]) if d > c else ''
+                out.append(new)
+    rows[:] = out
+
+
 def _free_omissions(rows: list, jb: int, witnesses: list, report: dict) -> None:
     """`FREE_OMISSIONS`: split, in a table of ONE witness, the rows where it has words of the
     base in its own spelling (`_spelled_parts`). No word of the witness is lost or moved. A
@@ -9749,6 +9801,8 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
     # Before `_additions`, on the measured post-fusion table. Identify rows
     # by object; later splitting at a mark loses their identity,
     # restoring previous silence behavior.
+    if free and SAME_AT_EDGES:
+        _free_same_edges(rows, jb, witnesses, report)
     if free and FREE_OMISSIONS:
         _free_omissions(rows, jb, witnesses, report)
         _free_moved_words(rows, jb, witnesses, report)
