@@ -403,14 +403,19 @@ each reading by its kind (`kind_of`):
 | Kind | When | Shown |
 |---|---|---|
 | nasals | the two differ only in how a nasal is written | never |
-| sandhi or division | the same words joined or divided | by the three conditions |
+| sandhi or division | the same words joined or divided; two vowels in contact written apart or as one (`naadhipatiyā`, `nādhipatiyā`) | by the three conditions |
+| declared abbreviation | in the Paṭṭhāna, a reading that only adds `saṅkhittaṃ`, `vitthāretabbaṃ`, `kātabbaṃ`… to the base's words, or has them in their place | never |
 | spelling | `v`/`b`, retroflex or dental, double or single consonant, or a long or short vowel outside the last syllable | by the three conditions |
 | substantive | all the rest; also two forms the DPD gives different meanings, and a compound against a phrase | always |
 
 The three conditions (`SPORADIC`): the first time that edition makes that change in that file;
 beside a reading of another kind in the same note; or when every other collated edition, Mᵉ
 aside, has the same reading against the base. `absent` and «inserts …pe…» are always shown,
-unreliable readings never. In a note that stays, the card keeps the cause of what is not shown;
+unreliable readings never. A short `a` for `a` + `a` is sandhi only in a closed syllable
+(`maghadevambavane`): in `avitakkavicāro`, for `avitakkaavicāro`, what is lost is the negation, and it is shown.
+Where an edition declares an abbreviation, its card says `base` if it has the base's words too, `spelling` if it
+writes them otherwise, and `abbreviated-passage` if it has only the declaration; with another word besides, or where
+the base declares one too, the reading is shown whole. In a note that stays, the card keeps the cause of what is not shown;
 a note with nothing left is removed.
 
 ## 12. Diagnostics

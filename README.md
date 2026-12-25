@@ -153,6 +153,7 @@ editor's introduction to the revised *Saṃyutta-nikāya IV* (Pali Text Society)
 | An abbreviation where Bᵉ writes in full | shown, as «inserts …pe…» |
 | Spelling (single or double consonants too), sandhi, word division | shown at its first occurrence in the file, beside another variant, or where all the other editions agree against Bᵉ |
 | Nasals (`ṃ`, `ṅ`, `ñ`…) | not shown |
+| Words that declare an abbreviation in the Paṭṭhāna (`saṅkhittaṃ`) | not shown |
 | Readings marked unreliable | not shown |
 
 In a note that stays, the `unknown` field says why an edition is not shown. A note with nothing

@@ -141,3 +141,44 @@ def test_a_complete_regeneration_ends_with_the_new_style(tmp_path, monkeypatch):
     assert run('--all', '--no-mark') == 0 and run('--all', '--no-review') == 0 and run('s0301m') == 0
     status[0] = 3
     assert run('--all') == 3 and len(made) == 1
+
+
+@needs_dpd
+@pytest.mark.parametrize('apart, joined', [
+    ('naadhipatiyā', 'nādhipatiyā'), ('avitakkaavicāro', 'avitakkāvicāro'), ('saudako', 'sodako'),
+    ('maghadevaambavane', 'maghadevambavane'), ('manussaubhatobyañjanako', 'manussubhatobyañjanako'),
+    ('naabyākato', 'nāvyākato'), ('kusalo naanantare', 'kusalo nānantare')])
+def test_vowels_in_contact_written_as_one_are_sandhi(apart, joined):
+    assert J.kind_of(apart, joined) == J.kind_of(joined, apart) == J.JOINING
+
+
+@needs_dpd
+@pytest.mark.parametrize('a, b', [
+    ('avitakkaavicāro', 'avitakkavicāro'), ('akaṇhaasukkaṃ', 'akaṇhasukkaṃ'), ('naakusalo', 'nakusalo'),
+    ('naanantare', 'nanantare'), ('ekanavutito', 'ekanavuteito'), ('bahujanaarucito', 'bahujanarucito'), ('naakusalo', 'nākusalā')])
+def test_a_negation_lost_or_a_misprint_is_a_variant(a, b):
+    assert J.kind_of(a, b) == J.kind_of(b, a) == J.SUBSTANTIVE
+
+
+@needs_dpd
+def test_a_declared_abbreviation_is_not_shown_in_the_patthana():
+    def cut(unit, reading, lemma='hetupaccayā', more=''):
+        note = _note(1, f'Mᵉ {reading}', _rdg('Ms', reading) + more, lemma)
+        return J.cut(f'<p><note type="collation-unit" unit="{unit}">{unit}: 1 entries</note>'
+                     f'<seg type="collation" n="1">{lemma}</seg>{note}</p>', lambda u, n: ('Ce', 'Se'),
+                     collections.Counter())
+    assert '<app' not in cut('Paṭṭh VI.1', 'hetupaccayā saṅkhittaṃ')
+    assert '<app' not in cut('Paṭṭh VI.1', 'vitthāretabbaṃ')
+    assert '<app' in cut('Paṭṭh VI.1', 'ārammaṇapaccayā saṅkhittaṃ')           # another word besides
+    assert '<app' in cut('Paṭṭh VI.1', 'vitthāretabbaṃ', 'kātabbaṃ')           # both declare it
+    assert '<app' in cut('DN 22', 'hetupaccayā saṅkhittaṃ')                    # elsewhere it is text
+
+
+@needs_dpd
+def test_the_card_of_a_declared_abbreviation():
+    def card(reading):
+        note = _note(1, f'Cᵉ ārammaṇapaccayā; Mᵉ {reading}', _rdg('Ce', 'ārammaṇapaccayā') + _rdg('Ms', reading),
+                     'hetupaccayā')
+        return J.cut_note(note, {'Ce', 'Se'}, set(), collections.Counter(), True)
+    assert 'unknown="Ms:base"' in card('hetupaccayā saṅkhittaṃ') and 'Mᵉ' not in card('hetupaccayā saṅkhittaṃ')
+    assert 'unknown="Ms:abbreviated-passage"' in card('vitthāretabbā')

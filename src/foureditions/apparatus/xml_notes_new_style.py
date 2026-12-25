@@ -15,6 +15,7 @@ changes.
 | abbreviation | «inserts pe» | shown as the published XML has it |
 | spelling, sandhi, word division | «sporadically» | shown where `SPORADIC` says |
 | nasals | «not collated at all» | not shown |
+| words that declare an abbreviation (`saṅkhittaṃ`), in the Paṭṭhāna | no such class | not shown |
 | readings the engine did not verify | no such class | not shown |
 
 What is not shown leaves the note's text and its `<rdg>`; the card (`unknown`) keeps the cause, so
@@ -49,6 +50,7 @@ TARGET = 'tipitaka-new_style'
 SPORADIC = ('first', 'note anyway', 'all against')
 SUBSTANTIVE, SPELLING, JOINING, NASAL = 'substantive', 'spelling', 'sandhi or division', 'nasals'
 ABSENT, PE, UNVERIFIED = 'absent', 'inserts pe', 'unverified'
+DECLARED = 'declared abbreviation'
 
 _SHORT = str.maketrans('āīū', 'aiu')
 _FLAT = str.maketrans('ṭḍṇḷ', 'tdnl')
@@ -72,6 +74,75 @@ def _inner_vowels(w: str) -> str:
     """Long and short vowels alike, except in the last syllable: there it can be a case or number."""
     m = _LAST.match(w)
     return m.group(1).translate(_SHORT) + m.group(2) if m else w
+
+
+_VOWELS = frozenset('aāiīuūeo')
+_LONG = {'a': 'ā', 'i': 'ī', 'u': 'ū'}
+_MIXED = {'ai': 'e', 'āi': 'e', 'au': 'o', 'āu': 'o'}
+
+
+def _contractions(two: str, after: str) -> set:
+    """The vowels that two in contact can be written with, before `after`. A short vowel for two alike, or
+    for one and an `a`, only in a closed syllable (`maghadevaambavane`, `maghadevambavane`), and not before
+    `pp`: elsewhere the `a` lost can be the negation (`avitakkaavicāro` is not `avitakkavicāro`)."""
+    v, w = two
+    if v in 'eo':
+        return set()
+    out = {_MIXED.get(two), _LONG.get(w)}
+    short = v.translate(_SHORT)
+    if w in 'āīūeo' or short != w and w != 'a':
+        out.add(w)
+    elif after[:1] == 'ṃ' or len(after) > 1 and not _VOWELS & set(after[:2]) and after[:2] != 'pp':
+        out.add(w)
+    return out - {None}
+
+
+def _contracted(apart: str, joined: str) -> bool:
+    """Whether `joined` is the word `apart` with vowels in contact written as one (`naadhipatiyā`,
+    `nādhipatiyā`). `v` and `b` are alike."""
+    todo, seen = [(0, 0)], set()
+    while todo:
+        i, j = todo.pop()
+        if (i, j) in seen:
+            continue
+        seen.add((i, j))
+        if i == len(apart) and j == len(joined):
+            return True
+        if i == len(apart) or j == len(joined):
+            continue
+        if apart[i] == joined[j]:
+            todo.append((i + 1, j + 1))
+        two = apart[i:i + 2]
+        if len(two) == 2 and _VOWELS.issuperset(two) and joined[j] in _contractions(two, apart[i + 2:]):
+            todo.append((i + 2, j + 1))
+    return False
+
+
+def contraction(a: list, b: list) -> bool:
+    """Whether two forms of as many words differ only in vowels in contact, written apart or as one."""
+    x, y = ([_nasal(w).replace('v', 'b') for w in ws] for ws in (a, b))
+    return x != y and all(p == q or _contracted(p, q) or _contracted(q, p) for p, q in zip(x, y))
+
+
+#: The words with which an edition of the Paṭṭhāna says that it abbreviates. Only there: elsewhere they
+#: are nearly always text (`saṅkhittaṃ cittaṃ`, `kātabbaṃ`).
+_DECLARES = re.compile(r'sa[ṅṃ]khitta(?:ṃ)?$|vitthāretabb(?:aṃ|ā|o|āni)$|vitthāro$|vitthār[eo]kātabbo$|vitthārekatabbo$'
+                       r'|gaṇetabb(?:aṃ|ā|āni)$|kātabb(?:aṃ|ā|o|āni)$')
+
+
+def undeclared(lemma: str, reading: str) -> str | None:
+    """The reading without the words that declare an abbreviation, or None if it has none of its own; a
+    lemma that declares one too is another matter: the two differ in how they say it."""
+    words = reading.lower().split()
+    if any(map(_DECLARES.match, lemma.lower().split())) or not any(map(_DECLARES.match, words)):
+        return None
+    out: list = []
+    for w in words:
+        if not _DECLARES.match(w):
+            out.append(w)
+        elif out and out[-1] == 'evaṃ':
+            out.pop()
+    return ' '.join(out)
 
 
 #: words of the DPD's meanings that say nothing of the sense
@@ -115,6 +186,8 @@ def kind_of(lemma: str, reading: str) -> str:
         x, y = [_nasal(w) for w in a], [_nasal(w) for w in b]
         if x == y:
             return NASAL
+        if contraction(a, b):
+            return JOINING
         x, y = [_inner_vowels(_consonants(w)) for w in x], [_inner_vowels(_consonants(w)) for w in y]
         if x == y:
             return SUBSTANTIVE if any(two_words(*p) for p in zip(a, b)) else SPELLING
@@ -182,7 +255,7 @@ def _card(attributes: str, causes: dict, forms: dict) -> str:
     return un.with_unknown(un._ATTRIBUTE.sub('', attributes), value, un.reading_value(texts))
 
 
-def cut_note(whole: str, others: set, seen: set, told: collections.Counter) -> str:
+def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patthana: bool = False) -> str:
     """The note in the new style, or '' if nothing of it is shown. `seen` holds the
     (edition, change) pairs already shown in the file."""
     m = _NOTE.match(whole)
@@ -191,13 +264,19 @@ def cut_note(whole: str, others: set, seen: set, told: collections.Counter) -> s
     lemma = html.unescape(lemma.group(1)) if lemma else None
     visible = body[:body.find('<app')]
     in_text = {_SIGLUM[s] for s in re.findall('[CESKM]ᵉ', visible.split(un.VISIBLE_MARK)[0])}
-    readings = []
+    readings, declared = [], {}
     for r in _READING.finditer(body):
         a = xml_notes._attributes(r.group(1))
         text = html.unescape(a.get('reading') or '')
         kind = UNVERIFIED if 'unreliable' in a else PE if lemma is None and 'silence' in a \
             else ABSENT if 'silence' in a else 'not in the text' if a['wit'] not in in_text \
             else SUBSTANTIVE if lemma is None else kind_of(lemma, text)
+        if patthana and kind == SUBSTANTIVE and lemma and 'full' not in a:
+            rest = undeclared(lemma, text)
+            if rest is not None and (not rest or rest == lemma.lower() or kind_of(lemma, rest) != SUBSTANTIVE):
+                kind = DECLARED
+                declared[a['wit']] = 'abbreviated-passage' if not rest else \
+                    'base' if rest == lemma.lower() else 'spelling'
         readings.append((a['wit'], kind, text, r.group(0)))
     anyway = any(k in (SUBSTANTIVE, ABSENT, PE) for _, k, _, _ in readings)
     agree = {t.lower() for w, k, t, _ in readings if k in _OPTIONAL}
@@ -217,7 +296,7 @@ def cut_note(whole: str, others: set, seen: set, told: collections.Counter) -> s
         if shown:
             keep.append((wit, raw))
         else:
-            causes[wit] = 'spelling' if kind in _OPTIONAL + (NASAL,) else \
+            causes[wit] = declared[wit] if kind == DECLARED else 'spelling' if kind in _OPTIONAL + (NASAL,) else \
                 'variant' if text else 'absent'
             if causes[wit] == 'spelling':
                 forms[wit] = text
@@ -247,7 +326,8 @@ def cut(raw: str, editions_of, told: collections.Counter) -> str:
         elif m.group(2):
             n = re.search(r' n="(\d+)"', s).group(1)
             others = {e for e in editions_of(unit, n) if e in ('Ce', 'Ee', 'Se', 'Ke')}
-            pieces.append([m.start(), m.end(), 'note', n, cut_note(s, others, seen, told)])
+            pieces.append([m.start(), m.end(), 'note', n, cut_note(s, others, seen, told,
+                                                                       unit.startswith('Paṭṭh'))])
         else:
             pieces.append([m.start(), m.end(), 'close' if s == '</seg>' else 'open', m.group(1), s])
     # the lemma marks of a removed note go with it: each `<seg n>` belongs to the next note `n`
