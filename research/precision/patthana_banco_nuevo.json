@@ -8,11 +8,11 @@
    "told": 4337,
    "told, %": 99.02,
    "told elsewhere": 37,
-   "notes": 5035,
+   "notes": 5034,
    "notes by verdict": {
     "abreviatura": 1,
     "cierta": 4980,
-    "equivalente": 43,
+    "equivalente": 42,
     "inventada": 7,
     "otra lectura": 4
    },
@@ -209,14 +209,14 @@
    "words": 160734,
    "words uncollated": 0,
    "to be told": 4382,
-   "told": 4319,
-   "told, %": 98.56,
-   "told elsewhere": 56,
+   "told": 4317,
+   "told, %": 98.52,
+   "told elsewhere": 58,
    "notes": 7093,
    "notes by verdict": {
     "abreviatura": 2,
-    "cierta": 7029,
-    "equivalente": 56,
+    "cierta": 7027,
+    "equivalente": 58,
     "inventada": 4,
     "otra lectura": 2
    },
@@ -227,7 +227,8 @@
      "dicha": 962
     },
     "termino": {
-     "dicha": 964
+     "dicha": 963,
+     "en otro sitio": 1
     },
     "omision": {
      "dicha": 644
@@ -245,8 +246,8 @@
     },
     "trasladada": {
      "callada": 1,
-     "dicha": 231,
-     "en otro sitio": 52
+     "dicha": 230,
+     "en otro sitio": 53
     },
     "pe": {
      "respetada": 644
@@ -267,5 +268,5 @@
    }
   }
  },
- "rows sha256": "1c72c9ca35369bd88fde15d80c42b3ab4be07c8b7981d8fc1a33a5ef47b9ea0c"
+ "rows sha256": "1153e6a1e9aac2b2da742c492c1c86c579b49d1ebc43242371fd81dd36b17e10"
 }

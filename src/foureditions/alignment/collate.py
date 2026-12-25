@@ -240,6 +240,9 @@ class Variant:
     #: silence it was (`'om.'`, `'abbr.'`). The reading is compared and scored whole; the XML writes
     #: it without them (`unknown.printed_of`).
     filled: dict = None
+    #: siglum → how many routes reach the claim at its place, in the works that are not collated by this
+    #: engine (`own_path`); None where the general verification decides.
+    proof: dict = None
 
     @property
 
@@ -422,6 +425,10 @@ def _vri_span(units: list, i: int) -> list:
             siguiente = v
             break
 
+    from foureditions.alignment import own_path
+    beyond = own_path.second_file(units[i]['id'])
+    if beyond:                           # Paṭṭh IV.1: to the end of this file, and into the next
+        return passages[desde:] + list(_vri.paragraphs(beyond[0]))[:beyond[1] + 1]
     if hasta is not None:
         return _before_paragraphless(units, i, _by_title(units[i], siguiente, passages,
                                                                      desde, hasta))
@@ -1039,7 +1046,8 @@ EE_OUT_OF_SCOPE = PTS_BANNED + ('Paṭṭh', 'Nidd II')
 
 def ee_out_of_scope(unit: str) -> bool:
     """Does the unit (`Paṭṭh I.3`) belong to a work where Eᵉ is out of scope? The only
-    definition: `ee_validators.out_of_scope` asks here too."""
+    definition: `ee_validators.out_of_scope` asks here too. It holds for this engine; `own_path` says which
+    of these units have Eᵉ collated by another way."""
     return any(unit == b or unit.startswith(b + ' ') for b in EE_OUT_OF_SCOPE)
 _ABH_BOOK_PTS = {'abh01m': 'Dhs', 'abh02m': 'Vibh', 'abh03m1': 'Dhātuk', 'abh03m2': 'Pp',
                   'abh03m3': 'Kv'}
@@ -1575,6 +1583,16 @@ def texts(units: list, i: int, report: dict = None,
     if report is None:
         report = {}
     u = units[i]
+    from foureditions.alignment import own_path
+    if BASE == 'vri' and own_path.whole(u['id']):
+        base = pn.normalize('\n'.join(x.text for x in _vri_span(units, i)), 'vri')
+        if not base:                     # a row without text of the VRI, in quarantine
+            return {}
+        got, own = own_path.texts(u['id'], base)
+        if sheets is not None:
+            sheets.update(own)
+            sheets[UNIT_ID] = u['id']
+        return got
     d = pn.document(u)
     raw = dict(d.raw or {})
     if not KE_WITNESS:
@@ -6522,7 +6540,8 @@ def _junta_ms(vs: list, ms_variants: list) -> list:
 
 def variantes(txt: dict, report: dict = None,
               sheets: dict = None, aparte: bool = False,
-              agree: dict = None, quiet: dict = None, collated: list = None) -> list[Variant]:
+              agree: dict = None, quiet: dict = None, collated: list = None,
+              more: dict = None) -> list[Variant]:
     """Collate through CollateX and return witness disagreements.
 
     First apply the gate: **exclude and report witnesses whose references
@@ -6548,7 +6567,7 @@ def variantes(txt: dict, report: dict = None,
         own = agree is None
         agree = {} if own else agree
         vs = variantes({e: t for e, t in txt.items() if e != 'ms'}, report, sheets,
-                       agree=agree, quiet=quiet, collated=collated)
+                       agree=agree, quiet=quiet, collated=collated, more=more)
         propio, ms_agree, ms_quiet, su_puesto = {}, {}, {}, []
         ms_variants = variantes({BASE: txt[BASE], 'ms': txt['ms']}, propio, sheets,
                                 aparte=True, agree=ms_agree, quiet=ms_quiet, collated=su_puesto)
@@ -6881,6 +6900,14 @@ def variantes(txt: dict, report: dict = None,
             for whole, own in ((agree, agree_t), (quiet, quiet_t)):
                 for p, by_witness in own.items():
                     whole.setdefault(p, {}).update(by_witness)
+    for sig, own in (more or {}).items() if apart else ():
+        # a witness collated on a path of its own (`own_path`): siglum → `patthana_align.OfEdition`
+        parts[(sig,)] = own.variants
+        for whole, its in ((agree, own.agree), (quiet, own.quiet)):
+            for p, x in its.items():
+                whole.setdefault(p, {}).update(x)
+        _OTHER_TEXT.update(own.other)
+        collated.append(sig)
     unit = (sheets or {}).get(UNIT_ID)
     out = _join_apart({ts[0]: vs for ts, vs in parts.items()}, base_txt.split(), report,
                       {sig for u, sig in NOTE_EXCEPTIONS if u == unit}, agree) \
@@ -10071,6 +10098,13 @@ def aparato(units: list, i: int):
     report = {}
     sheets = {}
     txt = texts(units, i, report, sheets=sheets)
+    from foureditions.alignment import own_path
+    if BASE == 'vri' and txt.get(BASE) and own_path.whole(units[i]['id']):
+        from foureditions.alignment import patthana_align
+        return txt[BASE], patthana_align.variantes(units[i]['id'], report), txt, report
+    if BASE == 'vri' and own_path.ee_apart(units[i]['id']):
+        from foureditions.alignment import ee_apart
+        return ee_apart.aparato(units[i]['id'], txt, report, sheets)
     vs = variantes(txt, report, sheets)
     if units[i].get('book') == 'Ja' and JA_GATE in report:
         vs = _without_pts_in_prose(units, i, txt, vs, report)

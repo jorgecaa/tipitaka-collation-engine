@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Whether a note of the Paṭṭhāna can be reconstructed **at its place** (docs/PLAN-patthana.md, phase 5).
 
 `verify` looks for a claim on the page it cites. Here the page has the same formula many times, so
@@ -17,6 +18,9 @@ be `orden`: the other two find it beside any formula of its kind. A passage the 
 no route: it is not demonstrated, as there.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.patthana_verify')
 
 import functools
 

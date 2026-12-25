@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """The windows of the Paṭṭhāna, already worked out (docs/PLAN-patthana.md, phase 1).
 
 `data/units/patthana-ventanas.json` says where each **section** of the Paṭṭhāna —a tika or duka,
@@ -19,6 +20,9 @@ the word (from 0) after a `+`:
     pts   Dukap:64:5            volume, page and line (from 0)
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.patthana_windows')
 
 import functools
 import glob

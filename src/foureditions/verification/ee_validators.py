@@ -68,7 +68,8 @@ _UNIT = re.compile(r'<note type="collation-unit"[^>]*unit="([^"]+)"'
 def out_of_scope(unit: str, attributes: str = '') -> bool:
     """The works left out of every Eᵉ measurement (Jorge, 2026-12-07): all the Yamaka, all the
     Paṭṭhāna and all the Cūḷaniddesa (`collate.EE_OUT_OF_SCOPE`; `docs/rules.md`, «Where Eᵉ is
-    out of scope»). `attributes` is not read: the test was once that the note had no `Ee`, and
+    out of scope»): since 2026-12-24 Eᵉ is there by its own path (`own_path`), which none of these
+    validators measures. `attributes` is not read: the test was once that the note had no `Ee`, and
     it let the whole Paṭṭhāna in when the notes began to carry `Ee="absent"`."""
     from foureditions.alignment.collate import ee_out_of_scope
     return ee_out_of_scope(unit or '')

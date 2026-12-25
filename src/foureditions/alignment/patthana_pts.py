@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """The Paṭṭhāna of the PTS as text to collate (docs/PLAN-patthana.md, phase 4).
 
 The PTS's Paṭṭhāna (Rhys Davids, 1906–1923) is a scheme of the work: it leaves out most formulas,
@@ -16,6 +17,9 @@ against the base, each with its place in the stream:
   initials stays after it, for `patthana_milestones`.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.patthana_pts')
 
 import functools
 import re
@@ -135,10 +139,13 @@ def _by_columns(rows: list) -> list:
             ends = [bool(re.search(r'\w\.\W*\d*$', c.words[-1][0])) for c in table[-1]]
             # a list whose cells all have their stop goes on; so does a table with one more count
             ended = len(ends) > 1 and ends[-1] and not ends[0] and not _is_count(row[0], left)
-            goes_on = not ended and not (len(row) > 1 and re.search(r'paccayā\b', text)) if len(plain) > 1 \
-                else len(row) == 1 and plain and row[0].start >= max(left, 6) and not ended \
-                and not _CLOSES.search(text)
-            if not goes_on:
+            # not one conditional expression: Cython 3.3 compiles it into a crash
+            if len(plain) > 1:
+                goes_on = not (len(row) > 1 and re.search(r'paccayā\b', text))
+            else:
+                goes_on = len(row) == 1 and len(plain) == 1 and row[0].start >= max(left, 6) \
+                    and _CLOSES.search(text) is None
+            if ended or not goes_on:
                 close()
         if len(plain) > 1 or table:
             table.append(row)

@@ -55,7 +55,14 @@ PURE = [('foureditions.alignment.collate', str((_PKG / 'alignment' / 'collate.py
         ('foureditions.verification.ground_truth', str((_PKG / 'verification' / 'ground_truth.py').resolve())),
         ('foureditions.apparatus.unknown', str((_PKG / 'apparatus' / 'unknown.py').resolve())),
         ('foureditions.apparatus.xml_notes_new_style',
-         str((_PKG / 'apparatus' / 'xml_notes_new_style.py').resolve()))]
+         str((_PKG / 'apparatus' / 'xml_notes_new_style.py').resolve())),
+        ('foureditions.alignment.patthana_align', str((_PKG / 'alignment' / 'patthana_align.py').resolve())),
+        ('foureditions.alignment.patthana_milestones', str((_PKG / 'alignment' / 'patthana_milestones.py').resolve())),
+        ('foureditions.alignment.patthana_pts', str((_PKG / 'alignment' / 'patthana_pts.py').resolve())),
+        ('foureditions.alignment.patthana_windows', str((_PKG / 'alignment' / 'patthana_windows.py').resolve())),
+        ('foureditions.alignment.own_path', str((_PKG / 'alignment' / 'own_path.py').resolve())),
+        ('foureditions.alignment.ee_apart', str((_PKG / 'alignment' / 'ee_apart.py').resolve())),
+        ('foureditions.verification.patthana_verify', str((_PKG / 'verification' / 'patthana_verify.py').resolve()))]
 
 
 def _safe_pkg_path(path: Path) -> Path:

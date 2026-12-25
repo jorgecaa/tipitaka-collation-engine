@@ -1,0 +1,14 @@
+{
+ "qué es": "Lo que vale una afirmación de las obras que se cotejan por su propio camino (foureditions.alignment.own_path)",
+ "de dónde sale": "Dos muestras juzgadas el 2026-12-24 por un modelo de lenguaje, no por un filólogo; se cuentan las que dicen algo cierto en su sitio. Paṭṭhāna: demostradas, 99 de 100; sin demostrar, 48 de 60. Yamaka y Cūḷaniddesa (solo Eᵉ): demostradas, 67 de 70; sin demostrar, 31 de 37. Las dos se leyeron antes de corregir los fallos que ellas mismas mostraron",
+ "puntaje": {
+  "Paṭṭhāna": {
+   "demostrada": 0.99,
+   "sin demostrar": 0.8
+  },
+  "Yamaka y Cūḷaniddesa": {
+   "demostrada": 0.96,
+   "sin demostrar": 0.84
+  }
+ }
+}

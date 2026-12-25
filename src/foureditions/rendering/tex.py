@@ -3248,6 +3248,9 @@ def document(unit: dict, base, vars_: list, txt: dict, report: dict = None,
             # aside by the gate): the rules that ask «all the other editions»
             # count these (DECIDE 2 of PLAN-khmer-fase3.md)
             d['cotejados'] = [co.SIGLUM[e] for e in present]
+            from foureditions.alignment import own_path
+            if own_path.ee_apart(unit.get('id') or '') and 'Ee' not in d['cotejados']:
+                d['cotejados'].append('Ee')          # collated apart, without a text in `txt`
             json.dump(d, fh, ensure_ascii=False, indent=1)
 
     return PREAMBLE % {

@@ -29,7 +29,7 @@ CAUSES = ('unreached', 'abbreviates', 'abbreviated-passage', 'absent-checked', '
           'base', 'infull', 'heading', 'absent-heading', 'no-heading', 'no-title-printed', 'unavailable')
 ORDER = ('Ce', 'Ee', 'Ke', 'Se', 'Ms')
 LIKE = 'like-'
-CALLAN = {'fuera': 'unreached', 'abbr.': 'abbreviates', 'om.': 'absent', 'igual': 'base',
+CALLAN = {'fuera': 'unreached', 'abreviado': 'abbreviated-passage', 'abbr.': 'abbreviates', 'om.': 'absent', 'igual': 'base',
           'otro': 'spelling'}
 SPELLING = ('grafía', 'unión o división', 'sandhi de elisión', 'diferencia de forma')
 #: a long or short vowel (or a retroflex) not attested in the witness's edition: not a reading set
@@ -1053,7 +1053,8 @@ MEANS = {
     'unreached': 'su texto no llega a ese sitio',
     'abbreviates': 'abrevia ahí (se escribe `absent`: la lectura no está)',
     'abbreviated-passage': 'abrevia el pasaje entero y remite con una referencia a donde está escrito '
-                           '(PTS: «repeat from Vol. I p. 163 … to p. 167»)',
+                           '(PTS: «repeat from Vol. I p. 163 … to p. 167»); en el Paṭṭhāna, el Yamaka y el Cūḷaniddesa, '
+                           'corta la palabra o la resume con `…pe…`',
     'absent-checked': 'la lectura no está: la nota se apartó, y la lectura de su página impresa lo comprobó',
     'absent-refuted': 'el cotejo propuso que la lectura no está, y su propia comprobación halló el lema en la '
                       'edición: no se publica como ausente; qué trae ahí no se leyó',

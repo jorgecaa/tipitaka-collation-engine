@@ -284,7 +284,7 @@ The second test, by edition:
 - The 91% is the second test, rounded. The first test was not repeated after
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
   both tests of that date. The 99% comes from the first test.
-- Eᵉ is not collated in the Yamaka, Paṭṭhāna and Cūḷaniddesa, and is measured without them, on
+- These figures of Eᵉ leave out the Yamaka, Paṭṭhāna and Cūḷaniddesa, where it was not collated then, on
   14 December too. Mᵉ writes the titles as bare stems («kamma» for «kammapaccayo»): with titles
   counted, its figures of 23 December would be 27.8% here and 17.9% in the new style.
 - In the second test a program sorts the places the notes miss by fixed rules: some
@@ -328,9 +328,14 @@ The second test, by edition:
 
 - The approved corrections to the Eᵉ text are applied. They are in
   [`editorial/`](editorial/).
-- Eᵉ is out of scope in the Yamaka, the Paṭṭhāna and the Cūḷaniddesa. Read
+- In the Yamaka, the Paṭṭhāna and the Cūḷaniddesa, Eᵉ is collated
+  [on its own path](docs/rules.md#works-collated-on-their-own-path), and in the Paṭṭhāna so are
+  the other editions. The general engine still reads no Eᵉ there: read
   [Where Eᵉ is out of scope](docs/rules.md#where-eᵉ-is-out-of-scope) before you measure
-  or change anything about Eᵉ.
+  or change anything about Eᵉ. The PTS abbreviates much there: what Eᵉ reads is known in 19% of the
+  notes of the Paṭṭhāna, 57% of the Yamaka and 4% of the Cūḷaniddesa, against 95% elsewhere
+  (24 December 2026). The notes of the Paṭṭhāna have new numbers; references to its
+  old notes no longer hold.
 - The page scans are not included.
 - The XML files made here may differ slightly from the notes shown on the
   [Collated Tipiṭaka](https://collated-tipitaka.net) site, because the two may have been

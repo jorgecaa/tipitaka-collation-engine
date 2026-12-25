@@ -1664,6 +1664,22 @@ def passage_routes(p: dict) -> dict | None:
     return in_full.routes(claim) if claim else None
 
 
+def own_verdict(p: dict) -> tuple | None:
+    """The verdict on a claim of the works collated on their own path (`own_path`), or None: there each
+    note was reconstructed at its place when it was made, and its score says whether it was. The routes of
+    this module look for the reading on the page it cites, where the formula stands many times."""
+    from foureditions.alignment import own_path
+    if p.get('aparato') or not own_path.covers(p.get('unidad', ''), p.get('edicion', '')):
+        return None
+    from foureditions.apparatus.collated import THRESHOLD
+    try:
+        stamp = os.path.getmtime(NOTES)
+    except OSError:
+        return False, own_path.UNPROVED, 0
+    q = (_scores(stamp).get(f"{p['unidad']}|{p['nota']}") or {}).get(p['edicion'])
+    return (True, '', 2) if q is not None and q >= THRESHOLD else (False, own_path.UNPROVED, 0)
+
+
 def verdict(p: dict, con_revisor: bool = False) -> tuple:
     """`(VERDAD?, reason for failure, number of accepting routes)`. Here
     VERDAD is the internal name for acceptance by two or more routes (double
@@ -1687,6 +1703,9 @@ def verdict(p: dict, con_revisor: bool = False) -> tuple:
     `con_revisor` additionally requires `revision.py` neither to contradict
     the claim nor to leave it inconclusive, if examined."""
     kind = p['clase']
+    own = own_verdict(p)
+    if own is not None:
+        return own
     if not p['aparato'] and kind in TEXT_CLASSES:
         got = _of_the_routes(p, caminos(p), con_revisor)
         if not got[0] and _nidana_route(p):
@@ -1815,6 +1834,10 @@ def verdicts(population: list, con_revisor: bool = False, known: dict = None) ->
     for n, p in enumerate(population):
         if n in known:
             out.append(known[n])
+            continue
+        own = own_verdict(p)
+        if own is not None:
+            out.append(own)
             continue
         es_texto = not p['aparato'] and p['clase'] in TEXT_CLASSES
         if es_texto:

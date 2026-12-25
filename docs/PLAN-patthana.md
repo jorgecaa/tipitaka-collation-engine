@@ -1,7 +1,8 @@
 # Plan: un algoritmo de colación propio para el Paṭṭhāna
 
-Estado: propuesto el 2026-12-24. **Fases 0 a 5 hechas ese día. Falta que Jorge juzgue la muestra (fase 5) y
-aprobar la integración (fase 6). El motor no usa aún nada de esto y el XML publicado no ha cambiado.**
+Estado: propuesto el 2026-12-24. **Fases 0 a 7 hechas ese día: el motor ya usa este camino y la PTS de las tres obras
+entra en el cotejo. Los 61 volúmenes de la regeneración completa (D6, `build/completa-pts`) están publicados en
+`build/collated` desde ese día, con la aprobación de Jorge; los anteriores, en `build/anterior-2026-12-24-b`.** Las muestras las juzgó un modelo de lenguaje.
 Decisiones D1–D7 tomadas según las recomendaciones; no queda ninguna pendiente. La lista de secciones dudosas
 está revisada, por encargo de Jorge, y los cortes entre secciones corregidos (fase 1, «Revisión de los cortes»).
 
@@ -14,7 +15,7 @@ de referencia/ventana debe ser precocida».
 | | Requisito | Cómo se lee en este plan |
 |---|---|---|
 | R1 | Algoritmo dedicado | Actúa solo en las unidades `Paṭṭh`. El motor general no cambia para el resto del canon |
-| R2 | PTS habilitada | Eᵉ entra en el Paṭṭhāna, donde la PTS lo imprime. Yamaka y Cūḷaniddesa siguen fuera |
+| R2 | PTS habilitada | Eᵉ entra en el Paṭṭhāna, donde la PTS lo imprime. Yamaka y Cūḷaniddesa seguían fuera; Jorge los añadió después (fase 7) |
 | R3 | Las palabras con ° no son variantes | No dan lectura, ni omisión, ni acuerdo: Eᵉ no dice nada de esa palabra |
 | R4 | Referencia y ventana precocidas | Se calculan una vez, se revisan y se guardan en un archivo. El cotejo solo las lee: no busca, no estima y no corrige páginas al ejecutarse |
 
@@ -705,6 +706,61 @@ Límites:
 **Hecho cuando:** fuera del Paṭṭhāna las notas son idénticas a las publicadas; el texto de la base es idéntico;
 dos ejecuciones dan el mismo resultado. Publicar, hacer commit y push se piden aparte.
 
+**Resultado (2026-12-24).** Se generaron con el programa de siempre, en `build/pts-tres-obras`, los nueve ficheros de las
+tres obras y cuatro de control (Saṃyutta I, Suttanipāta, Mahāniddesa, Dhammasaṅgaṇī). Después se regeneraron los 61 volúmenes en `build/completa-pts`.
+
+| Comprobación | Resultado |
+|---|---|
+| Los 52 volúmenes de las demás obras, en los dos estilos | idénticos a los publicados, byte a byte |
+| Los nueve de las tres obras | iguales a los de `build/pts-tres-obras` |
+| Texto de la base en esos nueve | idéntico al publicado |
+| Dos ejecuciones, la segunda sin memoria intermedia (cuatro ficheros) | idénticas |
+| Notas repetidas; omisión dicha dos veces | ninguna |
+| Parte reservada del banco, leída otra vez con el alineador final | las mismas cifras de la fase 5 |
+| Batería de pruebas | 1.233 pasan, ninguna falla |
+
+*Qué se sabe de Eᵉ en cada nota.* «Se sabe qué lee» suma sus lecturas y omisiones, fiables o no, y las notas donde lee como la base:
+
+| | Notas | Lectura u omisión fiable | No fiable | Lee como la base | Abrevia | No lo imprime, o no llega | Se sabe qué lee |
+|---|---|---|---|---|---|---|---|
+| Paṭṭhāna | 52.150 | 2.744 | 2.951 | 4.079 | 9.049 | 33.094 | 18,7 % |
+| Yamaka | 10.874 | 3.209 | 662 | 2.358 | 3.163 | 770 | 57,3 % |
+| Cūḷaniddesa | 5.885 | 121 | 10 | 86 | 1 | 5.665 | 3,7 % |
+| Resto del canon | 223.675 | 102.478 | 32.030 | 78.709 | 1.986 | 3.182 | 95,3 % |
+| Todo, antes | 280.833 | 102.478 | 32.030 | 78.709 | 1.986 | 60.340 | 75,9 % |
+| Todo, ahora | 292.584 | 108.552 | 35.653 | 85.232 | 14.199 | 42.711 | 78,4 % |
+
+De la suma de cada fila faltan las notas donde Eᵉ trae otro texto que no se hizo lectura. En el Paṭṭhāna, la PTS solo imprime
+por extenso partes de I.1–I.3 y III.1.
+
+*Dos fallos hallados al generar, corregidos.* Las direcciones de las palabras usaban otra numeración y llevaban a una palabra
+vecina; ahora se traducen a la de la hoja, y sin correspondencia clara no se escribe dirección. Y las palabras abreviadas
+salían en la nota como «Eᵉ absent», contra R3 y D4: ahora la nota calla y la tarjeta dice `Ee:abbreviated-passage`.
+
+### Fase 7. La PTS del Yamaka y del Cūḷaniddesa
+
+Pedido de Jorge del 2026-12-24: dar a la PTS de esas dos obras un tratamiento similar e incorporar las tres al cotejo. El
+Mahāniddesa ya tenía la suya; lo que faltaba del Niddesa era el Cūḷaniddesa.
+
+*Lectura adoptada.* Solo Eᵉ va por un camino propio; las demás ediciones siguen con el motor general y Eᵉ se une a sus notas.
+
+*Cómo funciona.* `alignment/ee_apart_build.py` decide de antemano qué palabras de la PTS van con cada párrafo de VRI y lo
+guarda en `data/units/ee-aparte.json` (29 unidades). `alignment/ee_apart.py` lo lee y coteja dentro de cada párrafo.
+`alignment/own_path.py` dice qué unidad va por qué camino, y con `COLACIONADA_CAMINO_PROPIO=0` todo vuelve al de antes.
+
+*La muestra.* 107 notas sorteadas, juzgadas **por un modelo de lenguaje, no por un filólogo**, sin leer la clave
+(`muestra-oro/ee-aparte-2026-12-24.md`). Un primer sorteo se usó para buscar fallos y no cuenta.
+
+| Notas de Eᵉ | Buenas | Ciertas, pero mal como nota | Falsas |
+|---|---|---|---|
+| Yamaka, demostradas (50) | 43 | 4 | 3 |
+| Yamaka, sin demostrar (30) | 23 | 2 | 5 |
+| Cūḷaniddesa, demostradas (20) | 18 | 2 | 0 |
+| Cūḷaniddesa, sin demostrar (7) | 4 | 2 | 1 |
+
+De los 19 casos que no son buenos, 10 desaparecieron con las correcciones que salieron de esa lectura, y no se perdió ninguno
+bueno. La muestra corregida no se ha vuelto a sortear: la proporción de después no está medida.
+
 ## Criterios de éxito
 
 | Requisito | Medida | Hoy | Meta |
@@ -734,6 +790,6 @@ marcar menos.
 
 ## Fuera del plan
 
-- El Yamaka, aunque también es repetitivo.
+- El Yamaka, aunque también es repetitivo. *(Ya no: véase la fase 7.)*
 - Juicios filológicos: ninguna nota explica qué lectura es mejor.
 - Cambios en el motor general. Si aparece un error suyo, se anota y se propone aparte.

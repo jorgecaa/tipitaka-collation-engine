@@ -68,7 +68,8 @@ def in_section(job: tuple) -> list:
     base, (said, *_) = pw.text_of(s, 'vri').split(), pa.given(s, edition)
     siglum = measure.SIGLA[edition]
     own = pw.sections(s['unidad'])
-    got = pa.collate(base, said, edition, siglum, pa._known_ends(own, [x['id'] for x in own].index(s['id']), edition))
+    got = pa.collate(base, said, edition, siglum, pa._known_ends(own, [x['id'] for x in own].index(s['id']), edition),
+                     pa.headings(s))
     place, out = pv.Place(base, said, edition), []
     for n in got.notes:
         lemma, routes = ' '.join(place.b.text[n.first:n.end]), place.routes(n)

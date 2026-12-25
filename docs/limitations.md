@@ -13,6 +13,25 @@ you read its results.
 - `all` and `sn1` make only small results, without the review steps. Use `regenerate`
   for the full XML.
 
+## The PTS in the Paṭṭhāna, the Yamaka and the Cūḷaniddesa
+
+- The PTS of these works prints many words cut short and leaves out whole passages. A note says
+  only what the book prints. Its silence there is not an omission.
+- Where the PTS cuts a word short or sums it up with a mark, the card of a note says
+  `Ee:abbreviated-passage`; where it does not print the passage, `Ee:unreached`. The note itself then
+  says nothing of Eᵉ.
+- Where Eᵉ agrees with the base, the card says `Ee:base`, and `concord` does not name it: its
+  agreement in these works has not been verified on the page.
+- Cūḷaniddesa: the PTS source has only pp. 1–73, the root verses. The commentary is not collated
+  with Eᵉ. The 56 verses of the Vatthugāthā (976–1031) have no unit in the table and are not
+  collated either. Page 36 is missing from the source.
+- Yamaka: on pp. 3–13 of the first volume the PTS prints two columns and the second only says «as
+  opposite»: only the first is read. The verse 35 of the Cūḷaniddesa lost its beginning in the source.
+- Yamaka: the notes in English of the editor are left out by a list of words, not by a mark in the
+  source.
+- The scores of these notes come from samples judged by a language model. No person has checked them.
+- The notes were not compared with the page scans.
+
 ## Known issues in the full SN I XML
 
 A separate check compared `s0301m.mul.xml` with the source texts (3 December 2026).

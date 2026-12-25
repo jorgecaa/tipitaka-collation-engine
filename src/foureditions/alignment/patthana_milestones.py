@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """The milestones of the Paṭṭhāna: the fixed points between which its text is collated
 (docs/PLAN-patthana.md, phase 2).
 
@@ -16,6 +17,9 @@ sides. The number of a count is never asked: a different one is a reading.
 `cells` gives the stretches of the two texts between fixed points. Nothing here is a reading.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.patthana_milestones')
 
 import bisect
 import collections

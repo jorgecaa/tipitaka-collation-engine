@@ -1,7 +1,6 @@
 """The windows of the Paṭṭhāna (`data/units/patthana-ventanas.json`; docs/PLAN-patthana.md, phase 1):
 the whole base in one section and only one, every section placed or declared absent in the six
 editions, its words those of the source, and a changed source stops the collation."""
-import io
 import json
 import os
 
@@ -66,18 +65,30 @@ def test_every_page_of_the_pts_has_a_section(windows):
     assert len(seen) == 549
 
 
-@pytest.mark.parametrize('edition', w.EDITIONS)
-def test_one_letter_changed_in_a_source_stops_it(monkeypatch, edition):
-    target = w.source_files(edition)[0]
+def _sums(monkeypatch, sums, whole, tmp_path, root, e, changed):
+    if e != changed:
+        return sums(e)
+    with monkeypatch.context() as m:
+        m.setattr(w, 'workspace_root', lambda: str(tmp_path))
+        m.setattr(w, 'source_files', lambda x: [str(tmp_path / os.path.relpath(p, root)) for p in whole(x)])
+        return sums(e)
 
-    def changed(path, *mode, **kw):
-        if path != target or mode != ('rb',):
-            return open(path, *mode, **kw)
-        data = bytearray(open(path, 'rb').read())
-        k = data.index(b'a', len(data) // 2)
-        data[k] = ord('i')
-        return io.BytesIO(bytes(data))
-    monkeypatch.setattr(w, 'open', changed, raising=False)
+
+@pytest.mark.parametrize('edition', w.EDITIONS)
+def test_one_letter_changed_in_a_source_stops_it(monkeypatch, tmp_path, edition):
+    # a root whose files are those of the project, but one: the compiled module keeps its own `open`
+    root, whole, target = w.workspace_root(), w.source_files, w.source_files(edition)[0]
+    for path in whole(edition):
+        copy = tmp_path / os.path.relpath(path, root)
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        if path == target:
+            data = bytearray(open(path, 'rb').read())
+            data[data.index(b'a', len(data) // 2)] = ord('i')
+            copy.write_bytes(bytes(data))
+        else:
+            copy.symlink_to(path)
+    sums = w.files_sha
+    monkeypatch.setattr(w, 'files_sha', lambda e: _sums(monkeypatch, sums, whole, tmp_path, root, e, edition))
     with pytest.raises(w.WindowsError, match='no corresponden'):
         w.load.__wrapped__()
 

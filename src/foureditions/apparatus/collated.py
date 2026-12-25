@@ -53,6 +53,7 @@ from __future__ import annotations
 # (`PLAN-cython-colacion.md`, phase 7; `accelerators/pure.py`).
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.collated')
+from foureditions.alignment import own_path
 from foureditions.config.runtime import workspace_root, project_path, output_path, module_file, resource_path, code_files, logical_name, dependency_files
 
 import collections
@@ -1908,7 +1909,7 @@ def aparato(uid: str, review: bool = None) -> dict:
             matched = [(a + k, b + k) for a, b, n_ in sequences.blocks(
                 [(t, m) for _, _, m, t in esperadas],
                 [(f['texto'], f['pe']) for f in guardadas]) for k in range(n_)]
-        if uid in WITHOUT_REVIEWER or uid in os.environ.get('COLACIONADA_NO_REVISAR', '').split('|'):
+        if uid in WITHOUT_REVIEWER or own_path.whole(uid) or uid in os.environ.get('COLACIONADA_NO_REVISAR', '').split('|'):
             counts['sin revisar|unidad excluida'] = len(esperadas)
         elif guardadas is not None and len(matched) >= MATCH * len(esperadas):
             for a, b in matched:
@@ -1987,6 +1988,17 @@ def aparato(uid: str, review: bool = None) -> dict:
                 kind = _kind(note, s)
                 form = _form(note['lema'], note['testigos'][s].get('lectura', ''))
                 ed = sigla(s)
+                if own_path.covers(uid, ed):
+                    # its own collation says how many routes reach the claim at its place
+                    q, reason = own_path.score(variants[key][0].proof, s, kind, uid)
+                    if q is not None:
+                        note.setdefault('puntajes', {})[s] = q
+                    enters = q is not None and q >= THRESHOLD
+                    k = f"calidad|{kind}|{'entra' if enters else 'fuera'}"
+                    counts[k] = counts.get(k, 0) + 1
+                    if not enters:
+                        excluded[(key, s)] = (reason, '', q, form)
+                    continue
                 como = ''
                 if form == CHUNK and ed in _EDITION and _EDITION[ed] in txt:
                     a_ = note['posicion'] - len(note['lema'].split())
@@ -2205,7 +2217,7 @@ def aparato(uid: str, review: bool = None) -> dict:
         _attest(record['notas'], excluded, counts)              # round 3
     if MS_CHECKED and MS_HEADINGS_OUT:
         _set_aside_ms_headings(record['notas'], excluded, counts)
-    if FALSE_ABSENCES_OUT and review:
+    if FALSE_ABSENCES_OUT and review and not own_path.whole(uid):
         _set_aside_false_absences(record, txt, excluded, disputed, counts)
 
     # **Truth verification** (second `--todos` pass): set aside claims not rated
@@ -5185,7 +5197,10 @@ def units_of(file: str) -> list:
         out.sort(key=_position_in_file)
     else:
         out.sort(key=n)
-    return out
+    # a unit of the file before that ends in this one (Paṭṭh IV.1) opens it
+    beyond = own_path.continues_in(file)
+    return [{**u, 'cst': {'file': file, 'paragraph': '0'}} for u in co._units() if u['id'] in beyond] + out \
+        if beyond else out
 
 
 #: **Books restarting paragraph numbering per vagga** (2026-10-26): Thera-apadāna
@@ -5313,6 +5328,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
             i = co.locate(U, u['id'])
             base = co._for_collation(co.texts(U, i).get('vri') or '').split()
         else:
+            ap, elsewhere = own_path.part_of(ap, u['id'], file)
             base = ap['acta']['lema_base']
         mapa = place(flow, base, desde, raw)
         if mapa is None:
@@ -5344,7 +5360,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
         inside = {}         # (position, lemma) of outer note → inner notes
         cabecera = len(insertions)
         insertions.append(None)
-        placed = 0
+        placed = elsewhere               # a unit of two files numbers its notes on
         for note in notes:
             k = mapa.get(note['posicion'] - 1)
             if note['posicion'] == 1:
@@ -5599,6 +5615,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                     'puntajes': {sigla(s): q for s, q in (s_['nota'].get('puntajes') or {}).items()},
                     'cotejados': list(ap['acta'].get('cotejados') or []),
                     'revisor': s_['nota'].get('revisor') or {}}
+        placed -= elsewhere
         insertions[cabecera] = (flow[start][1], unit_note(u, 'collated', placed))
         for k_, n_ in ((ap.get('revision') or {}).get('cuentas') or {}).items():
             report.setdefault('revision', {})[k_] = \
@@ -6475,6 +6492,11 @@ def entries_fingerprint(argv: list) -> dict:
         'DPD': dpd,
         # stretches where the per-witness correspondences (A) abstain: they change the collation
         'excepciones de A (editorial/cotejo)': _fingerprint_of([project_path('editorial', 'cotejo', 'excepciones-a.json')]),
+        # the works collated on their own path (`own_path`): their windows, and what a note is worth
+        'camino propio: ventanas, tramos y fiabilidad': _fingerprint_of([
+            os.path.join(workspace_root(), 'data', 'units', 'patthana-ventanas.json'),
+            os.path.join(workspace_root(), 'data', 'units', 'ee-aparte.json'),
+            project_path('editorial', 'cotejo', 'fiabilidad-camino-propio.json')]),
         'VRI (vri-xml)': _fingerprint_of(aqui('vri-xml/*.xml')),
         'tailandesa (Canonical)': _fingerprint_of(aqui('Canonical/*')),
         'camboyana (khmer/Canonical)': _fingerprint_of(aqui('khmer/Canonical/*.txt')),
@@ -6604,7 +6626,7 @@ def collation_fingerprint(argv: list) -> str:
         'foureditions.json', 'bjt-tree.json', 'ce-apparatus-sigla.json')])
     parts['interruptores'] = repr((NEST, HARMONIZE, THROUGHOUT, DOUBLE_VYA_SPELLING, CROSS_BLOCK, VRI_VL, SUBVARIANTS,
                                     os.environ.get('FOUREDITIONS_MS', '1'),
-                                    os.environ.get('FOUREDITIONS_KE', '1'),
+                                    os.environ.get('FOUREDITIONS_KE', '1'), own_path.ON,
                                     # the collation windows of PLAN-ediciones-sin-decir.md
                                     # (on by default since 2026-11-25, Jorge's order)
                                     os.environ.get('FOUREDITIONS_MS_SPAN', '1'),
@@ -6820,7 +6842,10 @@ def _main(argv: list) -> int:
     if '--all' in argv and REVIEW and not VERDAD and '--no-filter' not in argv:
         import subprocess
         from foureditions.verification import verify as verifica
-        archivo_de = {u['id']: n for n in names for u in units_of(n)}
+        archivo_de = collections.defaultdict(set)
+        for n in names:
+            for u in units_of(n):
+                archivo_de[u['id']].add(n)
         for vuelta in range(ROUNDS):
             _progress(f'round {vuelta + 1}: checking undemonstrated claims…')
             before = _read_json(NOT_DEMONSTRATED) if vuelta else {}
@@ -6832,8 +6857,8 @@ def _main(argv: list) -> int:
             extra = ['--files', ','.join(names)] if partial is not None else []
             if vuelta and ONLY_TOUCHED:
                 after = _read_json(NOT_DEMONSTRATED)
-                tocados = sorted({archivo_de.get(u, '') for u, d in after.items()
-                                  if set(d) - set(before.get(u, {}))} - {''})
+                tocados = sorted({f for u, d in after.items() if set(d) - set(before.get(u, {}))
+                                  for f in archivo_de.get(u, ())})
                 print(f'  rebuilding {len(tocados)} file(s): {", ".join(tocados)}',
                       file=sys.stderr, flush=True)
                 if not tocados:

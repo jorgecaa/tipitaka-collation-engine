@@ -103,8 +103,11 @@ locator.
 ### Where Eᵉ is out of scope
 
 **Read this before measuring, scanning or changing anything that touches Eᵉ.** By the
-project owner's decision (16 November and 7 December 2026), three works are left out of
-everything that is done with Eᵉ. The other editions are collated there as usual.
+project owner's decision (16 November and 7 December 2026), the general engine reads no Eᵉ in
+three works, and they are left out of its measurements. Since 24 December 2026 (his decision
+too) Eᵉ enters there **by another way**: see
+[Works collated on their own path](#works-collated-on-their-own-path). What this section says
+holds for the general engine and for every figure measured on it.
 
 | Work | Units left out (those in the XML) | Why |
 |---|---|---|
@@ -112,7 +115,7 @@ everything that is done with Eᵉ. The other editions are collated there as usua
 | Paṭṭhāna | all: Paṭṭh I.1–I.3, II.1, III.1, IV.1, V.1–V.3, VI.2–VI.6, VI.8–VI.13, VI.15–VI.20 | too many repetitions, which the PTS abridges; no note has a PTS page |
 | Cūḷaniddesa | all: Nidd II 5–23 | the PTS source has only pp. 1–73, the root verses without the commentary |
 
-«The Paṭṭhāna without a PTS page», as other pages and comments say, means all of it: in the XML each of their notes has `Ee="absent"`. The Mahāniddesa (Nidd I) and
+«The Paṭṭhāna without a PTS page», as other pages and comments say, means all of it: in an XML made before the own path each of their notes has `Ee="absent"`. The Mahāniddesa (Nidd I) and
 the other Abhidhamma books are **not** left out.
 
 What follows from it:
@@ -121,7 +124,7 @@ What follows from it:
   and `Nidd II` from the list of units first.
 - A silence of Eᵉ there is not an omission. The PTS abridges the passage, or the
   source does not have it.
-- If a change to the engine makes readings or omissions of Eᵉ appear there, the change is
+- If a change to the **general engine** makes readings or omissions of Eᵉ appear there, the change is
   wrong. It is not a gain. On 21 December 2026, collating each edition alone gave Eᵉ
   11,554 readings in Paṭṭh I.3, where the published XML has none: 9,991 of them were
   silences told as omissions. `_tables_apart` (`alignment/collate.py`) now keeps out the edition
@@ -135,6 +138,31 @@ that function.
 
 Before, Eᵉ entered in Yam I.4 and Paṭṭh I.1, I.2 and III.1. An XML made before that date
 still has its readings there; do not count them.
+
+### Works collated on their own path
+
+`alignment/own_path.py` says which way each unit goes (`docs/PLAN-patthana.md`, phase 6).
+
+| Work | On its own path | By the general engine |
+|---|---|---|
+| Paṭṭhāna, 27 units | all the editions, cell by cell (`patthana_align.py`) | nothing |
+| Yamaka, 10 units | Eᵉ (`ee_apart.py`) | the other editions |
+| Cūḷaniddesa, Nidd II 5–23 | Eᵉ, the root verses only (`ee_apart.py`) | the other editions |
+
+- **What goes with what is worked out beforehand** and read from a file:
+  `data/units/patthana-ventanas.json` and `data/units/ee-aparte.json`. Each keeps the hash of the
+  texts it was made from; with other texts the collation stops and says how to make it again.
+- **A word cut short is never a variant** (`r.kh.` for `rūpakkhandho`, `°paccayā`): it says nothing.
+  The note is silent about Eᵉ and its card says `Ee:abbreviated-passage`.
+- **What the book leaves out by its scheme is not an omission**: what a mark `…pe…` or a word cut
+  short stands for, a sentence of more than six words, a passage it does not print.
+- **The score comes from the routes** that reach the note at its place. In the Paṭṭhāna they are
+  the letters around it, the order and the question it is in; in the other two, the letters, the
+  order and the likeness of the paragraph. Two or more: 0.99 (0.96 in the other two). Fewer: 0.8 (0.84), and the note is marked
+  unreliable. A passage written out in full has no route and no score. The figures are in
+  `editorial/cotejo/fiabilidad-camino-propio.json`; they come from two samples **judged by a language
+  model**, not by a person.
+- `COLACIONADA_CAMINO_PROPIO=0` sends every unit back to the general engine, without Eᵉ.
 
 ## 4. Preparing a witness
 
@@ -226,7 +254,7 @@ and the card no longer names the edition there. Eᵉ carries the page of the not
 P mark (`facs`). Cᵉ has no mark by note: it carries the word address the collation
 checked for its reading on its page (`at`, `at-check`, `raw`), or nothing. An
 omission carries no page. Eᵉ keeps its card in the books where it is not measured
-(the Yamaka, the Cūḷaniddesa and the Paṭṭhāna: see
+(for the general engine, the Yamaka, the Cūḷaniddesa and the Paṭṭhāna: see
 [Where Eᵉ is out of scope](#where-eᵉ-is-out-of-scope)); there Cᵉ goes on.
 
 Measured on the XML regenerated on 2026-12-09: Eᵉ has 9,966 unreliable readings

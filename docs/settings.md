@@ -13,6 +13,7 @@ it belongs to a tool outside the main builds.
 | `FOUREDITIONS_COLMENA` | `c` (set by the CLI) asks for the compiled abbreviation walk |
 | `FOUREDITIONS_PURE_PY` | `1` ignores all compiled Python modules; `regenerate` then refuses to run |
 | `FOUREDITIONS_COLLATE_PY` | `1` ignores the compiled `collate` module |
+| `COLACIONADA_CAMINO_PROPIO` | `0` sends the Paṭṭhāna, and Eᵉ in the Yamaka and the Cūḷaniddesa, back to the general engine |
 | `FOUREDITIONS_MS`, `FOUREDITIONS_KE` | set to `1` by the CLI; `0` turns off Mᵉ or Kᵉ |
 | `FOUREDITIONS_MS_SPAN`, `FOUREDITIONS_KE_SPAN` | `0` turns off the longer Mᵉ or Kᵉ window |
 | `FOUREDITIONS_MS_BOOKS` | `0` reads Mᵉ by the row's id and its windows instead of the whole-book mapping (`sources/ms_books.py`) |

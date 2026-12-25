@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """The Paṭṭhāna, collated cell by cell (docs/PLAN-patthana.md, phase 3).
 
 `collate` sets one edition against the base over one section: `patthana_milestones` cuts both texts
@@ -30,6 +31,9 @@ The same pair of texts is aligned once (`_path` keeps it); every occurrence has 
 """
 from __future__ import annotations
 
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.patthana_align')
+
 import functools
 import re
 from typing import NamedTuple
@@ -53,6 +57,8 @@ ALIKE = 0.7                              # how like two groups must be to be set
 GROUP, LONG = 5, 12                      # words at most in one side of a group, and against a compound
 COMPOUND = 30                            # of so many letters (`avigatanissayapurejātaindriya…`)
 SHORTENED = 3                            # words left out before a word cut short, of the same formula
+NEARLY, LONG_WORD = 0.8, 8               # the same long word with another ending
+NEAR = 7                                 # steps beside added words where a word may be one of them
 # a change of order
 MOVED, OVER = 2, 3                       # words moved, and words they go over, at most
 
@@ -138,7 +144,7 @@ def _without_pe(words: tuple, marks: tuple) -> tuple:
     base's own `pe` stays: it is one of its words, and has its number."""
     while 'pe' in words:
         k = words.index('pe')
-        words, marks = words[:k] + words[k + 1:], [(n - (n > k), j) for n, j in marks] + [(k, False)]
+        words, marks = words[:k] + words[k + 1:], (*((n - (n > k), j) for n, j in marks), (k, False))
     return words, tuple(sorted(marks))
 
 
@@ -466,6 +472,106 @@ def _divided_apart(b: Words, t: Words, blocks: list) -> list:
     return out
 
 
+def _alike(w: str, x: str) -> bool:
+    """The same word, or a long one with another ending (`tevīsakaṃ`, `tevīsaka`)."""
+    return _fold(w) == _fold(x) or min(len(w), len(x)) > LONG_WORD and _likeness(w, x) >= NEARLY
+
+
+def _where_printed(b: Words, t: Words, p: int, q: int, u: int, v: int) -> list:
+    """The words of t[u:v] that are b[p:q], one for each and in order, with nothing among them but
+    `(saṅkhittaṃ)`; or []. Of several places, the one with the base's words beside it; and so must be
+    that of a number or a short word, which are everywhere, and of a single word in a long addition."""
+    best, score = [], -1
+    for s in range(u, v):
+        at, k = [], s
+        for w in b.text[p:q]:
+            while at and k < v and t.text[k] == 'saṅkhittaṃ' != w:
+                k += 1
+            if k == v or not _alike(w, t.text[k]):
+                break
+            at.append(k)
+            k += 1
+        if len(at) < q - p:
+            continue
+        beside = (p > 0 and s > 0 and _alike(b.text[p - 1], t.text[s - 1])) \
+            + (q < len(b.text) and k < len(t.text) and _alike(b.text[q], t.text[k]))
+        common = all(len(w) < 5 or _fold(w) in _NUMBERS for w in b.text[p:q]) \
+            or q - p == 1 and v - u > NEAR
+        if beside > score and (beside or not common):
+            best, score = at, beside
+    return best
+
+
+def _printed(b: Words, t: Words, path: list, titles: frozenset) -> list:
+    """The path, without the changes and silences of words that the edition prints among those it adds
+    beside them: `purejāta, pacchājāta, āhāra, indriya` for `purejāta, pacchājāta` adds two conditions
+    at the end, and changes none. It is so aligned where the base has its `…pe…`, at which added words
+    cost little. A title of the base after those words, set against one of them, is missing."""
+    out: list = []
+    for op in path:
+        if out and op[0] == out[-1][0] and op[0] in (ADDS, FULL, LACKS, SKIPS):
+            op = (op[0], out[-1][1], op[2], out[-1][3], op[4])       # a long addition is one step
+            out.pop()
+        out.append(op)
+        again = True
+        while again:
+            again = False
+            for size in range(2, 1 + min(NEAR, len(out))):
+                run = out[-size:]
+                kinds = {x[0] for x in run}
+                if SAME in (run[0][0], run[-1][0]) or not kinds & {ADDS, FULL} \
+                        or not kinds & {READS, SKIPS, LACKS} or CUT_SHORT in kinds \
+                        or sum(x[2] - x[1] for x in run if x[0] == SAME) > OVER:
+                    continue
+                p, q, u, v = run[0][1], run[-1][2], run[0][3], run[-1][4]
+                if any(u <= k < v for k in t.cut):
+                    continue
+                last = q
+                while q > p + 1 and q - 1 in titles and p not in titles:
+                    q -= 1
+                at = _where_printed(b, t, p, q, u, v)
+                if not at:
+                    continue
+                new, k = [], u
+                for n, a in enumerate(at):
+                    if a > k:
+                        new.append((FULL if p + n in b.marks else ADDS, p + n, p + n, k, a))
+                    w = b.text[p + n], t.text[a]
+                    new.append((SAME if _key(w[0]) == _key(w[1]) else READS, p + n, p + n + 1, a, a + 1))
+                    k = a + 1
+                if v > k:
+                    new.append((FULL if q in b.marks else ADDS, q, q, k, v))
+                if last > q:
+                    new.append((LACKS, q, last, v, v))
+                out[-size:] = new
+                break
+    return out
+
+
+def _untitled(titles: frozenset, blocks: list) -> list:
+    """The blocks, with a title of the base at either end of an abbreviated passage as missing: a `…pe…`
+    stands for the words of a formula, and not for the heading of the next."""
+    out: list = []
+    for x in blocks:
+        kind, p, q, u, v = x
+        if kind != SKIPS or not titles:
+            out.append(x)
+            continue
+        a, z = p, q
+        while a < q and a in titles:
+            a += 1
+        while z > a and z - 1 in titles:
+            z -= 1
+        out += [y for y in ((LACKS, p, a, u, u), (SKIPS, a, z, u, v), (LACKS, z, q, v, v)) if y[2] > y[1]]
+    joined: list = []
+    for x in out:
+        if joined and x[0] == LACKS == joined[-1][0]:
+            joined[-1] = (LACKS, joined[-1][1], x[2], joined[-1][3], x[4])
+        else:
+            joined.append(x)
+    return joined
+
+
 def _stem(b: Words, t: Words, op: tuple) -> bool:
     """Whether a reading is only a word cut short, though not of the base's word (`vipāka,` where it has
     `vipāke`; decision D1). A whole word before a mark (`nānākhaṇikā…pe….`) is not."""
@@ -529,7 +635,7 @@ def _apart(path: list) -> int:
     return sum(q - p + v - u for kind, p, q, u, v in path if kind in (LACKS, ADDS))
 
 
-def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple) -> Collated:
+def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple, titles: frozenset) -> Collated:
     counts: dict = {}
 
     def count(what, n=1):
@@ -567,6 +673,7 @@ def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple) -> Collated
         if None in said:
             count('añadido junto a una abreviatura', said.count(None))
         flat = [x for x in said if x]
+    flat = _untitled(titles, flat)
     moved = _out_of_order(b, t, flat)
     if moved:
         count('cambio de orden', len(moved))
@@ -644,32 +751,44 @@ def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple) -> Collated
     return Collated(out, says, page_of, counts)
 
 
-def collate(base: list, other: list, edition: str, siglum: str = '', ends: tuple = (True, True)) -> Collated:
+def collate(base: list, other: list, edition: str, siglum: str = '', ends: tuple = (True, True),
+            titles: frozenset = frozenset()) -> Collated:
     """One edition against the base over one section. `base` and `other`: their words as the source
     gives them, with stops and marks. `ends`: whether each end of the edition's section is known,
-    and not an estimate."""
+    and not an estimate. `titles`: which words of `base` are of a heading (`headings`)."""
     b, t, path = align(base, other, edition)
-    return _notes(b, t, path, siglum, ends)
+    mine = frozenset(k for k, raw in enumerate(b.raw) if raw in titles)
+    return _notes(b, t, _printed(b, t, path, mine), siglum, ends, mine)
 
 
 # ─────────────────────────────────────────────── a unit, from the windows
 class _Where(NamedTuple):
     """Where each word of an edition is, as the engine cites it."""
     sheet: list          # its page or segment
-    number: list         # its number in it, from 1
+    number: list         # its number in it, from 1, as this reader counts
+    of: dict             # sheet → its words here
 
 
 @functools.lru_cache(maxsize=None)
 def _where(edition: str) -> _Where:
     from foureditions.alignment import patthana_windows as pw
-    st, sheet, number, seen = pw.stream(edition), [], [], {}
+    st, sheet, number, seen, of = pw.stream(edition), [], [], {}, {}
     for k, (place, page, _, first) in enumerate(st.pieces):
         ref = place if edition == 'ms' else {'bjt': place.split(':')[0] + ':', 'ke': 'Kh '}.get(edition, '') + page
         for _ in range(first, st.end(k)):
             seen[ref] = seen.get(ref, 0) + 1
+            of.setdefault(ref, []).append(len(sheet))
             sheet.append(ref)
             number.append(seen[ref])
-    return _Where(sheet, number)
+    return _Where(sheet, number, of)
+
+
+@functools.lru_cache(maxsize=1024)
+def _in_sheet(edition: str, ref: str) -> dict:
+    """The words of a sheet → their numbers in it, as the project counts them."""
+    from foureditions.alignment import own_path, patthana_windows as pw
+    ks, ws = _where(edition).of[ref], pw.stream(edition).words
+    return dict(zip(ks, own_path.ordinals(_engine().SIGLUM[edition], ref, tuple(ws[k] for k in ks))))
 
 
 def given(section: dict, edition: str) -> tuple:
@@ -681,6 +800,17 @@ def given(section: dict, edition: str) -> tuple:
     if edition == 'pts':
         return tuple(pp.text(first, end))
     return words, range(first, end), range(first + 1, end + 1)
+
+
+#: the kinds of paragraph of the VRI that are a heading
+HEADINGS = frozenset(('book', 'nikaya', 'title', 'chapter', 'subhead', 'subsubhead'))
+
+
+def headings(section: dict) -> frozenset:
+    """Which words of the base's section, from 0, are of a heading."""
+    from foureditions.alignment import patthana_windows as pw
+    st, (first, end) = pw.stream('vri'), pw.span(section, 'vri')
+    return frozenset(k - first for k in range(first, end) if st.pieces[st.piece(k)][2] in HEADINGS)
 
 
 def _known_ends(sections: list, k: int, edition: str) -> tuple:
@@ -698,13 +828,17 @@ class OfEdition(NamedTuple):
     other: dict          # its text where it is not the base's
     counts: dict
     place: dict          # which of the edition's words (`patthana_windows.stream`) answers to it
+    levels: list = []    # per note, `(first, last, routes that reach it)` by word of the base, from 1
 
 
-def of_edition(unit: str, edition: str) -> OfEdition:
+def of_edition(unit: str, edition: str, proved: bool = False) -> OfEdition:
+    """`proved`: whether each note is also asked how many routes reach it (`patthana_verify`)."""
     from foureditions.alignment import patthana_windows as pw
+    from foureditions.verification import patthana_verify as ver
     co = _engine()
     siglum, sections, where = co.SIGLUM[edition], pw.sections(unit), _where(edition)
     variants, agree, quiet, other, counts, place, shift = [], {}, {}, {}, {}, {}, 0
+    levels: list = []
     for k, s in enumerate(sections):
         base = pw.text_of(s, 'vri').split()
         words = prepare(base, 'vri').text
@@ -715,7 +849,7 @@ def of_edition(unit: str, edition: str) -> OfEdition:
             shift += len(words)
             continue
         said, first, after = given(s, edition)
-        got = collate(base, said, edition, siglum, _known_ends(sections, k, edition))
+        got = collate(base, said, edition, siglum, _known_ends(sections, k, edition), headings(s))
         for name, n in got.counts.items():
             counts[name] = counts.get(name, 0) + n
         for p, (code, at) in enumerate(zip(got.says, got.page_of), shift + 1):
@@ -725,11 +859,18 @@ def of_edition(unit: str, edition: str) -> OfEdition:
                 agree[p] = {siglum: where.sheet[first[at]]}
             else:
                 quiet[p] = {siglum: code}
+        there = ver.Place(base, said, edition) if proved and got.notes else None
         for n in got.notes:
+            if edition == 'pts' and n.silence == 'abbr.':        # R3, D4: it says nothing there
+                quiet.update((shift + p, {siglum: 'abbr.'}) for p in range(n.first + 1, n.end + 1))
+                continue
+            if there:
+                levels.append((shift + n.first + 1, shift + n.end, ver.level(there.routes(n), n.silence)))
             lemma, last = ' '.join(words[n.first:n.end]), shift + n.end
             # a table read by columns has its words apart
             here = (min(first[n.start:n.stop]), max(after[n.start:n.stop])) if n.reading else None
-            address = {siglum: _address(edition, *here, n.reading)} if n.reading else None
+            cited = _address(edition, *here, n.reading) if n.reading else None
+            address = {siglum: cited} if cited else None
             sheet = where.sheet[here[0] if here else first[n.start] if first else pw.span(s, edition)[0]]
             extent = {siglum: {'words': len(n.reading.split()) - (n.end - n.first),
                                'from': sheet, 'to': where.sheet[here[1] - 1],
@@ -742,33 +883,33 @@ def of_edition(unit: str, edition: str) -> OfEdition:
             if n.reading:
                 other[last, siglum] = (n.end - n.first, n.reading)
         shift += len(words)
-    return OfEdition(variants, agree, quiet, other, counts, place)
+    return OfEdition(variants, agree, quiet, other, counts, place, sorted(levels))
 
 
-def _address(edition: str, first: int, end: int, reading: str) -> dict:
+def _address(edition: str, first: int, end: int, reading: str) -> dict | None:
     """The address of a reading, and whether the sheet has it so (`collate._addresses`)."""
-    from foureditions.alignment import patthana_windows as pw
-    co, where = _engine(), _where(edition)
+    from foureditions.alignment import own_path, patthana_windows as pw
+    co, sheet = _engine(), _where(edition).sheet
     there = [x for w in pw.stream(edition).words[first:end] for x in co._for_collation(w).split()]
     check = 'literal' if [x.lower() for x in there] == reading.lower().split() else \
         'division' if ''.join(there).lower() == ''.join(reading.split()).lower() else 'transformed'
-    return {'start': (where.sheet[first], where.number[first]),
-            'end': (where.sheet[end - 1], where.number[end - 1]), 'check': check}
+    spots = [(sheet[k], _in_sheet(edition, sheet[k])[k]) for k in (first, end - 1)]
+    return own_path.address(*spots, check)
 
 
 def variantes(unit: str, report: dict = None, editions: tuple = EDITIONS) -> list:
     """The notes of a unit of the Paṭṭhāna, as `collate.variantes` gives them: the editions collated
     apart, their notes joined, and what each has on every lemma (`concord`, `quiet`)."""
-    from foureditions.alignment import patthana_windows as pw
+    from foureditions.alignment import own_path, patthana_windows as pw
     co, report = _engine(), {} if report is None else report
     base = [x for s in pw.sections(unit) for x in prepare(pw.text_of(s, 'vri').split(), 'vri').text]
-    parts, agree, quiet = {}, {}, {}
+    parts, agree, quiet, levels = {}, {}, {}, {}
     co._OTHER_TEXT.clear()
     collated = []
     for e in editions:
         if all('ausente' in s[e] for s in pw.sections(unit)):
             continue
-        variants, same, says, other, counts, _ = of_edition(unit, e)
+        variants, same, says, other, counts, _, levels[co.SIGLUM[e]] = of_edition(unit, e, proved=True)
         parts[co.SIGLUM[e]] = variants
         collated.append(co.SIGLUM[e])
         for whole, own in ((agree, same), (quiet, says)):
@@ -779,4 +920,4 @@ def variantes(unit: str, report: dict = None, editions: tuple = EDITIONS) -> lis
     ms = parts.pop(co.SIGLUM['ms'], [])
     out = co._junta_ms(co._join_apart(parts, base, report, agree=agree), ms)
     out = co._head_word_apart(out, report)
-    return co._with_concord(out, agree, quiet, collated, report)
+    return own_path.prove(co._with_concord(out, agree, quiet, collated, report), levels)

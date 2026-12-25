@@ -1124,10 +1124,11 @@ def test_ee_validator_scope_leaves_out_yamaka_cullaniddesa_and_patthana():
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
-def test_the_engine_reads_no_pts_text_where_ee_is_out_of_scope():
+def test_the_engine_reads_no_pts_text_where_ee_is_out_of_scope(monkeypatch):
     """`docs/rules.md`, «Where Eᵉ is out of scope». Eᵉ entered in Yam I.4, Paṭṭh I.1, I.2 and
-    III.1, and once in Paṭṭh I.3 with some 10,000 false omissions (2026-12-21)."""
-    from foureditions.alignment import collate
+    III.1, and once in Paṭṭh I.3 with some 10,000 false omissions (2026-12-21). Since 2026-12-24 the
+    Paṭṭhāna's own path gives its texts; the general engine still reads none there."""
+    from foureditions.alignment import collate, own_path
     units = collate._units()
     out = [i for i, u in enumerate(units) if u['id'].split()[0] in ('Yam', 'Paṭṭh')
            or u['id'].startswith('Nidd II ')]
@@ -1137,9 +1138,12 @@ def test_the_engine_reads_no_pts_text_where_ee_is_out_of_scope():
     assert sum(collate.ee_out_of_scope(u['id']) for u in units) == len(out)
     by_id = {u['id']: i for i, u in enumerate(units)}
     for unit in ('Yam I.1', 'Yam I.4', 'Paṭṭh I.1', 'Paṭṭh I.2', 'Nidd II 5', 'Nidd II 23'):
-        sheets = {}
-        got = collate.texts(units, by_id[unit], {}, sheets=sheets)
-        assert got.get('vri') and 'pts' not in got and 'pts' not in sheets, unit
+        for on in (True, False):
+            monkeypatch.setattr(own_path, 'ON', on)
+            sheets = {}
+            got = collate.texts(units, by_id[unit], {}, sheets=sheets)
+            own = on and unit.startswith('Paṭṭh')
+            assert got.get('vri') and ('pts' in got) == ('pts' in sheets) == own, unit
     assert collate.texts(units, by_id['Nidd I 1'], {}).get('pts')
 
 

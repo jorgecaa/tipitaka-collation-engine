@@ -1,0 +1,974 @@
+{
+ "semilla": 20261226,
+ "tamaño de cada grupo": {
+  "Yam demostrada": 3322,
+  "Yam sin demostrar": 657,
+  "Nidd II demostrada": 133,
+  "Nidd II sin demostrar": 7
+ },
+ "casos": [
+  {
+   "n": 1,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 34317,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 2,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 31216,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 3,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 7024,
+   "lema": "upapajjantīnaṃ",
+   "lectura": "uppajjantīnaṃ"
+  },
+  {
+   "n": 4,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 8",
+   "posición": 1742,
+   "lema": "munī",
+   "lectura": "muni"
+  },
+  {
+   "n": 5,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 7778,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 6,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 7164,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 7,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 10",
+   "posición": 1547,
+   "lema": "vajjuṃ",
+   "lectura": "vajju"
+  },
+  {
+   "n": 8,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 19024,
+   "lema": "nuppajjati",
+   "lectura": "nuppajjati aghānakānaṃ uppajjantānaṃ"
+  },
+  {
+   "n": 9,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 10",
+   "posición": 255,
+   "lema": "nattamahābhipassa",
+   "lectura": "rattamahā bhipassa"
+  },
+  {
+   "n": 10,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 13597,
+   "lema": "ñāṇavippayuttānaṃ",
+   "lectura": ""
+  },
+  {
+   "n": 11,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 18",
+   "posición": 594,
+   "lema": "dhimuttaṃ",
+   "lectura": "vimuttaṃ"
+  },
+  {
+   "n": 12,
+   "obra": "Nidd II",
+   "grupo": "sin demostrar",
+   "unidad": "Nidd II 23",
+   "posición": 6111,
+   "lema": "ītī",
+   "lectura": "itī"
+  },
+  {
+   "n": 13,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 7445,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 14,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 20",
+   "posición": 846,
+   "lema": "apunabbhavāya",
+   "lectura": "apunabbhavāyā"
+  },
+  {
+   "n": 15,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam I.4",
+   "posición": 12,
+   "lema": "saddadhātu",
+   "lectura": "sotadhātu saddadhātu ghānadhātu"
+  },
+  {
+   "n": 16,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 5892,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 17,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.3",
+   "posición": 13166,
+   "lema": "sabbesaṃ",
+   "lectura": "catuvokāre pañcavokāre"
+  },
+  {
+   "n": 18,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 6713,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 19,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 5",
+   "posición": 838,
+   "lema": "pidhiyyare",
+   "lectura": "pithiyyare"
+  },
+  {
+   "n": 20,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 6837,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 21,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 20896,
+   "lema": "na uppajjitthāti āmantā somanassindriyamūlakaṃ",
+   "lectura": ""
+  },
+  {
+   "n": 22,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 18",
+   "posición": 1292,
+   "lema": "brāhmaṇassa",
+   "lectura": "brāhmanassa"
+  },
+  {
+   "n": 23,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 22",
+   "posición": 1442,
+   "lema": "jutimā",
+   "lectura": "jātimā"
+  },
+  {
+   "n": 24,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 11926,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 25,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 4830,
+   "lema": "nuppajjissatīti",
+   "lectura": "nuppajjissati"
+  },
+  {
+   "n": 26,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.2",
+   "posición": 2854,
+   "lema": "uppajjissati",
+   "lectura": "uppajjati"
+  },
+  {
+   "n": 27,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 11",
+   "posición": 185,
+   "lema": "anīghā",
+   "lectura": "anighā"
+  },
+  {
+   "n": 28,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 8444,
+   "lema": "ñāṇasampayuttānaṃ upekkhāya upapajjantānaṃ pavatte",
+   "lectura": ""
+  },
+  {
+   "n": 29,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 20086,
+   "lema": "na uppajjitthāti natthi",
+   "lectura": ""
+  },
+  {
+   "n": 30,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 23",
+   "posición": 10440,
+   "lema": "sañchannapatto",
+   "lectura": "sañchinnapatto"
+  },
+  {
+   "n": 31,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.3",
+   "posición": 9581,
+   "lema": "dutiye citte",
+   "lectura": ""
+  },
+  {
+   "n": 32,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 21937,
+   "lema": "upapajjitvā",
+   "lectura": "uppajjitvā"
+  },
+  {
+   "n": 33,
+   "obra": "Nidd II",
+   "grupo": "sin demostrar",
+   "unidad": "Nidd II 22",
+   "posición": 2440,
+   "lema": "gotamā bhūripaññāṇā gotamā bhūrimedhasā",
+   "lectura": ""
+  },
+  {
+   "n": 34,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 5116,
+   "lema": "avasesā",
+   "lectura": "avasesā indriyā"
+  },
+  {
+   "n": 35,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 9314,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 36,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 7173,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 37,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.1",
+   "posición": 3282,
+   "lema": "cittaṃ",
+   "lectura": "ca"
+  },
+  {
+   "n": 38,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam I.7",
+   "posición": 27140,
+   "lema": "bhavarāgānusayañca",
+   "lectura": ""
+  },
+  {
+   "n": 39,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.3",
+   "posición": 7438,
+   "lema": "nirujjhissantīti",
+   "lectura": "nirujjhissantīti catuvokāre pañcavokāre"
+  },
+  {
+   "n": 40,
+   "obra": "Nidd II",
+   "grupo": "sin demostrar",
+   "unidad": "Nidd II 23",
+   "posición": 8716,
+   "lema": "bandhavāni",
+   "lectura": "bandhavāni ca"
+  },
+  {
+   "n": 41,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 22237,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 42,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.1",
+   "posición": 441,
+   "lema": "uppannaṃ",
+   "lectura": "uppanaṃ"
+  },
+  {
+   "n": 43,
+   "obra": "Nidd II",
+   "grupo": "sin demostrar",
+   "unidad": "Nidd II 23",
+   "posición": 11264,
+   "lema": "dukhañca",
+   "lectura": "dukkhañ ca"
+  },
+  {
+   "n": 44,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 38227,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 45,
+   "obra": "Nidd II",
+   "grupo": "sin demostrar",
+   "unidad": "Nidd II 11",
+   "posición": 12,
+   "lema": "muni",
+   "lectura": ""
+  },
+  {
+   "n": 46,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 14623,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 47,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 13324,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 48,
+   "obra": "Nidd II",
+   "grupo": "sin demostrar",
+   "unidad": "Nidd II 16",
+   "posición": 581,
+   "lema": "bhadrāvudhāti",
+   "lectura": "bhadrāvudhā"
+  },
+  {
+   "n": 49,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.7",
+   "posición": 39529,
+   "lema": "tassa",
+   "lectura": ""
+  },
+  {
+   "n": 50,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 7162,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 51,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 13",
+   "posición": 536,
+   "lema": "nirāsaso",
+   "lectura": "nirāsaṃso"
+  },
+  {
+   "n": 52,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 29880,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 53,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.2",
+   "posición": 7728,
+   "lema": "nuppajjissatīti",
+   "lectura": "nuppajjhissatīti"
+  },
+  {
+   "n": 54,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 9752,
+   "lema": "sacakkhukānaṃ",
+   "lectura": "sacakkhukānaṃ ñāṇena"
+  },
+  {
+   "n": 55,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 22074,
+   "lema": "tesaṃ",
+   "lectura": ""
+  },
+  {
+   "n": 56,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 35859,
+   "lema": "ñāṇasampayuttānaṃ",
+   "lectura": ""
+  },
+  {
+   "n": 57,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 38184,
+   "lema": "upapajjitvā",
+   "lectura": "uppajjitvā"
+  },
+  {
+   "n": 58,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 12844,
+   "lema": "āmantā",
+   "lectura": "amantā"
+  },
+  {
+   "n": 59,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 9102,
+   "lema": "pañcavokāre",
+   "lectura": "pañcavakāre"
+  },
+  {
+   "n": 60,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam I.3",
+   "posición": 16197,
+   "lema": "na",
+   "lectura": ""
+  },
+  {
+   "n": 61,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 49333,
+   "lema": "anāgāmimaggasamaṅgī",
+   "lectura": "anāgāmimāgasamaṅgī"
+  },
+  {
+   "n": 62,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 5",
+   "posición": 1387,
+   "lema": "sati",
+   "lectura": "satī"
+  },
+  {
+   "n": 63,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 19",
+   "posición": 1231,
+   "lema": "gotamassa",
+   "lectura": "gottamassa"
+  },
+  {
+   "n": 64,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 52540,
+   "lema": "bhāvessati",
+   "lectura": "bhāvissati"
+  },
+  {
+   "n": 65,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam I.3",
+   "posición": 407,
+   "lema": "nāyatanā",
+   "lectura": ""
+  },
+  {
+   "n": 66,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 52237,
+   "lema": "bhāvessati",
+   "lectura": "bhāvissanti"
+  },
+  {
+   "n": 67,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.7",
+   "posición": 42105,
+   "lema": "upapajjantassa",
+   "lectura": ""
+  },
+  {
+   "n": 68,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 16782,
+   "lema": "tesaṃ",
+   "lectura": ""
+  },
+  {
+   "n": 69,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 11236,
+   "lema": "sahetukānaṃ",
+   "lectura": "saddhāya"
+  },
+  {
+   "n": 70,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 9707,
+   "lema": "ñāṇavippayuttānaṃ",
+   "lectura": "ñāṇena"
+  },
+  {
+   "n": 71,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 8",
+   "posición": 4505,
+   "lema": "anīgho",
+   "lectura": "anigho"
+  },
+  {
+   "n": 72,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 12778,
+   "lema": "saghānakānaṃ",
+   "lectura": "saghānakānaṃ vinā ñāṇena"
+  },
+  {
+   "n": 73,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 8",
+   "posición": 11,
+   "lema": "vedagū",
+   "lectura": "vedaguṃ"
+  },
+  {
+   "n": 74,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 23",
+   "posición": 4921,
+   "lema": "sahāyā",
+   "lectura": "sahāya"
+  },
+  {
+   "n": 75,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.7",
+   "posición": 28024,
+   "lema": "so",
+   "lectura": ""
+  },
+  {
+   "n": 76,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 51919,
+   "lema": "bhāvessanti",
+   "lectura": "bhāvissanti"
+  },
+  {
+   "n": 77,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 23",
+   "posición": 11710,
+   "lema": "sammasitā",
+   "lectura": "sammasitvā"
+  },
+  {
+   "n": 78,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 31821,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 79,
+   "obra": "Nidd II",
+   "grupo": "sin demostrar",
+   "unidad": "Nidd II 22",
+   "posición": 1081,
+   "lema": "evamahaṃ",
+   "lectura": "evam p ahaṃ"
+  },
+  {
+   "n": 80,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 30777,
+   "lema": "cakkhundriyañca",
+   "lectura": "cakkhudriyañ ca"
+  },
+  {
+   "n": 81,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 51782,
+   "lema": "bhāvessanti",
+   "lectura": "bhāvissanti"
+  },
+  {
+   "n": 82,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 17817,
+   "lema": "na",
+   "lectura": ""
+  },
+  {
+   "n": 83,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 9118,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 84,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 23",
+   "posición": 8722,
+   "lema": "eko care khaggavisāṇakappo",
+   "lectura": ""
+  },
+  {
+   "n": 85,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 3958,
+   "lema": "avasesā",
+   "lectura": "avasesa indriyā"
+  },
+  {
+   "n": 86,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 14,
+   "lema": "sukhindriyaṃ",
+   "lectura": "sukhindriyaṃ saddhindriyaṃ"
+  },
+  {
+   "n": 87,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam I.7",
+   "posición": 20079,
+   "lema": "sveva puggalo rūpadhātuyā arūpadhātuyā",
+   "lectura": "so va puggalo dukkhāya vedanāya"
+  },
+  {
+   "n": 88,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.5",
+   "posición": 759,
+   "lema": "pe",
+   "lectura": ""
+  },
+  {
+   "n": 89,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 24896,
+   "lema": "upapajjitvā",
+   "lectura": "uppajjitvā"
+  },
+  {
+   "n": 90,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.6",
+   "posición": 2169,
+   "lema": "avitakkaavicāraṃ pacchimacittaṃ",
+   "lectura": "avitakkaavicārapacchimacittaṃ"
+  },
+  {
+   "n": 91,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 36253,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 92,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 46223,
+   "lema": "asaññasattānaṃ",
+   "lectura": "asaññasattānaṃ ye ca somanassena uppajjitvā parinibbāyissanti"
+  },
+  {
+   "n": 93,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 21",
+   "posición": 383,
+   "lema": "upāgacchuṃ",
+   "lectura": "upāgañchuṃ"
+  },
+  {
+   "n": 94,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 3924,
+   "lema": "avasesā",
+   "lectura": "avasesā indriyā"
+  },
+  {
+   "n": 95,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 50613,
+   "lema": "bhāvessanti",
+   "lectura": "bhāvissanti"
+  },
+  {
+   "n": 96,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 9327,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 97,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 5299,
+   "lema": "uppajjatīti",
+   "lectura": "uppajjati"
+  },
+  {
+   "n": 98,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam I.7",
+   "posición": 20039,
+   "lema": "dukkhāya",
+   "lectura": "rūpadhātuyā"
+  },
+  {
+   "n": 99,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.1",
+   "posición": 5862,
+   "lema": "nirujjhittha",
+   "lectura": "nirijjhittha"
+  },
+  {
+   "n": 100,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam I.3",
+   "posición": 583,
+   "lema": "avaseso",
+   "lectura": "avaseso kāyo"
+  },
+  {
+   "n": 101,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam I.2",
+   "posición": 665,
+   "lema": "avasesā",
+   "lectura": "avasesā saṅkhārā"
+  },
+  {
+   "n": 102,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 49768,
+   "lema": "satta",
+   "lectura": "cha"
+  },
+  {
+   "n": 103,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 46158,
+   "lema": "asaññasattānaṃ",
+   "lectura": "asaññasattānaṃ ye ca upekkhāya uppajjitvā parinibbāyissanti"
+  },
+  {
+   "n": 104,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam I.3",
+   "posición": 4179,
+   "lema": "tesaṃ",
+   "lectura": ""
+  },
+  {
+   "n": 105,
+   "obra": "Yam",
+   "grupo": "sin demostrar",
+   "unidad": "Yam II.5",
+   "posición": 7251,
+   "lema": "upapajjantānaṃ",
+   "lectura": "uppajjantānaṃ"
+  },
+  {
+   "n": 106,
+   "obra": "Nidd II",
+   "grupo": "demostrada",
+   "unidad": "Nidd II 11",
+   "posición": 847,
+   "lema": "diṭṭhassutenāpi",
+   "lectura": "diṭṭhasutenā pi"
+  },
+  {
+   "n": 107,
+   "obra": "Yam",
+   "grupo": "demostrada",
+   "unidad": "Yam II.5",
+   "posición": 50388,
+   "lema": "bhāvessanti",
+   "lectura": "bhāvissanti"
+  }
+ ]
+}
