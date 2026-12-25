@@ -57,6 +57,17 @@ nasals; `kind_of`, the style's own rule) is no site, **covered or not**. Covered
 reading kept in that XML touches. A reading set aside as unverified stays a loss. It writes
 `uncovered_sites.new_style.json` and `uncovered-sites.new_style.tsv`; its figure and the other are
 shares of different universes.
+
+    python -m foureditions.research.precision.measure_uncovered_sites --both --workers 3 --sample FILE
+
+`--both` measures the two in one run, with one alignment of each text. `--sample FILE` measures also the
+units of an earlier result (its `sample` and `samples`), to compare with it: the units drawn change when the
+texts collated do. That result is written beside the other, as `.earlier_sample.json`.
+
+**The PTS of the Paṭṭhāna, the Yamaka and the Cūḷaniddesa** (2026-12-25) is collated on its own path, and is
+measured on it: each section or paragraph against what the PTS prints for it (`own_ee`). What it does not print
+is no site, nor is a place that touches a word it cuts short: neither is owed a note, and neither counts,
+covered or not. `ee_apart` has all their units, not a sample.
 """
 from __future__ import annotations
 
@@ -101,12 +112,13 @@ def marks_map(text) -> tuple:
     return words, marks
 
 
-def blocks(base: list, wit: list) -> list:
-    """As `measure_coverage_bound.sites`, with the witness coordinates."""
+def blocks(base: list, wit: list, edges: tuple = (True, True)) -> list:
+    """As `measure_coverage_bound.sites`, with the witness coordinates. `edges`: whether each end is one of the
+    unit, where words added are not compared."""
     cb_, cw = [cb.canon(x) for x in base], [cb.canon(x) for x in wit]
     out = []
     for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, cb_, cw, autojunk=False).get_opcodes():
-        if tag == 'equal' or (tag == 'insert' and (i1 == 0 or i1 == len(base))):
+        if tag == 'equal' or tag == 'insert' and (edges[0] and i1 == 0 or edges[1] and i1 == len(base)):
             continue
         if cb.letters(cb_[i1:i2]) == cb.letters(cw[j1:j2]):
             continue
@@ -114,13 +126,63 @@ def blocks(base: list, wit: list) -> list:
     return out
 
 
+def _cut(words, short=frozenset()) -> list:
+    """The PTS's words with those it cuts short as a mark, and `rūpiñ ca` joined, as the base divides."""
+    out = []
+    for k, w in enumerate(words):
+        if k in short or '°' in w or '…' in w:
+            out.append('…')
+        elif w == 'ca' and out and out[-1].endswith('ñ'):
+            out[-1] += 'ca'
+        else:
+            out.append(w)
+    return out
+
+
+def own_ee(uid: str, base: list) -> tuple:
+    """`(words, marks, blocks)` of the PTS where it is collated on its own path: as `marks_map` and `blocks`,
+    but each section or paragraph is compared with its own, and a place that touches a word cut short is
+    left out."""
+    from foureditions.alignment import ee_apart, own_path, patthana_align as pa, patthana_windows as pw
+    cells, at = [], 0
+    if own_path.whole(uid):
+        for s in pw.sections(uid):
+            end = at + len(marks_map(pw.text_of(s, 'vri'))[0])
+            if 'ausente' not in s['pts']:
+                cells.append((at, end, _cut(pa.given(s, 'pts')[0])))
+            at = end
+        if at != len(base):
+            raise ValueError(f'{uid}: {at} words in its sections, {len(base)} collated')
+    else:
+        own, its = ee_apart.cells(uid, base)
+        for c in own:
+            if len(c) == 4:
+                cells.append((c[0], c[1], _cut(*ee_apart.words(base[c[0]:c[1]], its[c[2]:c[3]]))))
+    words, marks, out = [], set(), []
+    for a, b, said in cells:
+        ww, mm = marks_map(' '.join(said))
+        k = len(words)
+        for i1, i2, j1, j2 in blocks(base[a:b], ww, edges=(a == 0, b == len(base))):
+            if not any(j1 <= m <= j2 for m in mm):
+                out.append((a + i1, a + i2, k + j1, k + j2))
+        marks |= {k + m for m in mm}
+        words += ww
+    return words, marks, out
+
+
 def near(spans, i1, i2, reach) -> bool:
     return any(a < i2 + reach and b > i1 - reach for a, b in spans)
 
 
-def outside(lemma: str, reading: str) -> bool:
-    """Whether the new style owes nothing for this site (`--new-style`)."""
+def outside(lemma: str, reading: str, patthana: bool = False) -> bool:
+    """Whether the new style owes nothing for this site (`--new-style`). `patthana`: the unit is of the
+    Paṭṭhāna, where a declared abbreviation is not shown."""
     from foureditions.apparatus import xml_notes_new_style as ns
+    if patthana and reading:
+        rest = ns.undeclared(lemma, reading)
+        if rest is not None and (not rest or rest == lemma.lower()
+                                 or lemma and ns.kind_of(lemma, rest) != ns.SUBSTANTIVE):
+            return True
     return bool(lemma and reading) and ns.kind_of(lemma, reading) in (ns.SPELLING, ns.JOINING, ns.NASAL)
 
 
@@ -154,6 +216,15 @@ def title_words(uid: str, base: list) -> list:
     if not _FILE_OF:
         _FILE_OF.update({u['id']: f for f in collated.nikaya_files() for u in collated.units_of(f)})
     none = [False] * len(base)
+    from foureditions.alignment import own_path
+    if own_path.second_file(uid) is not None:       # in two files: by the windows' own headings
+        from foureditions.alignment import patthana_align as pa, patthana_windows as pw
+        out = []
+        for s in pw.sections(uid):
+            heads = pa.headings(s)
+            for k, w in enumerate(pw.text_of(s, 'vri').split()):
+                out += [k in heads] * len(marks_map(w)[0])
+        return out if len(out) == len(base) else none
     if uid not in _FILE_OF:
         return none
     raw, flow = _vri_file(_FILE_OF[uid])
@@ -187,17 +258,37 @@ def only_title(i1: int, i2: int, titles: list, aside: set, is_covered: bool) -> 
     return not is_covered and any(i in aside for i in (range(i1, i2) if i2 > i1 else (i1 - 1, i1)))
 
 
-def classify(uid: str, folder: str, notes: dict, new_style: bool = False) -> tuple:
-    from foureditions.alignment import collate as co
-    from foureditions.apparatus import collated
+def aligned(uid: str, folder: str, only: str = '') -> tuple:
+    """What is compared of a unit, the same for the two styles: `(record, words of the base, its marks, whether
+    they are those collated, {witness: (words, marks, blocks)})`."""
+    from foureditions.alignment import collate as co, own_path
     _, acta = pickle.load(open(os.path.join(folder, re.sub(r'\W', '_', uid) + '.pkl'), 'rb'))
     base = acta['lema_base']
-    n = len(base)
     U = co._units()
     txt = co.texts(U, co.locate(U, uid), {}, sheets={})
     bw, bmarks = marks_map(txt['vri'])
     if bw != base:
         bmarks = set()          # coordinates do not match: no base marks (counted below)
+    found = {}
+    for w in acta.get('cotejados') or []:
+        if only and w != only:
+            continue
+        if w == 'Ee' and own_path.covers(uid, 'Ee'):
+            if (got := own_ee(uid, base))[0]:
+                found[w] = got
+            continue
+        t = txt.get(cb.KEY.get(w))
+        if t:
+            ww, wmarks = marks_map(t)
+            found[w] = (ww, wmarks, blocks(base, ww))
+    return acta, base, bmarks, bw == base, found
+
+
+def classify(uid: str, folder: str, notes: dict, new_style: bool = False, data: tuple = None) -> tuple:
+    from foureditions.alignment import collate as co
+    from foureditions.apparatus import collated
+    acta, base, bmarks, marks_ok, found = data or aligned(uid, folder)
+    n = len(base)
     published, composed, entries = {}, {}, []
     for k, e in notes.items():
         if k.rsplit('|', 1)[0] != uid:
@@ -214,13 +305,6 @@ def classify(uid: str, folder: str, notes: dict, new_style: bool = False) -> tup
     titles, aside = [False] * n, {}
     if collated.HEADINGS_NOT_VARIANTS:
         titles, aside = title_words(uid, base), title_reasons(entries)
-    found = {}
-    for w in acta.get('cotejados') or []:
-        t = txt.get(cb.KEY.get(w))
-        if not t:
-            continue
-        ww, wmarks = marks_map(t)
-        found[w] = (ww, wmarks, blocks(base, ww))
     readings = {}
     for w, (ww, _, bl) in found.items():
         if w in ('Se', 'Ee', 'Ce', 'Ke'):
@@ -232,7 +316,7 @@ def classify(uid: str, folder: str, notes: dict, new_style: bool = False) -> tup
         pub, comp = published.get(w, []), composed.get(w, [])
         if new_style:
             bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
-                  if not outside(' '.join(base[i1:i2]), ' '.join(ww[j1:j2]))]
+                  if not outside(' '.join(base[i1:i2]), ' '.join(ww[j1:j2]), uid.startswith('Paṭṭh'))]
         bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
               if not only_title(i1, i2, titles, aside.get(w, ()), cb.covered((i1, i2), pub))]
         counts[w] = {'S': len(bl), 'T': 0}
@@ -275,24 +359,26 @@ def classify(uid: str, folder: str, notes: dict, new_style: bool = False) -> tup
             ctx = ' '.join(base[max(0, i1 - 4):i1]) + ' [' + lem + '] ' + ' '.join(base[i2:i2 + 4])
             rows.append({'unit': uid, 'words': n, 'witness': w, 'i1': i1, 'i2': i2,
                          'base': lem, 'reading': rd, 'class': cls, 'context': ctx})
-    return rows, counts, bw == base
+    return rows, counts, marks_ok
 
 
 def summarize(units: dict, sample: list) -> dict:
     """Weighted shares (each site 1/words of its unit, each unit as often as drawn)."""
+    sums = {}
+    for u in set(sample):
+        d, cls = units[u], {}
+        for r in d['rows']:
+            if r['class'] != 'grafía por regla':
+                cls[r['class']] = cls.get(r['class'], 0) + 1
+        sums[u] = sum(c['T'] for c in d['counts'].values()) / d['words'], {k: v / d['words'] for k, v in cls.items()}
+
     def tally(us):
-        T = Uw = 0.0
-        cls = {}
+        T, cls = 0.0, {}
         for u in us:
-            d = units[u]
-            w = 1.0 / d['words']
-            for c in d['counts'].values():
-                T += c['T'] * w
-            for r in d['rows']:
-                if r['class'] == 'grafía por regla':
-                    continue
-                Uw += w
-                cls[r['class']] = cls.get(r['class'], 0.0) + w
+            T += sums[u][0]
+            for k, v in sums[u][1].items():
+                cls[k] = cls.get(k, 0.0) + v
+        Uw = sum(cls.values())
         p = sum(cls.get(c, 0.0) for c in NOISE) / Uw if Uw else 0.0
         recall = T / (T + (1 - p) * Uw) if T + Uw else 0.0
         return T, Uw, cls, p, recall
@@ -333,48 +419,85 @@ def xml_readings(xml: str = 'tipitaka-collated') -> dict:
 
 
 def _one(task: tuple) -> tuple:
-    uid, folder, notes, new_style = task
-    return uid, classify(uid, folder, notes, new_style)
+    uid, folder, notes, only = task
+    data = aligned(uid, folder, only)
+    return uid, only, {style: classify(uid, folder, its, style, data) for style, its in notes.items()}
+
+
+def share(T: int, rows: list) -> dict:
+    """Of whole units, not of a sample: the places told, those lost, and the share told."""
+    lost = {c: sum(r['class'] == c for r in rows) for c in LOSS}
+    due = T + sum(lost.values())
+    return {'told': T, 'lost': lost, 'recall': T / due if due else 0.0}
 
 
 def main(argv=None):
     import multiprocessing
+    from foureditions.alignment import own_path
     argv = sys.argv[1:] if argv is None else argv
-    new_style = '--new-style' in argv
+    styles = (False, True) if '--both' in argv else ('--new-style' in argv,)
     workers = int(argv[argv.index('--workers') + 1]) if '--workers' in argv else 1
-    tag = '.new_style' if new_style else ''
-    out_tsv, out_json = (re.sub(r'(\.\w+)$', tag + r'\1', x) for x in (OUT_TSV, OUT_JSON))
     folder, sidecar = cb.published()
     print(f'caché: {folder}\nnotas: {sidecar}', file=sys.stderr, flush=True)
     sizes = cb.frame(folder)
-    sample = cb.pps(sizes, 60, cb.SEED)
     # each edition on its own sample of the units that collate it (`cb.witness_frame`)
-    samples = {w: cb.pps(cb.witness_frame(folder, w), 60, cb.witness_seed(cb.SEED, w))
-               for w in cb.KEY}
-    notes = json.load(open(sidecar))
-    if new_style:
-        notes = kept_notes(notes, os.path.join(cb.PUBLISHED, NEW_STYLE))
+    drawn = {'': (cb.pps(sizes, 60, cb.SEED), {w: cb.pps(cb.witness_frame(folder, w), 60, cb.witness_seed(cb.SEED, w))
+                                               for w in cb.KEY})}
+    if '--sample' in argv:
+        with open(argv[argv.index('--sample') + 1], encoding='utf-8') as fh:
+            earlier = json.load(fh)
+        drawn['.earlier_sample'] = earlier['sample'], earlier['samples']
+    with open(sidecar, encoding='utf-8') as fh:
+        every = json.load(fh)
     by_unit = {}
-    for k, e in notes.items():
-        by_unit.setdefault(k.rsplit('|', 1)[0], {})[k] = e
-    wanted = list(dict.fromkeys(sample + [u for s_ in samples.values() for u in s_]))
+    for style in styles:
+        notes = kept_notes(every, os.path.join(cb.PUBLISHED, NEW_STYLE)) if style else every
+        by_unit[style] = {}
+        for k, e in notes.items():
+            by_unit[style].setdefault(k.rsplit('|', 1)[0], {})[k] = e
+    wanted = list(dict.fromkeys(u for sample, samples in drawn.values()
+                                for u in sample + [u for s_ in samples.values() for u in s_]))
+    apart = [u for u in cb.witness_frame(folder, 'Ee') if own_path.covers(u, 'Ee')]
     # the largest first: one left for the end would keep a single worker busy
-    tasks = [(u, folder, by_unit.get(u, {}), new_style) for u in sorted(wanted, key=lambda u: -sizes[u])]
+    tasks = [(u, folder, {style: by_unit[style].get(u, {}) for style in styles}, only)
+             for us, only in ((wanted, ''), (apart, 'Ee')) for u in us]
+    tasks.sort(key=lambda x: -sizes[x[0]])
     got = {}
     with multiprocessing.get_context('fork').Pool(workers) as pool:
-        for u, found in pool.imap_unordered(_one, tasks):
-            got[u] = found
+        for u, only, found in pool.imap_unordered(_one, tasks):
+            got[u, only] = found
             print(f'{len(got)}/{len(tasks)} {u}', file=sys.stderr, flush=True)
-    units = {u: {'words': sizes[u], 'rows': got[u][0], 'counts': got[u][1], 'marks_ok': got[u][2]}
-             for u in wanted}
-    os.makedirs(os.path.dirname(out_tsv), exist_ok=True)
-    with open(out_tsv, 'w', newline='', encoding='utf-8') as fh:
-        wr = csv.DictWriter(fh, COLUMNS, delimiter='\t')
-        wr.writeheader()
-        for u in units.values():
-            wr.writerows(u['rows'])
+    for style in styles:
+        units = {u: {'words': sizes[u], 'rows': got[u, ''][style][0], 'counts': got[u, ''][style][1],
+                     'marks_ok': got[u, ''][style][2]} for u in wanted}
+        for name, (sample, samples) in drawn.items():
+            tag = ('.new_style' if style else '') + name
+            out_tsv, out_json = (re.sub(r'(\.\w+)$', tag + r'\1', x) for x in (OUT_TSV, OUT_JSON))
+            res = result(units, sample, samples, NEW_STYLE if style else 'tipitaka-collated')
+            res['ee_apart'] = {}
+            for book in ('Yam', 'Paṭṭh', 'Nidd II'):
+                its = [got[u, 'Ee'][style] for u in apart if u.startswith(book + ' ')]
+                res['ee_apart'][book] = share(sum(c.get('Ee', {}).get('T', 0) for _, c, _ in its),
+                                              [r for rows, _, _ in its for r in rows])
+            os.makedirs(os.path.dirname(out_tsv), exist_ok=True)
+            with open(out_tsv, 'w', newline='', encoding='utf-8') as fh:
+                wr = csv.DictWriter(fh, COLUMNS, delimiter='\t')
+                wr.writeheader()
+                for u in dict.fromkeys(sample + [u for s_ in samples.values() for u in s_]):
+                    wr.writerows(units[u]['rows'])
+            os.makedirs(os.path.dirname(out_json), exist_ok=True)
+            with open(out_json, 'w', encoding='utf-8') as fh:
+                json.dump(res, fh, ensure_ascii=False, indent=1)
+            print(out_json)
+            print(json.dumps({k: res[k] for k in ('units_without_base_marks', 'all', 'by_witness', 'ee_apart')},
+                             ensure_ascii=False, indent=1))
+
+
+def result(units: dict, sample: list, samples: dict, xml_dir: str) -> dict:
+    """What is written for a sample: `units` has at least its units."""
+    mine = dict.fromkeys(sample + [u for s_ in samples.values() for u in s_])
     res = {'sample': sample, 'samples': samples,
-           'units_without_base_marks': [u for u, d in units.items() if not d['marks_ok']],
+           'units_without_base_marks': [u for u in mine if not units[u]['marks_ok']],
            'all': summarize(units, sample), 'by_witness': {}}
     for w in cb.KEY:
         if not samples[w]:
@@ -382,7 +505,7 @@ def main(argv=None):
         sub = {u: {'words': d['words'], 'counts': {w: d['counts'][w]} if w in d['counts'] else {},
                    'rows': [r for r in d['rows'] if r['witness'] == w]} for u, d in units.items()}
         res['by_witness'][w] = summarize(sub, samples[w])
-    xml = xml_readings(NEW_STYLE if new_style else 'tipitaka-collated')
+    xml = xml_readings(xml_dir)
     for w, d in res['by_witness'].items():
         x = xml.get(w) or {}
         n = x.get('reliable', 0) + x.get('unreliable', 0)
@@ -391,10 +514,7 @@ def main(argv=None):
     tot = {k: sum(x.get(k, 0) for x in xml.values()) for k in ('reliable', 'unreliable')}
     res['all']['xml_readings'] = tot
     res['all']['xml_unreliable'] = tot['unreliable'] / max(1, sum(tot.values()))
-    os.makedirs(os.path.dirname(out_json), exist_ok=True)
-    json.dump(res, open(out_json, 'w'), ensure_ascii=False, indent=1)
-    print(json.dumps({k: res[k] for k in ('units_without_base_marks', 'all', 'by_witness')},
-                     ensure_ascii=False, indent=1))
+    return res
 
 
 if __name__ == '__main__':

@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 280,711 notes
-with the readings of the other editions (23 December 2026). A shorter version, the
-*new style*, keeps 162,453 notes: the kinds of data a printed critical apparatus shows.
+The result is 61 XML files. They hold the Burmese (VRI) text and 292,584 notes
+with the readings of the other editions (24 December 2026). A shorter version, the
+*new style*, keeps 164,487 notes: the kinds of data a printed critical apparatus shows.
 
 The source texts are included. The notes are made by a program, and they were
 not all checked by hand. Use them as a guide to the editions, not as proof of
@@ -160,10 +160,10 @@ In a note that stays, the `unknown` field says why an edition is not shown. A no
 left to show is removed, and nothing marks its place: a word without a note does not prove
 that the editions agree there. The published files keep everything.
 
-Two limits. 5,640 readings are always shown because the dictionary gives the two forms
+Two limits. 5,729 readings are always shown because the dictionary gives the two forms
 different meanings; some of them are only spellings (`kathinuddhāro` / `kaṭhinuddhāro`).
-And few notes say «in full», that an edition writes out what Bᵉ abbreviates: 535, all of Cᵉ and only
-where Cᵉ writes part of the passage (`in full in part`). The full XML has 8,420 more, still marked unreliable.
+And few notes say «in full», that an edition writes out what Bᵉ abbreviates: 531, all of Cᵉ and only
+where Cᵉ writes part of the passage (`in full in part`). The full XML has 9,186 more, still marked unreliable.
 
 ## What a note looks like
 
@@ -223,45 +223,53 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - All 61 files were made again on 24 December 2026 with Cᵉ of 16 December, without errors: 280,833
   notes. The complete test suite was run on that code: 1,019 passed, 6 were skipped, 1 failed as
   expected.
+- All 61 files were made again later that day with Eᵉ in the Yamaka, the Paṭṭhāna and the Cūḷaniddesa, without
+  errors: 292,584 notes. The tests were run on that code: 1,233 passed and none failed. The new style was made
+  again on 25 December with two new rules (vowels in contact, declared abbreviations); of the tests, only those
+  of the new style and some related ones were run on them.
 
 ## How much it finds
 
 There are two figures, because the published notes and the new style do not owe the same
 things.
 
-Both were measured on 24 December 2026, on the XML published that day, with the sample of 23 December
-(then 85.1% for the new style and 90.4% for the published notes). Since 14 December a
+Both were measured on 25 December 2026, on the XML published then: the notes of 24 December, with Eᵉ in the
+Yamaka, the Paṭṭhāna and the Cūḷaniddesa, and the new style of 25 December. Since 14 December a
 reading counts as reliable only by its own score and the verification rounds: the other ways in
 (support of other editions, second chance, printed page, literal address…) are off
 ([rules.md](docs/rules.md)).
 
-Titles, labels and closing formulas do not count, either as found or as missing: since 22 December
-the notes do not give them as variants. The figures published before 23 December counted them
-(on 14 December, 78.2% for the new style and 83.3% for the published notes), so they cannot be
-compared with these. The columns «On 14 December» below are that XML measured again without titles.
+There are two samples. The figures in «Found» are of a new one, drawn from the texts collated now. The sample of
+23 December, in the last two columns, is the one to compare with the figures published on 24 December: a
+difference between the two samples is of the texts drawn, not of the program.
 
-**The new style: 85.4% (81.8–88.4%)**. What it leaves out on purpose (spelling, sandhi, word
-division, nasals) does not count, either as found or as missing. Readings left out because
+Titles, labels and closing formulas do not count, either as found or as missing: since 22 December
+the notes do not give them as variants. The figures published before 23 December counted them, so they
+cannot be compared with these.
+
+**The new style: 78.0% (71.8–83.0%)**. What it leaves out on purpose (spelling, sandhi, word
+division, nasals, declared abbreviations in the Paṭṭhāna) does not count, either as found or as missing. Readings left out because
 they are unreliable do count as missing.
 
-| Edition | Found | 95% interval | On 14 December |
-|---|---|---|---|
-| All | 85.4% | 81.8–88.4% | 83.5% |
-| Sᵉ | 85.3% | 80.7–89.2% | 84.3% |
-| Kᵉ | 83.1% | 77.6–87.7% | 80.5% |
-| Cᵉ | 80.4% | 74.3–86.4% | 78.6% |
-| Eᵉ | 79.6% | 72.9–85.6% | 75.6% |
-| Mᵉ | 81.0% | 60.9–94.3% | 80.3% |
+| Edition | Found | 95% interval | Sample of 23 December | The same on 24 December |
+|---|---|---|---|---|
+| All | 78.0% | 71.8–83.0% | 85.9% | 85.4% |
+| Sᵉ | 85.2% | 80.7–88.9% | 87.1% | 85.3% |
+| Kᵉ | 82.7% | 77.7–87.3% | 83.2% | 83.1% |
+| Cᵉ | 80.5% | 75.3–85.7% | 80.9% | 80.4% |
+| Eᵉ | 82.7% | 76.5–87.4% | 79.6% | 79.6% |
+| Mᵉ | 73.9% | 45.5–90.6% | 83.1% | 81.0% |
 
-Of what is missing, 66% are readings the collation found and the checks set aside; for the
-other 34% it made no note. The sample and the sorting rules are those of the second test
-below, with the same limits.
+Of what is missing, 62% are readings the collation found and the checks set aside; for the
+other 38% it made no note. The sample and the sorting rules are those of the second test
+below, with the same limits. The last column is of the rules before 25 December. The two new rules leave out
+many places that the notes did give, so the share found is lower in the Paṭṭhāna with no reading lost.
 
 **The published notes**, all of them, are the subject of the rest of this section. The two
 figures should not be compared as better or worse.
 
-In a sample of the real texts, the notes record with confidence **about 91% (88–93%)**
-of what a perfect collation under the same rules would record: between 86% and 92%
+In a sample of the real texts, the notes record with confidence **about 87% (84–91%)**
+of what a perfect collation under the same rules would record: between 88% and 92%
 depending on the edition. Readings marked unreliable count as missing, though many are right
 (see below). About 99% of the notes tested were correct.
 
@@ -270,24 +278,26 @@ It was measured in two main ways:
 | Test | Date | Share found | 95% interval |
 |---|---|---|---|
 | Texts with changes added on purpose (20 text units), without Mᵉ | 28 November 2026 | 73.9% | 68.6–76.8% |
-| A sample of the real texts (60 text units per edition), all five editions, without titles | 24 December 2026 | 90.7% | 87.9–93.0% |
+| A sample of the real texts (60 text units per edition), all five editions, without titles | 25 December 2026 | 87.5% | 83.7–90.5% |
 
 The second test, by edition:
 
-| Edition | Found with confidence | 95% interval | On 14 December |
-|---|---|---|---|
-| Sᵉ | 90.0% | 86.7–92.7% | 89.8% |
-| Kᵉ | 90.4% | 86.8–93.3% | 86.9% |
-| Cᵉ | 85.6% | 80.6–90.0% | 84.2% |
-| Eᵉ | 86.6% | 81.6–90.8% | 83.3% |
-| Mᵉ | 92.1% | 83.5–97.3% | 91.9% |
+| Edition | Found with confidence | 95% interval | Sample of 23 December | The same on 24 December |
+|---|---|---|---|---|
+| All | 87.5% | 83.7–90.5% | 91.6% | 90.7% |
+| Sᵉ | 91.7% | 88.8–93.9% | 92.2% | 90.0% |
+| Kᵉ | 90.9% | 87.3–94.0% | 91.4% | 90.4% |
+| Cᵉ | 88.5% | 84.1–92.6% | 86.4% | 85.6% |
+| Eᵉ | 88.6% | 83.9–92.3% | 86.6% | 86.6% |
+| Mᵉ | 88.8% | 74.4–93.5% | 94.0% | 92.1% |
 
-- The 91% is the second test, rounded. The first test was not repeated after
+- The 87% is the second test, rounded. The first test was not repeated after
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
   both tests of that date. The 99% comes from the first test.
-- These figures of Eᵉ leave out the Yamaka, Paṭṭhāna and Cūḷaniddesa, where it was not collated then, on
-  14 December too. Mᵉ writes the titles as bare stems («kamma» for «kammapaccayo»): with titles
-  counted, its figures of 23 December would be 27.8% here and 17.9% in the new style.
+- Eᵉ in the three works collated on their own path, measured in all their units, not in a sample: Yamaka
+  85.2%, Paṭṭhāna 84.4%, Cūḷaniddesa 89.8%; in the new style, 84.4%, 74.4% and 91.6%. Only the text
+  that the PTS prints counts: what it abbreviates, and the places that touch a word it cuts short, do not.
+  8 of the 60 units of Eᵉ in the new sample are of these works; in that of 23 December, none.
 - In the second test a program sorts the places the notes miss by fixed rules: some
   should not be in the notes (headings, spellings declared identical, word division,
   abbreviations of the edition…), the rest are losses. Reading 45 places of Eᵉ it had
@@ -299,7 +309,7 @@ The second test, by edition:
 - **Unreliable readings.** A place whose only reading is marked unreliable
   (`unreliable="true"`, listed bare after «‖»; 134,110 readings on 12 December, 23% of the XML's;
   111,241 on 13 December, 20%; 147,192 on 14 December, 26%;
-  117,098 on 23 December, 22%; 117,888 on 24 December, 22%) counts as missing. On 11 December, 40 such places per edition were
+  117,098 on 23 December, 22%; 117,888 on 24 December, 22%; 124,422 with the three works, 22%) counts as missing. On 11 December, 40 such places per edition were
   judged by an AI model, comparing the reading with what the edition prints there in an
   automatic alignment of its text, not with its pages. Right (half for partly right):
   Sᵉ 94%, Kᵉ 89%, Cᵉ 78%, Eᵉ 65%. Counting those, the share found was then about 88–96%
@@ -316,7 +326,8 @@ The second test, by edition:
   differences that do not belong in the notes.
 - The programs are in `src/foureditions/research/precision/` (`measure_*.py`); the
   results of the second test are in `research/precision/uncovered_sites.json`, and those of
-  the new style in `research/precision/uncovered_sites.new_style.json`.
+  the new style in `research/precision/uncovered_sites.new_style.json`. Those that end in
+  `.earlier_sample.json` are of the sample of 23 December.
 
 ## What was not checked
 
