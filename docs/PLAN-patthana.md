@@ -716,8 +716,10 @@ tres obras y cuatro de control (Saṃyutta I, Suttanipāta, Mahāniddesa, Dhamma
 | Texto de la base en esos nueve | idéntico al publicado |
 | Dos ejecuciones, la segunda sin memoria intermedia (cuatro ficheros) | idénticas |
 | Notas repetidas; omisión dicha dos veces | ninguna |
-| Parte reservada del banco, leída otra vez con el alineador final | las mismas cifras de la fase 5 |
+| El banco entero, repetido con la versión final | las mismas cifras guardadas. Parte abierta: entre el 98,5 y el 99,0 % de los cambios dichos en su sitio, y un 0,24 % de notas falsas como mucho. Parte reservada: entre el 98,5 y el 98,9 %, y un 0,16 % |
 | Batería de pruebas | 1.233 pasan, ninguna falla |
+| Tiempo y memoria de cotejo y poda, 27 unidades, tres procesos | 242 s y 1,3 GB; antes, 369 s y 1,7 GB. Leer los textos, que ninguna de las dos cuenta, son otros 260 s |
+| Búsquedas de ventana o de página al cotejar el Paṭṭhāna | ninguna; en Dhs I.9, que va por el motor general, el mismo contador da 19 |
 
 *Qué se sabe de Eᵉ en cada nota.* «Se sabe qué lee» suma sus lecturas y omisiones, fiables o no, y las notas donde lee como la base:
 
