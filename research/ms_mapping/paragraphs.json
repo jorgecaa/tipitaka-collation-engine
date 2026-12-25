@@ -1,0 +1,279 @@
+{
+ "all": {
+  "paragraphs": 37528,
+  "whole": 37325,
+  "not whole, in a unit": 33,
+  "marks": 9887,
+  "marks: far": 154,
+  "marks: near": 9733,
+  "not whole, in no unit": 170
+ },
+ "Paṭṭhāna": {
+  "sections": 2157,
+  "without Mᵉ": 0,
+  "words": 380502,
+  "paired": 0.9729,
+  "lowest": 0.707
+ },
+ "books": {
+  "abh01m": {
+   "paragraphs": 1630,
+   "whole": 1626,
+   "not whole, in a unit": 4,
+   "marks": 1758,
+   "marks: far": 142,
+   "marks: near": 1616
+  },
+  "abh02m": {
+   "paragraphs": 1059,
+   "whole": 1059,
+   "marks": 1044,
+   "marks: near": 1044
+  },
+  "abh03m1": {
+   "paragraphs": 516,
+   "whole": 516,
+   "marks": 518,
+   "marks: near": 518
+  },
+  "abh03m2": {
+   "paragraphs": 225,
+   "whole": 225,
+   "marks": 225,
+   "marks: near": 225
+  },
+  "abh03m3": {
+   "paragraphs": 918,
+   "whole": 918,
+   "marks": 918,
+   "marks: near": 918
+  },
+  "abh03m4": {
+   "paragraphs": 697,
+   "whole": 697,
+   "marks": 753,
+   "marks: near": 753
+  },
+  "abh03m5": {
+   "paragraphs": 601,
+   "whole": 601,
+   "marks": 624,
+   "marks: near": 624
+  },
+  "abh03m6": {
+   "paragraphs": 690,
+   "whole": 690,
+   "marks": 711,
+   "marks: near": 711
+  },
+  "s0101m": {
+   "paragraphs": 559,
+   "whole": 559
+  },
+  "s0102m": {
+   "paragraphs": 441,
+   "whole": 441
+  },
+  "s0103m": {
+   "paragraphs": 360,
+   "whole": 360
+  },
+  "s0201m": {
+   "paragraphs": 513,
+   "whole": 497,
+   "not whole, in a unit": 16
+  },
+  "s0202m": {
+   "paragraphs": 486,
+   "whole": 486
+  },
+  "s0203m": {
+   "paragraphs": 463,
+   "whole": 463
+  },
+  "s0301m": {
+   "paragraphs": 271,
+   "whole": 271
+  },
+  "s0302m": {
+   "paragraphs": 241,
+   "whole": 241
+  },
+  "s0303m": {
+   "paragraphs": 343,
+   "whole": 343
+  },
+  "s0304m": {
+   "paragraphs": 345,
+   "whole": 345
+  },
+  "s0305m": {
+   "paragraphs": 591,
+   "whole": 591
+  },
+  "s0401m": {
+   "paragraphs": 254,
+   "whole": 254
+  },
+  "s0402m1": {
+   "paragraphs": 195,
+   "whole": 193,
+   "not whole, in a unit": 2
+  },
+  "s0402m2": {
+   "paragraphs": 159,
+   "whole": 159
+  },
+  "s0402m3": {
+   "paragraphs": 277,
+   "whole": 277
+  },
+  "s0403m1": {
+   "paragraphs": 266,
+   "whole": 266
+  },
+  "s0403m2": {
+   "paragraphs": 125,
+   "whole": 125
+  },
+  "s0403m3": {
+   "paragraphs": 95,
+   "whole": 95
+  },
+  "s0404m1": {
+   "paragraphs": 96,
+   "whole": 96
+  },
+  "s0404m2": {
+   "paragraphs": 69,
+   "whole": 69
+  },
+  "s0404m3": {
+   "paragraphs": 213,
+   "whole": 213
+  },
+  "s0404m4": {
+   "paragraphs": 35,
+   "whole": 35
+  },
+  "s0501m": {
+   "paragraphs": 70,
+   "whole": 70
+  },
+  "s0502m": {
+   "paragraphs": 417,
+   "whole": 417
+  },
+  "s0503m": {
+   "paragraphs": 80,
+   "whole": 80
+  },
+  "s0504m": {
+   "paragraphs": 112,
+   "whole": 112
+  },
+  "s0505m": {
+   "paragraphs": 1140,
+   "whole": 1140
+  },
+  "s0506m": {
+   "paragraphs": 926,
+   "whole": 926
+  },
+  "s0507m": {
+   "paragraphs": 784,
+   "whole": 784
+  },
+  "s0508m": {
+   "paragraphs": 1198,
+   "whole": 1198
+  },
+  "s0509m": {
+   "paragraphs": 507,
+   "whole": 507
+  },
+  "s0510m1": {
+   "paragraphs": 4012,
+   "whole": 4012
+  },
+  "s0510m2": {
+   "paragraphs": 2970,
+   "whole": 2970
+  },
+  "s0511m": {
+   "paragraphs": 958,
+   "whole": 958
+  },
+  "s0512m": {
+   "paragraphs": 345,
+   "whole": 345
+  },
+  "s0513m": {
+   "paragraphs": 2952,
+   "whole": 2952
+  },
+  "s0514m": {
+   "paragraphs": 3592,
+   "whole": 3592
+  },
+  "s0515m": {
+   "paragraphs": 210,
+   "whole": 210
+  },
+  "s0516m": {
+   "paragraphs": 331,
+   "not whole, in no unit": 170,
+   "whole": 161
+  },
+  "s0517m": {
+   "paragraphs": 338,
+   "whole": 338
+  },
+  "s0518m": {
+   "paragraphs": 269,
+   "whole": 269
+  },
+  "s0519m": {
+   "paragraphs": 150,
+   "whole": 150
+  },
+  "s0520m": {
+   "paragraphs": 120,
+   "whole": 120
+  },
+  "vin01m": {
+   "paragraphs": 668,
+   "whole": 665,
+   "not whole, in a unit": 3,
+   "marks": 662,
+   "marks: near": 662
+  },
+  "vin02m1": {
+   "paragraphs": 1199,
+   "whole": 1191,
+   "not whole, in a unit": 8,
+   "marks": 1241,
+   "marks: near": 1241
+  },
+  "vin02m2": {
+   "paragraphs": 490,
+   "whole": 490,
+   "marks": 477,
+   "marks: near": 469,
+   "marks: far": 8
+  },
+  "vin02m3": {
+   "paragraphs": 454,
+   "whole": 454,
+   "marks": 455,
+   "marks: near": 451,
+   "marks: far": 4
+  },
+  "vin02m4": {
+   "paragraphs": 503,
+   "whole": 503,
+   "marks": 501,
+   "marks: near": 501
+  }
+ }
+}
