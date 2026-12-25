@@ -384,6 +384,19 @@ fuera de la muestra reservada.
 - «En parte»: 95 de 95 ciertos aquí y 75 de 75 en el otro conjunto de evaluación.
 - En las 206 unidades reales cambia una nota: DN 12, posición 1460, Eᵉ pasa de «entero» a «en parte».
 
+**«En parte» en Sᵉ, Kᵉ y Eᵉ (2026-12-25).** Medido con el mismo banco (`measure_in_full_truth --edition`),
+548 libros por edición; tabla en `in_full_truth_other_editions.json`.
+
+| Pasan los tres caminos y son ciertos | Sᵉ | Kᵉ | Eᵉ |
+|---|---|---|---|
+| «En parte» | 245 de 246 = 99,6 % | 228 de 228 | 244 de 245 = 99,6 % |
+| «Entero» | 441 de 449 = 98,2 % | 448 de 461 = 97,2 % | 436 de 444 = 98,2 % |
+
+- En páginas reales, de 456 notas movidas tres palabras no pasa ninguna.
+- «En parte» se conecta en las tres (`verify.IN_PART`). «Entero» sigue sin ser fiable en ninguna: la decisión
+  del 24 de diciembre no cambia. Mᵉ no está medida.
+- Las longitudes de los pasajes fabricados son las de Cᵉ; las de las otras tres no se han medido.
+
 ## Fase 5. Cotejar el contenido desplegado (S9)
 
 1. **Entre ediciones.** Donde dos o más escriben entero el mismo pasaje, se cotejan entre sí. En la

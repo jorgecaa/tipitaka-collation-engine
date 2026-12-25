@@ -76,13 +76,13 @@ Measured against fabricated ground truth (`calidad-aparato/mide_metodos.py`,
                   and the two exact preceding words before the mark.
     in full       NOT demonstrated: no method distinguishes the location
                   (shifting the note three words still gave VERDAD in 44 %).
-                  Except `in full in part` in Cᵉ: the three routes of `in_full`.
+                  Except `in full in part` (`IN_PART`): the three routes of `in_full`.
     throughout    beyond its own location, the reading must occur at EVERY
                   occurrence of the lemma in the unit.
 
 **What still does NOT satisfy the definition**, as the output reports:
 
-- `in full`: no method; every such claim receives NO, but `in part` in Cᵉ (`IN_PART`).
+- `in full`: no method; every such claim receives NO, but `in part` (`IN_PART`).
 - `throughout` for additions, `inserts …pe…` and subvariants: this occurrence only.
 - At the other occurrences of a `throughout`, the reading is sought by just
   one route (letters), not two.
@@ -1607,8 +1607,10 @@ def _nidana_route(p: dict) -> bool:
 #: **Editions whose `in full in part` is verified** (Jorge, 2026-12-24: «hay que decidir por
 #: clases»), by the three routes of `in_full`, all three asked for. Fabricated and passing them, 170
 #: of 170 outside the units they were set on; a passage `in full` without a mark of the edition's own
-#: stays without a method (357 of 367). Measured only on Cᵉ, whose pages the routes read.
-IN_PART = ('Ce',)
+#: stays without a method (357 of 367).
+#: Sᵉ, Kᵉ and Eᵉ since 2026-12-25, measured in the same way (`measure_in_full_truth --edition`): 245 of 246, 228
+#: of 228 and 244 of 245; of 456 notes moved three words, none passes. Mᵉ is not measured.
+IN_PART = ('Ce', 'Se', 'Ke', 'Ee')
 
 
 @functools.lru_cache(maxsize=8)
@@ -1657,11 +1659,41 @@ def passage_claim(p: dict) -> dict | None:
             'from': said['full-from'], 'to': said['full-to']}
 
 
+#: how each edition's page is written in the note: what comes before its number, and the number
+_REF = {'Se': re.compile(r'(\d+):(\d+)'), 'Ke': re.compile(r'Kh (\d+):(\d+)'), 'Ee': re.compile(r'(.+?) ?(\d+)')}
+
+
+@functools.lru_cache(maxsize=256)
+def _page_text(edition: str, unit: str, volume: str, number: int) -> str | None:
+    """One page as the edition's file has it; None if there is none."""
+    from foureditions.apparatus import xml_notes
+    ref = f"{'1' if edition == 'Ee' else volume}.{number}"      # Eᵉ's volume is that of the unit
+    t = xml_notes.page({'edicion': edition, 'nikaya': '', 'unidad': unit, 'referencias': {edition: ref},
+                        'aparato': False})
+    return None if t.get('falta') else t.get('texto') or ''
+
+
+@functools.lru_cache(maxsize=64)
+def _edition_words(edition: str, unit: str, first: str, last: str) -> tuple | None:
+    """As `in_full.page_words`, of Sᵉ, Kᵉ or Eᵉ; None where a page the note names is not found."""
+    a, b = (_REF[edition].fullmatch(x) for x in (first, last))
+    if not a or not b or a[1] != b[1] or int(b[2]) < int(a[2]):
+        return None
+    texts = [_page_text(edition, unit, a[1], n) for n in range(int(a[2]) - 1, int(b[2]) + 2)]
+    if None in texts[1:-1]:
+        return None
+    from foureditions.verification import in_full
+    return in_full.words_of(' '.join(x or '' for x in texts))
+
+
 def passage_routes(p: dict) -> dict | None:
     """What each route of `in_full` says of a passage written out, or `None` without a method."""
     from foureditions.verification import in_full
     claim = passage_claim(p)
-    return in_full.routes(claim) if claim else None
+    if not claim or p['edicion'] == 'Ce':
+        return in_full.routes(claim) if claim else None
+    page = _edition_words(p['edicion'], p['unidad'], claim['from'], claim['to'])
+    return in_full.routes(claim, page) if page else dict.fromkeys(in_full.ROUTES, False)
 
 
 def own_verdict(p: dict) -> tuple | None:

@@ -170,9 +170,20 @@ def _senses(word: str) -> frozenset:
     return frozenset(out)
 
 
+_IYA = re.compile(r'([aāiīuūeo][^aāiīuūeo]+[aāiīuūeo][^aāiīuūeo]+)(?:iyy|īyy|īy|iy)')
+
+
+def _one_spelling(word: str) -> str:
+    """The word with one form for what is only written in two ways, whatever the DPD says of each: `by` and
+    `vy`; `kathina` and `kaṭhina`; the ending `-iya`, `-īya`, `-iyya` after two syllables (`rajanīya`)."""
+    return _IYA.sub(r'\1iy', word.replace('by', 'vy').replace('kathin', 'kaṭhin'))
+
+
 def two_words(a: str, b: str) -> bool:
     """Whether the DPD gives both forms a meaning and the two share none (`mālā`/`malā`): another
     word, not a spelling."""
+    if _one_spelling(a) == _one_spelling(b):
+        return False
     x, y = _senses(a), _senses(b)
     return a != b and bool(x) and bool(y) and not x & y
 

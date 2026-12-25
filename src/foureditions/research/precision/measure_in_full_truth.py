@@ -24,7 +24,9 @@ whether it is the whole or a part. **The length** is counted apart.
 
 Two sets of units, those of `calibration` (`SAMPLE`, to set a table with; `HELD_OUT`, to judge
 it), and a third, `fresh` (`in_full_truth_fresh.txt`), drawn before it was measured, for what was
-changed after looking at the other two (`--off SWITCH` turns the change off). Writes `research/precision/in_full_truth.tsv` and `_summary.json`. **The table of
+changed after looking at the other two (`--off SWITCH` turns the change off). `--edition Se` (or `Ke`, `Ee`)
+asks the same of another edition, with the lengths measured on Cᵉ; the result of 2026-12-25, of 548 books each, is
+`in_full_truth_other_editions.json`. Writes `research/precision/in_full_truth.tsv` and `_summary.json`. **The table of
 reliability is not touched**, nor `ground_truth`. Named `measure_` to stay outside the
 collation fingerprint.
 """
@@ -44,7 +46,8 @@ from foureditions.research.precision.measure_in_full import _letters, _share
 from foureditions.research.precision.measure_pts_start import OUT_DIR
 from foureditions.verification import in_full
 
-SITE = 'Ce'
+SITE = 'Ce'                 # `--edition`
+SHEETS = {'Ce': 'bjt', 'Se': 'se', 'Ke': 'ke', 'Ee': 'pts'}
 FRESH_SEEDS = (11, 12, 13)
 WORDS_PER_PASSAGE = 250     # of the base, one passage; from 2 to MOST in a unit
 MOST = 8
@@ -186,7 +189,7 @@ def one(job: tuple) -> tuple:
         base = co._for_collation(co.aparato(U, k)[0] or '')
         book, record = fabricated(uid, base, seed, truth._neighboring(U, k), truth)
         sheets = truth.sheets_of(book)
-        pages = [t for _, t in sheets[co.ADDRESS_SHEETS + 'bjt']]
+        pages = [t for _, t in sheets[co.ADDRESS_SHEETS + SHEETS[SITE]]]
         notes = truth.passes(book, sheets).printed_items
     except Exception as e:
         return [], collections.Counter(), f'{uid} {seed}: {type(e).__name__}: {e}'
@@ -218,8 +221,8 @@ def one(job: tuple) -> tuple:
             group, uid, seed, v.position, 'partial' if partial else 'true',
             mine.get('kind', ''), 'yes' if true else 'no', why, len(passage),
             len(mine.get('words') or ()),
-            'yes' if note and not any(note[s]['kind'] == 'whole' for s in ('Se', 'Ke', 'Ee')
-                                      if s in note) else 'no',
+            'yes' if note and not any(note[s]['kind'] == 'whole' for s in ('Se', 'Ke', 'Ee', 'Ce')
+                                      if s in note and s != SITE) else 'no',
             'yes' if (note or {}).get('formula') else 'no',
             ' '.join(k for k in in_full.ROUTES if r[k]), ' '.join(passage[:8])))))
     made = collections.Counter()
@@ -263,12 +266,15 @@ def summary(rows: list) -> dict:
 
 
 def main() -> None:
+    global SITE
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--procesos', type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument('--semillas', type=int, default=5, help='books per unit of the judging set')
     ap.add_argument('--set', choices=('setting', 'judging', 'fresh'))
     ap.add_argument('--off', action='append', default=[], help='a switch of `collate` to turn off')
+    ap.add_argument('--edition', choices=tuple(SHEETS), default=SITE)
     a, t0 = ap.parse_args(), time.time()
+    SITE = a.edition
     from foureditions.verification import calibration as cal
     jobs = [('setting', u, s) for s in cal.SEEDS for u in (*cal.SAMPLE, *cal.SAMPLE_OTHER)]
     jobs += [('judging', u, s) for s in range(cal.HELD_OUT_SEED, cal.HELD_OUT_SEED + a.semillas) for u in cal.HELD_OUT]
@@ -287,7 +293,7 @@ def main() -> None:
     with multiprocessing.get_context('fork').Pool(a.procesos) as pool:
         got = dict(zip(longest, pool.imap(one, longest, chunksize=1)))
     rows = [r for j in jobs for r in got[j][0]]
-    name = 'in_full_truth' + (f'_{a.set}' if a.set else '') + ''.join(f'_without_{x}' for x in a.off)
+    name = 'in_full_truth' + (f'_{SITE}' if SITE != 'Ce' else '') + (f'_{a.set}' if a.set else '') + ''.join(f'_without_{x}' for x in a.off)
     _table(os.path.join(OUT_DIR, f'{name}.tsv'), COLUMNS, rows)
     out = {'errors': [got[j][2] for j in jobs if got[j][2]]}
     for group in ('setting', 'judging', 'fresh'):

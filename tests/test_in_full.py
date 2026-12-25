@@ -98,11 +98,49 @@ def test_the_mark_is_moved_by_words_not_by_marks():
 
 
 def test_the_verification_asks_it_only_of_what_has_been_measured():
-    """Jorge, 2026-12-24: by class. `in full in part` in Cᵉ; not a whole passage, nor another edition."""
+    """Jorge, 2026-12-24: by class. `in full in part`, not a whole passage; Mᵉ has not been measured."""
     claim = {'texto': '', '_antes': ['a'], 'edicion': 'Ce',
              'pasaje': {'reading': 'a b', 'full': 'partial', 'full-words': '1', 'full-from': 'x:1', 'full-to': 'x:1'}}
-    assert ve.IN_PART == ('Ce',)
+    assert ve.IN_PART == ('Ce', 'Se', 'Ke', 'Ee')
     assert ve.passage_claim({**claim, 'pasaje': {**claim['pasaje'], 'full': 'true'}}) is None
     assert ve.passage_claim({**claim, 'pasaje': {'full': 'partial'}}) is None
-    for edition in ('Ee', 'Se', 'Ke', 'Ms'):
-        assert ve.passage_claim({**claim, 'edicion': edition}) is None
+    assert ve.passage_claim({**claim, 'edicion': 'Ms'}) is None
+
+
+@pytest.fixture
+def pages(monkeypatch):
+    """`{volume.page: text}` of an edition other than Cᵉ; those asked for are kept in `asked`."""
+    from foureditions.apparatus import xml_notes
+    texts, asked = {}, []
+
+    def page(pair):
+        ref = next(iter(pair['referencias'].values()))
+        asked.append(ref)
+        return {'texto': texts[ref]} if ref in texts else {'falta': True}
+    monkeypatch.setattr(xml_notes, 'page', page)
+    ve._page_text.cache_clear()
+    ve._edition_words.cache_clear()
+    yield texts, asked
+    ve._page_text.cache_clear()
+    ve._edition_words.cache_clear()
+
+
+@pytest.mark.parametrize('edition, first, last, asked', [
+    ('Se', '35:29', '35:29', ['35.28', '35.29', '35.30']),
+    ('Ke', 'Kh 80:42', 'Kh 80:43', ['80.41', '80.42', '80.43', '80.44']),
+    ('Ee', 'DN I 53', 'DN I 53', ['1.52', '1.53', '1.54']), ('Ee', 'Vibh 124', 'Vibh 124', ['1.123', '1.124', '1.125'])])
+def test_the_page_of_each_edition_is_read(pages, monkeypatch, edition, first, last, asked):
+    texts, seen = pages
+    texts.update(dict.fromkeys(asked, ''), **{asked[1]: f'{BEFORE}, {PASSAGE}. {AFTER}'})
+    claim = _claim(**{'from': first, 'to': last})
+    monkeypatch.setattr(ve, 'passage_claim', lambda p: claim)
+    p = {'edicion': edition, 'unidad': 'x'}
+    assert all(ve.passage_routes(p).values()) and seen == asked
+    monkeypatch.setattr(ve, 'passage_claim', lambda p: F.moved(claim, 3))
+    assert not all(ve.passage_routes(p).values())
+
+
+def test_a_page_not_found_bears_nothing_out(pages, monkeypatch):
+    for first, last in (('35:29', '35:29'), ('35:29', '36:2'), ('35:29', '35:28'), ('', '')):
+        monkeypatch.setattr(ve, 'passage_claim', lambda p, a=first, b=last: _claim(**{'from': a, 'to': b}))
+        assert not any(ve.passage_routes({'edicion': 'Se', 'unidad': 'x'}).values())

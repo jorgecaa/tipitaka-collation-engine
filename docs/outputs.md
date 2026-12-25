@@ -285,8 +285,8 @@ beginning and the number of words: `‖ Cᵉ sammāsambuddho vijjācaraṇasampa
 (1150 words)`, or `in full in part (677 words)`. `raw`, where there is one, copies the whole passage. How many marks of its own a partial passage has is
 kept in the collation's record (`extension`), not in the XML.
 
-A passage in full is `unreliable`, with one exception: `full="partial"` in Cᵉ, where the page bears it
-out by three routes (`verification/in_full.py`). No other edition has been measured.
+A passage in full is `unreliable`, with one exception: `full="partial"` in Cᵉ, Sᵉ, Kᵉ and Eᵉ, where the page
+bears it out by three routes (`verification/in_full.py`). Mᵉ has not been measured.
 
 Where the edition writes the marked word itself in another form, the word and the passage are two
 claims, so the note has two `<rdg>` of that edition: the word, a reading like any other, and the passage,

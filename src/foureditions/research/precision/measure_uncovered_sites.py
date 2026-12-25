@@ -71,7 +71,7 @@ covered or not. `ee_apart` has all their units, not a sample.
 
 **The new style is measured from all the notes, not from those it keeps** (Jorge, 2026-12-25). A site is first
 classified as in the full XML; then it is left out, told or lost alike, if the site itself or every note on it is
-of what the style does not owe (`outside`). Until that day only the notes kept were read: a title, a note next
+of what the style does not owe (`outside`), and those notes account for all that differs there (`more_than`). Until that day only the notes kept were read: a title, a note next
 to the site and a spelling joined to other words were lost sites if their note had been removed, one in four of
 those counted, and the shares published for the new style were too low (78.0 % instead of 80.7 %).
 """
@@ -314,6 +314,36 @@ def aligned(uid: str, folder: str, only: str = '') -> tuple:
     return acta, base, bmarks, bw == base, found
 
 
+def more_than(notes: list, base: list, said: list, site: tuple, titles: list, patthana: bool = False) -> bool:
+    """Whether a site differs in more than its `notes` say: the base with their readings in it is compared with
+    the witness, and something is left that the new style owes. A spelling and a word missing beside it are one
+    site, with a note of the spelling alone. Titles, and what the collation takes for the same reading or for a
+    sandhi, are not differences."""
+    from foureditions.alignment import collate as co
+    from foureditions.apparatus import collated
+    i1, i2, j1, j2 = site
+    lo, hi = min([i1, *(x[0] for x in notes)]), max([i2, *(x[1] for x in notes)])
+    words, is_title, at = [], [], lo
+    for a, b, _, reading, *_ in sorted(notes, key=lambda x: x[:2]):
+        if a < at:
+            continue                                # two notes on the same words: the first
+        words += base[at:a] + reading.lower().split()
+        is_title += titles[at:a] + [False] * len(reading.split())
+        at = b
+    words += base[at:hi]
+    is_title += titles[at:hi]
+    there = said[max(0, j1 - (i1 - lo)):j2 + (hi - i2)]
+    for a, b, c, d in blocks(words, there, edges=(False, False)):
+        lemma, reading = ' '.join(w for w, t in zip(words[a:b], is_title[a:b]) if not t), ' '.join(there[c:d])
+        if b > a and not lemma:                          # titles alone
+            continue
+        joined = co.canonical_sandhi(lemma), co.canonical_sandhi(reading)
+        if not (lemma and reading) or not (
+                outside(lemma, reading, patthana) or joined[0] == joined[1] or outside(*joined) or collated.is_elision(lemma, reading) or collated.only_juncture(lemma, reading)):
+            return True
+    return False
+
+
 def _span(note: dict) -> tuple:
     """The first base word of a note's lemma, and the one after its last."""
     return note['posicion'] - max(len((note.get('lema') or '').split()), 1), note['posicion']
@@ -361,7 +391,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             if kept is not None:
                 on = told or comp.on(i1, i2)
                 if outside(' '.join(base[i1:i2]), ' '.join(ww[j1:j2]), patthana) or \
-                        on and all(outside(x[2], x[3], patthana) for x in on):
+                        on and all(outside(x[2], x[3], patthana) for x in on) \
+                        and not more_than(on, base, ww, (i1, i2, j1, j2), titles, patthana):
                     continue
                 shown = [x for x in told if x[4] and not outside(x[2], x[3], patthana)]
             else:
@@ -373,7 +404,7 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             lem, rd = ' '.join(base[i1:i2]), ' '.join(ww[j1:j2])
             same = readings.get((i1, i2), {})
             cls = None
-            if told:                                    # owed by the new style, and not shown
+            if any(not outside(x[2], x[3], patthana) for x in told):       # owed by the new style, not shown
                 cls = 'apartada por el filtro'
             elif i2 - i1 == 1 and not (len(same) == len(editions) and len(set(same.values())) == 1) \
                     and cb.spelling_by_rule(base[i1], rd, w == 'Ee'):

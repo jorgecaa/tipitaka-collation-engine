@@ -197,3 +197,19 @@ def test_viriya_is_a_variant_in_every_word(a, b):
 def test_viriya_alike_on_both_sides_is_no_variant():
     assert J.kind_of('vīriyaṃ', 'vīriyaṅ') == J.NASAL and J.kind_of('vīriyam pi', 'vīriyampi') == J.JOINING
     assert J.kind_of('sūriyo', 'suriyo') == J.SPELLING
+
+
+@needs_dpd
+@pytest.mark.parametrize('a, b', [
+    ('kathinuddhāro', 'kaṭhinuddhāro'), ('byākāsi', 'vyākāsi'), ('rajanīyā', 'rajaniyā'), ('bhojanīyaṃ', 'bhojaniyaṃ'),
+    ('uddhariyyanti', 'uddharīyanti')])
+def test_one_word_written_in_two_ways_is_a_spelling(a, b):
+    """The DPD gives each form its own words, but they are one."""
+    assert J.kind_of(a, b) == J.kind_of(b, a) == J.SPELLING
+
+
+@needs_dpd
+@pytest.mark.parametrize('a, b', [('tatheva', 'tattheva'), ('vattaṃ', 'vaṭṭaṃ'), ('pāṇaṃ', 'pānaṃ'), ('adu', 'ādu'),
+                                  ('niyyāti', 'nīyāti'), ('tapanti', 'tappanti')])
+def test_another_word_stays_a_variant(a, b):
+    assert J.kind_of(a, b) == J.SUBSTANTIVE

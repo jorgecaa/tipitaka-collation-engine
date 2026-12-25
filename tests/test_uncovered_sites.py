@@ -84,12 +84,14 @@ def test_the_new_style_is_measured_from_all_the_notes(monkeypatch):
     said = ('w ' * 20).split() + ['nāraṇo', 'dhammā', 'w'] + ('w ' * 20).split()
     spelling, other = (22, 'naaraṇo', 'nāraṇo', None), (23, 'dhammo', 'dhammā', None)
 
-    def run(notes, blocks, kept):
-        return _unit(monkeypatch, notes, blocks, base, said, kept)
+    def run(notes, blocks, kept, titles=()):
+        return _unit(monkeypatch, notes, blocks, base, said, kept, titles)
 
     # a spelling next to a word that is only a title: told in the full XML, not owed in the new style
     assert run([spelling], [(20, 22, 20, 21)], None) == (1, [])
-    assert run([spelling], [(20, 22, 20, 21)], {}) == (0, [])
+    assert run([spelling], [(20, 22, 20, 21)], {}, (20,)) == (0, [])
+    # next to a word that is no title and is missing: a loss beside the spelling
+    assert run([spelling], [(20, 22, 20, 21)], {})[0] == 0 and run([spelling], [(20, 22, 20, 21)], {})[1]
     # another word: told if shown, lost if set aside in both
     assert run([other], [(22, 23, 21, 22)], {'X 1|0': {'Se'}}) == (1, [])
     assert run([other], [(22, 23, 21, 22)], {}) == (0, ['apartada por el filtro'])
@@ -101,3 +103,17 @@ def test_the_new_style_is_measured_from_all_the_notes(monkeypatch):
     for kept in (None, {}):
         assert run([title], [(22, 23, 21, 22)], kept) == (0, [])
         assert run([spelling], [(23, 24, 22, 22)], kept) == (0, ['nota vecina'])
+
+
+@needs_dpd
+def test_a_word_missing_beside_a_spelling_is_counted():
+    base = 'evaṃ naaraṇo dhammo hoti'.split()
+    note = [(1, 2, 'naaraṇo', 'nāraṇo')]
+    plain = [False] * 4
+    assert not M.more_than(note, base, 'evaṃ nāraṇo dhammo hoti'.split(), (1, 2, 1, 2), plain)
+    assert M.more_than(note, base, 'evaṃ nāraṇo hoti'.split(), (1, 3, 1, 2), plain)                # dhammo is missing
+    assert M.more_than(note, base, 'evaṃ nāraṇo ca dhammo hoti'.split(), (1, 2, 1, 3), plain)      # ca is added
+    assert not M.more_than(note, base, 'evaṃ nāraṇo hoti'.split(), (1, 3, 1, 2), [False, False, True, False])
+    # another spelling, or a sandhi, that no note says is not owed either
+    base = 'evaṃ naaraṇo gahīto ñāyamārādhessati hoti'.split()
+    assert not M.more_than(note, base, 'evaṃ nāraṇo gahito ñāyaṃ ārādhessati hoti'.split(), (1, 4, 1, 5), [False] * 5)

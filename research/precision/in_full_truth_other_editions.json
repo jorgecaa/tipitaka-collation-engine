@@ -1,0 +1,257 @@
+{
+ "books": {
+  "Se": 548,
+  "Ke": 548,
+  "Ee": 548
+ },
+ "sets": {
+  "fresh": "80 units, seeds 21-26",
+  "judging": "34 units, seeds 31-32"
+ },
+ "Ee": {
+  "said partial": {
+   "said, true": [
+    299,
+    308
+   ],
+   "borne out, true": [
+    244,
+    245
+   ],
+   "false, borne out": [
+    [
+     "DN 8",
+     32,
+     "the passage begins otherwise"
+    ]
+   ]
+  },
+  "said true": {
+   "said, true": [
+    594,
+    620
+   ],
+   "borne out, true": [
+    436,
+    444
+   ],
+   "false, borne out": [
+    [
+     "DN 3",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Vin VI.79",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "MN 112",
+     23,
+     "the passage begins otherwise"
+    ],
+    [
+     "Vin IV.138",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Vin II.46",
+     23,
+     "whole and part confused"
+    ],
+    [
+     "Vin IV.58",
+     25,
+     "the passage begins otherwise"
+    ],
+    [
+     "SN 35.30",
+     22,
+     "whole and part confused"
+    ],
+    [
+     "SN 12.10",
+     22,
+     "the passage begins otherwise"
+    ]
+   ]
+  }
+ },
+ "Ke": {
+  "said partial": {
+   "said, true": [
+    285,
+    288
+   ],
+   "borne out, true": [
+    228,
+    228
+   ],
+   "false, borne out": []
+  },
+  "said true": {
+   "said, true": [
+    566,
+    593
+   ],
+   "borne out, true": [
+    448,
+    461
+   ],
+   "false, borne out": [
+    [
+     "MN 151",
+     32,
+     "whole and part confused"
+    ],
+    [
+     "DN 3",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Vin VI.79",
+     25,
+     "the passage begins otherwise"
+    ],
+    [
+     "Vin VI.79",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Vin VI.79",
+     26,
+     "whole and part confused"
+    ],
+    [
+     "Vin VI.79",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "AN 4.193",
+     24,
+     "the passage begins otherwise"
+    ],
+    [
+     "Vin IV.138",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Mil 6.1.4",
+     22,
+     "the passage begins otherwise"
+    ],
+    [
+     "Mil 6.1.4",
+     25,
+     "whole and part confused"
+    ],
+    [
+     "Vin III.59",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Kv I.42",
+     22,
+     "the passage begins otherwise"
+    ],
+    [
+     "Ps 2.1",
+     21,
+     "the passage begins otherwise"
+    ]
+   ]
+  }
+ },
+ "Se": {
+  "said partial": {
+   "said, true": [
+    300,
+    306
+   ],
+   "borne out, true": [
+    245,
+    246
+   ],
+   "false, borne out": [
+    [
+     "Mil 6.1.4",
+     26,
+     "the passage begins otherwise"
+    ]
+   ]
+  },
+  "said true": {
+   "said, true": [
+    566,
+    594
+   ],
+   "borne out, true": [
+    441,
+    449
+   ],
+   "false, borne out": [
+    [
+     "Vin VI.79",
+     23,
+     "the passage begins otherwise"
+    ],
+    [
+     "Vin VI.79",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Tha-ap 3",
+     24,
+     "the passage begins otherwise"
+    ],
+    [
+     "AN 3.59",
+     22,
+     "the passage begins otherwise"
+    ],
+    [
+     "AN 8.49",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Mil 6.1.4",
+     25,
+     "whole and part confused"
+    ],
+    [
+     "Vin III.59",
+     26,
+     "the passage begins otherwise"
+    ],
+    [
+     "Ps 2.1",
+     21,
+     "the passage begins otherwise"
+    ]
+   ]
+  }
+ },
+ "notes moved three words that pass (real units)": {
+  "Se": [
+   0,
+   182
+  ],
+  "Ke": [
+   0,
+   182
+  ],
+  "Ee": [
+   0,
+   92
+  ]
+ }
+}
