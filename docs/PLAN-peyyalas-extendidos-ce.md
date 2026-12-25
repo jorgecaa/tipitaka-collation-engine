@@ -2,7 +2,7 @@
 
 Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; fase 1 hecha, con la muestra respondida
 por Claude a petición de Jorge. Fase 2 hecha: el cotejo lee Cᵉ de su XML y da las mismas notas. Fases 3 y 4
-escritas, sin compilar y con las comprobaciones pendientes. Rama: `ce`, creada desde
+hechas y medidas; el arreglo de la grafía (fase 4) espera la batería única de la fase 5. Rama: `ce`, creada desde
 `main` (`fa279f54`).
 Este archivo basta para ejecutar el trabajo con el contexto vacío. Sustituye al borrador del encargo
 (`/home/jorge/Escritorio/ce.md`); si difieren, vale este.
@@ -319,7 +319,7 @@ con las marcas puestas y `CE_PEYYALA` apagado.
 - las demás ediciones no cambian, salvo por el reparto de una nota común;
 - las unidades sin pasajes marcados junto a una marca dan las mismas notas.
 
-**Estado (2026-12-25): escrita; faltan las comprobaciones, que Jorge pidió dejar para el final de todo.**
+**Estado (2026-12-25): hecha.**
 
 - **Regla** (`CE_PEYYALA`): si el texto sobrante de Cᵉ está en una marca de la VRI y empieza por un pasaje marcado
   entero (a dos palabras como mucho), y detrás las dos ediciones siguen igual, se dice `in full` aunque las palabras de
@@ -331,20 +331,26 @@ con las marcas puestas y `CE_PEYYALA` apagado.
   frecuentes de la misma fórmula.
 - **Huellas:** `ce-peyyala.json` entra en `entries_fingerprint` y en «tablas del cotejo».
 
-Medido con la **primera versión**, la del fallo de Dhātuk I.6: apagada, los `claims` y `fragments` de `units` y
-`declared` son iguales byte a byte a los de la fase 0; encendida, se dicen 10 pasajes más; en 1.194 unidades al azar
-cambian 16, leídas una a una. Los archivos `peyyala_ce_ext_after*` son de esa versión: hay que rehacerlos.
+**Comprobada (2026-12-25), con la última versión y compilada**, antes del arreglo de la grafía (fase 4):
 
-**Pendiente, con una sola compilación al final:**
+- Con `CE_PEYYALA` y `SAME_AT_EDGES` apagados, los `claims` y `fragments` de `units` y `declared` son iguales byte a byte
+  a los de la fase 0.
+- Encendida, se dicen 10 pasajes más de Cᵉ (9 en `units`, 1 en `declared`) y no se pierde ninguna lectura. En Eᵉ solo se
+  reparten de otro modo dos silencios (DN 12, MN 96), por la nota común.
+- Apadāna, 603 unidades: solo cambia Tha-ap 111, para bien. Muestra nueva al azar, 374 unidades: 4 notas nuevas (Vin II.51,
+  SN 22.79, SN 23.35, SN 35.42), leídas y correctas.
+- Batería completa: 1.408 pruebas pasan, 6 se saltan y 1 falla como está previsto.
 
-1. Compilar, y `not_compiled()` vacío. Hoy faltan `collate` y `ce_peyyala`: hasta entonces se usa su versión en Python.
-2. `tests/test_ce_extended.py`, `test_ce_peyyala.py` y `test_ce_xml.py`.
-3. `measure_peyyala_ce`: `--off CE_PEYYALA` contra `ext_before`, y `ext_after`, en `units` y `declared`.
-4. Motivo de cada pasaje de ocho palabras o más que siga sin decirse.
-5. Batería completa.
-6. Apadāna y una segunda muestra al azar, con la regla encendida y apagada.
-7. Fase 4: `tests/test_same_edges.py`, y las 176 unidades y la muestra al azar con `SAME_AT_EDGES` encendido y apagado. Para
-   comparar la fase 3 con la fase 0 hay que apagar `SAME_AT_EDGES`, que cambia notas por su cuenta.
+**Los pasajes de ocho palabras o más que siguen sin decirse** bajan de 45 a 37 en `units` y siguen en 20 en `declared`. Motivo
+de los 57:
+
+| Motivo | Pasajes | Ejemplo |
+|---|---|---|
+| No contienen ningún pasaje marcado entero | 29 | DN 11, las respuestas de los dioses |
+| No caen justo en la abreviación de la VRI, sino de una a cinco palabras más allá | 20 | SN 22.81 |
+| El pasaje marcado empieza más de dos palabras después del comienzo | 8 | DN 3, «so evaṃ pajānāti ayaṃ kho me kāyo…» |
+
+Ninguno pide cambiar la regla.
 
 ### Fase 4. La nasal final de la PTS en los bordes de nota
 
@@ -361,11 +367,11 @@ aparte.
 
 **Hecho cuando:** Tha-ap 358 sale bien, y se sabe cuántos de los 261 cambian y por qué no los demás.
 
-**Estado (2026-12-25): escrita; faltan las pruebas.** El fallo no estaba en `lemma_trim` ni en `unknown.py`, sino antes:
+**Estado (2026-12-25): hecha y medida; falta la batería de la fase 5.** El fallo no estaba en `lemma_trim` ni en `unknown.py`, sino antes:
 en la tabla del cotejo, las dos palabras quedaban en una sola celda. `collate.SAME_AT_EDGES` (`_free_same_edges`) separa
 la palabra del borde que es la misma según `same_reading`. Sin límite a la PTS: la lista ya dice qué vale en cada edición.
 
-Medido en Python, sin compilar, en las 176 unidades de esos casos:
+En las 176 unidades de esos casos:
 
 - Son 261 lecturas con 275 bordes (no 261 bordes en 247 lecturas). **Se arreglan 247 y quedan 14:** 11 acaban en
   `-ñ` y 1 en `-ṇ`, que la lista de equivalencias no recoge; una es `ayam pi`, con una sola palabra de la base; y otra,
@@ -375,12 +381,26 @@ Medido en Python, sin compilar, en las 176 unidades de esos casos:
   decirse, en falso, que Eᵉ abrevia «avinipātadhammaṃ niyataṃ».
 - Las palabras de más siguen con la de delante: «iman ti» para `imaṃ` (Ja 543).
 
-**No medido:** las unidades sin ninguno de los 261 casos, donde la regla también actúa; ni cuántas de esas lecturas pasan
-a ser fiables. Tras las últimas dos correcciones de la regla solo se repitieron las unidades afectadas, no las 176.
+**Fuera de esos casos**, en 374 unidades al azar cambian 48, leídas todas. Un solo fallo, el de la grafía:
+
+**La grafía de la edición en las notas conjuntas** (`SAME_OWN_SPELLING`). Si una nota conjunta incluía una palabra que
+`same_reading` da por igual, se citaba con la grafía de la VRI: SN 12.32, la PTS imprime `sāriputtam` y la nota decía
+`sāriputtaṃ`; Kv I.5, Cᵉ `kāmasaññojanātigā`, citado `kāmasaṃyojanātigā`. Ya ocurría antes; separar los bordes lo hacía más
+frecuente. Ahora se cita como la imprime la edición.
+
+- En 527 unidades (las 176 y 351 al azar) cambian 45 notas, sin perder ni mover ningún lema.
+- Notas con alguna palabra de la VRI que la edición no tiene con esa forma: 485 de 75.271 antes de la fase 4, 404 de 75.282
+  ahora. De sus 459 palabras, 333 solo se dividen de otro modo (`kassacī ti`); las otras 126 no se han clasificado una a una:
+  entre ellas hay títulos que la edición no trae, ya señalados aparte (`Variant.filled`), y palabras unidas con otra nasal.
+
+`peyyala_ce_ext_after*` está rehecho con este código: los pasajes dichos y no dichos son los mismos que con la fase 3 sola.
+
+**No medido:** cuántas de las 247 lecturas pasan a ser fiables. Se verá al regenerar.
 
 ### Fase 5. Comprobación final y regeneración
 
-1. Compilar tras la última edición y pasar la batería completa.
+1. Compilar tras la última edición y pasar la batería completa, **una sola vez y cuando ya no quede ningún cambio de
+   código** (Jorge, 2026-12-25). Incluye las pruebas del arreglo de la grafía, `tests/test_same_edges.py`.
 2. `measure_peyyala_ce --list reserved`, antes y después: es la muestra que no se ha mirado.
 3. Un subagente nuevo revisa los cambios y comprueba una muestra de marcas contra los archivos de Cᵉ:
    ubicación, límites y texto. No juzga el pali.

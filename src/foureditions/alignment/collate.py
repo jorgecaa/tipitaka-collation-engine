@@ -6119,6 +6119,11 @@ def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
             continue
         if v:
             if t not in en_llave and same_reading(str(v), str(base), t):
+                own, words = str(v).split(), base.split()
+                if len(own) == n:
+                    for k in range(n):
+                        if own[k] != words[k]:
+                            _SAME_TEXT[(position - n + 1 + k, t)] = own[k]
                 continue                        # the base by Jorge's list (`agree`)
             code = OTHER
         elif t in abbreviate:
@@ -6143,6 +6148,9 @@ def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
 #: (row's last base position, siglum) → (base words of the row, the witness's text there), for the
 #: rows where a witness has text of its own (`OTHER`); cleared with each unit (`Variant.other`)
 _OTHER_TEXT: dict = {}
+#: (base position, siglum) → the word as the witness writes it, where by Jorge's list it is the
+#: base's (`same_reading`) but not letter by letter; cleared with each unit (`_own_spelling`)
+_SAME_TEXT: dict = {}
 
 
 def _other_text(t: str, positions: range) -> str:
@@ -6336,6 +6344,10 @@ FILL_TOLD = True
 #: a note, was cited with «sāyanhasamayaṃ» in the joined one, as a reliable reading. `False`: the
 #: base's word, as before.
 FILL_OWN_SPELLING = True
+#: **…also where the list says it is the same word** (2026-12-25): the PTS prints «sāriputtam», and in
+#: a joined note it was cited with the base's «sāriputtaṃ» (SN 12.32); Cᵉ «kāmasaññojanātigā», with
+#: «kāmasaṃyojanātigā» (Kv I.5). `False`: the base's word, as before.
+SAME_OWN_SPELLING = True
 
 
 def _own_spelling(t: str, first: int, last: int, base_words: list) -> list:
@@ -6346,6 +6358,9 @@ def _own_spelling(t: str, first: int, last: int, base_words: list) -> list:
     for p in range(first, last + 1):
         n, text = _OTHER_TEXT.get((p, t)) or (0, '')
         word = base_words[p - 1]
+        if not n and SAME_OWN_SPELLING and (p, t) in _SAME_TEXT:
+            out.append(_SAME_TEXT[(p, t)])
+            continue
         out.append(text if n == 1 and len(text.split()) == 1 and _spelling(text) == _spelling(word)
                    else word)
     return out
@@ -6818,6 +6833,7 @@ def variantes(txt: dict, report: dict = None,
     limits, parts = {}, {}
     if not aparte:                  # the Mahāsaṅgīti's pass adds to the unit's, does not clear it
         _OTHER_TEXT.clear()
+        _SAME_TEXT.clear()
     if FUSION_KEEPS_CELLS:
         _CF_CELL_TEXT.clear()
     global _CE_UNIT

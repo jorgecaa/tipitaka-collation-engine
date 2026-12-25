@@ -45,3 +45,16 @@ def test_tha_ap_358(siglum):
     txt = co.texts(units, co.locate(units, 'Tha-ap 358'), report, sheets=sheets)
     said = [(v.base, v.readings[siglum]) for v in co.variantes(txt, report, sheets) if siglum in v.readings]
     assert ('adāsahaṃ', 'adāpayiṃ') in said and not any('vippasannaman' in b for b, _ in said)
+
+
+@pytest.mark.parametrize('unit,siglum,printed,of_the_base', [
+    ('SN 12.32', 'Ee', 'sāriputtam', 'sāriputtaṃ'),
+    ('Kv I.5', 'Ce', 'kāmasaññojanātigā', 'kāmasaṃyojanātigā'),
+])
+def test_la_nota_conjunta_cita_la_grafia_de_la_edicion(unit, siglum, printed, of_the_base):
+    """`SAME_OWN_SPELLING`: a word that is the base's by Jorge's list is cited as the edition prints it."""
+    units, report, sheets = co._units(), {}, {}
+    txt = co.texts(units, co.locate(units, unit), report, sheets=sheets)
+    said = [v.readings[siglum].split() for v in co.variantes(txt, report, sheets, agree={}, quiet={}, collated=[])
+            if v.readings.get(siglum) and of_the_base in v.base.split()]
+    assert any(printed in words for words in said) and not any(of_the_base in words for words in said)

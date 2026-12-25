@@ -905,6 +905,7 @@ def variantes(unit: str, report: dict = None, editions: tuple = EDITIONS) -> lis
     base = [x for s in pw.sections(unit) for x in prepare(pw.text_of(s, 'vri').split(), 'vri').text]
     parts, agree, quiet, levels = {}, {}, {}, {}
     co._OTHER_TEXT.clear()
+    co._SAME_TEXT.clear()
     collated = []
     for e in editions:
         if all('ausente' in s[e] for s in pw.sections(unit)):

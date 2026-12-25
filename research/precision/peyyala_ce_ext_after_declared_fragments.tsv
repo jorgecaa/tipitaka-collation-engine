@@ -1,0 +1,586 @@
+unit	edition	mark	distance	outcome	words	text
+AN 9.82	Ce	12	0	said	117	avigatachando avigatapemo avigatapipāso avigatapariḷāho avigatataṇho yo so bhikkhave bhikkhu kāmesu avītarāgo hoti
+AN 9.82	Ce	49	0	said	8	chandaṃ janeti vāyamati viriyaṃ ārabhati cittaṃ paggaṇhāti padahati
+AN 9.82	Ce	53	0	said	8	chandaṃ janeti vāyamati viriyaṃ ārabhati cittaṃ paggaṇhāti padahati
+DN 4	Ce	2561	0	said	2	upasampajja viharati
+DN 4	Ce	2563	0	said	2	upasampajja viharati
+Nidd I 5	Se	784	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Nidd I 5	Se	1577	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Nidd I 5	Ke	784	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Nidd I 5	Ke	1577	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Nidd I 5	Ee	784	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Nidd I 5	Ee	1577	0	said	4	manussaloke devaloke khandhaloke dhātuloke
+Nidd I 5	Ce	1577	2	not said	1	kenīdha
+Peṭ 17.8	Ce	11654	5	not said	1	āvaṭṭoti
+SN 22.81	Se	570	0	said	3	evaṃ passato anantarā
+SN 22.81	Se	617	0	said	1	attato
+SN 22.81	Ke	570	0	said	3	evaṃ passato anantarā
+SN 22.81	Ke	617	0	said	1	attato
+SN 22.81	Ce	482	0	said	3	aniccā saṅkhatā paṭiccasamuppannā
+SN 22.81	Ce	570	0	said	3	evaṃ passato anantarā
+SN 22.81	Ce	617	1	said	1	attani
+SN 22.81	Ce	617	0	said	7	samanupassati api ca kho saññāya attānaṃ samanupassati
+SN 22.81	Ce	675	0	said	2	kiṃsamudayo kiñjātiko
+SN 22.81	Ce	728	5	not said	1	attani
+SN 22.81	Ce	728	4	not said	7	samanupassati na vedanāya attānaṃ samanupassati na saññaṃ
+SN 22.81	Ce	728	3	not said	4	samanupassati na saññāvantaṃ attānaṃ
+SN 22.81	Ce	728	1	said	1	attani
+SN 22.81	Ce	728	0	said	13	samanupassati na saññāya attānaṃ samanupassati na saṅkhāre attato samanupassati na saṅkhāravantaṃ attānaṃ
+SN 22.81	Ce	728	1	said	1	attani
+SN 22.81	Ce	730	0	said	5	samanupassati na saṅkhāresu attānaṃ samanupassati
+SN 22.81	Ce	730	3	not said	12	samanupassati na viññāṇavantaṃ attānaṃ samanupassati na attani viññāṇaṃ samanupassati na viññāṇasmiṃ attānaṃ
+SN 22.81	Ce	762	5	not said	1	so
+SN 22.81	Ce	762	4	not said	15	pana saṅkhāro kinnidāno kiṃsamudayo kiñjātiko kimpabhavo avijjāsamphassajena bhikkhave vedayitena phuṭṭhassa assutavato puthujjanassa
+SN 22.81	Ce	780	3	not said	12	samanupassati na rūpavantaṃ attānaṃ samanupassati na attani rūpaṃ samanupassati na rūpasmiṃ attānaṃ
+SN 22.81	Ce	784	3	not said	12	samanupassati na viññāṇavantaṃ attānaṃ samanupassati na attani viññāṇaṃ samanupassati na viññāṇasmiṃ attānaṃ
+SN 22.81	Ce	849	0	said	13	saṅkhato paṭiccasampanno sāpi taṇhā sāpi vedanā sopi phasso sāpi avijjā aniccā saṅkhatā
+SN 22.81	Ce	867	5	not said	9	rūpaṃ attato samanupassati na rūpavantaṃ attānaṃ samanupassati na attani
+SN 22.81	Ce	867	4	not said	7	samanupassati na rūpasmiṃ attānaṃ samanupassati na vedanaṃ
+SN 22.81	Ce	867	3	not said	4	samanupassati na vedanāvantaṃ attānaṃ
+SN 22.81	Ce	867	1	said	1	attani
+SN 22.81	Ce	867	0	said	13	samanupassati na vedanāya attānaṃ samanupassati na saññaṃ attato samanupassati na saññāvantaṃ attānaṃ
+SN 22.81	Ce	867	1	said	1	attani
+SN 22.81	Ce	869	0	said	13	samanupassati na saññāya attānaṃ samanupassati na saṅkhāre attato samanupassati na saṅkhāravantaṃ attānaṃ
+SN 22.81	Ce	869	1	said	1	attani
+SN 22.81	Ce	871	0	said	5	samanupassati na saṅkhāresu attānaṃ samanupassati
+SN 22.81	Ce	875	0	not said	8	na viññāṇavantaṃ attānaṃ samanupassati na attani viññāṇaṃ samanupassati
+SN 23.46	Ee	38	5	not said	2	tatra te
+SN 23.46	Ee	38	3	not said	2	tatra te
+SN 24.19	Ee	109	3	not said	90	na vātā vāyanti na najjo sandanti na gabbhiniyo vijāyanti na candimasūriyā udenti
+SN 24.19	Ce	34	0	not said	8	bhagavato sutvā bhikkhū dhāressantīti tena hi bhikkhave suṇātha
+SN 24.19	Ce	79	0	said	10	yaṃ panāniccaṃ taṃ dukkhaṃ vā taṃ sukhaṃ vāti dukkhaṃ bhante
+SN 24.44	Ce	60	2	not said	23	viparināmadhammaṃ api nu taṃ anupādāya evaṃ diṭṭhi uppajjeyya adukkhamasukhī attā hoti arogo
+SN 24.44	Ce	96	1	not said	3	no hetaṃ bhante
+SN 24.45	Ee	48	0	not said	1	esikaṭṭhāyiṭṭhitā
+SN 24.45	Ce	48	0	not said	1	esikaṭṭhāyiṭṭhitāti
+SN 24.45	Ms	161	2	not said	1	etaṃmamādisutta
+SN 24.71	Ce	218	0	not said	1	bhikkhave
+SN 24.71	Ms	218	4	not said	1	etaṃmamādisutta
+SN 29.21-50	Ce	24	0	said	5	sahabyataṃ upapajjatīti idha bhikkhu ekacco
+SN 29.21-50	Ce	26	0	not said	5	sahabyataṃ upapajjatīti annadāyaka opapātika suttaṃ
+SN 29.21-50	Ce	64	0	not said	4	upapajjatīti pānadāyaka opapātika suttaṃ
+SN 29.21-50	Ce	66	0	not said	47	upapajjatīti vatthadāyaka opapātika suttaṃ vatthaṃ deti upapajjatīti yānadāyaka opapātika suttaṃ yānaṃ deti
+SN 33.6-10	Se	44	0	not said	1	sāvatthī
+SN 33.6-10	Se	45	0	not said	4	kho vaccha adassanā sāvatthī
+SN 33.6-10	Se	46	0	not said	4	kho vaccha adassanā sāvatthī
+SN 33.6-10	Se	50	0	not said	1	sāvatthī
+SN 33.6-10	Ke	44	0	not said	1	sāvatthī
+SN 33.6-10	Ke	45	0	not said	4	kho vaccha adassanā sāvatthī
+SN 33.6-10	Ke	46	0	not said	4	kho vaccha adassanā sāvatthī
+SN 33.6-10	Ke	50	0	not said	1	sāvatthī
+SN 33.6-10	Ee	28	2	not said	1	na
+SN 33.6-10	Ee	28	3	not said	206	hoti tathāgato param maranā ti vāti rūpe kho vaccha adassanā so yeva
+SN 33.6-10	Ee	45	0	said	4	kho vaccha apaccakkhakammā sāvatthi
+SN 33.6-10	Ee	46	0	said	4	kho vaccha apaccakkhakammā sāvatthi
+SN 33.6-10	Ce	28	2	not said	340	na na hoti tathāgato paraṃ maraṇāti vāti viññāṇe kho vaccha aññāṇā viññāṇasamudaye
+SN 33.6-10	Ce	28	3	not said	16	hoti tathāgato paraṃ maraṇāti vāti saṅkhāra ananubodha suttaṃ sāvatthiyaṃ saṅkhāresu kho vaccha
+SN 33.6-10	Ce	41	4	not said	108	viññāṇa ananubodha suttaṃ sāvatthiyaṃ viññāṇe kho vaccha ananubodhā rūpa appaṭivedha suttaṃ sāvatthiyaṃ
+SN 33.6-10	Ce	45	0	not said	7	kho vaccha apaccakkhakammā saññā apaccakkhakamma suttaṃ sāvatthiyaṃ
+SN 33.6-10	Ce	46	0	not said	7	kho vaccha apaccakkhakammā saṅkhāra apaccakkhakamma suttaṃ sāvatthiyaṃ
+SN 35.119	Se	58	4	not said	1	ca
+SN 35.119	Ce	112	1	not said	1	ca
+SN 35.124	Ce	90	2	not said	4	sotaviññeyyā saddā ghānaviññeyyā gandhā
+SN 35.124	Ce	90	0	not said	2	kāyaviññeyyā phoṭṭhabbā
+SN 35.124	Ce	174	2	not said	4	sotaviññeyyā saddā ghānaviññeyyā gandhā
+SN 35.124	Ce	174	0	not said	2	kāyaviññeyyā phoṭṭhabbā
+SN 35.241	Ce	377	0	said	30	appamatto ātāpī pahitatto viharanto na cirasseva yassatthāya kulaputtā sammadeva agārasmā anagāriyaṃ pabbajanti
+SN 35.242	Ee	34	0	said	1	vitthāretabbaṃ
+SN 35.242	Ee	46	0	said	1	vitthāretabbo
+SN 35.243	Se	635	0	not said	6	ayaṃ vuccatāvuso bhikkhu anavassuto jivhāviññeyyesu rasesu
+SN 35.243	Ee	365	0	said	1	gha
+SN 35.243	Ce	329	0	said	6	sotena saddaṃ sutvā ghānena gandhaṃ ghāyitvā
+SN 35.243	Ce	332	0	not said	3	kāyena phoṭṭhabbaṃ phusitvā
+SN 35.243	Ce	365	0	said	6	avassuto sotaviññeyyesu saddesu avassuto ghānaviññeyyesu gandhesu
+SN 35.243	Ce	368	0	said	3	avassuto kāyaviññeyyesu phoṭṭhabbesu
+SN 35.243	Ce	481	0	said	6	sotato cepi naṃ ghānato cepi naṃ
+SN 35.243	Ce	599	0	said	6	sotena saddaṃ sutvā ghānena gandhaṃ ghāyitvā
+SN 35.243	Ce	602	0	not said	3	kāyena phoṭṭhabbaṃ phusitvā
+SN 35.243	Ce	635	0	not said	3	anavassuto jivhāviññeyyesu rasesu
+SN 35.243	Ce	653	0	said	6	sotato cepi naṃ ghānato cepi naṃ
+SN 35.243	Ce	698	0	not said	1	disāya
+SN 35.243	Ce	701	0	said	1	disāya
+SN 36.17	Ce	104	0	not said	8	saññāvedayitanirodhaṃ samāpannassa saññā ca vedanā ca niruddhā honti
+SN 36.17	Ce	129	0	not said	8	saññāvedayitanirodhaṃ samāpannassa saññā ca vedanā ca vūpasantā honti
+SN 36.18	Se	8	0	said	1	upasaṅkamitvā
+SN 36.18	Se	38	5	not said	1	vedanāya
+SN 36.18	Ke	8	0	said	1	upasaṅkamitvā
+SN 36.18	Ke	38	5	not said	1	vedanāya
+SN 36.18	Ee	53	0	said	1	vedanāsamudayo
+SN 40.10	Se	476	0	not said	1	bhagavā
+SN 40.10	Se	863	0	not said	1	upasaṅkamitvā
+SN 40.10	Se	1156	0	not said	1	dibbena
+SN 40.10	Se	1508	0	not said	2	anuttaraṃ puññakkhettaṃ
+SN 40.10	Se	1525	0	said	10	te aññe deve dasahi ṭhānehi adhiggaṇhanti dibbena āyunā dibbehi phoṭṭhabbehi
+SN 40.10	Ke	476	0	not said	1	bhagavā
+SN 40.10	Ke	863	0	not said	1	upasaṅkamitvā
+SN 40.10	Ke	1508	0	not said	2	anuttaraṃ puññakkhettaṃ
+SN 40.10	Ke	1525	0	said	10	te aññe deve dasahi ṭhānehi adhiggaṇhanti dibbena āyunā dibbehi phoṭṭhabbehi
+SN 40.10	Ee	1508	0	not said	2	anuttaram puññakkhettaṃ
+SN 40.10	Ee	1525	0	not said	10	te aññe deve dasahi ṭhānehi adhigaṇhanti dibbena āyunā dibbehi poṭṭhabbehi
+SN 40.10	Ce	146	2	not said	7	moggallāna saṅghaṃ saraṇagamanaṃ hoti saṅghaṃ saraṇagamanahetu kho
+SN 40.10	Ce	476	0	not said	1	bhagavā
+SN 40.10	Ce	1414	0	said	16	dibbena vaṇṇena dibbena sukhena dibbena yasena dibbena ādhipateyyena dibbehi rūpehi dibbehi saddehi
+SN 40.10	Ce	1525	0	said	10	te aññe deve dasahi ṭhānehi adhigaṇhanti dibbena āyunā dibbehi phoṭṭhabbehi
+SN 40.10	Ce	1559	0	not said	16	dibbena vaṇṇena dibbena sukhena dibbena yasena dibbena ādhipateyyena dibbehi rūpehi dibbehi saddehi
+SN 40.10	Ce	1559	2	not said	2	aṭṭhama sakkasuttaṃ
+SN 40.11	Ee	5	0	not said	1	suyāmo
+SN 40.11	Ee	9	0	said	1	santusito
+SN 40.11	Ee	13	0	said	1	sunimmito
+SN 40.11	Ee	17	0	said	2	vasavatti v
+SN 40.11	Ce	9	0	not said	2	phoṭṭhabbehīti santusitasuttāni
+SN 40.11	Ce	13	0	not said	2	phoṭṭhabbehīti sunimmitasuttāni
+SN 40.11	Ce	17	0	not said	2	phoṭṭhabbehīti vasavattisuttāni
+SN 40.11	Ce	21	0	not said	1	phoṭṭhabbehīti
+SN 43.12	Se	215	0	said	1	viharati
+SN 43.12	Se	541	0	said	4	vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ
+SN 43.12	Ke	105	0	not said	7	ayaṃ vo bhikkhave desitaṃ vo mayā asaṅkhataṃ
+SN 43.12	Ke	215	0	said	1	viharati
+SN 43.12	Ke	541	0	said	4	vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ
+SN 43.12	Ee	105	4	not said	1	chasamādhi
+SN 43.12	Ee	131	0	not said	1	v
+SN 43.12	Ee	172	0	not said	2	cattāro satipaṭṭhānā
+SN 43.12	Ee	192	0	not said	1	x
+SN 43.12	Ee	233	0	said	2	cattāro sammappadhānā
+SN 43.12	Ee	332	0	said	2	cattāro iddhipādā
+SN 43.12	Ee	388	0	not said	1	pañcindriyāni
+SN 43.12	Ee	441	0	said	1	vivekanissitaṃ
+SN 43.12	Ee	462	0	not said	1	pañcabalāni
+SN 43.12	Ee	485	0	not said	1	vivekanissitaṃ
+SN 43.12	Ee	498	0	said	1	vivekanissitaṃ
+SN 43.12	Ee	511	0	said	1	vivekanissitaṃ
+SN 43.12	Ee	532	0	not said	1	sattasambojjhaṅgā
+SN 43.12	Ee	541	0	said	1	vivekanissitaṃ
+SN 43.12	Ee	572	0	not said	1	aṭṭhaṅgikamaggo
+SN 43.12	Ce	105	4	not said	1	savitakkasavicārasuttaṃ
+SN 43.12	Ce	120	0	not said	2	anusāsanīti avitakkaavicāramattasuttaṃ
+SN 43.12	Ce	131	0	not said	2	anusāsanīti avitakkaavicārasuttaṃ
+SN 43.12	Ce	142	0	not said	2	anusāsanīti suññatasamādhisuttaṃ
+SN 43.12	Ce	152	0	not said	2	anusāsanīti animittasamādhisuttaṃ
+SN 43.12	Ce	162	0	not said	2	anusāsanīti appaṇihitasamādhisuttaṃ
+SN 43.12	Ce	172	0	not said	2	anusāsanīti kāyānupassanāsuttaṃ
+SN 43.12	Ce	192	0	not said	2	anusāsanīti vedanānupassanāsuttaṃ
+SN 43.12	Ce	202	0	said	6	ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ
+SN 43.12	Ce	206	0	not said	2	anusāsanīti cittānupassanāsuttaṃ
+SN 43.12	Ce	215	0	said	7	viharati ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ
+SN 43.12	Ce	219	0	not said	2	anusāsanīti dhammānupassanāsuttaṃ
+SN 43.12	Ce	229	0	said	6	ātāpī sampajāno satimā vineyya loke abhijjhādomanassaṃ
+SN 43.12	Ce	233	0	not said	2	anusāsanīti paṭhamasammappadhānasuttaṃ
+SN 43.12	Ce	257	0	not said	2	anusāsanīti dutiyasammappadhānasuttaṃ
+SN 43.12	Ce	281	0	not said	2	anusāsanīti tatiyasammappadhānasuttaṃ
+SN 43.12	Ce	304	0	not said	2	anusāsanīti catutthasammappadhānasuttaṃ
+SN 43.12	Ce	332	0	not said	2	anusāsanīti chandiddhipādasuttaṃ
+SN 43.12	Ce	346	0	not said	2	anusāsanīti viriyiddhipādasuttaṃ
+SN 43.12	Ce	360	0	not said	2	anusāsanīti cittiddhipādasuttaṃ
+SN 43.12	Ce	374	0	not said	2	anusāsanīti vīmaṃsiddhipādasuttaṃ
+SN 43.12	Ce	388	0	not said	2	anusāsanīti saddhindriyasuttaṃ
+SN 43.12	Ce	405	0	not said	2	anusāsanīti viriyindriyasuttaṃ
+SN 43.12	Ce	419	0	not said	2	anusāsanīti satindriyasuttaṃ
+SN 43.12	Ce	428	0	said	1	vivekanissitaṃ
+SN 43.12	Ce	432	0	not said	2	anusāsanīti samādhindriyasuttaṃ
+SN 43.12	Ce	441	0	said	1	vivekanissitaṃ
+SN 43.12	Ce	445	0	not said	2	anusāsanīti paññindriyasuttaṃ
+SN 43.12	Ce	462	0	not said	2	anusāsanīti saddhābalasuttaṃ
+SN 43.12	Ce	476	0	not said	2	anusāsanīti viriyabalasuttaṃ
+SN 43.12	Ce	485	0	not said	1	vivekanissitaṃ
+SN 43.12	Ce	489	0	not said	2	anusāsanīti satibalasuttaṃ
+SN 43.12	Ce	498	0	said	1	vivekanissitaṃ
+SN 43.12	Ce	502	0	not said	2	anusāsanīti samādhibalasuttaṃ
+SN 43.12	Ce	511	0	said	1	vivekanissitaṃ
+SN 43.12	Ce	515	0	not said	2	anusāsanīti paññābalasuttaṃ
+SN 43.12	Ce	532	0	not said	2	anusāsanīti satisambojjhaṅgasuttaṃ
+SN 43.12	Ce	541	0	said	1	vivekanissitaṃ
+SN 43.12	Ce	545	0	not said	3	anusāsanīti dhammavicaya sambojjhaṅgasuttaṃ
+SN 43.12	Ce	556	0	not said	15	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmimaggo anusāsanīti pītisambojjhaṅgasuttaṃ katamo ca bhikkhave asaṅkhatagāmī maggo
+SN 43.12	Ce	558	0	said	15	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmimaggo anusāsanīti passaddhisambojjhaṅgasuttaṃ katamo ca bhikkhave asaṅkhatagāmī maggo
+SN 43.12	Ce	560	0	said	15	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmimaggo anusāsanīti samādhisambojjhaṅgasuttaṃ katamo ca bhikkhave asaṅkhatagāmī maggo
+SN 43.12	Ce	589	0	not said	2	anusāsanīti sammāsaṅkappasuttaṃ
+SN 43.12	Ce	598	0	said	16	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmī maggo anusāsanīti sammāvācāsuttaṃ katamo ca bhikkhave asaṅkhatagāmī
+SN 43.12	Ce	600	0	said	16	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmī maggo anusāsanīti sammākammantasuttaṃ katamo ca bhikkhave asaṅkhatagāmī
+SN 43.12	Ce	602	0	said	16	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmī maggo anusāsanīti sammāājīvasuttaṃ katamo ca bhikkhave asaṅkhatagāmī
+SN 43.12	Ce	604	0	said	16	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmī maggo anusāsanīti sammāvāyāmasuttaṃ katamo ca bhikkhave asaṅkhatagāmī
+SN 43.12	Ce	606	0	said	16	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmī maggo anusāsanīti sammāsatisuttaṃ katamo ca bhikkhave asaṅkhatagāmī
+SN 43.12	Ce	608	0	said	8	vivekanissitaṃ ayaṃ vuccati bhikkhave asaṅkhatagāmī maggo anusāsanīti sammāsamādhisuttaṃ
+SN 43.12	Ce	619	0	said	9	yo bhikkhave rāgakkhayo dosakkhayo mohakkhayo idaṃ vuccati bhikkhave asaṅkhataṃ
+SN 43.12	Ms	215	0	said	1	viharati
+SN 43.12	Ms	541	0	said	1	vivekanissitaṃ
+SN 45.11	Ce	52	0	said	24	micchāsaṅkappapaccayāpi vedayitaṃ sammāsaṅkappapaccayāpi vedayitaṃ micchāvācāpaccayāpi vedayitaṃ sammāvācāpaccayāpi vedayitaṃ micchākammantapaccayāpi vedayitaṃ sammākammantapaccayāpi vedayitaṃ
+SN 45.13	Ee	32	5	not said	1	bhikkhave
+SN 45.13	Ce	9	0	said	5	upasaṅkamitvā bhagavantaṃ abhivādetvā ekamantaṃ nisīdi
+SN 45.13	Ce	32	0	said	24	sekhena sammāsaṅkappena samannāgato hoti sekhāya sammāvācāya samannāgato hoti sekhena sammākammantena samannāgato hoti
+SN 45.134-138	Se	12	0	not said	1	sāvatthīnidānaṃ
+SN 45.134-138	Se	23	0	not said	1	sāvatthīnidānaṃ
+SN 45.134-138	Se	34	0	not said	1	sāvatthīnidānaṃ
+SN 45.134-138	Ke	12	0	not said	1	sāvatthīnidānaṃ
+SN 45.134-138	Ke	23	0	not said	1	sāvatthīnidānaṃ
+SN 45.134-138	Ke	34	0	not said	1	sāvatthīnidānaṃ
+SN 45.146-148	Ee	100	1	not said	1	nissitaṃ
+SN 45.160	Se	159	0	said	3	virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ
+SN 45.160	Ke	159	0	said	3	virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ
+SN 45.161	Ee	302	0	said	23	imāsaṃ kho bhikkhave tissannam taṇhānam abhiññāya pariññāya parikkhayāya pahānāya ayam ariyo aṭṭhaṅgiko
+SN 45.165	Ee	24	0	not said	2	ayam ariyo
+SN 45.165	Ce	24	0	not said	2	ayaṃ ariyo
+SN 45.165	Ms	24	0	not said	2	ayaṃ ariyo
+SN 46.77-88	Ee	46	0	said	76	imesaṃ kho bhikkhave bhikkhu pañcannam uddhambhāgiyānaṃ saṃyojanānam abhiññāya pariññāya parikkhayāya pahānāya ime
+SN 46.99-110	Ms	8	0	said	1	vitthāretabbaṃ
+SN 49.23-34	Ce	61	0	said	8	uppannānaṃ akusalaṃ dhammānaṃ pahānāya anuppannānaṃ kusalānaṃ dhammānaṃ uppādāya
+SN 49.45-54	Ce	36	0	said	37	pāpakānaṃ akusalānaṃ dhammānaṃ anuppādāya chandaṃ janeti vāyamati viriyaṃ ārabhati cittaṃ paggaṇhāti padahati
+SN 50.45-54	Ee	44	5	not said	1	vossagganissitaṃ
+SN 50.55-66	Ee	43	4	not said	3	pañca balāni bhāvento
+SN 50.99-108	Ce	37	0	said	6	nibbānaninnaṃ nibbānapoṇaṃ nibbānapabbhāraṃ viriyabalaṃ satibalaṃ samādhibalaṃ
+SN 51.20	Ce	653	0	said	173	kathañca bhikkhave bhikkhu pacchāpuresaññī viharati yathā pure tathā pacchā yathā pacchā tathā
+SN 51.22	Se	257	0	said	4	bahudhāpi hutvā eko hoti
+SN 51.22	Ke	257	0	said	4	bahudhāpi hutvā eko hoti
+SN 51.32	Ee	178	5	not said	1	chābhiññāvitthāretabaṃ
+SN 54.13	Ee	291	0	not said	2	assasissāmīti sikkhati
+SN 54.13	Ce	339	0	said	2	assasissāmīti sikkhati
+SN 54.16	Ee	48	5	not said	49	paripūrentīti ānāpānasatisamādhi kho bhikkhave eko dhammo bhāvito bahulīkato cattāro satipaṭṭhāne paripūreti cattāro
+SN 54.16	Ee	48	0	said	9	bhagavannettikā bhagavaṃpaṭisaraṇā sādhu bhante bhagavantaññeva paṭibhātu etassa bhāsitassa attho
+SN 54.16	Ee	341	0	said	1	pā
+SN 54.16	Ce	48	5	not said	1	kho
+SN 54.16	Ce	229	0	said	2	assasissāmīti sikkhati
+SN 54.16	Ce	341	0	said	2	assasissāmīti sikkhati
+SN 54.20	Se	42	3	not said	7	bahulīkato saññojanānaṃ pahānāya saṃvattatīti ānāpānassatisamādhi bhikkhave bhāvito
+SN 54.20	Se	42	0	not said	7	evaṃ bhāvito kho bhikkhave ānāpānassatisamādhi evaṃ bahulīkato
+SN 54.20	Se	44	0	said	13	ānāpānassatisamādhi bhikkhave bhāvito bahulīkato addhānapariññāya saṃvattatīti evaṃ bhāvito kho bhikkhave ānāpānassatisamādhi evaṃ
+SN 54.20	Se	46	0	not said	4	ānāpānassatisamādhi bhikkhave bhāvito bahulīkato
+SN 54.20	Ee	27	0	said	8	suññāgaragato vā yathā dutiyaṃ veyyākaranaṃ tathā bhikkhūnam kātabbaṃ
+SN 54.20	Ce	42	0	said	3	anusayasuttaṃ ānāpānasatisamādhi bhikkhave
+SN 54.20	Ce	44	0	said	3	addhānasuttaṃ ānāpānasatisamādhi bhikkhave
+SN 54.20	Ce	46	0	said	3	āsavakkhayasuttaṃ ānāpānasatisamādhi bhikkhave
+SN 55.9	Ce	23	0	said	5	tassā kā gati ko abhisamparāyo
+SN 55.9	Ce	28	0	said	5	tassa kā gati ko abhisamparāyo
+Vibh I.4	Se	1013	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Se	1034	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Se	1055	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Se	1076	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Se	1097	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ke	1013	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ke	1034	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ke	1055	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ke	1076	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ke	1097	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ee	1013	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ee	1034	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ee	1055	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ee	1076	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ee	1097	0	said	9	piyarūpaṃ sātarūpaṃ etthesā taṇhā pahīyamānā pahīyati ettha nirujjhamānā nirujjhati
+Vibh I.4	Ee	3467	3	not said	1	siyā
+Vibh I.4	Ms	3467	2	not said	1	oghayoganīvaraṇagocchaka
+Vibh I.5	Se	419	0	said	2	vicayo pavicayo
+Vibh I.5	Ke	419	0	said	2	vicayo pavicayo
+Vibh I.5	Ee	419	0	said	2	vicayo pavicayo
+Vibh I.5	Ce	101	0	said	4	sotaviññāṇaṃ ghānaviññāṇaṃ jivhāviññāṇaṃ kāyaviññāṇaṃ
+Vibh I.5	Ce	419	0	said	2	vicayo pavicayo
+Vibh I.5	Ms	1606	2	not said	1	oghayoganīvaraṇagocchaka
+Vin I.13	Se	225	0	said	8	asuko bhikkhu catutthassa jhānassa lābhī asuko bhikkhu sotāpanno
+Vin I.13	Se	419	0	said	15	kālaṃ viditvā pucchanti kālaṃ viditvā na pucchanti atthasañhitaṃ tathāgatā pucchanti no anatthasañhitaṃ
+Vin I.13	Se	545	0	said	3	pasannānaṃ vā bhiyyobhāvāya
+Vin I.13	Se	2929	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2931	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2933	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2935	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2937	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2939	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2941	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2943	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2945	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2948	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2951	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2954	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2957	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2966	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Se	2996	1	not said	1	arahattaphalañca
+Vin I.13	Se	3030	5	not said	3	dutiyañca jhānaṃ samāpajjiṃ
+Vin I.13	Se	3030	0	said	3	dutiyañca jhānaṃ samāpajjiṃ
+Vin I.13	Se	3035	0	said	3	dutiyañca jhānaṃ samāpajjiṃ
+Vin I.13	Se	3071	3	not said	1	niṭṭhitaṃ
+Vin I.13	Se	4030	4	not said	1	saṅkhittaṃ
+Vin I.13	Se	4044	2	not said	2	jhānaṃ dutiyañca
+Vin I.13	Se	4044	3	not said	19	samāpajjinti vattukāmo mohā me cittaṃ vinīvaraṇanti sampajānamusā bhaṇantassa paṭivijānantassa āpatti pārājikassa na
+Vin I.13	Se	4364	1	not said	13	pubbevassa hoti musā bhaṇissanti bhaṇantassa hoti musā bhaṇāmīti bhaṇitassa hoti musā mayā
+Vin I.13	Se	4761	3	not said	6	paṭhamaṃ jhānaṃ dutiyaṃ jhānaṃ tatiyaṃ jhānaṃ
+Vin I.13	Ke	225	0	said	8	asuko bhikkhu catutthassa jhānassa lābhī asuko bhikkhu sotāpanno
+Vin I.13	Ke	419	0	said	15	kālaṃ viditvā pucchanti kālaṃ viditvā na pucchanti atthasañhitaṃ tathāgatā pucchanti no anatthasañhitaṃ
+Vin I.13	Ke	545	0	said	3	pasannānaṃ vā bhiyyobhāvāya
+Vin I.13	Ke	2929	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2931	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2933	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2935	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2937	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2939	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2941	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2943	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2945	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2948	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2951	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2954	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2957	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2960	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2963	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2966	0	said	2	dutiyañca jhānaṃ
+Vin I.13	Ke	2996	1	not said	1	arahattaphalañca
+Vin I.13	Ke	3030	5	not said	3	dutiyañca jhānaṃ samāpajjiṃ
+Vin I.13	Ke	3030	0	said	3	dutiyañca jhānaṃ samāpajjiṃ
+Vin I.13	Ke	3035	0	said	3	dutiyañca jhānaṃ samāpajjiṃ
+Vin I.13	Ke	3071	3	not said	1	niṭṭhitaṃ
+Vin I.13	Ke	4030	4	not said	1	saṅkhittaṃ
+Vin I.13	Ke	4044	2	not said	2	jhānaṃ dutiyañca
+Vin I.13	Ke	4044	3	not said	19	samāpajjinti vattukāmo mohā me cittaṃ vinīvaraṇanti sampajānamusā bhaṇantassa paṭivijānantassa āpatti pārājikassa na
+Vin I.13	Ke	4364	1	not said	13	pubbevassa hoti musā bhaṇissanti bhaṇantassa hoti musā bhaṇāmīti bhaṇitassa hoti musā mayā
+Vin I.13	Ke	4761	3	not said	6	paṭhamaṃ jhānaṃ dutiyaṃ jhānaṃ tatiyaṃ jhānaṃ
+Vin I.13	Ee	2929	5	not said	2	khaṇḍacakkaṃ niṭṭhitaṃ
+Vin I.13	Ee	4200	0	said	6	vanto mutto pahīno paṭinissaṭṭho ukkheṭito samukkheṭito
+Vin I.13	Ce	419	0	said	15	kālaṃ viditvā pucchanti kālaṃ viditvā na pucchanti atthasaṃhitaṃ tathāgatā pucchanti no anatthasaṃhitaṃ
+Vin I.13	Ce	978	4	not said	1	dutiyapaññatti
+Vin I.13	Ce	979	0	not said	3	ñatticatutthena kammena upasampanno
+Vin I.13	Ce	2377	0	not said	24	mohā me cittaṃ vinīvaraṇanti sampajānamusā bhaṇantassa āpatti pārājikassa pubbevassa hoti musā bhaṇissanti
+Vin I.13	Ce	4364	1	not said	13	pubbevassa hoti musā bhaṇissanti bhaṇantassa hoti musā bhaṇāmīti bhaṇitassa hoti musā mayā
+Vin I.13	Ms	4364	1	not said	13	pubbevassa hoti musā bhaṇissanti bhaṇantassa hoti musā bhaṇāmīti bhaṇitassa hoti musā mayā
+Vin VI.100	Se	88	0	not said	3	kalahakārako vivādakārako bhassakārako
+Vin VI.100	Ke	88	0	not said	3	kalahakārako vivādakārako bhassakārako
+Vin VI.100	Ce	57	0	said	1	tīhi
+Vin VI.100	Ce	59	0	said	1	tīhi
+Vin VI.100	Ce	133	0	said	1	tiṇṇaṃ
+Vin VI.100	Ce	135	0	said	1	tiṇṇaṃ
+Vin VI.54	Se	148	0	said	6	na nissayo dātabbo na sāmaṇero upaṭṭhāpetabbo
+Vin VI.54	Se	148	3	not said	8	mānattārahassa ca mānattacārikassa ca abbhānārahassa ca tiṇṇaṃ ekasadisaṃ
+Vin VI.54	Se	148	5	not said	1	bhikkhū
+Vin VI.54	Ke	148	0	said	6	na nissayo dātabbo na sāmaṇero upaṭṭhāpetabbo
+Vin VI.54	Ke	148	3	not said	8	mānattārahassa ca mānattacārikassa ca abbhānārahassa ca tiṇṇaṃ ekasadisaṃ
+Vin VI.54	Ke	148	5	not said	1	bhikkhū
+Vin VI.54	Ee	231	5	not said	1	vā
+Vin VI.54	Ce	12	0	said	8	añjalikammaṃ sāmīcikammaṃ āsanābhihāraṃ seyyābhihāraṃ pādodakaṃ pādapīṭhaṃ pādakaṭhalikaṃ pattacīvarapaṭiggahaṇaṃ
+Vin VI.54	Ce	18	0	said	4	santuṭṭhā lajjino kukkuccakā sikkhākāmā
+Vin VI.54	Ce	148	0	not said	3	na bhikkhūhi sampayojetabbaṃ
+Vin VI.84	Se	1201	0	not said	4	idha pana bhikkhave bhikkhu
+Vin VI.84	Se	1203	0	not said	4	idha pana bhikkhave bhikkhu
+Vin VI.84	Ke	1201	0	not said	4	idha pana bhikkhave bhikkhu
+Vin VI.84	Ke	1203	0	not said	4	idha pana bhikkhave bhikkhu
+Vin VI.84	Ce	1052	0	not said	4	yathā heṭṭhā tathā vitthāretabbaṃ
+Vin VI.84	Ce	1201	0	not said	11	antarā sambahulā saṅghādisesā āpattiyo āpajjitvā apaṭicchādetvā vibbhamati idha pana bhikkhave bhikkhu
+Vin VI.84	Ce	1203	0	not said	11	antarā sambahulā saṅghādisesā āpattiyo āpajjitvā apaṭicchādetvā vibbhamati idha pana bhikkhave bhikkhu
+Vin VI.98	Se	18	0	said	23	imehi kho bhikkhave tīhaṅgehi samannāgataṃ tassapāpiyasikākammaṃ adhammakammañceva hoti avinayakammañca duvūpasantañca aparehipi bhikkhave
+Vin VI.98	Ke	18	0	said	23	imehi kho bhikkhave tīhaṅgehi samannāgataṃ tassapāpiyasikākammaṃ adhammakammañceva hoti avinayakammañca duvūpasantañca aparehipi bhikkhave
+Vin VI.98	Ce	18	0	said	4	āpattiṃ anāropetvā kataṃ hoti
+Vin VI.99	Se	18	0	said	23	imehi kho bhikkhave tīhaṅgehi samannāgataṃ tassapāpiyasikākammaṃ dhammakammañceva hoti vinayakammañca suvūpasantañca aparehipi bhikkhave
+Vin VI.99	Ke	18	0	said	23	imehi kho bhikkhave tīhaṅgehi samannāgataṃ tassapāpiyasikākammaṃ dhammakammañceva hoti vinayakammañca suvūpasantañca aparehipi bhikkhave
+Vin VI.99	Ce	18	0	not said	4	āpattiṃ āropetvā kataṃ hoti
+Vv 33	Se	164	0	not said	2	moggallānena pucchitā
+Vv 33	Se	203	0	not said	4	yā tvaṃ tiṭṭhasi devate
+Vv 33	Se	225	0	not said	2	moggallānena pucchitā
+Vv 33	Se	264	0	said	7	yā tvaṃ tiṭṭhasi devate obhāsentī disā sabbā
+Vv 33	Se	286	0	not said	2	moggallānena pucchitā
+Vv 33	Se	325	0	said	7	yā tvaṃ tiṭṭhasi devate obhāsentī disā sabbā
+Vv 33	Se	347	0	not said	2	moggallānena pucchitā
+Vv 33	Se	386	0	not said	4	yā tvaṃ tiṭṭhasi devate
+Vv 33	Se	400	0	not said	2	moggallānena pucchitā
+Vv 33	Se	452	0	not said	2	moggallānena pucchitā
+Vv 33	Se	497	0	not said	2	moggallānena pucchitā
+Vv 33	Se	544	0	not said	2	moggallānena pucchitā
+Vv 33	Se	589	0	not said	2	moggallānena pucchitā
+Vv 33	Se	622	0	not said	4	yā tvaṃ tiṭṭhasi devate
+Vv 33	Se	636	0	not said	2	moggallānena pucchitā
+Vv 33	Se	678	0	not said	3	vaṇṇo ca te
+Vv 33	Se	683	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	164	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	203	0	not said	4	yā tvaṃ tiṭṭhasi devate
+Vv 33	Ke	225	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	264	0	said	7	yā tvaṃ tiṭṭhasi devate obhāsentī disā sabbā
+Vv 33	Ke	286	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	325	0	said	7	yā tvaṃ tiṭṭhasi devate obhāsentī disā sabbā
+Vv 33	Ke	347	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	386	0	not said	4	yā tvaṃ tiṭṭhasi devate
+Vv 33	Ke	400	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	452	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	497	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	544	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	589	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	622	0	not said	4	yā tvaṃ tiṭṭhasi devate
+Vv 33	Ke	636	0	not said	2	moggallānena pucchitā
+Vv 33	Ke	678	0	not said	3	vaṇṇo ca te
+Vv 33	Ke	683	0	not said	2	moggallānena pucchitā
+Vv 33	Ce	848	0	said	22	tena me idha mijjhati uppajjanti ca me bhogā ye keci manaso piyā
+Yam I.4	Se	484	5	not said	1	mano
+Yam I.4	Se	583	3	not said	2	na jivhā
+Yam I.4	Se	1002	0	said	5	sotaviññāṇaṃ ghānaviññāṇaṃ jivhāviññāṇaṃ kāyaviññāṇaṃ manaṃ
+Yam I.4	Ke	484	5	not said	1	mano
+Yam I.4	Ke	583	3	not said	2	na jivhā
+Yam I.4	Ke	899	4	not said	1	dhātū
+Yam I.4	Ke	1002	0	said	5	sotaviññāṇaṃ ghānaviññāṇaṃ jivhāviññāṇaṃ kāyaviññāṇaṃ manaṃ
+Yam I.4	Ce	109	4	not said	1	anulomaṃ
+Yam I.4	Ce	193	0	said	2	dhātu phoṭṭhabbo
+Yam I.4	Ce	303	3	not said	1	dhātu
+Yam I.4	Ce	314	4	not said	1	anulomaṃ
+Yam I.4	Ce	484	5	not said	1	mano
+Yam I.4	Ce	846	5	not said	1	paccanīkaṃ
+Yam I.4	Ce	899	3	not said	1	dhātu
+Yam I.4	Ce	1124	5	not said	1	paccanīkaṃ
+Yam I.5	Se	854	0	not said	4	na nirodho na saccanti
+Yam I.5	Se	1221	0	said	5	samudayasaccaṃ uppajjati tattha dukkhasaccaṃ uppajjatīti
+Yam I.5	Se	1281	0	not said	5	maggasaccaṃ uppajjati tattha samudayasaccaṃ uppajjatīti
+Yam I.5	Se	1950	0	not said	4	maggasaccaṃ nuppajjittha tassa samudayasaccaṃ
+Yam I.5	Se	2120	0	said	1	samudayasaccaṃ
+Yam I.5	Se	4814	0	said	1	maggasaccaṃ
+Yam I.5	Se	4854	0	said	1	maggasaccaṃ
+Yam I.5	Se	5592	1	not said	1	yatthakampi
+Yam I.5	Se	5653	0	said	1	samudayasaccaṃ
+Yam I.5	Se	5696	0	not said	1	maggasaccaṃ
+Yam I.5	Se	5795	1	not said	1	yatthakampi
+Yam I.5	Se	8394	0	said	1	samudayasaccaṃ
+Yam I.5	Se	8437	0	said	1	maggasaccaṃ
+Yam I.5	Se	8480	0	said	1	maggasaccaṃ
+Yam I.5	Se	9246	0	not said	1	samudayasaccaṃ
+Yam I.5	Se	9289	0	said	1	samudayasaccaṃ
+Yam I.5	Se	9332	0	not said	1	maggasaccaṃ
+Yam I.5	Se	9414	0	said	8	dukkhasaccaṃ uppajjissati no ca tesaṃ tattha samudayasaccaṃ nirujjhissati
+Yam I.5	Se	9419	0	not said	4	dukkhasaccañca uppajjissati samudayasaccañca nirujjhissati
+Yam I.5	Se	9919	0	said	7	uppajjati no ca tesaṃ tattha samudayasaccaṃ nirujjhissati
+Yam I.5	Se	9929	0	said	3	uppajjati samudayasaccañca nirujjhissati
+Yam I.5	Se	10954	0	said	6	samudayasaccaṃ nappajahati so dukkhasaccaṃ na parijānātīti
+Yam I.5	Se	10966	0	said	5	samudayasaccaṃ pajahittha so dukkhasaccaṃ parijānitthāti
+Yam I.5	Se	10978	0	said	6	samudayasaccaṃ nappajahittha so dukkhasaccaṃ na parijānitthāti
+Yam I.5	Se	10990	0	said	5	samudayasaccaṃ pajahissati so dukkhasaccaṃ parijānissatīti
+Yam I.5	Se	11002	0	said	6	samudayasaccaṃ nappajahissati so dukkhasaccaṃ na parijānissatīti
+Yam I.5	Ke	854	0	not said	4	na nirodho na saccanti
+Yam I.5	Ke	1221	0	said	5	samudayasaccaṃ uppajjati tattha dukkhasaccaṃ uppajjatīti
+Yam I.5	Ke	1281	0	not said	5	maggasaccaṃ uppajjati tattha samudayasaccaṃ uppajjatīti
+Yam I.5	Ke	1950	0	not said	4	maggasaccaṃ nuppajjittha tassa samudayasaccaṃ
+Yam I.5	Ke	2120	0	said	1	samudayasaccaṃ
+Yam I.5	Ke	4814	0	said	1	maggasaccaṃ
+Yam I.5	Ke	4854	0	said	1	maggasaccaṃ
+Yam I.5	Ke	5592	1	not said	1	yatthakampi
+Yam I.5	Ke	5653	0	said	1	samudayasaccaṃ
+Yam I.5	Ke	5696	0	not said	1	maggasaccaṃ
+Yam I.5	Ke	5795	1	not said	1	yatthakampi
+Yam I.5	Ke	8394	0	said	1	samudayasaccaṃ
+Yam I.5	Ke	8437	0	said	1	maggasaccaṃ
+Yam I.5	Ke	8480	0	said	1	maggasaccaṃ
+Yam I.5	Ke	9246	0	not said	1	samudayasaccaṃ
+Yam I.5	Ke	9289	0	said	1	samudayasaccaṃ
+Yam I.5	Ke	9332	0	not said	1	maggasaccaṃ
+Yam I.5	Ke	9414	0	said	8	dukkhasaccaṃ uppajjissati no ca tesaṃ tattha samudayasaccaṃ nirujjhissati
+Yam I.5	Ke	9419	0	not said	4	dukkhasaccañca uppajjissati samudayasaccañca nirujjhissati
+Yam I.5	Ke	9919	0	said	7	uppajjati no ca tesaṃ tattha samudayasaccaṃ nirujjhissati
+Yam I.5	Ke	9929	0	said	3	uppajjati samudayasaccañca nirujjhissati
+Yam I.5	Ke	10954	0	said	6	samudayasaccaṃ nappajahati so dukkhasaccaṃ na parijānātīti
+Yam I.5	Ke	10966	0	said	5	samudayasaccaṃ pajahittha so dukkhasaccaṃ parijānitthāti
+Yam I.5	Ke	10978	0	said	6	samudayasaccaṃ nappajahittha so dukkhasaccaṃ na parijānitthāti
+Yam I.5	Ke	10990	0	said	5	samudayasaccaṃ pajahissati so dukkhasaccaṃ parijānissatīti
+Yam I.5	Ke	11002	0	said	6	samudayasaccaṃ nappajahissati so dukkhasaccaṃ na parijānissatīti
+Yam I.5	Ce	854	0	not said	4	na nirodho na saccanti
+Yam I.5	Ce	1221	0	said	1	samudayasaccaṃ
+Yam I.5	Ce	1281	0	not said	1	maggasaccaṃ
+Yam I.5	Ce	1760	0	said	1	maggasaccaṃ
+Yam I.5	Ce	1792	0	not said	1	anulomaokāsa
+Yam I.5	Ce	1835	0	not said	1	samudayasaccaṃ
+Yam I.5	Ce	1872	0	not said	1	maggasaccaṃ
+Yam I.5	Ce	1909	0	not said	1	maggasaccaṃ
+Yam I.5	Ce	2120	0	said	1	samudayasaccaṃ
+Yam I.5	Ce	2160	0	not said	1	maggasaccaṃ
+Yam I.5	Ce	2850	0	not said	1	anulomaokāsa
+Yam I.5	Ce	3743	0	not said	1	anulomaokāsa
+Yam I.5	Ce	4814	0	said	1	maggasaccaṃ
+Yam I.5	Ce	4854	0	said	1	maggasaccaṃ
+Yam I.5	Ce	5367	0	not said	1	anulomaokāsa
+Yam I.5	Ce	5379	0	not said	2	anuloma puggalokāsa
+Yam I.5	Ce	5592	0	not said	1	paccanīkapuggalokāsa
+Yam I.5	Ce	5653	0	said	1	samudayasaccaṃ
+Yam I.5	Ce	5696	0	not said	1	maggasaccaṃ
+Yam I.5	Ce	5795	0	not said	1	anulomapuggalokāsa
+Yam I.5	Ce	8394	0	said	1	samudayasaccaṃ
+Yam I.5	Ce	8437	0	said	1	maggasaccaṃ
+Yam I.5	Ce	8480	0	said	1	maggasaccaṃ
+Yam I.5	Ce	8985	0	not said	1	anulomaokāsa
+Yam I.5	Ce	9227	0	not said	1	paccanīkapuggalokāsa
+Yam I.5	Ce	9246	0	not said	1	samudayasaccaṃ
+Yam I.5	Ce	9246	1	not said	1	anulomapuggala
+Yam I.5	Ce	9289	0	said	1	samudayasaccaṃ
+Yam I.5	Ce	9332	0	not said	1	maggasaccaṃ
+Yam I.5	Ce	9414	0	said	8	dukkhasaccaṃ uppajjissati no ca tesaṃ tattha samudayasaccaṃ nirujjhissati
+Yam I.5	Ce	9419	0	said	5	dukkhasaccañca uppajjissati samudayasaccañca nirujjhissati anulomapuggalokāsa
+Yam I.5	Ce	9929	0	said	3	uppajjati samudayasaccañca nirujjhissati
+Yam I.5	Ce	10954	0	said	7	samudayasaccaṃ na pajahati so dukkhasaccaṃ na parijānātīti
+Yam I.5	Ce	10966	0	said	5	samudayasaccaṃ pajahittha so dukkhasaccaṃ parijānitthāti
+Yam I.5	Ce	10978	0	said	6	samudayasaccaṃ nappajahittha so dukkhasaccaṃ na parijānitthāti
+Yam I.5	Ce	10990	0	said	5	samudayasaccaṃ pajahissati so dukkhasaccaṃ parijānissatīti
+Yam I.5	Ce	11002	0	said	6	samudayasaccaṃ nappajahissati so dukkhasaccaṃ na parijānissatīti
+Yam I.6	Se	1163	0	not said	5	cittasaṅkhāro nuppajjati tattha kāyasaṅkhāro nuppajjatīti
+Yam I.6	Se	1192	0	said	5	cittasaṅkhāro nuppajjati tattha vacīsaṅkhāro nuppajjatīti
+Yam I.6	Se	1257	0	said	1	vacīsaṅkhāro
+Yam I.6	Se	1268	0	not said	1	cittasaṅkhāro
+Yam I.6	Se	1279	0	not said	1	cittasaṅkhāro
+Yam I.6	Se	1477	0	not said	5	cittasaṅkhāro nuppajjittha tassa kāyasaṅkhāro nuppajjitthāti
+Yam I.6	Se	1488	0	not said	5	cittasaṅkhāro nuppajjittha tassa vacīsaṅkhāro nuppajjitthāti
+Yam I.6	Se	1604	0	not said	6	cittasaṅkhāro nuppajjittha tassa tattha kāyasaṅkhāro nuppajjitthāti
+Yam I.6	Se	2014	0	said	5	vacīsaṅkhāro nuppajjissati tassa kāyasaṅkhāro nuppajjissatīti
+Yam I.6	Se	2058	0	said	4	nuppajjissati tassa kāyasaṅkhāro nuppajjissatīti
+Yam I.6	Se	2090	0	said	5	cittasaṅkhāro nuppajjissati tassa vacīsaṅkhāro nuppajjissatīti
+Yam I.6	Se	2223	0	said	6	cittasaṅkhāro nuppajjissati tassa tattha kāyasaṅkhāro nuppajjissatīti
+Yam I.6	Se	2613	0	not said	5	cittasaṅkhāro nuppajjittha tassa vacīsaṅkhāro nuppajjatīti
+Yam I.6	Se	3237	0	not said	5	cittasaṅkhāro nuppajjissati tassa kāyasaṅkhāro nuppajjatīti
+Yam I.6	Se	3566	0	said	5	vacīsaṅkhāro uppajjissati tassa kāyasaṅkhāro uppajjitthāti
+Yam I.6	Se	3593	0	not said	1	cittasaṅkhāro
+Yam I.6	Se	3620	0	not said	1	cittasaṅkhāro
+Yam I.6	Se	4376	0	said	7	cittasaṅkhāro na nirujjhati tassa kāyasaṅkhāro na nirujjhatīti
+Yam I.6	Se	4416	0	said	7	cittasaṅkhāro na nirujjhati tassa vacīsaṅkhāro na nirujjhatīti
+Yam I.6	Se	4903	0	said	7	vacīsaṅkhāro na nirujjhissati tassa kāyasaṅkhāro na nirujjhissatīti
+Yam I.6	Se	4956	0	said	7	cittasaṅkhāro na nirujjhissati tassa kāyasaṅkhāro na nirujjhissatīti
+Yam I.6	Se	4997	0	said	7	cittasaṅkhāro na nirujjhissati tassa vacīsaṅkhāro na nirujjhissatīti
+Yam I.6	Se	6268	0	not said	1	cittasaṅkhāro
+Yam I.6	Se	6518	0	said	9	yattha cittasaṅkhāro na nirujjhissati tassa tattha kāyasaṅkhāro na nirujjhatīti
+Yam I.6	Se	6636	0	not said	1	vacīsaṅkhāro
+Yam I.6	Se	7277	0	not said	5	cittasaṅkhāro nirujjhati tassa vacīsaṅkhāro uppajjatīti
+Yam I.6	Se	7288	0	said	7	kāyasaṅkhāro uppajjati no ca tattha vacīsaṅkhāro nirujjhati
+Yam I.6	Se	7930	0	not said	1	vacīsaṅkhāro
+Yam I.6	Se	7980	0	not said	1	cittasaṅkhāro
+Yam I.6	Se	8018	0	not said	1	cittasaṅkhāro
+Yam I.6	Se	8171	0	not said	1	cittasaṅkhāro
+Yam I.6	Se	8220	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	1163	0	not said	5	cittasaṅkhāro nuppajjati tattha kāyasaṅkhāro nuppajjatīti
+Yam I.6	Ke	1192	0	said	5	cittasaṅkhāro nuppajjati tattha vacīsaṅkhāro nuppajjatīti
+Yam I.6	Ke	1257	0	not said	1	vacīsaṅkhāro
+Yam I.6	Ke	1268	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	1279	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	1477	0	not said	5	cittasaṅkhāro nuppajjittha tassa kāyasaṅkhāro nuppajjitthāti
+Yam I.6	Ke	1488	0	not said	5	cittasaṅkhāro nuppajjittha tassa vacīsaṅkhāro nuppajjitthāti
+Yam I.6	Ke	1604	0	not said	6	cittasaṅkhāro nuppajjittha tassa tattha kāyasaṅkhāro nuppajjitthāti
+Yam I.6	Ke	2014	0	said	5	vacīsaṅkhāro nuppajjissati tassa kāyasaṅkhāro nuppajjissatīti
+Yam I.6	Ke	2058	0	said	4	nuppajjissati tassa kāyasaṅkhāro nuppajjissatīti
+Yam I.6	Ke	2090	0	said	5	cittasaṅkhāro nuppajjissati tassa vacīsaṅkhāro nuppajjissatīti
+Yam I.6	Ke	2223	0	not said	6	cittasaṅkhāro nuppajjissati tassa tattha kāyasaṅkhāro nuppajjissatīti
+Yam I.6	Ke	2613	0	not said	5	cittasaṅkhāro nuppajjittha tassa vacīsaṅkhāro nuppajjati
+Yam I.6	Ke	3237	0	said	5	cittasaṅkhāro nuppajjissati tassa kāyasaṅkhāro nuppajjatīti
+Yam I.6	Ke	3566	0	said	5	vacīsaṅkhāro uppajjissati tassa kāyasaṅkhāro uppajjitthāti
+Yam I.6	Ke	3593	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	3620	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	4376	0	said	7	cittasaṅkhāro na nirujjhati tassa kāyasaṅkhāro na nirujjhatīti
+Yam I.6	Ke	4416	0	said	7	cittasaṅkhāro na nirujjhati tassa vacīsaṅkhāro na nirujjhatīti
+Yam I.6	Ke	4903	0	said	7	vacīsaṅkhāro na nirujjhissati tassa kāyasaṅkhāro na nirujjhissatīti
+Yam I.6	Ke	4956	0	said	7	cittasaṅkhāro na nirujjhissati tassa kāyasaṅkhāro na nirujjhissatīti
+Yam I.6	Ke	4997	0	said	7	cittasaṅkhāro na nirujjhissati tassa vacīsaṅkhāro na nirujjhissatīti
+Yam I.6	Ke	6268	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	6518	0	said	9	yattha cittasaṅkhāro na nirujjhissati tassa tattha kāyasaṅkhāro na nirujjhatīti
+Yam I.6	Ke	6636	0	not said	1	vacīsaṅkhāro
+Yam I.6	Ke	7277	0	not said	5	cittasaṅkhāro nirujjhati tassa vacīsaṅkhāro uppajjatīti
+Yam I.6	Ke	7288	0	said	7	kāyasaṅkhāro uppajjati no ca tattha vacīsaṅkhāro nirujjhati
+Yam I.6	Ke	7930	0	not said	1	vacīsaṅkhāro
+Yam I.6	Ke	7980	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	8018	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	8171	0	not said	1	cittasaṅkhāro
+Yam I.6	Ke	8220	0	not said	1	cittasaṅkhāro
+Yam I.6	Ce	930	0	not said	1	anulomapuggalokāsa
+Yam I.6	Ce	1236	1	not said	1	paccanīkapuggalokāsa
+Yam I.6	Ce	1257	0	not said	1	vacīsaṅkhāro
+Yam I.6	Ce	1268	0	not said	1	cittasaṅkhāro
+Yam I.6	Ce	1284	0	not said	1	anulomaokāsa
+Yam I.6	Ce	4376	0	not said	1	cittasaṅkhāro
+Yam I.6	Ce	4474	0	not said	1	paccanīkapuggalokāsa
+Yam I.6	Ce	4494	1	not said	1	anulomapuggala
+Yam I.6	Ce	4903	0	not said	1	vacīsaṅkhāro
+Yam I.6	Ce	4956	0	not said	1	cittasaṅkhāro
+Yam I.6	Ce	4997	0	not said	1	cittasaṅkhāro
+Yam I.6	Ce	6268	0	not said	1	cittasaṅkhāro
+Yam I.6	Ce	6518	0	not said	2	yattha cittasaṅkhāro
+Yam I.6	Ce	7980	0	not said	1	cittasaṅkhāro
+Yam I.6	Ce	8018	0	not said	1	cittasaṅkhāro
+Yam I.6	Ce	8171	0	not said	1	cittasaṅkhāro
