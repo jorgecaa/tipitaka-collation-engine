@@ -6121,9 +6121,13 @@ def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
             if t not in en_llave and same_reading(str(v), str(base), t):
                 own, words = str(v).split(), base.split()
                 if len(own) == n:
+                    # «paṭipattiparidīpanā ti» on `paṭipatti paridīpanāti` is only divided otherwise: its
+                    # words are not the base's one by one, and are cited all or none
+                    whole = not all(same_reading(w, b, t) for w, b in zip(own, words))
                     for k in range(n):
                         if own[k] != words[k]:
-                            _SAME_TEXT[(position - n + 1 + k, t)] = own[k]
+                            at = position - n + 1 + k
+                            _SAME_TEXT[(at, t)] = ((position - n + 1, position) if whole else (at, at), own[k])
                 continue                        # the base by Jorge's list (`agree`)
             code = OTHER
         elif t in abbreviate:
@@ -6148,8 +6152,9 @@ def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
 #: (row's last base position, siglum) → (base words of the row, the witness's text there), for the
 #: rows where a witness has text of its own (`OTHER`); cleared with each unit (`Variant.other`)
 _OTHER_TEXT: dict = {}
-#: (base position, siglum) → the word as the witness writes it, where by Jorge's list it is the
-#: base's (`same_reading`) but not letter by letter; cleared with each unit (`_own_spelling`)
+#: (base position, siglum) → (first and last base word it can be cited with, the word as the witness
+#: writes it), where by Jorge's list it is the base's (`same_reading`) but not letter by letter;
+#: cleared with each unit (`_own_spelling`)
 _SAME_TEXT: dict = {}
 
 
@@ -6359,7 +6364,8 @@ def _own_spelling(t: str, first: int, last: int, base_words: list) -> list:
         n, text = _OTHER_TEXT.get((p, t)) or (0, '')
         word = base_words[p - 1]
         if not n and SAME_OWN_SPELLING and (p, t) in _SAME_TEXT:
-            out.append(_SAME_TEXT[(p, t)])
+            (a, b), own = _SAME_TEXT[(p, t)]
+            out.append(own if first <= a and b <= last else word)
             continue
         out.append(text if n == 1 and len(text.split()) == 1 and _spelling(text) == _spelling(word)
                    else word)
@@ -7283,6 +7289,8 @@ def _hush_shared(entry, t: str, text: str, agree, quiet) -> None:
         agree.setdefault(p, {})[t] = (entry.page or {}).get(t)
         _OTHER_TEXT.pop((p, t), None)
         _CF_CELL_TEXT.pop((p, t), None)
+        if text != str(entry.base) and len(text.split()) == 1:
+            _SAME_TEXT[(p, t)] = ((p, p), text)
     else:
         quiet.setdefault(p, {})[t] = OTHER
         _OTHER_TEXT[(p, t)] = (1, text)
@@ -8227,7 +8235,13 @@ def _free_same_edges(rows: list, jb: int, witnesses: list, report: dict) -> None
                 n += 1
             return n if n and w[0] != b[0] else 0
         back = run(base[::-1], words[::-1], len(base) - 1)
-        front = run(base, words[:len(words) - back], len(base) - back - 1)
+        front = run(base, words, len(base) - 1)
+        if front + back > len(words):
+            # the same word stands at both ends of the base, «evaṃnāmo … evaṃnāmo» (DN 1): the first,
+            # as the rules that follow take it; with the last, an abbreviation of Cᵉ was an omission
+            back = run(base[::-1], words[front:][::-1], len(base) - front - 1)
+        else:
+            front = run(base, words[:len(words) - back], len(base) - back - 1)
         if front and len(words) > len(base):
             # words the witness has over the base go with the one before them, «iman ti» on `imaṃ`;
             # a word it writes in two is none, «idam saṅkilesabhāgiyān ca» (Nett 37)
@@ -8564,8 +8578,8 @@ def _repeated_from(rows: list, jb: int, j: int, a: int, e: int, shift: int, mark
 def _open_at_mark(rows: list, jb: int, witnesses: list, shift: int, marks: set) -> list:
     """A cell with the marked word in the witness's spelling and the passage after it is parted at
     the mark (`REPEATED_AFTER_MARK`): MN 10, Cᵉ «nahārusambandhaṃ so imameva kāyaṃ…» on
-    «nhārusambandhaṃ…pe…». `_additions` then judges the passage as any other. Returns the pairs of
-    rows, for `_close_at_mark`."""
+    «nhārusambandhaṃ…pe…». `_additions` then judges the passage as any other. Returns the rows
+    parted (the marked word, the passage and, if any, the silent words), for `_close_at_mark`."""
     opened = []
     if len(witnesses) != 2 or not marks:
         return opened
@@ -8589,7 +8603,7 @@ def _open_at_mark(rows: list, jb: int, witnesses: list, shift: int, marks: set) 
                 silent[jb], rest[j] = Text(base[:-k]), Text(words[k:])
                 rows[x][jb], rows[x][j] = Text(base[-k:]), Text(words[:k])
                 rows[x:x + 1] = [silent, rows[x], rest]
-                opened.append((rows[x + 1], rest))
+                opened.append((rows[x + 1], rest, silent))
                 x += 2
         x += 1
     return opened
@@ -8614,9 +8628,11 @@ def _close_at_mark(rows: list, jb: int, opened: list, report: dict) -> set:
     """What `_additions` did not say `in full` goes back to its cell, as it was: no text is lost.
     Returns those rows: a reading too long for its lemma keeps there the marked word."""
     j, closed = 1 - jb, set()
-    for row, rest in opened:
+    for row, rest, *silent in opened:
         if rest[j]:
             row[j], rest[j] = _tjoin((row[j], rest[j])), ''
+            if silent:                  # the words parted as silent too (`_extended_after_silence`)
+                row[jb], silent[0][jb] = _tjoin((silent[0][jb], row[jb])), ''
             closed.add(id(row))
         else:
             report['pasaje separado de la palabra marcada'] = \

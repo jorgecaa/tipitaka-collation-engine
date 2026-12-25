@@ -1,0 +1,112 @@
+{
+ "list": "reserved",
+ "errors": [],
+ "units": {
+  "Ce": {
+   "units": 60,
+   "marks of the base": 922,
+   "marks with more text": 81,
+   "said": 48,
+   "not said": 40,
+   "not said, words": 548,
+   "not said, 8 words or more": 10,
+   "claims in full": 26,
+   "claims in part": 22,
+   "engine": {
+    "adiciones": 73,
+    "añadido junto a la marca de la base": 17,
+    "añadido que el testigo calla al lado": 7,
+    "escrito en parte donde la base abrevia": 22,
+    "escrito entero donde la base abrevia": 26,
+    "in full con sitio ambiguo": 13,
+    "in full donde el testigo también abrevia": 10,
+    "in full situado por el contexto": 13,
+    "in full situado por su peyyāla extendido": 7
+   }
+  },
+  "Se": {
+   "units": 60,
+   "marks of the base": 922,
+   "marks with more text": 66,
+   "said": 41,
+   "not said": 29,
+   "not said, words": 133,
+   "not said, 8 words or more": 6,
+   "claims in full": 17,
+   "claims in part": 21,
+   "engine": {
+    "adiciones": 141,
+    "añadido junto a la marca de la base": 10,
+    "añadido que el testigo calla al lado": 13,
+    "escrito en parte donde la base abrevia": 23,
+    "escrito entero donde la base abrevia": 17,
+    "in full con sitio ambiguo": 11,
+    "in full donde el testigo también abrevia": 8,
+    "in full situado por el contexto": 9
+   }
+  },
+  "Ke": {
+   "units": 58,
+   "marks of the base": 911,
+   "marks with more text": 58,
+   "said": 36,
+   "not said": 26,
+   "not said, words": 125,
+   "not said, 8 words or more": 6,
+   "claims in full": 12,
+   "claims in part": 21,
+   "engine": {
+    "adiciones": 129,
+    "añadido junto a la marca de la base": 8,
+    "añadido que el testigo calla al lado": 13,
+    "escrito en parte donde la base abrevia": 23,
+    "escrito entero donde la base abrevia": 12,
+    "in full con sitio ambiguo": 10,
+    "in full donde el testigo también abrevia": 8,
+    "in full situado por el contexto": 7
+   }
+  },
+  "Ee": {
+   "units": 60,
+   "marks of the base": 922,
+   "marks with more text": 73,
+   "said": 51,
+   "not said": 28,
+   "not said, words": 1291,
+   "not said, 8 words or more": 10,
+   "claims in full": 34,
+   "claims in part": 16,
+   "engine": {
+    "adiciones": 77,
+    "añadido junto a la marca de la base": 15,
+    "añadido que el testigo calla al lado": 17,
+    "escrito en parte donde la base abrevia": 16,
+    "escrito entero donde la base abrevia": 34,
+    "in full con sitio ambiguo": 10,
+    "in full donde el testigo también abrevia": 3,
+    "in full situado por el contexto": 10
+   }
+  },
+  "Ms": {
+   "units": 60,
+   "marks of the base": 922,
+   "marks with more text": 8,
+   "said": 0,
+   "not said": 8,
+   "not said, words": 9,
+   "not said, 8 words or more": 0,
+   "claims in full": 0,
+   "claims in part": 0,
+   "engine": {
+    "adiciones": 15,
+    "añadido junto a la marca de la base": 6,
+    "in full donde el testigo también abrevia": 2,
+    "texto delante de un in full, sin imprimir": 22
+   }
+  }
+ },
+ "added for the window": [],
+ "window cut before the next unit": {},
+ "fragments sha256": "b05820b071ff47e9",
+ "claims sha256": "7dcf997308df96f8"
+}

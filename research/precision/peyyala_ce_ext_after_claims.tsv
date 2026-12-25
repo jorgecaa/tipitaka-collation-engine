@@ -6848,7 +6848,7 @@ DN 5	Ce	2071	paṭivinesi	paṭivinodesi
 DN 5	Se	2078	pāṇātipātā paṭiviratāpi	pāṇātipātāpi paṭiviratā ye tattha pāṇātipātino tesaṃyeva		
 DN 5	Ke	2078	pāṇātipātā paṭiviratāpi	pāṇātipātāpi paṭiviratā		
 DN 5	Ee	2078	pāṇātipātā paṭiviratāpi	pāṇātipātā paṭiviratā		
-DN 5	Ee	2092	bhavaṃ sajjataṃ		om.	
+DN 5	Ee	2093	sajjataṃ bhavaṃ		om.	
 DN 5	Ee	2106	paṭiviratāpi	paṭiviratā		
 DN 5	Se	2106	paṭiviratāpi	paṭiviratā		
 DN 5	Ke	2106	paṭiviratāpi	paṭiviratā		
@@ -37566,9 +37566,9 @@ Ps 1.2	Se	6082	evamevaṃ	evameva
 Ps 1.2	Ke	6082	evamevaṃ	evameva idhekacco		
 Ps 1.2	Ce	6082	evamevaṃ	evameva		
 Ps 1.2	Ke	6090	attavādapaṭisaṃyuttā	attavādappaṭisaṃyuttā		
-Ps 1.2	Ee	6090	attavādapaṭisaṃyuttā		om.	
-Ps 1.2	Ee	6091	diṭṭhi		om.	
 Ps 1.2	Ke	6092	attavādapaṭisaṃyuttā	attavādappaṭisaṃyuttā		
+Ps 1.2	Ee	6092	attavādapaṭisaṃyuttā		abbr.	
+Ps 1.2	Ee	6093	diṭṭhi		abbr.	
 Ps 1.2	Ee	6094	micchādiṭṭhi		abbr.	
 Ps 1.2	Se	6103	evaṃ rūpaṃ attato samanupassati		om.	
 Ps 1.2	Ke	6103	evaṃ rūpaṃ attato samanupassati		om.	
@@ -42561,12 +42561,12 @@ Dhs I.7	Se	4077	kabaḷīkāro	kabaḷiṅkāro
 Dhs I.7	Ke	4077	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ee	4077	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ce	4077	kabaḷīkāro	kabaliṅkāro		
-Dhs I.7	Ee	4101	katamaṃ taṃ rūpaṃ sotadhātu ghānadhātu jivhādhātu kāyadhātu kāyāyatanaṃ idaṃ taṃ rūpaṃ kāyadhātu katamaṃ taṃ rūpaṃ na kāyadhātu cakkhāyatanaṃ		om.	
+Dhs I.7	Ee	4101	taṃ rūpaṃ sotadhātu ghānadhātu jivhādhātu kāyadhātu kāyāyatanaṃ idaṃ taṃ rūpaṃ kāyadhātu katamaṃ taṃ rūpaṃ na kāyadhātu cakkhāyatanaṃ		om.	
 Dhs I.7	Se	4102	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ke	4102	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ee	4102	kabaḷīkāro		om.	
 Dhs I.7	Ce	4102	kabaḷīkāro	kabaliṅkāro		
-Dhs I.7	Ee	4108	āhāro idaṃ taṃ rūpaṃ na kāyadhātu		om.	
+Dhs I.7	Ee	4109	āhāro idaṃ taṃ rūpaṃ na kāyadhātu katamaṃ		om.	
 Dhs I.7	Ee	4113	rūpāyatanaṃ	rūpayatanaṃ		
 Dhs I.7	Se	4124	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ke	4124	kabaḷīkāro	kabaḷiṅkāro		
@@ -42596,12 +42596,12 @@ Dhs I.7	Se	4229	itthattaṃ	itthittaṃ
 Dhs I.7	Ke	4229	itthattaṃ	itthittaṃ		
 Dhs I.7	Se	4230	itthibhāvo	itthībhāvo		
 Dhs I.7	Ke	4230	itthibhāvo	itthībhāvo		
-Dhs I.7	Ee	4240	idaṃ taṃ rūpaṃ itthindriyaṃ katamaṃ taṃ rūpaṃ na itthindriyaṃ cakkhāyatanaṃ		om.	
+Dhs I.7	Ee	4240	taṃ rūpaṃ itthindriyaṃ katamaṃ taṃ rūpaṃ na itthindriyaṃ cakkhāyatanaṃ		om.	
 Dhs I.7	Se	4241	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ke	4241	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ee	4241	kabaḷīkāro		om.	
 Dhs I.7	Ce	4241	kabaḷīkāro	kabaliṅkāro		
-Dhs I.7	Ee	4242	āhāro		om.	
+Dhs I.7	Ee	4243	āhāro idaṃ		om.	
 Dhs I.7	Ee	4246	na		om.	
 Dhs I.7	Se	4270	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ke	4270	kabaḷīkāro	kabaḷiṅkāro		
@@ -42997,7 +42997,7 @@ Dhs I.7	Ee	6539	kabaḷīkāro	kabaḷiṅkāro
 Dhs I.7	Ce	6539	kabaḷīkāro	kabaliṅkāro		
 Dhs I.7	Se	6552	na ākāsadhātu	nāakāsadhātu		
 Dhs I.7	Se	6560	na ākāsadhātu	nāakāsadhātu		
-Dhs I.7	Ee	6584	idaṃ taṃ rūpaṃ bāhiraṃ ākāsadhātu katamaṃ taṃ rūpaṃ bāhiraṃ		om.	
+Dhs I.7	Ee	6584	taṃ rūpaṃ bāhiraṃ ākāsadhātu katamaṃ taṃ rūpaṃ bāhiraṃ		om.	
 Dhs I.7	Se	6586	na ākāsadhātu	nāakāsadhātu		
 Dhs I.7	Ee	6586	na ākāsadhātu		om.	
 Dhs I.7	Ee	6587	rūpāyatanaṃ		om.	
@@ -43005,7 +43005,7 @@ Dhs I.7	Se	6588	kabaḷīkāro	kabaḷiṅkāro
 Dhs I.7	Ke	6588	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ee	6588	kabaḷīkāro		om.	
 Dhs I.7	Ce	6588	kabaḷīkāro	kabaliṅkāro		
-Dhs I.7	Ee	6589	āhāro		om.	
+Dhs I.7	Ee	6590	āhāro idaṃ		om.	
 Dhs I.7	Se	6595	na ākāsadhātu	nāakāsadhātu		
 Dhs I.7	Ee	6595	na ākāsadhātu	ākāsadhātu		
 Dhs I.7	Se	6601	na āpodhātu	nāapodhātu		
@@ -43039,7 +43039,7 @@ Dhs I.7	Ee	6836	kabaḷīkāro		om.
 Dhs I.7	Ce	6836	kabaḷīkāro	kabaliṅkāro		
 Dhs I.7	Ee	6837	āhāro		om.	
 Dhs I.7	Ee	6843	na		om.	
-Dhs I.7	Ee	6860	katamaṃ taṃ rūpaṃ ajjhattikaṃ rūpassa na santati cakkhāyatanaṃ kāyāyatanaṃ idaṃ taṃ rūpaṃ ajjhattikaṃ rūpassa na santati		om.	
+Dhs I.7	Ee	6861	taṃ rūpaṃ ajjhattikaṃ rūpassa na santati cakkhāyatanaṃ kāyāyatanaṃ idaṃ taṃ rūpaṃ ajjhattikaṃ rūpassa na santati katamaṃ		om.	
 Dhs I.7	Se	6887	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ke	6887	kabaḷīkāro	kabaḷiṅkāro		
 Dhs I.7	Ee	6887	kabaḷīkāro	kabaḷiṅkāro		

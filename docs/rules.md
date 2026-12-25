@@ -442,6 +442,9 @@ SN 56.11 and SN 1.20 builds; other units can produce more.
 | `exención CE abstenida` | CE exemption not applied |
 | `in full donde el testigo también abrevia` | “in full” where the witness also abbreviates |
 | `in full situado por el contexto` | “in full” located by its context |
+| `in full situado por su peyyāla extendido` | “in full” located by a marked extended peyyāla of Cᵉ; counted before the last checks, so a note may not follow |
+| `palabra distinta dentro de un peyyāla extendido de Cᵉ` | word that differs from the usual text of the same formula in Cᵉ: `[reference, word, usual word]` |
+| `palabra igual en el borde, separada` | words at the edge of a difference that are the base's in another spelling, parted from it |
 | `frase repetida tras la marca, alineada de nuevo` | the witness repeats a phrase after a mark of the base and the first copy was read as other words: rows aligned again |
 | `junturas de sandhi` | sandhi junctions split |
 | `pasaje separado de la palabra marcada` | the marked word, in the witness's spelling, parted from the passage after it |

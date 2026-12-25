@@ -2,7 +2,8 @@
 
 Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; fase 1 hecha, con la muestra respondida
 por Claude a petición de Jorge. Fase 2 hecha: el cotejo lee Cᵉ de su XML y da las mismas notas. Fases 3 y 4
-hechas y medidas; el arreglo de la grafía (fase 4) espera la batería única de la fase 5. Rama: `ce`, creada desde
+hechas y medidas; fase 5 hecha hasta la
+regeneración, que necesita aprobación. Rama: `ce`, creada desde
 `main` (`fa279f54`).
 Este archivo basta para ejecutar el trabajo con el contexto vacío. Sustituye al borrador del encargo
 (`/home/jorge/Escritorio/ce.md`); si difieren, vale este.
@@ -136,7 +137,7 @@ Se añade una entrada por pasaje:
 | `check` | huella de las palabras, para detectar que una corrección de Cᵉ las movió |
 
 La cabecera lleva la huella de las fuentes y de `editorial/bjt/`, los parámetros y los totales. Una referencia
-cuya huella no coincide no se aplica y se cuenta. Los dudosos van a `data/support/ce-peyyala-dudosos.json`, con
+cuya huella no coincide no se aplica; la cuenta `measure_ce_texts`, no el cotejo. Los dudosos van a `data/support/ce-peyyala-dudosos.json`, con
 los mismos campos y el motivo, y no se marcan.
 
 **XML al vuelo**, como el de la PTS: `<page n="4" vol="vp-cv" edition="C">`. Un pasaje que pasa de página se
@@ -367,7 +368,7 @@ aparte.
 
 **Hecho cuando:** Tha-ap 358 sale bien, y se sabe cuántos de los 261 cambian y por qué no los demás.
 
-**Estado (2026-12-25): hecha y medida; falta la batería de la fase 5.** El fallo no estaba en `lemma_trim` ni en `unknown.py`, sino antes:
+**Estado (2026-12-25): hecha.** El fallo no estaba en `lemma_trim` ni en `unknown.py`, sino antes:
 en la tabla del cotejo, las dos palabras quedaban en una sola celda. `collate.SAME_AT_EDGES` (`_free_same_edges`) separa
 la palabra del borde que es la misma según `same_reading`. Sin límite a la PTS: la lista ya dice qué vale en cada edición.
 
@@ -407,6 +408,27 @@ frecuente. Ahora se cita como la imprime la edición.
 4. **Con aprobación:** prueba previa de `abh03m7 abh03m4 s0202m vin02m3` y regeneración completa en una carpeta
    aparte; comparación nota por nota con `build/collated`, y cobertura de los dos estilos.
 5. **Con otra aprobación:** publicar, con copia previa, y actualizar el README.
+
+**Estado (2026-12-25): pasos 1 a 3 hechos; 4 y 5, sin empezar.**
+
+- **Lista reservada** (`peyyala_ce_ext_reserved_before` y `_after`; el «antes», con las tres reglas apagadas): de 60 unidades
+  cambian 17. Cᵉ pasa de 41 a 48 pasajes dichos, y los de ocho palabras o más sin decir bajan de 13 a 10.
+- **Revisión independiente** (subagente Opus, sin participar en el trabajo): 60 marcas al azar, 12 de ellas entre dos
+  páginas, contra los archivos originales y con un lector propio: 60 de 60 en lugar, límites, texto y prueba.
+- **Corregido después de la medición y la revisión:**
+  - DN 1: la palabra que está en los dos extremos del trozo de la VRI va con el primero. Con el último, una abreviación de Cᵉ
+    pasaba a omisión. En 587 unidades ya no ocurre ninguna vez.
+  - Si las dos ediciones solo dividen distinto las palabras, la grafía propia se cita entera o no se cita: nunca un trozo
+    (`ti` por `paridīpanāti`). El revisor lo halló con ejemplos construidos, no en notas reales.
+  - Un pasaje de Cᵉ que se rechaza devuelve también su silencio a la celda (`_close_at_mark`). Sin casos reales.
+- **Con las tres reglas apagadas**, `units` y `declared` siguen iguales byte a byte a la fase 0.
+- **Batería completa, una vez:** 1.412 pruebas pasan, 6 se saltan, 1 falla como está previsto y 1 falló por estar mal
+  escrita: daba por hecho que la PTS imprime siempre `sāriputtam` en SN 12.32, y en la posición 1021 imprime `sāriputtaṃ`.
+  La nota era correcta. Reescrita, pasan las 19 de su archivo; el código no ha cambiado desde la batería.
+
+**Visto por el revisor y no cambiado:** la regla de los bordes no actúa en Mᵉ si la unidad tiene más ediciones; un texto
+que siga al pasaje marcado también se diría `in full` (no ocurre en los 10 casos vistos); y en el Kathāvatthu algún pasaje
+marcado cruza los rótulos de los pasos (`ap-kvu:62#102`).
 
 ## Pruebas
 
