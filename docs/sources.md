@@ -175,6 +175,16 @@ The collation reads the romanised copy in `data/raw/bjt-roman/`. The originals a
 included so that anyone can check the romanisation. `vendor/pali-converter/` is the
 original converter (GPL-3.0), used by a test that compares both.
 
+The scanned pages are not included. To see one, give its file and page:
+
+```bash
+PYTHONPATH=src python3 -m foureditions.rendering.ce_scans an-3:264
+```
+
+It prints the path of the image. The page is fetched from pitaka.lk the first time and kept in
+`data/cache/escaneos-bjt/`, which git ignores. `data/manifests/escaneos.json` says which image each
+page is. A folder of scans of your own goes first (`FOUREDITIONS_SCANS_BJT`).
+
 ## Cambodian text (Kᵉ)
 
 `data/raw/khmer/` contains:

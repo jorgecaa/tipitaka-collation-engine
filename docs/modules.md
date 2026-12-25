@@ -32,7 +32,7 @@ src/foureditions/
 ├── apparatus/      sigla composition
 ├── config/         path resolution
 ├── verification/   corruption checks used by readers
-├── rendering/      OCR support module required by the PTS clean cache
+├── rendering/      OCR support module required by the PTS clean cache; scan addresses and pages of Cᵉ
 ├── review/         scan policy and persistence helpers used by PTS
 ├── web/            scan-link helper, plus leftover review pages (no runnable web application)
 ├── accelerators/   optional Cython sources (compiled by `make cython`) and fallback helpers
@@ -57,6 +57,7 @@ and its data. `alignment/collate.py` opens it with `sandhi_engine.load()`.
 | `sources/ke.py` | `_body_of`, `sheets_of`, `page_text` | Khmer reader |
 | `sources/pts.py` | `page`, `book`, `parse_ref` | PTS reader, from GRETIL |
 | `sources/gretil.py` | `page`, `numbers`, `corrections` | GRETIL parsing and PTS corrections |
+| `rendering/ce_scans.py` | `page` | the scanned page behind a location of Cᵉ, fetched from pitaka.lk once and kept; the collation does not use it |
 | `sources/pts_strip.py` | `canonical`, `strip` | takes the apparatus, the note calls and the running head out of a PTS page, and says what it took |
 | `sources/pts_clean.py` | `page`, `volumes` | the stripped pages, kept in `data/derived/pts-limpio/` |
 | `sources/pts_xml.py` | `page_xml`, `read`, `document` | the stripped page as XML, made on the fly, and its text back for the collation |
