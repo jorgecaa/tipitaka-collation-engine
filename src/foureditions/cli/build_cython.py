@@ -61,6 +61,9 @@ PURE = [('foureditions.alignment.collate', str((_PKG / 'alignment' / 'collate.py
         ('foureditions.alignment.patthana_pts', str((_PKG / 'alignment' / 'patthana_pts.py').resolve())),
         ('foureditions.alignment.patthana_windows', str((_PKG / 'alignment' / 'patthana_windows.py').resolve())),
         ('foureditions.alignment.own_path', str((_PKG / 'alignment' / 'own_path.py').resolve())),
+        ('foureditions.sources.pts_strip', str((_PKG / 'sources' / 'pts_strip.py').resolve())),
+        ('foureditions.sources.pts_corruption', str((_PKG / 'sources' / 'pts_corruption.py').resolve())),
+        ('foureditions.sources.pts_xml', str((_PKG / 'sources' / 'pts_xml.py').resolve())),
         ('foureditions.alignment.ee_apart', str((_PKG / 'alignment' / 'ee_apart.py').resolve())),
         ('foureditions.verification.patthana_verify', str((_PKG / 'verification' / 'patthana_verify.py').resolve()))]
 

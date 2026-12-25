@@ -21,6 +21,7 @@ commentaries. The default is always 'mula'.
 from __future__ import annotations
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
+import functools
 import os
 import re
 import sqlite3
@@ -93,6 +94,39 @@ def _in_gretil(book_no: int) -> bool:
 #: the collation reads GRETIL from the preprocessed files, without note calls (`pts_clean`);
 #: False goes back to taking the calls out by the rule of `clean` alone (`_FOOTNOTE_DIGITS`)
 CLEAN_FILES = os.environ.get('FOUREDITIONS_PTS_LIMPIO', '1') != '0'
+#: …and takes the text of each page from its XML (`pts_xml`), made on the fly from those files, where
+#: what the editor says and the corrupt stretches are marked; False reads the files alone
+FROM_XML = os.environ.get('FOUREDITIONS_PTS_XML', '1') != '0'
+
+
+@functools.lru_cache(maxsize=4096)
+def page_xml(abbr: str, page_no: int) -> Optional[str]:
+    """The page of a volume as a `<page>`, without apparatus, calls nor running head; None if absent."""
+    from foureditions.sources import pts_clean, pts_xml
+    pg = pts_clean.page(abbr, page_no)
+    return None if pg is None else pts_xml.page_xml(pg.texto, abbr, page_no, _BY_ABBR[abbr.lower()])
+
+
+@functools.lru_cache(maxsize=4096)
+def _from_xml(abbr: str, page_no: int):
+    from foureditions.sources import pts_xml
+    xml = page_xml(abbr, page_no)
+    return None if xml is None else pts_xml.read(xml)
+
+
+def xml(bk: Union[int, str], first: Optional[int] = None, last: Optional[int] = None) -> str:
+    """A volume, or a stretch of its pages, as an XML document (`pts_xml.document`). Nothing is written."""
+    from foureditions.sources import gretil, pts_xml
+    b = book(bk)
+    lo, hi = b.first_page if first is None else first, b.last_page if last is None else last
+    found = (page_xml(b.abbr, n) for n in range(lo, hi + 1))
+    return pts_xml.document(b.abbr, b.title, [p for p in found if p], gretil.ATTRIBUTION)
+
+
+def corruptions(bk: Union[int, str], first: Optional[int] = None, last: Optional[int] = None) -> list:
+    """`(volume, page, line, type, stretch)` of what `<corruption>` marks in those pages."""
+    return [(p.abbr, p.page_no, line, kind, what)
+            for p in pages(bk, first, last) for kind, what, line in p.corruption]
 
 
 def _gretil_row(book_no: int, page_no: int, cruda: bool = False,
@@ -111,6 +145,15 @@ def _gretil_row(book_no: int, page_no: int, cruda: bool = False,
     if limpia and not cruda:
         from foureditions.sources import pts_clean
         pg = pts_clean.page(abbr, page_no)
+        if pg is not None and FROM_XML:
+            got = _from_xml(abbr, page_no)
+            text = got.text
+            if any(x.startswith('(') for x in got.editorial):
+                # as `split_editorial` leaves it: tables that place a sign by its column count on it
+                # (`collate._feer_groups`)
+                text = re.sub(r'[ \t]{2,}', ' ', text)
+            return {'page_no': pg.numero, 'head': pg.encabezado, 'unitext': text,
+                    'apparatus': pg.aparato, 'editorial': got.editorial, 'corruption': got.corruption}
     else:
         pg = (gretil.reviewed().get((abbr, page_no)) or gretil.paginas(abbr).get(page_no)) \
             if cruda and abbr not in gretil.TRANSCRIBED else gretil.page(abbr, page_no)
@@ -1215,6 +1258,7 @@ class Page:
     edition: str = MULA
     editorial: tuple = ()          # editorial notes originally on the page
     without_braces: str = ''           # `text` without material braced by the database
+    corruption: tuple = ()             # `(type, stretch, line)`: what its XML marks (`pts_xml`)
 
     @property
     def is_blank(self) -> bool:
@@ -1272,8 +1316,14 @@ def page(bk: Union[int, str], page_no: int, edition: str = MULA,
                     fix_head(head), apparatus or '', edition)
     body, notes = _without_headings(abbr, *split_editorial(clean(unitext)))
     return Page(no, page_no, abbr, body,
-                fix_head(head), apparatus or '', edition, notes,
-                _without_headings(abbr, split_editorial(clean(unitext, sin_llaves=True))[0], ())[0])
+                fix_head(head), apparatus or '', edition, _of_xml(r, 'editorial') + notes,
+                _without_headings(abbr, split_editorial(clean(unitext, sin_llaves=True))[0], ())[0],
+                _of_xml(r, 'corruption'))
+
+
+def _of_xml(row, field: str) -> tuple:
+    """What the page's XML says besides its text; nothing in a row of the database."""
+    return tuple(row.get(field) or ()) if isinstance(row, dict) else ()
 
 
 def pages(bk: Union[int, str], first: Optional[int] = None, last: Optional[int] = None,
@@ -1299,8 +1349,9 @@ def pages(bk: Union[int, str], first: Optional[int] = None, last: Optional[int] 
                                             r['head'], r['unitext'], r['apparatus'])
         body, notes = _without_headings(b.abbr, *split_editorial(clean(unitext)))
         yield Page(b.book_no, r['page_no'], b.abbr, body,
-                   fix_head(head), apparatus or '', edition, notes,
-                   _without_headings(b.abbr, split_editorial(clean(unitext, sin_llaves=True))[0], ())[0])
+                   fix_head(head), apparatus or '', edition, _of_xml(r, 'editorial') + notes,
+                   _without_headings(b.abbr, split_editorial(clean(unitext, sin_llaves=True))[0], ())[0],
+                   _of_xml(r, 'corruption'))
 
 
 def text(bk: Union[int, str], first: Optional[int] = None, last: Optional[int] = None,

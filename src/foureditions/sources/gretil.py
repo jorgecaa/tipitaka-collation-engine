@@ -128,8 +128,9 @@ class Page:
 
 
 #: On two pages (DN II 282, SN II 129) GRETIL's conversion took all digits
-#: for note calls, also that of the page mark.
-_PAGE = re.compile(r'<b>\[page (?:<span class="red"><sup>)?(\d+)'
+#: for note calls, also that of the page mark. On one (Ap 9) blanks come before the mark, and the page
+#: was read as the end of the one before, with its running head (2026-12-25).
+_PAGE = re.compile(r'<b>\s*\[page (?:<span class="red"><sup>)?(\d+)'
                      r'(?:</sup></span>)?\]</b><BR>\n')
 _NOTES = re.compile(r'<span class="red">-{10,}<BR>\n?(.*?)</span>(?:<BR>)?\n?', re.S)
 _HEAD = re.compile(r'<i>(.*?)</i><BR>\n', re.S)
@@ -251,12 +252,17 @@ def part(fuente: str, abrevia: bool = True, mark_calls: bool = False) -> dict:
     out = {}
     for i in range(1, len(z), 2):
         c = z[i + 1]
+        if mark_calls:                # what is stripped for the collation (`pts_strip`)
+            from foureditions.sources import pts_strip
+            c = pts_strip.canonical(c)
         notes = '\n'.join(_plain(n).strip('\n') for n in _NOTES.findall(c))
         c = _NOTES.sub('', c)
         m = _HEAD.match(c)
         head = _plain(m.group(1)).strip() if m else ''
         if m:
             c = c[m.end():]
+        if mark_calls:
+            c = pts_strip.heads_inside(c)[0]
         out[int(z[i])] = Page(int(z[i]), head, cuerpo(c, abrevia, mark_calls), notes)
     return out
 

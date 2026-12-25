@@ -118,6 +118,34 @@ Mᵉ is downloaded file by file from `data/manifests/ms-sn1.sha256`. Each line i
 
 The manifest itself is verified against the `sha256` in the lock.
 
+### The PTS page in XML
+
+The collation reads each PTS page from an XML made on the fly; nothing of it is stored:
+
+```
+GRETIL HTML → pts_strip (apparatus, calls, running head out) → pts_clean (kept) → pts_xml → pts.page → collation
+```
+
+```xml
+<page n="172" vol="I" edition="P">
+<lb n="31"/>pubbe evarūpaṃ <corruption type="crux">†vabbhācitam-etan-ti</corruption>. …
+</page>
+```
+
+| Element | What it is | Collated |
+|---|---|---|
+| `page` | a printed page; `n`, `vol` (only in works of several volumes), `edition` (`P`, the VRI's letter for the PTS) | yes |
+| `lb` | a printed line | — |
+| `pe` | an abbreviation mark, as printed | yes |
+| `editorial` | the editor's English; with `type="reference"`, a bracket that sends to another passage | no; a reference is read as a row of dots |
+| `folio` | a leaf of the edition before, `[F. 14]` | no |
+| `corruption` | a corrupt stretch; `type` says what was seen | yes: it is marked, not decided |
+
+`pts.xml('MN I', 171, 173)` gives a stretch as a whole document (`TEI.2`), and `pts.corruptions('MN I')` lists
+what is marked. The criterion of each `type` is in `sources/pts_corruption.py`. The Jātaka (verses only), the
+Yamaka, the Paṭṭhāna and the Cūḷaniddesa go by their own paths, which read GRETIL's lines by number, and do not
+pass through this XML.
+
 ## Updating Buddha Jayanti and Mᵉ files
 
 **Buddha Jayanti.** The fetch step keeps `type`, `level` and `noAudio`, converts

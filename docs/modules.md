@@ -57,6 +57,10 @@ and its data. `alignment/collate.py` opens it with `sandhi_engine.load()`.
 | `sources/ke.py` | `_body_of`, `sheets_of`, `page_text` | Khmer reader |
 | `sources/pts.py` | `page`, `book`, `parse_ref` | PTS reader, from GRETIL |
 | `sources/gretil.py` | `page`, `numbers`, `corrections` | GRETIL parsing and PTS corrections |
+| `sources/pts_strip.py` | `canonical`, `strip` | takes the apparatus, the note calls and the running head out of a PTS page, and says what it took |
+| `sources/pts_clean.py` | `page`, `volumes` | the stripped pages, kept in `data/derived/pts-limpio/` |
+| `sources/pts_xml.py` | `page_xml`, `read`, `document` | the stripped page as XML, made on the fly, and its text back for the collation |
+| `sources/pts_corruption.py` | `segments` | the corrupt stretches of a PTS page, for `<corruption>` |
 | `sources/bjt.py` | `page`, `clean`, `book` | Buddha Jayanti reader |
 | `sources/ms.py` | `link`, `span`, `segments` | Mahāsaṅgīti reader |
 | `apparatus/sigla.py` | `of_edition`, `name_of` | sigla `Bᵉ` … `Mᵉ` |

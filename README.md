@@ -232,7 +232,7 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   of the new style and some related ones were run on them.
 - All 61 files, and the new style, were made again on 25 December 2026, without errors: 292,597 notes. 983 readings
   «in full in part» of Sᵉ, Kᵉ and Eᵉ became reliable, after the check was measured in them. The complete test
-  suite was run on that code: 1,361 passed, 7 were skipped and 1 failed as expected.
+  suite was run on that code: 1,282 passed, 6 were skipped and 1 failed as expected.
 
 ## How much it finds
 

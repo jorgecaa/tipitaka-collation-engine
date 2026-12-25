@@ -1692,6 +1692,10 @@ def texts(units: list, i: int, report: dict = None,
         # identifies words absent from the printed book
         pieces[WITHOUT_BRACES] = [(f'{p.abbr} {n}', p.without_braces)
                               for n, p in ps if p and p.text]
+        # what the page's XML marks as `<corruption>`: it is reported, and its words are collated all the same
+        damaged = [[f'{p.abbr} {n}', line, kind, what] for n, p in ps if p for kind, what, line in p.corruption]
+        if damaged:
+            report['pts: segmentos corruptos'] = damaged
         t = ' '.join(p.text for _, p in ps if p)
         if FEER_EXPANSION and _pts.book(pg[0]).abbr.startswith('SN '):
             feer_printed = t

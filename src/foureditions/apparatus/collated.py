@@ -6557,7 +6557,7 @@ _AFTER_COLLATION = ('collated', 'verify', 'xml_notes', 'revision', 'relocate_',
 #: phase 2): measured on 30 units, none of their functions is called by the collation outside
 #: `collate.texts`
 _READERS_BY_UNIT = ('se.py', 'bjt.py', 'gretil.py', 'pts.py', 'pts_clean.py', 'ms.py', 'ke.py',
-                    'transcriptions.py')
+                    'transcriptions.py', 'pts_strip.py', 'pts_corruption.py', 'pts_xml.py')
 _EDITION_DATA_BY_UNIT = (
     'tailandesa (Canonical)', 'camboyana (khmer/Canonical)', 'camboyana, índice, rótulos y páginas',
     'BJT (bjt-roman)', 'Mahāsaṅgīti (ms-pli)', 'PTS (GRETIL)',

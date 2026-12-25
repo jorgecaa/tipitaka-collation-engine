@@ -19,6 +19,7 @@ it belongs to a tool outside the main builds.
 | `FOUREDITIONS_MS_BOOKS` | `0` reads Mᵉ by the row's id and its windows instead of the whole-book mapping (`sources/ms_books.py`) |
 | `FOUREDITIONS_PTS` | PTS source; default `gretil` |
 | `FOUREDITIONS_PTS_LIMPIO` | `0` does not use the cleaned PTS files |
+| `FOUREDITIONS_PTS_XML` | `0` takes the text of a PTS page from the cleaned files, not from its XML |
 | `FOUREDITIONS_CACHE_LEXICO_PTS` | `0` does not keep the hyphen counts on disk |
 | `FOUREDITIONS_SALIDAS` | output folder; set by `regenerate` |
 | `FOUREDITIONS_VERIFY_CORES` | processes used for verification; same limit as `COLACIONADA_PROCESOS` |

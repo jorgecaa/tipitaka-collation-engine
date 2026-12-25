@@ -27,9 +27,11 @@ which is kept exactly, indentation included):
     @pagina 3
     @llamada 7 21 1              (line, column, number)
     @sin-marcas                  (a page read from the scan or transcribed: calls not known)
+    @quitado llamada: †          (what `pts_strip.strip` took out besides, and of what kind)
     \t     1 BB viharanti for 1-1.
 
-What is read back is `gretil.clean_page` letter for letter (`tests/test_pts_clean.py`).
+What is read back is `gretil.clean_page` after `pts_strip.strip`, letter for letter
+(`tests/test_pts_xml.py`). The column of a call is counted before `strip`.
 
     python -m foureditions.sources.pts_clean            # build what is missing or stale
     python -m foureditions.sources.pts_clean --all      # rebuild every volume
@@ -44,12 +46,12 @@ import sys
 import tempfile
 
 from foureditions.config.runtime import project_path, module_file
-from foureditions.sources import gretil
+from foureditions.sources import gretil, pts_strip
 
 FOLDER = project_path('pts-limpio')
 #: version of the format: changing it makes every file stale
 SCHEMA = 1
-_CODE = ('foureditions.sources.gretil', 'foureditions.sources.pts_clean',
+_CODE = ('foureditions.sources.gretil', 'foureditions.sources.pts_clean', 'foureditions.sources.pts_strip',
          'foureditions.sources.transcriptions')
 
 
@@ -126,9 +128,10 @@ def build(volume: str) -> str:
         pg, calls = gretil.clean_page(volume, n)
         if pg is None:
             continue
+        body, removed = pts_strip.strip(pg.texto, volume)
         text += [f'@pagina {n}', f'@cabecera {pg.encabezado}']
         number = 0
-        for line in pg.texto.split('\n'):
+        for line in body.split('\n'):
             if line.strip():
                 number += 1
                 text.append(f'{number}\t{line}')
@@ -140,6 +143,7 @@ def build(volume: str) -> str:
             notes.append('@sin-marcas')
         else:
             notes += [f'@llamada {ln} {col} {label}' for ln, col, label in calls]
+        notes += [f'@quitado {kind}: {what}' for kind, what in removed]
         notes += [f'\t{line}' for line in pg.aparato.split('\n')] if pg.aparato else []
         notes.append('@fin')
     t, a = paths(volume)
