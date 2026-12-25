@@ -9,6 +9,10 @@ Two things:
 
     python -m foureditions.research.precision.measure_ce_texts --out ext_before
     python -m foureditions.research.precision.measure_ce_texts --compare ext_before ext_after
+    python -m foureditions.research.precision.measure_ce_texts --xml [--procesos 3]
+
+**xml** (phase 2): in every page of every work of Cᵉ but the commentaries, the words read back from its XML
+(`ce_xml`) against those of its sheet, the passages marked against the references, and the calls to notes.
 
 The units are those of `units` and `declared`; `reserved` is not read. Writes
 `research/precision/peyyala_ce_<name>_sources.tsv`, `_texts.tsv` and `_texts_summary.json`.
@@ -20,6 +24,7 @@ import argparse
 import csv
 import hashlib
 import json
+import multiprocessing
 import os
 
 from foureditions.research.precision.measure_gate_divisions import _collate, _table
@@ -92,15 +97,49 @@ def compare(before: str, after: str, show: int = 40) -> None:
                   sep=' | ')
 
 
+def _xml_of(file: str) -> dict:
+    from foureditions.sources import bjt, ce_peyyala, ce_xml, layout_kinds
+    n = {'files': 1, 'pages': 0, 'words': 0, 'pages with other words': 0, 'pages with a call': 0,
+         'parts of a passage': 0, 'passages with other words': 0}
+    parts = {}
+    for page in sorted(bjt._pages(file)):
+        words, got = layout_kinds.bjt_sheet(file, page, True)[0], ce_xml.page(file, page)
+        n['pages'] += 1
+        n['words'] += len(words)
+        n['pages with other words'] += got.words != words or layout_kinds.bjt_text(file, page, True) != ' '.join(words)
+        n['pages with a call'] += '{' in ce_xml.xml(file, page)
+        n['parts of a passage'] += len(got.passages)
+        for p in got.passages:
+            parts.setdefault(p.ref, []).append(' '.join(words[p.first - 1:p.last]))
+    good, stale = ([], 0) if file.startswith(ce_peyyala.OUT_OF_SCOPE) else ce_peyyala.passages(file)
+    n['passages with other words'] = sum(' '.join(parts.pop(x['from'], ())) != x['text'] for x in good) + len(parts)
+    return {**n, 'passages': len(good), 'references that no longer hold': stale}
+
+
+def xml(processes: int) -> None:
+    from foureditions.sources import bjt
+    files = [f for f in bjt._names() if not f.startswith('atta-')]
+    total = {}
+    with multiprocessing.get_context('fork').Pool(processes) as pool:
+        for n in pool.imap_unordered(_xml_of, files, chunksize=1):
+            for k, v in n.items():
+                total[k] = total.get(k, 0) + v
+    print(json.dumps(total, ensure_ascii=False, indent=1))
+
+
 if __name__ == '__main__':
     csv.field_size_limit(10 ** 9)
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--out')
     ap.add_argument('--compare', nargs=2)
+    ap.add_argument('--xml', action='store_true')
+    ap.add_argument('--procesos', type=int, default=3)
     a = ap.parse_args()
     if a.compare:
         compare(*a.compare)
     elif a.out:
         run(a.out)
+    elif a.xml:
+        xml(a.procesos)
     else:
-        ap.error('--out or --compare')
+        ap.error('--out, --compare or --xml')

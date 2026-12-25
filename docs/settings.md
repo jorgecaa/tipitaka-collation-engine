@@ -20,6 +20,7 @@ it belongs to a tool outside the main builds.
 | `FOUREDITIONS_PTS` | PTS source; default `gretil` |
 | `FOUREDITIONS_PTS_LIMPIO` | `0` does not use the cleaned PTS files |
 | `FOUREDITIONS_PTS_XML` | `0` takes the text of a PTS page from the cleaned files, not from its XML |
+| `FOUREDITIONS_CE_XML` | `0` takes the words of a Cᵉ page from its sheet, not from its XML |
 | `FOUREDITIONS_CACHE_LEXICO_PTS` | `0` does not keep the hyphen counts on disk |
 | `FOUREDITIONS_SALIDAS` | output folder; set by `regenerate` |
 | `FOUREDITIONS_VERIFY_CORES` | processes used for verification; same limit as `COLACIONADA_PROCESOS` |

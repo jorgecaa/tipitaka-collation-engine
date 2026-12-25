@@ -1,7 +1,7 @@
 # Plan: los peyyāla extendidos de Cᵉ, identificados antes del cotejo
 
 Estado: propuesto el 2026-12-25. Fase 0 hecha ese día; fase 1 hecha, con la muestra respondida
-por Claude a petición de Jorge. El cotejo no se ha tocado. Rama: `ce`, creada desde
+por Claude a petición de Jorge. Fase 2 hecha: el cotejo lee Cᵉ de su XML y da las mismas notas. Rama: `ce`, creada desde
 `main` (`fa279f54`).
 Este archivo basta para ejecutar el trabajo con el contexto vacío. Sustituye al borrador del encargo
 (`/home/jorge/Escritorio/ce.md`); si difieren, vale este.
@@ -291,6 +291,19 @@ completa no se ha repetido: pasan las 179 pruebas de los módulos cercanos.
 
 **Hecho cuando:** ninguna palabra cambia, el aparato no aparece, y las unidades de la fase 0 dan las mismas notas
 con las marcas puestas y `CE_PEYYALA` apagado.
+
+**Resultado (2026-12-25): hecha.** `CE_PEYYALA` no existe hasta la fase 3: hoy nada lee las marcas.
+
+- `ce_xml.py`, compilado. `layout_kinds.bjt_text` toma de él el texto de la página; `FOUREDITIONS_CE_XML=0` lo salta.
+- Cada entrada de la página lleva delante `<entry n type/>`, vacía; las abreviaciones van en `<pe>`. El pasaje es
+  `<peyyala-extended ref="vp-cv:4#79">`: `ref` lo nombra en el archivo de referencias. El que pasa de página repite `ref`
+  en cada parte y lleva `part` (`I`, `M`, `F`).
+- `measure_ce_texts --xml`: en las 192 obras, 15.700 páginas y 2.940.304 palabras, ninguna palabra cambia y no queda
+  ninguna llamada a nota. Los 10.418 pasajes están marcados, en 10.527 partes, con su texto exacto; ninguna referencia ha
+  dejado de valer. Tarda 7 segundos.
+- `measure_peyyala_ce` en `units` y `declared`, y los textos de la fase 0: los nueve archivos, iguales byte a byte.
+- Batería completa: 1.384 pruebas pasan, 6 se saltan y 1 falla como está previsto. 380 segundos, con los archivos de
+  pruebas repartidos de uno en uno entre tres procesos (`xargs -P3`), en vez de 498 en tres partes fijas.
 
 ### Fase 3. La colación
 

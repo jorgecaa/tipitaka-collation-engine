@@ -185,18 +185,17 @@ def _bjt_closing(f: str) -> frozenset:
     return frozenset(out)
 
 
-@functools.lru_cache(maxsize=1024)
-def bjt_sheet(f: str, n: int, titles: bool):
-    """`(words, kinds)` of BJT page `f:n` as the collation's sheet: the body entries, and with
-    `titles` also the headings and centred lines, each normalised and cleaned on its own (the
-    same words as the whole page's: 1,328 of 1,328 pages measured, 2026-12-12). `None` if the
-    page cannot be read."""
+def bjt_entries(f: str, n: int, titles: bool):
+    """`[(entry, kind, words)]` of BJT page `f:n`: the body entries, and with `titles` also the
+    headings and centred lines, each normalised and cleaned on its own (the same words as the
+    whole page's: 1,328 of 1,328 pages measured, 2026-12-12). `None` if the page cannot be
+    read."""
     from foureditions.alignment import pali_norm as pn
     from foureditions.sources import bjt
     p = bjt.page(f, n)
     if p is None:
         return None
-    words, kinds = [], []
+    out = []
     closing = _bjt_closing(f) if BJT_CLOSING_TITLES and titles else frozenset()
     for j, e in enumerate(p.entries):
         k = _bjt_kind(e)
@@ -204,14 +203,27 @@ def bjt_sheet(f: str, n: int, titles: bool):
             k = COLOPHON
         if not e.is_body and not titles:
             continue
-        ws = bjt.clean(pn.normalize(e.text, 'bjt', fold_case=False, libro=p.book)).split()
-        words.extend(ws)
-        kinds.extend([k] * len(ws))
-    return tuple(words), tuple(kinds)
+        out.append((e, k, bjt.clean(pn.normalize(e.text, 'bjt', fold_case=False, libro=p.book)).split()))
+    return out
+
+
+@functools.lru_cache(maxsize=1024)
+def bjt_sheet(f: str, n: int, titles: bool):
+    """`(words, kinds)` of BJT page `f:n` as the collation's sheet (`bjt_entries`, one after
+    another). `None` if the page cannot be read."""
+    got = bjt_entries(f, n, titles)
+    if got is None:
+        return None
+    return tuple(w for _, _, ws in got for w in ws), tuple(k for _, k, ws in got for _ in ws)
 
 
 def bjt_text(f: str, n: int, titles: bool) -> str:
-    """The page's sheet text (see `bjt_sheet`), or `''`."""
+    """The page's sheet text (see `bjt_sheet`), or `''`: with `titles`, as the collation asks for it,
+    taken from the page's XML (`ce_xml`)."""
+    from foureditions.sources import ce_xml
+    if titles and ce_xml.FROM_XML:
+        got = ce_xml.page(f, n)
+        return got.text if got else ''
     got = bjt_sheet(f, n, titles)
     return ' '.join(got[0]) if got else ''
 
