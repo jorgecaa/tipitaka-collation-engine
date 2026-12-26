@@ -33,7 +33,8 @@ MODULES = ('collatex_fast', 'colony_fast', 'sequences_fast', 'elementary_fast',
            'rows_fast',
            'xml_fast',
            'verify_fast',
-           'bounds_fast')
+           'bounds_fast',
+           'books_fast')
 #: Compiler flags. `-O3`; AVX2 is not a global flag: the kernels of `simd.h` carry their own
 #: `target("avx2")` and are chosen at run time, so the modules run on any x86-64.
 CFLAGS = ['-O3']

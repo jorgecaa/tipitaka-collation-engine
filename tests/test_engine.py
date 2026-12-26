@@ -491,13 +491,14 @@ def test_the_bjt_index_numbers_the_patthana_pages_by_ones():
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='needs the derived units table')
 @pytest.mark.lento
-def test_the_ce_window_crosses_into_the_following_files_of_its_book():
+def test_the_ce_window_crosses_into_the_following_files_of_its_book(monkeypatch):
     """Vin VIII.56 opens at `vp-pv-2:264` and ends in `vp-pv-14` (`BJT_WINDOW_CROSSES_FILES`,
     2026-12-09): its window of Cᵉ follows on through `vp-pv-5`, every page under its own
     citation, and `testimony` walks the same pages. Vin II.30, last of `vp-prj-4`, does not
     cross: the row after it is in another book, which bounds nothing."""
     from foureditions.alignment import collate, testimony
     assert collate.BJT_WINDOW_CROSSES_FILES
+    monkeypatch.setattr(collate, 'CE_WINDOWS', False)       # the rule where no window is prepared
     units = collate._units()
     i = collate.locate(units, 'Vin VIII.56')
     assert collate._bjt_page(units[i]) == ('vp-pv-2', 264)
@@ -526,6 +527,7 @@ def test_the_ce_window_goes_on_to_the_closing_of_the_unit(monkeypatch, unit, cap
     """`BJT_WINDOW_REACHES_CLOSING` (docs/PLAN-peyyalas-ce.md, S1 and S2): past the cap only
     where the pages left out bring the closing, and the report says when the cap cuts."""
     from foureditions.alignment import collate, testimony
+    monkeypatch.setattr(collate, 'CE_WINDOWS', False)       # the rule where no window is prepared
     units = collate._units()
     i = collate.locate(units, unit)
 
@@ -1470,7 +1472,7 @@ def test_no_book_paged_otherwise_takes_the_vri_mark(monkeypatch):
 
 @pytest.mark.skipif(not (ROOT / 'data' / 'derived' / 'foureditions.json').is_file(),
                     reason='requires the unit table')
-def test_a_window_with_few_anchors_is_cut_only_beside_a_neighbour():
+def test_a_window_with_few_anchors_is_cut_only_beside_a_neighbour(monkeypatch):
     """`TRIM_UNANCHORED`, each edge read on the page. Cut: Vin V.41 (Eᵉ), after the chapter before;
     SN 1.8 (Eᵉ), before «mānakāma». Not cut: what follows in SN 22.147 (Cᵉ), whose close the BJT words
     otherwise. Vin VI.88 (Cᵉ), whose own navaka came after one that opens the same, is no longer
@@ -1479,6 +1481,7 @@ def test_a_window_with_few_anchors_is_cut_only_beside_a_neighbour():
     from foureditions.research.precision.measure_unanchored import windows
 
     assert co.TRIM_UNANCHORED is False
+    monkeypatch.setattr(co, 'CE_WINDOWS', False)            # the rule where no window is prepared
     units = co._units()
 
     def cuts(uid, siglum):

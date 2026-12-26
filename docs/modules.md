@@ -49,6 +49,8 @@ and its data. `alignment/collate.py` opens it with `sandhi_engine.load()`.
 | `alignment/collate.py` | `texts`, `variantes`, `_collate`, `blocks`, `trim_window`, `_for_collation`, `_junta_ms` | the collation path |
 | `alignment/pali_norm.py` | `document`, `normalize`, `vocabulary_overlap` | extraction assembly and notation conversion |
 | `alignment/colony.py` | `swarm` | abbreviation-span walk |
+| `alignment/ce_windows.py` | `bounds`, `sheets`, `stale` | the prepared windows of Cᵉ (`data/units/ce-ventanas.json`) |
+| `alignment/ce_windows_build.py` | `pairs`, `borders`, `build` | makes that file: the two editions aligned word by word, book by book; not part of the collation |
 | `alignment/expansion.py` | `spans_in_base` | expansion-based span location |
 | `alignment/anchors.py` | anchor and block helpers | block construction |
 | `alignment/sequences.py`, `elementary.py`, `peyyala.py` | sequence and abbreviation helpers | preparation |

@@ -40,7 +40,7 @@ def _edges(uid: str, e: str):
         pytest.skip('needs the PTS source')
     units = co._units()
     got = {}
-    old, flag = co.bounded, co.AUTO_BOUNDS
+    old, flag, prepared = co.bounded, co.AUTO_BOUNDS, co.CE_WINDOWS
 
     def spy(base_txt, t, ed, report=None, u=None):
         r = old(base_txt, t, ed, report, u)
@@ -53,6 +53,7 @@ def _edges(uid: str, e: str):
     def stop(*a, **k):
         raise Stop
     co.bounded, co.AUTO_BOUNDS = spy, True
+    co.CE_WINDOWS = False               # the prepared windows of Cᵉ do not go through this rule
     abbr = co.abbreviate_after
     co.abbreviate_after = stop
     try:
@@ -63,7 +64,7 @@ def _edges(uid: str, e: str):
         except Stop:
             pass
     finally:
-        co.bounded, co.AUTO_BOUNDS, co.abbreviate_after = old, flag, abbr
+        co.bounded, co.AUTO_BOUNDS, co.abbreviate_after, co.CE_WINDOWS = old, flag, abbr, prepared
     return [str(x) for x in got[e]]
 
 

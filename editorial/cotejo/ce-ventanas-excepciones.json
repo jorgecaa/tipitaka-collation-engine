@@ -1,0 +1,246 @@
+{
+ "_": "Decisiones leídas para data/units/ce-ventanas.json (docs/PLAN-ventanas-ce.md). Las aplica ce_windows_build; sobreviven a una nueva generación. «sigue»: primera palabra de Cᵉ de lo que va tras la unidad. «desde»/«hasta»: primera y última palabra de la unidad, donde Cᵉ la imprime en otro sitio. Un lugar es hoja y orden de la palabra en ella, desde 1.",
+ "excepciones": [
+  {
+   "unidad": "AN 4.277-303",
+   "sigue": [
+    "an-4-5:496",
+    31
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "tras el uddāna del vagga, el peyyāla de rāga abre lo que sigue"
+  },
+  {
+   "unidad": "AN 6.143-169",
+   "sigue": [
+    "an-6-2:272",
+    106
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "Cᵉ separa aquí los suttas que la base junta; el título siguiente abre la unidad siguiente"
+  },
+  {
+   "unidad": "AN 1.600-611",
+   "desde": [
+    "an-1:92",
+    105
+   ],
+   "hasta": [
+    "an-1:92",
+    120
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "el texto de la base en esta unidad son solo las dos primeras oraciones"
+  },
+  {
+   "unidad": "AN 2.231-246",
+   "desde": [
+    "an-2:194",
+    66
+   ],
+   "hasta": [
+    "an-2:194",
+    171
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "el rāgapeyyāla que cierra el Dukanipāta, hasta el Tikanipāta"
+  },
+  {
+   "unidad": "SN 45.180",
+   "sigue": [
+    "sn-5:138",
+    4
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "el texto de Cᵉ sin pareja pertenece a la unidad que sigue"
+  },
+  {
+   "unidad": "SN 54.17",
+   "desde": [
+    "sn-5-7:136",
+    4
+   ],
+   "hasta": [
+    "sn-5-7:136",
+    42
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "Cᵉ imprime los suttas 17–20 uno a uno; las unidades de la base se solapan"
+  },
+  {
+   "unidad": "SN 54.18",
+   "desde": [
+    "sn-5-7:136",
+    46
+   ],
+   "hasta": [
+    "sn-5-7:136",
+    52
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como SN 54.17"
+  },
+  {
+   "unidad": "SN 54.19",
+   "desde": [
+    "sn-5-7:136",
+    56
+   ],
+   "hasta": [
+    "sn-5-7:136",
+    62
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como SN 54.17"
+  },
+  {
+   "unidad": "SN 54.20",
+   "desde": [
+    "sn-5-7:136",
+    66
+   ],
+   "hasta": [
+    "sn-5-7:136",
+    103
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como SN 54.17"
+  },
+  {
+   "unidad": "Vin VIII.14",
+   "sigue": [
+    "vp-pv:98",
+    66
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "el catecismo de Cᵉ repite la fórmula; la frontera es la de la regla siguiente"
+  },
+  {
+   "unidad": "Vin I.29",
+   "sigue": [
+    "vp-prj-3-4:372",
+    134
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "«vinītavatthu» y su uddāna abren los casos, que la base trae en la unidad siguiente"
+  },
+  {
+   "unidad": "Vin II.1",
+   "sigue": [
+    "vp-prj-4:502",
+    102
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "«dutiyakaṭhinasikkhāpadaṃ» es el título de la regla siguiente"
+  },
+  {
+   "unidad": "Ja 150",
+   "sigue": [
+    "kn-jat:62",
+    2
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "«dukanipāto» y «daḷhavaggo» abren Ja 151"
+  },
+  {
+   "unidad": "Ja 541",
+   "desde": [
+    "kn-jat-22:78",
+    88
+   ],
+   "hasta": [
+    "kn-jat-22:114",
+    89
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "Cᵉ imprime el Mahānipāta en otro orden; leído título a título"
+  },
+  {
+   "unidad": "Ja 542",
+   "desde": [
+    "kn-jat-22-6:294",
+    2
+   ],
+   "hasta": [
+    "kn-jat-22-6:352",
+    120
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como Ja 541"
+  },
+  {
+   "unidad": "Ja 543",
+   "desde": [
+    "kn-jat-22-6:148",
+    2
+   ],
+   "hasta": [
+    "kn-jat-22-6:188",
+    69
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como Ja 541"
+  },
+  {
+   "unidad": "Ja 544",
+   "desde": [
+    "kn-jat-22:116",
+    2
+   ],
+   "hasta": [
+    "kn-jat-22:146",
+    133
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como Ja 541"
+  },
+  {
+   "unidad": "Ja 545",
+   "desde": [
+    "kn-jat-22-6:188",
+    71
+   ],
+   "hasta": [
+    "kn-jat-22-6:224",
+    90
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como Ja 541"
+  },
+  {
+   "unidad": "Ja 546",
+   "desde": [
+    "kn-jat-22-6:226",
+    2
+   ],
+   "hasta": [
+    "kn-jat-22-6:292",
+    101
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como Ja 541"
+  },
+  {
+   "unidad": "Ja 547",
+   "desde": [
+    "kn-jat-22-10:354",
+    2
+   ],
+   "hasta": [
+    "kn-jat-22-10:486",
+    70
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "como Ja 541"
+  },
+  {
+   "unidad": "Thag 10.6",
+   "sigue": [
+    "kn-thag:160",
+    125
+   ],
+   "fecha": "2026-12-25",
+   "motivo": "el título «upasenattheragāthā» cierra a Upasena"
+  }
+ ]
+}

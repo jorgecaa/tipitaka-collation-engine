@@ -850,10 +850,32 @@ def _closing_page(file: str, start: int, end: int, bound: int, base: str) -> Opt
     return page if best >= CLOSING_GAIN * len(closing) else None
 
 
+#: **The windows of Cᵉ, worked out beforehand** (2026-12-25, Jorge: «lograr la alineación completa y
+#: precisa entre las ventanas de Ce y Be… Puedes usar o crear datos preprocesados»;
+#: docs/PLAN-ventanas-ce.md). `data/units/ce-ventanas.json` (`ce_windows`) says, for each unit, the first
+#: and the last word of Cᵉ, from the two editions aligned word by word over the whole book. Where a
+#: unit has its row, its sheets are read and its window is cut there, and neither the page of the
+#: table, nor the anchors, nor the titles are asked. A row whose words have moved is not used: the
+#: unit keeps the rule below, and it is counted (`ce_windows.STALE`). The addresses count the words
+#: of the sheet with its titles, so it needs `CE_TITLES_IN`. `FOUREDITIONS_CE_WINDOWS=0`: as before.
+CE_WINDOWS = os.environ.get('FOUREDITIONS_CE_WINDOWS', '1') != '0'
+
+
+def _ce_windows():
+    """The module of the prepared windows, or None if they are not used."""
+    if not (CE_WINDOWS and CE_TITLES_IN):
+        return None
+    from foureditions.alignment import ce_windows
+    return ce_windows
+
+
 def _bjt_end(units: list, i: int, words: int, report: Optional[dict] = None) -> Optional[int]:
     """Last page number of unit `i`'s BJT window in its own file: the next unit's page or the
     cap, whichever comes first, and past the cap to the unit's closing
     (`BJT_WINDOW_REACHES_CLOSING`). The collation and `testimony` read the same window."""
+    prepared = _ce_windows()
+    if prepared and (sheets := prepared.sheets(units[i].get('id'))):
+        return sheets[-1][1]            # `_bjt_window` gives those same sheets
     end = _until_the_next(units, i, _bjt_page, limit('bjt', words),
                           skip_quarantine=BJT_WINDOW_SKIPS_QUARANTINE)
     if end is None:
@@ -884,7 +906,12 @@ def _bjt_window(units: list, i: int, pb: tuple, end_b: int, tope: int) -> list:
     be; a next unit in another book bounds nothing, and the last unit of a book reads on
     to the budget (`BJT_WINDOW_CROSSES_FILES`). Only asked when the window reaches the
     end of its file and the next unit is not in it.
+
+    With `CE_WINDOWS`, the sheets of the unit's prepared window, and nothing else is asked.
     """
+    prepared = _ce_windows()
+    if prepared and (sheets := prepared.sheets(units[i].get('id'))):
+        return sheets
     step0 = _bjt.step(pb[0])
     out = [(pb[0], n) for n in range(pb[1], end_b + 1)]
     aqui = _bjt_page(sig) if (sig := _bjt_next_row(units, i)) else None
@@ -2589,8 +2616,16 @@ def _silences_by_hand(out: list, unit, quiet: dict) -> None:
 
 
 def _window_exception(t, sheets, e: str, report: dict):
-    """`t` cut to the words between the unit's exception borders, or None."""
-    bounds = WINDOW_EXCEPTIONS.get(((sheets or {}).get(UNIT_ID), e))
+    """`t` cut to the words between the unit's borders, prepared (`CE_WINDOWS`) or read case by case
+    (`WINDOW_EXCEPTIONS`), or None."""
+    unit = (sheets or {}).get(UNIT_ID)
+    prepared = _ce_windows() if e == 'bjt' and unit else None
+    bounds = prepared.bounds(unit) if prepared else None
+    cut = 'Ce: palabras fuera de la ventana preparada' if bounds else 'palabras cortadas por excepción de ventana'
+    if prepared and prepared.stale(unit):
+        report[prepared.STALE] = report.get(prepared.STALE, 0) + 1
+    # before the exceptions: that of SN 38.2 counts the words of its sheet without the titles
+    bounds = bounds or WINDOW_EXCEPTIONS.get((unit, e))
     if not bounds:
         return None
     if bounds == NOT_COLLATED:
@@ -2607,8 +2642,7 @@ def _window_exception(t, sheets, e: str, report: dict):
             and lo <= (order.get(w.origin[0][0], -1), w.origin[0][1])
             and (order.get(w.origin[-1][0], len(order)), w.origin[-1][1]) <= hi]
     n = len(t.split()) - len(keep)
-    report['palabras cortadas por excepción de ventana'] = \
-        report.get('palabras cortadas por excepción de ventana', 0) + n
+    report[cut] = report.get(cut, 0) + n
     return Text(keep)
 
 

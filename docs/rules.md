@@ -19,6 +19,19 @@ code changes: `BASE` in `alignment/collate.py`, and `normalize()` in
 `pali_norm.document()` reads the cited page and the next one for Eᵉ and Cᵉ. The
 collation window in `collate.texts()` can be longer.
 
+**The windows of Cᵉ are prepared.** Since 25 December 2026 each unit collated with Cᵉ has
+its first and last word of Cᵉ written in `data/units/ce-ventanas.json`, as sheet and
+order of the word in it (`docs/PLAN-ventanas-ce.md`). The two editions are aligned word
+by word over the whole book, so that where two neighbours say the same the order of the
+book decides, and each border falls between the last word paired with one unit and the
+first paired with the next; titles, colophons and uddānas go by what they are. The
+collation reads those sheets, cuts there, and asks neither the table's page nor the trims
+of [section 4](#4-preparing-a-witness). A row whose words have moved is not used: that unit
+keeps the rule below and is counted in its report. `FOUREDITIONS_CE_WINDOWS=0` turns the
+prepared windows off. The file is made by
+`python -m foureditions.alignment.ce_windows_build --write` (about a minute and a half
+with three processes); `--check` says whether it is what the sources give today.
+
 **When Cᵉ runs past the end of its file.** The window of Cᵉ ends where the next
 unit's page begins, or at a cap derived from the unit's length (`limit`). A unit
 that runs past the end of the BJT file its page is in is read on through the
@@ -458,6 +471,8 @@ SN 56.11 and SN 1.20 builds; other units can produce more.
 | `palabras de ventana recortadas` | words trimmed from the window |
 | `peyyāla` | abbreviation marks counted |
 | `sandhi externo` | junctions between words |
+| `Ce: palabras fuera de la ventana preparada` | words of the sheets of Cᵉ that belong to the units before and after |
+| `Ce: ventana preparada que ya no casa con la hoja` | the unit's row in `ce-ventanas.json` no longer names its own words: the general rule is used; make the file again |
 | `ventana de Cᵉ cortada por el tope` | the cap on the pages came before the page that bounds the unit in Cᵉ: page of the cap, that page, and page of the closing if it was found (the window then goes on to it) |
 | `palabra marcada con otra grafía, aparte de su pasaje` | the edition writes the marked word in another form and the passage after it: two claims, the word as any reading and the passage `in full` (`Variant.unfolded`) |
 | `escrito en parte donde la base abrevia` | written out in part where the base abbreviates: the edition has a mark of its own further on (`full="partial"`) |

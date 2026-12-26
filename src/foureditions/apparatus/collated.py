@@ -6499,6 +6499,8 @@ def entries_fingerprint(argv: list) -> dict:
             project_path('editorial', 'cotejo', 'fiabilidad-camino-propio.json')]),
         # the extended peyyālas of Cᵉ, that the collation takes as what a mark leaves out
         'peyyāla extendidos de Cᵉ': _fingerprint_of([project_path('data', 'support', 'ce-peyyala.json')]),
+        # where each unit begins and ends in Cᵉ
+        'ventanas de Cᵉ': _fingerprint_of([os.path.join(workspace_root(), 'data', 'units', 'ce-ventanas.json')]),
         'VRI (vri-xml)': _fingerprint_of(aqui('vri-xml/*.xml')),
         'tailandesa (Canonical)': _fingerprint_of(aqui('Canonical/*')),
         'camboyana (khmer/Canonical)': _fingerprint_of(aqui('khmer/Canonical/*.txt')),
@@ -6626,7 +6628,8 @@ def collation_fingerprint(argv: list) -> str:
     parts['código del cotejo'] = _fingerprint_of(code)
     parts['tablas del cotejo'] = _fingerprint_of([project_path(x) for x in (
         'foureditions.json', 'bjt-tree.json', 'ce-apparatus-sigla.json')]
-        + [project_path('data', 'support', 'ce-peyyala.json')])
+        + [project_path('data', 'support', 'ce-peyyala.json'),
+           os.path.join(workspace_root(), 'data', 'units', 'ce-ventanas.json')])
     parts['interruptores'] = repr((NEST, HARMONIZE, THROUGHOUT, DOUBLE_VYA_SPELLING, CROSS_BLOCK, VRI_VL, SUBVARIANTS,
                                     os.environ.get('FOUREDITIONS_MS', '1'),
                                     os.environ.get('FOUREDITIONS_KE', '1'), own_path.ON,
@@ -6634,6 +6637,7 @@ def collation_fingerprint(argv: list) -> str:
                                     # (on by default since 2026-11-25, Jorge's order)
                                     os.environ.get('FOUREDITIONS_MS_SPAN', '1'),
                                     os.environ.get('FOUREDITIONS_KE_SPAN', '1'),
+                                    os.environ.get('FOUREDITIONS_CE_WINDOWS', '1'),
                                     sorted(a for a in argv if a.startswith('--with-'))))
     return hashlib.sha1(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16]
 

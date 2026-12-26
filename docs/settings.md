@@ -16,6 +16,7 @@ it belongs to a tool outside the main builds.
 | `COLACIONADA_CAMINO_PROPIO` | `0` sends the Paṭṭhāna, and Eᵉ in the Yamaka and the Cūḷaniddesa, back to the general engine |
 | `FOUREDITIONS_MS`, `FOUREDITIONS_KE` | set to `1` by the CLI; `0` turns off Mᵉ or Kᵉ |
 | `FOUREDITIONS_MS_SPAN`, `FOUREDITIONS_KE_SPAN` | `0` turns off the longer Mᵉ or Kᵉ window |
+| `FOUREDITIONS_CE_WINDOWS` | `0` turns off the prepared windows of Cᵉ (`data/units/ce-ventanas.json`) |
 | `FOUREDITIONS_MS_BOOKS` | `0` reads Mᵉ by the row's id and its windows instead of the whole-book mapping (`sources/ms_books.py`) |
 | `FOUREDITIONS_PTS` | PTS source; default `gretil` |
 | `FOUREDITIONS_PTS_LIMPIO` | `0` does not use the cleaned PTS files |
