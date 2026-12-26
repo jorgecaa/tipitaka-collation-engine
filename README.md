@@ -58,7 +58,7 @@ You need:
 - memory: 16 GB in the computer is recommended for all 61 files. The measured maximum
   was 11 GB, with 3 processes. One volume used up to 1.5 GB (two volumes measured, one
   process). Less memory was not tested for all 61 files;
-- no minimum processor was measured. One core was enough for one volume; all 61 files
+- a processor with AVX2: the code is always compiled for it. One core was enough for one volume; all 61 files
   took 1 hour and 7 minutes with 3 processes on 4 cores.
 
 ```bash
@@ -117,8 +117,10 @@ python -m tipitaka_collation_engine regenerate --all --files s0301m   # SN I onl
 python -m tipitaka_collation_engine regenerate --all --progress       # all 61 files
 ```
 
-The program leaves one processor core free, runs at low priority, limits its
-processes to the free memory and stops if the disk is nearly full. A second run
+The program works on three processor cores, always, at low priority. When a run starts it
+keeps in memory the dictionary (2.3 GB, in `/dev/shm`, where it stays until the computer
+restarts) and the texts of the six editions (0.4 GB). It says so when memory is short, and
+stops if the disk is nearly full. A second run
 reuses work already done; add `--no-cache` to start from zero.
 
 The files go to `build/collated/tipitaka-collated/`. To check SN I:

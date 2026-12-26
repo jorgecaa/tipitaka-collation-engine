@@ -41,8 +41,8 @@ nearest first and, at equal distance, the one more headwords analyse. At most `M
 `ŋ` as `ṃ`, compose to NFC and lower-case.
 
 **Data**, read only: DPD's database (`dpd_db_path()`, in the order the collation looks for it,
-`tipitaka_collation_engine/dpd.py`: `$FOUREDITIONS_DPD`, else `/dev/shm/dpd.db` when it is not
-empty, else this repository's `data/dpd/dpd.db`) and this repository's search index
+`tipitaka_collation_engine/dpd.py`: `$FOUREDITIONS_DPD`, else this repository's `data/dpd/dpd.db`,
+else `/dev/shm/dpd.db`; read from its copy in memory, `config.ram`) and this repository's search index
 (`alignment/index.PATH`). Loading both takes some seconds and some hundred MB; it is
 done once per process.
 """
@@ -133,10 +133,8 @@ def dpd_db_path() -> str:
     env = os.environ.get('FOUREDITIONS_DPD')
     if env:
         return os.path.realpath(os.path.expanduser(env))
-    shm = '/dev/shm/dpd.db'
-    if os.path.isfile(shm) and os.path.getsize(shm) > 0:
-        return shm
-    return os.path.join(ROOT, 'data', 'dpd', 'dpd.db')
+    own, shm = os.path.join(ROOT, 'data', 'dpd', 'dpd.db'), '/dev/shm/dpd.db'
+    return next((p for p in (own, shm) if os.path.isfile(p) and os.path.getsize(p)), own)
 
 
 @dataclasses.dataclass
@@ -156,7 +154,8 @@ def lexicon(path: str = None) -> Lexicon:
     path = path or dpd_db_path()
     if not os.path.isfile(path) or not os.path.getsize(path):
         raise FileNotFoundError(f'no DPD database at {path} (set FOUREDITIONS_DPD)')
-    con = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+    from foureditions.config import ram
+    con = sqlite3.connect(f'file:{ram.dictionary(path)}?mode=ro', uri=True)
     known, analysed, deconstructed, edition_variant, spelling = {}, set(), set(), set(), {}
     by_first_len = {}
     for key, hw, dec, var, spell in con.execute(

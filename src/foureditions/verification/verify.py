@@ -108,12 +108,11 @@ from __future__ import annotations
 # (`PLAN-cython-colacion.md`, phase 8; `accelerators/pure.py`).
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.verify')
-from foureditions.config.runtime import workspace_root, project_path, output_path, module_file, resource_path
+from foureditions.config.runtime import workspace_root, project_path, output_path, module_file, resource_path, workers
 
 import collections
 from foureditions.alignment import elementary
 import functools
-import html
 import os
 import re
 import sys
@@ -132,6 +131,7 @@ MARK = '¶'            # abbreviation mark within the letter string
 
 _NOT_LETTER = re.compile(r'[\W\d_]+')
 _TXT_MARK = re.compile(r'…\s*pe\s*…|…')
+_TXT_MARK_KEPT = re.compile(r'(…\s*pe\s*…|…)')
 
 
 #: the nasal before a consonant is the same letter written `ṃ` or `ñ` (`upagaṃchi` =
@@ -198,11 +198,11 @@ def words(text: str) -> list:
 def with_marks(text: str) -> tuple:
     """(contiguous letters, positions in that string where the witness abbreviates)."""
     out, marks, n = [], [], 0
-    for chunk in re.split(f'({_TXT_MARK.pattern})', text or ''):
+    for chunk in _TXT_MARK_KEPT.split(text or ''):
         if _TXT_MARK.fullmatch(chunk or ''):
             marks.append(n)
         else:
-            l = _NOT_LETTER.sub('', chunk.lower())
+            l = elementary.only_letters(chunk.lower())
             out.append(l)
             n += len(l)
     return _nasal(''.join(out)), marks
@@ -297,6 +297,9 @@ _THEIRS = re.compile(r'<note>(.*?)</note>', re.S)
 _MARKED_LEMMA = re.compile(r'<seg type="collation(?:-sub)?" n="\d+"(?: wit="[^"]*")?>|</seg>')
 _SUB_FIN = re.compile(r'<seg type="collation-sub"[^>]*>|<seg [^>]*>|</seg>')
 _LABEL = re.compile(r'<[^>]*>')
+_OMITS_INNER = re.compile(r'^(omits?|absent) °.*°$')
+_NO_READING = re.compile(r'omits?|absent|in full(?: in part)?(?: \(\d+ words?\))?|inserts? …pe…')
+_INSERTS_AHEAD = re.compile(r'^inserts?\s+')
 _TAIL = re.compile(r'\s+(?:similarly\s+)?throughout(?:,\s*except as noted)?\s*$')
 _SIGLUM = re.compile(r'^(?:(?:[BCES]ᵉ|Kᵉ|Mᵉ|Ms|[BC][¹²])(?: ᵛ·ˡ·)?\s+)+')
 
@@ -313,17 +316,17 @@ def _words(chunk: str) -> list:
     # —`sassatisama’’nti`—; removing punctuation without normalization split
     # the word in two (`sassatisama` + `nti`): 3,605 claims had an incorrect
     # lemma, causing 2,279 verification failures (`informe.md`, §5).
-    return words(pn.normalize(html.unescape(t), 'vri'))
+    return words(pn.normalize(elementary.unescape(t), 'vri'))
 
 
 def _reading(clause: str) -> str:
     """The text that the clause attributes to the witness."""
     c = _TAIL.sub('', _SIGLUM.sub('', clause.strip() + ' ').strip())
     # a subsegment encloses its reading in degree signs (`°x°`, `omits °lema°`)
-    c = elementary.remove(re.sub(r'^(omits?|absent) °.*°$', r'\1', c), '°')
-    if re.fullmatch(r'omits?|absent|in full(?: in part)?(?: \(\d+ words?\))?|inserts? …pe…', c):
+    c = elementary.remove(_OMITS_INNER.sub(r'\1', c), '°')
+    if _NO_READING.fullmatch(c):
         return ''
-    return re.sub(r'^inserts?\s+', '', c)
+    return _INSERTS_AHEAD.sub('', c)
 
 
 def _lemma(note_text: str, kind: str, before: list) -> int:
@@ -346,7 +349,13 @@ def _lemma(note_text: str, kind: str, before: list) -> int:
 @functools.lru_cache(maxsize=256)
 def _page(edicion: str, nikaya: str, unit: str, ref: str) -> tuple:
     """(letters, marks, footnote letters, words) of the cited page, including
-    the end of the previous page and the start of the next."""
+    the end of the previous page and the start of the next. Read once per execution where the
+    filter rounds keep what the pages say (`collated._Facts`)."""
+    from foureditions.apparatus import collated
+    return collated._fact('página', (edicion, nikaya, unit, ref), _page_read)
+
+
+def _page_read(edicion: str, nikaya: str, unit: str, ref: str) -> tuple:
     from foureditions.apparatus import xml_notes
     t = xml_notes.page({'edicion': edicion, 'nikaya': nikaya,
                             'unidad': unit, 'referencias': {edicion: ref},
@@ -357,6 +366,47 @@ def _page(edicion: str, nikaya: str, unit: str, ref: str) -> tuple:
     l, m = with_marks(txt)
     return (l, tuple(m), letters(' '.join(str(x) for x in t.get('aparato') or [])),
             tuple(words(txt)))
+
+
+@functools.lru_cache(maxsize=256)
+def _page_letters(edicion: str, nikaya: str, unit: str, ref: str) -> tuple:
+    """The letters of each word of the cited page (`_page`)."""
+    return tuple(letters(w) for w in _page(edicion, nikaya, unit, ref)[3])
+
+
+_FILE_LETTERS: dict = {}
+
+
+def _file_letters(file: str) -> tuple:
+    """The letters of each VRI word of a file (`_index`), of the last file asked for."""
+    W = _index(file)[0]
+    got = _FILE_LETTERS.get(file)
+    if got is None or got[0] is not W:
+        _FILE_LETTERS.clear()
+        got = _FILE_LETTERS[file] = (W, tuple(letters(w) for w in W))
+    return got[1]
+
+
+def _letters_before(ws: list, need: int) -> str:
+    """The last `need` letters or more of `letters(''.join(ws))`, read from its last words."""
+    n = 16
+    while n < len(ws):
+        got = letters(''.join(ws[-n:]))
+        if len(got) >= need + 10:
+            return got
+        n *= 2
+    return letters(''.join(ws))
+
+
+def _letters_after(ws: list, need: int) -> str:
+    """The first `need` letters of `letters(''.join(ws))`, or all if fewer."""
+    n = 16
+    while n < len(ws):
+        got = letters(''.join(ws[:n]))
+        if len(got) >= need + 10:       # the last letter read may change with the one after it
+            return got[:need]
+        n *= 2
+    return letters(''.join(ws))
 
 
 BEFORE, AFTER = 300, 200   # VRI words retained on each side
@@ -370,6 +420,7 @@ _PB = {'Ee': 'P', 'Se': 'T'}    # how the VRI marks each edition's pages
 #: and Jātaka, which has no P marks (`colacionada.EE_FROM_COLLATION`, 2026-10-29)
 _EE_WITHOUT_MARKS = ('s0511m', 's0512m', 's0513m', 's0514m',
                   'abh03m4', 'abh03m5', 'abh03m6')   # Yamaka, without P marks (2026-11-01)
+_PB_NUMBER = re.compile(r'\bn="([^"]+)"')
 _PB_MARK = re.compile(r'<pb ed="([PT])"[^>]*>')
 
 
@@ -398,7 +449,7 @@ def _index(file: str) -> tuple:
         cl.walk(raw, marcas=moved)
     ultima, origin = {}, {}
     for m in _PB_MARK.finditer(raw):
-        n_pb = re.search(r'\bn="([^"]+)"', m.group(0))
+        n_pb = _PB_NUMBER.search(m.group(0))
         n_pb = n_pb.group(1) if n_pb else None
         if cl.ignore_pb(m.group(1), ultima.get(m.group(1)), n_pb):
             continue                      # mark erroneously moving backwards in the VRI (D4)
@@ -503,8 +554,9 @@ def _enrich(population: list) -> list:
             wi = before[ks[i]] if i >= 0 else 0
         p['_wi'] = wi
         p['_W'] = W
-        p['_pie_vri'] = letters(' '.join(_THEIRS.findall(
-            raw[max(0, p['_ini'] - 400):p['_fin'] + 400])))
+        if p['edicion'] == 'Be' and p['aparato']:       # who reads it: `check`
+            p['_pie_vri'] = letters(' '.join(_THEIRS.findall(
+                raw[max(0, p['_ini'] - 400):p['_fin'] + 400])))
     return population
 
 
@@ -672,15 +724,15 @@ def order_alone(Bp: list, ia: int, ip: int, reading: str, T: list, sig: str) -> 
 
 
 def carried(Bp: list, ia: int, ip: int, kind: str, reading: str, T: list, chain: str,
-            sig: str) -> dict:
+            sig: str, read: tuple = None) -> dict:
     """`{'letras': …, 'orden': …}`: the two routes that read the witness at the lemma's site,
     on given texts. `Bp`: the VRI words of the span, the lemma `Bp[ia:ip]`; `reading`: the
     words the claim says the witness has there (of an addition, only what it inserts; of an
     omission, none); `T`: the witness's words, `chain` their letters run together; `sig`: the
     witness. The candidates of phase 2 enter where their switches are on. The same code for
-    the real pages (`caminos`) and for the fabricated witnesses of `measure_truth`."""
-    B = [letters(w) for w in Bp]
-    Tl = [letters(w) for w in T]
+    the real pages (`caminos`) and for the fabricated witnesses of `measure_truth`. `read`: the
+    letters of `Bp` and of `T`, word by word, if already known."""
+    B, Tl = read if read is not None else ([letters(w) for w in Bp], [letters(w) for w in T])
     lemma, said = ''.join(B[ia:ip]), letters(reading)
     ant, next_ = B[ia - 1], B[ip]
     letras = letter_route(kind, ant, lemma, said, next_, chain)
@@ -752,14 +804,15 @@ def caminos(p: dict):
     Bp, ia, ip = tramo(p)
     if ia < 1 or ip >= len(Bp) or (ia == ip and p['clase'] != 'adición (inserts X)'):
         return None
-    B = [letters(w) for w in Bp]
+    lo = p['_wi'] - ip                  # `tramo` cuts the file's words from here
+    B = _file_letters(p['archivo'])[lo:lo + len(Bp)]
     reading = letters((p.get('lectura') or _reading(p['clausula'])))
     lemma = ''.join(B[ia:ip])
     if p['clase'] != 'omisión' and reading == lemma:
         # the note asserts no difference from the base (`puna` → `5puna`, DN 34):
         # there is no claim to demonstrate
         return {c: False for c in ROUTES}
-    Tl = [letters(w) for w in T]
+    Tl = _page_letters(p['edicion'], p['nikaya'], p['unidad'], ref)
     site = None
     if AT_SITE:
         win = site_window(B, ia, ip, Tl)
@@ -773,8 +826,8 @@ def caminos(p: dict):
         general = bool(check(p, site=site))
     except Exception:                       # an unreadable page
         general = False
-    r = carried(Bp, ia, ip, p['clase'], p.get('lectura') or _reading(p['clausula']), list(T),
-                anchor_chain, p['edicion'])
+    r = carried(Bp, ia, ip, p['clase'], p.get('lectura') or _reading(p['clausula']), T,
+                anchor_chain, p['edicion'], (B, Tl))
     r['general'] = general
     if p.get('tras') and r['orden'] and not r['letras']:        # `PASSAGE_CONTEXT`
         r['letras'] = letter_route('lectura', B[ia - 1], lemma, reading, letters(p['tras']),
@@ -973,12 +1026,13 @@ def check(p: dict, site: str = None) -> bool:
     if n == 0 and p['clase'] in ('lectura', 'omisión'):
         return False                        # the lemma could not be identified
     lemma = ''.join(before[len(before) - n:]) if n else ''
-    ahead = ''.join(before[:len(before) - n] if n else before)
+    ahead = _letters_before(before[:len(before) - n] if n else before, SITE)
     kind = {'adición (inserts X)': 'adición'}.get(kind, kind)
     if site is not None:
         pag = site              # only at the site (`AT_SITE`); marks are not used there
-    return decide(kind, letters(ahead), letters(lemma), reading,
-                  letters(''.join(p['_despues'])), pag, marks)
+    # `decide` looks at `SITE` letters on each side at most
+    return decide(kind, ahead, letters(lemma), reading,
+                  _letters_after(p['_despues'], SITE), pag, marks)
 
 
 # ─────────────────────────────────────────────────── subvariants
@@ -1261,12 +1315,13 @@ def occurrences(p: dict, near_ce: list, con_nota: set) -> tuple:
     us = r['unidades']
     i = bisect.bisect_right(us, wi) - 1
     start, end = us[max(0, i)], us[i + 1] if i + 1 < len(us) else len(W)
-    patron = re.compile('(?= ' + re.escape(' '.join(lemma)) + ' )')
+    place = ' ' + ' '.join(lemma) + ' '
     total = is_ok = against = 0
     desde = r['pos'][start] - 1
     hasta = r['pos'][end] if end < len(W) else len(r['cadena'])
-    for m in patron.finditer(r['cadena'], desde, hasta):
-        a = bisect.bisect_left(r['pos'], m.start() + 1)
+    at = desde - 1
+    while (at := r['cadena'].find(place, at + 1, hasta)) >= 0:
+        a = bisect.bisect_left(r['pos'], at + 1)
         b = a + k
         if b == wi or b in con_nota or a < 1 or b >= len(W):
             continue
@@ -1288,9 +1343,9 @@ def occurrences(p: dict, near_ce: list, con_nota: set) -> tuple:
         ant, sig, L = W[a - 1], W[b], ''.join(lemma)
 
         def is_present(middle):
-            return re.search(re.escape(ant + middle + sig), anchor_chain) is not None
+            return ant + middle + sig in anchor_chain
         if p['clase'] == 'omisión':
-            si = is_present('') and re.search(re.escape(ant + L), anchor_chain) is None
+            si = is_present('') and ant + L not in anchor_chain
         else:
             si = is_present(R)
         is_ok += si
@@ -1302,11 +1357,26 @@ NOTES = output_path('informes', 'notas-del-xml.json')
 NOT_DEMONSTRATED = output_path('informes', 'no-demostradas.json')
 
 
+#: the notes of the round being checked, while `write_not_demonstrated` runs: three of its steps
+#: ask for them and each read the whole file
+_NOTES_HELD: list = []
+
+
+def _stamp_of(path: str):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return path, st.st_mtime_ns, st.st_size
+
+
 def _notes() -> dict:
     """For each XML note, by unit and number: its collation record key,
     whether it is `inserts …pe…`, and the reviewer's result. Produced by
     `colacionada.py --todos`."""
     import json
+    if _NOTES_HELD and _NOTES_HELD[0] == _stamp_of(NOTES):
+        return _NOTES_HELD[1]
     if not os.path.exists(NOTES):
         raise SystemExit(f'No está {NOTES}: lo escribe `colacionada.py --todos`.')
     with open(NOTES, encoding='utf-8') as fh:
@@ -1989,6 +2059,7 @@ def memoized_verdicts(population: list, con_revisor: bool = False) -> list:
                    key=lambda a: -len(por_archivo[a]))
     global _TASKS
     _TASKS = {}
+    stamp = _notes_stamp()
     for a in falta:
         pa = [population[n] for n in por_archivo[a]]
         known = {} if (NEIGHBORING or not SKIP_VERIFIED) else {
@@ -1998,13 +2069,12 @@ def memoized_verdicts(population: list, con_revisor: bool = False) -> list:
             for i, q in enumerate(pa):
                 if i in known or 'throughout' in q['clausula']:
                     continue
-                got = _NOTE_STATE.get(_same_note_key(q))
+                got = _NOTE_STATE.get(_same_note_key(q, stamp))
                 if got and got[0]:
                     known[i] = got
         _TASKS[a] = (pa, con_revisor, known)
     try:
-        cores = min(len(falta), os.cpu_count() or 1, CORES or _env_cores() or (os.cpu_count() or 1))
-        cores = min(cores, _cores_that_fit())
+        cores = min(len(falta), CORES or workers('FOUREDITIONS_VERIFY_CORES'))
         if cores > 1:
             import concurrent.futures
             import gc
@@ -2041,7 +2111,7 @@ def memoized_verdicts(population: list, con_revisor: bool = False) -> list:
             if SKIP_VERIFIED and v[0] and 'throughout' not in population[n]['clausula']:
                 _CLAIM_STATE[_claim_key(population[n])] = v      # VERIFIED
                 if SAME_NOTE:
-                    k = _same_note_key(population[n])
+                    k = _same_note_key(population[n], stamp)
                     if k is not None:
                         _NOTE_STATE[k] = v
     return out
@@ -2084,11 +2154,18 @@ def _same_note_keys(stamp) -> dict:
     return {k: (v.get('k'), bool(v.get('pe'))) for k, v in notes.items()}
 
 
-def _same_note_key(p: dict):
-    """What `SAME_NOTE` identifies a claim by, or `None` without the sidecar's note."""
+def _notes_stamp():
     try:
-        stamp = os.path.getmtime(NOTES)
+        return os.path.getmtime(NOTES)
     except OSError:
+        return None
+
+
+def _same_note_key(p: dict, stamp=None):
+    """What `SAME_NOTE` identifies a claim by, or `None` without the sidecar's note."""
+    if stamp is None:
+        stamp = _notes_stamp()
+    if stamp is None:
         return None
     got = _same_note_keys(stamp).get(
         f"{p['unidad']}|{p['nota']}|°{p['dentro']}|{p['edicion']}"
@@ -2104,10 +2181,11 @@ def _claim_key(p: dict) -> str:
     return repr(sorted((k, v) for k, v in dict.items(p) if k not in _VOLATILE))
 
 
-CORES = None      # verification process count; None = all cores
+CORES = None      # verification process count, for the measurements; None = the collation's (three)
 #: memory one verification process adds to what it shares with the parent (GB); measured
-#: 2026-11-22, phase 2 of the verification's memory. Children are limited to what fits in
-#: the available memory, keeping `MEMORY_RESERVE` for the rest of the machine.
+#: 2026-11-22, phase 2 of the verification's memory. The measurements limit their processes to what
+#: fits in the available memory, keeping `MEMORY_RESERVE` for the rest of the machine; the collation
+#: works always with three (Jorge, 2026-12-26).
 PER_PROCESS_GB = 1.7
 MEMORY_RESERVE_GB = 3.0
 
@@ -2187,7 +2265,9 @@ def _verdicts_of(file: str) -> tuple:
     # the rule's decisions are taken here, in the child: they go back with the verdicts, by
     # the claim's place in the file (the parent's `DECISIONS` is another dict)
     DECISIONS.clear()
-    vs = verdicts(population, con_revisor, known)
+    from foureditions.apparatus import collated
+    with collated._Facts(file + '-comprobada'):
+        vs = verdicts(population, con_revisor, known)
     decided = [DECISIONS.get(id(p)) for p in population]
     DECISIONS.clear()
     return file, vs, decided
@@ -2205,11 +2285,19 @@ def write_not_demonstrated(accumulate: bool = False) -> int:
     them: removing notes may cause another to acquire `throughout` over
     occurrences that cannot be demonstrated, so repeat until none remain.
     Return the count for THIS pass."""
-    import json
     # XML may have been regenerated since the previous round in this process
     _index.cache_clear()
     _walk.cache_clear()
     notes = _notes()
+    _NOTES_HELD[:] = [_stamp_of(NOTES), notes]
+    try:
+        return _write_not_demonstrated(accumulate, notes)
+    finally:
+        _NOTES_HELD.clear()
+
+
+def _write_not_demonstrated(accumulate: bool, notes: dict) -> int:
+    import json
     population = claims()
     excluded, n = {}, 0
     if accumulate and os.path.exists(NOT_DEMONSTRATED):

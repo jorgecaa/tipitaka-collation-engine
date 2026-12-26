@@ -195,6 +195,7 @@ def of_unit(sc: str) -> list:
     return cover if n == b + 1 else []
 
 
+@functools.lru_cache(maxsize=None)
 def _container(sc: str) -> str:
     """The Mahāsaṅgīti range file containing a single id (`sn35.33` is in
     `sn35.33-42`), or ''."""

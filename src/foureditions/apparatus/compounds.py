@@ -44,11 +44,13 @@ _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.compou
 
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
-import difflib
 import json
 import os
 import re
 import sqlite3
+
+from foureditions.alignment import sequences
+from foureditions.config import ram
 
 #: Aspirates are written with two characters and are ONE letter: `kh` is not
 #: split. The same unit `tex.elide` uses, copied here so as not to tie this
@@ -129,8 +131,9 @@ class Lexicon:
         self._segments = {}
 
 
-#: The DPD's path: the in-memory copy if there is one, and if not the project's own
-#: (`data/dpd/dpd.db`). Nothing here looks outside the project (Jorge, 2026-12-09: «por
+#: The DPD's path: the project's own (`data/dpd/dpd.db`), and without it the copy another program
+#: left in memory. It is always read from memory (Jorge, 2026-12-26: `config.ram`), and the file on
+#: disk goes first so that an old copy in memory never stands for a new dictionary. Nothing here looks outside the project (Jorge, 2026-12-09: «por
 #: diseño, no debería llamar a algún repositorio externo»; «DPD ahora vive aquí»): until
 #: that day the second route was the neighbouring `dpd-db` repository. `FOUREDITIONS_DPD`
 #: rules if set.
@@ -139,15 +142,16 @@ def _dpd_routes() -> tuple:
     if puesta:
         return (puesta,)
     root = workspace_root()
-    return ('/dev/shm/dpd.db', resource_path('dpd', os.path.join(root, 'data', 'dpd', 'dpd.db')))
+    return (resource_path('dpd', os.path.join(root, 'data', 'dpd', 'dpd.db')), '/dev/shm/dpd.db')
 
 
 def dpd_path() -> str:
     """The DPD the lexicon opens —the first of `_dpd_routes` that exists and is not empty—,
-    or the last of them when there is none: a path to name, not a file to open. The
+    or the first of them when there is none: a path to name. What is opened is its copy in
+    memory (`config.ram`). The
     fingerprint of `colacionada` and `criterion_b` read it here, not on their own."""
     routes = _dpd_routes()
-    return next((p for p in routes if os.path.isfile(p) and os.path.getsize(p)), routes[-1])
+    return next((p for p in routes if os.path.isfile(p) and os.path.getsize(p)), routes[0])
 
 
 class DpdLexicon(Lexicon):
@@ -171,6 +175,7 @@ class DpdLexicon(Lexicon):
             # night came out with the readings cut by letters
             if not path or not os.path.exists(path) or not os.path.getsize(path):
                 continue
+            path = ram.dictionary(path)
             try:
                 self._connection = sqlite3.connect(
                     f'file:{path}?mode=ro&immutable=1', uri=True,
@@ -341,8 +346,7 @@ def _mapping(word: str, members: list, lexico: Lexicon):
 # ---------------------------------------------------------------- align
 def _operations(base: str, reading: str):
     a, b = letters(base), letters(reading)
-    return a, b, list(difflib.SequenceMatcher(
-        None, a, b, autojunk=False).get_opcodes())
+    return a, b, sequences.opcodes(a, b)
 
 
 def _touches(op: tuple, k: int, side: str) -> bool:
@@ -458,9 +462,9 @@ def _candidate(tramos: list, ops: list, side: str):
     return tramos[inside[0]][0], tramos[inside[-1]][1]
 
 
-def _border(sm: difflib.SequenceMatcher, k: int, n_b: int) -> int:
+def _border(ops: list, k: int, n_b: int) -> int:
     """The base's boundary `k`, in the reading."""
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+    for tag, i1, i2, j1, j2 in ops:
         if i1 <= k <= i2:
             if tag == 'equal':
                 return j1 + (k - i1)
@@ -556,9 +560,9 @@ def abbreviate(base: str, reading: str, lexico: Lexicon = None):
         text = ''.join(b[start:end])
         left, right = start > 0, end < len(b)
     else:
-        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-        i2 = _border(sm, start, len(b))
-        f2 = _border(sm, end, len(b))
+        all_ops = sequences.opcodes(a, b)
+        i2 = _border(all_ops, start, len(b))
+        f2 = _border(all_ops, end, len(b))
         text = ''.join(b[i2:f2])
         left, right = i2 > 0, f2 < len(b)
     if not text or len(letters(text)) < 3:

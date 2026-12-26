@@ -153,7 +153,8 @@ _NO_MEANING = frozenset('the and for with from that this who which one has have 
 
 @functools.lru_cache(maxsize=1)
 def _dpd():
-    return sqlite3.connect(f"file:{project_path('data', 'dpd', 'dpd.db')}?mode=ro", uri=True)
+    from foureditions.config import ram
+    return sqlite3.connect(f"file:{ram.dictionary(project_path('data', 'dpd', 'dpd.db'))}?mode=ro", uri=True)
 
 
 @functools.lru_cache(maxsize=None)

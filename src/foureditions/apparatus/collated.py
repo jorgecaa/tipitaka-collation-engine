@@ -54,7 +54,10 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.collated')
 from foureditions.alignment import own_path
-from foureditions.config.runtime import workspace_root, project_path, output_path, module_file, resource_path, code_files, logical_name, dependency_files
+from foureditions.config.runtime import workspace_root, project_path, output_path, module_file, resource_path, kept_in_run, code_files, logical_name, dependency_files
+
+from foureditions.config.runtime import keep_to_cores, workers as workers_of_the_run
+from foureditions.config import ram
 
 import collections
 import functools
@@ -70,7 +73,6 @@ import tempfile
 import time
 import unicodedata
 from xml.etree import ElementTree
-from xml.sax.saxutils import quoteattr, escape
 
 ROOT = workspace_root()
 SOURCE = project_path('vri-xml')
@@ -133,9 +135,23 @@ from foureditions.rendering import facsimile                          # noqa: E4
 from foureditions.alignment import pali_norm as pn               # noqa: E402
 from foureditions.alignment import sequences                    # noqa: E402
 from foureditions.alignment import elementary                   # noqa: E402
+from foureditions.alignment.elementary import quoteattr, escape    # noqa: E402
 from foureditions.alignment import dop_references as rd         # noqa: E402
 
 _LABEL = re.compile(r'<[^>]+>|[^<]+')
+#: compiled here, not at each call: asked once or more per note and witness
+_RAW_WORD = re.compile(r'\S+')
+_PLAIN_WORD = re.compile(r'(\w+)\W*')
+_SPACES = re.compile(r'\s+')
+_TEX_ENTRY = re.compile(r'^\\entrada\w+\{[^}]*\}\{')
+_TEX_VL = re.compile(r'\\textsuperscript\{\\,v\.l\.\}')
+_TEX_RAISED = re.compile(r'\\textsuperscript\{([a-z]+)\}')
+_TEX_ITALIC = re.compile(r'\\emph\{([^}]*)\}')
+_ATTRIBUTE = re.compile(r' (\w+)="([^"]*)"')
+_ATTRIBUTE_NAME = re.compile(r' (\w+)="')
+_KE_SHEET = re.compile(r'Kh (\d+):(\d+)')
+_NUMBER_OF = re.compile(r'n="([^"]*)"')
+_LEMMA_OF = re.compile(r'(?:lemma|after)="([^"]*)"')
 _PB = re.compile(r'<pb\s+ed="(\w)"\s+n="([^"]+)"')
 #: **Erroneously regressive VRI page marks to ignore** (D4, Jorge, 2026-10-26:
 #: "correct this through exceptions in the corresponding algorithms"). Leave VRI
@@ -218,7 +234,19 @@ def walk(raw: str, corrige: bool = True, marcas: dict = None,
     # Mask rather than remove them to preserve original XML offsets.
     from foureditions.sources import vri
     enumera = file in vri.ENUMERATE_WITH_LETTERS
-    out, en_nota, pags, pb_site = [], 0, {}, {}
+    if XML_IN_C and _xml_fast is not None and type(raw) is str:
+        out, pb_site = _xml_fast.walk(raw, vri._ENUMERATOR if enumera else None, _parsed, pn.SIGNS,
+                                      pn.APOSTROPHE_BY_SITE, _PB.match, ignore_pb)
+    else:
+        out, pb_site = _walk_py(raw, vri._ENUMERATOR if enumera else None)
+    if corrige:
+        _move_marks(out, pb_site, marcas)
+    return out
+
+
+def _walk_py(raw: str, enumerator) -> tuple:
+    """The reference of `xml_fast.walk`."""
+    out, en_nota, pags, pb_site, now = [], 0, {}, {}, {}
     for m in _LABEL.finditer(raw):
         s = m.group(0)
         if s.startswith('<'):
@@ -230,19 +258,17 @@ def walk(raw: str, corrige: bool = True, marcas: dict = None,
                 pb = _PB.match(s)
                 if pb and not ignore_pb(pb.group(1), pags.get(pb.group(1)), pb.group(2)):
                     pags[pb.group(1)] = pb.group(2)
+                    now = dict(pags)
                     pb_site[(pb.group(1), pb.group(2), len(out))] = m.start()
             continue
         if en_nota:
             continue
-        if enumera:
-            s = vri._ENUMERATOR.sub(lambda m: ' ' * len(m.group()), s)
-        for w in re.finditer(r'\S+', s):
+        if enumerator is not None:
+            s = enumerator.sub(lambda m: ' ' * len(m.group()), s)
+        for w in _RAW_WORD.finditer(s):
             for c, end in _parsed(w.group(0), pn.SIGNS, pn.APOSTROPHE_BY_SITE):
-                out.append((c, m.start() + w.start(), m.start() + w.start() + end,
-                            dict(pags)))
-    if corrige:
-        _move_marks(out, pb_site, marcas)
-    return out
+                out.append((c, m.start() + w.start(), m.start() + w.start() + end, now))
+    return out, pb_site
 
 
 #: **PTS and Thai page marks misplaced in VRI**
@@ -289,13 +315,13 @@ def _move_marks(out: list, pb_site: dict, marcas: dict = None) -> int:
                     [x[0] for x in out[b:b + len(c['destino'])]] != c['destino']:
                 continue
             if b > i0:              # page starts later: intervening text belongs to the previous page
-                for x in out[i0:b]:
-                    if x[3].get(ed) == n:
-                        x[3][ed] = before
+                for i in range(i0, b):          # the words between two marks share their pages
+                    if out[i][3].get(ed) == n:
+                        out[i] = (*out[i][:3], {**out[i][3], ed: before})
             else:                   # page starts earlier: intervening text already belongs to the marked page
-                for x in out[b:i0]:
-                    if x[3].get(ed) == before:
-                        x[3][ed] = n
+                for i in range(b, i0):
+                    if out[i][3].get(ed) == before:
+                        out[i] = (*out[i][:3], {**out[i][3], ed: n})
             if marcas is not None:
                 marcas[(ed, site)] = out[b][1]
             done += 1
@@ -319,7 +345,7 @@ def _finales(cruda: str, words: list) -> list:
     word. Place notes immediately after words regardless of attached marks
     or punctuation (`āpaṃ…pe…`, `adhibhoti…pe.`); within hyphenated compounds,
     place them after the relevant part (`…vivāda-tuvaṃtuvaṃ` + note + `-pesuñña…`)."""
-    sencilla = re.fullmatch(r'(\w+)\W*', cruda)
+    sencilla = _PLAIN_WORD.fullmatch(cruda)
     if len(words) == 1 and sencilla:
         return [len(sencilla.group(1))]
     out, k = [], 0
@@ -349,7 +375,18 @@ except ImportError:
     _xml_fast = None
 
 
+#: the last stream joined: the units of a file ask for the same one, and none changes it
+_LAST_JOINED = (None, None, None)
+
+
 def _joined(flow: list, raw: str) -> tuple:
+    global _LAST_JOINED
+    if _LAST_JOINED[0] is not flow or _LAST_JOINED[1] is not raw:
+        _LAST_JOINED = (flow, raw, _join_stream(flow, raw))
+    return _LAST_JOINED[2]
+
+
+def _join_stream(flow: list, raw: str) -> tuple:
     if XML_IN_C and _xml_fast is not None:
         return _xml_fast.joined(flow if type(flow) is list else list(flow), raw)
     return _joined_py(flow, raw)
@@ -413,13 +450,13 @@ _SUPERSCRIPT = str.maketrans('abcdefghijklmnoprstuvwxyz', 'ᵃᵇᶜᵈᵉᶠᵍ
 def plain(latex: str) -> str:
     """Convert a `tex._note` entry from LaTeX to plain text: Unicode superscript
     sigla (`Sᵉ`, `ᵛ·ˡ·`), without italics or nonbreaking spaces."""
-    t = re.sub(r'^\\entrada\w+\{[^}]*\}\{', '', latex)
+    t = _TEX_ENTRY.sub('', latex)
     t = t[:-1] if t.endswith('}') else t
-    t = re.sub(r'\\textsuperscript\{\\,v\.l\.\}', ' ᵛ·ˡ·', t)
-    t = re.sub(r'\\textsuperscript\{([a-z]+)\}', lambda m: m.group(1).translate(_SUPERSCRIPT), t)
-    t = re.sub(r'\\emph\{([^}]*)\}', r'\1', t)
+    t = _TEX_VL.sub(' ᵛ·ˡ·', t)
+    t = _TEX_RAISED.sub(lambda m: m.group(1).translate(_SUPERSCRIPT), t)
+    t = _TEX_ITALIC.sub(r'\1', t)
     t = t.replace('~', ' ').replace('\\dots', '…').replace('--', '–').replace('\\,', '')
-    return re.sub(r'\s+', ' ', t).strip()
+    return _SPACES.sub(' ', t).strip()
 
 
 # The reviewer sets aside contradicted claims; `--sin-revisar` disables it.
@@ -947,16 +984,15 @@ def _edits(a: str, b: str) -> int:
 def _divided_as(lemma: list, reading: list) -> list:
     """The reading's letters cut where the lemma's words end, through an alignment of the two
     letter strings: as many pieces as the lemma has words."""
-    import difflib
     L, R = ''.join(letters(lemma)), ''.join(letters(reading))
     ends, k = [], 0
     for w in letters(lemma)[:-1]:
         k += len(w)
         ends.append(k)
-    m = difflib.SequenceMatcher(None, L, R, autojunk=False)
+    ops = sequences.opcodes(L, R)
     cut = []
     for e in ends:
-        for tag, i1, i2, j1, j2 in m.get_opcodes():
+        for tag, i1, i2, j1, j2 in ops:
             if i1 <= e <= i2:
                 cut.append(j1 + (round((e - i1) * (j2 - j1) / (i2 - i1)) if i2 > i1 else 0))
                 break
@@ -1111,7 +1147,7 @@ _PRESENCE_DOUBLE = re.compile(r'([^aāiīuūeo])\1+')
 
 
 def _presence_word(w: str) -> str:
-    w = _PRESENCE_NASAL.sub('n', re.sub(r'[\W\d_]+', '', w.lower()))
+    w = _PRESENCE_NASAL.sub('n', elementary.only_letters(w.lower()))
     return _PRESENCE_DOUBLE.sub(r'\1', w.replace('b', 'v').replace('ḷ', 'l'))
 
 
@@ -1329,7 +1365,7 @@ PLACED = 0.80                # minimum neighbor similarity for accepting a locat
 def letters(words) -> list:
     """Each word reduced to lowercase letters, without punctuation,
     apostrophes or digits. Joining yields the unspaced string."""
-    return [re.sub(r'[\W\d_]+', '', w.lower()) for w in words]
+    return [elementary.only_letters(w.lower()) for w in words]
 
 
 HEAT = 0.90    # minimum similarity for accepting a hypothesis (Jorge, 2026-10-10)
@@ -1749,11 +1785,20 @@ def aparato(uid: str, review: bool = None) -> dict:
     Correct nothing: the reviewer supplies a location and its witness text,
     not a twice-verified reading; substituting it would merely replace one
     aligner with another. Confirmed and inconclusive claims remain; counts
-    go to `revision` → `counts`."""
+    go to `revision` → `counts`.
+
+    In two halves: `_weighed` reviews and scores the claims, that no filter round changes, and
+    `_composed` sets aside what is not demonstrated and composes what stays."""
+    if review is None:
+        return _composed(uid, REVIEW, _weighed_of_round(uid)[0])
+    return _composed(uid, review, _weighed(uid, review))
+
+
+def _weighed(uid: str, review: bool) -> dict:
+    """The unit's claims reviewed and scored, before anything of the filter rounds
+    (`_undemonstrated`) is read: what `_composed` starts from."""
     from foureditions.rendering import tex as tex
     import dataclasses
-    if review is None:
-        review = REVIEW
     variants, calls = {}, []
     original = tex._note
 
@@ -1846,8 +1891,9 @@ def aparato(uid: str, review: bool = None) -> dict:
     sin_clave = sum(1 for note in record['notas'] if note.get('clave') is None)
 
     # excluded claims: (note, witness) → reason
-    excluded, counts, disputed, rows = {}, {}, {}, None
+    excluded, counts, disputed, rows, witness_claim = {}, {}, {}, None, {}
     sources = None          # what the reviewer read (`_recording_reviewer_reads`)
+    again = False           # do the rows, once saved, say all this again?
     if review:
         from foureditions.apparatus import revision as revision
         por_clave = {n['_k']: n for n in record['notas']}
@@ -1912,13 +1958,7 @@ def aparato(uid: str, review: bool = None) -> dict:
         if uid in WITHOUT_REVIEWER or own_path.whole(uid) or uid in os.environ.get('COLACIONADA_NO_REVISAR', '').split('|'):
             counts['sin revisar|unidad excluida'] = len(esperadas)
         elif guardadas is not None and len(matched) >= MATCH * len(esperadas):
-            for a, b in matched:
-                key, keys = esperadas[a][0], esperadas[a][1]
-                for x in guardadas[b]['veredictos']:
-                    s = next((s for s in keys if sigla(s) == x['testigo']), None)
-                    if s is not None:
-                        verdicts.append((key, s, x['veredicto'],
-                                           x.get('detalle', '')))
+            verdicts = _verdicts_of_rows(esperadas, guardadas, matched)
             if len(matched) < len(esperadas):
                 counts['sin revisar|nota que cambió desde la revisión'] = \
                     len(esperadas) - len(matched)
@@ -1938,9 +1978,17 @@ def aparato(uid: str, review: bool = None) -> dict:
             {'testigo': sigla(s), 'veredicto': verdict_by_key, 'detalle': det}
             for c, s, verdict_by_key, det in verdicts if c == key and s in keys]}
             for key, keys, m, t in esperadas]
+        # the next round reads these rows instead of what was read here: it finds the same if
+        # they give the same verdicts and the same rows
+        if rows is not None and sources:
+            read = _verdicts_of_rows(esperadas, rows, [(i, i) for i in range(len(rows))])
+            known = [x for x in verdicts if x[0] in por_clave and x[1] in por_clave[x[0]]['testigos']]
+            again = read == known and rows == [{'texto': t, 'pe': m, 'veredictos': [
+                {'testigo': sigla(s), 'veredicto': y, 'detalle': det}
+                for c, s, y, det in read if c == key and s in keys]}
+                for key, keys, m, t in esperadas]
         # (Thai apparatus unused by Jorge's editorial decision,
         # 2026-10-10: "partly copied from Be… we will not use Se v.l.".)
-        witness_claim = {}
         for key_n, s, verdict, detail in verdicts:
             note = por_clave.get(key_n)
             if note is None or s not in note['testigos'] or _of_the_vri(s):
@@ -2219,6 +2267,33 @@ def aparato(uid: str, review: bool = None) -> dict:
         _set_aside_ms_headings(record['notas'], excluded, counts)
     if FALSE_ABSENCES_OUT and review and not own_path.whole(uid):
         _set_aside_false_absences(record, txt, excluded, disputed, counts)
+    return {'record': record, 'variants': variants, 'excluded': excluded, 'counts': counts,
+            'disputed': disputed, 'rows': rows, 'sources': sources, 'witness_claim': witness_claim,
+            'sin_clave': sin_clave, 'again': again}
+
+
+def _verdicts_of_rows(expected: list, saved: list, matched: list) -> list:
+    """`[(note key, witness, verdict, detail)]` the saved rows give for the expected notes."""
+    out = []
+    for a, b in matched:
+        key, keys = expected[a][0], expected[a][1]
+        for x in saved[b]['veredictos']:
+            s = next((s for s in keys if sigla(s) == x['testigo']), None)
+            if s is not None:
+                out.append((key, s, x['veredicto'], x.get('detalle', '')))
+    return out
+
+
+def _composed(uid: str, review: bool, state: dict) -> dict:
+    """The unit's record and entries from its weighed claims (`_weighed`), without what the
+    verification of an earlier round did not demonstrate."""
+    from foureditions.rendering import tex as tex
+    import dataclasses
+    original = tex._note
+    record, variants, excluded, counts = (state[x] for x in ('record', 'variants', 'excluded', 'counts'))
+    disputed, rows, sources, witness_claim = (state[x] for x in ('disputed', 'rows', 'sources', 'witness_claim'))
+    sin_clave = state['sin_clave']
+    por_clave = {n['_k']: n for n in record['notas']}
 
     # **Truth verification** (second `--todos` pass): set aside claims not rated
     # VERDAD by `verifica.py` in first-pass XML, retaining their reasons.
@@ -2782,8 +2857,8 @@ _VL_SIGLUM = {'vri': 'Be', 'se': 'Se', 'pts': 'Ee', 'bjt': 'Ce'}
 def sigla(clave: str) -> str:
     """Readable witness siglum: `Se`, or `Ee-vl` / `Ee-vl2` for that edition's
     apparatus reports (`pts-vl`, `pts-vl2` in the record)."""
-    m = re.fullmatch(r'([a-z]+)-vl(\d*)', clave)
-    return f'{_VL_SIGLUM.get(m.group(1), m.group(1))}-vl{m.group(2)}' if m else clave
+    n = elementary.apparatus_key(clave)
+    return _VL_SIGLUM.get(clave[:n], clave[:n]) + clave[n:] if n else clave
 
 
 #: **VRI subvariants enter as our notes** (Jorge,
@@ -3345,7 +3420,7 @@ def vri_sigla(span: list, cita: str, reading: str) -> tuple:
 
 def _is_vri_vl(clave: str) -> bool:
     """Is this a VRI apparatus report (`vri-vl`, `vri-vl2`…)?"""
-    return re.fullmatch(r'vri-vl\d*', clave) is not None
+    return clave.startswith('vri-vl') and elementary.apparatus_key(clave) > 0
 
 
 def _of_the_vri(clave: str) -> bool:
@@ -3359,7 +3434,7 @@ def _of_the_vri(clave: str) -> bool:
     repetition, passing score and verification checks like all others."""
     if _is_vri_vl(clave):
         return not VRI_VL
-    return not SUBVARIANTS and re.fullmatch(r'[a-z]+-vl\d*', clave) is not None
+    return not SUBVARIANTS and elementary.apparatus_key(clave) > 0
 
 
 # ─────────────────────────────────────────────── headings
@@ -3460,11 +3535,9 @@ NO_SUTTA_TITLES = {
 def vri_kind(raw: str, site: int) -> str:
     """What the VRI position is: `title` (a heading `<p>`), `colophon` (`centre`, `<trailer>`)
     or `body`."""
-    if TRAILER_IS_TITLE:
-        t = raw.rfind('<trailer', 0, site)
-        if t >= 0 and raw.rfind('</trailer>', 0, site) < t:
-            return 'colophon'
-    i = raw.rfind('<p ', 0, site)
+    trailer, i = _around(raw, site)
+    if TRAILER_IS_TITLE and trailer:
+        return 'colophon'
     m = _P_REND.match(raw, i) if i >= 0 else None
     if not m or m.group(1) not in TITLES:
         return 'body'
@@ -3487,7 +3560,8 @@ def title_claim(note: dict, s: str, t: dict, book: str, lemma: str = None,
             return None
         from foureditions.sources import layout_kinds
         try:
-            kind = layout_kinds.reading_kind(sigla(s), tuple(d['start']), tuple(d['end']))
+            kind = _fact('clase', (sigla(s), tuple(d['start']), tuple(d['end'])),
+                         layout_kinds.reading_kind)
         except Exception:          # an unreadable sheet: the reading stays
             return None
         if kind == 'title':
@@ -3508,7 +3582,8 @@ def title_claim(note: dict, s: str, t: dict, book: str, lemma: str = None,
     if d and d.get('start') and d.get('end'):
         from foureditions.sources import layout_kinds
         try:
-            kind = layout_kinds.reading_kind(sigla(s), tuple(d['start']), tuple(d['end']))
+            kind = _fact('clase', (sigla(s), tuple(d['start']), tuple(d['end'])),
+                         layout_kinds.reading_kind)
         except Exception:          # an unreadable sheet: decide by the words, never guess
             kind = None
     if kind is None:
@@ -3538,6 +3613,13 @@ def _names(word: str) -> bool:
     return w in _LOOSE_ORDINAL or bool(_NAMING.search(w))
 
 
+def _kinds_between(sig: str, ref: str, a: int, b):
+    """The kinds (`layout_kinds.kinds`) of the words `a` to `b` of a sheet, or None."""
+    from foureditions.sources import layout_kinds
+    ks = layout_kinds.kinds(sig, ref)
+    return None if ks is None or not 1 <= a <= (b or len(ks)) <= len(ks) else tuple(ks[a - 1:b])
+
+
 def _heading_words(note: dict, s: str, words: list) -> list:
     """Per word of the reading of `s`, whether the edition lays it out as a title or a colophon;
     by the word itself (`_names`) where its address or its sheet is not known word by word. That
@@ -3554,10 +3636,10 @@ def _heading_words(note: dict, s: str, words: list) -> list:
     got = []
     try:
         for ref, a, b in ([(r1, o1, o2)] if r1 == r2 else [(r1, o1, None), (r2, 1, o2)]):
-            ks = layout_kinds.kinds(sigla(s), ref)
-            if ks is None or not 1 <= a <= (b or len(ks)) <= len(ks):
+            ks = _fact('clases', (sigla(s), ref, a, b), _kinds_between)
+            if ks is None:
                 return none
-            got += ks[a - 1:b]
+            got += ks
     except Exception:              # an unreadable sheet: nothing is known of its words
         return none
     if len(set(got)) == 1:
@@ -3571,7 +3653,9 @@ def heading_need(note: dict, s: str, reading: str, lemma: str):
     reading that is all heading needs the whole lemma to be one: `(n, n)`."""
     # letter by letter, but for the closing nasal: a spelling of the text's («…parāyaṇoti
     # dutiyaṃ», «…parāyanoti dutiyaṃ», SN 48.2) is no difference of headings
-    form = lambda ws: ''.join(re.sub(r'm$', 'ṃ', w.replace('ṁ', 'ṃ')) for w in letters(ws))
+    def form(ws):
+        out = [w.replace('ṁ', 'ṃ') for w in letters(ws)]
+        return ''.join([w[:-1] + 'ṃ' if w.endswith('m') else w for w in out])
     base, words = lemma.split(), (reading or '').split()
     rest = [w for w, h in zip(words, _heading_words(note, s, words)) if not h]
     if not form(rest):
@@ -3769,7 +3853,7 @@ _NASAL_ONLY = ('m', 'ṃ', 'n', 'ṅ', 'ñ')
 
 
 def _letters_only(t: str) -> str:
-    return ''.join(re.findall(r'[^\W\d_]+', t or '')).lower()
+    return elementary.only_letters(t or '').lower()
 
 
 def split_suffix(reading: str, lemma: str):
@@ -3881,7 +3965,7 @@ def crossed(reading: str, lemma: str, neighbor_lemma: str) -> bool:
     from rapidfuzz import fuzz
 
     def only(t):
-        return ''.join(re.findall(r'[^\W\d_]+', t or '')).lower()
+        return elementary.only_letters(t or '').lower()
     r, suyo, ajeno = only(reading), only(lemma), only(neighbor_lemma)
     if not r or not ajeno:
         return False
@@ -3946,14 +4030,26 @@ OVERLAPPED_QUARANTINE_HEADER = False
 TRAILER_IS_TITLE = True
 
 
+_LAST_PLACES = (None, None)
+
+
+def _around(raw: str, site: int) -> tuple:
+    """`(inside a <trailer>?, where the <p> before it opens or -1)` at a file position."""
+    global _LAST_PLACES
+    if XML_IN_C and _xml_fast is not None and type(raw) is str:
+        if _LAST_PLACES[0] is not raw:
+            _LAST_PLACES = (raw, _xml_fast.Places(raw))
+        return _LAST_PLACES[1].in_trailer(site), _LAST_PLACES[1].paragraph(site)
+    t = raw.rfind('<trailer', 0, site)
+    return t >= 0 and raw.rfind('</trailer>', 0, site) < t, raw.rfind('<p ', 0, site)
+
+
 def _in_title(raw: str, site: int) -> bool:
     """Is the VRI `<p>` containing this file position a heading, or is the position inside a
     `<trailer>` (`TRAILER_IS_TITLE`)?"""
-    if TRAILER_IS_TITLE:
-        t = raw.rfind('<trailer', 0, site)
-        if t >= 0 and raw.rfind('</trailer>', 0, site) < t:
-            return True
-    i = raw.rfind('<p ', 0, site)
+    trailer, i = _around(raw, site)
+    if TRAILER_IS_TITLE and trailer:
+        return True
     m = _P_REND.match(raw, i) if i >= 0 else None
     return bool(m) and m.group(1) in TITLES
 
@@ -4096,7 +4192,7 @@ def concord_refs(nota: dict, pags: dict, nikaya: str = '') -> dict:
     for s in nota.get('concuerda') or ():
         fake = {'testigos': {s: {'lectura': nota.get('lema') or ''}},
                 'paginas': {s: (nota.get('paginas_concuerda') or {}).get(s)}, 'citas': {}}
-        refs = dict(re.findall(r' (\w+)="([^"]*)"', referencia(fake, pags, False, nikaya)))
+        refs = dict(_ATTRIBUTE.findall(referencia(fake, pags, False, nikaya)))
         e = sigla(s)
         # without its page it is still the collation's word (`unknown` names it `base`); the
         # verification skips it (`concord.population`: no reference, no claim) (2026-11-27:
@@ -4189,6 +4285,14 @@ def full_attributes(t: dict) -> dict:
     return out
 
 
+def _raw_at(sig: str, start: tuple, end: tuple):
+    try:
+        from foureditions.sources import raw_map
+        return raw_map.raw_span(sig, start, end)
+    except Exception:          # a module that cannot read the sheet: no `raw`, never a guess
+        return None
+
+
 def word_address_attrs(nota: dict, s: str) -> dict:
     """The `at`, `at-check` and `raw` attributes of witness `s`'s reading, or
     `{}` when the collation did not check the address (see `WORD_ADDRESS`)."""
@@ -4197,11 +4301,7 @@ def word_address_attrs(nota: dict, s: str) -> dict:
         return {}
     start, end = tuple(d['start']), tuple(d['end'])
     out = {'at': address_text(start, end), 'at-check': d['check']}
-    try:
-        from foureditions.sources import raw_map
-        raw = raw_map.raw_span(sigla(s), start, end)
-    except Exception:          # a module that cannot read the sheet: no `raw`, never a guess
-        raw = None
+    raw = _fact('literal', (sigla(s), start, end), _raw_at)
     if raw:
         out['raw'] = raw
     return out
@@ -4238,6 +4338,11 @@ def _letters_only(w: str) -> str:
 
 
 def pts_printed_form(reading: str, cita: str) -> str | None:
+    """`_pts_printed_form`, read once per execution (`_Facts`)."""
+    return _fact('impresa', (reading, cita), _pts_printed_form)
+
+
+def _pts_printed_form(reading: str, cita: str) -> str | None:
     """PTS reading as printed on page `cita` (`MN I 469`), or None if identical
     to comparison form or not found unambiguously."""
     from foureditions.rendering import tex as tex
@@ -4389,8 +4494,13 @@ def mark_offsets(nota: dict, s: str):
     d = (nota.get('direcciones') or {}).get(s)
     if not d or d.get('check') != 'literal':
         return None
+    return _fact('marcas', (sigla(s), tuple(d['start']), tuple(d['end'])), _mark_offsets_at)
+
+
+def _mark_offsets_at(sig: str, start: tuple, end: tuple):
+    """`mark_offsets` at an address of the sheet."""
     try:
-        words = _span_words(sigla(s), tuple(d['start']), tuple(d['end']))
+        words = _span_words(sig, start, end)
     except Exception:              # a module that cannot read the sheet: nothing is written
         return None
     if not words or not any(_MARK_WORD.search(w) for w in words):
@@ -4610,6 +4720,10 @@ def bjt_volumes() -> dict:
 
 @functools.lru_cache(maxsize=1)
 def _bjt_volumes() -> dict:
+    return kept_in_run('tomos-bjt', _bjt_volumes_read)
+
+
+def _bjt_volumes_read() -> dict:
     """Printed volume for each BJT file (`an-3-2` → 1). Files subdivide volumes;
     Aṅguttara filenames instead identify nipātas. Count pagination restarts
     among each nikāya's ordered files: DN, MN, SN, AN yield 3 · 3 · 6 · 6
@@ -4654,7 +4768,7 @@ _VOL_BJT = {}
 def ke_page(cita) -> str:
     """`volume.page` of a Cambodian sheet reference (`Kh 15:221` → `15.221`),
     or None when the page is unknown (`Kh 15:?`)."""
-    m = re.fullmatch(r'Kh (\d+):(\d+)', cita or '')
+    m = _KE_SHEET.fullmatch(cita or '')
     return f'{int(m.group(1))}.{int(m.group(2))}' if m else None
 
 
@@ -4676,6 +4790,15 @@ def bjt_page(cita: str) -> str:
 _CE_FILES = None
 
 
+def _ce_files() -> list:
+    from foureditions.sources import bjt as bjt
+    out = []
+    for a, v in bjt_volumes().items():
+        b = bjt.book(a)
+        out.append((bjt_group(a), v, b.first_page, b.last_page, a))
+    return out
+
+
 def file_for_ce(nikaya: str, ref: str) -> str:
     """BJT `1.136` → corpus file (`mn-1`), or `''`.
 
@@ -4684,11 +4807,7 @@ def file_for_ce(nikaya: str, ref: str) -> str:
     """
     global _CE_FILES
     if _CE_FILES is None:
-        from foureditions.sources import bjt as bjt
-        _CE_FILES = []
-        for a, v in bjt_volumes().items():
-            b = bjt.book(a)
-            _CE_FILES.append((bjt_group(a), v, b.first_page, b.last_page, a))
+        _CE_FILES = kept_in_run('hojas-bjt', _ce_files)
     try:
         vol, pag = (int(x) for x in (ref or '').split('.'))
     except (TypeError, ValueError):
@@ -4868,7 +4987,7 @@ def own_references(note: dict, pags: dict, nikaya: str) -> dict:
         pages.update({s: v for s, v in (note.get(key) or {}).items() if v and not _of_the_vri(s)})
     if pages:
         fake = {'testigos': {s: {'lectura': '-'} for s in pages}, 'paginas': pages, 'citas': {}}
-        got = dict(re.findall(r' (\w+)="([^"]*)"', referencia(fake, pags, False, nikaya)))
+        got = dict(_ATTRIBUTE.findall(referencia(fake, pags, False, nikaya)))
         for e in ('Ce', 'Ke', 'Ms', 'Ee'):
             if got.get(e) and e not in out:
                 out[e] = got[e]
@@ -4921,7 +5040,7 @@ def with_six(refs: str, nota: dict, nikaya: str) -> str:
     if not SIX_REFERENCES or not six:
         return refs
     vals, src = six
-    have = set(re.findall(r' (\w+)="', refs))
+    have = set(_ATTRIBUTE_NAME.findall(refs))
     added = {e: vals[e] for e in SIX if e not in have and vals.get(e)}
     if not added:
         return refs
@@ -5136,14 +5255,14 @@ def verifica(text: str) -> tuple:
                     en_nota += 1
                 if s.startswith('<note type="collation" '):
                     ours, before, before_alone = True, ultima, alone
-                    n = re.search(r'n="([^"]*)"', s).group(1)
+                    n = _NUMBER_OF.search(s).group(1)
             elif s.startswith('</note'):
                 en_nota -= 1
                 if en_nota == 0:
                     ours = False
             elif ours and s.startswith('<app '):
-                lemma = html.unescape(
-                    re.search(r'(?:lemma|after)="([^"]*)"', s).group(1))
+                lemma = elementary.unescape(
+                    _LEMMA_OF.search(s).group(1))
                 total += 1
                 if co.canonical_sandhi(lemma.split()[-1]) not in (co.canonical_sandhi(before or ''),
                                                                 co.canonical_sandhi(before_alone or '')):
@@ -5151,14 +5270,14 @@ def verifica(text: str) -> tuple:
             continue
         if en_nota:
             continue
-        for w in re.finditer(r'\S+', s):
+        for w in _RAW_WORD.finditer(s):
             cruda = (tail + w.group(0)) if w.start() == 0 else w.group(0)
             cs = co._for_collation(pn.normalize(cruda, 'vri')).split()
             if cs:
                 ultima = cs[-1]
                 ss = co._for_collation(pn.normalize(w.group(0), 'vri')).split()
                 alone = ss[-1] if ss else ultima
-        tail = (cruda if s and not s[-1].isspace() and re.search(r'\S', s) else '')
+        tail = (cruda if s and not s[-1].isspace() else '')
     return total, failures
 
 
@@ -5219,12 +5338,17 @@ PARAGRAPH_BY_VAGGA = ('Tha-ap', 'Thī-ap', 'Nidd II', 'Cp', 'Ja', 'Bv', 'Ps', 'M
 
 
 def _position_in_file(u: dict) -> int:
-    from foureditions.sources import vri as vri
     c = u.get('cst') or {}
-    p = vri.paragraph(c.get('file'), c.get('paragraph'), page=co._hint(c), rango=True)
+    return _position_of(c.get('file'), c.get('paragraph'), co._hint(c))
+
+
+@functools.lru_cache(maxsize=None)
+def _position_of(file: str, paragraph, page) -> int:
+    from foureditions.sources import vri as vri
+    p = vri.paragraph(file, paragraph, page=page, rango=True)
     if p is None:
         return 10 ** 9
-    for k, q in enumerate(vri.paragraphs(c['file'])):
+    for k, q in enumerate(vri.paragraphs(file)):
         if q is p:
             return k
     return 10 ** 9
@@ -5326,7 +5450,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
         state = 'quarantine' if quarantine else ('error' if ap is None else 'collated')
         if state != 'collated':
             i = co.locate(U, u['id'])
-            base = co._for_collation(co.texts(U, i).get('vri') or '').split()
+            base = _fact('base', (u['id'],), lambda _: co._for_collation(co.texts(U, i).get('vri') or '')).split()
         else:
             ap, elsewhere = own_path.part_of(ap, u['id'], file)
             base = ap['acta']['lema_base']
@@ -5631,8 +5755,9 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
     # marked lemmas, determining which notes must print the lemma
     marcados = _lemmas_that_fit(lemmas, raw) if MARKED_LEMMA else []
     sub_marcados = []
+    marked = {m['i'] for m in marcados}
     for x in lemmas:
-        con = x['i'] not in {m['i'] for m in marcados}
+        con = x['i'] not in marked
         n_, note_, text_, pages_, part_ = x['nota']
         # inner notes: only if their fragment fits inside the outer marked lemma;
         # otherwise unmarked words would be unidentifiable, so exclude and count.
@@ -5746,11 +5871,83 @@ def _after_collation_sha() -> str:
     return h.hexdigest()
 
 
-def _round_key(uid: str) -> str:
-    """What `aparato(uid)` depends on that may change between two filter rounds."""
-    return hashlib.sha256(json.dumps(
-        [uid, _undemonstrated().get(uid), _saved_verdicts().get(uid), _after_collation_sha()],
-        ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+_FACTS = None
+
+
+class _Facts:
+    """What the witnesses' pages say at the places a unit or a file asks about: is it a title, is
+    there a mark inside, how is it printed. The pages do not change between two rounds, and to
+    answer again each round read them again. Kept in the rounds folder, a file per unit or file."""
+
+    def __init__(self, name: str):
+        folder = os.environ.get(ROUNDS_FOLDER)
+        self.path = os.path.join(folder, re.sub(r'\W', '_', name) + '.sitios') \
+            if folder and os.path.isdir(folder) else None
+        self.known, self.new = {}, False
+
+    def __enter__(self):
+        global _FACTS
+        if self.path is not None:
+            try:
+                with open(self.path, 'rb') as fh:
+                    self.known = pickle.load(fh)
+            except (OSError, EOFError, ValueError, pickle.UnpicklingError):
+                pass
+            _FACTS = self
+        return self
+
+    def __exit__(self, *failure):
+        global _FACTS
+        _FACTS = None
+        if self.new and failure[0] is None:
+            with open(self.path + f'.{os.getpid()}', 'wb') as fh:
+                pickle.dump(self.known, fh, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(self.path + f'.{os.getpid()}', self.path)
+
+
+def _fact(kind: str, args: tuple, read):
+    """`read(*args)`, or what it gave in this execution (`_Facts`)."""
+    if _FACTS is None:
+        return read(*args)
+    key = (kind, *args)
+    if key not in _FACTS.known:
+        _FACTS.known[key] = read(*args)
+        _FACTS.new = True
+    return _FACTS.known[key]
+
+
+def _hash_of(*parts) -> str:
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def _weighed_of_round(uid: str) -> tuple:
+    """`(_weighed(uid), the keys it holds for)`: the claims of a unit are reviewed and scored once
+    per execution. What they depend on that may change between two rounds are the unit's saved
+    verdicts, that the first pass writes anew: the weighing also holds for the verdicts it leaves
+    written, when reading them gives the same (`again`)."""
+    folder = os.environ.get(ROUNDS_FOLDER)
+    if not folder or not os.path.isdir(folder):
+        return _weighed(uid, REVIEW), ()
+    path = os.path.join(folder, re.sub(r'\W', '_', uid) + '.pesado')
+    key = _hash_of(uid, REVIEW, _saved_verdicts().get(uid), _after_collation_sha())
+    try:
+        with open(path, 'rb') as fh:
+            keys = pickle.load(fh)
+            if key in keys:
+                return pickle.load(fh), keys
+    except (OSError, EOFError, ValueError, pickle.UnpicklingError):
+        pass
+    state = _weighed(uid, REVIEW)
+    keys = (key,)
+    if state['again']:
+        keys += (_hash_of(uid, REVIEW, {'filas': state['rows'], 'fuentes': state['sources']},
+                          _after_collation_sha()),)
+    # pickled BEFORE returning it: `_composed` changes what it receives
+    with open(path + f'.{os.getpid()}', 'wb') as fh:
+        pickle.dump(keys, fh, protocol=pickle.HIGHEST_PROTOCOL)
+        pickle.dump(state, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(path + f'.{os.getpid()}', path)
+    return state, keys
 
 
 def _canonical(x):
@@ -5789,23 +5986,27 @@ def unit_key(uid: str) -> str:
 
 
 def _apparatus_of_round(uid: str) -> dict:
-    """`aparato(uid)`, or what it gave in an earlier round of this execution with the same inputs."""
+    """`aparato(uid)`, or what it gave in an earlier round of this execution with the same inputs:
+    its weighed claims (`_weighed_of_round`) and what is set aside as undemonstrated."""
     folder = os.environ.get(ROUNDS_FOLDER)
     if not folder or not os.path.isdir(folder):
         return aparato(uid)
     path = os.path.join(folder, re.sub(r'\W', '_', uid) + '.pkl')
-    key = _round_key(uid)
+    out = _undemonstrated().get(uid)
+    key = _hash_of(_hash_of(uid, REVIEW, _saved_verdicts().get(uid), _after_collation_sha()), out)
     try:
         with open(path, 'rb') as fh:
-            stored, ap = pickle.load(fh)
-        if stored == key:
-            return ap
+            if key in pickle.load(fh):
+                return pickle.load(fh)
     except (OSError, EOFError, ValueError, pickle.UnpicklingError):
         pass
-    ap = aparato(uid)
+    state, keys = _weighed_of_round(uid)
+    with _Facts(uid):
+        ap = _composed(uid, REVIEW, state)
     # pickled BEFORE returning it: `make_file` changes what it receives (`estado`)
     with open(path + f'.{os.getpid()}', 'wb') as fh:
-        pickle.dump((key, ap), fh, protocol=pickle.HIGHEST_PROTOCOL)
+        pickle.dump(tuple(_hash_of(k, out) for k in keys), fh, protocol=pickle.HIGHEST_PROTOCOL)
+        pickle.dump(ap, fh, protocol=pickle.HIGHEST_PROTOCOL)
     os.replace(path + f'.{os.getpid()}', path)
     return ap
 
@@ -5820,7 +6021,8 @@ def _safe_apparatus(uid: str):
 def _file(args):
     name, facts = args
     try:
-        return make_file(name, None, facts)
+        with _Facts(name):
+            return make_file(name, None, facts)
     except Exception as e:
         return {'archivo': name, 'error': f'{type(e).__name__}: {e}'}
 
@@ -5932,6 +6134,9 @@ def run_all(names: list) -> list:
     import multiprocessing
     from multiprocessing.connection import wait
     t0 = time.time()
+    loaded = ram.load_editions()
+    print('ediciones en memoria: ' + ' · '.join(f'{e} {size / 1e6:.0f} MB' for e, (_, size, _) in loaded.items())
+          + f' · {time.time() - t0:.0f} s', file=sys.stderr, flush=True)
     files_of = collections.defaultdict(list)       # unit → files that carry it
     for f in names:
         for u in units_of(f):
@@ -5949,7 +6154,7 @@ def run_all(names: list) -> list:
     units = collections.deque(ids)
     dispatched, reports_of = set(), {}
     ctx = multiprocessing.get_context()     # the one `ProcessPoolExecutor` used
-    n_workers = max(1, int(os.environ.get('COLACIONADA_PROCESOS') or (os.cpu_count() or 2)))
+    n_workers = workers_of_the_run()
     workers, idle = {}, []      # connection → process; connections waiting for work
     task_of = {}                # connection → the task it is running
     k = retired = done = 0
@@ -7129,6 +7334,7 @@ def regenerate_separately(argv: list) -> int:
 
 def _run_as_main():
     _argv = sys.argv[1:]
+    keep_to_cores()
     if ('FOUREDITIONS_SALIDAS' in os.environ or 'COLACIONADA_DESTINO' in os.environ
             or '--apply-truth' in _argv or not [a for a in _argv if a != '--force']):
         sys.exit(main(_argv))

@@ -104,7 +104,7 @@ cli.main
 ## Compiled modules
 
 Since 25 December 2026 every module that the collation and the writing of the XML run is compiled by
-Cython: 75 Python modules (`_PURE` in `cli/build_cython.py`), sealed to their source, and 19 kernels
+Cython: 76 Python modules (`_PURE` in `cli/build_cython.py`), sealed to their source, and 20 kernels
 (`MODULES`, in `accelerators/`). `make cython` compiles up to three at once. A module new to that path
 goes into `_PURE`, with the header the others have; `tests/test_compiled_path.py` fails if one is
 missing. The compiled copy is loaded in place of the `.py`, that does not run (`accelerators.pure`),
@@ -115,6 +115,44 @@ compile the rest; the reviewer's tools and the web. The vendored `collatex` and 
 Compiling a module as it is changes its speed little. What costs time goes to a kernel, with the
 Python version kept as the reference: `signals_fast` serves `verification.corruption.review` and
 `sources.layout_kinds.is_colophon`.
+
+Everything is compiled with `-O3 -mavx2` (`CFLAGS`), the sandhi splitter included (`setup.py`). The
+flags are written beside the compiled files; with others, `make cython` compiles everything again and
+`regenerate` refuses to run.
+
+## What stays in memory
+
+`config.ram` keeps two things in memory (Jorge, 2026-12-26). `dictionary` copies `dpd.db` to
+`/dev/shm` the first time it is opened, and every process reads that copy. The file on disk is the
+truth: a copy of another file is neither read nor overwritten. If there is no memory for it, the
+file on disk is read and a warning says so. `load_editions` maps the files of the six editions, whole,
+when a collation starts; the workers share those pages. Without the right to lock memory the system
+may still drop some of them when memory runs out.
+
+## What the filter rounds repeat
+
+`regenerate --all` checks its notes and rebuilds files several times. What does not change between two
+rounds is worked out once and kept in the rounds folder, removed at the end:
+
+| File | What it keeps |
+|---|---|
+| `<unit>.pesado` | the unit's claims, reviewed and scored (`collated._weighed`) |
+| `<unit>.pkl` | the unit's finished notes, with the keys they hold for |
+| `<unit or file>.sitios` | what the witnesses' pages say at the places asked about (`collated._Facts`) |
+| `*.una` | tables made from the sources alone: Mᵉ correspondences, BJT volumes and sheets (`runtime.kept_in_run`) |
+
+The library calls the rounds made hundreds of thousands of times now go to a kernel, or to a cheaper operation:
+
+| Module | Before | Now |
+|---|---|---|
+| `apparatus.collated` | `re` for sigla and letters, `xml.sax.saxutils`, a walk of the XML in Python | `elementary_fast`, `xml_fast` |
+| `apparatus.compounds` | `difflib` | `sequences_fast` |
+| `apparatus.xml_notes` | `re` patterns looked up at each call, `html.unescape` | patterns compiled once, `elementary.unescape` |
+| `verification.verify` | `re` for literal text, `html.unescape` | `str.find`, `elementary_fast` |
+| `sources.ke`, `sources.bjt` | `re` for numbers, a slow constructor | `elementary_fast`, fields set at once |
+
+Still outside Cython: `json`, `pickle`, `expat`, `sqlite3` and `rapidfuzz`, that are C or C++ already,
+and `re` where the pattern is more than a literal. `rendering.tex` was left as it was.
 
 ## What is not documented module by module
 

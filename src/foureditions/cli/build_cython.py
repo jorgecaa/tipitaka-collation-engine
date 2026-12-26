@@ -35,10 +35,14 @@ MODULES = ('collatex_fast', 'colony_fast', 'sequences_fast', 'elementary_fast',
            'verify_fast',
            'bounds_fast',
            'books_fast',
-           'signals_fast')
-#: Compiler flags. `-O3`; AVX2 is not a global flag: the kernels of `simd.h` carry their own
-#: `target("avx2")` and are chosen at run time, so the modules run on any x86-64.
-CFLAGS = ['-O3']
+           'signals_fast',
+           'ram_fast')
+#: Compiler flags. **Always AVX2** (Jorge, 2026-12-26: «Siempre el código debe compilarse SIEMPRE con
+#: avx2 y eso debe quedar en el código»): every module, not only the kernels of `simd.h`. What is
+#: compiled needs a processor with AVX2.
+CFLAGS = ['-O3', '-mavx2']
+#: The flags of what is compiled now: other flags compile everything again.
+FLAGS_SEAL = ROOT_PATH / '_compiled' / 'compiler-flags'
 #: Modules compiled at once: a core is left free, and the largest take about 1.5 GB each.
 JOBS = max(1, min(3, (os.cpu_count() or 2) - 1))
 #: Those carrying NASM routines: the `.asm` is assembled to a `.o` and linked inside.
@@ -76,7 +80,7 @@ _PURE = {
     'cli': (
         'ref',),
     'config': (
-        'unit_table', 'paths', 'runtime',),
+        'unit_table', 'paths', 'runtime', 'ram',),
 }
 PURE = [(f'foureditions.{package}.{name}', str((_PKG / package / f'{name}.py').resolve()))
         for package, names in _PURE.items() for name in names]
@@ -111,9 +115,24 @@ def compiled() -> list:
     return found
 
 
+def flags_current() -> bool:
+    """Was what is compiled now compiled with `CFLAGS`?"""
+    return FLAGS_SEAL.is_file() and FLAGS_SEAL.read_text().split() == CFLAGS
+
+
+def require_avx2() -> None:
+    try:
+        flags = Path('/proc/cpuinfo').read_text()
+    except OSError:
+        return
+    if 'avx2' not in flags:
+        raise SystemExit('This processor has no AVX2: the project is always compiled for AVX2.')
+
+
 def not_compiled() -> list:
     """What would run in pure Python: the modules of `PURE` without a compiled copy sealed to their
-    source, or switched off, and the accelerators without their `.so`."""
+    source, or switched off, and the accelerators without their `.so`; and, if it is so, that what
+    is compiled was not compiled with the flags of now (AVX2)."""
     from foureditions.accelerators import pure
     out = []
     for name, src in PURE:
@@ -122,7 +141,8 @@ def not_compiled() -> list:
             Path(seal).read_text().strip() == hashlib.sha256(Path(src).read_bytes()).hexdigest()
         if not ok:
             out.append(name)
-    return out + [m for m in MODULES if not glob.glob(str(ROOT_PATH / f'{m}*.so'))]
+    out += [m for m in MODULES if not glob.glob(str(ROOT_PATH / f'{m}*.so'))]
+    return out if flags_current() else out + [f'everything with {" ".join(CFLAGS)}']
 
 
 def require_compiled() -> None:
@@ -157,12 +177,14 @@ def main(argv: list) -> int:
                 if p.exists():
                     p.unlink()
                     print('removed', p.name)
+        FLAGS_SEAL.unlink(missing_ok=True)
         build_dir = _safe_pkg_path(ROOT_PATH / 'build')
         if build_dir.is_dir():
             shutil.rmtree(build_dir)
             print('removed build/')
         return 0
 
+    require_avx2()
     try:
         import Cython
     except ImportError:
@@ -185,6 +207,8 @@ def main(argv: list) -> int:
                    '--build-lib', str(build_lib),
                    '--build-temp', str(build_temp),
                    '--parallel', str(JOBS)]
+    if not flags_current():
+        script_args.append('--force')
     extensions = []
     for m, pyx in zip(MODULES, PYXS):
         objects = []
@@ -221,6 +245,8 @@ def main(argv: list) -> int:
         digest = hashlib.sha256(src_path.read_bytes()).hexdigest()
         seal = _safe_pkg_path(target_dir / (src_path.stem + '.compiled-sha256'))
         seal.write_text(digest + '\n', encoding='utf-8')
+    FLAGS_SEAL.parent.mkdir(exist_ok=True)
+    FLAGS_SEAL.write_text(' '.join(CFLAGS) + '\n', encoding='utf-8')
     hecho = compiled()
     print('compiled:', ', '.join(os.path.basename(f) for f in hecho) or '(none)')
     return 0 if len(hecho) == len(MODULES) + len(PURE) else 1

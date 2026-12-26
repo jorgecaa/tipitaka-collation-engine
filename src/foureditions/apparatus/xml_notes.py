@@ -23,10 +23,12 @@ from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.xml_notes')
 from foureditions.config.runtime import workspace_root, project_path, output_path, module_file, resource_path
 
-import html
+import functools
 import json
 import os
 import re
+
+from foureditions.alignment import elementary
 
 ROOT = workspace_root()
 XML = output_path('tipitaka-collated')
@@ -62,6 +64,17 @@ _SIGLUM = {'Bᵉ': 'Be', 'Cᵉ': 'Ce', 'Eᵉ': 'Ee', 'Sᵉ': 'Se', 'Ms': 'Ms',
 #: `Kᵉ` is the collated Cambodian edition (PLAN-khmer-fase3.md, phase 4): the
 #: VRI's `kaṃ.` reports are set apart (`collated.APART_VRI_SIGLA`, DECIDE 1)
 _VRI_SIGLUM = ('C¹', 'B¹', 'B²')
+_ATTRIBUTE = re.compile(r'([\w-]+)=(?:"([^"]*)"|\'([^\']*)\')')
+_SIGLA_FIRST = re.compile(r'((?:(?:[BCES]ᵉ|Kᵉ|Mᵉ|Ms|[BC][¹²])(?: ᵛ·ˡ·)?\s+)+)')
+_SIGLUM_IN = re.compile(r'([BCES]ᵉ|Kᵉ|Mᵉ|Ms|[BC][¹²])( ᵛ·ˡ·)?')
+_INSERTS_PE = re.compile(r'\binserts? pe\b')
+_IN_FULL = re.compile(r'\bin full\b')
+_OMITS = re.compile(r'\b(?:omits?|absent)\b')
+_INSERTS = re.compile(r'\binserts? ')
+_UNCITED = re.compile(r' ?‖')
+_RDG = re.compile(r'<rdg ([^>]*)/>')
+_ANY_NOTE = re.compile(r'<note[^>]*>.*?</note>', re.S)
+_ANY_TAG = re.compile(r'<[^>]+>')
 _NOTE = re.compile(r'<note type="collation(-unit)?"([^>]*)>([^<]*)(?:<app\b.*?</app>)?</note>',
                    re.S)
 _SEGMENT = re.compile(r'<seg type="collation" n="(\d+)">|<seg [^>]*>|</seg>'
@@ -86,8 +99,8 @@ def subsegments(raw: str) -> dict:
             if stack:
                 n, wit, a = stack.pop()
                 if n is not None:
-                    inside = re.sub(r'<note[^>]*>.*?</note>', ' ', raw[a:m.start()], flags=re.S)
-                    ws = co._for_collation(pn.normalize(re.sub(r'<[^>]+>', '', inside),
+                    inside = _ANY_NOTE.sub(' ', raw[a:m.start()])
+                    ws = co._for_collation(pn.normalize(_ANY_TAG.sub('', inside),
                                                        'vri')).split()
                     por_n.setdefault(n, []).append((m.start(), wit.split(), ws))
         elif m.group(1):
@@ -128,13 +141,13 @@ def written_lemmas(raw: str) -> dict:
             inside = pendientes.pop(m.group(2), None)
             if inside is None:
                 continue
-            inside = re.sub(r'<note[^>]*>.*?</note>', ' ', inside, flags=re.S)
+            inside = _ANY_NOTE.sub(' ', inside)
             # in the collation's form, as the note wrote it: the VRI puts the
             # quotation with quotes inside (`byākareyya’’nti`) and without normalising
             # two words came out where the lemma has one
             from foureditions.alignment import collate as co
             from foureditions.alignment import pali_norm as pn
-            ws = co._for_collation(pn.normalize(re.sub(r'<[^>]+>', '', inside), 'vri')).split()
+            ws = co._for_collation(pn.normalize(_ANY_TAG.sub('', inside), 'vri')).split()
             if len(ws) >= 2:
                 out[m.start()] = (' '.join(ws) if len(ws) == 2 else f'{ws[0]} … {ws[-1]}') + '] '
     return out
@@ -145,7 +158,7 @@ def _attributes(s: str) -> dict:
     # single quotes too: `raw` is written with them when the edition's token
     # carries a `"` (`raw='vassānī" ti iti'`)
     return {k: a if a or not b else b
-            for k, a, b in re.findall(r'([\w-]+)=(?:"([^"]*)"|\'([^\']*)\')', s)}
+            for k, a, b in _ATTRIBUTE.findall(s)}
 
 
 def _clauses(text: str) -> list:
@@ -161,10 +174,10 @@ def clauses_with_siglum(text: str) -> list:
     out = []
     for cl in body.split('; '):
         # the sigla go before the reading, each `v.l.` after its own
-        m = re.match(r'((?:(?:[BCES]ᵉ|Kᵉ|Mᵉ|Ms|[BC][¹²])(?: ᵛ·ˡ·)?\s+)+)', cl + ' ')
+        m = _SIGLA_FIRST.match(cl + ' ')
         if not m:
             continue                # rest of a reading that carried `; `
-        for s in re.finditer(r'([BCES]ᵉ|Kᵉ|Mᵉ|Ms|[BC][¹²])( ᵛ·ˡ·)?', m.group(1)):
+        for s in _SIGLUM_IN.finditer(m.group(1)):
             g = s.group(1)
             if g in _VRI_SIGLUM:
                 out.append(('Be', True, cl, g))
@@ -177,13 +190,13 @@ def _kind(clause: str, vl: bool) -> str:
     if vl:
         return 'declarada por un aparato (v.l.)'
     if 'inserts …pe…' in clause or 'insert …pe…' in clause \
-            or re.search(r'\binserts? pe\b', clause):
+            or 'insert' in clause and _INSERTS_PE.search(clause):
         return 'inserts …pe…'
-    if re.search(r'\bin full\b', clause):
+    if 'in full' in clause and _IN_FULL.search(clause):
         return 'in full'
-    if re.search(r'\b(?:omits?|absent)\b', clause):
+    if ('omit' in clause or 'absent' in clause) and _OMITS.search(clause):
         return 'omisión'
-    if re.search(r'\binserts? ', clause):
+    if 'insert' in clause and _INSERTS.search(clause):
         return 'adición (inserts X)'
     return 'lectura'
 
@@ -216,10 +229,10 @@ def population_of(name: str, raw: str) -> list:
             # may have its unit note at the same point and carries no
             # entries
             if attribute.get('status') == 'collated':
-                unit = html.unescape(attribute.get('unit', ''))
+                unit = elementary.unescape(attribute.get('unit', ''))
             continue
         # what follows `‖` is what `unknown` shows of the readings it does not cite: not a claim
-        text = lemmas.get(m.start(), '') + html.unescape(re.split(r' ?‖', m.group(3), 1)[0])
+        text = lemmas.get(m.start(), '') + elementary.unescape(_UNCITED.split(m.group(3), 1)[0])
         # the WHOLE reading of each `<rdg>`: the note's text carries the
         # elided one for the viewer, and the check compares the whole one. The `<rdg>`
         # keeps it with the attribute's siglum (`Ce`, `Ee-vl`), not the text's
@@ -230,21 +243,21 @@ def population_of(name: str, raw: str) -> list:
         # in readings: in an addition the `<rdg>` carries the word before plus what is
         # added (`maṃ bhante` for `inserts bhante`).
         completas, direcciones, pasajes = {}, {}, {}
-        for r_ in re.finditer(r'<rdg ([^>]*)/>', m.group(0)):
+        for r_ in _RDG.finditer(m.group(0)):
             a_ = _attributes(r_.group(1))
             if a_.get('unreliable') == 'true' or 'set-aside' in a_:
                 continue        # set aside (`unknown`): not a reading the note cites
             if a_.get('reading') is not None:
-                completas.setdefault(html.unescape(a_.get('wit') or ''),
-                                     html.unescape(a_['reading']))
+                completas.setdefault(elementary.unescape(a_.get('wit') or ''),
+                                     elementary.unescape(a_['reading']))
             # the reading's word address and raw form (phase D of
             # PLAN-direccion-por-palabra.md): carried, never used to decide
             if a_.get('at'):
-                direcciones.setdefault(html.unescape(a_.get('wit') or ''), {
-                    k: html.unescape(a_[k]) for k in ('at', 'at-check', 'raw') if k in a_})
+                direcciones.setdefault(elementary.unescape(a_.get('wit') or ''), {
+                    k: elementary.unescape(a_[k]) for k in ('at', 'at-check', 'raw') if k in a_})
             if a_.get('full'):          # a passage written out: what `verify.passage_routes` asks
-                pasajes[html.unescape(a_.get('wit') or '')] = {
-                    k: html.unescape(a_[k]) for k in ('reading', 'full', 'full-words', 'full-from', 'full-to')
+                pasajes[elementary.unescape(a_.get('wit') or '')] = {
+                    k: elementary.unescape(a_[k]) for k in ('reading', 'full', 'full-words', 'full-from', 'full-to')
                     if k in a_}
         # the `°…°` clauses speak of a subsegment: they are matched in order with
         # those of the note, each with the witnesses its `wit` says
@@ -304,10 +317,13 @@ def _trim(text: str, tail: bool) -> str:
 
 
 def _unit(uid: str) -> dict:
+    return _unit_table().get(uid) or {}
+
+
+@functools.lru_cache(maxsize=1)
+def _unit_table() -> dict:
     with open(project_path('foureditions.json'), encoding='utf-8') as fh:
-        if not hasattr(_unit, 'tabla'):
-            _unit.tabla = {u['id']: u for u in json.load(fh)}
-    return _unit.tabla.get(uid) or {}
+        return {u['id']: u for u in json.load(fh)}
 
 
 def bjt_page(nikaya: str, ref: str, file: str = None) -> dict:

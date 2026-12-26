@@ -8,14 +8,86 @@ _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.config.runtime')
 import importlib.util
 import json
 import os
+import pickle
 from pathlib import Path
 import tomllib
 
 from .paths import load_paths
 
 
+#: **The collation works on three cores, always** (Jorge, 2026-12-26: «siempre la colación debe
+#: ejecutarse SOLO con 3 núcleos de forma eficiente»): three working processes; the one that hands
+#: out the work only waits.
+CORES = 3
+
+
+def workers(name: str = 'COLACIONADA_PROCESOS') -> int:
+    """The processes a step of the collation works with: three. The variable `name` may only ask for
+    fewer (the tests)."""
+    asked = os.environ.get(name, '')
+    return min(CORES, int(asked)) if asked.isdigit() and int(asked) > 0 else CORES
+
+
+def _core_of(cpu: int) -> str:
+    """The physical core of a logical processor, by the list of those that share it."""
+    try:
+        return Path(f'/sys/devices/system/cpu/cpu{cpu}/topology/thread_siblings_list').read_text().strip()
+    except OSError:
+        return str(cpu)
+
+
+def keep_to_cores() -> set:
+    """Tie this process, and those it starts, to three of the cores it may use: the last ones, for
+    the first is where the system does its own work. The logical processors it is left with."""
+    if not hasattr(os, 'sched_setaffinity'):
+        return set(range(min(CORES, os.cpu_count() or 1)))
+    allowed, by_core = os.sched_getaffinity(0), {}
+    for cpu in sorted(allowed):
+        by_core.setdefault(_core_of(cpu), set()).add(cpu)
+    kept = set().union(*list(by_core.values())[-CORES:])
+    if kept != allowed:
+        os.sched_setaffinity(0, kept)
+    return kept
+
+
 def workspace_root() -> str:
     return str(load_paths().home)
+
+
+_LAYOUTS: dict = {}
+
+
+def _layout(path: str):
+    """The `paths` of a layout file, read again only when the file changes; None if there is none."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    stamp = (st.st_mtime_ns, st.st_size, st.st_ino)
+    got = _LAYOUTS.get(path)
+    if got is None or got[0] != stamp:
+        got = _LAYOUTS[path] = (stamp, json.loads(Path(path).read_text())['paths'])
+    return got[1]
+
+
+def kept_in_run(name: str, make):
+    """`make()`, once per regeneration: its processes, of all its rounds, share the result in the
+    rounds folder (`collated.ROUNDS_FOLDER`). For what depends only on the sources, that do not
+    change while it runs. Without the folder, `make()`."""
+    folder = os.environ.get('COLACIONADA_VUELTAS')
+    if not folder or not os.path.isdir(folder):
+        return make()
+    path = os.path.join(folder, name + '.una')
+    try:
+        with open(path, 'rb') as fh:
+            return pickle.load(fh)
+    except (OSError, EOFError, pickle.UnpicklingError):
+        pass
+    got = make()
+    with open(f'{path}.{os.getpid()}', 'wb') as fh:
+        pickle.dump(got, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(f'{path}.{os.getpid()}', path)
+    return got
 
 
 def project_path(*parts) -> str:
@@ -27,8 +99,8 @@ def project_path(*parts) -> str:
     if not logical.parts:
         return str(home)
     layout = home / 'workspace-layout.json'
-    if layout.exists():
-        mapping = json.loads(layout.read_text())['paths']
+    mapping = _layout(str(layout))
+    if mapping is not None:
         first, *rest = logical.parts
         if first in mapping:
             target = Path(mapping[first])

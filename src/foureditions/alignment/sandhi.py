@@ -120,6 +120,8 @@ def _dpd():
     path = project_path('data', 'dpd', 'dpd.db')
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         return None
+    from foureditions.config import ram
+    path = ram.dictionary(path)
     return sqlite3.connect(f'file:{path}?mode=ro', uri=True, check_same_thread=False)
 
 

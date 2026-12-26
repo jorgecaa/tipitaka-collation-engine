@@ -89,7 +89,8 @@ def _vri_files(units: list) -> list:
 @functools.lru_cache(maxsize=1)
 def _table_cached() -> tuple:
     from foureditions.alignment import collate as co
-    return _build(co._units())
+    from foureditions.config.runtime import kept_in_run
+    return kept_in_run('tabla-ms', lambda: _build(co._units()))
 
 
 def table() -> dict:

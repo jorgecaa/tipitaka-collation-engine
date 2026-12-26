@@ -45,6 +45,8 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.concord')
 
+from foureditions.config.runtime import workers
+
 import collections
 import os
 import re
@@ -504,7 +506,7 @@ def verdicts(pop: list, cores: int = None) -> list:
     _TASKS = {f: [pop[n] for n in ns] for f, ns in by_file.items()}
     out = [None] * len(pop)
     try:
-        cores = min(len(by_file), cores or os.cpu_count() or 1)
+        cores = min(len(by_file), cores or workers())
         files = sorted(by_file, key=lambda f: -len(by_file[f]))
         if cores > 1:
             import concurrent.futures

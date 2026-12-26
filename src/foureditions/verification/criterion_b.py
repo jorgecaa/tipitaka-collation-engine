@@ -28,7 +28,7 @@ import re
 import sqlite3
 
 ROOT = workspace_root()
-#: the DPD the engine opens: `FOUREDITIONS_DPD`, the in-memory copy, or the project's own
+#: the DPD the engine opens: `FOUREDITIONS_DPD`, or the project's own, read from its copy in memory
 from foureditions.apparatus.compounds import dpd_path
 DPD = dpd_path()
 MANUAL = project_path('tipitaka-collated', 'REVISION-MANUAL.tsv')
@@ -179,7 +179,8 @@ def main(argv=None) -> int:
     ap.add_argument('--tsv', default=None, help='escribe todos los pares con su coseno')
     args = ap.parse_args(argv)
 
-    con = sqlite3.connect(f'file:{DPD}?immutable=1', uri=True)
+    from foureditions.config import ram
+    con = sqlite3.connect(f'file:{ram.dictionary(DPD)}?immutable=1', uri=True)
     rows = manual_rows(args.manual)
     evaluated = casos(con, rows)
     medidos = measure(evaluated, threshold=args.umbral)

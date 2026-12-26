@@ -24,13 +24,13 @@ it belongs to a tool outside the main builds.
 | `FOUREDITIONS_CE_XML` | `0` takes the words of a Cᵉ page from its sheet, not from its XML |
 | `FOUREDITIONS_CACHE_LEXICO_PTS` | `0` does not keep the hyphen counts on disk |
 | `FOUREDITIONS_SALIDAS` | output folder; set by `regenerate` |
-| `FOUREDITIONS_VERIFY_CORES` | processes used for verification; same limit as `COLACIONADA_PROCESOS` |
-| `FOUREDITIONS_DPD` | path of a DPD database |
+| `FOUREDITIONS_VERIFY_CORES` | processes used for verification; as `COLACIONADA_PROCESOS` |
+| `FOUREDITIONS_DPD` | path of a DPD database; it is read from its copy in `/dev/shm` |
 | `FOUREDITIONS_WORD_INDEX` | folder of the word-index PDFs |
 | `FOUREDITIONS_SCANS_PTS`, `FOUREDITIONS_SCANS_BJT`, `FOUREDITIONS_SCANS_REPO` | scan folders |
 | `FOUREDITIONS_EMBEDDER` | model folder for one verification criterion |
 | `FOUREDITIONS_ACTOR` | name recorded in review decisions |
-| `COLACIONADA_PROCESOS` | worker processes for `regenerate`; default: one core is left free and memory may lower it; a higher number is reduced |
+| `COLACIONADA_PROCESOS` | worker processes for `regenerate`: always three (`config.runtime.CORES`); only a lower number is obeyed |
 | `COLACIONADA_RSS_MAX_MB` | memory limit per worker; default 1800 |
 | `COLACIONADA_DESTINO` | XML output folder; set by `sn1-full` |
 | `COLACIONADA_CONSERVA_FUSION` | `1` keeps clear vowel fusions |

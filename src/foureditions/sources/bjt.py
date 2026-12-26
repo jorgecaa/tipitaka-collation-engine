@@ -618,9 +618,15 @@ _DASH = '<hr/>'
 
 
 def _entries(raw: list) -> tuple[Entry, ...]:
-    return tuple(Entry(e.get('type', ''), '' if e.get('text', '').strip() == _DASH else e.get('text', ''),
-                       e.get('level', 0), bool(e.get('noAudio')))
-                 for e in raw)
+    out = []
+    for e in raw:
+        text = e.get('text', '')
+        # a frozen dataclass sets each field through `object.__setattr__`: 250,000 entries a process
+        entry = object.__new__(Entry)
+        entry.__dict__.update(type=e.get('type', ''), text='' if text.strip() == _DASH else text,
+                              level=e.get('level', 0), no_audio=bool(e.get('noAudio')))
+        out.append(entry)
+    return tuple(out)
 
 
 LAYER = project_path('revision-bjt', 'capa.json')

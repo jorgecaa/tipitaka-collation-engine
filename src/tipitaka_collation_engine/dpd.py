@@ -21,7 +21,7 @@ def _candidates(home: Path) -> list[Path]:
         configured = resource_path('dpd')
         if configured:
             out.append(Path(configured))
-    return out + [Path('/dev/shm/dpd.db'), home / 'data' / 'dpd' / 'dpd.db']
+    return out + [home / 'data' / 'dpd' / 'dpd.db', Path('/dev/shm/dpd.db')]
 
 
 def _problem(path: Path) -> tuple[str, str]:
@@ -92,6 +92,8 @@ def require(home: Path) -> bool:
             checked.append((path, problem))
             continue
         os.environ['FOUREDITIONS_DPD'] = str(path)
+        from foureditions.config import ram
+        ram.dictionary(str(path))         # copied before the workers start; they read that copy
         print(f'DPD {version}: {path}', file=sys.stderr)
         if version != VERSION:
             print(f'WARNING: this project was tested with DPD {VERSION}; another '

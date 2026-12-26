@@ -27,6 +27,7 @@ from functools import lru_cache
 from typing import Optional, Union
 
 from foureditions.config.runtime import project_path
+from foureditions.alignment import elementary
 from foureditions.alignment import pali_norm as pn
 
 CORPUS = os.path.join(project_path('khmer'), 'Canonical')
@@ -186,7 +187,7 @@ def _heading_lines(filename: str) -> frozenset:
         if (not s or line.startswith(('footnote:', 'page number:'))
                 or _SEPARATOR_RE.match(s) or i in page_headers or s in running):
             continue
-        words = [w for w in s.split() if not re.fullmatch(r'\d+-?', w)]
+        words = [w for w in s.split() if not elementary.is_number(w)]
         if (_HEADING_RE.match(s) and _HEADING_RE.match(' '.join(words[-2:]))
                 and not _BROKEN_RE.search(s) and not re.search(r'\[\d+\]', s)):
             p = lines[prev].strip() if prev is not None else ''

@@ -72,6 +72,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == 'regenerate':
             print(f"resources: {limits['cores']} cores in use, {limits['free_cores']} left free, "
                   f"{limits['workers']} workers, low priority", file=sys.stderr, flush=True)
+            if limits['memory_short']:
+                print('WARNING: little memory available for three workers; close other programs '
+                      'if the run is stopped by the system', file=sys.stderr, flush=True)
     if args.command == 'fetch':
         _do_fetch(args.force, args.offline)
         return 0
@@ -121,6 +124,8 @@ def _do_build() -> None:
             'run `python -m tipitaka_collation_engine fetch`')
     provenance = json.loads(provenance_path.read_text(encoding='utf-8'))
 
+    from foureditions.config import ram
+    ram.load_editions()
     result = collation.run()
     report.reset()
     tei_info = tei.write(result, provenance, paths.BUILD / 'sn56.11.xml')
