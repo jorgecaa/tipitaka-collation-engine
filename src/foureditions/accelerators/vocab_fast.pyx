@@ -63,30 +63,21 @@ cdef class Table:
 cdef class Vocab:
 
     def __cinit__(self):
-        self.index = {}
-        self.forms = []
+        self.ids = Ids()
         self.tables = {}
 
     cdef int32_t intern_c(self, str s) except -1:
-        cdef object c = self.index.get(s)
-        if c is not None:
-            return <int32_t>c
-        if len(self.forms) >= 2147483647:
-            raise OverflowError('vocabulario lleno')
-        c = len(self.forms)
-        self.index[s] = c
-        self.forms.append(s)
-        return <int32_t>c
+        return self.ids.code(s)
 
     def intern(self, str s):
         return self.intern_c(s)
 
     def code_of(self, str s):
         """The code of `s`, or -1 if it was never interned (does not intern)."""
-        return self.index.get(s, -1)
+        return self.ids.find(s)
 
     def form(self, int32_t code):
-        return self.forms[code]
+        return self.ids.form(code)
 
     def encode(self, words):
         """array('i') of the codes of `words`, interning new forms."""
@@ -96,14 +87,13 @@ cdef class Vocab:
         return out
 
     def decode(self, codes):
-        cdef list f = self.forms
-        return [f[c] for c in codes]
+        return [self.ids.form(c) for c in codes]
 
     def __len__(self):
-        return len(self.forms)
+        return self.ids.many
 
     def __contains__(self, str s):
-        return s in self.index
+        return self.ids.find(s) >= 0
 
     def register(self, str name, func):
         """A derived table: code → code of `func(form)`. Re-registering a name raises (a table
@@ -123,7 +113,7 @@ cdef class Vocab:
             while i < upto:
                 # func may intern new forms (they get codes ≥ len before): only codes < upto
                 # are filled now
-                v = self.intern_c(t.func(self.forms[i]))
+                v = self.intern_c(t.func(self.ids.form(i)))
                 t.buf.data[i] = v
                 i += 1
                 t.buf.n = i
@@ -143,7 +133,7 @@ cdef class Vocab:
         if n == 0:
             return out
         for k in range(n):
-            if a[k] < 0 or a[k] >= <int32_t>len(self.forms):
+            if a[k] < 0 or a[k] >= self.ids.many:
                 raise IndexError(f'código {a[k]} fuera del vocabulario')
             if a[k] > mx:
                 mx = a[k]
@@ -154,7 +144,7 @@ cdef class Vocab:
 
     def table(self, str name):
         """A copy of the table as computed for every current code."""
-        cdef Table t = self._filled(name, len(self.forms))
+        cdef Table t = self._filled(name, self.ids.many)
         out = array('i', bytes(4 * t.buf.n))
         cdef int32_t[:] o = out
         if t.buf.n:

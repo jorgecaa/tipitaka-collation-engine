@@ -44,10 +44,11 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.silence')
 
-import difflib
 import functools
 import re
 import unicodedata
+
+from foureditions.alignment import sequences
 
 OMITS, HAS, OTHER, ABBREVIATES, NOT_FOUND = 'OMITS', 'HAS', 'OTHER', 'ABBREVIATES', 'NOT_FOUND'
 #: the lemma is in a VRI title or colophon (heading, sutta-closing ordinal, summary verse): a difference
@@ -146,7 +147,7 @@ def sim(x: str, y: str) -> float:
         return 0.0
     if x == y:
         return 1.0
-    return difflib.SequenceMatcher(None, x, y, autojunk=False).ratio()
+    return sequences.ratio(x, y, autojunk=False)
 
 
 #: the heading of the PTS, Sᵉ and Kᵉ that stands for a sutta's whole opening
@@ -469,8 +470,7 @@ def classify(left: list, lemma: list, right: list, page: str, siglum: str = '',
     if hint is not None:
         off = max(0, hint - NEAR)
         Bs = Bl[off: hint + NEAR + len(M)]
-    sm = difflib.SequenceMatcher(None, A, Bs, autojunk=False)
-    pairs = [(blk.a + t, blk.b + t + off) for blk in sm.get_matching_blocks() for t in range(blk.size)]
+    pairs = [(a + t, b + t + off) for a, b, n in sequences.blocks(A, Bs) for t in range(n)]
     lefts = [p for p in pairs if p[0] < i1 and i1 - p[0] <= 15]
     rights = [p for p in pairs if p[0] >= i2 and p[0] - i2 <= 15]
     if not lefts or not rights:

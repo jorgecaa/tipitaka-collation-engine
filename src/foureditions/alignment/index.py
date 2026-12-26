@@ -187,6 +187,20 @@ def search(edicion: str, phrase: str, limite: int = 8) -> list:
     return cur.fetchall()
 
 
+@functools.lru_cache(maxsize=16384)
+def places(edicion: str, phrase: str, limite: int = 8) -> tuple:
+    """`((rowid, citation), …)`: `search` without the text, for whoever only asks where. The same
+    rows in the same order, and each phrase asked for once: a formula's key repeats at every one
+    of its marks, and the search was a third of the longest units (Dhs I.3)."""
+    reader = _reader()
+    if reader is None:
+        return tuple((row, citation) for row, citation, _text in search(edicion, phrase, limite))
+    phrase = ' '.join(phrase.split())
+    if not phrase or not exists():
+        return ()
+    return tuple(reader.places(edicion, '"' + phrase.replace('"', '') + '"', limite))
+
+
 @functools.lru_cache(maxsize=4096)
 def neighbors(edicion: str, row: int, cuantos: int = 4) -> str:
     """The text of that chunk and the following ones, looked up by `rowid`.

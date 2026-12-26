@@ -104,7 +104,7 @@ cli.main
 ## Compiled modules
 
 Since 25 December 2026 every module that the collation and the writing of the XML run is compiled by
-Cython: 76 Python modules (`_PURE` in `cli/build_cython.py`), sealed to their source, and 20 kernels
+Cython: 76 Python modules (`_PURE` in `cli/build_cython.py`), sealed to their source, and 26 kernels
 (`MODULES`, in `accelerators/`). `make cython` compiles up to three at once. A module new to that path
 goes into `_PURE`, with the header the others have; `tests/test_compiled_path.py` fails if one is
 missing. The compiled copy is loaded in place of the `.py`, that does not run (`accelerators.pure`),
@@ -119,6 +119,40 @@ Python version kept as the reference: `signals_fast` serves `verification.corrup
 Everything is compiled with `-O3 -mavx2` (`CFLAGS`), the sandhi splitter included (`setup.py`). The
 flags are written beside the compiled files; with others, `make cython` compiles everything again and
 `regenerate` refuses to run.
+
+## Data in C
+
+From the text of an edition to the list of variants, the collation keeps its data in C (Jorge,
+2026-12-26). The rest of the engine reads them as before: a word is still a `str`, a record still
+has its fields.
+
+| Data | Before | Now | Where |
+|---|---|---|---|
+| words and texts, with the page and place each word comes from | `str` subclasses with a `dict` each | C types with fixed fields | `text_fast` |
+| the number of each word | a `dict` from text to `int` in every vocabulary | one table | `ids_fast.Ids`, used by `ints_fast`, `vocab_fast`, `prep_fast`, `colony_fast`, `sequences_fast`, `text_fast`, `rows_fast`, `norm_fast` |
+| word codes and places | lists of `int` | contiguous 32-bit integers | `ints_fast`, used by `anchors`, `index`, `expansion` |
+| the collation table | a `dict` per word and column | columns of integers, turned into rows once | `collatex_fast`, `text_fast.table_rows` |
+| abbreviation marks, colony memory and stops | Python objects | C records | `marks_fast`, `colony_fast` |
+| what each edition says of each word (agrees, silent) | a `dict` of `dict` | one table, word by edition | `per_word_fast` |
+| the alignment tables of the Paṭṭhāna, Yamaka and Cūḷaniddesa | lists of lists of `float` | one block of memory | `patthana_fast` |
+| the letters compared at the edge of a unit | two lists of `int` | arrays | `bounds_fast.match` |
+| the words of the base and its groups of two and three, asked for each word of a witness | eight `dict` and `set` of texts | tables whose keys are the letters | `prep_fast.Spelt`, `BaseIndex` |
+| the letters compared to say that two readings are the same | a text for each step of `re` | one buffer | `prep_fast.same_reading`, `identical_key`, `spelling` |
+| a text with its marks, and the tables of likeness between a passage and a text | lists of texts, a `dict` of places, lists of lists | numbers and one block of memory | `marked_fast` |
+| the distance between two words, their longest common run | a list for each letter | two rows in C | `bounds_fast` |
+| the blocks two texts share | `difflib`, in some places | `sequences`, in all that the collation runs | `sequences_fast` |
+| pages and entries of the editions, `Variant` | dataclasses | the same dataclasses as C types (`@cython.cclass`) | `sources/*.py`, `collate` |
+
+Left as Python objects, because they already are C inside: `dict`, `set` and `list` of strings,
+named tuples and `re` matches. So is left the table of cells that the rules of `collate` walk: read from
+them, a list of lists took 0.16 s for four million cells and a table in C 0.23 s (2026-12-26). The Python version of each kernel stays, for when it is not compiled
+and as the reference to compare with; `FOUREDITIONS_PURE_PY=1` runs the `.py` of
+the modules instead of their compiled copies; the kernels stay in C, each with its own switch
+(`PREP_IN_C`, `ROWS_IN_C`, `TABLES_IN_C`…).
+
+The modules keep `infer_types=False` in their header. Without it Cython takes the pieces of a text for
+exact `str` and refuses a word that carries its page (`text_fast.Word`): tried on 2026-12-26, 172 of
+175 units stopped with a `TypeError`.
 
 ## What stays in memory
 

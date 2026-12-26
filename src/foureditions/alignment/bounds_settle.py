@@ -20,10 +20,10 @@ Every rule returns the edge it was given where its mark is not there.
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.bounds_settle')
 
-import difflib
 import re
 
 from foureditions.alignment import bounds as B
+from foureditions.alignment import sequences
 
 #: where each sutta has its title before its text, by siglum
 TITLED = {'Ee': ('SN',), 'Ce': ('SN', 'AN')}
@@ -78,6 +78,8 @@ def book_of(uid: str) -> str:
 
 def in_order(a: str, b: str) -> int:
     """Letters of `a` that are in `b` in the same order."""
+    if B.IN_C and B._fast is not None:
+        return B._fast.in_order(str(a), str(b))
     prev = [0] * (len(b) + 1)
     for x in a:
         cur = [0]
@@ -113,8 +115,7 @@ def pairs(base: list, text: list) -> int:
     if not base or not text or max(len(base), len(text)) > PAIRS_MOST:
         return 0
     f = lambda ws: [B._run_form(str(w)) for w in ws]
-    return sum(m.size for m in difflib.SequenceMatcher(None, f(base), f(text), autojunk=False)
-               .get_matching_blocks() if m.size > 1)
+    return sum(n for _, _, n in sequences.blocks(f(base), f(text)) if n > 1)
 
 
 def title_runs(base: list, test: list, sig: str) -> list:

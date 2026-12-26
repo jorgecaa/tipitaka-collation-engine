@@ -351,7 +351,11 @@ def test_the_vinaya_notes_set_by_hand(units, uid, at):
     assert 'excepción de nota sin su sitio' not in got[3]
     for sig, places in at.items():
         seen = {v.position: v.readings[sig] for v in got[1] if sig in v.readings}
-        assert {p: seen.get(p) for p in places} == places, sig
+        # a silence may be told in one note with the words around it (`SILENCE_AT_OWN_MARK`,
+        # 2026-12-26: Vin I.16 and V.54, Eᵉ); a note stands at the last word of its lemma
+        silent = {p for v in got[1] if v.readings.get(sig) == ''
+                  for p in range(v.position - len(v.base.split()) + 1, v.position + 1)}
+        assert {p: '' if x == '' and p in silent else seen.get(p) for p, x in places.items()} == places, sig
 
 
 def test_only_the_readings_of_the_short_list_enter_by_the_page(monkeypatch):

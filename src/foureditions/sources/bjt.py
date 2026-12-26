@@ -31,6 +31,7 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.bjt')
 
+import cython                     # its records are C types when compiled (`cython.cclass`)
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import json
@@ -56,6 +57,7 @@ class BJTError(Exception):
     """Library usage error (missing corpus, invalid book or page)."""
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Entry:
     # `text` uses **the edition's own notation**, with markup —`**emphasis**`,
@@ -79,6 +81,7 @@ class Entry:
         return self.type in TITLES
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Book:
     name: str                      # 'an-3', as cited by foureditions
@@ -480,6 +483,7 @@ def parse_note(nota: str) -> tuple:
     return (num, ((reading.strip(' .‘’\''), tuple(s.lower() for s in hallada)),))
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Note:
     """A BJT apparatus entry, with its location and attributed witnesses."""
@@ -507,6 +511,7 @@ class Note:
             f'{lec or "(sin lectura)"} ({" ".join(sig)})' for lec, sig in self.readings)
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Page:
     book: str
@@ -621,11 +626,8 @@ def _entries(raw: list) -> tuple[Entry, ...]:
     out = []
     for e in raw:
         text = e.get('text', '')
-        # a frozen dataclass sets each field through `object.__setattr__`: 250,000 entries a process
-        entry = object.__new__(Entry)
-        entry.__dict__.update(type=e.get('type', ''), text='' if text.strip() == _DASH else text,
-                              level=e.get('level', 0), no_audio=bool(e.get('noAudio')))
-        out.append(entry)
+        out.append(Entry(e.get('type', ''), '' if text.strip() == _DASH else text,
+                         e.get('level', 0), bool(e.get('noAudio'))))
     return tuple(out)
 
 
@@ -894,6 +896,7 @@ def clean(text: str, keep_anchors: bool = False) -> str:
 
 
 # ---------------------------------------------------------------- search
+@cython.cclass
 @dataclass(frozen=True)
 class Hit:
     book: str

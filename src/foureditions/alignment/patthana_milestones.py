@@ -332,9 +332,20 @@ def _anchors(b: list, t: list) -> list:
     return out[::-1]
 
 
+#: **The table of `_between` in one block of memory** (`accelerators.patthana_fast`; Jorge,
+#: 2026-12-26). `False`, or without the `.so`, the code below, which gives the same.
+TABLES_IN_C = True
+try:
+    from foureditions.accelerators import patthana_fast as _fast
+except ImportError:
+    _fast = None
+
+
 def _between(b: list, t: list, b0: int, b1: int, t0: int, t1: int) -> list:
     """The best pairs of b[b0:b1] with t[t0:t1], in order: `(i, j, margin)`. The margin is what is
     lost if the base's milestone goes anywhere else, or with none."""
+    if TABLES_IN_C and _fast is not None:
+        return _fast.between(b, t, b0, b1, t0, t1, ALONE, SAME, QUESTION)
     n, m = b1 - b0, t1 - t0
     if not n or not m:
         return []

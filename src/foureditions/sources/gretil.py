@@ -37,6 +37,7 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.gretil')
 
+import cython                     # its records are C types when compiled (`cython.cclass`)
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import functools
@@ -124,6 +125,7 @@ ATTRIBUTION = ('Pali Text Society y Dhammakaya Foundation, 2015; entrada digital
               'CC BY-SA 4.0')
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Page:
     numero: int

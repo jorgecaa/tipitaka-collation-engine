@@ -343,7 +343,7 @@ def marks(text: str, edicion: str, libro=None) -> tuple:
     # forms compete for their site in order of priority.
     forms = _BOOK_FORMS.get(edicion, {}).get(libro, []) + _FORMS[edicion]
     if MARKS_IN_C and _marks_fast is not None:
-        return _marks_fast.marks(text, forms, Mark, _words, [spec_of(rx) for _, rx in forms])
+        return _marks_fast.marks(text, forms, [spec_of(rx) for _, rx in forms])
     return _marks_py(text, forms)
 
 
@@ -353,6 +353,7 @@ def marks(text: str, edicion: str, libro=None) -> tuple:
 MARKS_IN_C = True
 try:
     from foureditions.accelerators import marks_fast as _marks_fast
+    Mark = _marks_fast.Mark             # the same record, with its fields in C
 except ImportError:
     _marks_fast = None
 

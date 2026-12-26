@@ -163,6 +163,8 @@ def _match(words: list, test: list, lo: int, hi: int, guess_w: int) -> tuple:
     """`(rate, first, last)`: `words` (as letters) aligned semi-globally against `test[lo:hi]`;
     `first`/`last` the witness words where the alignment begins and ends (inclusive), or
     `(1.0, None, None)` with nothing to align."""
+    if IN_C and _fast is not None:
+        return _fast.match([_letters(str(x)) for x in words], [_letters(str(x)) for x in test[lo:hi]], lo, guess_w)
     h, _ = coded(words)
     w, owner = coded(test[lo:hi])
     if not h or not w:
@@ -254,6 +256,8 @@ SPLIT_SKIP = 4
 
 def _anchored(h: str, w: str) -> int:
     """Edits to turn `h` into a prefix of `w` (all of `h`, the start of `w`)."""
+    if IN_C and _fast is not None:
+        return _fast.anchored(str(h), str(w))
     prev = list(range(len(w) + 1))
     for i, ch in enumerate(h, 1):
         cur = [i] + [0] * len(w)
@@ -314,6 +318,8 @@ TAKE_COST = 0.5
 
 def distance(a: str, b: str) -> int:
     """Edit distance between two letter strings."""
+    if IN_C and _fast is not None:
+        return _fast.distance(str(a), str(b))
     prev = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
         cur = [i]
@@ -441,6 +447,8 @@ def kind_of(word, sig: str):
 
 def common_run(a: str, b: str) -> int:
     """Length of the longest run of letters `a` and `b` share."""
+    if IN_C and _fast is not None:
+        return _fast.common_run(str(a), str(b))
     best, prev = 0, [0] * (len(b) + 1)
     for ca in a:
         cur = [0]
@@ -525,6 +533,10 @@ def _rate(a: str, b: str) -> float:
 def _rate_up_to(a: str, b: str, limit: float) -> float:
     """`_rate`, or 1.0 where the letters alone, counted, put it over `limit`: each letter of one
     that the other lacks costs an edit."""
+    if IN_C and _fast is not None:
+        rate = _fast.rate_up_to(str(a), str(b), limit)
+        if rate is not None:
+            return rate
     ca, cb = collections.Counter(a), collections.Counter(b)
     least = max((ca - cb).total(), (cb - ca).total())
     return 1.0 if least > limit * max(len(a), len(b), 1) else _rate(a, b)

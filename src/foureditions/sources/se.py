@@ -23,6 +23,7 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.se')
 
+import cython                     # its records are C types when compiled (`cython.cclass`)
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import os
@@ -71,6 +72,7 @@ _PITAKA = {**{n: 'Vinaya' for n in range(1, 9)},
            **{n: 'Sutta' for n in range(9, 34)},
            **{n: 'Abhidhamma' for n in range(34, 46)}}
 
+@cython.cclass
 @dataclass(frozen=True)
 class Volume:
     number: int
@@ -331,6 +333,7 @@ def parse_note(line: str) -> tuple:
     return tuple(out)
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Note:
     """A Thai apparatus entry, with its location and attributed witnesses."""
@@ -358,6 +361,7 @@ class Note:
             f'{lec} ({" ".join(sig)})' for lec, sig in self.readings)
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Page:
     volume: int
@@ -654,6 +658,7 @@ def calls(page_or_text: Union[Page, str]) -> list[int]:
 
 
 # ---------------------------------------------------------------- search
+@cython.cclass
 @dataclass(frozen=True)
 class Hit:
     volume: int
@@ -690,6 +695,7 @@ _REF_RE = re.compile(r'^\s*(?:\(Se\)\s*)?'
                      r'(\d+)?', re.UNICODE)
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Ref:
     raw: str

@@ -26,6 +26,7 @@ import importlib.machinery
 import importlib.util
 import os
 import sys
+import types
 
 
 def _disabled(dotted: str) -> bool:
@@ -134,10 +135,22 @@ def compiled(dotted: str, source: str):
     return module
 
 
+def _cython_or_stand_in() -> None:
+    """The sealed modules `import cython` for `@cython.cclass`, that makes a record a C type when
+    compiled and does nothing in Python. Where Cython is not installed, a module that does the same."""
+    if 'cython' in sys.modules or importlib.util.find_spec('cython') is not None:
+        return
+    module = types.ModuleType('cython')
+    module.cclass = lambda c: c
+    module.compiled = False
+    sys.modules['cython'] = module
+
+
 def load(name: str, file: str, dotted: str):
     """Called at the top of a sealed module (see the module docstring)."""
     if file.endswith(('.so', '.pyd')):          # this is the compiled module itself
         return None
+    _cython_or_stand_in()
     if name == '__main__':
         m = compiled(dotted, file)
         if m is not None:

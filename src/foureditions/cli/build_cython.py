@@ -26,11 +26,11 @@ _PKG = Path(__file__).resolve().parents[1]
 ROOT_PATH = (_PKG / "accelerators").resolve()
 ROOT = str(ROOT_PATH)
 MODULES = ('collatex_fast', 'colony_fast', 'sequences_fast', 'elementary_fast',
-           'simd_fast', 'arena_fast', 'vocab_fast',
-           'words_fast',
+           'simd_fast', 'arena_fast', 'ids_fast', 'vocab_fast', 'ints_fast',
+           'text_fast', 'per_word_fast', 'words_fast',
            'norm_fast', 'forms_fast', 'marks_fast', 'prep_fast',
            'expand_fast',
-           'rows_fast',
+           'rows_fast', 'marked_fast', 'patthana_fast',
            'xml_fast',
            'verify_fast',
            'bounds_fast',

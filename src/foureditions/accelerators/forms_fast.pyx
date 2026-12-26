@@ -17,6 +17,10 @@ import re as _re
 import sys as _sys
 
 from cpython.unicode cimport PyUnicode_READ_CHAR, PyUnicode_GET_LENGTH
+from libc.stdint cimport int32_t
+from libc.string cimport memset
+
+from foureditions.accelerators.vocab_fast cimport I32Buf, i32buf_free, i32buf_push
 
 cdef extern from "Python.h":
     bint Py_UNICODE_ISALNUM(Py_UCS4 ch)
@@ -121,106 +125,138 @@ cdef Py_ssize_t _num_at(str s, Py_ssize_t j, Py_ssize_t n):
 
 
 # ------------------------------------------------ matchers: ends at p, in backtracking order
-cdef list _ends(tuple spec, str s, Py_ssize_t p, Py_ssize_t n):
-    cdef str kind = spec[0]
+cdef enum:
+    ELLIPSIS = 0
+    ELLIPSIS_PE = 1
+    PAREN_ELLIPSIS = 2
+    DECL = 3
+    DOTPE = 4
+    DOTS = 5
+    WORD = 6
+    COMPOUND = 7
+    ETC = 8
+    DASHDASH = 9
+    BJT_HYPHEN = 10
+    COUNT = 11
+
+_KIND = {'ellipsis': ELLIPSIS, 'ellipsis_pe': ELLIPSIS_PE, 'paren_ellipsis': PAREN_ELLIPSIS, 'decl': DECL, 'dotpe': DOTPE, 'dots': DOTS, 'word': WORD, 'compound': COMPOUND, 'etc': ETC, 'dashdash': DASHDASH, 'bjt_hyphen': BJT_HYPHEN, 'count': COUNT}
+
+# Never more than four (`etc`). Of a run of dots only the longest is given: it is the
+# one `finditer` takes, and the only one that can be the length of the whole text (`fullmatch`).
+
+
+cdef int _ends(int kind, tuple spec, str s, Py_ssize_t p, Py_ssize_t n, Py_ssize_t *out) except -1:
+    """The ends a match from `p` can have, in backtracking order, in `out`; how many there are."""
     cdef Py_ssize_t j, q, r, e, x, m
     cdef Py_UCS4 c, prev
-    cdef list out
+    cdef int found
     c = PyUnicode_READ_CHAR(s, p)
     prev = PyUnicode_READ_CHAR(s, p - 1) if p else 0
-    if kind == 'ellipsis':
-        return [p + 1] if c == u'…' else []
-    if kind == 'ellipsis_pe':
+    if kind == ELLIPSIS:
+        if c == u'…':
+            out[0] = p + 1
+            return 1
+        return 0
+    if kind == ELLIPSIS_PE:
         if c != u'…':
-            return []
+            return 0
         j = _ws(s, p + 1, n)
         if not _lit(s, j, n, 'pe'):
-            return []
+            return 0
         j = _ws(s, j + 2, n)
-        return [j + 1] if j < n and PyUnicode_READ_CHAR(s, j) == u'…' else []
-    if kind == 'paren_ellipsis':
+        if j < n and PyUnicode_READ_CHAR(s, j) == u'…':
+            out[0] = j + 1
+            return 1
+        return 0
+    if kind == PAREN_ELLIPSIS:
         if c != u'(':
-            return []
+            return 0
         j = _ws(s, p + 1, n)
         if not (j < n and PyUnicode_READ_CHAR(s, j) == u'…'):
-            return []
+            return 0
         j = _ws(s, j + 1, n)
-        return [j + 1] if j < n and PyUnicode_READ_CHAR(s, j) == u')' else []
-    if kind == 'decl':
+        if j < n and PyUnicode_READ_CHAR(s, j) == u')':
+            out[0] = j + 1
+            return 1
+        return 0
+    if kind == DECL:
         # \([^()]{0,120}?(?:peyyāl|vitthār|gaṇitabb)[^()]{0,120}?\)
         if c != u'(':
-            return []
+            return 0
         q = p + 1
         while q < n and PyUnicode_READ_CHAR(s, q) != u'(' and PyUnicode_READ_CHAR(s, q) != u')':
             q += 1
         if q >= n or PyUnicode_READ_CHAR(s, q) != u')':
-            return []
+            return 0
         for x in range(p + 1, min(p + 1 + 120, q) + 1):
             for w in ('peyyāl', 'vitthār', 'gaṇitabb'):
                 m = len(w)
                 if x + m <= q and _lit(s, x, n, w) and q - (x + m) <= 120:
-                    return [q + 1]
-        return []
-    if kind == 'dotpe':
+                    out[0] = q + 1
+                    return 1
+        return 0
+    if kind == DOTPE:
         if c != u'.' or (p and _W(prev)):
-            return []
+            return 0
         j = _ws(s, p + 1, n)
         for w in spec[1]:
             if _lit(s, j, n, w):
                 j = _ws(s, j + 2, n)
                 if j < n and PyUnicode_READ_CHAR(s, j) == u'.' and \
                         not (j + 1 < n and _W(PyUnicode_READ_CHAR(s, j + 1))):
-                    return [j + 1]
-                return []
-        return []
-    if kind == 'dots':
+                    out[0] = j + 1
+                    return 1
+                return 0
+        return 0
+    if kind == DOTS:
         if c != u'.':
-            return []
+            return 0
         j = _ws(s, p + 1, n)
         if not (j < n and PyUnicode_READ_CHAR(s, j) == u'.'):
-            return []
-        out = [j + 1]
+            return 0
+        out[0] = j + 1
         while True:
-            r = _ws(s, out[len(out) - 1], n)
+            r = _ws(s, out[0], n)
             if r < n and PyUnicode_READ_CHAR(s, r) == u'.':
-                out.append(r + 1)
+                out[0] = r + 1
             else:
                 break
-        out.reverse()
-        return out
-    if kind == 'word':
+        return 1
+    if kind == WORD:
         if p and _W(prev):
-            return []
+            return 0
         for w in spec[1]:
             if _lit(s, p, n, w):
                 if p + 2 < n:
                     c = PyUnicode_READ_CHAR(s, p + 2)
                     if _W(c) or (spec[2] and c == u'-'):
-                        return []
-                return [p + 2]
-        return []
-    if kind == 'compound':
+                        return 0
+                out[0] = p + 2
+                return 1
+        return 0
+    if kind == COMPOUND:
         # (?<![\w-])(?:la|pa|pe)\s*-\s*(?:pe|la|pa)(?![\w-])
         if p and (_W(prev) or prev == u'-'):
-            return []
+            return 0
         if not (_lit(s, p, n, 'la') or _lit(s, p, n, 'pa') or _lit(s, p, n, 'pe')):
-            return []
+            return 0
         j = _ws(s, p + 2, n)
         if not (j < n and PyUnicode_READ_CHAR(s, j) == u'-'):
-            return []
+            return 0
         j = _ws(s, j + 1, n)
         if not (_lit(s, j, n, 'pe') or _lit(s, j, n, 'la') or _lit(s, j, n, 'pa')):
-            return []
+            return 0
         if j + 2 < n:
             c = PyUnicode_READ_CHAR(s, j + 2)
             if _W(c) or c == u'-':
-                return []
-        return [j + 2]
-    if kind == 'etc':
+                return 0
+        out[0] = j + 2
+        return 1
+    if kind == ETC:
         # (?<![\w-])(?:\w+-\s*)?etc\b\.?
         if p and (_W(prev) or prev == u'-'):
-            return []
-        out = []
+            return 0
+        found = 0
         q = p
         while q < n and _W(PyUnicode_READ_CHAR(s, q)):
             q += 1
@@ -228,29 +264,35 @@ cdef list _ends(tuple spec, str s, Py_ssize_t p, Py_ssize_t n):
             r = _ws(s, q + 1, n)
             if _lit(s, r, n, 'etc') and not (r + 3 < n and _W(PyUnicode_READ_CHAR(s, r + 3))):
                 if r + 3 < n and PyUnicode_READ_CHAR(s, r + 3) == u'.':
-                    out.append(r + 4)
-                out.append(r + 3)
+                    out[found] = r + 4
+                    found += 1
+                out[found] = r + 3
+                found += 1
         if _lit(s, p, n, 'etc') and not (p + 3 < n and _W(PyUnicode_READ_CHAR(s, p + 3))):
             if p + 3 < n and PyUnicode_READ_CHAR(s, p + 3) == u'.':
-                out.append(p + 4)
-            out.append(p + 3)
-        return out
-    if kind == 'dashdash':
+                out[found] = p + 4
+                found += 1
+            out[found] = p + 3
+            found += 1
+        return found
+    if kind == DASHDASH:
         # (?<!-)--[ \t]*(?:words)[ \t]*--(?!-)
         if (p and prev == u'-') or not _lit(s, p, n, '--'):
-            return []
+            return 0
         j = _tabs(s, p + 2, n)
         for w in spec[1]:
             if _lit(s, j, n, w):
                 e = _tabs(s, j + len(w), n)
                 if _lit(s, e, n, '--') and not (e + 2 < n and PyUnicode_READ_CHAR(s, e + 2) == u'-'):
-                    return [e + 2]
-                return []
-        return []
-    if kind == 'bjt_hyphen':
+                    out[0] = e + 2
+                    return 1
+                return 0
+        return 0
+    if kind == BJT_HYPHEN:
         if c == u'-' and p and _L(prev) and p + 1 < n and PyUnicode_READ_CHAR(s, p + 1) == u'.':
-            return [p + 1]
-        return []
+            out[0] = p + 1
+            return 1
+        return 0
     raise ValueError(f'forma desconocida: {spec!r}')
 
 
@@ -288,35 +330,61 @@ cdef tuple _count_at(str s, Py_ssize_t p, Py_ssize_t n):
     return None
 
 
-def spans(tuple spec, str s):
-    """What `finditer` gives for the form: list of (start, end)."""
+cdef int spans_c(tuple spec, str s, I32Buf *found) except -1:
+    """What `finditer` gives for the form: start and end of each, one after another."""
     cdef Py_ssize_t n = PyUnicode_GET_LENGTH(s), p = 0
-    cdef list out = [], ends
+    cdef Py_ssize_t ends[4]
+    cdef int kind = _KIND[spec[0]]
     cdef tuple t
-    if spec[0] == 'count':
+    if kind == COUNT:
         while p < n:
+            if PyUnicode_READ_CHAR(s, p) != u'u':
+                p += 1
+                continue
             t = _count_at(s, p, n)
             if t is not None:
-                out.append(t)
+                i32buf_push(found, <int32_t>t[0])
+                i32buf_push(found, <int32_t>t[1])
                 p = t[1]
             else:
                 p += 1
-        return out
+        return 0
     while p < n:
-        ends = _ends(spec, s, p, n)
-        if ends:
-            out.append((p, ends[0]))
+        if _ends(kind, spec, s, p, n, ends):
+            i32buf_push(found, <int32_t>p)
+            i32buf_push(found, <int32_t>ends[0])
             p = ends[0]
         else:
             p += 1
-    return out
+    return 0
 
 
-def fullmatch(tuple spec, str s):
+def spans(tuple spec, str s):
+    """`spans_c` as a list of (start, end)."""
+    cdef I32Buf found
+    cdef size_t i
+    memset(&found, 0, sizeof(found))
+    try:
+        spans_c(spec, s, &found)
+        return [(found.data[i], found.data[i + 1]) for i in range(0, found.n, 2)]
+    finally:
+        i32buf_free(&found)
+
+
+cdef bint fullmatch_c(tuple spec, str s) except -1:
     """`rx.fullmatch(s)` for the form (the count: its numeral alone, `_CountForm._ONE`)."""
     cdef Py_ssize_t n = PyUnicode_GET_LENGTH(s)
-    if spec[0] == 'count':
+    cdef Py_ssize_t ends[4]
+    cdef int kind = _KIND[spec[0]], i
+    if kind == COUNT:
         return n > 0 and _num_at(s, 0, n) == n
     if n == 0:
         return False
-    return n in _ends(spec, s, 0, n)
+    for i in range(_ends(kind, spec, s, 0, n, ends)):
+        if ends[i] == n:
+            return True
+    return False
+
+
+def fullmatch(tuple spec, str s):
+    return fullmatch_c(spec, s)

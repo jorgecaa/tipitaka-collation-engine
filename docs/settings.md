@@ -9,8 +9,8 @@ it belongs to a tool outside the main builds.
 | `TIPITAKA_DEMO_HOME` | older name for the same setting |
 | `FOUREDITIONS_HOME` | workspace folder; set by the CLI |
 | `FOUREDITIONS_CONFIG` | TOML file with paths and resources |
-| `FOUREDITIONS_ALINEADOR` | `c` (set by the CLI) asks for the compiled aligner |
-| `FOUREDITIONS_COLMENA` | `c` (set by the CLI) asks for the compiled abbreviation walk |
+| `FOUREDITIONS_ALINEADOR` | `c` (the default) uses the compiled aligner; `python`, the Python one |
+| `FOUREDITIONS_COLMENA` | `c` (the default) uses the compiled abbreviation walk; `python`, the Python one |
 | `FOUREDITIONS_PURE_PY` | `1` ignores all compiled Python modules; `regenerate` then refuses to run |
 | `FOUREDITIONS_COLLATE_PY` | `1` ignores the compiled `collate` module |
 | `COLACIONADA_CAMINO_PROPIO` | `0` sends the Paṭṭhāna, and Eᵉ in the Yamaka and the Cūḷaniddesa, back to the general engine |

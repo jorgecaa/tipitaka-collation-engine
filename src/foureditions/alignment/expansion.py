@@ -157,6 +157,25 @@ def _words_py(t: str) -> list:
     return re.findall(r'[^\W\d_]+', (t or '').lower())
 
 
+#: **The expansion's data in C** (Jorge, 2026-12-26: «llevar las estructuras de datos implicadas en
+#: todo el proceso de colación de Python a C-Cython»): the pages searched as codes (`Library`), the
+#: text being written in one buffer (`Written`), the zones and the result as C records, and the
+#: places in the base as an array. `False`, or without the `.so`, the Python below.
+DATA_IN_C = True
+_LIBRARY = None
+
+
+def _in_c() -> bool:
+    return DATA_IN_C and SEARCH_IN_C and _expand_fast is not None
+
+
+def _library():
+    global _LIBRARY
+    if _LIBRARY is None:
+        _LIBRARY = _expand_fast.Library()
+    return _LIBRARY
+
+
 # The key is taken from the NORMALISED text —the VRI's notation— but searched
 # against the RAW corpus, which is in each edition's. It has to be translated
 # back or it finds nothing: the Thai writes the niggahīta `ṁ`, so
@@ -207,6 +226,8 @@ def search_passage(edicion: str, before: str, after: str,
              if len(tail_words[d:d + 3]) == 3]
     if not colas:
         return None, ''
+    if ya_normalizado and _in_c():
+        return _search_in_c(edicion, keys(before), colas, avoid)
     for key in keys(before):
         try:
             hits = buscar(key if ya_normalizado
@@ -246,6 +267,31 @@ def search_passage(edicion: str, before: str, after: str,
             # written passage may abbreviate further on, and the recursion is there for
             # that. Rejecting them all brought down the MN 14 case, whose
             # passage of M I 85 carries marks inside.
+            if body and any(w not in _MARK for w in body):
+                return ' '.join(body), citation
+    return None, ''
+
+
+def _search_in_c(edicion: str, wanted: list, colas: list, avoid) -> tuple:
+    """`search_passage` over the index, with its pages as codes."""
+    from foureditions.alignment import index
+    library = _library()
+    for key in wanted:
+        try:
+            hits = index.places(edicion, key, 8)
+        except Exception:
+            return None, ''
+        words = _words(key)
+        for row, citation in hits:
+            if citation in avoid:
+                continue
+            try:
+                # not through the memory of `neighbors`: the page is kept here, as codes
+                page = library.passage((edicion, row), lambda: index.neighbors.__wrapped__(
+                    edicion, row, PAGES))
+            except Exception:
+                continue
+            body = library.between(page, words, colas, LIMIT)
             if body and any(w not in _MARK for w in body):
                 return ' '.join(body), citation
     return None, ''
@@ -295,6 +341,8 @@ def expand(text: str, edicion: str, avoid=(),
     abbreviated site —which is where the key is, by definition— and returns an
     empty zone instead of opening anything.
     """
+    if _in_c():
+        return _expand_in_c(text, edicion, avoid, depth, ya_normalizado)
     ms = _marks(text, edicion, ya_normalizado)
     if not ms or depth <= 0:
         return Expansion(text, [], len(ms), len(ms))
@@ -323,6 +371,38 @@ def expand(text: str, edicion: str, avoid=(),
     parts.append(text[desde:])
     return Expansion(re.sub(r'\s+', ' ', ''.join(parts)).strip(), zones,
                      sin_abrir, propias)
+
+
+def _expand_in_c(text: str, edicion: str, avoid, depth: int, ya_normalizado: bool):
+    """`expand` with its data in C: the same marks, searches and zones."""
+    record, zone = _expand_fast.Expansion, _expand_fast.Zone
+    ms = _marks(text, edicion, ya_normalizado)
+    if not ms or depth <= 0:
+        return record(text, [], len(ms), len(ms))
+    written = _expand_fast.Written(2 * len(text))
+    zones, sin_abrir, propias, desde = [], 0, 0, 0
+    for start, end in ms:
+        written.add(text, desde, start)
+        body, source = search_passage(edicion, text[max(0, start - 300):start],
+                                      text[end:end + 120], avoid=avoid)
+        inside = (_expand_in_c(body, edicion, tuple(avoid) + (source,), depth - 1, True)
+                  if body else None)
+        first = written.words
+        if inside and inside.texto.strip():
+            written.cut()
+            written.add(inside.texto)
+            written.cut()
+        if written.words > first:
+            sin_abrir += inside.unopened
+            zones.append(zone(first, written.words - 1, source))
+            for z in inside.zones:
+                zones.append(zone(first + z.desde, first + z.hasta, z.source))
+        else:
+            sin_abrir += 1
+            propias += 1
+        desde = end
+    written.add(text, desde)
+    return record(written.text(), zones, sin_abrir, propias)
 
 
 def _run_as_main():
@@ -365,6 +445,7 @@ def spans_in_base(base: list, text: str, edicion: str, avoid=(),
     stays there. What the apparatus will say of that stretch is that the edition abbreviates, not
     that it reads what was brought from another page.
     """
+    from foureditions.alignment.anchors import align_places
     from foureditions.alignment.collate import _for_collation, align
     x = expand(text, edicion, avoid)
     if report is not None and x.own_unopened:
@@ -378,6 +459,9 @@ def spans_in_base(base: list, text: str, edicion: str, avoid=(),
     words = _for_collation(x.texto).split()
     if not words or not base:
         return []
+    found = align_places(words, base) if _in_c() else None
+    if found is not None:
+        return _expand_fast.stretches(x.zones, found)
     mapa = align(words, base)       # from witness word to base word
     out = []
     for z in x.zones:

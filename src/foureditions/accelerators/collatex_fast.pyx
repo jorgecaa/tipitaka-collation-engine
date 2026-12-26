@@ -20,6 +20,8 @@ compares coordinates and not just the result.
 from libc.stdlib cimport calloc, free, malloc, qsort, realloc
 from libc.string cimport memset
 
+from foureditions.accelerators.ints_fast cimport Ints, ints_new
+
 # The cell types, with the same names as `ScoreType` in the original.
 cdef enum:
     EMPTY = 0
@@ -599,6 +601,24 @@ cdef int _get(const Pos *table, long size, long long key) noexcept nogil:
 
 
 def collate_table(const int[::1] s, int maxv, const int[::1] starts, const int[::1] lengths):
+    """`columns` as lists: per witness, one entry per column, `None` where it has no token there,
+    or the list of the indices (within the witness) of its tokens in that cell."""
+    cdef int n, j
+    cdef Ints col
+    n, cols = columns(s, maxv, starts, lengths)
+    out = []
+    for col in cols:
+        cells = [None] * n
+        for j in range(col.n):
+            if cells[col.p[j]] is None:
+                cells[col.p[j]] = [j]
+            else:
+                cells[col.p[j]].append(j)
+        out.append(cells)
+    return out
+
+
+def columns(const int[::1] s, int maxv, const int[::1] starts, const int[::1] lengths):
     global walked
     """The alignment table of `collate(col, output='json')`, as token indices.
 
@@ -607,9 +627,9 @@ def collate_table(const int[::1] s, int maxv, const int[::1] starts, const int[:
     numbering the token strings in their sorted order (so the suffix order is the
     original's). `starts[w]`, `lengths[w]`: where each witness's tokens are in `s`.
 
-    Returns, per witness in collation order, a list with one entry per column: `None` where
-    the witness has no token there, or the list of the indices (within the witness) of its
-    tokens in that cell.
+    Returns `(how many columns, per witness the column of each of its tokens)`, the second as
+    arrays (`Ints`). A witness's tokens go forward through the columns, so those of one cell
+    stand together.
     """
     cdef int n = s.shape[0]
     cdef int W = starts.shape[0]
@@ -649,6 +669,7 @@ def collate_table(const int[::1] s, int maxv, const int[::1] starts, const int[:
     cdef int *head = NULL
     cdef int *crank = NULL
     cdef int inicio, rows, columns, width, height, nent, b, g0, ln, row, R
+    cdef Ints place
     cdef long long *ekey = NULL
     cdef long long *e2
     cdef int *epos = NULL
@@ -952,15 +973,11 @@ def collate_table(const int[::1] s, int maxv, const int[::1] starts, const int[:
                     crank[v] = crank[p] + 1
         R = crank[1]
         for w in range(W):
-            cells = [None] * (R - 1)
+            place = ints_new(lengths[w])
             for j in range(lengths[w]):
-                r = crank[head[varr[starts[w] + j]]] - 1
-                if cells[r] is None:
-                    cells[r] = [j]
-                else:
-                    cells[r].append(j)
-            out.append(cells)
-        return out
+                place.p[j] = crank[head[varr[starts[w] + j]]] - 1
+            out.append(place)
+        return R - 1, out
     finally:
         free(sa); free(rk); free(tmp); free(lcp); free(cnt); free(owner); free(varr)
         free(bs); free(be); free(bl); free(ss); free(sl)

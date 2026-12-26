@@ -158,8 +158,8 @@ orchestration layer derives `start` as `position - len(base.split()) + 1`.
 
 Two optional compiled paths exist. `PREP_IN_C` selects the compiled preparation
 helpers whenever their module is present. The compiled aligner needs
-`ALIGN_IN_C`, its module, and `FOUREDITIONS_ALINEADOR=c`, which the CLI sets by
-default. Without the modules, the Python functions above run. A machine with
+`ALIGN_IN_C`, its module, and `FOUREDITIONS_ALINEADOR` not set to
+`python`. Without the modules, the Python functions above run. A machine with
 the `.so` files therefore takes the C path unless the variable is overridden; the result is intended to be identical and is checked by the
 accelerator’s own tests.
 

@@ -19,6 +19,7 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.ke')
 
+import cython                     # its records are C types when compiled (`cython.cclass`)
 import json
 import os
 import re
@@ -45,6 +46,7 @@ class KEError(Exception):
     """Library usage error (missing corpus, invalid volume or reference)."""
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Volume:
     number: int
@@ -450,6 +452,7 @@ def lines_of(location: str) -> tuple[str, ...]:
     return tuple(out)
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Ref:
     raw: str

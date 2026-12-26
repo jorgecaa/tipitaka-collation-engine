@@ -476,7 +476,8 @@ def of_unit(unit: str, base_text: str) -> pa.OfEdition:
     base = base_text.split()
     own, its = cells(unit, base)
     numbers = _numbers(unit)
-    variants, agree, quiet, other, counts, place, levels = [], {}, {}, {}, {}, {}, []
+    variants, other, counts, place, levels = [], {}, {}, {}, []
+    agree, quiet = co._per_word(), co._per_word()
     done = [(c, *words(base[c[0]:c[1]], its[c[2]:c[3]])) for c in own if len(c) == 4]
     for c in own:
         if len(c) == 3:

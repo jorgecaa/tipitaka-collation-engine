@@ -6,8 +6,7 @@ asked, it replaces two methods of `EditGraphAligner` —`fill_needleman_wunsch_t
 `align_matching_tokens`— with versions that call the C and rebuild the same.
 
 **What it does NOT do**: touch `vendor/collatex`. The original stays byte for byte as it came, and
-the replacement is done from here, in an explicit place, with a way back and with the
-Python road **by default**.
+the replacement is done from here, in an explicit place, with a way back.
 
 **And the `MatchCube` is not built** (Jorge's idea, 2026-10-07). The original builds a
 dictionary with **a `Match` and a `MatchCoordinate` per matched cell** —Python
@@ -17,8 +16,8 @@ match** —and that is passed to the C as packed integers— and resolving the m
 **the few cells the trace chooses**, which comes from parallel lists and an index of
 integers. Nobody read the rest of the dictionary.
 
-It is switched on with the environment variable `FOUREDITIONS_ALINEADOR=c` —to measure, and for the
-identity test—; switched off, this changes nothing of what happens today.
+It is on wherever it is compiled; the environment variable `FOUREDITIONS_ALINEADOR=python` switches
+it off —to measure, and for the identity test.
 """
 from __future__ import annotations
 
@@ -29,7 +28,7 @@ from foureditions.config.runtime import workspace_root, project_path, module_fil
 
 import os
 
-#: The variable that switches on the C aligner. Without it, Python.
+#: The variable that chooses the aligner: C without it, Python with `python` (Jorge, 2026-12-26).
 SWITCH = 'FOUREDITIONS_ALINEADOR'
 
 _module = None
@@ -51,7 +50,7 @@ def available() -> bool:
 
 def on() -> bool:
     """Has the C aligner been asked for?"""
-    return os.environ.get(SWITCH, '').lower() in ('c', 'cython', '1', 'sí', 'si')
+    return os.environ.get(SWITCH, 'c').lower() in ('c', 'cython', '1', 'sí', 'si')
 
 
 def enable() -> bool:

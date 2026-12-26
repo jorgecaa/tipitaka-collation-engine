@@ -21,6 +21,9 @@ from foureditions.accelerators.vocab_fast cimport (I32Buf, Vocab, i32buf_free, i
                                                    i32buf_reserve)
 
 
+from foureditions.accelerators.text_fast cimport Word, text_new, word_new
+
+
 cdef class Sheets:
     cdef readonly Vocab vocab
     cdef readonly list refs          # sheet index → ref, in the order given
@@ -72,8 +75,7 @@ cdef class Sheets:
     def words(self, ref):
         cdef int32_t k = self.ref_index[ref]
         cdef int32_t i
-        cdef list f = self.vocab.forms
-        return [f[self.codes.data[i]] for i in range(self.starts.data[k], self.starts.data[k + 1])]
+        return [self.vocab.ids.form(self.codes.data[i]) for i in range(self.starts.data[k], self.starts.data[k + 1])]
 
     def as_dict(self):
         """`{ref: text.split()}`, what `collate` builds as `sheet_words`."""
@@ -191,12 +193,19 @@ cdef class Words:
 
     def to_text(self):
         """The `collate.Text` these words stand for (the frontier)."""
-        from foureditions.alignment.collate import Text, Word
-        cdef list f = self.vocab.forms, r = self.refs, out = []
+        cdef list r = self.refs, out = []
         cdef size_t i
         cdef int32_t j
+        cdef Word w
         for i in range(self.codes.n):
-            out.append(Word(f[self.codes.data[i]], tuple(
-                (r[self.osheet.data[j]], self.oordinal.data[j])
-                for j in range(self.ostart.data[i], self.ostart.data[i] + self.ocount.data[i]))))
-        return Text(out)
+            w = word_new(self.vocab.ids.form(self.codes.data[i]))
+            j = self.ostart.data[i]
+            if self.ocount.data[i] == 1 and r[self.osheet.data[j]] is not None:
+                w.ref = r[self.osheet.data[j]]
+                w.ordinal = self.oordinal.data[j]
+            elif self.ocount.data[i]:
+                w.more = tuple([(r[self.osheet.data[j]], self.oordinal.data[j])
+                                for j in range(self.ostart.data[i],
+                                               self.ostart.data[i] + self.ocount.data[i])])
+            out.append(w)
+        return text_new(out)

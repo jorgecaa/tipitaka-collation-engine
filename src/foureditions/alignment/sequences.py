@@ -1,10 +1,9 @@
 # cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """secuencias — what the collation asks of `difflib.SequenceMatcher`, in C if possible.
 
-`sequences_fast.blocks` gives the same as `get_matching_blocks()` with `isjunk=None`
-and `autojunk=False` (2026-11-01; tested against `difflib` in `test_secuencias.py`). If
-the `.so` is missing, or the call would ask for `autojunk` with a `b` of 200 elements or more
-—where `difflib` sets aside the «popular» ones—, `difflib` is used as is.
+`sequences_fast.blocks` gives the same as `get_matching_blocks()` with `isjunk=None` (2026-11-01;
+tested against `difflib` in `test_secuencias.py`), also with `autojunk`, where `difflib` sets aside
+the «popular» elements of a long `b` (2026-12-26). If the `.so` is missing, `difflib` is used as is.
 """
 from __future__ import annotations
 
@@ -23,8 +22,8 @@ except ImportError:                      # not compiled: pure Python, same resul
 
 def blocks(a, b, autojunk: bool = False) -> list:
     """`SequenceMatcher(None, a, b, autojunk=…).get_matching_blocks()`, as tuples."""
-    if _fast is not None and (not autojunk or len(b) < 200):
-        return _fast.blocks(a, b)
+    if _fast is not None:
+        return _fast.blocks(a, b, autojunk)
     return [tuple(m) for m in
             difflib.SequenceMatcher(None, a, b, autojunk=autojunk).get_matching_blocks()]
 

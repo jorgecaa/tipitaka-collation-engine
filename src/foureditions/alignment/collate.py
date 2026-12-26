@@ -36,11 +36,11 @@ from foureditions.config.runtime import workspace_root, project_path, module_fil
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.collate')
 
+import cython                     # its records are C types when compiled (`cython.cclass`)
 from .anchors import _increasing, anchors, _ngram_anchors, _walk, align
 import collections
 import bisect
 import dataclasses
-import difflib
 import functools
 import json
 import os
@@ -135,6 +135,7 @@ KE_WITNESS = os.environ.get('FOUREDITIONS_KE', '1') != '0'
 TABLE = project_path('foureditions.json')
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Variant:
     """A variant location: the base reading and the other witnesses' readings."""
@@ -245,7 +246,6 @@ class Variant:
     proof: dict = None
 
     @property
-
     def distance(self):
         """Shortest phonological distance between the base and any reading.
 
@@ -2832,9 +2832,9 @@ MINIMUM_TRANSPOSITION = 2        # one entry leaves no order to change
 #: Python (`*_py`).
 ROWS_IN_C = True
 try:
-    from foureditions.accelerators import rows_fast as _rows_fast
+    from foureditions.accelerators import marked_fast as _marked_fast, rows_fast as _rows_fast
 except ImportError:
-    _rows_fast = None
+    _marked_fast = _rows_fast = None
 
 
 def transposed(vars_: list) -> dict:
@@ -3874,17 +3874,15 @@ def _referred_spans(base_words: list, passages: list) -> list:
     grouped while the gap between them is at most `REFERRED_MAX_GAP` words; the group with
     the most shared words is the span. Formulas the passage shares with the rest of the
     unit fall into small groups and are left out. A passage with no such run gives no span."""
-    import difflib
     out = []
     for p in passages:
-        sm = difflib.SequenceMatcher(None, base_words, p.split(), autojunk=False)
-        runs = [b for b in sm.get_matching_blocks() if b.size >= REFERRED_MIN_RUN]
+        runs = [b for b in sequences.blocks(base_words, p.split()) if b[2] >= REFERRED_MIN_RUN]
         groups = []
-        for b in runs:
-            if groups and b.a - groups[-1][-1][1] <= REFERRED_MAX_GAP:
-                groups[-1].append((b.a, b.a + b.size, b.size))
+        for a, _, size in runs:
+            if groups and a - groups[-1][-1][1] <= REFERRED_MAX_GAP:
+                groups[-1].append((a, a + size, size))
             else:
-                groups.append([(b.a, b.a + b.size, b.size)])
+                groups.append([(a, a + size, size)])
         if groups:
             g = max(groups, key=lambda g: sum(x[2] for x in g))
             out.append((g[0][0], g[-1][1] - 1))
@@ -4012,7 +4010,7 @@ def _nidana_rewrite(pages: list, base_raw: str, start_ref: str = None, report: d
         for m in _NIDANA_LINE.finditer(text):
             rest = text[m.end():] + ' ' + ' '.join(t for _, t in pages[k + 1:k + 3])
             after = ' '.join(_nidana_words(rest)[:f])
-            cands.append((difflib.SequenceMatcher(None, after, follow, autojunk=False).ratio(),
+            cands.append((sequences.ratio(after, follow, autojunk=False),
                           k, m))
     if forced:
         # `NIDANA_EXCEPTIONS`: the introduction on that page and line of the printed page,
@@ -4466,6 +4464,15 @@ class Text(str):
 def _tjoin(cells) -> Text:
     """`' '.join(cells)` keeping the words' origins."""
     return Text([w for c in cells if c for w in c.split()])
+
+
+try:                                    # the same words and texts, as C types
+    from foureditions.accelerators import text_fast as _text_fast
+    Word, Text = _text_fast.Word, _text_fast.Text
+    origin_of, _wjoin, _wsplit, _tjoin = (_text_fast.origin_of, _text_fast.wjoin,
+                                          _text_fast.wsplit, _text_fast.tjoin)
+except ImportError:
+    _text_fast = None
 
 
 #: **Sheets and words with origin as arrays of codes** (`PLAN-cython-colacion.md`, phase 2):
@@ -6091,6 +6098,8 @@ def _identical_key(text: str, siglum: str) -> str:
     The notations of the niggahīta are read word by word: **pure division is
     asked first, in `same_reading`**, since here a piece ending in `m` or `n`
     is taken for a word."""
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.identical_key(text, siglum == 'Ee')
     words = []
     for w in str(text).lower().split():
         w = re.sub(r'm$', 'ṃ', w)
@@ -6108,6 +6117,8 @@ def _identical_key(text: str, siglum: str) -> str:
 
 def same_reading(witness: str, base: str, siglum: str = '') -> bool:
     """Does the witness read the same as the base, by Jorge's list?"""
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.same_reading(witness, base, siglum == 'Ee')
     witness, base = str(witness).lower(), str(base).lower()
     if witness == base:
         return True
@@ -6143,6 +6154,24 @@ def hushed(codes) -> str:
     if all(c in SILENCE for c in codes):
         return 'abbr.' if 'abbr.' in codes else 'om.'
     return OTHER
+
+
+#: **What each witness has at each word of the base, in one array** (Jorge, 2026-12-26): `agree` and
+#: `quiet` are a `per_word_fast.PerWord` where the collation makes them, and not a `dict` for every
+#: word; whoever calls `variantes` with a `dict` of its own is given it filled in as before.
+try:
+    from foureditions.accelerators.per_word_fast import PerWord as _per_word
+except ImportError:
+    _per_word = dict
+
+
+def _merge_per_word(whole, own) -> None:
+    """`own` over `whole`, word by word: what each witness of `own` has."""
+    if hasattr(whole, 'merge'):
+        whole.merge(own)
+        return
+    for p, by_witness in own.items():
+        whole.setdefault(p, {}).update(by_witness)
 
 
 def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
@@ -6183,8 +6212,11 @@ def _hush(quiet: dict, cells: dict, position: int, base: str, abbreviate: list,
             code = OTHER
         else:
             code = 'om.'
-        for p in range(position - n + 1, position + 1):
-            quiet.setdefault(p, {})[t] = code
+        if hasattr(quiet, 'fill'):
+            quiet.fill(position - n + 1, position, t, code)
+        else:
+            for p in range(position - n + 1, position + 1):
+                quiet.setdefault(p, {})[t] = code
         if code == OTHER and v:
             _OTHER_TEXT[(position, t)] = (n, str(v))
         if FUSION_KEEPS_CELLS and code == OTHER and v and n == 1:
@@ -6247,10 +6279,13 @@ def _with_concord(vs: list, agree: dict, quiet: dict = None, witnesses=(),
     for v in vs:
         n = max(1, len(v.base.split()))
         positions = range(v.position - n + 1, v.position + 1)
-        sets = [agree.get(p, ()) for p in positions]
-        c = set(sets[0]).intersection(*sets[1:]) - set(v.readings)
+        if hasattr(agree, 'on_all'):
+            c = agree.on_all(positions[0], positions[-1]) - set(v.readings)
+        else:
+            sets = [agree.get(p, ()) for p in positions]
+            c = set(sets[0]).intersection(*sets[1:]) - set(v.readings)
         last = agree.get(v.position) or {}
-        pages = {t: last[t] for t in c if isinstance(last, dict) and last.get(t)}
+        pages = {t: last[t] for t in c if hasattr(last, 'items') and last.get(t)}
         callan, emptied = {}, False
         if quiet is not None:
             for t in witnesses:
@@ -6623,7 +6658,7 @@ def variantes(txt: dict, report: dict = None,
       Outside coverage its page window has ended; reporting `om.` for
       unreached text would misrepresent absence as omission.
     """
-    quiet, collated = ({} if quiet is None else quiet), ([] if collated is None else collated)
+    quiet, collated = (_per_word() if quiet is None else quiet), ([] if collated is None else collated)
     # **Collate Mahāsaṅgīti separately** (2026-10-15): adding it to the other three
     # shifted their CollateX alignment (DN 2 lost 15 readings and gained 29).
     # Separate collation preserves Cᵉ/Eᵉ/Sᵉ claims exactly; merge Ms claims
@@ -6632,18 +6667,16 @@ def variantes(txt: dict, report: dict = None,
     if 'ms' in txt and BASE in txt and BASE != 'ms' and any(
             e in txt for e in WITNESSES if e not in (BASE, 'ms')):
         own = agree is None
-        agree = {} if own else agree
+        agree = _per_word() if own else agree
         vs = variantes({e: t for e, t in txt.items() if e != 'ms'}, report, sheets,
                        agree=agree, quiet=quiet, collated=collated, more=more)
-        propio, ms_agree, ms_quiet, su_puesto = {}, {}, {}, []
+        propio, ms_agree, ms_quiet, su_puesto = {}, _per_word(), _per_word(), []
         ms_variants = variantes({BASE: txt[BASE], 'ms': txt['ms']}, propio, sheets,
                                 aparte=True, agree=ms_agree, quiet=ms_quiet, collated=su_puesto)
         if report is not None:               # no report asked for: nothing to merge into
             _report_total(report, propio)
-        for p, ss in ms_agree.items():
-            agree.setdefault(p, {}).update(ss)
-        for p, ss in ms_quiet.items():
-            quiet.setdefault(p, {}).update(ss)
+        _merge_per_word(agree, ms_agree)
+        _merge_per_word(quiet, ms_quiet)
         collated.extend(su_puesto)           # `Ms` when the gate let the Mahāsaṅgīti in
         out = _junta_ms(vs, ms_variants)
         if MS_ONLY_REFERRED:
@@ -6653,11 +6686,10 @@ def variantes(txt: dict, report: dict = None,
             _ends_not_reached(quiet, len(_for_collation(txt[BASE]).split()), collated, report)
         return _with_concord(out, agree, quiet, collated, report) if own and CONCORD else out
     from collatex import Collation, collate
-    # C aligner, when compiled AND requested (`FOUREDITIONS_ALINEADOR=c`):
-    # without `.so` or the variable, leave Python behavior unchanged.
+    # C aligner, when compiled, unless `FOUREDITIONS_ALINEADOR=python`
     cython_aligner.enable_if_applicable()
     own_agree = agree is None
-    agree = {} if own_agree else agree
+    agree = _per_word() if own_agree else agree
     if report is None:
         report = {}
     if BASE not in txt:
@@ -6894,7 +6926,7 @@ def variantes(txt: dict, report: dict = None,
         block_starts = set()     # CF: first base position of each block
         # a witness apart fills maps of its own: the repairs of `_coherence` read them, and must
         # not find there what another edition has
-        agree_t, quiet_t = ({}, {}) if apart else (agree, quiet)
+        agree_t, quiet_t = (_per_word(), _per_word()) if apart else (agree, quiet)
         for k, (base_segment, segs) in enumerate(chunks):
             block_starts.add(shift)
             if _CE_UNIT is not None:
@@ -6966,15 +6998,13 @@ def variantes(txt: dict, report: dict = None,
         parts[ts] = [v for v in out if v.readings]
         if apart:
             parts[ts] = [_trim_apart(v, ts[0], agree_t, quiet_t) for v in parts[ts]]
-            for whole, own in ((agree, agree_t), (quiet, quiet_t)):
-                for p, by_witness in own.items():
-                    whole.setdefault(p, {}).update(by_witness)
+            _merge_per_word(agree, agree_t)
+            _merge_per_word(quiet, quiet_t)
     for sig, own in (more or {}).items() if apart else ():
         # a witness collated on a path of its own (`own_path`): siglum → `patthana_align.OfEdition`
         parts[(sig,)] = own.variants
-        for whole, its in ((agree, own.agree), (quiet, own.quiet)):
-            for p, x in its.items():
-                whole.setdefault(p, {}).update(x)
+        _merge_per_word(agree, own.agree)
+        _merge_per_word(quiet, own.quiet)
         _OTHER_TEXT.update(own.other)
         collated.append(sig)
     unit = (sheets or {}).get(UNIT_ID)
@@ -7577,6 +7607,12 @@ with open(A_EXCEPTIONS_FILE, encoding='utf-8') as _fh:
     A_EXCEPTIONS = {(e['testigo'], e['base'], e['testigo_palabras']): e for e in json.load(_fh)}
 
 
+def _any_between(places: list, first: int, last: int) -> bool:
+    """Is one of these places, in ascending order, from `first` to `last`?"""
+    k = bisect.bisect_left(places, first)
+    return k < len(places) and places[k] <= last
+
+
 def _a_correspondences(rows: list, jb: int, witnesses: list, marcas, marcas_t, report: dict) -> None:
     """Reread each witness on its own between its rows that match the base exactly, in stretches of 1..A_MAX
     base words and 1..A_MAX witness words with no abbreviation mark inside, and move its words (same order,
@@ -7600,6 +7636,8 @@ def _a_correspondences(rows: list, jb: int, witnesses: list, marcas, marcas_t, r
         bpos.append(k)
         k += len(str(r[jb]).split())
     merges = []
+    at_marks = list(marcas or ())
+    at_marks.sort()
 
     def note(t, a, b, kind, **extra):
         # the log is created on first use: an empty one in a report that `variantes` merges into `None`
@@ -7620,7 +7658,8 @@ def _a_correspondences(rows: list, jb: int, witnesses: list, marcas, marcas_t, r
         for r in rows:
             wpos.append(k)
             k += len(str(r[j]).split())
-        ms = set((marcas_t or {}).get(t) or ())
+        ms = list((marcas_t or {}).get(t) or ())
+        ms.sort()
         for x, y in zip(anchors, anchors[1:]):
             a, b = x + 1, y - 1
             if a > b:
@@ -7637,7 +7676,8 @@ def _a_correspondences(rows: list, jb: int, witnesses: list, marcas, marcas_t, r
                 note(t, a, b, 'abstención: tramo largo')
                 continue
             w0 = wpos[a]
-            if any(w0 < m < w0 + len(W) + 1 for m in ms) or any(bpos[a] < m <= bpos[b] + len(str(rows[b][jb]).split()) for m in (marcas or ())):
+            if _any_between(ms, w0 + 1, w0 + len(W)) or \
+                    _any_between(at_marks, bpos[a] + 1, bpos[b] + len(str(rows[b][jb]).split())):
                 note(t, a, b, 'abstención: marca de abreviación en el tramo')
                 continue
             if any(len(str(rows[i][jb]).split()) > 1 for i in range(a, b + 1)):
@@ -7980,6 +8020,10 @@ class _WithMarks:
     time in DN 1 and DN 34)."""
 
     def __init__(self, words: list):
+        self.fast = _marked_fast.Marked(list(words), canonical_sandhi, _SENTINEL) \
+            if ROWS_IN_C and _marked_fast is not None else None
+        if self.fast is not None:
+            return
         self.c = [w if w == _SENTINEL else canonical_sandhi(w) for w in words]
         self.donde = {}
         for i, w in enumerate(self.c):
@@ -7994,8 +8038,10 @@ def _written_without_mark(words, anchor: list, passage: list) -> bool:
     because collation ignores marks; phase 4 bounded this at 6 of 67."""
     if not isinstance(words, _WithMarks):
         words = _WithMarks(words)
-    c = words.c
     pas = [canonical_sandhi(w) for w in passage]
+    if words.fast is not None:
+        return words.fast.written_without_mark(list(anchor), pas)
+    c = words.c
     n = len(anchor)
     for i in (words.donde.get(anchor[0], ()) if anchor else ()):
         if c[i:i + n] != anchor:
@@ -8034,7 +8080,10 @@ def _own_marks(words, previous: list, passage: list) -> Optional[list]:
     if not isinstance(words, _WithMarks):
         words = _WithMarks(words)
     before = [canonical_sandhi(w) for w in previous[-SIDE_AT_SITE:]]
-    c, t = before + [canonical_sandhi(w) for w in passage], words.c
+    c = before + [canonical_sandhi(w) for w in passage]
+    if words.fast is not None:
+        return words.fast.own_marks(c, len(before))
+    t = words.c
     found = set()
     for i in (words.donde.get(c[0], ()) if c else ()):
         j, q, marks = i, 0, []
@@ -8067,6 +8116,8 @@ def _without_mark_at_site(words, previous: list, passage: list,
     c = [canonical_sandhi(w) for w in seq]
     if not isinstance(words, _WithMarks):
         words = _WithMarks(words)
+    if words.fast is not None:
+        return words.fast.without_mark_at_site(c, len(before))
     t = words.c
     for i in (words.donde.get(c[0], ()) if c else ()):
         j, q, mark = i, 0, False
@@ -8091,6 +8142,8 @@ def _ahead_similarity(base: list, witness: list) -> float:
     """Base words reproduced by `witness`, aligned backward from the end:
     consume the whole base against any witness suffix; extra words on
     either side cost `GAP_IN_FULL`. Canonical equality."""
+    if ROWS_IN_C and _marked_fast is not None:
+        return _marked_fast.ahead_similarity(base, witness, GAP_IN_FULL)
     a, b = base[::-1], witness[::-1]
     n, m = len(a), len(b)
     less = float('-inf')
@@ -8164,6 +8217,8 @@ FREE_OMISSIONS_MAX = 250_000            # base words × witness words in one row
 def _spelling(word: str) -> str:
     """The word without what the editions write in different ways: vowel length, retroflex dots,
     nasals, `v`/`b`, single or double consonant. Only to pair words, never to call them equal."""
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.spelling(word)
     w = _skeleton(word).replace('v', 'b')
     w = re.sub(r'm(?=[kgcjtdnylhs])', 'n', w)
     w = re.sub(r'n(?=[pbm])', 'm', w)
@@ -8174,6 +8229,8 @@ def _spelled_pairs(base: list, witness: list) -> list:
     """Longest series, in order, of (base word, witness word) with the same `_spelling`."""
     m, n = len(base), len(witness)
     x, y = [_spelling(w) for w in base], [_spelling(w) for w in witness]
+    if ROWS_IN_C and _marked_fast is not None:
+        return _marked_fast.series(x, y)
     best = [[0] * (n + 1) for _ in range(m + 1)]
     for i in range(m - 1, -1, -1):
         for j in range(n - 1, -1, -1):
@@ -8452,10 +8509,18 @@ def _alike(a: str, b: str) -> bool:
     if a == b or canonical_sandhi(a) == canonical_sandhi(b) or _spelling(a) == _spelling(b):
         return True
     return min(len(a), len(b)) > 3 and \
-        difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= ALIKE
+        sequences.ratio(a, b, autojunk=False) >= ALIKE
 
 
 def _pairs_free_at_marks(base: list, witness: list, marks: set) -> list:
+    """`_pairs_free_at_marks_py`, over codes and arrays in C when compiled."""
+    if not (ROWS_IN_C and _rows_fast is not None):
+        return _pairs_free_at_marks_py(base, witness, marks)
+    of_b, of_w, alike = _alike_codes([str(w) for w in base], [str(w) for w in witness])
+    return _rows_fast.pairs_free_at_marks(of_b, of_w, alike, marks)
+
+
+def _pairs_free_at_marks_py(base: list, witness: list, marks: set) -> list:
     """Pairs (base word, witness word) of the best alignment in order, where the words the witness
     has over the base cost next to nothing at a mark of the base (`marks`: how many base words
     precede it) and as a gap anywhere else."""
@@ -8503,7 +8568,7 @@ def _rows_of_pairs(base: list, witness: list, pairs: list, marks: set, jb: int) 
     rows = []
 
     def like(a, b):
-        return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+        return sequences.ratio(a, b, autojunk=False)
 
     def add(b, w):
         row = ['', '']
@@ -8974,11 +9039,10 @@ def _extended_other_words(words: list) -> list:
         if not usual:
             continue
         a, b = ([canonical_sandhi(w) for w in x] for x in (here, usual))
-        same = difflib.SequenceMatcher(None, a, b, autojunk=False)
-        if same.ratio() < EXTENDED_ALIKE:
+        if sequences.ratio(a, b, autojunk=False) < EXTENDED_ALIKE:
             continue                    # the same beginning and end, but another text
         out += [[ref, ' '.join(here[i:k]), ' '.join(usual[m:n])]
-                for kind, i, k, m, n in same.get_opcodes()
+                for kind, i, k, m, n in sequences.opcodes(a, b)
                 if kind != 'equal' and ''.join(a[i:k]) != ''.join(b[m:n])]     # not `nāgo va`, `nāgova`
     return out
 
@@ -9824,10 +9888,14 @@ OWN_MARK_ALIKE = 0.7        # what a word in another spelling counts, against 1 
 OWN_MARK_FLOOR = 0.05       # the weight of a word, over one divided by the times its three come
 
 
-def _weighted_pairs(base: list, witness: list, weights: list) -> list:
-    """Pairs (base word, witness word) of the alignment in order of most weight, where each run of
-    words alone costs 1, whatever its length."""
-    base, witness = [str(w) for w in base], [str(w) for w in witness]     # `Word`s: C takes plain ones
+def _alike_codes(base: list, witness: list) -> tuple:
+    """`_alike_codes_py`, in arrays (`ints_fast.Ints`), for the kernels of `rows_fast`."""
+    return _rows_fast.alike_codes(base, witness, (canonical_sandhi, _spelling), _alike, ALIKE)
+
+
+def _alike_codes_py(base: list, witness: list) -> tuple:
+    """The two texts in codes, one per different word, and the pairs of codes of the different words
+    that are alike (`_alike`). Every pair is asked only where its letters allow it."""
     code = {w: k for k, w in enumerate(dict.fromkeys(base + witness))}
     of_b, of_w = list(dict.fromkeys(base)), list(dict.fromkeys(witness))
     alike = set()
@@ -9836,15 +9904,18 @@ def _weighted_pairs(base: list, witness: list, weights: list) -> list:
         for w in of_w:
             same.setdefault(form(w), []).append(w)
         alike |= {(code[b], code[w]) for b in of_b for w in same.get(form(b), ()) if b != w}
-    if ROWS_IN_C and _rows_fast is not None:
-        near = ((of_b[i], of_w[k]) for i, k in _rows_fast.close_words(of_b, of_w, ALIKE))
-    else:
-        near = ((b, w) for b in of_b for w in of_w)
+    near = ((b, w) for b in of_b for w in of_w)
     alike |= {(code[b], code[w]) for b, w in near
               if b != w and (code[b], code[w]) not in alike and _alike(b, w)}
-    pair = _rows_fast.weighted_pairs if ROWS_IN_C and _rows_fast is not None else _weighted_pairs_py
-    return pair([code[w] for w in base], [code[w] for w in witness], alike, weights,
-                OWN_MARK_ALIKE, 1.0)
+    return [code[w] for w in base], [code[w] for w in witness], alike
+
+
+def _weighted_pairs(base: list, witness: list, weights: list) -> list:
+    """Pairs (base word, witness word) of the alignment in order of most weight, where each run of
+    words alone costs 1, whatever its length."""
+    in_c = ROWS_IN_C and _rows_fast is not None
+    of_b, of_w, alike = (_alike_codes if in_c else _alike_codes_py)([str(w) for w in base], [str(w) for w in witness])
+    return (_rows_fast.weighted_pairs if in_c else _weighted_pairs_py)(of_b, of_w, alike, weights, OWN_MARK_ALIKE, 1.0)
 
 
 def _weighted_pairs_py(base: list, witness: list, alike: set, weights: list, less: float,
@@ -9931,9 +10002,13 @@ def _silence_at_own_mark(rows: list, jb: int, witnesses: list, shift: int, marks
         report['texto demasiado largo para llevar el silencio a la marca'] = \
             report.get('texto demasiado largo para llevar el silencio a la marca', 0) + 1
         return
-    threes = [tuple(base[max(0, i - 1):i + 2]) for i in range(n)]
-    times = collections.Counter(threes)
-    pairs = _weighted_pairs(base, witness, [OWN_MARK_FLOOR + 1.0 / times[x] for x in threes])
+    if ROWS_IN_C and _marked_fast is not None:
+        weights = _marked_fast.by_threes(base, OWN_MARK_FLOOR)
+    else:
+        threes = [tuple(base[max(0, i - 1):i + 2]) for i in range(n)]
+        times = collections.Counter(threes)
+        weights = [OWN_MARK_FLOOR + 1.0 / times[x] for x in threes]
+    pairs = _weighted_pairs(base, witness, weights)
     cuts, b, w = [], 0, 0
     for i, k in pairs + [(n, m)]:
         if (w == k and i - b >= OWN_MARK_SILENCE and k in own) or \
@@ -9970,9 +10045,13 @@ def _silence_at_own_mark(rows: list, jb: int, witnesses: list, shift: int, marks
 
 def _aligned(base_txt: str, prepared: dict) -> tuple:
     """(witnesses, rows) of the CollateX table of the base and those texts."""
+    if ALIGN_IN_C and ROWS_IN_C and _text_fast is not None:
+        # from the texts to the rows in C, without a `dict` per word
+        rows = _text_fast.table_rows(str(base_txt), list(prepared.values()))
+        if rows is not None:
+            return [SIGLUM[BASE], *prepared], rows
     from collatex import Collation, collate
-    # C aligner, when compiled AND requested (`FOUREDITIONS_ALINEADOR=c`):
-    # without `.so` or the variable, preserve Python behavior.
+    # C aligner, when compiled, unless `FOUREDITIONS_ALINEADOR=python`
     cython_aligner.enable_if_applicable()
     table = None
     if ALIGN_IN_C:
@@ -9995,11 +10074,8 @@ def _aligned(base_txt: str, prepared: dict) -> tuple:
     columns = list(zip(*table['table']))
 
     words_of = {s: t.split() for s, t in prepared.items()}
-    if ROWS_IN_C and _rows_fast is not None:
-        rows = _rows_fast.rows(columns, witnesses, words_of, Word, Text)
-    else:
-        rows = [[_cell(c, words_of.get(w)) for c, w in zip(col, witnesses)]
-                for col in columns]
+    rows = [[_cell(c, words_of.get(w)) for c, w in zip(col, witnesses)]
+            for col in columns]
     return witnesses, rows
 
 
@@ -10231,7 +10307,10 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
                 # (SN 22.38: the Ms's whole unit), so the row's first page is not enough
                 # (own names: `i`, `n` and `p` belong to the row loop and are read below)
                 nb_ = len(base.split())
-                for i_, p_ in enumerate(range(position - nb_ + 1, position + 1)):
+                if hasattr(agree, 'row_of'):
+                    agree.row_of(position - nb_ + 1, nb_, same, row_pages, aqui)
+                    nb_ = 0                  # done
+                for i_, p_ in enumerate(range(position - nb_ + 1, position + 1) if nb_ else ()):
                     here_ = {}
                     for t_ in same:
                         l_, a_, n_ = row_pages.get(t_, (None, 0, 0))

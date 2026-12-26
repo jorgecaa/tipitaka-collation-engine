@@ -142,7 +142,7 @@ file is missing.
 | `FOUREDITIONS_HOME` | workspace root used by the copied engine; set by the CLI |
 | `FOUREDITIONS_MS` | `0` disables the Mahāsaṅgīti witness |
 | `FOUREDITIONS_KE` | `0` disables the Cambodian witness |
-| `FOUREDITIONS_ALINEADOR` | `c` (set by default) requests the compiled aligner; `python` selects the Python one |
+| `FOUREDITIONS_ALINEADOR` | `c` (the default) uses the compiled aligner; `python` selects the Python one |
 | `PYTHONDONTWRITEBYTECODE` | set by the CLI; keeps generated trees clean |
 
 The CLI sets `FOUREDITIONS_HOME` and `PYTHONPATH` itself. Manual overrides are

@@ -58,7 +58,7 @@ CODES = True
 #: **The compiled walk** (phase 5 of `PLAN-cython.md`, 2026-10-07): the three functions
 #: further down —`_code_agreement`, `_short_step`, `_rejoin`— calling each other in
 #: C, over the same integer codes `encode` already computes. Same pattern as
-#: `cython_alineador`: it is switched on with `FOUREDITIONS_COLMENA=c`, and without the
+#: `cython_alineador`: it is on unless `FOUREDITIONS_COLMENA` says otherwise (`python`; Jorge, 2026-12-26), and without the
 #: compiled `.so` —another machine, another Python version— the switch does nothing and the
 #: walk runs in Python exactly as before. It is checked live, not once on
 #: loading the module, to be able to measure with the variable on and off in the same
@@ -78,7 +78,7 @@ def _fast_available() -> bool:
 
 
 def _fast_requested() -> bool:
-    return os.environ.get('FOUREDITIONS_COLMENA', '').lower() in (
+    return os.environ.get('FOUREDITIONS_COLMENA', 'c').lower() in (
         'c', 'cython', '1', 'sí', 'si')
 
 # How far an ant looks to resynchronise **while walking**, which is not the same
@@ -214,10 +214,6 @@ class Codes:
     #: against when walking. A vector and not a function, so that the compiled walk does not have
     #: to go back to Python to ask it at each word.
     is_initial: list = field(default_factory=list)
-    #: The `colony_fast.Walk` object, if the `.so` is there and it was asked for by the
-    #: environment variable; `None` in any other case, and then the three
-    #: functions below run in Python exactly as before this phase.
-    fast: object = None
     #: **The base index, code → positions** (`PLAN-generacion.md`): where
     #: each code appears, as a word (`index_base`) and as a junction of two
     #: (`joined_index`), in ascending order —they are filled walking `base` and `jb` in
@@ -238,43 +234,15 @@ class Codes:
 
 
 def encode(base: list, h: Ant) -> Codes:
-    """Translates the base and an ant's words to codes, with one vocabulary.
+    """Translates the base and an ant's words to codes, with one vocabulary, for the walk in
+    Python; the compiled one makes its own (`colony_fast.Ground` and `Walk`).
 
     **Once per ant and base** (`PLAN-cython-colacion.md`, phase 5): `spans` and `by_chunks`
     ask for the same codes of the same ant against the same base list; the second call gets the
-    first's. The compiled walk can be shared: its only state, the stamp of `rejoin`, grows
-    monotonically and is compared only against itself."""
+    first's."""
     memo = getattr(h, '_codes', None)
-    if memo is not None and memo[0] is base and memo[1] == len(base) \
-            and memo[2] == (CODES, _fast_available() and _fast_requested()):
-        return memo[3]
-    codes = _encode(base, h)
-    h._codes = (base, len(base), (CODES, _fast_available() and _fast_requested()), codes)
-    return codes
-
-
-def _encode(base: list, h: Ant) -> Codes:
-    fast = _fast_available() and _fast_requested()
-    if fast and ENCODE_IN_C and hasattr(_FAST_MODULE, 'encode'):
-        from foureditions.alignment.collate import canonical_sandhi
-        codes = Codes()
-        (codes.base, codes.ant, codes.jb, codes.jh, initial, codes.por_texto,
-         codes.by_form) = _FAST_MODULE.encode(base, h.words, canonical_sandhi)
-        codes.is_initial = list(initial)
-        # `index_base`/`joined_index` are left empty: only the Python `_candidates` reads them,
-        # and with the compiled walk `Walk` builds its own index (CSR)
-        codes.fast = _FAST_MODULE.Walk(
-            codes.base, codes.jb, codes.ant, codes.jh, initial,
-            h.abbreviate_by_initials, WINDOW, LOOK, len(codes.by_form))
-        return codes
-    return _encode_py(base, h)
-
-
-#: The codes in one C loop (`colony_fast.encode`), with the compiled walk.
-ENCODE_IN_C = True
-
-
-def _encode_py(base: list, h: Ant) -> Codes:
+    if memo is not None and memo[0] is base and memo[1] == len(base):
+        return memo[2]
     codes = Codes()
     codes.base = [codes.de(w) for w in base]
     codes.ant = [codes.de(w) for w in h.words]
@@ -286,11 +254,24 @@ def _encode_py(base: list, h: Ant) -> Codes:
         codes.index_base.setdefault(x, []).append(i)
     for i, x in enumerate(codes.jb):
         codes.joined_index.setdefault(x, []).append(i)
-    if _fast_available() and _fast_requested():
-        codes.fast = _FAST_MODULE.Walk(
-            codes.base, codes.jb, codes.ant, codes.jh, bytes(codes.is_initial),
-            h.abbreviate_by_initials, WINDOW, LOOK, len(codes.by_form))
+    h._codes = (base, len(base), codes)
     return codes
+
+
+def _in_c() -> bool:
+    """Does the walk go whole in C, over the arrays of `colony_fast`?"""
+    return CODES and _fast_requested() and _fast_available()
+
+
+def _walk_in_c(base: list, h: Ant, ground=None):
+    """The compiled walk of an ant against the base. `ground` is the base in codes, when another
+    ant of the unit has already asked for it; the ant keeps its walk."""
+    if ground is None:
+        ground = h.ground
+        if ground is None or ground.words is not base:
+            from foureditions.alignment.collate import canonical_sandhi
+            ground = _FAST_MODULE.Ground(base, canonical_sandhi)
+    return _FAST_MODULE.walk_of(h, ground, WINDOW, LOOK)
 
 
 def _code_agreement(base: list, cb: list, b: int, ant_: Ant, ch: list,
@@ -300,13 +281,7 @@ def _code_agreement(base: list, cb: list, b: int, ant_: Ant, ch: list,
     The code of a junction is asked for only when needed —the two branches that cover
     one edition splitting what the other joins—, and then the text is composed with
     the real words, not with their codes.
-
-    **With the compiled walk** (`cod.fast`), the whole count runs in C over the
-    junctions already computed: what is below is the Python path, which is still the
-    default.
     """
-    if codes is not None and codes.fast is not None:
-        return codes.fast.agreement(b, h)
     n = k = j = 0
     while k < WINDOW:
         if b + k >= len(base) or h + j >= len(ant_.words):
@@ -404,6 +379,10 @@ class Ant:
     def __str__(self) -> str:
         return (f'{self.edicion}: {len(self.words)} palabras, '
                 f'{len(self.stops)} paradas')
+
+
+if _fast_available():                   # the same records, with their fields in C
+    Memory, Stop, Ant = _FAST_MODULE.Memory, _FAST_MODULE.Stop, _FAST_MODULE.Ant
 
 
 def ant(text=None, edicion: str = '', ya_normalizado: bool = True,
@@ -508,12 +487,7 @@ def _short_step(base: list, b: int, h: Ant, cursor: int, limit: int,
     after-the-fact fixes (tying to bigrams, searching backwards) failed;
     this attacks where the information is destroyed, not downstream. The step of ONE
     position keeps one word: there chance can hardly deflect.
-
-    **With the compiled walk**, it delegates wholly to C (`codes.fast.short_step`); without it
-    it runs as always.
     """
-    if codes is not None and codes.fast is not None:
-        return codes.fast.short_step(b, cursor, limit)
     lim = min(limit, len(h.words))
     if codes is not None:
         cb, ch = codes.base, codes.ant
@@ -577,12 +551,6 @@ def _candidates(codes: Codes, h: Ant, p: int, ini: int, n_base: int) -> list:
     ties: between two candidates scoring the same, the earliest still wins,
     as in the sweep.
     """
-    if codes.base and not codes.index_base:
-        # codes made by the C encoder leave the index to `Walk`; built here if asked
-        for i, x in enumerate(codes.base):
-            codes.index_base.setdefault(x, []).append(i)
-        for i, x in enumerate(codes.jb):
-            codes.joined_index.setdefault(x, []).append(i)
     seen = set()
     excluded = []
     s = 0                        # initials of the ant skipped between p and j
@@ -653,13 +621,7 @@ def _rejoin(base: list, desde: int, h: Ant, stop: int,
     from 114 to 93 and the words inside a span nearly halved. It costs 3 points
     of exact placement and 7 of ±3 on the fabricated yardstick, and **MN 14 does not move**.
     Both figures are in `CLAUDE.md`, and are read together.
-
-    **With the compiled walk**, generation and scoring both run in C
-    (`codes.fast.rejoin`, with the same CSR index as `_candidates` in
-    Python); without it, Python as always, generating or not according to `GENERATE`.
     """
-    if codes is not None and codes.fast is not None:
-        return codes.fast.rejoin(desde, stop, -1 if floor is None else floor)
     if stop >= len(h.words):
         return -1
     # It is not anchored on the first word matching: it cannot be. The PTS resumes
@@ -744,8 +706,6 @@ def _end_in_short(base: list, h: Ant, arranca: int, ini: int, end: int,
                   codes: Codes = None) -> int:
     """The end of a piece walked short from its known start. For
     the pieces the rejoin places: twenty words do not give room to drift."""
-    if codes is not None and codes.fast is not None and hasattr(codes.fast, 'walk_to'):
-        return codes.fast.walk_to(arranca, ini, end)[0] - 1
     b, c = arranca, ini
     while c < end and b < len(base):
         if (codes.base[b] == codes.ant[c] if codes is not None
@@ -799,6 +759,8 @@ def by_chunks(base: list, h: Ant) -> list:
     """
     from foureditions.alignment import collate as collate
 
+    if _in_c():
+        return _FAST_MODULE.by_chunks(h, _walk_in_c(base, h))
     codes = encode(base, h) if CODES else None
     excluded, b0, previous_end = [], 0, None
     for start, end in _chunks(h):
@@ -863,7 +825,13 @@ def spans(base: list, ants: list) -> dict:
     real divergence between the editions, not because the base abbreviated it.
     """
     output = {}
+    ground = None
     for h in ants:
+        if _in_c():
+            walk = _walk_in_c(base, h, ground)
+            ground = walk.ground
+            output[h.edicion] = _FAST_MODULE.spans(h, walk)
+            continue
         h.memory.clear()
         h.unclosed.clear()
         if not h.stops or not h.words:
@@ -889,8 +857,6 @@ def spans(base: list, ants: list) -> dict:
                 h.unclosed.append(Stop(stop, cause, h.donde(stop), b))
                 continue
             # it walks up to the stop, resynchronising SHORT
-            if codes is not None and codes.fast is not None and hasattr(codes.fast, 'walk_to'):
-                b, cursor = codes.fast.walk_to(b, cursor, stop)
             while cursor < stop and b < len(base):
                 if (codes.base[b] == codes.ant[cursor] if codes is not None
                         else _same(base[b], h.words[cursor])):

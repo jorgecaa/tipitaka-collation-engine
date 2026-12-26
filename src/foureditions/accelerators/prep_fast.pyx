@@ -8,16 +8,20 @@ decimal) and the same tie-breaking; the Python stays as oracle and the input/out
 from cpython.unicode cimport PyUnicode_READ_CHAR, PyUnicode_GET_LENGTH
 from cpython.mem cimport PyMem_Malloc, PyMem_Free, PyMem_Realloc
 from libc.stdint cimport int32_t, uint32_t, uint64_t
-from libc.string cimport memset
+from libc.string cimport memcmp, memcpy, memset
 
 cdef extern from "Python.h":
     bint Py_UNICODE_ISALNUM(Py_UCS4 ch)
     bint Py_UNICODE_ISDECIMAL(Py_UCS4 ch)
     bint Py_UNICODE_ISSPACE(Py_UCS4 ch)
+    Py_UCS4 Py_UNICODE_TOLOWER(Py_UCS4 ch)
     object PyUnicode_FromKindAndData(int kind, const void *buffer, Py_ssize_t size)
     int PyUnicode_4BYTE_KIND
 
 from foureditions.accelerators.forms_fast import _fold
+from foureditions.accelerators.ids_fast cimport Ids
+from foureditions.accelerators.ints_fast cimport Codebook, Ints, ints_new
+from foureditions.accelerators.text_fast cimport text_new, word_like, word_new
 
 
 cdef inline bint _W(Py_UCS4 c) noexcept:
@@ -72,50 +76,352 @@ cdef inline bint _vowel(Py_UCS4 c) noexcept:
     return c in u'aāiīuūeo'
 
 
+cdef Py_ssize_t _canonical_c(const Py_UCS4 *s, Py_ssize_t n, Py_UCS4 *a, Py_UCS4 *b) noexcept:
+    """The canonical form of the lower-case letters `s`, left in `a`; `b` is room for as many."""
+    cdef Py_ssize_t i, m = 0
+    cdef Py_UCS4 c
+    # _FINAL then the spaces removed
+    for i in range(n):
+        c = s[i]
+        if Py_UNICODE_ISSPACE(c):
+            continue
+        if _nasal(c) and (i + 1 == n or Py_UNICODE_ISSPACE(s[i + 1])):
+            c = u'ṃ'
+        a[m] = c
+        m += 1
+    # _BEFORE_CONSONANT, looking at the text before this pass
+    for i in range(m):
+        c = a[i]
+        b[i] = u'ṃ' if _nasal(c) and i + 1 < m and _consonant(a[i + 1]) else c
+    # _BEFORE_VOWEL
+    for i in range(m):
+        c = b[i]
+        a[i] = u'm' if c == u'ṃ' and i + 1 < m and _vowel(b[i + 1]) else c
+    # 'ṃñ' → 'ṃy'
+    i = 0
+    while i + 1 < m:
+        if a[i] == u'ṃ' and a[i + 1] == u'ñ':
+            a[i + 1] = u'y'
+            i += 2
+        else:
+            i += 1
+    return m
+
+
 def canonical_sandhi(t):
     """`collate.canonical_sandhi` (without its cache, which stays in Python)."""
     cdef str s = (t or '').lower()
     cdef Py_ssize_t n = PyUnicode_GET_LENGTH(s), i, m
-    cdef Py_UCS4 c
-    cdef Py_UCS4 *a
-    cdef Py_UCS4 *b
-    a = <Py_UCS4 *>PyMem_Malloc((n + 1) * sizeof(Py_UCS4))
-    b = <Py_UCS4 *>PyMem_Malloc((n + 1) * sizeof(Py_UCS4))
-    if a is NULL or b is NULL:
-        PyMem_Free(a)
-        PyMem_Free(b)
+    cdef Py_UCS4 *a = <Py_UCS4 *>PyMem_Malloc(3 * (n + 1) * sizeof(Py_UCS4))
+    if a is NULL:
         raise MemoryError()
     try:
-        # _FINAL then the spaces removed
-        m = 0
         for i in range(n):
-            c = PyUnicode_READ_CHAR(s, i)
-            if Py_UNICODE_ISSPACE(c):
-                continue
-            if _nasal(c) and (i + 1 == n or Py_UNICODE_ISSPACE(PyUnicode_READ_CHAR(s, i + 1))):
-                c = u'ṃ'
-            a[m] = c
-            m += 1
-        # _BEFORE_CONSONANT, looking at the text before this pass
-        for i in range(m):
-            c = a[i]
-            b[i] = u'ṃ' if _nasal(c) and i + 1 < m and _consonant(a[i + 1]) else c
-        # _BEFORE_VOWEL
-        for i in range(m):
-            c = b[i]
-            a[i] = u'm' if c == u'ṃ' and i + 1 < m and _vowel(b[i + 1]) else c
-        # 'ṃñ' → 'ṃy'
-        i = 0
-        while i + 1 < m:
-            if a[i] == u'ṃ' and a[i + 1] == u'ñ':
-                a[i + 1] = u'y'
-                i += 2
-            else:
-                i += 1
+            a[2 * (n + 1) + i] = PyUnicode_READ_CHAR(s, i)
+        m = _canonical_c(a + 2 * (n + 1), n, a, a + n + 1)
         return PyUnicode_FromKindAndData(PyUnicode_4BYTE_KIND, a, m)
     finally:
         PyMem_Free(a)
-        PyMem_Free(b)
+
+
+# ------------------------------------------------------------------ a dictionary by letters
+cdef struct _Key:
+    Py_ssize_t at                     # where its letters begin in `text`
+    uint64_t h
+    int32_t n, value
+
+
+cdef class Letters:
+    """Letters being put together, to be looked up without making a `str` of them."""
+    cdef Py_UCS4 *p
+    cdef Py_ssize_t n, room
+
+    def __dealloc__(self):
+        PyMem_Free(self.p)
+
+    cdef int reserve(self, Py_ssize_t n) except -1:
+        cdef Py_UCS4 *q
+        if n > self.room:
+            q = <Py_UCS4 *>PyMem_Realloc(self.p, (2 * n + 32) * sizeof(Py_UCS4))
+            if q is NULL:
+                raise MemoryError()
+            self.p, self.room = q, 2 * n + 32
+        return 0
+
+    cdef int add(self, object w, Py_ssize_t a, Py_ssize_t b) except -1:
+        """The letters of `w` from `a` to `b`."""
+        cdef Py_ssize_t k
+        self.reserve(self.n + b - a + 1)
+        for k in range(a, b):
+            self.p[self.n] = PyUnicode_READ_CHAR(w, k)
+            self.n += 1
+        return 0
+
+    cdef int put(self, Py_UCS4 c) except -1:
+        self.reserve(self.n + 1)
+        self.p[self.n] = c
+        self.n += 1
+        return 0
+
+    cdef int words(self, list ws, Py_ssize_t i, Py_ssize_t n, bint spaced) except -1:
+        """Those of `ws[i:i + n]`, one after another, with a space between them or not."""
+        cdef Py_ssize_t k
+        self.n = 0
+        for k in range(i, i + n):
+            if spaced and k > i:
+                self.put(u' ')
+            self.add(ws[k], 0, PyUnicode_GET_LENGTH(ws[k]))
+        return 0
+
+    cdef int canonical(self, Letters said, Letters room) except -1:
+        """The canonical form of `said` (`canonical_sandhi`)."""
+        cdef Py_ssize_t k
+        for k in range(said.n):
+            if Py_UNICODE_TOLOWER(said.p[k]) != said.p[k]:
+                low = PyUnicode_FromKindAndData(PyUnicode_4BYTE_KIND, said.p, said.n).lower()
+                said.n = 0
+                said.add(low, 0, PyUnicode_GET_LENGTH(low))
+                break
+        self.reserve(said.n + 1)
+        room.reserve(said.n + 1)
+        self.n = _canonical_c(said.p, said.n, self.p, room.p)
+        return 0
+
+
+cdef class Spelt:
+    """From letters to a number, in C: what a `dict` with a `str` for key would be, but asked with
+    the letters where they are. Keys keep the order they came in."""
+    cdef Py_UCS4 *text                # the letters of every key, one after another
+    cdef Py_ssize_t used, room
+    cdef _Key *keys
+    cdef Py_ssize_t many, keys_room
+    cdef int32_t *slots               # key + 1, or 0
+    cdef Py_ssize_t size
+
+    def __dealloc__(self):
+        PyMem_Free(self.text)
+        PyMem_Free(self.keys)
+        PyMem_Free(self.slots)
+
+    cdef uint64_t _h(self, const Py_UCS4 *s, Py_ssize_t n) noexcept:
+        cdef uint64_t h = 1469598103934665603ULL
+        cdef Py_ssize_t k
+        for k in range(n):
+            h = (h ^ <uint64_t>s[k]) * 1099511628211ULL
+        return h ^ (h >> 29)
+
+    cdef Py_ssize_t find(self, const Py_UCS4 *s, Py_ssize_t n) noexcept:
+        """Which key it is, or -1."""
+        cdef uint64_t h
+        cdef Py_ssize_t slot, k
+        if self.many == 0:
+            return -1
+        h = self._h(s, n)
+        slot = <Py_ssize_t>(h & <uint64_t>(self.size - 1))
+        while self.slots[slot]:
+            k = self.slots[slot] - 1
+            if self.keys[k].h == h and self.keys[k].n == n and \
+                    memcmp(self.text + self.keys[k].at, s, n * sizeof(Py_UCS4)) == 0:
+                return k
+            slot = (slot + 1) & (self.size - 1)
+        return -1
+
+    cdef int32_t get(self, const Py_UCS4 *s, Py_ssize_t n) noexcept:
+        """Its number, or -1."""
+        cdef Py_ssize_t k = self.find(s, n)
+        return self.keys[k].value if k >= 0 else -1
+
+    cdef bint put(self, const Py_UCS4 *s, Py_ssize_t n, int32_t value, bint over) except -1:
+        """Whether it is new. One there already takes the new number only if `over`."""
+        cdef Py_ssize_t k = self.find(s, n), slot, size
+        cdef _Key *keys
+        cdef Py_UCS4 *text
+        cdef int32_t *slots
+        if k >= 0:
+            if over:
+                self.keys[k].value = value
+            return False
+        if self.many == self.keys_room:
+            size = 2 * self.keys_room + 64
+            keys = <_Key *>PyMem_Realloc(self.keys, size * sizeof(_Key))
+            if keys is NULL:
+                raise MemoryError()
+            self.keys, self.keys_room = keys, size
+        if self.used + n > self.room:
+            size = 2 * (self.used + n) + 256
+            text = <Py_UCS4 *>PyMem_Realloc(self.text, size * sizeof(Py_UCS4))
+            if text is NULL:
+                raise MemoryError()
+            self.text, self.room = text, size
+        if 2 * (self.many + 1) > self.size:
+            size = 4 * self.size if self.size else 256
+            slots = <int32_t *>PyMem_Malloc(size * sizeof(int32_t))
+            if slots is NULL:
+                raise MemoryError()
+            memset(slots, 0, size * sizeof(int32_t))
+            for k in range(self.many):
+                slot = <Py_ssize_t>(self.keys[k].h & <uint64_t>(size - 1))
+                while slots[slot]:
+                    slot = (slot + 1) & (size - 1)
+                slots[slot] = <int32_t>(k + 1)
+            PyMem_Free(self.slots)
+            self.slots, self.size = slots, size
+        k = self.many
+        memcpy(self.text + self.used, s, n * sizeof(Py_UCS4))
+        self.keys[k].at, self.keys[k].n, self.keys[k].value = self.used, <int32_t>n, value
+        self.keys[k].h = self._h(s, n)
+        self.used += n
+        slot = <Py_ssize_t>(self.keys[k].h & <uint64_t>(self.size - 1))
+        while self.slots[slot]:
+            slot = (slot + 1) & (self.size - 1)
+        self.slots[slot] = <int32_t>(k + 1)
+        self.many += 1
+        return True
+
+    def __contains__(self, w):
+        cdef Letters said
+        if not isinstance(w, str):
+            return False
+        said = Letters()
+        said.add(w, 0, PyUnicode_GET_LENGTH(w))
+        return self.find(said.p, said.n) >= 0
+
+    def __len__(self):
+        return self.many
+
+    def __iter__(self):
+        cdef Py_ssize_t k
+        for k in range(self.many):
+            yield PyUnicode_FromKindAndData(PyUnicode_4BYTE_KIND, self.text + self.keys[k].at, self.keys[k].n)
+
+
+# ------------------------------------------------------------------ is it the same reading
+cdef inline Py_UCS4 _homorganic(Py_UCS4 c) noexcept:
+    """The nasal of the class of `c` (`collate._HOMORGANIC`), or 0."""
+    if c in u'kgṅ':
+        return u'ṅ'
+    if c in u'cjñ':
+        return u'ñ'
+    if c in u'ṭḍṇ':
+        return u'ṇ'
+    if c in u'tdn':
+        return u'n'
+    if c in u'pbm':
+        return u'm'
+    return 0
+
+
+cdef int _identical_c(Letters out, str t, bint ee) except -1:
+    """`collate._identical_key` of the lower-case text `t`."""
+    cdef Py_ssize_t n = PyUnicode_GET_LENGTH(t), i, m
+    cdef Py_UCS4 c, h
+    out.n = 0
+    out.reserve(n + 1)
+    for i in range(n):
+        c = PyUnicode_READ_CHAR(t, i)
+        if Py_UNICODE_ISSPACE(c):
+            continue
+        if (c == u'm' or ee and c == u'n') and \
+                (i + 1 == n or Py_UNICODE_ISSPACE(PyUnicode_READ_CHAR(t, i + 1))):
+            c = u'ṃ'                  # at the end of a word
+        out.p[out.n] = c
+        out.n += 1
+    m = out.n
+    if ee:
+        for i in range(m - 1):
+            if out.p[i] == u'ṅ' and (out.p[i + 1] == u's' or out.p[i + 1] == u'h'):
+                out.p[i] = u'ṃ'
+    i = 0
+    while i + 1 < m:
+        if out.p[i] == u'ñ' and out.p[i + 1] == u'ñ':
+            out.p[i], out.p[i + 1] = u'ṃ', u'y'
+            i += 2
+        else:
+            i += 1
+    for i in range(m - 1):
+        if out.p[i] == u'ñ' and out.p[i + 1] == u'h':
+            out.p[i] = u'ṃ'
+    for i in range(m - 1):
+        if out.p[i] == u'ṃ':
+            h = _homorganic(out.p[i + 1])
+            if h:
+                out.p[i] = h
+    return 0
+
+
+def identical_key(text, bint ee):
+    """`collate._identical_key`; `ee`: whether the text is of the PTS."""
+    cdef Letters out = Letters()
+    _identical_c(out, str(text).lower(), ee)
+    return PyUnicode_FromKindAndData(PyUnicode_4BYTE_KIND, out.p, out.n)
+
+
+cdef bint _same_letters(str a, str b) noexcept:
+    """The same letters, wherever the spaces are?"""
+    cdef Py_ssize_t n = PyUnicode_GET_LENGTH(a), m = PyUnicode_GET_LENGTH(b), i = 0, j = 0
+    while True:
+        while i < n and Py_UNICODE_ISSPACE(PyUnicode_READ_CHAR(a, i)):
+            i += 1
+        while j < m and Py_UNICODE_ISSPACE(PyUnicode_READ_CHAR(b, j)):
+            j += 1
+        if i == n or j == m:
+            return i == n and j == m
+        if PyUnicode_READ_CHAR(a, i) != PyUnicode_READ_CHAR(b, j):
+            return False
+        i += 1
+        j += 1
+
+
+def same_reading(witness, base, bint ee):
+    """`collate.same_reading`, on the letters and without a text for each step."""
+    cdef str w = str(witness).lower(), b = str(base).lower()
+    cdef Letters x, y
+    if w == b or _same_letters(w, b):
+        return True
+    x, y = Letters(), Letters()
+    _identical_c(x, w, ee)
+    _identical_c(y, b, False)
+    return x.n == y.n and memcmp(x.p, y.p, x.n * sizeof(Py_UCS4)) == 0
+
+
+def spelling(word):
+    """`collate._spelling`."""
+    cdef str t = (word or '').lower()
+    cdef Py_ssize_t n = PyUnicode_GET_LENGTH(t), i, m = 0
+    cdef Py_UCS4 c
+    cdef Letters out = Letters()
+    out.reserve(n + 1)
+    for i in range(n):
+        c = PyUnicode_READ_CHAR(t, i)
+        if c == u'ā':
+            c = u'a'
+        elif c == u'ī':
+            c = u'i'
+        elif c == u'ū':
+            c = u'u'
+        elif c == u'ṃ' or c == u'ṁ':
+            c = u'm'
+        elif c == u'ñ' or c == u'ṅ' or c == u'ṇ':
+            c = u'n'
+        elif c == u'ṭ':
+            c = u't'
+        elif c == u'ḍ':
+            c = u'd'
+        elif c == u'v':
+            c = u'b'
+        out.p[i] = c
+    for i in range(n - 1):
+        if out.p[i] == u'm' and out.p[i + 1] in u'kgcjtdnylhs':
+            out.p[i] = u'n'
+    for i in range(n - 1):
+        if out.p[i] == u'n' and out.p[i + 1] in u'pbm':
+            out.p[i] = u'm'
+    for i in range(n):
+        if m and out.p[m - 1] == out.p[i] and out.p[i] != u'\n':
+            continue
+        out.p[m] = out.p[i]
+        m += 1
+    return PyUnicode_FromKindAndData(PyUnicode_4BYTE_KIND, out.p, m)
 
 
 # ------------------------------------------------------------------ text for CollateX
@@ -358,18 +664,13 @@ def tokens(t):
 
 
 # ------------------------------------------------------------------ anchors
-cdef int32_t *_codes(list words, dict vocab) except NULL:
+cdef int32_t *_codes(list words, Ids vocab) except NULL:
     cdef Py_ssize_t n = len(words), i
     cdef int32_t *c = <int32_t *>PyMem_Malloc((n + 1) * sizeof(int32_t))
     if c is NULL:
         raise MemoryError()
     for i in range(n):
-        w = words[i]
-        v = vocab.get(w)
-        if v is None:
-            v = len(vocab)
-            vocab[w] = v
-        c[i] = v
+        c[i] = vocab.code(words[i])
     return c
 
 
@@ -512,7 +813,7 @@ cdef list _ngram_c(const int32_t *A, Py_ssize_t La, const int32_t *B, Py_ssize_t
 
 def ngram_anchors(list base, list witness, Py_ssize_t n=2):
     """`anchors._ngram_anchors`."""
-    cdef dict vocab = {}
+    cdef Ids vocab = Ids()
     cdef int32_t *A = _codes(base, vocab)
     cdef int32_t *B = NULL
     try:
@@ -557,7 +858,7 @@ cdef void _walk_c(const int32_t *A, const int32_t *B, Py_ssize_t i, Py_ssize_t j
 def walk(list base, list witness, Py_ssize_t desde_b=0, Py_ssize_t desde_t=0,
          hasta_b=None, hasta_t=None, excluded=None, Py_ssize_t look=40):
     """`anchors._walk` (writes into `excluded`, returns it)."""
-    cdef dict vocab = {}
+    cdef Ids vocab = Ids()
     cdef Py_ssize_t La = len(base), Lb = len(witness), i
     cdef Py_ssize_t hb = La if hasta_b is None else hasta_b
     cdef Py_ssize_t ht = Lb if hasta_t is None else hasta_t
@@ -582,23 +883,22 @@ def walk(list base, list witness, Py_ssize_t desde_b=0, Py_ssize_t desde_t=0,
         PyMem_Free(A); PyMem_Free(B); PyMem_Free(ex)
 
 
-def align(list base, list witness, Py_ssize_t look=40):
-    """`anchors.align`."""
-    cdef Py_ssize_t La = len(base), Lb = len(witness), i, k
-    cdef dict vocab = {}
-    cdef int32_t *A
-    cdef int32_t *B = NULL
+cdef Ints _align_c(const int32_t *A, Py_ssize_t La, const int32_t *B, Py_ssize_t Lb, Py_ssize_t look):
+    """`anchors.align` over codes: for each word of the base, its place in the witness, or -1."""
+    cdef Ints out = ints_new(La)
     cdef Py_ssize_t *ex = NULL
-    cdef list anc, out
-    cdef Py_ssize_t b0, t0, b1, t1
-    if not base or not witness:
-        return [None] * La
-    A = _codes(base, vocab)
+    cdef Py_ssize_t i, k, b0, t0, b1, t1
+    cdef list anc
+    if La == 0:
+        return out
+    if Lb == 0:
+        for i in range(La):
+            out.p[i] = -1
+        return out
+    ex = <Py_ssize_t *>PyMem_Malloc((La + 1) * sizeof(Py_ssize_t))
+    if ex is NULL:
+        raise MemoryError()
     try:
-        B = _codes(witness, vocab)
-        ex = <Py_ssize_t *>PyMem_Malloc((La + 1) * sizeof(Py_ssize_t))
-        if ex is NULL:
-            raise MemoryError()
         for i in range(La):
             ex[i] = -1
         anc = _ngram_c(A, La, B, Lb, 2)
@@ -615,13 +915,28 @@ def align(list base, list witness, Py_ssize_t look=40):
                 b0, t0 = b1, t1
             for b1, t1 in anc:
                 ex[b1] = t1
-        out = [None] * La
         for i in range(La):
-            if ex[i] >= 0:
-                out[i] = ex[i]
+            out.p[i] = <int32_t>ex[i]
         return out
     finally:
-        PyMem_Free(A); PyMem_Free(B); PyMem_Free(ex)
+        PyMem_Free(ex)
+
+
+def align_codes(Ints base, Ints witness, Py_ssize_t look=40):
+    """`anchors.align` of two texts already in codes of one vocabulary, as `Ints` (-1: no pair)."""
+    return _align_c(base.p, base.n, witness.p, witness.n, look)
+
+
+def align_places(list base, list witness, Py_ssize_t look=40):
+    """`anchors.align` as `Ints` (-1: no pair)."""
+    cdef Codebook book = Codebook()
+    cdef Ints A = book.encode_c(base), B = book.encode_c(witness)
+    return _align_c(A.p, A.n, B.p, B.n, look)
+
+
+def align(list base, list witness, Py_ssize_t look=40):
+    """`anchors.align`."""
+    return align_places(base, witness, look).places()
 
 
 def trim_window(base_txt, txt_witness, Py_ssize_t margin, Text):
@@ -640,58 +955,85 @@ def trim_window(base_txt, txt_witness, Py_ssize_t margin, Text):
 
 # ------------------------------------------------------------------ joins (batch 2)
 cdef class BaseIndex:
-    """The indexes `collate._join_divisions` builds from the base, built once per base text
-    (they depend only on it): the base forms, its separated 2- and 3-grams by concatenation,
-    the same with junctions neutralised, the three phonological junctions, and the canonical and
-    place-neutral forms `_undo_assimilation` asks for. Every container is built in the order the
-    Python builds it (the same set iterated the same way), so ties resolve the same, except
-    `forms_s`, which follows `collate.FORMS_S_MOST_FREQUENT`: the order a set is walked in
-    changes with the hash seed."""
+    """What `collate._join_divisions` asks of the base, built once per base text (it depends only on
+    it): its words, its 2- and 3-grams joined and apart, and both by canonical form. Each is a table
+    from letters to a place in the base (`Spelt`). Ties resolve as in Python: the first joined
+    n-gram, the last by canonical form, and for a word by canonical form what
+    `collate.FORMS_S_MOST_FREQUENT` says: the order a set is walked in changes with the hash seed.
+
+    The three junctions (`_join_phonological`) need no index: they ask `spelt` for the few words
+    that would do, letter by letter."""
     cdef public object base
-    cdef public set forms, ngrams, canonical, neutral
-    cdef public dict separa, forms_s, split_s, vowel_fusion, nasal_vowel, geminate
+    cdef public set forms
+    cdef public list words            # of the base, in order
+    cdef public Spelt spelt           # word → its first place
+    cdef public Spelt by_canonical    # canonical form of a word → place of the word that stands for it
+    cdef public Spelt ngrams          # n-gram with its spaces
+    cdef public Spelt separa          # n-gram joined → 4 × its place + its words
+    cdef public Spelt split_s         # the same, by canonical form
+    cdef object _neutral
 
     def __init__(self, base_txt, C):
-        cdef list base_p
-        cdef Py_ssize_t n, j, L
-        cdef str w
-        canon = C.canonical_sandhi
-        self.base = base_txt
-        self.forms = set(base_txt.split())
-        base_p = base_txt.split()
-        self.separa, self.ngrams = {}, set()
-        L = len(base_p)
-        for n in (2, 3):
-            for j in range(L - n + 1):
-                self.separa.setdefault(''.join(base_p[j:j + n]), ' '.join(base_p[j:j + n]))
-                self.ngrams.add(' '.join(base_p[j:j + n]))
-        if C.FORMS_S_MOST_FREQUENT:
-            # `collate._forms_by_canonical`: the base's most frequent spelling, the first read
-            # between equals; never the order a set is walked in, which changes with the seed
-            cuenta = {}
-            for x in base_p:
-                cuenta[x] = cuenta.get(x, 0) + 1
-            self.forms_s = {}
-            for x in base_p:
-                k = canon(x)
-                if k not in self.forms_s or cuenta[x] > cuenta[self.forms_s[k]]:
-                    self.forms_s[k] = x
-        else:
-            self.forms_s = {canon(x): x for x in self.forms}
-        self.split_s = {canon(k): v for k, v in self.separa.items()}
-        self.vowel_fusion, self.nasal_vowel, self.geminate = {}, {}, {}
-        for x in self.forms:
-            w = str(x)
-            for j in range(1, len(w) - 1):
-                if w[j] in 'aāiīuūeo':
-                    self.vowel_fusion.setdefault((w[:j], w[j + 1:]), []).append(x)
-                if w[j] in 'ṃṁm' and j + 1 < len(w) and w[j + 1] in 'aāiīuūeo':
-                    self.nasal_vowel.setdefault((w[:j], w[j + 1:]), []).append(x)
-                if w[j] == w[j + 1] and w[j] not in 'aāiīuūeo' and w[j - 1] in 'aāiīuūeo':
-                    self.geminate[(w[:j], w[j + 1:])] = x
-        self.canonical = {canon(x) for x in self.forms}
-        wp = C._without_point
-        self.neutral = {wp(x) for x in self.forms}
+        cdef list base_p = base_txt.split()
+        cdef Py_ssize_t n, j, k, L = len(base_p)
+        cdef Letters said = Letters(), form = Letters(), room = Letters()
+        cdef int32_t *times = <int32_t *>PyMem_Malloc((L + 1) * sizeof(int32_t))
+        cdef int32_t *first = <int32_t *>PyMem_Malloc((L + 1) * sizeof(int32_t))
+        cdef int32_t held
+        if times is NULL or first is NULL:
+            PyMem_Free(times)
+            PyMem_Free(first)
+            raise MemoryError()
+        self.base, self.words, self.forms, self._neutral = base_txt, base_p, set(base_p), None
+        self.spelt, self.by_canonical = Spelt(), Spelt()
+        self.ngrams, self.separa, self.split_s = Spelt(), Spelt(), Spelt()
+        try:
+            for n in (2, 3):
+                for j in range(L - n + 1):
+                    said.words(base_p, j, n, True)
+                    self.ngrams.put(said.p, said.n, 0, False)
+                    said.words(base_p, j, n, False)
+                    if self.separa.put(said.p, said.n, <int32_t>(4 * j + n), False):
+                        form.canonical(said, room)
+                        self.split_s.put(form.p, form.n, <int32_t>(4 * j + n), True)
+            for j in range(L):
+                times[j] = 0
+                said.words(base_p, j, 1, False)
+                self.spelt.put(said.p, said.n, <int32_t>j, False)
+                first[j] = self.spelt.get(said.p, said.n)
+                times[first[j]] += 1
+            if C.FORMS_S_MOST_FREQUENT:
+                # `collate._forms_by_canonical`: the base's most frequent spelling, the first read
+                # between equals; never the order a set is walked in, which changes with the seed
+                for j in range(L):
+                    if first[j] != j:
+                        continue
+                    said.words(base_p, j, 1, False)
+                    form.canonical(said, room)
+                    held = self.by_canonical.get(form.p, form.n)
+                    if held < 0 or times[j] > times[held]:
+                        self.by_canonical.put(form.p, form.n, <int32_t>j, True)
+            else:
+                for x in self.forms:
+                    said.n = 0
+                    said.add(x, 0, PyUnicode_GET_LENGTH(x))
+                    held = self.spelt.get(said.p, said.n)
+                    form.canonical(said, room)
+                    self.by_canonical.put(form.p, form.n, held, True)
+        finally:
+            PyMem_Free(times)
+            PyMem_Free(first)
+
+    cdef str apart(self, int32_t value):
+        """The n-gram of `separa` or `split_s`, with its spaces."""
+        return ' '.join(self.words[value // 4:value // 4 + value % 4])
+
+    def neutral(self, C):
+        """The words without the points of the retroflexes; few texts ask it."""
+        if self._neutral is None:
+            wp = C._without_point
+            self._neutral = {wp(x) for x in self.forms}
+        return self._neutral
 
 
 _INDEX = [None]
@@ -706,48 +1048,75 @@ def base_index(base_txt, C):
     return ix
 
 
-cdef object _unique(list candidatas, Py_ssize_t j, tuple valid, results=None):
-    if len(candidatas) == 1:
-        return candidatas[0] if results is None or candidatas[0][j] in results else None
-    good = [w for w in candidatas if w[j] in valid]
-    return good[0] if len(good) == 1 else None
-
-
-cdef object _join_phonological(BaseIndex ix, str a, str b, bint keep_fusion, dict clear,
-                               dict results):
-    cdef Py_UCS4 la, fb
-    if not a or not b:
+cdef object _join_phonological(BaseIndex ix, object a, object b, bint keep_fusion, dict clear,
+                               dict results, Letters said):
+    """The word of the base that `a` and `b` make by one of the three junctions, or None. Of several
+    that differ only in the letter of the junction, the one that has a letter of the witness there; a
+    word alone must have one that the junction can leave (`collate._join_divisions_py`)."""
+    cdef Py_ssize_t la_ = PyUnicode_GET_LENGTH(a), lb = PyUnicode_GET_LENGTH(b), at = la_ - 1
+    cdef Py_UCS4 la, fb, c, one = 0, good_one = 0
+    cdef int32_t place, only = -1, good = -1
+    cdef int many = 0, goods = 0
+    if la_ == 0 or lb == 0:
         return None
-    la, fb = a[len(a) - 1], b[0]
-    if la in u'aāiīuūeo' and fb in u'aāiīuūeo':
-        eq = _unique(ix.vowel_fusion.get((a[:len(a) - 1], b[1:]), []), len(a) - 1, (a[len(a) - 1], b[0]),
-                     results[a[len(a) - 1], b[0]])
-        if eq:
-            if keep_fusion and clear.get((a[len(a) - 1], b[0])) == eq[len(a) - 1]:
-                return None
-            return eq
-    if la in u'ṃṁm' and fb in u'aāiīuūeo':
-        eq = _unique(ix.nasal_vowel.get((a[:len(a) - 1], b), []), len(a) - 1, (a[len(a) - 1],))
-        if eq:
-            return eq
-    if la in u'aāiīuūeo':
-        eq = ix.geminate.get((a, b))
-        if eq:
-            return eq
+    la, fb = PyUnicode_READ_CHAR(a, la_ - 1), PyUnicode_READ_CHAR(b, 0)
+    if _vowel(la) and _vowel(fb):
+        can = results[a[la_ - 1], b[0]]
+        if la_ > 1 and lb > 1:
+            said.n = 0
+            said.add(a, 0, la_)
+            said.add(b, 1, lb)
+            for c in u'aāiīuūeo':
+                said.p[at] = c
+                place = ix.spelt.get(said.p, said.n)
+                if place >= 0:
+                    many += 1
+                    one, only = c, place
+                    if c == la or c == fb:
+                        goods += 1
+                        good_one, good = c, place
+            if many == 1:
+                good_one, good, goods = one, only, 1 if one in can else 0
+            if goods == 1:
+                if keep_fusion and clear.get((a[la_ - 1], b[0])) == good_one:
+                    return None
+                return ix.words[good]
+    if (la == u'ṃ' or la == u'ṁ' or la == u'm') and _vowel(fb) and la_ > 1:
+        said.n = 0
+        said.add(a, 0, la_)
+        said.add(b, 0, lb)
+        many, only, good = 0, -1, -1
+        for c in u'ṃṁm':
+            said.p[at] = c
+            place = ix.spelt.get(said.p, said.n)
+            if place >= 0:
+                many += 1
+                only = place
+                if c == la:
+                    good = place
+        if many == 1:
+            return ix.words[only]
+        if good >= 0:
+            return ix.words[good]
+    if _vowel(la) and not _vowel(fb):
+        said.n = 0
+        said.add(a, 0, la_)
+        said.put(fb)
+        said.add(b, 0, lb)
+        place = ix.spelt.get(said.p, said.n)
+        if place >= 0:
+            return ix.words[place]
     return None
 
 
-def undo_assimilation(C, list words, forms, dict report, canonical=None, neutral=None):
-    """`collate._undo_assimilation` (the canonical and neutral sets, when given, are the ones
-    it computes from `forms`)."""
+def undo_assimilation(C, list words, forms, dict report, BaseIndex ix=None):
+    """`collate._undo_assimilation` (`ix`, when given, has the canonical and neutral
+    forms it computes from `forms`)."""
     if not words:
         return words
     canon, wp = C.canonical_sandhi, C._without_point
     Word, wjoin, origin_of = C.Word, C._wjoin, C.origin_of
-    if canonical is None:
-        canonical = {canon(x) for x in forms}
-    if neutral is None:
-        neutral = {wp(x) for x in forms}
+    canonical = neutral = None        # asked for only by a word in `…mme`
     cdef list out = [], attempts
     cdef Py_ssize_t i = 0, n = 0, N = len(words), sobra
     cdef str body_, head
@@ -766,6 +1135,9 @@ def undo_assimilation(C, list words, forms, dict report, canonical=None, neutral
             if not body_.endswith('mme') or body_o in forms:
                 continue
             head = body_[:len(body_) - 3]
+            if canonical is None:
+                canonical = {canon(x) for x in forms} if ix is None else ix.by_canonical
+                neutral = {wp(x) for x in forms} if ix is None else ix.neutral(C)
             if wp(canon(head + 'ṃ')) in neutral and canon('me' + tail) in canonical:
                 out.append(Word(head + 'ṃ', origin_of(w)))
                 out.append(wjoin((w,) if sobra else (w, sig), 'me' + tail))
@@ -813,19 +1185,19 @@ def join_elisions(C, list words, elisions, otras, dict report):
 def join_divisions(C, base_txt, txt_witness, dict report, elisions=frozenset(), otras=frozenset()):
     """`collate._join_divisions`."""
     cdef BaseIndex ix = base_index(base_txt, C)
-    canon = C.canonical_sandhi
     wjoin, wsplit, by_sandhi = C._wjoin, C._wsplit, C._by_sandhi
     cdef bint keep_fusion = C.KEEP_FUSION, both = C.BOTH_DIVISIONS
     cdef dict clear = C._CLEAR_FUSION, results = C.JUNCTURE_RESULTS
-    cdef set forms = ix.forms, ngrams = ix.ngrams
-    cdef dict separa = ix.separa, forms_s = ix.forms_s, split_s = ix.split_s
+    cdef set forms = ix.forms
     cdef list words = txt_witness.split(), out = []
     cdef set elididas = set()
     cdef Py_ssize_t i = 0, n, N
+    cdef Letters said = Letters(), form = Letters(), room = Letters()
+    cdef int32_t place
     if elisions:
         words = join_elisions(C, words, elisions, otras, report)
         elididas = set(words) - set(txt_witness.split())
-    words = undo_assimilation(C, words, forms, report, ix.canonical, ix.neutral)
+    words = undo_assimilation(C, words, forms, report, ix)
     loose_box = C._LOOSE
     if loose_box['base'] != base_txt:
         loose_box['base'], loose_box['r'] = base_txt, {}
@@ -836,65 +1208,79 @@ def join_divisions(C, base_txt, txt_witness, dict report, elisions=frozenset(), 
         for n in (3, 2):
             if i + n > N:
                 continue
-            joined = ''.join(words[i:i + n])
-            if both and ' '.join(words[i:i + n]) in ngrams:
-                break
-            if joined in forms:
-                unido = joined
-                break
-            eq = forms_s.get(canon(joined))
-            if eq:
-                unido = eq
+            if both:
+                said.words(words, i, n, True)
+                if ix.ngrams.find(said.p, said.n) >= 0:
+                    break
+            said.words(words, i, n, False)
+            place = ix.spelt.get(said.p, said.n)
+            if place < 0:
+                form.canonical(said, room)
+                place = ix.by_canonical.get(form.p, form.n)
+            if place >= 0:
+                unido = ix.words[place]
                 break
             if n == 2:
-                eq = _join_phonological(ix, str(words[i]), str(words[i + 1]), keep_fusion, clear, results)
-                if eq:
-                    unido = eq
+                unido = _join_phonological(ix, words[i], words[i + 1], keep_fusion, clear, results, said)
+                if unido:
                     break
         w = words[i]
         if unido:
             out.append(wjoin(words[i:i + n], unido))
             report['divisiones unidas'] = report.get('divisiones unidas', 0) + 1
             i += n
-        elif w in separa and w not in forms:
-            out.extend(wsplit(separa[w], w))
-            report['divisiones unidas'] = report.get('divisiones unidas', 0) + 1
-            i += 1
-        elif w not in forms and split_s.get(canon(w)):
-            out.extend(wsplit(split_s[canon(w)], w))
-            report['junturas de sandhi'] = report.get('junturas de sandhi', 0) + 1
-            i += 1
-        else:
-            suelto = '' if w in elididas else loose.get(w)
-            if suelto is None:
-                suelto = by_sandhi(w, forms, ngrams) or ''
-                loose[w] = suelto
-            if suelto:
-                out.extend(wsplit(suelto, w))
+            continue
+        if w not in forms:
+            said.words(words, i, 1, False)
+            place = ix.separa.get(said.p, said.n)
+            if place >= 0:
+                out.extend(wsplit(ix.apart(place), w))
+                report['divisiones unidas'] = report.get('divisiones unidas', 0) + 1
+                i += 1
+                continue
+            form.canonical(said, room)
+            place = ix.split_s.get(form.p, form.n)
+            if place >= 0:
+                out.extend(wsplit(ix.apart(place), w))
                 report['junturas de sandhi'] = report.get('junturas de sandhi', 0) + 1
-            else:
-                out.append(w)
-            i += 1
+                i += 1
+                continue
+        suelto = '' if w in elididas else loose.get(w)
+        if suelto is None:
+            suelto = by_sandhi(w, forms, ix.ngrams) or ''
+            loose[w] = suelto
+        if suelto:
+            out.extend(wsplit(suelto, w))
+            report['junturas de sandhi'] = report.get('junturas de sandhi', 0) + 1
+        else:
+            out.append(w)
+        i += 1
     return C.Text(out)
 
 
 def for_collation_words(C, t):
     """`collate._for_collation_words`."""
-    Word, origin_of, fc = C.Word, C.origin_of, C._for_collation
+    fc, of = C._for_collation, C._for_collation_of
     cdef list whole = fc(str(t)).split()
-    cdef list pieces = [], plain
+    cdef list pieces = [], out
+    cdef Py_ssize_t a, b, n, k
+    cdef bint same
     for w in t.split():
-        o = origin_of(w)
-        for x in C._for_collation_of(w).split():
-            pieces.append(Word(x, o))
-    plain = [str(x) for x in pieces]
-    if plain == whole:
-        return C.Text(pieces)
-    out = [Word(w) for w in whole]
-    for a, b, n in C.sequences.blocks(plain, whole):
+        for x in of(w).split():
+            pieces.append(word_like(x, w))
+    same = len(pieces) == len(whole)
+    if same:
+        for k in range(len(whole)):
+            if pieces[k] != whole[k]:
+                same = False
+                break
+    if same:
+        return text_new(pieces)
+    out = [word_new(w) for w in whole]
+    for a, b, n in C.sequences.blocks([str(x) for x in pieces], whole):
         for k in range(n):
-            out[b + k] = Word(whole[b + k], pieces[a + k].origin)
-    return C.Text(out)
+            out[b + k] = word_like(whole[b + k], pieces[a + k])
+    return text_new(out)
 
 
 # ------------------------------------------------------------------ blocks (batch 3)

@@ -291,8 +291,25 @@ _FROM = {1: ((0, OPEN), (3, OPEN), (4, OPEN), (1, EXTEND)), 2: ((0, AT_MARK), (3
          3: ((0, OPEN), (1, OPEN), (2, OPEN), (3, EXTEND)), 4: ((0, AT_MARK), (1, OPEN), (4, IN_FULL))}
 
 
+#: **The table of `_path` in one block of memory** (`accelerators.patthana_fast`; Jorge, 2026-12-26).
+#: `False`, or without the `.so`, `_path_py`, which gives the same.
+TABLES_IN_C = True
+try:
+    from foureditions.accelerators import patthana_fast as _fast
+except ImportError:
+    _fast = None
+
+
 @functools.lru_cache(maxsize=200_000)
 def _path(b: tuple, t: tuple, b_marks: frozenset, t_marks: frozenset, cut: frozenset) -> tuple:
+    """The cheapest alignment of two texts (`_path_py`)."""
+    if not TABLES_IN_C or _fast is None or b == t:
+        return _path_py(b, t, b_marks, t_marks, cut)
+    return _fast.path(b, t, b_marks, t_marks, _groups(b, t, cut, t_marks) if b and t else {}, _other,
+                      (OPEN, EXTEND, AT_MARK, IN_MARK, IN_FULL), (SAME, READS, LACKS, SKIPS, ADDS, FULL))
+
+
+def _path_py(b: tuple, t: tuple, b_marks: frozenset, t_marks: frozenset, cut: frozenset) -> tuple:
     """The cheapest alignment of two texts: `(kind, first, end, first, end)`, in order.
 
     At a `…pe…` the words that only the other text has cost little, right after a pair. **Not beside
@@ -837,7 +854,8 @@ def of_edition(unit: str, edition: str, proved: bool = False) -> OfEdition:
     from foureditions.verification import patthana_verify as ver
     co = _engine()
     siglum, sections, where = co.SIGLUM[edition], pw.sections(unit), _where(edition)
-    variants, agree, quiet, other, counts, place, shift = [], {}, {}, {}, {}, {}, 0
+    variants, other, counts, place, shift = [], {}, {}, {}, 0
+    agree, quiet = _engine()._per_word(), _engine()._per_word()
     levels: list = []
     for k, s in enumerate(sections):
         base = pw.text_of(s, 'vri').split()
@@ -903,7 +921,7 @@ def variantes(unit: str, report: dict = None, editions: tuple = EDITIONS) -> lis
     from foureditions.alignment import own_path, patthana_windows as pw
     co, report = _engine(), {} if report is None else report
     base = [x for s in pw.sections(unit) for x in prepare(pw.text_of(s, 'vri').split(), 'vri').text]
-    parts, agree, quiet, levels = {}, {}, {}, {}
+    parts, levels, agree, quiet = {}, {}, co._per_word(), co._per_word()
     co._OTHER_TEXT.clear()
     co._SAME_TEXT.clear()
     collated = []
@@ -913,9 +931,8 @@ def variantes(unit: str, report: dict = None, editions: tuple = EDITIONS) -> lis
         variants, same, says, other, counts, _, levels[co.SIGLUM[e]] = of_edition(unit, e, proved=True)
         parts[co.SIGLUM[e]] = variants
         collated.append(co.SIGLUM[e])
-        for whole, own in ((agree, same), (quiet, says)):
-            for p, x in own.items():
-                whole.setdefault(p, {}).update(x)
+        co._merge_per_word(agree, same)
+        co._merge_per_word(quiet, says)
         co._OTHER_TEXT.update(other)
         report[co.SIGLUM[e]] = counts
     ms = parts.pop(co.SIGLUM['ms'], [])

@@ -24,6 +24,7 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.pts')
 
+import cython                     # its records are C types when compiled (`cython.cclass`)
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import functools
@@ -265,6 +266,7 @@ _BOOKS = {
 # `reserve` records the editor's caveats about their own collation. This is
 # substantive: if a witness is collated only for part of a volume, its
 # silence elsewhere is evidence of nothing.
+@cython.cclass
 @dataclass(frozen=True)
 class Apparatus:
     """Sigla of ONE PTS volume, according to its own preface."""
@@ -792,6 +794,7 @@ def sigla_of(libro) -> Optional[Apparatus]:
 _BY_ABBR = {a.lower(): n for n, (a, _) in _BOOKS.items()}
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Book:
     book_no: int
@@ -1001,6 +1004,7 @@ _EMENDATION_KEY = re.compile(r'^edition=([^|]+)\|book_no=(\d+)\|page_no=(\d+)$')
 _EMENDATION = None                     # None = not examined yet
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Emendations:
     """Correction layer contents, available for inspection."""
@@ -1163,6 +1167,7 @@ def news() -> Optional[dict]:
             'volumenes_con_novedad': nuevos, 'base_movida': base_moved}
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Collation:
     """How the amendment layer matches its underlying database.
@@ -1242,6 +1247,7 @@ def collate_emendations() -> Collation:
     return Collation(casan, merged, absent, tuple(mismatch))
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Page:
     book_no: int
@@ -1396,6 +1402,7 @@ def text(bk: Union[int, str], first: Optional[int] = None, last: Optional[int] =
 
 
 # ---------------------------------------------------------------- search
+@cython.cclass
 @dataclass(frozen=True)
 class Hit:
     book_no: int
@@ -1505,6 +1512,7 @@ _REF_RE = re.compile(r'^\s*([A-Za-zĀ-ſ&.\-]+(?:[ -](?:ap))?)\s*'
                      r'(\d+)?(?:\s*,\s*(\d+))?', re.UNICODE)
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Ref:
     raw: str

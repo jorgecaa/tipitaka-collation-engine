@@ -240,6 +240,13 @@ def bjt_text(f: str, n: int, titles: bool) -> str:
     return ' '.join(got[0]) if got else ''
 
 
+@functools.lru_cache(maxsize=256)
+def _ms_by_ref(sc: str) -> dict:
+    """`{segment: text}` of a text of Mᵉ, once: `kinds` asks for each of its segments."""
+    from foureditions.sources import ms
+    return dict(ms.segments(sc, con_rotulos=True))
+
+
 @functools.lru_cache(maxsize=4096)
 def kinds(sig: str, ref: str):
     """One kind per word of the sheet `ref` of the witness with XML siglum `sig`, as the
@@ -275,8 +282,7 @@ def kinds(sig: str, ref: str):
             from foureditions.sources import ms_books
             sc = ref.split(':')[0]
             from foureditions.alignment import pali_norm as pn
-            from foureditions.sources import ms
-            norm = dict(ms.segments(sc, con_rotulos=True)).get(ref)
+            norm = _ms_by_ref(sc).get(ref)
             if norm is None:
                 return None
             k = ms_books.segment_kind(sc, ref)

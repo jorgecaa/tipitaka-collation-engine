@@ -1,16 +1,20 @@
 # cython: language_level=3, boundscheck=False, wraparound=False, cdivision=True
-"""Rows and variants of the collation, in C (`PLAN-cython-colacion.md`, phase 6).
+"""Rows and variants of the collation, in C (`PLAN-cython-colacion.md`, phase 6). The rows themselves are made
+by `text_fast.table_rows`.
 
 - `windows(lemmas, readings, minimum)`: the windows of `collate.transposed` for one run of one
   witness. Each entry comes as two tuples of integer codes (one per canonical form); a window
   `[a, b)` is a transposition when its lemma codes and its reading codes are the same multiset in
   another order and number at least `minimum`. The Python version re-sorted both lists for every
   window; here the difference of the two multisets is kept as the window shrinks.
-- `cells(column, words, Word, Text)`: `collate._cell` for the cells of one row of the table.
-- `close_words(a, b, least)` and `weighted_pairs(...)`: the two loops of
-  `collate._silence_at_own_mark` that grow with the product of the two texts.
+- `close_words(a, b, least)`, `weighted_pairs(...)` and `pairs_free_at_marks(...)`: the loops of
+  `collate._silence_at_own_mark` and `_free_moved_words` that grow with the product of the two texts.
 """
+from libc.stdint cimport int32_t
 from libc.stdlib cimport calloc, free, malloc
+
+from foureditions.accelerators.ids_fast cimport Ids
+from foureditions.accelerators.ints_fast cimport Ints, ints_new
 
 
 def windows(list lemmas, list readings, int minimum, int ncodes):
@@ -93,52 +97,76 @@ cdef bint _differ(list lemmas, list readings, int a, int b):
     return x != y
 
 
-def rows(list columns, list witnesses, dict words_of, Word, Text):
-    """`[[collate._cell(c, words_of.get(w)) for c, w in zip(col, witnesses)] for col in
-    columns]`: the text of each cell as a `Text` of `Word`s, each word carrying the origin of
-    the witness word its token came from (the token's `w`). The same objects as the Python, made
-    without running `Word.__new__`/`Text.__new__` frame by frame."""
-    cdef list out = [], row, parts, ws
-    cdef object col, cell, t, piece, k, words, src, w, o
-    cdef Py_ssize_t j, nw = len(witnesses)
-    new = str.__new__
-    words_by_column = [words_of.get(x) for x in witnesses]
-    for col in columns:
-        row = []
-        j = 0
-        for cell in col:
-            if j >= nw:
-                break
-            words = words_by_column[j]
-            j += 1
-            if not cell:
-                row.append('')
-                continue
-            ws = []
-            for t in cell:
-                if type(t) is dict or isinstance(t, dict):
-                    piece = (<dict>t).get('t', '').strip()
-                    k = (<dict>t).get('w')
-                else:
-                    piece = str(t).strip()
-                    k = None
-                if not piece:
-                    continue
-                if words is not None and k is not None and k < len(words):
-                    o = getattr(words[k], 'origin', ())
-                else:
-                    o = ()
-                w = new(Word, piece)
-                w.origin = tuple(o)
-                ws.append(w)
-            if ws:
-                text = new(Text, ' '.join(ws))
-            else:
-                text = new(Text, '')
-            text.words = tuple(ws)
-            row.append(text)
-        out.append(row)
-    return out
+cdef int _letter(Py_UCS4 *known, int *many, Py_UCS4 ch) noexcept:
+    """The number of a letter among those of `known`, few; a new one if it was not there."""
+    cdef int k
+    for k in range(many[0]):
+        if known[k] == ch:
+            return k
+    known[many[0]] = ch
+    many[0] += 1
+    return many[0] - 1
+
+
+def alike_codes(list base, list witness, forms, alike, double least):
+    """`collate._alike_codes_py`, in C: `(codes of the base, of the witness, pairs)`, the pairs of
+    codes of different words that are alike one after another in one array. `forms`: the functions
+    under which two words with one form are alike; `alike(b, w)`: what is asked of the rest, of
+    those whose letters allow it (`close_words`)."""
+    cdef Ids ids = Ids(), of
+    cdef Py_ssize_t n = len(base), m = len(witness), i, k, nb, nd, many = 0
+    cdef Ints b = ints_new(n), w = ints_new(m), form, out
+    cdef unsigned char *there = NULL      # which words are of the witness
+    cdef unsigned char *said = NULL       # base word × word: already alike
+    cdef list of_b, of_w
+    cdef Ints place
+    for i in range(n):
+        b.p[i] = ids.code(base[i])
+    nb = ids.many                         # the words of the base have the first numbers
+    for k in range(m):
+        w.p[k] = ids.code(witness[k])
+    nd = ids.many
+    try:
+        there = <unsigned char *> calloc(nd + 1, 1)
+        said = <unsigned char *> calloc(nb * nd + 1, 1)
+        if there == NULL or said == NULL:
+            raise MemoryError()
+        for k in range(m):
+            there[w.p[k]] = 1
+        for f in forms:
+            of = Ids()
+            form = ints_new(nd)
+            for i in range(nd):
+                form.p[i] = of.code(f(ids.form(i)))
+            for i in range(nb):
+                for k in range(nd):
+                    if form.p[i] == form.p[k] and i != k and there[k]:
+                        said[i * nd + k] = 1
+        of_b = [ids.form(i) for i in range(nb)]
+        of_w, place, i = [], ints_new(nd), 0
+        for k in range(nd):
+            if there[k]:
+                place.p[i] = <int32_t> k
+                of_w.append(ids.form(k))
+                i += 1
+        for i, k in close_words(of_b, of_w, least):
+            k = place.p[k]
+            if i != k and not said[i * nd + k] and alike(of_b[i], ids.form(k)):
+                said[i * nd + k] = 1
+        for i in range(nb * nd):
+            many += said[i]
+        out = ints_new(2 * many)
+        many = 0
+        for i in range(nb):
+            for k in range(nd):
+                if said[i * nd + k]:
+                    out.p[many] = <int32_t> i
+                    out.p[many + 1] = <int32_t> k
+                    many += 2
+        return b, w, out
+    finally:
+        free(there)
+        free(said)
 
 
 def close_words(list a, list b, double least):
@@ -146,34 +174,41 @@ def close_words(list a, list b, double least):
     in any order, already allow a likeness of `least`. `difflib`'s ratio is never above this
     bound (`quick_ratio`), so the pairs left out need not be measured."""
     cdef Py_ssize_t na = len(a), nb = len(b), i, k, c, ncod, common, la, lb
-    cdef dict code = {}
+    cdef Py_ssize_t letters = 0
     cdef str w
     cdef Py_UCS4 ch
+    cdef Py_UCS4 *known = NULL
+    cdef int many = 0
     cdef list out = []
     cdef int *ca = NULL
     cdef int *cb = NULL
     for w in a:
-        for ch in w:
-            if ch not in code:
-                code[ch] = len(code)
+        letters += len(w)
     for w in b:
-        for ch in w:
-            if ch not in code:
-                code[ch] = len(code)
-    ncod = len(code)
-    if not (na and nb and ncod):
+        letters += len(w)
+    if not (na and nb and letters):
         return out
     try:
+        known = <Py_UCS4 *> malloc(letters * sizeof(Py_UCS4))
+        if known == NULL:
+            raise MemoryError()
+        for w in a:
+            for ch in w:
+                _letter(known, &many, ch)
+        for w in b:
+            for ch in w:
+                _letter(known, &many, ch)
+        ncod = many
         ca = <int *> calloc(na * ncod, sizeof(int))
         cb = <int *> calloc(nb * ncod, sizeof(int))
         if ca == NULL or cb == NULL:
             raise MemoryError()
         for i in range(na):
             for ch in <str> a[i]:
-                ca[i * ncod + <Py_ssize_t> code[ch]] += 1
+                ca[i * ncod + _letter(known, &many, ch)] += 1
         for k in range(nb):
             for ch in <str> b[k]:
-                cb[k * ncod + <Py_ssize_t> code[ch]] += 1
+                cb[k * ncod + _letter(known, &many, ch)] += 1
         for i in range(na):
             la = len(<str> a[i])
             if la <= 3:
@@ -188,14 +223,15 @@ def close_words(list a, list b, double least):
                 if 2.0 * common >= least * (la + lb):
                     out.append((i, k))
     finally:
+        free(known)
         free(ca)
         free(cb)
     return out
 
 
-def weighted_pairs(list base, list witness, set alike, list weights, double less, double opening):
+def weighted_pairs(Ints base, Ints witness, Ints alike, list weights, double less, double opening):
     """`collate._weighted_pairs_py`, in C: the same pairs."""
-    cdef Py_ssize_t n = len(base), m = len(witness), i, k, nb, nw, width = m + 1
+    cdef Py_ssize_t n = base.n, m = witness.n, i, k, at_, nb = 0, nw = 0, width = m + 1
     cdef double low = -1e18, v, x, y, z, best
     cdef int s, q, u, r
     cdef unsigned char t
@@ -215,8 +251,10 @@ def weighted_pairs(list base, list witness, set alike, list weights, double less
     cdef list pairs = []
     if not n or not m:
         return pairs
-    nb = max(base) + 1
-    nw = max(witness) + 1
+    for i in range(n):
+        nb = max(nb, base.p[i] + 1)
+    for k in range(m):
+        nw = max(nw, witness.p[k] + 1)
     try:
         b = <int *> malloc(n * sizeof(int))
         w = <int *> malloc(m * sizeof(int))
@@ -227,14 +265,14 @@ def weighted_pairs(list base, list witness, set alike, list weights, double less
         if not (b and w and score and weight and room and came):
             raise MemoryError()
         for i in range(n):
-            b[i] = base[i]
+            b[i] = base.p[i]
             weight[i] = weights[i]
         for k in range(m):
-            w[k] = witness[k]
+            w[k] = witness.p[k]
         for i in range(nb * nw):
             score[i] = low
-        for i, k in alike:
-            score[i * nw + k] = less
+        for at_ in range(0, alike.n, 2):
+            score[alike.p[at_] * nw + alike.p[at_ + 1]] = less
         # a word of both sides has the same code on both
         for i in range(min(nb, nw)):
             score[i * nw + i] = 1.0
@@ -286,6 +324,100 @@ def weighted_pairs(list base, list witness, set alike, list weights, double less
         free(w)
         free(score)
         free(weight)
+        free(room)
+        free(came)
+    pairs.reverse()
+    return pairs
+
+
+def pairs_free_at_marks(Ints base, Ints witness, Ints alike, set marks):
+    """`collate._pairs_free_at_marks_py`, in C: the same pairs. The words come as codes, `alike` as
+    pairs of codes, one after another, of different words that are alike (`alike_codes`)."""
+    cdef Py_ssize_t n = base.n, m = witness.n, i, k, at_, nb = 0, nw = 0, width = 3 * (m + 1), at
+    cdef double low = float('-inf'), x, y, z, best
+    cdef int s, q
+    cdef bint free_
+    cdef int *b = NULL
+    cdef int *w = NULL
+    cdef double *score = NULL
+    cdef double *room = NULL
+    cdef double *up
+    cdef double *here
+    cdef double *swap
+    cdef unsigned char *came = NULL
+    cdef list pairs = []
+    if not n or not m:
+        return pairs
+    for i in range(n):
+        nb = max(nb, base.p[i] + 1)
+    for k in range(m):
+        nw = max(nw, witness.p[k] + 1)
+    try:
+        b = <int *> malloc(n * sizeof(int))
+        w = <int *> malloc(m * sizeof(int))
+        score = <double *> malloc(nb * nw * sizeof(double))
+        room = <double *> malloc(2 * width * sizeof(double))
+        came = <unsigned char *> calloc((n + 1) * width, 1)
+        if not (b and w and score and room and came):
+            raise MemoryError()
+        for i in range(n):
+            b[i] = base.p[i]
+        for k in range(m):
+            w[k] = witness.p[k]
+        for i in range(nb * nw):
+            score[i] = low
+        for at_ in range(0, alike.n, 2):
+            score[alike.p[at_] * nw + alike.p[at_ + 1]] = 2.0
+        for i in range(min(nb, nw)):            # a word of both sides has the same code on both
+            score[i * nw + i] = 3.0
+        up, here = room, room + width
+        # states: 0 a pair, 1 base word alone, 2 witness word alone; on a tie, the first
+        for i in range(n + 1):
+            free_ = i in marks
+            for k in range(m + 1):
+                at = 3 * k
+                here[at] = here[at + 1] = here[at + 2] = low
+                if i and k and score[b[i - 1] * nw + w[k - 1]] != low:
+                    x, y, z = up[at - 3], up[at - 2], up[at - 1]
+                    q = 0 if x >= y and x >= z else (1 if y >= z else 2)
+                    best = x if q == 0 else (y if q == 1 else z)
+                    here[at] = best + score[b[i - 1] * nw + w[k - 1]]
+                    came[i * width + at] = q
+                if not i and not k:
+                    here[0] = 0.0
+                if i:
+                    x, y, z = up[at] - 1.5, up[at + 1] - 0.5, up[at + 2] - 1.5
+                    q = 0 if x >= y and x >= z else (1 if y >= z else 2)
+                    here[at + 1] = x if q == 0 else (y if q == 1 else z)
+                    came[i * width + at + 1] = q
+                if k:
+                    x = here[at - 3] - (0.5 if free_ else 1.5)
+                    y = here[at - 2] - (0.5 if free_ else 1.5)
+                    z = here[at - 1] - (0.0 if free_ else 0.5)
+                    q = 0 if x >= y and x >= z else (1 if y >= z else 2)
+                    here[at + 2] = x if q == 0 else (y if q == 1 else z)
+                    came[i * width + at + 2] = q
+            swap = up; up = here; here = swap
+        at = 3 * m
+        s = 0 if up[at] >= up[at + 1] and up[at] >= up[at + 2] else (1 if up[at + 1] >= up[at + 2] else 2)
+        i, k = n, m
+        while i or k:
+            q = came[i * width + 3 * k + s]
+            if s == 0:
+                if not i or not k:
+                    break
+                i -= 1
+                k -= 1
+                pairs.append((i, k))
+            elif s == 1:
+                i -= 1
+            else:
+                k -= 1
+            s = q
+    finally:
+        free(b)
+        free(w)
+        free(score)
         free(room)
         free(came)
     pairs.reverse()

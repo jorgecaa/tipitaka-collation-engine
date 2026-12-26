@@ -26,9 +26,9 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.vri')
 
+import cython                     # its records are C types when compiled (`cython.cclass`)
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
-import difflib
 import os
 import re
 from dataclasses import dataclass, field
@@ -125,6 +125,7 @@ class VRIError(Exception):
 
 
 # ---------------------------------------------------------------- files
+@cython.cclass
 @dataclass(frozen=True)
 class File:
     name: str                      # 's0201m', as cited by foureditions
@@ -281,7 +282,8 @@ def place_note(words: list, call: int, lecturas: tuple,
 
 
 def _similarity(a: str, b: str) -> float:
-    return difflib.SequenceMatcher(None, a, b).ratio()
+    from foureditions.alignment import sequences
+    return sequences.ratio(a, b)
 
 
 def _readings(lecturas: tuple) -> tuple:
@@ -300,6 +302,7 @@ def _readings(lecturas: tuple) -> tuple:
     return tuple(out)
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Note:
     """A VRI apparatus entry, with its location and attributed witnesses.
@@ -337,6 +340,7 @@ class Note:
         return f'[llamada {self.palabra}{d}] {self.texto}'
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Paragraph:
     """A numbered passage, identified by a `cst_ref` such as 's0201m:1'.
@@ -418,6 +422,7 @@ class Paragraph:
         return f'{self.file}:{self.number}' if self.number else self.file
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Page:
     file: str
@@ -862,6 +867,7 @@ def notes(name: str, number: Optional[str] = None) -> list[str]:
 
 
 # ---------------------------------------------------------------- search
+@cython.cclass
 @dataclass(frozen=True)
 class Hit:
     file: str
@@ -950,6 +956,7 @@ def _commentary_tree(name: str) -> ElementTree.Element:
         return ElementTree.fromstring(fh.read())
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Lemma:
     """A word or phrase the commentary sets in bold: as a rule the words of the root text it

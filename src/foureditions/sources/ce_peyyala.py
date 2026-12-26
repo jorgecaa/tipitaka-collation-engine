@@ -37,7 +37,6 @@ _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.ce_peyya
 
 import argparse
 import collections
-import difflib
 import functools
 import hashlib
 import json
@@ -404,6 +403,7 @@ def usual(ref: str) -> tuple:
     """`(text, usual)` of the marked passage `ref`: as it is printed there, and the most alike of the texts
     that Cᵉ prints more often for the same formula; '' if there is none. One formula leaves out
     several texts (`ananucchaviyaṃ moghapurisa…`, to one monk; `… bhikkhave tesaṃ moghapurisānaṃ…`)."""
+    from foureditions.alignment import sequences
     entries, texts = _by_formula()
     x = entries.get(ref)
     if x is None:
@@ -412,7 +412,7 @@ def usual(ref: str) -> tuple:
     words = here.split()
 
     def alike(text):
-        return difflib.SequenceMatcher(None, words, text.split(), autojunk=False).ratio(), times[text], text
+        return sequences.ratio(words, text.split(), autojunk=False), times[text], text
     return here, max((t for t in times if times[t] > times[here]), key=alike, default='')
 
 

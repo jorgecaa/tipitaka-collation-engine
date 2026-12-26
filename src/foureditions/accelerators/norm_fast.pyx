@@ -13,6 +13,8 @@ by input/output tests (`research/cython/io_capture.py`)."""
 from cpython.mem cimport PyMem_Malloc, PyMem_Free
 from cpython.unicode cimport PyUnicode_READ_CHAR, PyUnicode_GET_LENGTH
 
+from foureditions.accelerators.ids_fast cimport Ids
+
 cdef extern from "Python.h":
     object PyUnicode_FromKindAndData(int kind, const void *buffer, Py_ssize_t size)
     bint Py_UNICODE_ISALNUM(Py_UCS4 ch)
@@ -247,13 +249,19 @@ def letter_words(str t, Py_ssize_t min_len=1):
 def vocabulary_overlap(a, b, Py_ssize_t min_len=4):
     """`pali_norm.vocabulary_overlap`: share of the first's vocabulary (letter runs of at least
     `min_len`) present in the second's; 0.0 if either has none."""
-    cdef set x = set(letter_words(a or '', min_len)), y
-    if not x:
+    cdef Ids x = Ids(), y = Ids()
+    cdef Py_ssize_t k, both = 0
+    for w in letter_words(a or '', min_len):
+        x.code(w)
+    if not x.many:
         return 0.0
-    y = set(letter_words(b or '', min_len))
-    if not y:
+    for w in letter_words(b or '', min_len):
+        y.code(w)
+    if not y.many:
         return 0.0
-    return <double>len(x & y) / <double>len(x)
+    for k in range(x.many):
+        both += y.find(x.form(k)) >= 0
+    return <double>both / <double>x.many
 
 
 # ------------------------------------------------------------ batch 4: the editions' own marks

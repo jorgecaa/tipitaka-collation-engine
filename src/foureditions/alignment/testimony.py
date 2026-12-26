@@ -44,6 +44,7 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.testimony')
 
+import cython                     # its records are C types when compiled (`cython.cclass`)
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import sys
@@ -64,6 +65,7 @@ from foureditions.sources import vri as _vri
 WITH_APPARATUS = ('bjt', 'se', 'vri')
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class Declaration:
     """A note of an edition's apparatus, placed in words of the base."""
@@ -314,6 +316,7 @@ VRI_EXCLUDED = ('pī', 'syā')
 BJT_EXCLUDED = ('Bᵉ', 'Sᵉ', 'Eᵉ', 'Cᵉ')
 
 
+@cython.cclass
 @dataclass(frozen=True)
 class VlClause:
     """A variant an edition records in its apparatus, placed in the base."""

@@ -48,6 +48,15 @@ def align(base: list, witness: list) -> list:
         return _prep_fast.align(list(base), list(witness), LOOK)
     return align_py(base, witness)
 
+
+def align_places(base: list, witness: list):
+    """`align` as an array in C (`ints_fast.Ints`), -1 where there is no pair; `None` without the
+    compiled code."""
+    if PREP_IN_C and _prep_fast is not None:
+        return _prep_fast.align_places(list(base), list(witness), LOOK)
+    return None
+
+
 def _increasing_py(pairs: list) -> list:
     """From a list of anchors (position in the base, position in the witness)
     sorted by the base, the longest subsequence that also increases in the

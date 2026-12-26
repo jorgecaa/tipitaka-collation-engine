@@ -2,22 +2,26 @@
 """sequences_fast -- `difflib.SequenceMatcher.get_matching_blocks` in C.
 
 **The same algorithm, the same tie-breaking** (2026-11-01; ~6 % of the whole collation
-was `difflib`'s `find_longest_match`, pure Python): only for `isjunk=None` and without
-effective `autojunk`, which is how the collation calls it. For each row `i` of `a`, the
+was `difflib`'s `find_longest_match`, pure Python): only for `isjunk=None`, which is how the
+collation calls it, with `autojunk` or without. For each row `i` of `a`, the
 positions `j` of `a[i]` in `b` are traversed in increasing order and the best block
 changes only with a strictly greater length -- the earliest in `a`, and among those the
 earliest in `b` --; then the extension towards the sides (without junk it extends
 nothing that the search would not have found, but it is done in the same way as in the
 original), the queue of subproblems, the sorting and the merging of contiguous blocks.
-Element equality is Python's: elements are encoded by a `dict` over `b`, like `b2j`.
+Element equality is Python's: elements are numbered over `b`, like `b2j`, by `ids_fast.Ids` when
+they are texts and by a `dict` when they are not.
 
 `sequences.py` is what uses it and what falls back to `difflib` if this `.so` is not
 there.
 """
+from cpython.unicode cimport PyUnicode_Check
 from libc.stdlib cimport malloc, calloc, free
 
+from foureditions.accelerators.ids_fast cimport Ids
 
-def blocks(a, b):
+
+def blocks(a, b, bint autojunk=False):
     """What `difflib.SequenceMatcher(None, a, b, autojunk=False)
     .get_matching_blocks()` would give, as a list of tuples `(i, j, n)` with the sentinel."""
     cdef Py_ssize_t la = len(a), lb = len(b)
@@ -31,29 +35,51 @@ def blocks(a, b):
     cdef int *len1 = NULL
     cdef long *mark0 = NULL
     cdef long *mark1 = NULL
-    code = {}
+    cdef unsigned char *often = NULL
+    cdef dict code = {}
+    cdef Ids ids = None               # the numbers of the elements, when all of `b` are texts
+    cdef bint texts = True
     for x in b:
-        if x not in code:
-            code[x] = len(code)
-    ncod = len(code)
+        if not PyUnicode_Check(x):
+            texts = False
+            break
     try:
         ca = <int *> malloc((la + 1) * sizeof(int))
         cb = <int *> malloc((lb + 1) * sizeof(int))
-        count = <int *> calloc(ncod + 1, sizeof(int))
-        start = <int *> calloc(ncod + 1, sizeof(int))
+        count = <int *> calloc(lb + 1, sizeof(int))
+        start = <int *> calloc(lb + 1, sizeof(int))
         pos = <int *> malloc((lb + 1) * sizeof(int))
         len0 = <int *> calloc(lb + 1, sizeof(int))
         len1 = <int *> calloc(lb + 1, sizeof(int))
+        often = <unsigned char *> calloc(lb + 1, 1)
         mark0 = <long *> calloc(lb + 1, sizeof(long))
         mark1 = <long *> calloc(lb + 1, sizeof(long))
-        if not (ca and cb and count and start and pos and len0 and len1
+        if not (ca and cb and count and start and pos and len0 and len1 and often
                 and mark0 and mark1):
             raise MemoryError()
+        if texts:
+            ids = Ids()
+            for j in range(lb):
+                cb[j] = ids.code(b[j])
+            for i in range(la):
+                ca[i] = ids.find(a[i])
+        else:
+            for j in range(lb):
+                x = b[j]
+                k = code.get(x, -1)
+                if k < 0:
+                    k = len(code)
+                    code[x] = k
+                cb[j] = <int> k
+            for i in range(la):
+                ca[i] = code.get(a[i], -1)
+        ncod = ids.many if texts else len(code)
         for j in range(lb):
-            cb[j] = code[b[j]]
             count[cb[j]] += 1
-        for i in range(la):
-            ca[i] = code.get(a[i], -1)
+        # `autojunk`: what comes too often in a long `b` begins no block (it may still lengthen one)
+        if autojunk and lb >= 200:
+            for k in range(ncod):
+                often[k] = count[k] > lb // 100 + 1
         # positions of each code in `b`, increasing (the `b2j` of the original)
         t = 0
         for k in range(ncod):
@@ -71,7 +97,7 @@ def blocks(a, b):
         found = []
         while queue:
             alo, ahi, blo, bhi = queue.pop()
-            x = _longest(ca, cb, start, pos, len0, len1, mark0, mark1,
+            x = _longest(ca, cb, often, start, pos, len0, len1, mark0, mark1,
                          alo, ahi, blo, bhi, state)
             i, j, k = x
             if k:
@@ -96,10 +122,10 @@ def blocks(a, b):
         return out
     finally:
         free(ca); free(cb); free(count); free(start); free(pos)
-        free(len0); free(len1); free(mark0); free(mark1)
+        free(len0); free(len1); free(mark0); free(mark1); free(often)
 
 
-cdef tuple _longest(int *ca, int *cb, int *start, int *pos,
+cdef tuple _longest(int *ca, int *cb, unsigned char *often, int *start, int *pos,
                     int *len0, int *len1, long *mark0, long *mark1,
                     Py_ssize_t alo, Py_ssize_t ahi, Py_ssize_t blo, Py_ssize_t bhi,
                     list state):
@@ -117,7 +143,7 @@ cdef tuple _longest(int *ca, int *cb, int *start, int *pos,
     cdef long *tm
     for i in range(alo, ahi):
         c = ca[i]
-        if c >= 0:
+        if c >= 0 and not often[c]:
             for p in range(start[c], start[c + 1]):
                 j = pos[p]
                 if j < blo:

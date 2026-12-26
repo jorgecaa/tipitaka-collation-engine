@@ -475,16 +475,15 @@ def _folded(w: str) -> str:
 def _anchor(mw: list, bw: list, from_end: bool):
     """Where in `mw` the base `bw` begins (or ends): the first (last) run of `ANCHOR` words
     they share, moved back (forward) by the base words before (after) it. `None`: no run."""
-    import difflib
-    sm = difflib.SequenceMatcher(None, mw, bw, autojunk=False)
-    runs = [b for b in sm.get_matching_blocks() if b.size >= ANCHOR]
+    from foureditions.alignment import sequences
+    runs = [b for b in sequences.blocks(mw, bw) if b[2] >= ANCHOR]
     if not runs:
         return None
     if from_end:
-        b = max(runs, key=lambda b: b.b + b.size)
-        return b.a + b.size + (len(bw) - b.b - b.size)
-    b = min(runs, key=lambda b: b.b)
-    return max(0, b.a - b.b)
+        a, b, size = max(runs, key=lambda r: r[1] + r[2])
+        return a + size + (len(bw) - b - size)
+    a, b, _ = min(runs, key=lambda r: r[1])
+    return max(0, a - b)
 
 
 def by_pages(u: dict, units: list, i: int, base: str) -> tuple:
