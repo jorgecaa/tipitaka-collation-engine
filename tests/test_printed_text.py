@@ -56,5 +56,27 @@ def test_the_verification_takes_what_the_text_let_in():
 
 
 def test_visual_confusion_is_not_a_reason_the_rule_reaches():
-    assert collated.PRINTED_TEXT
+    assert collated.PRINTED_TEXT and 'Ms' not in collated.PRINTED_TEXT_OF
     assert not 'confusión visual de la escritura cingalés (Ce): v~c'.startswith(collated.PRINTED_TEXT_REASONS)
+
+
+SAID = ('yassa cakkhāyatanaṃ uppajjati tassa rūpāyatanaṃ uppajjatīti sacakkhukānaṃ upapajjantānaṃ tesaṃ '
+        'cakkhāyatanañca uppajjati rūpāyatanañca uppajjati').split()
+PRINTED = ['uppajjantānaṃ' if w == 'upapajjantānaṃ' else w for w in SAID]
+
+
+def _of_the_pts(words: list, short: dict) -> bool:
+    own, a = pt.Paragraphs([(0, len(SAID), words, short)]), SAID.index('upapajjantānaṃ')
+    return pt.Printed(SAID, {'Ee': own}).stands('Ee', a, a + 1, 'uppajjantānaṃ', [])
+
+
+def test_the_words_the_pts_cuts_short_do_not_stop_the_comparison():
+    assert _of_the_pts(PRINTED, {1: 6, 2: 5, 9: 6})
+    assert not _of_the_pts(SAID, {1: 6, 2: 5, 9: 6})
+
+
+def test_what_the_base_lends_to_a_cut_word_does_not_count_for_the_margin():
+    """With one letter of each word after `tesaṃ`, the margin goes on to the difference further on."""
+    printed = [*PRINTED[:-1], 'nirujjhati']
+    assert _of_the_pts(printed, {})
+    assert not _of_the_pts(printed, {9: 1, 10: 1, 11: 1})

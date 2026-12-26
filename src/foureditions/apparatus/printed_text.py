@@ -11,6 +11,10 @@ rule says nothing of how well the words are paired inside the note.
 Measured on the 23,317 places the new style owed and hid on 2026-12-26: 9,475 stand, of them 9,141 set aside for the
 reasons the rule reaches. Of 1,843 false notes made with the readings of other places, 3 stand (0.2 %). Of 40 readings
 drawn among those that stand and read one by one, none was false (up to 9 % could be, with 40).
+
+The PTS of the Yamaka cuts most words short (`r.kh.`), and is compared paragraph by paragraph (`Paragraphs`): 236 of its
+658 claims not proved stand. Of 6,528 false ones, 5 stand, and each is the edition's reading with another final nasal, or
+better cut. Of 36 read one by one, none was false and 3 were badly shared out between two notes.
 """
 from __future__ import annotations
 
@@ -85,6 +89,25 @@ def words_printed(texts: dict, sheets: dict, editions: dict) -> dict:
     return out
 
 
+class Paragraphs(list):
+    """An edition collated paragraph by paragraph (`ee_apart`): `(first word of the base, the one after the last, the
+    words printed for it, {which of them is cut short: how many letters it has})`."""
+
+
+def paragraphs(unit: str, base: list) -> Paragraphs:
+    """The PTS of a unit it abridges. A word cut short (`r.kh.`) is given as the word of the base it goes with, whose
+    letters it has in their order; without one, it agrees with nothing."""
+    from foureditions.alignment import ee_apart
+    own, items = ee_apart.cells(unit, base)
+    out = Paragraphs()
+    for c in own:
+        if len(c) == 4:
+            its = items[c[2]:c[3]]
+            words, short = ee_apart.words(base[c[0]:c[1]], its)
+            out.append((c[0], c[1], [w.replace('°', '0') for w in words], {k: len(fold(its[k].word)) for k in short}))
+    return out
+
+
 def of_a_title(lemma: str, reading: str) -> bool:
     """Whether what changes between lemma and reading has a word of a title, or the reading a digit."""
     return any(c.isdigit() for c in reading) or any(
@@ -92,8 +115,9 @@ def of_a_title(lemma: str, reading: str) -> bool:
 
 
 def _differences(said: str, printed: str) -> tuple:
-    """`(where in `said` it differs from `printed`, where in `printed` it begins, where it ends)`: all of `said` against
-    the stretch of `printed` most like it. An insertion counts where it falls between two letters."""
+    """`(where in `said` it differs from `printed`, where in `printed` it begins, where it ends, the letter of `printed`
+    each letter of `said` goes with)`: all of `said` against the stretch of `printed` most like it. An insertion counts
+    where it falls between two letters."""
     import numpy as np
     n, m = len(said), len(printed)
     letters, at = np.array([ord(c) for c in printed]), np.arange(m + 1)
@@ -103,28 +127,39 @@ def _differences(said: str, printed: str) -> tuple:
         row[1:] = np.minimum(row[1:], table[i - 1, :-1] + (letters != ord(said[i - 1])))
         table[i] = np.minimum.accumulate(row - at) + at
     i, j = n, int(table[n].argmin())
-    end, out = j, []
+    end, out, goes = j, [], [0] * n
     while i > 0:
         same = j > 0 and printed[j - 1] == said[i - 1]
         if j > 0 and table[i, j] == table[i - 1, j - 1] + (not same):
             if not same:
                 out.append((i - 1, False))
             i, j = i - 1, j - 1
+            goes[i] = j
         elif table[i, j] == table[i - 1, j] + 1:
             out.append((i - 1, False))
             i -= 1
         else:
             out.append((i, True))
             j -= 1
-    return out, j, end
+    return out, j, end, goes
 
 
 class Printed:
     """The text of a unit's witnesses against its base, to ask whether a reading stands."""
 
-    def __init__(self, base: list, words: dict):
-        self.base, self.words = base, words
+    def __init__(self, base: list, words: dict, short: dict | None = None):
+        self.base, self.words, self.short = base, words, short or {}
         self._alike, self._runs = None, {}
+        self._own = {s: [(a, b, Printed(base[a:b], {s: said}, cut)) for a, b, said, cut in w]
+                     for s, w in words.items() if isinstance(w, Paragraphs)}
+
+    def _seen(self, first: int, words: list) -> list:
+        """How much of each letter of these words the edition prints: less than 1 in a word cut short."""
+        out = []
+        for k, w in enumerate(words, first):
+            size = len(fold(w))
+            out += [min(1.0, self.short[k] / max(1, size)) if k in self.short else 1.0] * size
+        return out
 
     def _place(self, siglum: str, lo: int, hi: int) -> tuple:
         """The words of the witness that answer to the base words `[lo, hi)`."""
@@ -147,6 +182,12 @@ class Printed:
         """Whether `reading` (empty: omitted) at the base words `[start, end)` gives, with the `others` of the witness,
         `(start, end, reading)`, what it prints. Not decided, and so no, where the unit's edge leaves less than
         `MARGIN` letters beside the note, unless the witness's text ends there as well."""
+        if siglum in self._own:
+            for a, b, its in self._own[siglum]:
+                if a <= start and end <= b:
+                    return its.stands(siglum, start - a, end - a, reading,
+                                      [(x - a, y - a, said) for x, y, said in others if a <= x and y <= b])
+            return False
         words = self.words.get(siglum)
         if not words or start < 0 or end > len(self.base):
             return False
@@ -173,7 +214,17 @@ class Printed:
         low, high = len(left) - MARGIN, len(upto) + MARGIN
         if not whole or whole[max(0, low):high] not in printed:
             return False                        # quick: what must agree is not there at all
-        differ, begins, ends = _differences(whole, printed)
+        differ, begins, ends, goes = _differences(whole, printed)
+        if self.short:                          # the margin is of letters printed, not of those the base lends
+            seen = self._seen(first, words[first:last])
+            low, high = len(left), len(upto)
+            for step in (-1, 1):
+                got, i = 0.0, low - 1 if step < 0 else high
+                while got < MARGIN - 1e-6 and 0 <= i < len(whole):
+                    got, i = got + seen[goes[i]], i + step
+                if got < MARGIN - 1e-6:         # the edge of the paragraph
+                    i += step
+                low, high = (i + 1, high) if step < 0 else (low, i)
         if any(low <= i < high or added and i == high for i, added in differ):
             return False
         if low < 0 and (first or begins):

@@ -989,11 +989,15 @@ SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
 #: again at the end, with the readings left; the verification takes it (`verify.put_printed`). Of a claim
 #: said `throughout`, only its own place is shown, and only that is said.
 #: Left out: what brings or drops a word of a title or a digit, the places at the edge of a unit, Mᵉ, and
-#: Eᵉ where it is collated on its own path. This is a way in besides the score and the rounds, which the
-#: decision of 2026-12-13 had closed (see `RECOVER_CHECKED`); `False`: as from then on.
+#: Eᵉ in the Paṭṭhāna and the Cūḷaniddesa. In the Yamaka (`PRINTED_TEXT_APART`), where the PTS cuts words
+#: short, Eᵉ is compared paragraph by paragraph, and only the letters it prints count for the margins.
+#: This is a way in besides the score and the rounds, which the decision of 2026-12-13 had closed (see
+#: `RECOVER_CHECKED`); `False`: as from then on.
 PRINTED_TEXT = True
 PRINTED_TEXT_REASONS = ('puntaje ', 'solo la reconstruye un camino', 'ningún camino la reconstruye',
                         'no hay página, lema o vecinas con que reconstruirla', own_path.UNPROVED)
+PRINTED_TEXT_OF = ('Ce', 'Ee', 'Se', 'Ke')
+PRINTED_TEXT_APART = ('Yam ',)
 PRINTED_TEXT_IN = 'texto impreso|{}|entra'
 PRINTED_TEXT_OUT = 'texto impreso|{}|vuelve a quedar fuera'
 
@@ -1037,7 +1041,6 @@ def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, wo
             got = excluded.get((note['_k'], s))
             if not got or not str(got[0]).startswith(PRINTED_TEXT_REASONS) or sigla(s) not in words \
                     or _kind(note, s) not in ('lectura', 'omisión', 'adición (inserts X)') \
-                    or own_path.covers(uid, 'Ee') and sigla(s) == 'Ee' \
                     or printed_text.of_a_title(note['lema'], _said_there(note, s)[2]):
                 continue
             asked.add((note['_k'], s))
@@ -1993,7 +1996,11 @@ def _weighed(uid: str, review: bool) -> dict:
         sheets = {}
         txt = co.texts(U, co.locate(U, uid), sheets=sheets)
         if PRINTED_TEXT:
-            printed = printed_text.words_printed(txt, sheets, _EDITION)
+            own = own_path.covers(uid, 'Ee')
+            printed = printed_text.words_printed(
+                txt, sheets, {s: _EDITION[s] for s in PRINTED_TEXT_OF if s != 'Ee' or not own})
+            if own and uid.startswith(PRINTED_TEXT_APART):
+                printed['Ee'] = printed_text.paragraphs(uid, record['lema_base'])
         words = {}
 
         def del_testigo(ed):
