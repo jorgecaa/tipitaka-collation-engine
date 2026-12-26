@@ -80,3 +80,14 @@ def test_what_the_base_lends_to_a_cut_word_does_not_count_for_the_margin():
     printed = [*PRINTED[:-1], 'nirujjhati']
     assert _of_the_pts(printed, {})
     assert not _of_the_pts(printed, {9: 1, 10: 1, 11: 1})
+
+
+def test_the_sections_of_the_pts_of_the_patthana_are_over_the_words_of_the_base():
+    """`hetupaccayā …pe…`: what it leaves out is lent by the base, and has no letter of its own."""
+    from foureditions.alignment import patthana_align as pa, patthana_windows as pw
+    base = [x for s in pw.sections('Paṭṭh I.2') for x in pa.prepare(pw.text_of(s, 'vri').split(), 'vri').text]
+    got = pt.sections('Paṭṭh I.2')
+    assert got and all(0 <= a < b <= len(base) for a, b, _, _ in got)
+    assert all(x[1] <= y[0] for x, y in zip(got, got[1:]))
+    assert all(0 <= k < len(said) and n <= len(pt.fold(said[k])) for _, _, said, short in got for k, n in short.items())
+    assert any(0 in short.values() for _, _, _, short in got)

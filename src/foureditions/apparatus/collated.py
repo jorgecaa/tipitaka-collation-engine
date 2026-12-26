@@ -989,15 +989,15 @@ SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
 #: again at the end, with the readings left; the verification takes it (`verify.put_printed`). Of a claim
 #: said `throughout`, only its own place is shown, and only that is said.
 #: Left out: what brings or drops a word of a title or a digit, the places at the edge of a unit, Mᵉ, and
-#: Eᵉ in the Paṭṭhāna and the Cūḷaniddesa. In the Yamaka (`PRINTED_TEXT_APART`), where the PTS cuts words
-#: short, Eᵉ is compared paragraph by paragraph, and only the letters it prints count for the margins.
+#: Eᵉ in the Cūḷaniddesa. In the Yamaka and the Paṭṭhāna (`PRINTED_TEXT_APART`), where the PTS cuts words
+#: short, Eᵉ is compared part by part, and only the letters it prints count for the margins.
 #: This is a way in besides the score and the rounds, which the decision of 2026-12-13 had closed (see
 #: `RECOVER_CHECKED`); `False`: as from then on.
 PRINTED_TEXT = True
 PRINTED_TEXT_REASONS = ('puntaje ', 'solo la reconstruye un camino', 'ningún camino la reconstruye',
                         'no hay página, lema o vecinas con que reconstruirla', own_path.UNPROVED)
 PRINTED_TEXT_OF = ('Ce', 'Ee', 'Se', 'Ke')
-PRINTED_TEXT_APART = ('Yam ',)
+PRINTED_TEXT_APART = ('Yam ', 'Paṭṭh ')
 PRINTED_TEXT_IN = 'texto impreso|{}|entra'
 PRINTED_TEXT_OUT = 'texto impreso|{}|vuelve a quedar fuera'
 
@@ -2000,7 +2000,8 @@ def _weighed(uid: str, review: bool) -> dict:
             printed = printed_text.words_printed(
                 txt, sheets, {s: _EDITION[s] for s in PRINTED_TEXT_OF if s != 'Ee' or not own})
             if own and uid.startswith(PRINTED_TEXT_APART):
-                printed['Ee'] = printed_text.paragraphs(uid, record['lema_base'])
+                printed['Ee'] = printed_text.paragraphs(uid, record['lema_base']) if uid.startswith('Yam ') \
+                    else printed_text.sections(uid)
         words = {}
 
         def del_testigo(ed):
@@ -4156,9 +4157,24 @@ def _around(raw: str, site: int) -> tuple:
     return t >= 0 and raw.rfind('</trailer>', 0, site) < t, raw.rfind('<p ', 0, site)
 
 
+#: **The labels of the Yamaka are headings** (Jorge, 2026-12-26): the VRI closes a group of questions with its
+#: name in brackets, `(Ghānāyatanamūlakaṃ)`, at the end of a paragraph of text. Only this form, one word and
+#: nothing else in the brackets, and it is only in the Yamaka: elsewhere they have a stop, or say more.
+LABELS_ARE_TITLES = True
+_LABEL_IN_BRACKETS = re.compile(r'\([^\W\d_]+mūlakaṃ\s*\)')
+
+
+def _in_label(raw: str, site: int) -> bool:
+    i = raw.rfind('(', max(0, site - 80), site)
+    m = _LABEL_IN_BRACKETS.match(raw, i) if i >= 0 else None
+    return bool(m) and site < m.end()
+
+
 def _in_title(raw: str, site: int) -> bool:
     """Is the VRI `<p>` containing this file position a heading, or is the position inside a
-    `<trailer>` (`TRAILER_IS_TITLE`)?"""
+    `<trailer>` (`TRAILER_IS_TITLE`) or a label in brackets (`LABELS_ARE_TITLES`)?"""
+    if LABELS_ARE_TITLES and _in_label(raw, site):
+        return True
     trailer, i = _around(raw, site)
     if TRAILER_IS_TITLE and trailer:
         return True

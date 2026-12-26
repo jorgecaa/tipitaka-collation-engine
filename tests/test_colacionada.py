@@ -1139,3 +1139,15 @@ def test_the_window_of_a_vagga_of_the_dhammapada_reaches_its_last_verse(unit, la
     units, sheets = co._units(), {}
     co.texts(units, co.locate(units, unit), sheets=sheets)
     assert sheets['pts'][-1][0] == f'Dhp {last}'
+
+
+def test_a_label_in_brackets_of_the_yamaka_is_a_heading():
+    import foureditions.apparatus.collated as c
+    raw = '<p rend="bodytext">tassa ghānāyatanaṃ nuppajjatīti? Āmantā. (Ghānāyatanamūlakaṃ)</p>'
+    label = raw.index('Ghānāyatanamūlakaṃ')
+    assert c._in_title(raw, label) and c._in_title(raw, label + len('Ghānāyatanamūlakaṃ'))
+    assert not c._in_title(raw, raw.index('Āmantā') + len('Āmantā'))
+    assert not c._in_title(raw, raw.index('</p>'))
+    for other in ('(Mūlakaṃ saṃkhittaṃ)', '(Kusalamūlakaṃ.)', 'ekekapadamūlakaṃ cakkaṃ'):
+        raw = f'<p rend="bodytext">Āmantā. {other}</p>'
+        assert not c._in_title(raw, raw.index('ūlakaṃ') + len('ūlakaṃ'))

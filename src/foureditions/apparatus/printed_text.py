@@ -108,6 +108,37 @@ def paragraphs(unit: str, base: list) -> Paragraphs:
     return out
 
 
+def sections(unit: str, edition: str = 'pts') -> Paragraphs:
+    """An edition of the Paṭṭhāna, section by section, by the steps of its own collation (`patthana_align`). A word cut
+    short (`Naā 5`) is given as that of the base it goes with, and so is what the edition leaves out at a `…pe…`, of
+    which it prints no letter; and a word the project takes for the same (`avyākata`) as the base has it."""
+    from foureditions.alignment import patthana_align as pa, patthana_windows as pw
+    out, at, siglum = Paragraphs(), 0, pa._engine().SIGLUM[edition]
+    for s in pw.sections(unit):
+        base = pw.text_of(s, 'vri').split()
+        if 'ausente' in s[edition]:
+            at += len(pa.prepare(base, 'vri').text)
+            continue
+        b, t, path = pa.align(base, list(pa.given(s, edition)[0]), edition)
+        titles = pa.headings(s)
+        words, short = [], {}
+        for op in pa._printed(b, t, path, frozenset(k for k, raw in enumerate(b.raw) if raw in titles)):
+            kind, p, q, u, v = op
+            if kind in (pa.CUT_SHORT, pa.SKIPS):
+                own = list(b.text[p:q])
+                short.update((len(words) + k, 0) for k in range(len(own)))
+                if kind == pa.CUT_SHORT and own:
+                    short[len(words)] = len(fold(''.join(t.text[u:v])))
+            elif kind == pa.SAME and pa._same(b, t, op, siglum):
+                own = list(b.text[p:q])
+            else:
+                own = [w + '0' if k in t.cut else w for k, w in enumerate(t.text[u:v], u)]
+            words += own
+        out.append((at, at + len(b.text), words, short))
+        at += len(b.text)
+    return out
+
+
 def of_a_title(lemma: str, reading: str) -> bool:
     """Whether what changes between lemma and reading has a word of a title, or the reading a digit."""
     return any(c.isdigit() for c in reading) or any(

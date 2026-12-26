@@ -406,16 +406,25 @@ notes, beside 9,970 of Eᵉ.
   The later rules (crossed pairs, visual confusion of Cᵉ, titles) still set it aside, and it is asked
   again at the end with the readings left. Of a claim said `throughout`, only its own place is kept.
 - **Left out of it**: readings that bring or drop a word of a title, or have a digit; places at the edge of a
-  unit; Mᵉ; Eᵉ in the Paṭṭhāna and the Cūḷaniddesa.
+  unit; Mᵉ; Eᵉ in the Cūḷaniddesa.
 - **Eᵉ in the Yamaka** is compared paragraph by paragraph, as it is collated there. A word the PTS cuts short
   (`r.kh.`) agrees with the word of the base that has its letters in that order; for the 15 letters on each side only
   those printed count. A note on a word cut short is never made. Of 6,528 false claims, 5 stood: the edition's own
   reading with another final nasal, or better cut. Of 36 that stood, read one by one, none was false and 3 were
   badly shared out between two notes.
+- **Eᵉ in the Paṭṭhāna** is compared section by section, in the same way: what the PTS cuts short (`Naā 5`) or
+  leaves out at a `…pe…` counts for no letter it does not print. No false reading stood of 2,132 tried; of 1,116 false
+  omissions, 6 stood. Of 40 that stood, read one by one, none was false.
 - **What it shows, and what not.** The note tells the edition's digital text faithfully. A misprint of that text
   stands as well, and the words may be paired badly inside the note. Of 1,843 false notes, 3 stood. Of 40
   readings that stood, read one by one, none was false, 2 were badly paired and 3 looked like misprints of
   Cᵉ (`v` and `c`), which the rule of visual confusion already keeps out.
+- **The labels of the Yamaka are headings** (`LABELS_ARE_TITLES`). The VRI closes a group of questions with its
+  name in brackets, `(Ghānāyatanamūlakaṃ)`. An edition without it has no variant there, as with any other
+  heading. Only one word ending in `mūlakaṃ`, alone in its brackets; that form is found in the Yamaka and in no
+  other book.
+- **Eᵉ of the Dhammapada** is cited by the page of the text collated (edition of 1995), not by the VRI's marks
+  (edition of 1914).
 
 ## 10. Which numbers must be measured again
 
