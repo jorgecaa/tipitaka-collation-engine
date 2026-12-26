@@ -373,9 +373,10 @@ def _span(note: dict) -> tuple:
     return note['posicion'] - max(len((note.get('lema') or '').split()), 1), note['posicion']
 
 
-def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple = None) -> tuple:
+def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple = None, told_sites: list = None) -> tuple:
     """The sites of a unit no note tells, each with its class, and those told of each witness. `notes`: all those
-    of the full XML; `kept`: for the new style, the readings it shows (`kept_readings`)."""
+    of the full XML; `kept`: for the new style, the readings it shows (`kept_readings`). `told_sites` receives
+    `(witness, words of the base, words of the witness)`, how many, of each site told."""
     from foureditions.alignment import collate as co
     from foureditions.apparatus import collated
     acta, base, bmarks, marks_ok, found = data or aligned(uid, folder)
@@ -424,6 +425,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             counts[w]['S'] += 1
             if shown:
                 counts[w]['T'] += 1
+                if told_sites is not None:
+                    told_sites.append((w, i2 - i1, j2 - j1))
                 continue
             lem, rd = ' '.join(base[i1:i2]), ' '.join(ww[j1:j2])
             same = readings.get((i1, i2), {})

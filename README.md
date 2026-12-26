@@ -3,9 +3,13 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 292,591 notes
-with the readings of the other editions (25 December 2026). A shorter version, the
-*new style*, keeps 165,788 notes: the kinds of data a printed critical apparatus shows.
+The result is 61 XML files. They hold the Burmese (VRI) text and 292,384 notes
+with the readings of the other editions (26 December 2026). A shorter version, the
+*new style*, keeps 165,912 notes: the kinds of data a printed critical apparatus shows.
+
+**How complete is it?** Of every 100 readings it should have by its own rules, the new style has **87** and lacks **13**.
+The full notes have **96**, 5 of them marked unreliable, and lack **4**. This counts what is there, not
+whether it is right: see [How much it finds](#how-much-it-finds).
 
 The source texts are included. The notes are made by a program, and they were
 not all checked by hand. Use them as a guide to the editions, not as proof of
@@ -239,19 +243,71 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   errors: 292,591 notes. Compared note by note with the files before, 180 readings changed, most of them of the
   PTS in the Apadāna; they were not checked one by one. The complete test suite was run on that code: 1,339 passed,
   6 were skipped and 1 failed as expected.
+- All 61 files, and the new style, were made again on 26 December 2026, without errors: 292,384 notes. Among
+  what is new since the files before are the extended peyyālas of Cᵉ, its windows aligned book by book, and two repairs of the
+  abbreviation marks. The notes of Cᵉ change in 645 text units; they were not checked one by one. The complete test
+  suite was run on that code: 1,465 passed, 6 were skipped, 1 failed as expected and 2 failed, because they asked for a
+  note of its own where the silence is now told in a longer note; the test was corrected and passes.
 
 ## How much it finds
 
-There are two figures, because the published notes and the new style do not owe the same
+### How complete it is
+
+Think of an ideal version of these files: the same rules, the same editorial choices, and every note that should be there.
+That is 100%. The figures say how much of it is here now.
+
+What the rules leave out on purpose (in the new style: spelling, sandhi, word division, nasals…) is not
+counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
+counted, not a sample, and each reading counts one (26 December 2026).
+
+**The new style** should have 307,313 readings. It has 86.8% of them.
+
+| Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |
+|---|---|---|---|---|
+| **All** | 86.8% | 13.2% | 7.6% | 5.6% |
+| Sᵉ | 89.9% | 10.1% | 6.9% | 3.2% |
+| Kᵉ | 89.4% | 10.6% | 7.7% | 2.9% |
+| Cᵉ | 85.2% | 14.8% | 7.4% | 7.5% |
+| Mᵉ | 84.9% | 15.1% | 2.0% | 13.1% |
+| Eᵉ | 83.5% | 16.5% | 8.7% | 7.8% |
+
+It lacks 10.4% of the places where an edition has other words, 21.5% of those where it lacks words, and
+30.1% of those where it adds words. The least complete books are the Yamaka (it lacks 35.6%), the Dhammapada (29.8%)
+and the Paṭṭhāna (22.3%).
+
+**The full notes** should have 454,119 readings. They have 95.8% of them, because they also show the unreliable ones.
+
+| Edition | They have | Reliable | Marked unreliable | They lack |
+|---|---|---|---|---|
+| **All** | 95.8% | 90.7% | 5.1% | 4.2% |
+| Sᵉ | 97.5% | 93.1% | 4.4% | 2.5% |
+| Kᵉ | 97.8% | 93.0% | 4.8% | 2.2% |
+| Cᵉ | 94.5% | 89.0% | 5.5% | 5.5% |
+| Mᵉ | 91.1% | 89.8% | 1.3% | 8.9% |
+| Eᵉ | 93.6% | 87.6% | 6.0% | 6.4% |
+
+What these figures do not say:
+
+- They do not say that a reading is right, only that there is a note in that place.
+- They do not say that 13% of the text is wrong: they count the places where the editions differ, not all the words.
+- A program decides what should be there. If it sets aside a real difference by mistake, more is missing than it says.
+- The editions are compared in their digital texts, not in the printed books.
+
+The program is `measure_completeness`, and its results are in `research/precision/completeness.json`.
+
+### The technical figures
+
+These two figures are an older way of measuring. They come from a sample of 60 text units per edition, with an interval of error, and places in short
+units weigh more, so they are not the same as those above. There are two, because the published notes and the new style do not owe the same
 things.
 
-Both were measured on 25 December 2026, on the XML published then: the notes and the new style
-of 25 December, with Eᵉ in the Yamaka, the Paṭṭhāna and the Cūḷaniddesa. Since 14 December a
+Both were measured on 26 December 2026, on the XML published then: the notes and the new style
+of 26 December, with Eᵉ in the Yamaka, the Paṭṭhāna and the Cūḷaniddesa. Since 14 December a
 reading counts as reliable only by its own score and the verification rounds: the other ways in
 (support of other editions, second chance, printed page, literal address…) are off
 ([rules.md](docs/rules.md)).
 
-There are two samples. The figures in «Found» are of a new one, drawn from the texts collated now. The sample of
+There are two samples. The figures in «Found» are of the newer one, of 25 December, drawn from the texts collated now. The sample of
 23 December is the one to compare with the figures of the published notes given on 24 December: a
 difference between the two samples is of the texts drawn, not of the program.
 
@@ -259,17 +315,17 @@ Titles, labels and closing formulas do not count, either as found or as missing:
 the notes do not give them as variants. The figures published before 23 December counted them, so they
 cannot be compared with these.
 
-**The new style: 80.1% (74.7–84.7%)**. What it leaves out on purpose (spelling, sandhi, word
+**The new style: 80.6% (75.2–85.1%)**. What it leaves out on purpose (spelling, sandhi, word
 division, nasals, declared abbreviations in the Paṭṭhāna) does not count, either as found or as missing. Readings left out because
 they are unreliable do count as missing.
 
 | Edition | Found | 95% interval | Sample of 23 December |
 |---|---|---|---|
-| All | 80.1% | 74.7–84.7% | 88.0% |
-| Sᵉ | 88.2% | 84.3–91.2% | 88.8% |
+| All | 80.6% | 75.2–85.1% | 88.5% |
+| Sᵉ | 88.3% | 84.3–91.3% | 88.8% |
 | Kᵉ | 86.3% | 81.1–90.7% | 85.2% |
-| Cᵉ | 83.6% | 78.5–88.7% | 82.3% |
-| Eᵉ | 85.1% | 79.1–89.9% | 82.0% |
+| Cᵉ | 83.7% | 78.7–88.7% | 82.6% |
+| Eᵉ | 85.7% | 80.2–90.1% | 82.3% |
 | Mᵉ | 82.2% | 67.8–93.3% | 91.3% |
 
 Of what is missing, 60% is on a place where the collation has a note: a reading that the checks set aside, or
@@ -283,11 +339,18 @@ It was corrected on 25 December, and again later that day: a word missing or add
 out of the count, and now it counts, which lowers the figure by one point (81.1% before). The figures of the
 published notes did not change.
 
+On 26 December the same texts were measured again, on the new files: 87.5% became 87.8% in the published notes, and
+80.1% became 80.6% in the new style. Since that day Cᵉ is measured in the window the collation uses, and not in all the
+text of its pages. In all the 6,001 units collated with Cᵉ, not in a sample, and counting each place once, whatever the
+length of its unit, the published notes of Cᵉ went from 88.8% to 88.9%, and from 84.4% to 86.4% in the 175 units where the
+figure changed. Those four are a little low, because Cᵉ was counted alone, and one spelling rule needs the other
+editions: with them the new files give 89.0%.
+
 **The published notes**, all of them, are the subject of the rest of this section. The two
 figures should not be compared as better or worse.
 
-In a sample of the real texts, the notes record with confidence **about 87% (84–91%)**
-of what a perfect collation under the same rules would record: between 88% and 92%
+In a sample of the real texts, the notes record with confidence **about 88% (84–91%)**
+of what a perfect collation under the same rules would record: between 89% and 92%
 depending on the edition. Readings marked unreliable count as missing, though many are right
 (see below). About 99% of the notes tested were correct.
 
@@ -296,20 +359,20 @@ It was measured in two main ways:
 | Test | Date | Share found | 95% interval |
 |---|---|---|---|
 | Texts with changes added on purpose (20 text units), without Mᵉ | 28 November 2026 | 73.9% | 68.6–76.8% |
-| A sample of the real texts (60 text units per edition), all five editions, without titles | 25 December 2026 | 87.5% | 83.9–90.6% |
+| A sample of the real texts (60 text units per edition), all five editions, without titles | 26 December 2026 | 87.8% | 84.2–90.8% |
 
 The second test, by edition:
 
 | Edition | Found with confidence | 95% interval | Sample of 23 December | The same on 24 December |
 |---|---|---|---|---|
-| All | 87.5% | 83.9–90.6% | 91.7% | 90.7% |
-| Sᵉ | 91.7% | 88.9–93.9% | 92.2% | 90.0% |
+| All | 87.8% | 84.2–90.8% | 91.8% | 90.7% |
+| Sᵉ | 91.8% | 88.9–94.0% | 92.3% | 90.0% |
 | Kᵉ | 90.9% | 87.3–94.1% | 91.5% | 90.4% |
-| Cᵉ | 88.5% | 84.1–92.6% | 86.4% | 85.6% |
-| Eᵉ | 88.6% | 83.9–92.3% | 86.6% | 86.6% |
+| Cᵉ | 88.7% | 84.3–92.7% | 86.7% | 85.6% |
+| Eᵉ | 89.1% | 84.5–92.5% | 87.0% | 86.6% |
 | Mᵉ | 88.8% | 74.4–93.5% | 94.0% | 92.1% |
 
-- The 87% is the second test, rounded. The first test was not repeated after
+- The 88% is the second test, rounded. The first test was not repeated after
   28 November; the earlier summary, 76% (±5 points, not a calculated interval), combined
   both tests of that date. The 99% comes from the first test.
 - Eᵉ in the three works collated on their own path, measured in all their units, not in a sample: Yamaka
@@ -327,7 +390,7 @@ The second test, by edition:
 - **Unreliable readings.** A place whose only reading is marked unreliable
   (`unreliable="true"`, listed bare after «‖»; 134,110 readings on 12 December, 23% of the XML's;
   111,241 on 13 December, 20%; 147,192 on 14 December, 26%;
-  117,098 on 23 December, 22%; 117,888 on 24 December, 22%; 124,422 with the three works, 22%; 123,455 on 25 December, 22%) counts as missing. On 11 December, 40 such places per edition were
+  117,098 on 23 December, 22%; 117,888 on 24 December, 22%; 124,422 with the three works, 22%; 123,455 on 25 December, 22%; 123,019 on 26 December, 22%) counts as missing. On 11 December, 40 such places per edition were
   judged by an AI model, comparing the reading with what the edition prints there in an
   automatic alignment of its text, not with its pages. Right (half for partly right):
   Sᵉ 94%, Kᵉ 89%, Cᵉ 78%, Eᵉ 65%. Counting those, the share found was then about 88–96%
