@@ -1,0 +1,181 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
+"""printed_text — a reading set aside stands if, with the reliable ones beside it, it gives what the edition prints.
+
+The base is rewritten around the note with what the witness's notes say, and the result is compared, letter by letter,
+with the witness's own text at that place. The reading stands when nothing differs on the note and `MARGIN` letters on
+each side (`collated.PRINTED_TEXT`).
+
+What it shows is that the note tells the edition's digital text faithfully. A misprint of that text stands too, and the
+rule says nothing of how well the words are paired inside the note.
+
+Measured on the 23,317 places the new style owed and hid on 2026-12-26: 9,475 stand, of them 9,141 set aside for the
+reasons the rule reaches. Of 1,843 false notes made with the readings of other places, 3 stand (0.2 %). Of 40 readings
+drawn among those that stand and read one by one, none was false (up to 9 % could be, with 40).
+"""
+from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.printed_text')
+
+import re
+
+from foureditions.alignment import sequences
+
+#: letters on each side of the note that must agree as well
+MARGIN = 15
+#: words of the base rewritten on each side of the note, to find its place in the witness
+AROUND = 30
+#: words of the witness read beyond the place that answers to those
+BEYOND = 40
+
+#: words of titles, labels, closings and countings: a reading that brings one, or takes one from the lemma, is left to
+#: the rules on titles. Wide on purpose: it also keeps out readings with nothing wrong.
+HEADING = re.compile(
+    r'niṭṭhit|samatt[aoāṃ]|vagg[oaā]|nipāt|jātaka|sutta[ṃm]|uddān|nidāna|apadāna|mūlak|sikkhāpada|vār[oa]ṃ?$'
+    r'|paṇṇāsak|dasama|navama|aṭṭhama|sattama|chaṭṭh|pañcama')
+_NOT_A_LETTER = re.compile(r'[^a-zāīūṃṅñṇṭḍḷ0-9]')
+_NASAL = re.compile(r'ṅ(?=[kg])|ñ(?=[cj])|ṇ(?=[ṭḍ])|n(?=[td])|m(?=[pb])')
+
+
+def fold(text: str) -> str:
+    """The letters of a text without its word divisions, the nasal before a consonant written in one way."""
+    return _NASAL.sub('ṃ', _NOT_A_LETTER.sub('', text.lower().replace('ṁ', 'ṃ')))
+
+
+def _alike(word: str) -> str:
+    """A word as it is compared to find where the witness goes with the base."""
+    word = word.lower().replace('ṁ', 'ṃ').replace('-', '').replace("'", '').replace('’', '').replace('ññ', 'ṃy')
+    return re.sub(r'[mnṅ]$', 'ṃ', re.sub(r'ṃ([nm])', r'\1\1', word))
+
+
+def window(text: str, sheets: dict, edition: str) -> tuple:
+    """`(words, first, last)`: the words of a text of `collate.texts`, and which of them the collation compares: those
+    between the borders of the unit's window (`collate._window_exception`), where it has one."""
+    from foureditions.alignment import collate as co
+    words = [w for token in str(text).split() for w in co._for_collation(token).split()]
+    said = co._for_collation_words(co._with_origins(text, co._address_sheets(sheets, edition)))
+    cut = co._window_exception(said, sheets, edition, {})
+    if cut is None:
+        return words, 0, len(words)
+    said, cut = said.split(), cut.split()
+    first = next((i for i, w in enumerate(said) if cut and w is cut[0]), None)
+    last = first + len(cut) if cut else 0
+    if first is None or [str(w) for w in said] != words or [str(w) for w in cut] != words[first:last]:
+        raise ValueError(f'{(sheets or {}).get(co.UNIT_ID)}: the window of {edition} is not a run of its words')
+    return words, first, last
+
+
+def words_printed(texts: dict, sheets: dict, editions: dict) -> dict:
+    """`{siglum: the words of its text the collation compares}`; `editions`: `{siglum: its key in the texts}`. An edition
+    whose window cannot be placed is left out, and none of its readings stands."""
+    from foureditions.alignment import collate as co
+    out = {}
+    for siglum, key in editions.items():
+        text = texts.get(key)
+        if not isinstance(text, str) or not text:
+            continue
+        if key == 'bjt':
+            try:
+                words, first, last = window(text, sheets, key)
+            except ValueError:
+                continue
+            out[siglum] = words[first:last]
+        else:
+            out[siglum] = [w for token in str(text).split() for w in co._for_collation(token).split()]
+    return out
+
+
+def of_a_title(lemma: str, reading: str) -> bool:
+    """Whether what changes between lemma and reading has a word of a title, or the reading a digit."""
+    return any(c.isdigit() for c in reading) or any(
+        HEADING.search(w) for w in set(lemma.split()) ^ set(reading.split()))
+
+
+def _differences(said: str, printed: str) -> tuple:
+    """`(where in `said` it differs from `printed`, where in `printed` it begins, where it ends)`: all of `said` against
+    the stretch of `printed` most like it. An insertion counts where it falls between two letters."""
+    import numpy as np
+    n, m = len(said), len(printed)
+    letters, at = np.array([ord(c) for c in printed]), np.arange(m + 1)
+    table = np.zeros((n + 1, m + 1), np.int32)
+    for i in range(1, n + 1):
+        row = table[i - 1] + 1
+        row[1:] = np.minimum(row[1:], table[i - 1, :-1] + (letters != ord(said[i - 1])))
+        table[i] = np.minimum.accumulate(row - at) + at
+    i, j = n, int(table[n].argmin())
+    end, out = j, []
+    while i > 0:
+        same = j > 0 and printed[j - 1] == said[i - 1]
+        if j > 0 and table[i, j] == table[i - 1, j - 1] + (not same):
+            if not same:
+                out.append((i - 1, False))
+            i, j = i - 1, j - 1
+        elif table[i, j] == table[i - 1, j] + 1:
+            out.append((i - 1, False))
+            i -= 1
+        else:
+            out.append((i, True))
+            j -= 1
+    return out, j, end
+
+
+class Printed:
+    """The text of a unit's witnesses against its base, to ask whether a reading stands."""
+
+    def __init__(self, base: list, words: dict):
+        self.base, self.words = base, words
+        self._alike, self._runs = None, {}
+
+    def _place(self, siglum: str, lo: int, hi: int) -> tuple:
+        """The words of the witness that answer to the base words `[lo, hi)`."""
+        runs = self._runs.get(siglum)
+        if runs is None:
+            if self._alike is None:
+                self._alike = [_alike(w) for w in self.base]
+            runs = self._runs[siglum] = [
+                r for r in sequences.blocks(self._alike, [_alike(w) for w in self.words[siglum]]) if r[2]]
+        first, last = 0, len(self.words[siglum])
+        for a, b, size in runs:
+            if a <= lo:
+                first = b + min(lo - a, size)
+            if a + size >= hi:
+                last = b + max(hi - a, 0)
+                break
+        return first, max(first, last)
+
+    def stands(self, siglum: str, start: int, end: int, reading: str, others: list) -> bool:
+        """Whether `reading` (empty: omitted) at the base words `[start, end)` gives, with the `others` of the witness,
+        `(start, end, reading)`, what it prints. Not decided, and so no, where the unit's edge leaves less than
+        `MARGIN` letters beside the note, unless the witness's text ends there as well."""
+        words = self.words.get(siglum)
+        if not words or start < 0 or end > len(self.base):
+            return False
+        lo, hi = max(0, start - AROUND), min(len(self.base), end + AROUND)
+        changes = [(start, end, reading)]
+        for a, b, said in sorted(others):
+            if a >= lo and b <= hi and not any(a < d and c < b for c, d, _ in changes):
+                changes.append((a, b, said))
+        before, after, at = [], [], lo
+        side = before
+        for a, b, said in sorted(changes, key=lambda x: x[:2]):
+            side += self.base[at:a]
+            if (a, b) == (start, end):
+                side = after
+            else:
+                side.append(said)
+            at = b
+        side += self.base[at:hi]
+        left, upto = fold(''.join(before)), fold(''.join(before) + reading)
+        whole = fold(''.join(before) + reading + ''.join(after))
+        first, last = self._place(siglum, lo, hi)
+        first, last = max(0, first - BEYOND), last + BEYOND
+        printed = fold(''.join(words[first:last]))
+        low, high = len(left) - MARGIN, len(upto) + MARGIN
+        if not whole or whole[max(0, low):high] not in printed:
+            return False                        # quick: what must agree is not there at all
+        differ, begins, ends = _differences(whole, printed)
+        if any(low <= i < high or added and i == high for i, added in differ):
+            return False
+        if low < 0 and (first or begins):
+            return False
+        return high <= len(whole) or last >= len(words) and ends == len(printed)

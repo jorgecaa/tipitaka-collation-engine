@@ -505,7 +505,7 @@ def claims() -> list:
             guardadas = _FILE_CLAIMS[file] = (
                 fingerprint, _enrich(xml_notes.population_of(name, raw_)))
         population += [Claim(p) for p in guardadas[1]]
-    return put_passages(population)
+    return put_printed(put_passages(population))
 
 
 #: claims for each file, with the fingerprint of its bytes (`claims`)
@@ -1452,6 +1452,31 @@ def put_passages(population: list) -> list:
     return population
 
 
+@functools.lru_cache(maxsize=1)
+def _printed(stamp) -> dict:
+    """`{'unit|note': the editions whose claim gives what they print}`, from the sidecar (`impreso`)."""
+    try:
+        notes = _notes()
+    except SystemExit:
+        return {}
+    return {k: v['impreso'] for k, v in notes.items() if v.get('impreso')}
+
+
+def put_printed(population: list) -> list:
+    """Mark (`impreso`) the claims `collated.PRINTED_TEXT` let in: they were compared with the edition's text
+    at their place, and pass whatever their routes say (`_of_the_routes`). A field of the claim, so that its
+    verdict is not taken from a round where it had not the mark."""
+    stamp = _notes_stamp()
+    known = _printed(stamp) if stamp is not None else {}
+    for p in population if known else ():
+        key = f"{p['unidad']}|{p['nota']}"
+        if p.get('dentro') is not None:
+            key += f"|°{p['dentro']}|{p['edicion']}"
+        if not p['aparato'] and p['clase'] in TEXT_CLASSES and p['edicion'] in known.get(key, ()):
+            p['impreso'] = True
+    return population
+
+
 def put_reviewer(population: list, notas: dict = None) -> None:
     """For each claim, the result from `revision.py`: `confirmada`,
     `desmentida`, `no concluyente` or `''` (not examined)."""
@@ -1607,6 +1632,8 @@ def _of_the_routes(p: dict, r, con_revisor: bool = False) -> tuple:
     """Verdict on a textual claim given its three routes (and the printed page, `by_page`)."""
     if one_by_one(p):       # read on the page itself: two routes at least, as any that passes
         return True, '', max(2, sum((r or {}).values()))
+    if p.get('impreso'):    # by the edition's own text; the routes counted are those it has
+        return True, '', sum((r or {}).values())
     det = deterministic(p)
     if r is None:
         if det:
@@ -1779,6 +1806,8 @@ def own_verdict(p: dict) -> tuple | None:
     except OSError:
         return False, own_path.UNPROVED, 0
     q = (_scores(stamp).get(f"{p['unidad']}|{p['nota']}") or {}).get(p['edicion'])
+    if p.get('impreso') and (q is None or q < THRESHOLD):
+        return True, '', 0
     return (True, '', 2) if q is not None and q >= THRESHOLD else (False, own_path.UNPROVED, 0)
 
 
@@ -2050,7 +2079,7 @@ def memoized_verdicts(population: list, con_revisor: bool = False) -> list:
                            hashlib.sha1(repr([(population[n]['unidad'], population[n]['nota'],
                                                population[n]['edicion'], population[n]['aparato'],
                                                population[n]['clausula'], population[n].get('lectura'),
-                                               population[n].get('tras'),
+                                               population[n].get('tras'), population[n].get('impreso'),
                                                population[n].get('revisor') if con_revisor else None) for n in ns]
                                              ).encode()).hexdigest())
     # distribute remaining work across cores, one file per task, largest

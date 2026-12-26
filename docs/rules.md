@@ -397,6 +397,21 @@ notes, beside 9,970 of Eᵉ.
   supported by that check, are still published as `absent`.
 - **Additions not confirmed** by the check no longer use the score of the confirmed ones.
 
+**Since 26 December 2026** (from the next regeneration on):
+
+- **A reading that gives what the edition prints** (`PRINTED_TEXT`, `apparatus/printed_text.py`). A reading,
+  omission or addition of Sᵉ, Kᵉ, Cᵉ or Eᵉ set aside only by its score or its routes is reliable when the base,
+  with it and with the readings of that edition that are reliable without this rule, gives the edition's text
+  letter by letter, on the note and 15 letters on each side. This is one exception to «No shortcuts».
+  The later rules (crossed pairs, visual confusion of Cᵉ, titles) still set it aside, and it is asked
+  again at the end with the readings left. Of a claim said `throughout`, only its own place is kept.
+- **Left out of it**: readings that bring or drop a word of a title, or have a digit; places at the edge of a
+  unit; Mᵉ; Eᵉ where it is collated on its own path (Paṭṭhāna, Yamaka, Cūḷaniddesa).
+- **What it shows, and what not.** The note tells the edition's digital text faithfully. A misprint of that text
+  stands as well, and the words may be paired badly inside the note. Of 1,843 false notes, 3 stood. Of 40
+  readings that stood, read one by one, none was false, 2 were badly paired and 3 looked like misprints of
+  Cᵉ (`v` and `c`), which the rule of visual confusion already keeps out.
+
 ## 10. Which numbers must be measured again
 
 | Value | For another corpus |

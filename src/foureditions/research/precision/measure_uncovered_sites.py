@@ -297,17 +297,9 @@ def in_window(text: str, sheets: dict, e: str = 'bjt') -> tuple:
     (`collate._window_exception`), where it has one. `collate.texts` gives the pages where the unit is, with its
     neighbours, and in Cᵉ the first text of them may be of another sutta that says nearly the same (SN 47.16:
     Bāhiya's, for Uttiya's)."""
-    from foureditions.alignment import collate as co
-    words, marks = marks_map(text)
-    said = co._for_collation_words(co._with_origins(text, co._address_sheets(sheets, e)))
-    cut = co._window_exception(said, sheets, e, {})
-    if cut is None:
-        return words, marks
-    said, cut = said.split(), cut.split()
-    first = next((i for i, w in enumerate(said) if cut and w is cut[0]), None)
-    last = first + len(cut) if cut else 0
-    if first is None or [str(w) for w in said] != words or [str(w) for w in cut] != words[first:last]:
-        raise ValueError(f'{sheets.get(co.UNIT_ID)}: the window of {e} is not a run of its words')
+    from foureditions.apparatus import printed_text
+    marks = marks_map(text)[1]
+    words, first, last = printed_text.window(text, sheets, e)
     return words[first:last], {m - first for m in marks if first <= m <= last}
 
 

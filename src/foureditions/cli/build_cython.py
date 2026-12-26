@@ -69,7 +69,7 @@ _PURE = {
         'tex', 'facsimile',),
     'apparatus': (
         'collated', 'xml_notes', 'revision', 'unknown', 'xml_notes_new_style', 'compounds',
-        'dop_marks', 'frequency', 'publication', 'sigla',),
+        'dop_marks', 'frequency', 'printed_text', 'publication', 'sigla',),
     'verification': (
         'verify', 'ground_truth', 'patthana_verify', 'concord', 'corruption', 'ee_validators',
         'in_full', 'repetition', 'silence', 'visual_criterion',),

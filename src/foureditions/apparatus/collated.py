@@ -59,13 +59,16 @@ from foureditions.config.runtime import workspace_root, project_path, output_pat
 from foureditions.config.runtime import keep_to_cores, workers as workers_of_the_run
 from foureditions.config import ram
 
+import bisect
 import collections
 import functools
 import hashlib
+import itertools
 import json
 import os
 import pickle
 import re
+from . import printed_text
 from .publication import _publish, _publish_copy
 import shutil
 import sys
@@ -853,6 +856,7 @@ THRESHOLD = 0.93
 #: `RECOVER_CHECKED`, `TWIN_READINGS` (attestation), `NIDANA_FORMS`, `PRINTED_PAGE`,
 #: `SECOND_CHANCE`; in `verify`: `DETERMINISTIC`, `PRINTED_PAGE`, `NIDANA_ROUTE`. What they let
 #: in is published as `unreliable`. The score itself (`puntaje`) is unchanged.
+#: One way in was opened after that, on 2026-12-26: `PRINTED_TEXT`.
 RECOVER_CHECKED = False
 RECOVERED = ('palabra por palabra',
                'nota doble (una palabra varía y otra se añade)')
@@ -974,6 +978,93 @@ SECOND_CHANCE = False
 SECOND_CHANCE_RATE = 0.25
 SECOND_CHANCE_IN = 'segunda oportunidad|{}|entra'
 SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
+
+
+#: **A reading set aside stands if it gives what the edition prints** (Jorge, 2026-12-26: «escribe esa
+#: regla en el código del cotejo»; `printed_text`). A reading, omission or addition of Sᵉ, Kᵉ, Cᵉ or Eᵉ
+#: that only its score or its routes set aside (`PRINTED_TEXT_REASONS`) is reliable when the base, with it
+#: and with the readings of that witness that are reliable without this rule, gives letter by letter the
+#: witness's text at the place. It is asked once the score and the routes have spoken, so that every
+#: later rule (crossed pairs, visual confusion of Cᵉ, spelling, titles…) weighs it as any other, and
+#: again at the end, with the readings left; the verification takes it (`verify.put_printed`). Of a claim
+#: said `throughout`, only its own place is shown, and only that is said.
+#: Left out: what brings or drops a word of a title or a digit, the places at the edge of a unit, Mᵉ, and
+#: Eᵉ where it is collated on its own path. This is a way in besides the score and the rounds, which the
+#: decision of 2026-12-13 had closed (see `RECOVER_CHECKED`); `False`: as from then on.
+PRINTED_TEXT = True
+PRINTED_TEXT_REASONS = ('puntaje ', 'solo la reconstruye un camino', 'ningún camino la reconstruye',
+                        'no hay página, lema o vecinas con que reconstruirla', own_path.UNPROVED)
+PRINTED_TEXT_IN = 'texto impreso|{}|entra'
+PRINTED_TEXT_OUT = 'texto impreso|{}|vuelve a quedar fuera'
+
+
+def _said_there(note: dict, s: str) -> tuple:
+    """`(first base word, the one after the last, what the witness has there)`; '' where it has nothing."""
+    said = note['testigos'][s]
+    return (note['posicion'] - max(len(note['lema'].split()), 1), note['posicion'],
+            '' if said.get('silencio') else said.get('lectura') or '')
+
+
+def _stand_by_the_text(notes: list, asked, excluded: dict, held, printed) -> set:
+    """Which of the claims `asked`, `(note key, witness)`, stand (`PRINTED_TEXT`). `held`: claims that are
+    not to be leant on, besides the `excluded`."""
+    by_witness = {}
+    for k, s in asked:
+        by_witness.setdefault(s, set()).add(k)
+    out = set()
+    for s, keys in by_witness.items():
+        others = sorted(_said_there(n, s) for n in notes if s in n['testigos']
+                        and (n['_k'], s) not in excluded and (n['_k'], s) not in held)
+        starts = [a for a, _, _ in others]
+        ends = list(itertools.accumulate((b for _, b, _ in others), max))    # an inner note ends before its outer one
+        for note in notes:
+            if note['_k'] not in keys or s not in note['testigos']:
+                continue
+            a, b, reading = _said_there(note, s)
+            near = others[bisect.bisect_left(ends, a - printed_text.AROUND):
+                          bisect.bisect_right(starts, b + printed_text.AROUND)]
+            if printed.stands(sigla(s), a, b, reading, near):
+                out.add((note['_k'], s))
+    return out
+
+
+def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, words: dict) -> tuple:
+    """Take out of `excluded` the claims that stand. `({claim: why it was set aside}, the texts)`."""
+    printed = printed_text.Printed(record['lema_base'], words)
+    asked = set()
+    for note in record['notas']:
+        for s in note['testigos']:
+            got = excluded.get((note['_k'], s))
+            if not got or not str(got[0]).startswith(PRINTED_TEXT_REASONS) or sigla(s) not in words \
+                    or _kind(note, s) not in ('lectura', 'omisión', 'adición (inserts X)') \
+                    or own_path.covers(uid, 'Ee') and sigla(s) == 'Ee' \
+                    or printed_text.of_a_title(note['lema'], _said_there(note, s)[2]):
+                continue
+            asked.add((note['_k'], s))
+    stand = _stand_by_the_text(record['notas'], asked, excluded, (), printed)
+    by_key = {note['_k']: note for note in record['notas']}
+    was = {}
+    for claim in stand:
+        was[claim] = excluded.pop(claim)
+        k = PRINTED_TEXT_IN.format(_kind(by_key[claim[0]], claim[1]))
+        counts[k] = counts.get(k, 0) + 1
+    return was, printed
+
+
+def _still_stand(record: dict, was: dict, excluded: dict, counts: dict, printed) -> None:
+    """Ask again of the claims let in, once every rule has spoken: one that leant on a reading set aside
+    since goes back. Those that stay are named in their note (`impreso`)."""
+    asked = {c for c in was if c not in excluded}
+    stand = _stand_by_the_text(record['notas'], asked, excluded, was, printed)
+    for note in record['notas']:
+        for s in list(note['testigos']):
+            claim = (note['_k'], s)
+            if claim in stand:
+                note.setdefault('impreso', []).append(sigla(s))
+            elif claim in asked:
+                excluded[claim] = was[claim]
+                k = PRINTED_TEXT_OUT.format(_kind(note, s))
+                counts[k] = counts.get(k, 0) + 1
 
 
 def _edits(a: str, b: str) -> int:
@@ -1894,11 +1985,15 @@ def _weighed(uid: str, review: bool) -> dict:
     excluded, counts, disputed, rows, witness_claim = {}, {}, {}, None, {}
     sources = None          # what the reviewer read (`_recording_reviewer_reads`)
     again = False           # do the rows, once saved, say all this again?
+    printed = {}            # each witness's words (`PRINTED_TEXT`)
     if review:
         from foureditions.apparatus import revision as revision
         por_clave = {n['_k']: n for n in record['notas']}
         U = co._units()
-        txt = co.texts(U, co.locate(U, uid))
+        sheets = {}
+        txt = co.texts(U, co.locate(U, uid), sheets=sheets)
+        if PRINTED_TEXT:
+            printed = printed_text.words_printed(txt, sheets, _EDITION)
         words = {}
 
         def del_testigo(ed):
@@ -2269,7 +2364,7 @@ def _weighed(uid: str, review: bool) -> dict:
         _set_aside_false_absences(record, txt, excluded, disputed, counts)
     return {'record': record, 'variants': variants, 'excluded': excluded, 'counts': counts,
             'disputed': disputed, 'rows': rows, 'sources': sources, 'witness_claim': witness_claim,
-            'sin_clave': sin_clave, 'again': again}
+            'sin_clave': sin_clave, 'again': again, 'printed': printed}
 
 
 def _verdicts_of_rows(expected: list, saved: list, matched: list) -> list:
@@ -2327,6 +2422,14 @@ def _composed(uid: str, review: bool, state: dict) -> dict:
                     disputed.pop((key, s), None)
                     k = f"verdad|{_kind(note, s)}|fuera"
                     counts[k] = counts.get(k, 0) + 1
+
+    # What the score and the routes set aside, and gives what the witness prints (`PRINTED_TEXT`)
+    let_in, printed = {}, None
+    if PRINTED_TEXT and state['printed']:
+        let_in, printed = _let_in_by_the_text(uid, record, excluded, counts, state['printed'])
+        for key, s in let_in:
+            if s in (variants[key][0].always or ()):
+                sin_siempre.add((key, s))
 
     # **Crossed pairs** (Jorge, 2026-10-11): exclude both notes.
     if CROSSED_PAIRS:
@@ -2659,7 +2762,7 @@ def _composed(uid: str, review: bool, state: dict) -> dict:
         for k_, x in list(excluded.items()):
             why_ = x[0] if isinstance(x, tuple) and x and isinstance(x[0], str) else ''
             q_ = x[2] if isinstance(x, tuple) and len(x) > 2 else None
-            if why_.startswith(CRITERION_REASONS) and (q_ is None or q_ >= THRESHOLD):
+            if why_.startswith(CRITERION_REASONS) and (q_ is None or q_ >= THRESHOLD or k_ in let_in):
                 del excluded[k_]
                 (grafia.get(k_[0]) or {}).pop(k_[1], None)
                 counts['apartadas por criterio que vuelven a ser lecturas|afirmaciones'] = \
@@ -2674,6 +2777,8 @@ def _composed(uid: str, review: bool, state: dict) -> dict:
         _split_variant(record, variants, excluded, disputed, counts)
     _join_repeated(record, variants, excluded, grafia, sin_siempre, counts,
                    (disputed, witness_claim if review else {}))
+    if let_in:
+        _still_stand(record, let_in, excluded, counts, printed)
     elide = tex.elide
     tex.elide = tex.elide_xml  # module: survives multiprocessing without recursion
     # **Plain `throughout`** (Jorge, 2026-10-15): no `similarly …, except as
@@ -4202,6 +4307,12 @@ def concord_refs(nota: dict, pags: dict, nikaya: str = '') -> dict:
     return out
 
 
+def stood_by_the_text(note: dict) -> dict:
+    """For the data sidecar, the editions whose claim is in the note by `PRINTED_TEXT`."""
+    said = [e for e in note.get('impreso') or () if any(sigla(s) == e for s in note.get('testigos') or {})]
+    return {'impreso': said} if said else {}
+
+
 def readings_of(nota: dict) -> dict:
     """COMPLETE readings for every witness in the note, for the data sidecar
     (`informes/notas-del-xml.json`): consumed by `verifica`/`notas_xml`, not XML."""
@@ -5698,7 +5809,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                               'fin': end, 'dentro': unchosen, 'uid': u['id'],
                               'nota': (placed, note, plain(rest), pags, parte_de_que)})
                 report.setdefault('revisor', {})[f"{u['id']}|{placed}"] = {
-                    'k': note['_k'], 'pe': False, **wide_lemma(note),
+                    'k': note['_k'], 'pe': False, **wide_lemma(note), **stood_by_the_text(note),
                     'lecturas': readings_of(note),
                     'concuerda': concord_refs(note, pags, nikaya),
                     'callan': dict(note.get('callan') or {}),
@@ -5728,7 +5839,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                 report['notas de dentro que van solas (la de fuera no entró)'] = \
                     report.get('notas de dentro que van solas (la de fuera no entró)', 0) + 1
                 report.setdefault('revisor', {})[f"{u['id']}|{placed}"] = {
-                    'k': s_['nota']['_k'], 'pe': False, **wide_lemma(s_['nota']),
+                    'k': s_['nota']['_k'], 'pe': False, **wide_lemma(s_['nota']), **stood_by_the_text(s_['nota']),
                     'lecturas': readings_of(s_['nota']),
                     'concuerda': concord_refs(s_['nota'], pags, nikaya),
                     'callan': dict(s_['nota'].get('callan') or {}),
@@ -5772,7 +5883,7 @@ def make_file(file: str, only: tuple = None, facts: dict = None) -> dict:
                 for s in wit:
                     report.setdefault('revisor', {})[
                         f"{x['uid']}|{n_}|°{len(juntas)}|{s}"] = {
-                        'k': s_['nota']['_k'], 'pe': False,
+                        'k': s_['nota']['_k'], 'pe': False, **stood_by_the_text(s_['nota']),
                         'revisor': s_['nota'].get('revisor') or {}}
                 sub_marcados.append({'ini': a, 'fin': b, 'n': n_, 'wit': ' '.join(wit)})
                 juntas.append(s_)
