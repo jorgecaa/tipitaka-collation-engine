@@ -1122,3 +1122,20 @@ def test_the_pe_half_of_a_note_keeps_the_mark_of_a_passage():
         assert 'full="partial" full-words="13" full-from="an-4-5:492" full-to="an-4-5:492"' in rdg
     note['testigos']['Ce'] = {'lectura': 'imehi ca'}
     assert 'full' not in col.entry_note(3, note, 'Eᵉ inserts …pe…', {}, mark=True, tras='bhāsati')
+
+
+def test_the_dhammapada_cites_the_page_of_the_text_collated():
+    """The VRI marks the edition of 1914 (p. 58) and the text is that of 1995 (p. 114)."""
+    import foureditions.apparatus.collated as c
+    note = {'testigos': {'Ee': {'lectura': 'nādiyate'}}, 'paginas': {'Ee': 'Dhp 114'}}
+    pages = {'V': '0.0064', 'P': '0.0058'}
+    assert ' Ee="0.114"' in c.referencia(note, pages, nikaya='Dhp')
+    assert ' Ee="0.58"' in c.referencia(note, pages, nikaya='Ud')
+
+
+@pytest.mark.parametrize('unit, last', [('Dhp 235-255', 72), ('Dhp 334-359', 101), ('Dhp 383-423', 118)])
+def test_the_window_of_a_vagga_of_the_dhammapada_reaches_its_last_verse(unit, last):
+    from foureditions.alignment import collate as co
+    units, sheets = co._units(), {}
+    co.texts(units, co.locate(units, unit), sheets=sheets)
+    assert sheets['pts'][-1][0] == f'Dhp {last}'

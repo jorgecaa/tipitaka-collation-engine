@@ -4979,7 +4979,9 @@ def facsimile_attribute(nikaya: str, ee: str = '', ce: str = '') -> dict:
 #: **Jātaka likewise** (2026-10-29): VRI has no P marks in 547 jātakas (measured across
 #: 6,369 verses matched with PTS). Read PTS by verse, each with GRETIL volume and
 #: page (`emparejar_ja.piezas_pts`, citation `Ja IV 123`).
-EE_FROM_COLLATION = ('Cp', 'Ja', 'Bv', 'Yam')   # Yamaka (2026-11-01): VRI has no P marks
+#: **Dhammapada likewise** (2026-12-26): the VRI marks the edition of 1914, and the text collated and the scan
+#: are of that of 1995. The verification opened another page and found 218 of the 248 readings of Eᵉ nowhere.
+EE_FROM_COLLATION = ('Cp', 'Ja', 'Bv', 'Yam', 'Dhp')   # Yamaka (2026-11-01): VRI has no P marks
 _EE_ROMAN_NUMERAL = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6}
 
 

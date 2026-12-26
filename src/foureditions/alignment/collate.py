@@ -1393,6 +1393,18 @@ def _own_mark(u: dict) -> Optional[int]:
     return _p_mark(pair) if pair else None
 
 
+def _dhp_end(units: list, i: int) -> int:
+    """The page of the PTS where a vagga of the Dhammapada ends, at least: the one before the next begins, or, in the
+    last, that of its last verse. Its pages have few verses over a long apparatus, and the measure of words by page
+    (`limit`) left out verses 413-423, the last of 334-359 and half of 255 (2026-12-26)."""
+    from foureditions.sources import gretil as _gretil
+    following = _pts_page(units[i + 1]) if i + 1 < len(units) and units[i + 1].get('book') == 'Dhp' else None
+    if following:
+        return following[1] - 1
+    last = re.search(r'-(\d+)$', units[i].get('id', ''))
+    return _gretil.verse_pages('Dhp').get(last.group(1), 0) if last else 0
+
+
 def _pts_start(u: dict, vri_span: list, pg: Optional[tuple], report: dict) -> tuple:
     """`((book, page), shifted)`: where the unit's PTS window starts, from the table's page `pg`
     and the VRI's mark; `shifted`, the pages moved when more than 20 (see `texts`)."""
@@ -1693,6 +1705,8 @@ def texts(units: list, i: int, report: dict = None,
         # 20–25 pages): keep the table's window length, one page more, from the new start.
         # Without it SN 35.79 read 30 pages for a sutta of one (2026-12-07)
         end = max(pg[1], end - shifted + 1)
+    if pg and end is not None and u.get('book') == 'Dhp':
+        end = max(end, _dhp_end(units, i))
     feer_printed = None
     nidana_info = None
     if pg and end is not None:
