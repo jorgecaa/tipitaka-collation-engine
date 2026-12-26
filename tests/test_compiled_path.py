@@ -1,6 +1,9 @@
 """All that the collation runs is compiled by Cython, and the kernels say what the patterns say."""
 import ast
+import os
 import random
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -8,10 +11,9 @@ import pytest
 from foureditions.cli import build_cython
 
 SRC = Path(build_cython.__file__).resolve().parents[2]
-#: what the regeneration can reach and does not collate: what loads and compiles the rest, folders,
-#: the reviewer's tools and the web
-LEFT_OUT = {'foureditions.accelerators.pure', 'foureditions.cli.build_cython', 'foureditions.config.runtime',
-            'foureditions.config.paths', 'foureditions.rendering.ocr_pts'}
+#: what the regeneration can reach and does not collate: what loads and compiles the rest, the
+#: reviewer's tools and the web
+LEFT_OUT = {'foureditions.accelerators.pure', 'foureditions.cli.build_cython', 'foureditions.rendering.ocr_pts'}
 
 
 def _file(name: str) -> Path:
@@ -35,6 +37,19 @@ def test_every_module_the_regeneration_reaches_is_compiled():
             seen.add(name)
             left.append(name)
     assert not sorted(x for x in seen - compiled - LEFT_OUT if x.split('.')[1] not in ('review', 'web', '_vendor'))
+
+
+def test_the_source_of_a_compiled_module_does_not_run():
+    """The compiled copy is loaded in its place, and from outside it is the `.py`."""
+    if build_cython.not_compiled():
+        pytest.skip('run `make cython` to compile Cython accelerators')
+    code = ("import importlib, types; from foureditions.cli import build_cython as b\n"
+            "from foureditions.accelerators.pure import BY_ITSELF\n"
+            "m = {n: importlib.import_module(n) for n, _ in b.PURE if n not in BY_ITSELF}\n"
+            "for n, x in m.items():\n"
+            "    assert x.__file__ == x.__spec__.origin and x.__file__.endswith('.py'), n\n"
+            "    assert not [f for f in vars(x).values() if type(f) is types.FunctionType and f.__module__ == n], n\n")
+    subprocess.run([sys.executable, '-c', code], check=True, env=dict(os.environ, PYTHONPATH=str(SRC)))
 
 
 def _texts():

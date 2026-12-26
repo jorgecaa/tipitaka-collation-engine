@@ -53,8 +53,7 @@ PYXS = [str(ROOT_PATH / f'{m}.pyx') for m in MODULES]
 #:
 #: All that the collation and the writing of the XML run is here, with the programs that prepare
 #: windows (Jorge, 2026-12-25: «mover todo el código de colación a Cython»). Left out: `pure` and
-#: this file, that load and compile the rest; `config.runtime` and `config.paths`, that only name
-#: folders; and the reviewer's tools and the web, that do not collate.
+#: this file, that load and compile the rest; and the reviewer's tools and the web, that do not collate.
 _PURE = {
     'alignment': (
         'collate', 'patthana_align', 'patthana_milestones', 'patthana_pts', 'patthana_windows',
@@ -77,7 +76,7 @@ _PURE = {
     'cli': (
         'ref',),
     'config': (
-        'unit_table',),
+        'unit_table', 'paths', 'runtime',),
 }
 PURE = [(f'foureditions.{package}.{name}', str((_PKG / package / f'{name}.py').resolve()))
         for package, names in _PURE.items() for name in names]

@@ -1,5 +1,9 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Logical workspace paths and source locations, independent of the checkout."""
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.config.runtime')
 
 import importlib.util
 import json

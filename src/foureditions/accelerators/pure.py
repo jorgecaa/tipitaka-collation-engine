@@ -10,11 +10,10 @@ Each such module begins with
     from foureditions.accelerators import pure as _pure
     _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.x.y')
 
-- imported under its dotted name, the `.py` loads the compiled module under that name and puts
-  it in `sys.modules` in its place —**only if the seal is the `.py`'s own SHA-256**: a compiled
-  copy older than its source never runs—; the rest of the `.py` still runs in the discarded
-  module (`import` returns what is in `sys.modules`), and what is costly at load it takes from
-  `_COMPILED_MODULE` instead of doing it twice;
+- imported under its dotted name, the compiled module is loaded in its place and the `.py` does not
+  run at all: `install`, called by the package, puts `Finder` before Python's own —**only if the
+  seal is the `.py`'s own SHA-256**: a compiled copy older than its source never runs—. Without
+  the finder, `load` does the same from inside the `.py`, whose rest then runs in a discarded module;
 - run as `__main__` (`python -m`), it loads the compiled module and calls its `_run_as_main()`, the
   module's `if __name__ == '__main__'` body as a function;
 - the compiled module carries the `.py`'s `__file__` and `__spec__`.
@@ -45,9 +44,9 @@ def paths(source: str) -> tuple:
             os.path.join(d, '_compiled', stem + '.compiled-sha256'))
 
 
-def compiled(dotted: str, source: str):
-    """The compiled module of `source`, loaded as `dotted` and in `sys.modules`; `None` when
-    there is none, it is switched off, or its seal is not the source's SHA-256."""
+def _sealed(dotted: str, source: str):
+    """The compiled copy of `source`; `None` when there is none, it is switched off, or its seal is
+    not the source's SHA-256."""
     if _disabled(dotted):
         return None
     so, seal = paths(source)
@@ -60,6 +59,59 @@ def compiled(dotted: str, source: str):
             if hashlib.sha256(fh.read()).hexdigest() != sealed:
                 return None
     except OSError:
+        return None
+    return so
+
+
+class Loader(importlib.machinery.SourceFileLoader):
+    """Loads the compiled copy. For all the rest (`python -m`, reading the code) it is the `.py`'s."""
+
+    def __init__(self, dotted: str, source: str, so: str):
+        super().__init__(dotted, source)
+        self._so = importlib.machinery.ExtensionFileLoader(dotted, so)
+
+    def create_module(self, spec):
+        return importlib.util.module_from_spec(
+            importlib.util.spec_from_file_location(spec.name, self._so.path, loader=self._so))
+
+    def exec_module(self, module):
+        module.__file__ = self._so.path             # so `load` knows the compiled module
+        try:
+            self._so.exec_module(module)
+        finally:
+            module.__file__ = self.path             # seen from outside it is the source
+
+
+#: left as it was: its `.py` hands over to the compiled copy by itself (Jorge, 2026-12-25)
+BY_ITSELF = frozenset({'foureditions.rendering.tex'})
+
+
+class Finder:
+    """Finds the modules of this package that have a compiled copy sealed to their source."""
+
+    @staticmethod
+    def find_spec(name, path=None, target=None):
+        if not path or not name.startswith('foureditions.') or name in BY_ITSELF:
+            return None
+        for folder in path:
+            source = os.path.join(folder, name.rpartition('.')[2] + '.py')
+            so = _sealed(name, source) if os.path.isfile(source) else None
+            if so is not None:
+                source = os.path.abspath(source)
+                return importlib.util.spec_from_file_location(name, source, loader=Loader(name, source, so))
+        return None
+
+
+def install() -> None:
+    if Finder not in sys.meta_path:
+        sys.meta_path.insert(0, Finder)
+
+
+def compiled(dotted: str, source: str):
+    """The compiled module of `source`, loaded as `dotted` and in `sys.modules`, or `None`
+    (`_sealed`)."""
+    so = _sealed(dotted, source)
+    if so is None:
         return None
     loader = importlib.machinery.ExtensionFileLoader(dotted, so)
     spec = importlib.util.spec_from_file_location(dotted, so, loader=loader)

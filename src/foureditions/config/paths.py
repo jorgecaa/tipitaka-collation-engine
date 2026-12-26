@@ -1,4 +1,8 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.config.paths')
 
 from dataclasses import dataclass
 import os
