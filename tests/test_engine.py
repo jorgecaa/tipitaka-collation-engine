@@ -223,22 +223,22 @@ def test_clean_removes_only_what_can_be_made_again(tmp_path, monkeypatch):
     assert not [p for p in kept if not p.is_file()]
 
 
-def test_resource_limits_leave_a_core_free():
+def test_the_collation_works_on_three_cores_and_no_more():
+    """Jorge, 2026-12-26: three cores, always."""
     import subprocess, sys
     code = ('import os; from tipitaka_collation_engine import resources as r;'
-            'n = len(os.sched_getaffinity(0)); t = os.cpu_count(); x = r.apply();'
-            'm = len(os.sched_getaffinity(0)); '
-            'assert m < n or n == 1 or n < t; assert x["workers"] <= m; assert os.nice(0) >= 10')
+            'from foureditions.config import runtime;'
+            'n = {runtime._core_of(c) for c in os.sched_getaffinity(0)}; x = r.apply();'
+            'm = {runtime._core_of(c) for c in os.sched_getaffinity(0)};'
+            'assert len(m) == min(3, len(n)) and m <= n;'
+            'assert x["workers"] == runtime.workers() == os.cpu_count() == 3; assert os.nice(0) >= 10')
     env = dict(os.environ, PYTHONPATH='src', COLACIONADA_PROCESOS='999')
     subprocess.run([sys.executable, '-c', code], check=True, env=env)
 
 
-def test_worker_count_follows_memory():
-    from tipitaka_collation_engine.resources import worker_count
-    assert worker_count(3, 17) == 3
-    assert worker_count(3, 11) == 2
-    assert worker_count(3, 2) == 1
-    assert worker_count(0, None) == 1
+def test_little_memory_is_said_and_does_not_change_the_workers():
+    from tipitaka_collation_engine.resources import memory_short
+    assert memory_short(11) and not memory_short(17) and not memory_short(None)
 
 
 def test_reader_tools_can_use_this_project(tmp_path):

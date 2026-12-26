@@ -129,7 +129,8 @@ def test_a_complete_regeneration_ends_with_the_new_style(tmp_path, monkeypatch):
         monkeypatch.setenv(name, '')
     monkeypatch.setattr(dpd, 'require', lambda home: True)
     monkeypatch.setattr(resources, 'disk_message', lambda path: '')
-    monkeypatch.setattr(resources, 'apply', lambda: {'cores': 1, 'free_cores': 1, 'workers': 1})
+    monkeypatch.setattr(resources, 'apply', lambda: {'cores': 1, 'free_cores': 1, 'workers': 1,
+                                                     'memory_short': False})
     monkeypatch.setattr(workspace, 'prepare_full', lambda: None)
     status, made = [0], []
     monkeypatch.setattr(collated, 'main', lambda argv: status[0])

@@ -778,7 +778,9 @@ def test_el_dpd_se_busca_dentro_del_proyecto(monkeypatch):
     """Jorge, 2026-12-09: «por diseño, no debería llamar a algún repositorio externo» y
     «DPD ahora vive aquí» (`data/dpd/`). Without `FOUREDITIONS_DPD` every route is the
     in-memory copy or a file of the project; the lexicon, `criterion_b` and the
-    fingerprint of the regeneration all name the same file."""
+    fingerprint of the regeneration all name the same file. What is opened is its copy in
+    memory (Jorge, 2026-12-26)."""
+    from foureditions.config import ram
     from foureditions.apparatus import compounds
     from foureditions.config.runtime import workspace_root
     from foureditions.verification import criterion_b
@@ -789,7 +791,7 @@ def test_el_dpd_se_busca_dentro_del_proyecto(monkeypatch):
     assert routes
     assert all(p == '/dev/shm/dpd.db' or os.path.abspath(p).startswith(root) for p in routes)
     usables = [p for p in routes if os.path.isfile(p) and os.path.getsize(p)]
-    assert compounds.dpd_path() == (usables[0] if usables else routes[-1])
+    assert compounds.dpd_path() == (usables[0] if usables else routes[0])
     assert criterion_b.DPD == compounds.dpd_path()
     assert col.entries_fingerprint(['regenerate', '--all'])['DPD'] == \
         col._fingerprint_of([compounds.dpd_path()], False)
@@ -802,7 +804,7 @@ def test_el_dpd_se_busca_dentro_del_proyecto(monkeypatch):
         # «en vez de copiar dpd.db, crea un enlace al otro dpd.db»), and SQLite names its target
         assert [os.path.realpath(row[2]) for row in
                 compounds.LEXICON._db().execute('PRAGMA database_list')] \
-            == [os.path.realpath(usables[0])]
+            == [os.path.realpath(ram.dictionary(usables[0]))]
 
 
 def test_la_regeneracion_trabaja_aparte_y_publica_solo_al_terminar(tmp_path, monkeypatch):

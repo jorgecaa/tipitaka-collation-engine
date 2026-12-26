@@ -235,6 +235,7 @@ def _on_a_page(monkeypatch, base, page, **claim):
     monkeypatch.setattr(ve, '_page', lambda *a: (ve.letters(page), (), '', tuple(ve.words(page))))
     monkeypatch.setattr(ve, '_abbreviations', lambda file: (len(ve.words(before)),))
     monkeypatch.setattr(ve, 'tramo', lambda p: (W, p['_wi'] - 1, p['_wi']))
+    monkeypatch.setattr(ve, '_file_letters', lambda file: tuple(ve.letters(w) for w in W))
     monkeypatch.setattr(in_full, 'page_words', lambda *a: in_full.words_of(page))
     return ve.Claim({'texto': '', 'aparato': False, 'edicion': 'Ce', 'nikaya': 'DN', 'archivo': 'x',
                      'unidad': 'x', 'referencias': {'Ce': '1.1'}, '_W': W, '_pie_vri': '',
