@@ -241,6 +241,45 @@
    ],
    "fecha": "2026-12-25",
    "motivo": "el título «upasenattheragāthā» cierra a Upasena"
+  },
+  {
+   "unidad": "Vin VI.87",
+   "desde": [
+    "vp-cv-3:316",
+    126
+   ],
+   "hasta": [
+    "vp-cv-3:320",
+    111
+   ],
+   "fecha": "2026-12-23",
+   "motivo": "leída el 2026-12-23 (`collate.WINDOW_EXCEPTIONS`); sus direcciones siguen vigentes"
+  },
+  {
+   "unidad": "Vin VII.26",
+   "desde": [
+    "vp-cv-5:230",
+    1
+   ],
+   "hasta": [
+    "vp-cv-5:230",
+    87
+   ],
+   "fecha": "2026-12-23",
+   "motivo": "leída el 2026-12-23: solo el último nombramiento; Cᵉ imprime enteros en pp. 224–230 los que la base abrevia"
+  },
+  {
+   "unidad": "Vin VIII.19",
+   "desde": [
+    "vp-pv:106",
+    98
+   ],
+   "hasta": [
+    "vp-pv:116",
+    103
+   ],
+   "fecha": "2026-12-23",
+   "motivo": "leída el 2026-12-23; sin el título del capítulo siguiente"
   }
  ]
 }

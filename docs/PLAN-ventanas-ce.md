@@ -21,14 +21,15 @@ va por lo que es:
 
 - los colofones y el uddāna cierran;
 - el título abre su unidad, o la cierra en los libros que lo imprimen al final (Thag, Thig, Vv…);
-- el título de una sección va con la unidad anterior solo si la base lo pone allí;
+- el título de una sección va con una unidad solo si la base lo pone allí con el mismo nombre; si no, con ninguna
+  (`docs/PLAN-localizacion.md`, regla 5);
 - la portada de un volumen abre lo que sigue.
 
 El resultado es `data/units/ce-ventanas.json`: una línea por unidad, con la hoja y el orden de su primera y su última
 palabra. El cotejo lo lee y corta ahí; no busca ni estima nada.
 
-Lo que la regla no resuelve se leyó y está, con su motivo, en `editorial/cotejo/ce-ventanas-excepciones.json`: 21
-unidades. Las más llamativas, Ja 541–547: Cᵉ imprime el Mahānipāta en otro orden.
+Lo que la regla no resuelve se leyó y está, con su motivo, en `editorial/cotejo/ce-ventanas-excepciones.json`: 24
+unidades (tres vienen de las ventanas del Vinaya leídas a mano el 2026-12-23). Las más llamativas, Ja 541–547: Cᵉ imprime el Mahānipāta en otro orden.
 
 **Salvaguardas.** Junto a cada lugar se guardan tres palabras: si una corrección de Cᵉ las mueve, esa fila no se usa,
 la unidad vuelve a la regla general y el informe lo cuenta. El archivo entra en las huellas del cotejo.
@@ -46,17 +47,18 @@ Paṭṭhāna (tiene la suya) y el Milindapañha (Cᵉ no lo trae).
 
 | | Antes | Ahora |
 |---|---|---|
-| Unidades con los mismos límites | | 5.132 |
-| Palabras de Cᵉ en ninguna ventana (sin contar la cuarentena) | 25.245 | 4.361 |
-| Palabras de Cᵉ en dos ventanas a la vez | 29.156 | 1.473 |
-| Palabras en que Cᵉ consta igual que la base | 2.029.141 | 2.044.626 |
-| Lecturas de Cᵉ antes de los filtros | 103.560 | 103.862 (salen 664, entran 966) |
-| Lecturas de las otras ediciones | 219.719 | 219.670 (salen 252, entran 203) |
+| Unidades con los mismos límites | | 5.222 |
+| Palabras de Cᵉ en ninguna ventana (sin contar la cuarentena) | 25.245 | 4.806 |
+| Palabras de Cᵉ en dos ventanas a la vez | 29.156 | 1.467 |
+| Palabras en que Cᵉ consta igual que la base | 2.029.141 | 2.044.580 |
+| Lecturas de Cᵉ antes de los filtros | 103.560 | 103.837 (salen 654, entran 931) |
+| Lecturas de las otras ediciones | 219.719 | 219.656 (salen 247, entran 184) |
 | Unidades en que Cᵉ no pasa la puerta | 0 | 0 |
 
-- De las fronteras, 10.912 no se mueven, en 544 solo cambian títulos y en 508 cambia texto.
-- Las 4.361 palabras sin ventana son texto que la tabla de unidades no asigna a ninguna, tampoco en la base: el comienzo
-  del Cūḷaniddesa, el del Parivāra y la «nidānagāthā» del Theragāthā (32 palabras).
+- De las fronteras, 10.999 no se mueven, en 456 solo cambian títulos y en 509 cambia texto.
+- De las 4.806 palabras sin ventana, 4.361 son texto que la tabla de unidades no asigna a ninguna, tampoco en la base: el
+  comienzo del Cūḷaniddesa, el del Parivāra y la «nidānagāthā» del Theragāthā (32 palabras). Las otras 445 son los
+  nombramientos que Cᵉ imprime enteros antes de Vin VII.26 y la base abrevia: la ventana leída a mano toma solo el último.
 - Las repetidas son unidades que se solapan en la propia tabla: Thig 3.8/3.9, 8.2/9.1, 12.2/13.2 y AN 10.199/10.199-210.
 
 **Comprobaciones.** Las fronteras que cambiaban de texto sin que un título impreso lo confirmara se leyeron una a una.
@@ -71,7 +73,16 @@ en 400 casos al azar. Apagado el interruptor, 100 unidades de muestra dan los l�
 - El texto de la base de AN 1.600-611 tiene solo los dos primeros suttas (16 palabras); la ventana de Cᵉ, también.
 - SN 48.64: la ventana anterior tapaba una omisión real de Cᵉ (el segundo párrafo del sutta).
 
+## Pruebas
+
+Batería completa del 2026-12-25 sobre `3c7f5b39`: 1.421 pasan, 6 se omiten, 1 falla como se espera y 6 fallan. Las seis
+eran de la tabla: títulos de sección que no son de la unidad (3) y ventanas del Vinaya ya leídas a mano (3). Al
+corregirlo salió otro fallo que ninguna prueba vigilaba: 7 jātakas cuyo título de cierre quedaba con el siguiente (Ja 23,
+129, 266, 267, 285, 321, 457). Corregido todo, pasan enteros los cuatro archivos que miran los bordes y las ventanas
+(`test_bounds`, `test_bounds_settle`, `test_ce_windows`, `test_engine`). La batería no se ha repetido.
+
+La comprobación de los 11.964 extremos se hizo antes de esta corrección y no se ha repetido.
+
 ## Sin hacer
 
-- Pruebas: `tests/test_ce_windows.py` está escrita y tres pruebas de la regla general se adaptaron, sin correrlas.
-- La batería, la regeneración completa con su comparación nota a nota y la publicación.
+- La regeneración completa con su comparación nota a nota y la publicación.

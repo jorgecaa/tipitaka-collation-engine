@@ -58,6 +58,10 @@ def test_the_c_kernel_gives_what_the_python_reference_gives():
     ('SN 48.2', 'sotasuttaṃ', None), ('SN 26.5', 'vedanā suttaṃ', None),
     # Cᵉ prints the title after the verses
     ('Thag 1.12', None, 'mahāvacchattheragāthā'),
+    # the vagga's title, which the base does not print, goes with no unit: «paṭipadā» is a word of the text
+    ('AN 4.161', 'paṭipadāsuttaṃ', None), ('Tha-ap 233', 'udakāsanadāyakattherāpadānaṃ', None),
+    # the closing title is the unit's before, also with the name shortened
+    ('Ja 266', None, 'vātaggajātakaṃ'), ('Ja 267', 'siṅgīmigo', 'kakkaṭakajātakaṃ'), ('Ja 458', 'ekā nisinnā', None),
     # the Mahānipāta in another order: each jātaka with its own text
     ('Ja 541', None, None)])
 def test_the_unit_is_collated_with_its_own_text(uid, first, last):

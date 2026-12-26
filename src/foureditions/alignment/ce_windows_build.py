@@ -12,7 +12,8 @@ the whole book decides. For each book:
 3. **The borders.** Between two units, the border falls after the last word of Cᵉ paired with the first
    one and before the first word paired with the second (`_border`). What Cᵉ has in between and Be has
    not goes by what it is: a colophon or an uddāna closes, a title opens (or closes, in the books that
-   print it at the end), a section's title goes with the unit before only if the base has it there.
+   print it at the end), a section's title goes with the unit before only if the base has it there by the
+   same name, and otherwise with none (`_own_titles`).
 4. **The decisions by hand**: `editorial/cotejo/ce-ventanas-excepciones.json`, applied last, each with
    its reason. They survive a new generation.
 
@@ -485,11 +486,11 @@ def _border(rows: Rows, lo: int, hi: int, tail: list, head: list, before: str, a
     if kind[hi] in ('title', 'colophon'):
         while hi - 1 > lo and entry[hi - 1] == entry[hi]:
             hi -= 1
-    if not rows.opens and kind[hi] == 'title':
-        # where a title closes its unit, that of the one that ends may have been paired with the next one's
+    if kind[hi] == 'colophon' or not rows.opens and kind[hi] == 'title':
+        # what closes a unit may have been paired with the heading of the next: «vātaggajātakaṃ» / «kakkaṭakajātakaṃ»
         a, z = of[entry[hi]]
         own, other = (likeness(''.join(c[a:z]), t) for t in (before, after))
-        if own >= NAMED and own > other + .05 and a > lo:
+        if a > lo and (own > other + .05 and own >= NAMED or kind[hi] == 'colophon' and other < NAMED):
             while z < len(c) and (kind[z] == 'colophon' or is_uddana(entry[z])):
                 z = of[entry[z]][1]
             return z, 'título propio al final'
@@ -589,6 +590,45 @@ def _border(rows: Rows, lo: int, hi: int, tail: list, head: list, before: str, a
     return cut, 'sin título'
 
 
+def _named_in_base(title: str, words: list) -> bool:
+    """Whether one of the base's words is this title: «nissaggiya kaṇḍo» / «nissaggiyakaṇḍaṃ», not
+    «pātivaggo» / «dutiyavaggo»."""
+    def bare(form):
+        return SECTION.sub('', form) or form
+    a, section = bare(_run_form(title)), bool(SECTION.search(_run_form(title)))
+    return any(difflib.SequenceMatcher(None, a, bare(_run_form(x)), autojunk=False).ratio() >= NAMED
+               for k, w in enumerate(words) for x in (w, ''.join(words[k:k + 2]))
+               if not section or SECTION.search(_run_form(x)))     # not a word of the text: «paṭipadā»
+
+
+def _own_titles(rows: Rows, i: int, a: int, z: int) -> tuple:
+    """`(a, z)` without the titles at the edges that are not the unit's (docs/PLAN-localizacion.md, rule 5):
+    a section's title belongs to no unit unless the base prints it there, by the same name."""
+    c, kind, of, entry = rows.c, rows.ckind, rows.of, rows.entry
+    head, tail = rows.v[rows.start[i]:rows.start[i] + 12], rows.v[max(rows.start[i], rows.stop[i] - 6):rows.stop[i]]
+
+    def section(x, y):
+        return bool(SECTION.search(_run_form(c[y - 1])))
+    leading, x = [], a
+    while x < z and kind[x] == 'title':
+        y = min(z, of[entry[x]][1])
+        leading.append((x, y))
+        x = y
+    if any(not section(x, y) for x, y in leading):      # only before the unit's own title
+        for x, y in leading:
+            if not section(x, y) or c[x] == 'namo' or _named_in_base(''.join(c[x:y]), head):
+                break
+            a = y
+    while z > a and kind[z - 1] == 'title':
+        x = max(a, of[entry[z - 1]][0])
+        title = ''.join(c[x:z])
+        if x == a or _named_in_base(title, tail) or not section(x, z) \
+                and (not rows.opens or likeness(title, rows.title(i)) >= NAMED):
+            break
+        z = x
+    return a, z
+
+
 def _first_word(rows: Rows, hi: int) -> int:
     """The first word of the book's first unit: its paragraph, and the titles before it."""
     while hi > 0 and rows.entry[hi - 1] == rows.entry[hi]:
@@ -632,6 +672,8 @@ def borders(rows: Rows, paired, decisions: list = ()) -> dict:
             at[x] = _border(rows, int(paired[u]), int(paired[v]), rows.v[u + 1:x], rows.v[x:v],
                             rows.title(ends.get(x)), rows.title(begins.get(x)))
     out = {i: [at[start[i]][0], at[stop[i]][0], at[start[i]][1], at[stop[i]][1]] for i in index}
+    for i, (a, z, *how) in out.items():
+        out[i] = [*(_own_titles(rows, i, a, z) if a < z else (a, z)), *how]
     where, by_id = {}, {rows.units[i]['id']: i for i in rows.index}
     for j, place in enumerate(rows.at):
         where.setdefault(place, j)
@@ -647,7 +689,10 @@ def borders(rows: Rows, paired, decisions: list = ()) -> dict:
                 if start[k] == edge:
                     out[k][0::2] = cut, 'leído'
         else:                            # the unit alone, wherever Cᵉ prints it
-            out[i] = [where[tuple(x['desde'])], where[tuple(x['hasta'])] + 1, 'leído', 'leído']
+            (r, k), last = x['desde'], where[tuple(x['hasta'])]
+            while (r, k) not in where:   # a number the collation leaves out
+                k += 1
+            out[i] = [where[r, k], last + 1, 'leído', 'leído']
     return out
 
 
@@ -672,7 +717,9 @@ def windows_of(book: str) -> tuple:
     rows = Rows(book, units, index)
     paired = pairs(rows)
     rows.opens = rows.opens or book in TITLES_OPEN
-    cuts = borders(rows, paired, decisions())
+    read = decisions()
+    cuts = borders(rows, paired, read)
+    exact = {x['unidad']: x['desde'] for x in read if 'desde' in x}
     out, counts = [], collections.Counter(units=len(index))
     for i in index:
         if co.in_quarantine(units[i]):
@@ -682,7 +729,7 @@ def windows_of(book: str) -> tuple:
         if a >= z:
             counts['without a window'] += 1
             continue
-        (r0, k0), (r1, k1) = rows.at[a], rows.at[z - 1]
+        (r0, k0), (r1, k1) = exact.get(units[i]['id'], rows.at[a]), rows.at[z - 1]
         row = {'unit': units[i]['id'], 'from': [r0, k0, ce_windows.control(r0, k0, True)],
                'to': [r1, k1, ce_windows.control(r1, k1, False)], 'words': z - a, 'how': how}
         f0, f1 = (rows.files.index(r.rsplit(':', 1)[0]) for r in (r0, r1))
