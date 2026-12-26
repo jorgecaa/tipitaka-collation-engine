@@ -5855,6 +5855,14 @@ def count_peyyala(t: str) -> int:
     return len(_PEYYALA.findall(_PUNCTUATION.sub(' ', t or '')))
 
 
+#: **A mark of the neighbouring unit opens nothing here** (Jorge, 2026-12-26). The marks of a sheet
+#: before the unit's first word are noted at base word 0, and a span that begins there passed the
+#: inspection with them: SN 15.15, where 15 marks of the suttas before it on p. 290 of Cᵉ let a
+#: false span over «pitusuttaṃ sāvatthiyaṃ viharati anamataggoyaṃ» pass, and the omission of
+#: «viharati» was no longer told. `False`: as before.
+NEIGHBOUR_MARKS_OUT = True
+
+
 def _inspected(tramos: dict, paradas: dict, t: str) -> set:
     """Indices of witness spans STARTING at its own abbreviation mark.
 
@@ -6808,7 +6816,8 @@ def variantes(txt: dict, report: dict = None,
     stops = {}
     for h in walkers:
         sites = {r.desde for r in h.memory}
-        sites |= {p.base for p in h.unclosed if p.base >= 0}
+        sites |= {p.base for p in h.unclosed if p.base >= 0
+                  and not (NEIGHBOUR_MARKS_OUT and p.cause == 'marca de la unidad vecina')}
         if sites:
             stops[SIGLUM[h.edicion]] = sites
     entries = {SIGLUM[h.edicion]: h.entry for h in walkers if h.entry}
