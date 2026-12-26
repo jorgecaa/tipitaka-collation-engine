@@ -9804,31 +9804,172 @@ def _sheet_span(sheet_words, start: tuple, end: tuple):
     return out
 
 
-def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
-            last: dict, shift: int,
-            primero: bool = True, postrero: bool = True,
-            tramos: dict = None, topes: dict = None,
-            paradas: dict = None, marcas: set = None,
-            con_marcas=None, marcas_t: dict = None,
-            paginas: dict = None, llaves: dict = None,
-            sheet_words: dict = None, agree: dict = None, quiet: dict = None,
-            free: bool = False) -> tuple:
-    """Collate ONE block, returning (variants, each witness's last read word).
+#: **A silence goes to the witness's own mark** (Jorge, 2026-12-26). Where a passage comes several
+#: times almost in the same words, CollateX pairs the witness with whichever copy gives it more
+#: equal words, without regard to where the witness puts its «…pe…»: several copies tie, and the
+#: text lands on the wrong one, with false readings there and false silences further on. Vin VI.89,
+#: where Cᵉ joins sections 2 and 3 of six and writes them once. Where `OWN_MARK_SILENCE` words or
+#: more are left alone with no mark beside them, the two texts are paired again: a word weighs less
+#: the more often its three words come in the base, and one in another spelling counts too
+#: (`_alike`). The table is then cut only at a silence of the base that falls on a mark of the
+#: witness —and, with one of those, at words of the witness that fall on a mark of the base—, with
+#: `OWN_MARK_ANCHOR` equal words on either side, and each piece is aligned as always. Kept only if
+#: the words left alone fall by half. Cuts at a mark of the base alone are not taken: they told
+#: false silences in MN 115 (Cᵉ) and Vin I.34 (Sᵉ, Kᵉ). `False`: as before.
+SILENCE_AT_OWN_MARK = True
+OWN_MARK_SILENCE = 20       # words left alone, for the table to be looked at; and of each cut
+OWN_MARK_ANCHOR = 10        # equal words between a cut and the next one, or the edge
+OWN_MARK_CELLS = 3_000_000  # base words by witness words, at most
+OWN_MARK_ALIKE = 0.7        # what a word in another spelling counts, against 1 for the same
+OWN_MARK_FLOOR = 0.05       # the weight of a word, over one divided by the times its three come
 
-    `free`: set free the omissions shut inside substitutions (`FREE_OMISSIONS`).
-    `agree` receives, per base word, the witnesses that read the base by Jorge's list
-    there; `quiet`, those that do not and what they have (`_hush`).
 
-    Carry `ultimo` across blocks: identifying abbreviation requires the
-    immediately preceding witness word, possibly in the previous block.
+def _weighted_pairs(base: list, witness: list, weights: list) -> list:
+    """Pairs (base word, witness word) of the alignment in order of most weight, where each run of
+    words alone costs 1, whatever its length."""
+    base, witness = [str(w) for w in base], [str(w) for w in witness]     # `Word`s: C takes plain ones
+    code = {w: k for k, w in enumerate(dict.fromkeys(base + witness))}
+    of_b, of_w = list(dict.fromkeys(base)), list(dict.fromkeys(witness))
+    alike = set()
+    for form in (canonical_sandhi, _spelling):
+        same = {}
+        for w in of_w:
+            same.setdefault(form(w), []).append(w)
+        alike |= {(code[b], code[w]) for b in of_b for w in same.get(form(b), ()) if b != w}
+    if ROWS_IN_C and _rows_fast is not None:
+        near = ((of_b[i], of_w[k]) for i, k in _rows_fast.close_words(of_b, of_w, ALIKE))
+    else:
+        near = ((b, w) for b in of_b for w in of_w)
+    alike |= {(code[b], code[w]) for b, w in near
+              if b != w and (code[b], code[w]) not in alike and _alike(b, w)}
+    pair = _rows_fast.weighted_pairs if ROWS_IN_C and _rows_fast is not None else _weighted_pairs_py
+    return pair([code[w] for w in base], [code[w] for w in witness], alike, weights,
+                OWN_MARK_ALIKE, 1.0)
 
-    `primero`/`postrero` identify unit boundaries, needed because an unreached
-    witness does not omit. The rule concerns ITS window boundaries, not
-    arbitrary block cuts: internal blocks have witness coverage on both
-    sides, since anchors are shared by all. Applying boundary logic there
-    suppresses real omissions: one of DN 22's 465, a 26-word Sᵉ/Eᵉ silence,
-    coincided with a cut.
-    """
+
+def _weighted_pairs_py(base: list, witness: list, alike: set, weights: list, less: float,
+                       opening: float) -> list:
+    """`_weighted_pairs` over the words' codes: `alike` counts `less`, the same code 1."""
+    low, n, m = -1e18, len(base), len(witness)
+    if not n or not m:
+        return []
+    #: a pair, base word alone, witness word alone: the best up to here, by row of the base
+    P, X, Y = [0.0] + [low] * m, [low] * (m + 1), [low] + [-opening] * m
+    came = [[(0, 0, 2)] * (m + 1)]
+    for i in range(1, n + 1):
+        nP, nX, nY, row = [low] * (m + 1), [low] * (m + 1), [low] * (m + 1), []
+        for k in range(m + 1):
+            q = r = 0
+            if k:
+                b, w = base[i - 1], witness[k - 1]
+                v = 1.0 if b == w else less if (b, w) in alike else None
+                x, y, z = P[k - 1], X[k - 1], Y[k - 1]
+                q = 0 if x >= y and x >= z else 1 if y >= z else 2
+                nP[k] = (x, y, z)[q] + (low if v is None else v * weights[i - 1])
+                x, y, z = nP[k - 1] - opening, nX[k - 1] - opening, nY[k - 1]
+                r = 2 if z >= x and z >= y else 0 if x >= y else 1
+                nY[k] = (x, y, z)[r]
+            x, y, z = P[k] - opening, X[k], Y[k] - opening
+            u = 1 if y >= x and y >= z else 0 if x >= z else 2
+            nX[k] = (x, y, z)[u]
+            row.append((q, u, r))
+        P, X, Y = nP, nX, nY
+        came.append(row)
+    s = 0 if P[m] >= X[m] and P[m] >= Y[m] else 1 if X[m] >= Y[m] else 2
+    pairs, i, k = [], n, m
+    while i and k:
+        t = came[i][k][s]
+        if s == 0:
+            pairs.append((i - 1, k - 1))
+        i, k, s = i - (s != 2), k - (s != 1), t
+    return pairs[::-1]
+
+
+def _alone_in_rows(rows: list, jb: int) -> list:
+    """`[base word, how many, witness word, how many]` of each run where one side has more words."""
+    out, b, w = [], 0, 0
+    for r in rows:
+        n, m = len(r[jb].split()), len(r[1 - jb].split())
+        if n != m:
+            z = out[-1] if out else None
+            if z and not (n and m) and (z[0] + z[1], z[2] + z[3]) == (b, w) and \
+                    (z[1] == 0) == (n == 0):
+                z[1] += n
+                z[3] += m
+            else:
+                out.append([b, n, w, m])
+        b, w = b + n, w + m
+    return out
+
+
+def _unexplained(alone: list, own: set, marks: set, end: int) -> int:
+    """Words alone with no mark beside them; the base's before the witness begins or after it ends
+    are not of its text and do not count."""
+    total = 0
+    for b, n, w, m in alone:
+        if n > m and not (w in own or w + m in own) and not (m == 0 and w in (0, end)):
+            total += n - m
+        elif m > n and not (b in marks or b + n in marks):
+            total += m - n
+    return total
+
+
+def _silence_at_own_mark(rows: list, jb: int, witnesses: list, shift: int, marks: set, own: set,
+                         report: dict) -> None:
+    """Aligns the table again by pieces cut at the witness's own marks (`SILENCE_AT_OWN_MARK`)."""
+    if len(witnesses) != 2 or not own:
+        return
+    base = [w for r in rows for w in r[jb].split()]
+    witness = [w for r in rows for w in r[1 - jb].split()]
+    n, m = len(base), len(witness)
+    here = {x - shift for x in marks if 0 <= x - shift <= n}
+    alone = _alone_in_rows(rows, jb)
+    had = _unexplained(alone, own, here, m)
+    if had < OWN_MARK_SILENCE or not n or not m:
+        return
+    if n * m > OWN_MARK_CELLS:
+        report['texto demasiado largo para llevar el silencio a la marca'] = \
+            report.get('texto demasiado largo para llevar el silencio a la marca', 0) + 1
+        return
+    threes = [tuple(base[max(0, i - 1):i + 2]) for i in range(n)]
+    times = collections.Counter(threes)
+    pairs = _weighted_pairs(base, witness, [OWN_MARK_FLOOR + 1.0 / times[x] for x in threes])
+    cuts, b, w = [], 0, 0
+    for i, k in pairs + [(n, m)]:
+        if (w == k and i - b >= OWN_MARK_SILENCE and k in own) or \
+                (b == i and k - w >= OWN_MARK_SILENCE and i in here):
+            cuts.append((b, i, w, k))
+        b, w = i + 1, k + 1
+    ends = [0] + [c[1] for c in cuts]
+    starts = [c[0] for c in cuts] + [n]
+    equal = [sum(a <= i < z and base[i] == witness[k] for i, k in pairs)
+             for a, z in zip(ends, starts)]
+    cuts = [c for x, c in enumerate(cuts) if min(equal[x], equal[x + 1]) >= OWN_MARK_ANCHOR]
+    if not any(c[1] > c[0] for c in cuts):
+        return
+    new, b, w = [], 0, 0
+    for b1, b2, w1, w2 in cuts + [(n, n, m, m)]:
+        for side_b, side_w in ((base[b:b1], witness[w:w1]), (base[b1:b2], witness[w1:w2])):
+            if side_b and side_w:
+                new += _aligned(' '.join(side_b), {witnesses[1 - jb]: Text(side_w)})[1]
+            elif side_b or side_w:
+                row = ['', '']
+                row[jb], row[1 - jb] = Text(side_b) if side_b else '', Text(side_w) if side_w else ''
+                new.append(row)
+        b, w = b2, w2
+    after = _alone_in_rows(new, jb)
+
+    def edges(runs):
+        return sum(r[1] for r in runs if r[3] == 0 and r[2] in (0, m))
+    left = _unexplained(after, own, here, m) + max(0, edges(after) - edges(alone))
+    if left <= had - OWN_MARK_SILENCE and 2 * left <= had:
+        rows[:] = new
+        report['silencio llevado a la marca del testigo'] = \
+            report.get('silencio llevado a la marca del testigo', 0) + 1
+
+
+def _aligned(base_txt: str, prepared: dict) -> tuple:
+    """(witnesses, rows) of the CollateX table of the base and those texts."""
     from collatex import Collation, collate
     # C aligner, when compiled AND requested (`FOUREDITIONS_ALINEADOR=c`):
     # without `.so` or the variable, preserve Python behavior.
@@ -9859,6 +10000,35 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
     else:
         rows = [[_cell(c, words_of.get(w)) for c, w in zip(col, witnesses)]
                 for col in columns]
+    return witnesses, rows
+
+
+def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
+            last: dict, shift: int,
+            primero: bool = True, postrero: bool = True,
+            tramos: dict = None, topes: dict = None,
+            paradas: dict = None, marcas: set = None,
+            con_marcas=None, marcas_t: dict = None,
+            paginas: dict = None, llaves: dict = None,
+            sheet_words: dict = None, agree: dict = None, quiet: dict = None,
+            free: bool = False) -> tuple:
+    """Collate ONE block, returning (variants, each witness's last read word).
+
+    `free`: set free the omissions shut inside substitutions (`FREE_OMISSIONS`).
+    `agree` receives, per base word, the witnesses that read the base by Jorge's list
+    there; `quiet`, those that do not and what they have (`_hush`).
+
+    Carry `ultimo` across blocks: identifying abbreviation requires the
+    immediately preceding witness word, possibly in the previous block.
+
+    `primero`/`postrero` identify unit boundaries, needed because an unreached
+    witness does not omit. The rule concerns ITS window boundaries, not
+    arbitrary block cuts: internal blocks have witness coverage on both
+    sides, since anchors are shared by all. Applying boundary logic there
+    suppresses real omissions: one of DN 22's 465, a 26-word Sᵉ/Eᵉ silence,
+    coincided with a cut.
+    """
+    witnesses, rows = _aligned(base_txt, prepared)
     # PLAN-divisiones.md, phase 3: first merge CollateX orphans into their
     # own neighbors. This precedes `coverage`, derived from rows each
     # witness "sees": fusion changes that coverage, removing the orphan
@@ -9867,6 +10037,9 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
     jb = witnesses.index(SIGLUM[BASE])
     before = {t: [w for f in rows for w in f[j].split()] for j, t in enumerate(witnesses)
               if (marcas_t or {}).get(t)}
+    if free and SILENCE_AT_OWN_MARK and len(witnesses) == 2:
+        _silence_at_own_mark(rows, jb, witnesses, shift, marcas or set(),
+                             set((marcas_t or {}).get(witnesses[1 - jb]) or ()), report)
     _merge_orphans(rows, jb, witnesses)
     if UNCROSS_AT_EDGES:
         _uncross_at_edges(rows, jb, witnesses, report)

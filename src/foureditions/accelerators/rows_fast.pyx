@@ -7,6 +7,8 @@
   another order and number at least `minimum`. The Python version re-sorted both lists for every
   window; here the difference of the two multisets is kept as the window shrinks.
 - `cells(column, words, Word, Text)`: `collate._cell` for the cells of one row of the table.
+- `close_words(a, b, least)` and `weighted_pairs(...)`: the two loops of
+  `collate._silence_at_own_mark` that grow with the product of the two texts.
 """
 from libc.stdlib cimport calloc, free, malloc
 
@@ -137,3 +139,154 @@ def rows(list columns, list witnesses, dict words_of, Word, Text):
             row.append(text)
         out.append(row)
     return out
+
+
+def close_words(list a, list b, double least):
+    """`[(i, k), ...]`: the words of `a` and `b`, all of over three letters, whose letters alone,
+    in any order, already allow a likeness of `least`. `difflib`'s ratio is never above this
+    bound (`quick_ratio`), so the pairs left out need not be measured."""
+    cdef Py_ssize_t na = len(a), nb = len(b), i, k, c, ncod, common, la, lb
+    cdef dict code = {}
+    cdef str w
+    cdef Py_UCS4 ch
+    cdef list out = []
+    cdef int *ca = NULL
+    cdef int *cb = NULL
+    for w in a:
+        for ch in w:
+            if ch not in code:
+                code[ch] = len(code)
+    for w in b:
+        for ch in w:
+            if ch not in code:
+                code[ch] = len(code)
+    ncod = len(code)
+    if not (na and nb and ncod):
+        return out
+    try:
+        ca = <int *> calloc(na * ncod, sizeof(int))
+        cb = <int *> calloc(nb * ncod, sizeof(int))
+        if ca == NULL or cb == NULL:
+            raise MemoryError()
+        for i in range(na):
+            for ch in <str> a[i]:
+                ca[i * ncod + <Py_ssize_t> code[ch]] += 1
+        for k in range(nb):
+            for ch in <str> b[k]:
+                cb[k * ncod + <Py_ssize_t> code[ch]] += 1
+        for i in range(na):
+            la = len(<str> a[i])
+            if la <= 3:
+                continue
+            for k in range(nb):
+                lb = len(<str> b[k])
+                if lb <= 3 or 2.0 * (la if la < lb else lb) < least * (la + lb):
+                    continue
+                common = 0
+                for c in range(ncod):
+                    common += min(ca[i * ncod + c], cb[k * ncod + c])
+                if 2.0 * common >= least * (la + lb):
+                    out.append((i, k))
+    finally:
+        free(ca)
+        free(cb)
+    return out
+
+
+def weighted_pairs(list base, list witness, set alike, list weights, double less, double opening):
+    """`collate._weighted_pairs_py`, in C: the same pairs."""
+    cdef Py_ssize_t n = len(base), m = len(witness), i, k, nb, nw, width = m + 1
+    cdef double low = -1e18, v, x, y, z, best
+    cdef int s, q, u, r
+    cdef unsigned char t
+    cdef int *b = NULL
+    cdef int *w = NULL
+    cdef double *score = NULL
+    cdef double *weight = NULL
+    cdef double *room = NULL
+    cdef unsigned char *came = NULL
+    cdef double *P
+    cdef double *X
+    cdef double *Y
+    cdef double *nP
+    cdef double *nX
+    cdef double *nY
+    cdef double *swap
+    cdef list pairs = []
+    if not n or not m:
+        return pairs
+    nb = max(base) + 1
+    nw = max(witness) + 1
+    try:
+        b = <int *> malloc(n * sizeof(int))
+        w = <int *> malloc(m * sizeof(int))
+        score = <double *> malloc(nb * nw * sizeof(double))
+        weight = <double *> malloc(n * sizeof(double))
+        room = <double *> malloc(6 * width * sizeof(double))
+        came = <unsigned char *> calloc((n + 1) * width, 1)
+        if not (b and w and score and weight and room and came):
+            raise MemoryError()
+        for i in range(n):
+            b[i] = base[i]
+            weight[i] = weights[i]
+        for k in range(m):
+            w[k] = witness[k]
+        for i in range(nb * nw):
+            score[i] = low
+        for i, k in alike:
+            score[i * nw + k] = less
+        # a word of both sides has the same code on both
+        for i in range(min(nb, nw)):
+            score[i * nw + i] = 1.0
+        P, X, Y = room, room + width, room + 2 * width
+        nP, nX, nY = room + 3 * width, room + 4 * width, room + 5 * width
+        for k in range(width):
+            P[k] = X[k] = low
+            Y[k] = -opening if k else low
+            came[k] = 32 if k else 0
+        P[0] = 0.0
+        for i in range(1, n + 1):
+            for k in range(width):
+                q = r = 0
+                if k:
+                    v = score[b[i - 1] * nw + w[k - 1]]
+                    x, y, z = P[k - 1], X[k - 1], Y[k - 1]
+                    q = 0 if x >= y and x >= z else (1 if y >= z else 2)
+                    best = x if q == 0 else (y if q == 1 else z)
+                    nP[k] = best + (low if v == low else v * weight[i - 1])
+                    x, y, z = nP[k - 1] - opening, nX[k - 1] - opening, nY[k - 1]
+                    r = 2 if z >= x and z >= y else (0 if x >= y else 1)
+                    nY[k] = z if r == 2 else (x if r == 0 else y)
+                else:
+                    nP[0] = nY[0] = low
+                x, y, z = P[k] - opening, X[k], Y[k] - opening
+                u = 1 if y >= x and y >= z else (0 if x >= z else 2)
+                nX[k] = y if u == 1 else (x if u == 0 else z)
+                came[i * width + k] = q + 4 * u + 16 * r
+            swap = P; P = nP; nP = swap
+            swap = X; X = nX; nX = swap
+            swap = Y; Y = nY; nY = swap
+        s = 0 if P[m] >= X[m] and P[m] >= Y[m] else (1 if X[m] >= Y[m] else 2)
+        i, k = n, m
+        while i and k:
+            t = came[i * width + k]
+            if s == 0:
+                pairs.append((i - 1, k - 1))
+                s = t & 3
+                i -= 1
+                k -= 1
+            elif s == 1:
+                s = (t >> 2) & 3
+                i -= 1
+            else:
+                s = (t >> 4) & 3
+                k -= 1
+    finally:
+        free(b)
+        free(w)
+        free(score)
+        free(weight)
+        free(room)
+        free(came)
+    pairs.reverse()
+    return pairs
