@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Which repetition of a passage on the witness page a note belongs to
 (PLAN-concordancia-con-la-base.md, «casos borde», 2026-11-24).
 
@@ -18,6 +19,9 @@ position on the page decides, and a claim whose repetition reads as the VRI
 is not demonstrated. Measured in `research/precision/both_forms.py`.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.repetition')
 
 import re
 

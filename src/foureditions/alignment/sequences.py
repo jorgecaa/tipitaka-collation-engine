@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """secuencias — what the collation asks of `difflib.SequenceMatcher`, in C if possible.
 
 `sequences_fast.blocks` gives the same as `get_matching_blocks()` with `isjunk=None`
@@ -6,6 +7,10 @@ the `.so` is missing, or the call would ask for `autojunk` with a `b` of 200 ele
 —where `difflib` sets aside the «popular» ones—, `difflib` is used as is.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.sequences')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import difflib

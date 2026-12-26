@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """ee_validators — does Eᵉ's printed page bear out what a note's card says of Eᵉ?
 
 Jorge, 2026-12-08: «el objetivo es que estén todas las entradas presentes y validadas para Ee»;
@@ -40,6 +41,9 @@ page alone is one route), nor the deliberate set-asides (DoP forms, structure, f
                                                      [--confirmadas]
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.ee_validators')
 
 import collections
 import functools
@@ -347,5 +351,9 @@ def main(argv: list = None) -> None:
         print(path, len(rows))
 
 
-if __name__ == '__main__':
+def _run_as_main():
     main()
+
+
+if __name__ == '__main__':
+    _run_as_main()

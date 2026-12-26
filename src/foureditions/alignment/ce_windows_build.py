@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Makes `data/units/ce-ventanas.json` (`ce_windows`; docs/PLAN-ventanas-ce.md).
 
 The general rule finds a unit's window from its page in the table and from what the window shares with
@@ -23,6 +24,9 @@ Left out: the units in quarantine, and the works collated on their own path (`ow
     python -m foureditions.alignment.ce_windows_build --check     # is the file what the sources give today?
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.ce_windows_build')
 
 import argparse
 import bisect
@@ -645,7 +649,7 @@ def borders(rows: Rows, paired, decisions: list = ()) -> dict:
     edges = sorted({0, n} | {x for i in index for x in (start[i], stop[i])})
     paired = paired.copy()
     for x in edges:                      # a heading of Be half paired with running text fixes no border
-        for near in (range(x - 1, max(-1, x - 12), -1), range(x, min(n, x + 12))):
+        for near in (list(range(x - 1, max(-1, x - 12), -1)), list(range(x, min(n, x + 12)))):
             run = []
             for y in near:
                 if str(rows.vkind[y]).lower() not in _HEADINGS:
@@ -795,5 +799,9 @@ def main(argv: list) -> int:
     return 0 if same else 1
 
 
-if __name__ == '__main__':
+def _run_as_main():
     sys.exit(main(sys.argv[1:]))
+
+
+if __name__ == '__main__':
+    _run_as_main()

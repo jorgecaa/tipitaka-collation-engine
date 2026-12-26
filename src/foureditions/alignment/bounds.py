@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Automatic unit bounds in a witness window (docs/PLAN-alineador-de-limites.md).
 
 The units table points each edition at a page or a span of lines, and not always at the exact
@@ -17,6 +18,10 @@ anchors, where the unit starts and ends in the witness:
 The dynamic programme runs in `accelerators.bounds_fast` when compiled; `semiglobal_py` is the
 reference, and both give the same (`tests/test_bounds.py`).
 """
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.bounds')
+
 import collections
 import functools
 import re

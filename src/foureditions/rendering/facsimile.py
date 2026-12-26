@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """facs — facsimile keys and scan manifest.
 
 A **facsimile key** says which page of which edition to open, without
@@ -22,6 +23,10 @@ Stdlib only. The editorial context (which nikāya, which BJT file
 a volume corresponds to) is supplied by the caller.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.rendering.facsimile')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import json

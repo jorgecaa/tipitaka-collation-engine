@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """indice — an FTS5 of the four editions, in a single notation, for fast searching.
 
 `expansion` asks for it: opening a peyyāla is searching for its opening sentence in the
@@ -23,6 +24,10 @@ not versioned. The corpora are read only through their modules, as the house rul
 is kept here is their normalised text and the citation of each chunk.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.index')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import functools
@@ -307,7 +312,7 @@ def news() -> dict:
     return excluded
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import sys
     import time
 
@@ -336,3 +341,7 @@ if __name__ == '__main__':
         for e in EDITIONS:
             r = search(e, q, 4)
             print(f'{e}: {len(r)} → {[c for _, c, _ in r]}')
+
+
+if __name__ == '__main__':
+    _run_as_main()

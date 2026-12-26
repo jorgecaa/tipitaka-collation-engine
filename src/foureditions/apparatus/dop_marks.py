@@ -1,5 +1,9 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """The Dictionary of Pāli's wrong readings in the XML, as notes (post-processing, 2026-11-24)."""
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.dop_marks')
 
 import collections
 import csv
@@ -295,5 +299,9 @@ def main(argv: list) -> int:
     return 0
 
 
-if __name__ == '__main__':
+def _run_as_main():
     sys.exit(main(sys.argv[1:]))
+
+
+if __name__ == '__main__':
+    _run_as_main()

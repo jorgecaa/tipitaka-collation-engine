@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """cython_alineador — switches on the C aligner without touching the `vendor`.
 
 **What it does** (`PLAN-cython.md` §3): if the compiled module is there (`build_cython.py`), and if
@@ -20,6 +21,10 @@ It is switched on with the environment variable `FOUREDITIONS_ALINEADOR=c` —to
 identity test—; switched off, this changes nothing of what happens today.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.cython_aligner')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import os

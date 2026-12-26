@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """pali_script — transliteration of Sinhalese Pāli to roman.
 
 Python reimplementation of the SINH → LATN path of `pali-converter`
@@ -23,6 +24,10 @@ cited by a name that does not, which is how one ends up looking for what was alr
 done.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.pali_script')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import re
@@ -116,6 +121,10 @@ def to_roman(text: str, capitalize: bool = True) -> str:
     return _capitalize(text) if capitalize else text
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import sys
     print(to_roman(' '.join(sys.argv[1:]) or 'එවං මෙ සුතං'))
+
+
+if __name__ == '__main__':
+    _run_as_main()

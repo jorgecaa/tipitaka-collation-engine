@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """idf — the rarity of each form of the canon, to weigh the matches when placing.
 
 It is step 1 of [PLAN-idf.md](PLAN-idf.md): the cheap, deterministic one without a
@@ -33,6 +34,10 @@ say so with the name of what changed.
 Usage: `python3 idf.py --manifiesto` · `--novedades` · `--json`
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.idf')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import collections
@@ -243,5 +248,9 @@ def main(argv: list[str]) -> int:
     return 2
 
 
-if __name__ == '__main__':
+def _run_as_main():
     sys.exit(main(sys.argv[1:]))
+
+
+if __name__ == '__main__':
+    _run_as_main()

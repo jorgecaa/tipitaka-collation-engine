@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """pali_norm — brings the Pāli of the four editions to a common notation.
 
 The principal edition is the **VRI**: its notation is the one taken as the target,
@@ -23,6 +24,10 @@ writes `ṃ` where the VRI puts `ṅ`—: it is the same letter in another typog
 convention, not a different reading.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.pali_norm')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import collections
@@ -1181,7 +1186,7 @@ def document(unit: dict, fold_case: bool = True) -> Document:
                     raw)
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import json
     import os
     import sys
@@ -1203,3 +1208,7 @@ if __name__ == '__main__':
         print(d.texts[e][:600] + ('…' if len(d.texts[e]) > 600 else ''), '\n')
     print('solapamiento con la VRI:',
           ', '.join(f'{e} {d.overlap("vri", e):.2f}' for e in d.editions if e != 'vri'))
+
+
+if __name__ == '__main__':
+    _run_as_main()

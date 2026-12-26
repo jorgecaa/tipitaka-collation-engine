@@ -34,10 +34,13 @@ MODULES = ('collatex_fast', 'colony_fast', 'sequences_fast', 'elementary_fast',
            'xml_fast',
            'verify_fast',
            'bounds_fast',
-           'books_fast')
+           'books_fast',
+           'signals_fast')
 #: Compiler flags. `-O3`; AVX2 is not a global flag: the kernels of `simd.h` carry their own
 #: `target("avx2")` and are chosen at run time, so the modules run on any x86-64.
 CFLAGS = ['-O3']
+#: Modules compiled at once: a core is left free, and the largest take about 1.5 GB each.
+JOBS = max(1, min(3, (os.cpu_count() or 2) - 1))
 #: Those carrying NASM routines: the `.asm` is assembled to a `.o` and linked inside.
 NASM = {'elementary_fast': 'elementary.asm'}
 #: Libraries a module links against (`expand_fast` calls SQLite's C API).
@@ -47,28 +50,37 @@ PYXS = [str(ROOT_PATH / f'{m}.pyx') for m in MODULES]
 #: Beside each `.so` goes the SHA-256 of the source it was compiled from
 #: (`<name>.compiled-sha256`). Both go to `_compiled/` beside the source, out of the
 #: package directory: the `.py` loads them itself when the seal matches its own SHA-256.
-PURE = [('foureditions.alignment.collate', str((_PKG / 'alignment' / 'collate.py').resolve())),
-        ('foureditions.rendering.tex', str((_PKG / 'rendering' / 'tex.py').resolve())),
-        ('foureditions.apparatus.collated', str((_PKG / 'apparatus' / 'collated.py').resolve())),
-        ('foureditions.apparatus.xml_notes', str((_PKG / 'apparatus' / 'xml_notes.py').resolve())),
-        ('foureditions.verification.verify', str((_PKG / 'verification' / 'verify.py').resolve())),
-        ('foureditions.apparatus.revision', str((_PKG / 'apparatus' / 'revision.py').resolve())),
-        ('foureditions.verification.ground_truth', str((_PKG / 'verification' / 'ground_truth.py').resolve())),
-        ('foureditions.apparatus.unknown', str((_PKG / 'apparatus' / 'unknown.py').resolve())),
-        ('foureditions.apparatus.xml_notes_new_style',
-         str((_PKG / 'apparatus' / 'xml_notes_new_style.py').resolve())),
-        ('foureditions.alignment.patthana_align', str((_PKG / 'alignment' / 'patthana_align.py').resolve())),
-        ('foureditions.alignment.patthana_milestones', str((_PKG / 'alignment' / 'patthana_milestones.py').resolve())),
-        ('foureditions.alignment.patthana_pts', str((_PKG / 'alignment' / 'patthana_pts.py').resolve())),
-        ('foureditions.alignment.patthana_windows', str((_PKG / 'alignment' / 'patthana_windows.py').resolve())),
-        ('foureditions.alignment.own_path', str((_PKG / 'alignment' / 'own_path.py').resolve())),
-        ('foureditions.sources.pts_strip', str((_PKG / 'sources' / 'pts_strip.py').resolve())),
-        ('foureditions.sources.pts_corruption', str((_PKG / 'sources' / 'pts_corruption.py').resolve())),
-        ('foureditions.sources.pts_xml', str((_PKG / 'sources' / 'pts_xml.py').resolve())),
-        ('foureditions.sources.ce_peyyala', str((_PKG / 'sources' / 'ce_peyyala.py').resolve())),
-        ('foureditions.sources.ce_xml', str((_PKG / 'sources' / 'ce_xml.py').resolve())),
-        ('foureditions.alignment.ee_apart', str((_PKG / 'alignment' / 'ee_apart.py').resolve())),
-        ('foureditions.verification.patthana_verify', str((_PKG / 'verification' / 'patthana_verify.py').resolve()))]
+#:
+#: All that the collation and the writing of the XML run is here, with the programs that prepare
+#: windows (Jorge, 2026-12-25: «mover todo el código de colación a Cython»). Left out: `pure` and
+#: this file, that load and compile the rest; `config.runtime` and `config.paths`, that only name
+#: folders; and the reviewer's tools and the web, that do not collate.
+_PURE = {
+    'alignment': (
+        'collate', 'patthana_align', 'patthana_milestones', 'patthana_pts', 'patthana_windows',
+        'own_path', 'ee_apart', 'anchors', 'bounds', 'bounds_settle', 'ce_windows',
+        'ce_windows_build', 'colony', 'cython_aligner', 'dop_references', 'ee_apart_build',
+        'elementary', 'expansion', 'idf', 'index', 'pair_ja', 'pali_norm', 'patthana_windows_build',
+        'peyyala', 'sandhi', 'sequences', 'testimony', 'truncations_source',),
+    'rendering': (
+        'tex', 'facsimile',),
+    'apparatus': (
+        'collated', 'xml_notes', 'revision', 'unknown', 'xml_notes_new_style', 'compounds',
+        'dop_marks', 'frequency', 'publication', 'sigla',),
+    'verification': (
+        'verify', 'ground_truth', 'patthana_verify', 'concord', 'corruption', 'ee_validators',
+        'in_full', 'repetition', 'silence', 'visual_criterion',),
+    'sources': (
+        'pts_strip', 'pts_corruption', 'pts_xml', 'ce_peyyala', 'ce_xml', 'bjt', 'ce_errors',
+        'ee_errors', 'gretil', 'ke', 'layout_kinds', 'ms', 'ms_books', 'pali_script', 'pts',
+        'pts_clean', 'raw_map', 'se', 'se_errors', 'transcriptions', 'vri',),
+    'cli': (
+        'ref',),
+    'config': (
+        'unit_table',),
+}
+PURE = [(f'foureditions.{package}.{name}', str((_PKG / package / f'{name}.py').resolve()))
+        for package, names in _PURE.items() for name in names]
 
 
 def _safe_pkg_path(path: Path) -> Path:
@@ -172,7 +184,8 @@ def main(argv: list) -> int:
     build_temp = _safe_pkg_path(build_dir / 'temp')
     script_args = ['build_ext', '--inplace',
                    '--build-lib', str(build_lib),
-                   '--build-temp', str(build_temp)]
+                   '--build-temp', str(build_temp),
+                   '--parallel', str(JOBS)]
     extensions = []
     for m, pyx in zip(MODULES, PYXS):
         objects = []
@@ -194,7 +207,7 @@ def main(argv: list) -> int:
     pure_packages = {name.rsplit('.', 1)[0]: os.path.dirname(src) for name, src in PURE}
     setup(packages=['foureditions.accelerators', *pure_packages],
           package_dir={'foureditions.accelerators': ROOT, **pure_packages},
-          ext_modules=cythonize(extensions, language_level=3, quiet=True,
+          ext_modules=cythonize(extensions, language_level=3, quiet=True, nthreads=JOBS,
                                 include_path=[str(_PKG.parent)]),
           script_args=script_args)
     for _name, src in PURE:

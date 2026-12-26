@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Phase 3 of PLAN-concordancia-con-la-base.md: the witnesses that read the
 lemma as the base at each note, **verified**, written as `concord="Ce Se"`.
 
@@ -40,6 +41,9 @@ missing, not a claim set aside. This class does not enter the filter rounds,
 attribute gives the XML back as it was.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.concord')
 
 import collections
 import os

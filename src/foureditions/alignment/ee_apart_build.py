@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Makes `data/units/ee-aparte.json`: which paragraphs of the Yamaka, and which verses of the
 Cūḷaniddesa, the PTS prints, and with which of its words (`ee_apart`). It is not part of the collation.
 
@@ -8,6 +9,9 @@ the PTS from the first paired with one of its own to the last, if enough of them
 between two paragraphs is of the one before (an answer: `No.`), but for the sentence the next begins in.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.ee_apart_build')
 
 import json
 import sys
@@ -185,5 +189,9 @@ def main(argv: list) -> int:
     return 0
 
 
-if __name__ == '__main__':
+def _run_as_main():
     sys.exit(main(sys.argv[1:]))
+
+
+if __name__ == '__main__':
+    _run_as_main()

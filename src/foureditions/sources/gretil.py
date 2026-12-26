@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """gretil — the PTS read from GRETIL's files (phase 1 of `PLAN-gretil.md`).
 
     python3 gretil.py "DN I" 9          # one page: header, text and notes
@@ -32,6 +33,10 @@ are not certain, and `--compara` says how often they are right—:
   gives as a space, and so it stays.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.gretil')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import functools
@@ -837,5 +842,9 @@ def main(argv: list) -> int:
     return 0
 
 
-if __name__ == '__main__':
+def _run_as_main():
     sys.exit(main(sys.argv[1:]))
+
+
+if __name__ == '__main__':
+    _run_as_main()

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """referencias_dop — taxonomy of the DoP's references and their locus here.
 
 The DoP cites by PTS volume/page/line (`AN I 211,35`), by verse in the
@@ -7,6 +8,10 @@ parsed and the `foureditions` unit containing the locus is looked up: the page
 for the four nikāyas, the verse for the Th/Thī.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.dop_references')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import json

@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """What each word of a witness's sheet is in the edition's layout: a title, a colophon or body
 text (docs/PLAN-titulos.md, phase 2a; Jorge, 2026-12-11: «Primero, el algoritmo debe ser capaz
 de detectar títulos»).
@@ -33,8 +34,16 @@ How each edition says what a line is:
 """
 from __future__ import annotations
 
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.layout_kinds')
+
 import functools
 import re
+
+try:
+    from foureditions.accelerators import signals_fast as _signals_fast
+except ImportError:
+    _signals_fast = None
 
 TITLE, COLOPHON, BODY = 'title', 'colophon', 'body'
 
@@ -51,6 +60,9 @@ _NUMBERS = re.compile(r'^[\d\s.()\-–]+$')
 def is_colophon(text: str) -> bool:
     """Does this line close a text, by its last word (`niṭṭhitaṃ`, `samattaṃ`, an ordinal)?"""
     t = (text or '').strip().replace('ṁ', 'ṃ')
+    if _signals_fast is not None:        # the closing word is the last one: nothing before it is tried
+        k = _signals_fast.last_word(t)
+        return k >= 0 and _CLOSING.search(t, k) is not None
     return bool(t) and not _NUMBERS.match(t) and _CLOSING.search(t) is not None
 
 

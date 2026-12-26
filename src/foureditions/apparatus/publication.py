@@ -1,4 +1,9 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Atomic publication helpers, independent of the collation engine."""
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.publication')
+
 import os
 import shutil
 

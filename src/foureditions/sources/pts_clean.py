@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """The PTS text of GRETIL, preprocessed into plain files (Jorge, 2026-11-23: «el módulo debe
 omitir el aparato crítico completo y sus notas respectivas. Y limpiar manteniendo solo las tags de
 interés y el n° línea»; «aparato en fichero aparte, solo fuera de la colación»).
@@ -37,6 +38,9 @@ What is read back is `gretil.clean_page` after `pts_strip.strip`, letter for let
     python -m foureditions.sources.pts_clean --all      # rebuild every volume
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.pts_clean')
 
 import functools
 import hashlib
@@ -225,5 +229,9 @@ def main(argv: list) -> int:
     return 0
 
 
-if __name__ == '__main__':
+def _run_as_main():
     sys.exit(main(sys.argv[1:]))
+
+
+if __name__ == '__main__':
+    _run_as_main()

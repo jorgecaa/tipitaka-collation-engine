@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 r"""compuestos — the XML's elision cuts at words, not at letters.
 
 The previous rule (`tex.elide`) prints the difference plus one letter on each side.
@@ -37,6 +38,10 @@ Only for the XML: `elide_xml` calls here; the PDF stays with `tex.elide` and its
 rule of the difference plus one letter.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.compounds')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import difflib

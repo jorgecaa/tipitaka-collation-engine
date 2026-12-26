@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """expansion — opening a peyyāla by searching for the passage written elsewhere in the canon.
 
 Jorge's idea (2026-08-11). A peyyāla is not an anonymous gap: **it carries its own
@@ -32,6 +33,10 @@ Two things the canon forces to resolve, measured on the case of MN 14:
    depth runs out.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.expansion')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import re
@@ -320,7 +325,7 @@ def expand(text: str, edicion: str, avoid=(),
                      sin_abrir, propias)
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import sys
 
     from foureditions.alignment import collate as collate
@@ -338,6 +343,10 @@ if __name__ == '__main__':
         print(f'{e}: {len(txt[e].split())} → {x}')
         for z in x.zones[:6]:
             print(f'      {z}')
+
+
+if __name__ == '__main__':
+    _run_as_main()
 
 
 # ------------------------------------------------- the stretch, by content

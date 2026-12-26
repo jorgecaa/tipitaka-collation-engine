@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Raw (unnormalized) form of the words at a sheet address.
 
 Phase B of `docs/planes/PLAN-direccion-por-palabra.md`, §2.2–2.3: the one
@@ -16,6 +17,9 @@ Eᵉ 14,391 of 15,101 words mapped (95.3 %), Cᵉ 19,263 of 19,273, Sᵉ 11,836
 of 11,839. The Eᵉ failures are capitals, `…pe…` and glued punctuation.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.raw_map')
 
 import functools
 

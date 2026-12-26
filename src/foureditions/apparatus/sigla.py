@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """siglas — how a witness is written, in the four editions at once.
 
 Jorge's scheme (2026-08-12), brought from `../SuttaCAT`. Here lives **only the
@@ -32,6 +33,10 @@ correctly. Nineteen sigla are prefixes of another —`Cˢ` is of `Cˢʳ`, `Cˢ�
 that invariant the nesting would be ambiguous. `split()` uses it and `check()`
 verifies it; there is a test per module pinning it.
 """
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.sigla')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 import re
 from typing import Optional

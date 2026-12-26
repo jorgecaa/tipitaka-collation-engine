@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """ke — read the Cambodian edition from data/raw/khmer/Canonical/.
 
 The Cambodian corpus is exported in the same plain-text conventions as the
@@ -14,6 +15,10 @@ The canonical units table (ke-loci.tsv) is built by the Camboya project from
 its alignment to the Thai edition; this module only reads the corpus.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.ke')
+
 import json
 import os
 import re
@@ -462,7 +467,7 @@ def parse_ref(ref: str) -> Ref:
                'page')
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import sys
     if '--bases' in sys.argv:
         data = build_page_bases()
@@ -470,3 +475,7 @@ if __name__ == '__main__':
             json.dump(data, fh, ensure_ascii=False, indent=1, sort_keys=True)
             fh.write('\n')
         print(sum(len(x) for x in data.values()), 'páginas sin número impreso')
+
+
+if __name__ == '__main__':
+    _run_as_main()

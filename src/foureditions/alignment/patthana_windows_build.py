@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Makes `data/units/patthana-ventanas.json` (`patthana_windows`; docs/PLAN-patthana.md, phase 1).
 
     python -m foureditions.alignment.patthana_windows_build [--salida FILE] [--dudosas FILE]
@@ -25,6 +26,9 @@ Not part of the collation, which only reads the file.
    each with its date and its reason; they survive a new build.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.patthana_windows_build')
 
 import argparse
 import bisect
@@ -648,5 +652,9 @@ def main() -> None:
     print('secciones', len(windows['secciones']), 'cortes dudosos', len(doubtful))
 
 
-if __name__ == '__main__':
+def _run_as_main():
     main()
+
+
+if __name__ == '__main__':
+    _run_as_main()

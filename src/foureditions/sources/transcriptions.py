@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """PTS text of the works GRETIL lacks, read from the transcriptions
 reviewed by Jorge (`editorial/pts/transcripciones/<libro>.json`, the tool
 `/ee-transcripcion`): Nettippakaraṇa and Peṭakopadesa.
@@ -19,6 +20,10 @@ Rules:
   from the body. No other letter is touched (it is put in NFC, which is the same letter).
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.transcriptions')
+
 import json
 import os
 import re
@@ -215,8 +220,12 @@ def main() -> int:
     return 0
 
 
-if __name__ == '__main__':
+def _run_as_main():
     raise SystemExit(main())
+
+
+if __name__ == '__main__':
+    _run_as_main()
 
 
 def state(libro: str) -> dict:

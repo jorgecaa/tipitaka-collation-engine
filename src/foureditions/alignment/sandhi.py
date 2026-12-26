@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Phrase sandhi against compound: is a word-division difference a convention or a variant?
 
 Jorge, 2026-12-12: «"paṭhamaṃ jhānaṃ" es lectura variante de "paṭhamajjhānaṃ"»; the table of the
@@ -8,6 +9,9 @@ consonant) and that the DPD does not know is a convention: no variant («imaṃ 
 «imallokaṃ», «no ca āsavā» / «nocāasavā»).
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.sandhi')
 
 import functools
 import os

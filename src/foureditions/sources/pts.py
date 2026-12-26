@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """pts — read the PTS (Pali Text Society) edition from tipitaka.sqlite.
 
 Read-only library giving project scripts access to the Roman-script PTS
@@ -19,6 +20,10 @@ Two editions coexist in the file: 'mula' is the PTS canon, 'atthakatha' its
 commentaries. The default is always 'mula'.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.pts')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import functools
@@ -1561,7 +1566,7 @@ def page_for_ref(ref: str) -> Optional[Page]:
     return page(r.book_no, r.page_no) if r.resolvable else None
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import sys
     args = sys.argv[1:]
     if args[:1] == ['--manifiesto']:
@@ -1601,3 +1606,7 @@ if __name__ == '__main__':
             print(f'── {p} ── {p.head}\n{p.text}')
             if p.apparatus:
                 print(f'\n[aparato]\n{p.apparatus}')
+
+
+if __name__ == '__main__':
+    _run_as_main()

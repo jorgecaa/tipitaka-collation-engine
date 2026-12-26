@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """corrupcion — what is rotten in a text that is about to go out the door.
 
 The four source modules run it **before delivering** their already
@@ -54,10 +55,19 @@ decision of the project and not of a detector. A detector that decides is a dete
 nobody hears about.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.corruption')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import re
 from collections import Counter
+
+try:
+    from foureditions.accelerators import signals_fast as _signals_fast
+except ImportError:
+    _signals_fast = None
 
 # ---------------------------------------------------------------- signals
 # The marks of the four editions, all already translated: if one survives, the
@@ -91,6 +101,21 @@ _TESTS = (
 )
 
 
+def _review_fast(text: str) -> dict:
+    """`_review_by_patterns` with the patterns tried only where they can match."""
+    words, mark, digit, foreign = _signals_fast.signals(text)
+    if any(_ROMAN_NUMERAL.match(text, k) for k in words):
+        return _review_by_patterns(text)
+    out = {}
+    for name, n in (('marca de edición', len(_MARK.findall(text)) if mark else 0),
+                    ('llamada pegada', len(_CALL.findall(text)) if digit else 0),
+                    ('letra ajena', foreign),
+                    ('comentario', len(_COMMENT.findall(text)) if 'attho' in text else 0)):
+        if n:
+            out[name] = n
+    return out
+
+
 def review(text: str, edicion: str = '') -> dict:
     """What has been found, and how much of each thing. Empty = clean.
 
@@ -100,6 +125,11 @@ def review(text: str, edicion: str = '') -> dict:
     """
     if not text:
         return {}
+    return _review_by_patterns(text) if _signals_fast is None else _review_fast(text)
+
+
+def _review_by_patterns(text: str) -> dict:
+    """The reference of `review`."""
     # The Roman numeral is searched FIRST and covered: it carries `x` inside —`ccxxiii`
     # has two— and without covering it each Roman numeral also fired «letra ajena», which
     # is the same finding counted twice. A detector that counts double

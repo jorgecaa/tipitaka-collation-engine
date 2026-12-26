@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """PTS truncations, decided on the scan BEFORE collation (Jorge, 2026-11-14).
 
 Jorge: «hay partes que son problemáticas para el algoritmo. Esas partes requieren
@@ -31,6 +32,9 @@ collation removes them before anything else.  Written to
 fingerprint.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.truncations_source')
 
 import collections
 import functools
@@ -138,5 +142,9 @@ def main(argv=None) -> int:
     return 0
 
 
-if __name__ == '__main__':
+def _run_as_main():
     sys.exit(main())
+
+
+if __name__ == '__main__':
+    _run_as_main()

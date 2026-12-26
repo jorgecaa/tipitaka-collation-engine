@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """elementales — elementary operations on text, in NASM if compiled.
 
 `remove(t, c)` = `t.replace(c, '')` with `c` of one character (`elementary.asm`,
@@ -6,6 +7,10 @@ of one to three words, 3.3 µs against 9.0 µs on 3,000 characters. Without the 
 `str.replace`.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.elementary')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 try:

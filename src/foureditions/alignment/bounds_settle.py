@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """The last look at the edges `collate.bounded` leaves (docs/PLAN-localizacion.md, phase 3b;
 Jorge, 2026-12-22: «si», to the three corrections of the philological review of the notes).
 
@@ -15,6 +16,10 @@ own mark in the edition:
 
 Every rule returns the edge it was given where its mark is not there.
 """
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.bounds_settle')
+
 import difflib
 import re
 
@@ -375,7 +380,8 @@ def past_before(base: list, test: list, s: int, f: int, sig: str, uid: str, befo
     if len(head) > TAIL_WORDS:
         # a unit before, whole or nearly (AN 9.46, Eᵉ: AN 9.45)
         runs, theirs, ours = B._runs(head), B._runs(before), B._runs(base)
-        n, its, own = sum(runs.values()), *(sum(v for r, v in runs.items() if r in x) for x in (theirs, ours))
+        n = sum(runs.values())
+        its, own = (sum(v for r, v in runs.items() if r in x) for x in (theirs, ours))
         if its >= WHOLE_BEFORE * n and its - own >= WHOLE_MORE * n:
             return p
         return s

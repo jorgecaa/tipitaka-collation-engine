@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """se — read the Syāmaraṭṭha edition (Thai Royal Tipiṭaka) from Canonical/.
 
 Read-only library for the 45 canonical plain-text volumes from
@@ -18,6 +19,10 @@ printed Syāmaraṭṭha volume and page. `foureditions` also stores a line-base
 locator (`se_loc`), resolved by `at()`.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.se')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import os
@@ -732,7 +737,7 @@ def page_for_ref(ref: str) -> Optional[Page]:
     return page(r.volume, r.page_no) if r.resolvable else None
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import sys
     args = sys.argv[1:]
     if not args:
@@ -750,3 +755,7 @@ if __name__ == '__main__':
             print(f'── {p} ──\n{p.text}')
             if p.footnotes:
                 print('\n[aparato]\n' + '\n'.join(p.footnotes))
+
+
+if __name__ == '__main__':
+    _run_as_main()

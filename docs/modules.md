@@ -101,6 +101,20 @@ cli.main
   └─ report.publish / volume.publish_volume
 ```
 
+## Compiled modules
+
+Since 25 December 2026 every module that the collation and the writing of the XML run is compiled by
+Cython: 73 Python modules (`_PURE` in `cli/build_cython.py`), sealed to their source, and 19 kernels
+(`MODULES`, in `accelerators/`). `make cython` compiles up to three at once. A module new to that path
+goes into `_PURE`, with the header the others have; `tests/test_compiled_path.py` fails if one is
+missing. Left out, because they do not collate: `accelerators.pure` and `cli.build_cython`, that load
+and compile the rest; `config.runtime` and `config.paths`, that name folders; the reviewer's tools and
+the web. The vendored `collatex` and `rangeset` are only imported: none of their functions runs.
+
+Compiling a module as it is changes its speed little. What costs time goes to a kernel, with the
+Python version kept as the reference: `signals_fast` serves `verification.corruption.review` and
+`sources.layout_kinds.is_colophon`.
+
 ## What is not documented module by module
 
 The engine has 133 Python files. Not all are on the standalone collation path: research, the full

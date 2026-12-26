@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """vri — read the VRI edition (Burmese CST) from its XML.
 
 Read-only library for `vri-xml/`, the 61 Tipiṭaka files published by the
@@ -21,6 +22,10 @@ M = printed Burmese, V = VRI, P = PTS, T = Thai. These correspond to the
 four foureditions `page_*` columns.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.vri')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import difflib
@@ -883,7 +888,7 @@ def search(pattern: str, name: Optional[str] = None, limit: int = 50,
     return out
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import sys
     args = sys.argv[1:]
     if not args:
@@ -904,6 +909,10 @@ if __name__ == '__main__':
             print(p.text)
             if p.notes:
                 print('\n[variantes]\n' + '\n'.join(f'· {n}' for n in p.notes))
+
+
+if __name__ == '__main__':
+    _run_as_main()
 
 
 # ---------------------------------------------------------------- the commentaries

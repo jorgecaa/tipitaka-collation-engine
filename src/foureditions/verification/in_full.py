@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """in_full — does Cᵉ's page bear out that it writes a passage where the VRI abbreviates?
 
 docs/PLAN-peyyalas-ce.md, phase 4 (S4; 2026-12-23). `verify` has no method for `in full`: looking
@@ -20,6 +21,9 @@ A claim is a dict: `before` and `after`, the VRI's words on each side of the mar
 it has; `from` and `to`, the pages (`dn-1-3:282`).
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.in_full')
 
 import functools
 

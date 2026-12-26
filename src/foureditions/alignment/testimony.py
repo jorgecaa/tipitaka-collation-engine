@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """testimonio — what each edition declares in ITS apparatus, placed in the base.
 
     python3 testimonio.py "MN 14"
@@ -39,6 +40,10 @@ prefix of the clean body up to the annotated word is taken and exactly the
 same path the text followed when collated is applied to it. There is no shortcut.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.testimony')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import sys
@@ -829,5 +834,9 @@ def main() -> int:
     return 0
 
 
-if __name__ == '__main__':
+def _run_as_main():
     raise SystemExit(main())
+
+
+if __name__ == '__main__':
+    _run_as_main()

@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """The windows of Cᵉ, already worked out (docs/PLAN-ventanas-ce.md): where each unit of the base begins
 and ends in the Sinhala edition.
 
@@ -10,6 +11,9 @@ A row whose words are no longer in their place —a correction of Cᵉ moved the
 keeps the window of the general rule, and the collation counts it (`STALE`). No border is guessed here.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.ce_windows')
 
 import functools
 import json

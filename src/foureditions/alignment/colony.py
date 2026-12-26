@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """colmena — four ants walk their texts and the swarm coordinates them.
 
 Jorge's idea (2026-08-11). Each edition is an ant walking its own
@@ -28,6 +29,10 @@ than chance, **no span is asserted** — saying `om.` is preferred
 to inventing an abbreviation, the same rule that governs the whole project.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.colony')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import os
@@ -1006,7 +1011,7 @@ def inside(spans_: list, desde: int, hasta: int) -> bool:
     return any(a <= hasta and desde <= b for a, b in spans_ or ())
 
 
-if __name__ == '__main__':
+def _run_as_main():
     import sys
 
     from foureditions.alignment import collate as collate
@@ -1027,3 +1032,7 @@ if __name__ == '__main__':
         for a, b in ts[:6]:
             print(f'      {a}-{b} ({b - a + 1} palabras): '
                   f'…{" ".join(words[a:a + 5])} … {" ".join(words[max(a, b - 4):b + 1])}…')
+
+
+if __name__ == '__main__':
+    _run_as_main()

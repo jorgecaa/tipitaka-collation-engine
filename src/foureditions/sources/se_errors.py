@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """se_errores — the erroneous readings of Se pointed out by the Dictionary of Pāli (Cone).
 
 `se-errores.json` (built by `construye_se_err.py` from `Se.err.txt`)
@@ -7,6 +8,10 @@ and 8 are split by sub-entry. `for_volumes()` keeps only the works of
 the volumes we have active today.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.se_errors')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import json

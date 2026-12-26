@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """silence — what a witness's printed page has where the collation claims it omits the lemma.
 
 The quality score and the three routes set aside most omissions: the collation composed «Xᵉ
@@ -39,6 +40,9 @@ repeat its first two, so the right anchor is found at the lemma's own start with
 Cases, diagnosis and what was tried: docs/silencio-fabricados-pendientes.md.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.verification.silence')
 
 import difflib
 import functools
@@ -796,5 +800,9 @@ def main(argv: list = None) -> None:
     print(out, len(rows), dict(collections.Counter(r['veredicto'] for r in rows).most_common()))
 
 
-if __name__ == '__main__':
+def _run_as_main():
     main()
+
+
+if __name__ == '__main__':
+    _run_as_main()

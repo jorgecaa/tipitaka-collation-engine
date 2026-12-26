@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """ms — SuttaCentral's Mahāsaṅgīti, fifth witness of the collation.
 
 Reads the copy in `ms-pli/` (Pāli root text and layout of the four nikāyas, the Sutta Nipāta,
@@ -25,6 +26,10 @@ What the module knows of this edition:
   abbreviation marks, declared in `peyyala` as its own (`…pe…`, `…`, `(…)`).
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.ms')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
 import functools

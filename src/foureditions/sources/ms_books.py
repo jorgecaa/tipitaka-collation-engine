@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """ms_books — which Mahāsaṅgīti ids each VRI book holds, in the order of the text.
 
 Phase 1 of `docs/PLAN-ms-mapeo-1a1.md` (Jorge, 2026-12-11: «Sí, guárdalo y empieza la fase 1»).
@@ -25,6 +26,9 @@ first id the next book links, in that order; the last book of a collection runs 
 of the families it links. Every check of the run is listed by `doubts`.
 """
 from __future__ import annotations
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.ms_books')
 
 import collections
 import functools
@@ -691,7 +695,7 @@ def book_texts(vri_file: str) -> dict:
     runs = unit_runs(vri_file, units)[0]
     out = {units[i]['id']: unit_text(vri_file, i, runs) for i in runs}
     os.makedirs(root, exist_ok=True)
-    tmp = path + '.tmp'
+    tmp = f'{path}.{os.getpid()}.tmp'       # several processes may make it at once
     with open(tmp, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False)
     os.replace(tmp, path)

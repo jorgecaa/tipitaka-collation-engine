@@ -1,3 +1,4 @@
+# cython: annotation_typing=False, infer_types=False, binding=True, language_level=3
 """Table of verse equivalences of the Jātaka: VRI ↔ PTS (GRETIL), Thai and Sinhalese (BJT).
 
 Writes `revision-ja/equivalencias_ja.tsv` (one row per VRI verse) and
@@ -32,6 +33,10 @@ The VRI and the PTS number the Mahānipāta in another order (`VRI_TO_PTS`, meas
 
 Usage: python3 emparejar_ja.py   (about 13 minutes) · --capa (the links layer, revision-ja/enlaces.json)
 """
+
+from foureditions.accelerators import pure as _pure
+_COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.pair_ja')
+
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 import collections
 import csv
@@ -543,7 +548,7 @@ def main():
     print(f'{len(rows)} filas en {os.path.relpath(OUTPUT, ROOT)}; {time.time() - t0:.0f} s')
 
 
-if __name__ == '__main__':
+def _run_as_main():
     if '--capa' in sys.argv:
         with open(LAYER, 'w', encoding='utf-8') as fh:
             json.dump({'fecha': '2026-10-29', 'origen': 'emparejar_ja.TRAMOS_SIN_TABLA, VRI_SIN_TABLA, BJT_SIN_TABLA',
@@ -552,3 +557,7 @@ if __name__ == '__main__':
         print(f'{len(layer())} filas en {os.path.relpath(LAYER, ROOT)}')
     else:
         main()
+
+
+if __name__ == '__main__':
+    _run_as_main()
