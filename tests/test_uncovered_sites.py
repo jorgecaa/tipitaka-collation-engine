@@ -117,3 +117,15 @@ def test_a_word_missing_beside_a_spelling_is_counted():
     # another spelling, or a sandhi, that no note says is not owed either
     base = 'evaṃ naaraṇo gahīto ñāyamārādhessati hoti'.split()
     assert not M.more_than(note, base, 'evaṃ nāraṇo gahito ñāyaṃ ārādhessati hoti'.split(), (1, 4, 1, 5), [False] * 5)
+
+
+@pytest.mark.skipif(not os.path.exists(project_path('data', 'derived', 'foureditions.json')),
+                    reason='needs the derived units table')
+def test_ce_is_measured_in_its_window():
+    """The pages of SN 47.16 begin with Bāhiya's sutta, which says nearly the same."""
+    from foureditions.alignment import collate as co
+    units, sheets = co._units(), {}
+    text = co.texts(units, co.locate(units, 'SN 47.16'), {}, sheets=sheets)['bjt']
+    words, marks = M.in_window(text, sheets)
+    assert 'uttiya' in words and 'bāhiya' in M.marks_map(text)[0] and 'bāhiya' not in words
+    assert all(0 <= m <= len(words) for m in marks)

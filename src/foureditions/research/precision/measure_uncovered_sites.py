@@ -69,6 +69,10 @@ measured on it: each section or paragraph against what the PTS prints for it (`o
 is no site, nor is a place that touches a word it cuts short: neither is owed a note, and neither counts,
 covered or not. `ee_apart` has all their units, not a sample.
 
+**Cᵉ is measured in its window** (Jorge, 2026-12-26): the words between the borders the collation uses
+(`in_window`), not all those of its pages. Until that day a unit whose window had been put right was compared
+with the text it had been taken away from.
+
 **The new style is measured from all the notes, not from those it keeps** (Jorge, 2026-12-25). A site is first
 classified as in the full XML; then it is left out, told or lost alike, if the site itself or every note on it is
 of what the style does not owe (`outside`), and those notes account for all that differs there (`more_than`). Until that day only the notes kept were read: a title, a note next
@@ -288,6 +292,25 @@ def only_title(i1: int, i2: int, titles: list, aside: set, is_covered: bool) -> 
     return not is_covered and any(i in aside for i in (range(i1, i2) if i2 > i1 else (i1 - 1, i1)))
 
 
+def in_window(text: str, sheets: dict, e: str = 'bjt') -> tuple:
+    """`marks_map` of the words of `text` the collation compares: those between the borders of the unit's window
+    (`collate._window_exception`), where it has one. `collate.texts` gives the pages where the unit is, with its
+    neighbours, and in Cᵉ the first text of them may be of another sutta that says nearly the same (SN 47.16:
+    Bāhiya's, for Uttiya's)."""
+    from foureditions.alignment import collate as co
+    words, marks = marks_map(text)
+    said = co._for_collation_words(co._with_origins(text, co._address_sheets(sheets, e)))
+    cut = co._window_exception(said, sheets, e, {})
+    if cut is None:
+        return words, marks
+    said, cut = said.split(), cut.split()
+    first = next((i for i, w in enumerate(said) if cut and w is cut[0]), None)
+    last = first + len(cut) if cut else 0
+    if first is None or [str(w) for w in said] != words or [str(w) for w in cut] != words[first:last]:
+        raise ValueError(f'{sheets.get(co.UNIT_ID)}: the window of {e} is not a run of its words')
+    return words[first:last], {m - first for m in marks if first <= m <= last}
+
+
 def aligned(uid: str, folder: str, only: str = '') -> tuple:
     """What is compared of a unit, the same for the two styles: `(record, words of the base, its marks, whether
     they are those collated, {witness: (words, marks, blocks)})`."""
@@ -295,7 +318,8 @@ def aligned(uid: str, folder: str, only: str = '') -> tuple:
     _, acta = pickle.load(open(os.path.join(folder, re.sub(r'\W', '_', uid) + '.pkl'), 'rb'))
     base = acta['lema_base']
     U = co._units()
-    txt = co.texts(U, co.locate(U, uid), {}, sheets={})
+    sheets = {}
+    txt = co.texts(U, co.locate(U, uid), {}, sheets=sheets)
     bw, bmarks = marks_map(txt['vri'])
     if bw != base:
         bmarks = set()          # coordinates do not match: no base marks (counted below)
@@ -309,7 +333,7 @@ def aligned(uid: str, folder: str, only: str = '') -> tuple:
             continue
         t = txt.get(cb.KEY.get(w))
         if t:
-            ww, wmarks = marks_map(t)
+            ww, wmarks = in_window(t, sheets) if w == 'Ce' else marks_map(t)
             found[w] = (ww, wmarks, blocks(base, ww))
     return acta, base, bmarks, bw == base, found
 
