@@ -397,7 +397,7 @@ notes, beside 9,970 of Eᵉ.
   supported by that check, are still published as `absent`.
 - **Additions not confirmed** by the check no longer use the score of the confirmed ones.
 
-**Since 26 December 2026** (from the next regeneration on):
+**Since 26 December 2026**:
 
 - **A reading that gives what the edition prints** (`PRINTED_TEXT`, `apparatus/printed_text.py`). A reading,
   omission or addition of Sᵉ, Kᵉ, Cᵉ or Eᵉ set aside only by its score or its routes is reliable when the base,

@@ -3,12 +3,12 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 292,384 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 292,429 notes
 with the readings of the other editions (26 December 2026). A shorter version, the
-*new style*, keeps 165,912 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 172,396 notes: the kinds of data a printed critical apparatus shows.
 
-**How complete is it?** Of every 100 readings it should have by its own rules, the new style has **87** and lacks **13**.
-The full notes have **96**, 5 of them marked unreliable, and lack **4**. This counts what is there, not
+**How complete is it?** Of every 100 readings it should have by its own rules, the new style has **90** and lacks **10**.
+The full notes have **96**, 3 of them marked unreliable, and lack **4**. This counts what is there, not
 whether it is right: see [How much it finds](#how-much-it-finds).
 
 The source texts are included. The notes are made by a program, and they were
@@ -248,6 +248,11 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   abbreviation marks. The notes of Cᵉ change in 645 text units; they were not checked one by one. The complete test
   suite was run on that code: 1,465 passed, 6 were skipped, 1 failed as expected and 2 failed, because they asked for a
   note of its own where the silence is now told in a longer note; the test was corrected and passes.
+- All 61 files, and the new style, were made again later that day, without errors: 292,429 notes. About 15,200 more readings
+  are given as reliable, nearly all by a new rule: a reading set aside is reliable if it gives, letter by letter, what the edition's
+  text has there ([rules.md](docs/rules.md), §9). It does not reach Mᵉ. Samples of what it lets in were read, not all of it.
+  About 300 readings are no longer given as reliable, 240 of them labels of the Yamaka, which now count as headings. The complete
+  test suite was run on that code: 1,486 passed, 6 were skipped and 1 failed as expected.
 
 ## How much it finds
 
@@ -260,36 +265,38 @@ What the rules leave out on purpose (in the new style: spelling, sandhi, word di
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
 counted, not a sample, and each reading counts one (26 December 2026).
 
-**The new style** should have 307,313 readings. It has 86.8% of them.
+**The new style** should have 306,910 readings. It has 90.1% of them.
 
 | Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |
 |---|---|---|---|---|
-| **All** | 86.8% | 13.2% | 7.6% | 5.6% |
-| Sᵉ | 89.9% | 10.1% | 6.9% | 3.2% |
-| Kᵉ | 89.4% | 10.6% | 7.7% | 2.9% |
-| Cᵉ | 85.2% | 14.8% | 7.4% | 7.5% |
+| **All** | 90.1% | 9.9% | 4.7% | 5.2% |
+| Sᵉ | 93.3% | 6.7% | 3.8% | 2.9% |
+| Kᵉ | 93.0% | 7.0% | 4.4% | 2.6% |
+| Cᵉ | 88.3% | 11.7% | 4.6% | 7.1% |
 | Mᵉ | 84.9% | 15.1% | 2.0% | 13.1% |
-| Eᵉ | 83.5% | 16.5% | 8.7% | 7.8% |
+| Eᵉ | 86.8% | 13.2% | 5.8% | 7.4% |
 
-It lacks 10.4% of the places where an edition has other words, 21.5% of those where it lacks words, and
-30.1% of those where it adds words. The least complete books are the Yamaka (it lacks 35.6%), the Dhammapada (29.8%)
-and the Paṭṭhāna (22.3%).
+It lacks 8.0% of the places where an edition has other words, 13.8% of those where it lacks words, and
+25.5% of those where it adds words. The least complete books are the Paṭṭhāna (it lacks 19.8%), the Saṃyutta (14.5%)
+and the Vinaya (14.2%).
 
-**The full notes** should have 454,119 readings. They have 95.8% of them, because they also show the unreliable ones.
+On the files before these, measured in the same way, it lacked 12.9%. The figure given then, 13.2%, counted the labels of the Yamaka.
+
+**The full notes** should have 454,231 readings. They have 96.0% of them, because they also show the unreliable ones.
 
 | Edition | They have | Reliable | Marked unreliable | They lack |
 |---|---|---|---|---|
-| **All** | 95.8% | 90.7% | 5.1% | 4.2% |
-| Sᵉ | 97.5% | 93.1% | 4.4% | 2.5% |
-| Kᵉ | 97.8% | 93.0% | 4.8% | 2.2% |
-| Cᵉ | 94.5% | 89.0% | 5.5% | 5.5% |
+| **All** | 96.0% | 93.0% | 3.0% | 4.0% |
+| Sᵉ | 97.7% | 95.4% | 2.2% | 2.3% |
+| Kᵉ | 98.0% | 95.5% | 2.5% | 2.0% |
+| Cᵉ | 94.8% | 91.3% | 3.5% | 5.2% |
 | Mᵉ | 91.1% | 89.8% | 1.3% | 8.9% |
-| Eᵉ | 93.6% | 87.6% | 6.0% | 6.4% |
+| Eᵉ | 93.9% | 90.2% | 3.7% | 6.1% |
 
 What these figures do not say:
 
 - They do not say that a reading is right, only that there is a note in that place.
-- They do not say that 13% of the text is wrong: they count the places where the editions differ, not all the words.
+- They do not say that 10% of the text is wrong: they count the places where the editions differ, not all the words.
 - A program decides what should be there. If it sets aside a real difference by mistake, more is missing than it says.
 - The editions are compared in their digital texts, not in the printed books.
 
@@ -301,8 +308,8 @@ These two figures are an older way of measuring. They come from a sample of 60 t
 units weigh more, so they are not the same as those above. There are two, because the published notes and the new style do not owe the same
 things.
 
-Both were measured on 26 December 2026, on the XML published then: the notes and the new style
-of 26 December, with Eᵉ in the Yamaka, the Paṭṭhāna and the Cūḷaniddesa. Since 14 December a
+Both were measured on 26 December 2026, on the files made first that day, and not again on those published now: the notes and
+the new style of that time, with Eᵉ in the Yamaka, the Paṭṭhāna and the Cūḷaniddesa. Since 14 December a
 reading counts as reliable only by its own score and the verification rounds: the other ways in
 (support of other editions, second chance, printed page, literal address…) are off
 ([rules.md](docs/rules.md)).

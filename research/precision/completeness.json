@@ -1,725 +1,725 @@
 {
- "collation": "6ef559b87548e741",
+ "collation": "4e7a95418cf21abe",
  "units": 6249,
  "new_style": {
   "all": {
-   "shown": 266852,
+   "shown": 276565,
    "doubtful": 0,
-   "held": 23396,
-   "absent": 17065,
-   "due": 307313,
-   "appears": 0.8683394454513802,
-   "missing": 0.1316605545486198
+   "held": 14321,
+   "absent": 16024,
+   "due": 306910,
+   "appears": 0.9011273663288912,
+   "missing": 0.09887263367110877
   },
   "by_witness": {
    "Se": {
-    "shown": 68920,
+    "shown": 71199,
     "doubtful": 0,
-    "held": 5327,
-    "absent": 2438,
-    "due": 76685,
-    "appears": 0.8987416052683054,
-    "missing": 0.10125839473169462
+    "held": 2923,
+    "absent": 2219,
+    "due": 76341,
+    "appears": 0.9326443195661571,
+    "missing": 0.06735568043384288
    },
    "Ce": {
-    "shown": 63952,
+    "shown": 66252,
     "doubtful": 0,
-    "held": 5520,
-    "absent": 5617,
-    "due": 75089,
-    "appears": 0.8516826698983873,
-    "missing": 0.14831733010161274
+    "held": 3485,
+    "absent": 5304,
+    "due": 75041,
+    "appears": 0.8828773603763276,
+    "missing": 0.11712263962367242
    },
    "Ms": {
-    "shown": 3430,
+    "shown": 3429,
     "doubtful": 0,
     "held": 79,
     "absent": 531,
-    "due": 4040,
-    "appears": 0.849009900990099,
-    "missing": 0.150990099009901
+    "due": 4039,
+    "appears": 0.8489725179499876,
+    "missing": 0.15102748205001237
    },
    "Ee": {
-    "shown": 70138,
+    "shown": 73201,
     "doubtful": 0,
-    "held": 7268,
-    "absent": 6551,
-    "due": 83957,
-    "appears": 0.8354038376788118,
-    "missing": 0.16459616232118823
+    "held": 4905,
+    "absent": 6208,
+    "due": 84314,
+    "appears": 0.8681950802950874,
+    "missing": 0.1318049197049126
    },
    "Ke": {
-    "shown": 60412,
+    "shown": 62484,
     "doubtful": 0,
-    "held": 5202,
-    "absent": 1928,
-    "due": 67542,
-    "appears": 0.8944360546030617,
-    "missing": 0.10556394539693825
+    "held": 2929,
+    "absent": 1762,
+    "due": 67175,
+    "appears": 0.930167473018236,
+    "missing": 0.06983252698176401
    }
   },
   "by_kind": {
    "other words": {
-    "shown": 220694,
+    "shown": 227106,
     "doubtful": 0,
-    "held": 16168,
-    "absent": 9393,
-    "due": 246255,
-    "appears": 0.8962010923636068,
-    "missing": 0.10379890763639321
+    "held": 10389,
+    "absent": 9230,
+    "due": 246725,
+    "appears": 0.9204823183706556,
+    "missing": 0.07951768162934436
    },
    "words the edition lacks": {
-    "shown": 31718,
+    "shown": 33855,
     "doubtful": 0,
-    "held": 6488,
-    "absent": 2204,
-    "due": 40410,
-    "appears": 0.7849047265528335,
-    "missing": 0.2150952734471665
+    "held": 3309,
+    "absent": 2090,
+    "due": 39254,
+    "appears": 0.8624598767004636,
+    "missing": 0.13754012329953635
    },
    "words the edition adds": {
-    "shown": 14440,
+    "shown": 15604,
     "doubtful": 0,
-    "held": 740,
-    "absent": 5468,
-    "due": 20648,
-    "appears": 0.6993413405656722,
-    "missing": 0.3006586594343278
+    "held": 623,
+    "absent": 4704,
+    "due": 20931,
+    "appears": 0.7454971095504276,
+    "missing": 0.2545028904495724
    }
   },
   "by_book": {
    "Paṭṭh": {
-    "shown": 21126,
+    "shown": 21827,
     "doubtful": 0,
-    "held": 1730,
-    "absent": 4321,
-    "due": 27177,
-    "appears": 0.7773484932111712,
-    "missing": 0.22265150678882883
+    "held": 1206,
+    "absent": 4174,
+    "due": 27207,
+    "appears": 0.802256772154225,
+    "missing": 0.19774322784577503
    },
    "Vin": {
-    "shown": 32755,
+    "shown": 33793,
     "doubtful": 0,
-    "held": 2928,
-    "absent": 3558,
-    "due": 39241,
-    "appears": 0.8347136923116129,
-    "missing": 0.16528630768838715
+    "held": 2110,
+    "absent": 3479,
+    "due": 39382,
+    "appears": 0.8580823726575593,
+    "missing": 0.14191762734244073
    },
    "Yam": {
-    "shown": 4770,
+    "shown": 5311,
     "doubtful": 0,
-    "held": 1897,
-    "absent": 740,
-    "due": 7407,
-    "appears": 0.6439854191980559,
-    "missing": 0.35601458080194415
+    "held": 241,
+    "absent": 463,
+    "due": 6015,
+    "appears": 0.882959268495428,
+    "missing": 0.11704073150457195
    },
    "Ps": {
-    "shown": 7973,
+    "shown": 8230,
     "doubtful": 0,
-    "held": 588,
-    "absent": 304,
-    "due": 8865,
-    "appears": 0.8993795826283136,
-    "missing": 0.10062041737168637
+    "held": 407,
+    "absent": 254,
+    "due": 8891,
+    "appears": 0.9256551569002361,
+    "missing": 0.07434484309976386
    },
    "DN": {
-    "shown": 17729,
+    "shown": 18286,
     "doubtful": 0,
-    "held": 1043,
-    "absent": 712,
-    "due": 19484,
-    "appears": 0.9099260932046808,
-    "missing": 0.09007390679531924
+    "held": 628,
+    "absent": 617,
+    "due": 19531,
+    "appears": 0.936255184066356,
+    "missing": 0.063744815933644
    },
    "Nidd II": {
-    "shown": 6002,
+    "shown": 6429,
     "doubtful": 0,
-    "held": 915,
-    "absent": 290,
-    "due": 7207,
-    "appears": 0.8328014430414874,
-    "missing": 0.1671985569585126
+    "held": 531,
+    "absent": 279,
+    "due": 7239,
+    "appears": 0.8881060920016577,
+    "missing": 0.11189390799834231
    },
    "Peṭ": {
-    "shown": 2908,
+    "shown": 3016,
     "doubtful": 0,
-    "held": 204,
-    "absent": 69,
-    "due": 3181,
-    "appears": 0.9141779314680918,
-    "missing": 0.08582206853190821
+    "held": 108,
+    "absent": 66,
+    "due": 3190,
+    "appears": 0.9454545454545454,
+    "missing": 0.054545454545454564
    },
    "Dhs": {
-    "shown": 2646,
+    "shown": 2723,
     "doubtful": 0,
-    "held": 160,
-    "absent": 170,
-    "due": 2976,
-    "appears": 0.8891129032258065,
-    "missing": 0.1108870967741935
+    "held": 94,
+    "absent": 156,
+    "due": 2973,
+    "appears": 0.9159098553649512,
+    "missing": 0.08409014463504882
    },
    "Kv": {
-    "shown": 7243,
+    "shown": 7483,
     "doubtful": 0,
-    "held": 421,
-    "absent": 316,
-    "due": 7980,
-    "appears": 0.9076441102756893,
-    "missing": 0.09235588972431075
+    "held": 244,
+    "absent": 295,
+    "due": 8022,
+    "appears": 0.9328097731239092,
+    "missing": 0.06719022687609078
    },
    "Vibh": {
-    "shown": 5832,
+    "shown": 6068,
     "doubtful": 0,
-    "held": 499,
-    "absent": 358,
-    "due": 6689,
-    "appears": 0.8718792046643743,
-    "missing": 0.1281207953356257
+    "held": 342,
+    "absent": 327,
+    "due": 6737,
+    "appears": 0.9006976398990648,
+    "missing": 0.09930236010093518
    },
    "Nidd I": {
-    "shown": 12728,
+    "shown": 13521,
     "doubtful": 0,
-    "held": 1298,
-    "absent": 582,
-    "due": 14608,
-    "appears": 0.871303395399781,
-    "missing": 0.12869660460021903
+    "held": 561,
+    "absent": 564,
+    "due": 14646,
+    "appears": 0.923187218353134,
+    "missing": 0.076812781646866
    },
    "Ja": {
-    "shown": 21571,
+    "shown": 22088,
     "doubtful": 0,
-    "held": 1277,
-    "absent": 496,
-    "due": 23344,
-    "appears": 0.9240490061686086,
-    "missing": 0.07595099383139137
+    "held": 870,
+    "absent": 451,
+    "due": 23409,
+    "appears": 0.9435687128882054,
+    "missing": 0.05643128711179457
    },
    "Nett": {
-    "shown": 1884,
+    "shown": 1929,
     "doubtful": 0,
-    "held": 147,
-    "absent": 89,
-    "due": 2120,
-    "appears": 0.8886792452830189,
-    "missing": 0.11132075471698111
+    "held": 108,
+    "absent": 86,
+    "due": 2123,
+    "appears": 0.9086198775317946,
+    "missing": 0.09138012246820537
    },
    "Dhātuk": {
-    "shown": 1759,
+    "shown": 1834,
     "doubtful": 0,
-    "held": 201,
-    "absent": 160,
-    "due": 2120,
-    "appears": 0.8297169811320755,
-    "missing": 0.17028301886792452
+    "held": 136,
+    "absent": 158,
+    "due": 2128,
+    "appears": 0.8618421052631579,
+    "missing": 0.13815789473684215
    },
    "MN": {
-    "shown": 25411,
+    "shown": 26125,
     "doubtful": 0,
-    "held": 1375,
-    "absent": 1183,
-    "due": 27969,
-    "appears": 0.9085415996281597,
-    "missing": 0.09145840037184028
+    "held": 811,
+    "absent": 1117,
+    "due": 28053,
+    "appears": 0.931272947634834,
+    "missing": 0.06872705236516596
    },
    "Mil": {
-    "shown": 1796,
+    "shown": 1857,
     "doubtful": 0,
-    "held": 121,
-    "absent": 174,
-    "due": 2091,
-    "appears": 0.8589191774270684,
-    "missing": 0.14108082257293164
+    "held": 67,
+    "absent": 171,
+    "due": 2095,
+    "appears": 0.8863961813842482,
+    "missing": 0.11360381861575175
    },
    "Tha-ap": {
-    "shown": 16598,
+    "shown": 16929,
     "doubtful": 0,
-    "held": 1006,
-    "absent": 317,
-    "due": 17921,
-    "appears": 0.926175994643156,
-    "missing": 0.07382400535684397
+    "held": 734,
+    "absent": 311,
+    "due": 17974,
+    "appears": 0.9418604651162791,
+    "missing": 0.05813953488372092
    },
    "SN": {
-    "shown": 22907,
+    "shown": 24065,
     "doubtful": 0,
-    "held": 3693,
-    "absent": 1385,
-    "due": 27985,
-    "appears": 0.8185456494550652,
-    "missing": 0.18145435054493475
+    "held": 2765,
+    "absent": 1309,
+    "due": 28139,
+    "appears": 0.8552187355627421,
+    "missing": 0.14478126443725792
    },
    "AN": {
-    "shown": 30189,
+    "shown": 31210,
     "doubtful": 0,
-    "held": 2182,
-    "absent": 1214,
-    "due": 33585,
-    "appears": 0.8988834301027244,
-    "missing": 0.10111656989727558
+    "held": 1373,
+    "absent": 1140,
+    "due": 33723,
+    "appears": 0.9254811256412537,
+    "missing": 0.07451887435874627
    },
    "Bv": {
-    "shown": 2441,
+    "shown": 2549,
     "doubtful": 0,
-    "held": 183,
-    "absent": 75,
-    "due": 2699,
-    "appears": 0.9044090403853279,
-    "missing": 0.09559095961467212
+    "held": 77,
+    "absent": 74,
+    "due": 2700,
+    "appears": 0.9440740740740741,
+    "missing": 0.055925925925925934
    },
    "Thī-ap": {
-    "shown": 4042,
+    "shown": 4126,
     "doubtful": 0,
-    "held": 173,
-    "absent": 41,
-    "due": 4256,
-    "appears": 0.9497180451127819,
-    "missing": 0.050281954887218094
+    "held": 96,
+    "absent": 40,
+    "due": 4262,
+    "appears": 0.9680900985452839,
+    "missing": 0.03190990145471606
    },
    "Pv": {
-    "shown": 2369,
+    "shown": 2401,
     "doubtful": 0,
-    "held": 104,
+    "held": 75,
     "absent": 66,
-    "due": 2539,
-    "appears": 0.9330445057109098,
-    "missing": 0.0669554942890902
+    "due": 2542,
+    "appears": 0.9445318646734855,
+    "missing": 0.05546813532651451
    },
    "Ud": {
-    "shown": 2380,
+    "shown": 2482,
     "doubtful": 0,
-    "held": 215,
-    "absent": 123,
-    "due": 2718,
-    "appears": 0.8756438557763061,
-    "missing": 0.1243561442236939
+    "held": 136,
+    "absent": 118,
+    "due": 2736,
+    "appears": 0.9071637426900585,
+    "missing": 0.0928362573099415
    },
    "Snp": {
-    "shown": 3308,
+    "shown": 3370,
     "doubtful": 0,
-    "held": 202,
-    "absent": 79,
-    "due": 3589,
-    "appears": 0.9217052103650042,
-    "missing": 0.07829478963499581
+    "held": 158,
+    "absent": 78,
+    "due": 3606,
+    "appears": 0.9345535219079312,
+    "missing": 0.06544647809206883
    },
    "Thag": {
-    "shown": 2424,
+    "shown": 2471,
     "doubtful": 0,
-    "held": 152,
-    "absent": 70,
-    "due": 2646,
-    "appears": 0.9160997732426304,
-    "missing": 0.08390022675736963
+    "held": 114,
+    "absent": 69,
+    "due": 2654,
+    "appears": 0.9310474755086662,
+    "missing": 0.06895252449133382
    },
    "Vv": {
-    "shown": 2092,
+    "shown": 2156,
     "doubtful": 0,
-    "held": 182,
+    "held": 121,
     "absent": 51,
-    "due": 2325,
-    "appears": 0.8997849462365591,
-    "missing": 0.10021505376344086
+    "due": 2328,
+    "appears": 0.9261168384879725,
+    "missing": 0.07388316151202745
    },
    "Thig": {
-    "shown": 1501,
+    "shown": 1551,
     "doubtful": 0,
-    "held": 109,
-    "absent": 41,
+    "held": 60,
+    "absent": 40,
     "due": 1651,
-    "appears": 0.9091459721380981,
-    "missing": 0.09085402786190189
+    "appears": 0.9394306480920654,
+    "missing": 0.060569351907934554
    },
    "Dhp": {
-    "shown": 478,
+    "shown": 653,
     "doubtful": 0,
-    "held": 181,
-    "absent": 22,
-    "due": 681,
-    "appears": 0.7019089574155654,
-    "missing": 0.29809104258443464
+    "held": 23,
+    "absent": 15,
+    "due": 691,
+    "appears": 0.9450072358900145,
+    "missing": 0.05499276410998555
    },
    "Cp": {
-    "shown": 820,
+    "shown": 831,
     "doubtful": 0,
-    "held": 16,
+    "held": 9,
     "absent": 11,
-    "due": 847,
-    "appears": 0.9681227863046045,
-    "missing": 0.031877213695395534
+    "due": 851,
+    "appears": 0.9764982373678026,
+    "missing": 0.023501762632197387
    },
    "Khp": {
-    "shown": 153,
+    "shown": 157,
     "doubtful": 0,
-    "held": 18,
+    "held": 14,
     "absent": 3,
     "due": 174,
-    "appears": 0.8793103448275862,
-    "missing": 0.12068965517241381
+    "appears": 0.9022988505747126,
+    "missing": 0.0977011494252874
    },
    "Iti": {
-    "shown": 1017,
+    "shown": 1094,
     "doubtful": 0,
-    "held": 176,
-    "absent": 45,
+    "held": 102,
+    "absent": 42,
     "due": 1238,
-    "appears": 0.821486268174475,
-    "missing": 0.178513731825525
+    "appears": 0.8836833602584814,
+    "missing": 0.11631663974151862
    }
   }
  },
  "full": {
   "all": {
-   "shown": 411742,
-   "doubtful": 23203,
-   "held": 565,
-   "absent": 18609,
-   "due": 454119,
-   "appears": 0.9577775869320596,
-   "missing": 0.04222241306794039
+   "shown": 422628,
+   "doubtful": 13482,
+   "held": 564,
+   "absent": 17557,
+   "due": 454231,
+   "appears": 0.9601062014701771,
+   "missing": 0.03989379852982289
   },
   "by_witness": {
    "Se": {
-    "shown": 108399,
-    "doubtful": 5076,
+    "shown": 110851,
+    "doubtful": 2595,
     "held": 132,
-    "absent": 2790,
-    "due": 116397,
-    "appears": 0.9748962602128921,
-    "missing": 0.025103739787107893
+    "absent": 2568,
+    "due": 116146,
+    "appears": 0.9767533965870542,
+    "missing": 0.02324660341294582
    },
    "Ce": {
-    "shown": 95065,
-    "doubtful": 5904,
+    "shown": 97660,
+    "doubtful": 3743,
     "held": 81,
-    "absent": 5809,
-    "due": 106859,
-    "appears": 0.9448806371012268,
-    "missing": 0.05511936289877317
+    "absent": 5494,
+    "due": 106978,
+    "appears": 0.9478864813326104,
+    "missing": 0.05211351866738956
    },
    "Ms": {
-    "shown": 5849,
+    "shown": 5848,
     "doubtful": 85,
     "held": 10,
     "absent": 571,
-    "due": 6515,
-    "appears": 0.9108211818879509,
-    "missing": 0.08917881811204909
+    "due": 6514,
+    "appears": 0.9108074915566472,
+    "missing": 0.0891925084433528
    },
    "Ee": {
-    "shown": 101981,
-    "doubtful": 6956,
-    "held": 221,
-    "absent": 7237,
-    "due": 116395,
-    "appears": 0.9359250826925555,
-    "missing": 0.06407491730744452
+    "shown": 105499,
+    "doubtful": 4331,
+    "held": 220,
+    "absent": 6890,
+    "due": 116940,
+    "appears": 0.9391995895330939,
+    "missing": 0.060800410466906096
    },
    "Ke": {
-    "shown": 100448,
-    "doubtful": 5182,
+    "shown": 102770,
+    "doubtful": 2728,
     "held": 121,
-    "absent": 2202,
-    "due": 107953,
-    "appears": 0.9784813761544375,
-    "missing": 0.021518623845562468
+    "absent": 2034,
+    "due": 107653,
+    "appears": 0.9799819791366706,
+    "missing": 0.020018020863329378
    }
   },
   "by_kind": {
    "other words": {
-    "shown": 363829,
-    "doubtful": 16373,
+    "shown": 371416,
+    "doubtful": 9941,
     "held": 272,
-    "absent": 10921,
-    "due": 391395,
-    "appears": 0.9714022918023991,
-    "missing": 0.02859770819760088
+    "absent": 10749,
+    "due": 392378,
+    "appears": 0.9719122886604243,
+    "missing": 0.02808771133957566
    },
    "words the edition lacks": {
-    "shown": 31821,
-    "doubtful": 6367,
-    "held": 41,
-    "absent": 2204,
-    "due": 40433,
-    "appears": 0.9444760467934608,
-    "missing": 0.055523953206539245
+    "shown": 33952,
+    "doubtful": 3195,
+    "held": 40,
+    "absent": 2090,
+    "due": 39277,
+    "appears": 0.9457697889350001,
+    "missing": 0.05423021106499992
    },
    "words the edition adds": {
-    "shown": 16092,
-    "doubtful": 463,
+    "shown": 17260,
+    "doubtful": 346,
     "held": 252,
-    "absent": 5484,
-    "due": 22291,
-    "appears": 0.7426764164909605,
-    "missing": 0.2573235835090395
+    "absent": 4718,
+    "due": 22576,
+    "appears": 0.7798547129695251,
+    "missing": 0.22014528703047487
    }
   },
   "by_book": {
    "Paṭṭh": {
-    "shown": 39617,
-    "doubtful": 1446,
+    "shown": 40439,
+    "doubtful": 878,
     "held": 19,
-    "absent": 4363,
-    "due": 45445,
-    "appears": 0.9035757509076906,
-    "missing": 0.0964242490923094
+    "absent": 4214,
+    "due": 45550,
+    "appears": 0.9070691547749725,
+    "missing": 0.09293084522502748
    },
    "Vin": {
-    "shown": 58073,
-    "doubtful": 2559,
-    "held": 282,
-    "absent": 3826,
-    "due": 64740,
-    "appears": 0.9365461847389558,
-    "missing": 0.06345381526104421
+    "shown": 59229,
+    "doubtful": 1690,
+    "held": 281,
+    "absent": 3747,
+    "due": 64947,
+    "appears": 0.9379801992393798,
+    "missing": 0.06201980076062019
    },
    "Yam": {
-    "shown": 6844,
-    "doubtful": 2655,
+    "shown": 7696,
+    "doubtful": 743,
     "held": 8,
-    "absent": 868,
-    "due": 10375,
-    "appears": 0.915566265060241,
-    "missing": 0.08443373493975903
+    "absent": 591,
+    "due": 9038,
+    "appears": 0.9337242752821421,
+    "missing": 0.06627572471785792
    },
    "Ps": {
-    "shown": 13279,
-    "doubtful": 573,
+    "shown": 13571,
+    "doubtful": 379,
     "held": 7,
-    "absent": 327,
-    "due": 14186,
-    "appears": 0.9764556605103624,
-    "missing": 0.023544339489637633
+    "absent": 276,
+    "due": 14233,
+    "appears": 0.9801166303660507,
+    "missing": 0.01988336963394932
    },
    "DN": {
-    "shown": 26026,
-    "doubtful": 1000,
+    "shown": 26643,
+    "doubtful": 565,
     "held": 7,
-    "absent": 798,
-    "due": 27831,
-    "appears": 0.9710754194962452,
-    "missing": 0.028924580503754793
+    "absent": 703,
+    "due": 27918,
+    "appears": 0.974568378823698,
+    "missing": 0.025431621176302044
    },
    "Nidd II": {
-    "shown": 8128,
-    "doubtful": 913,
+    "shown": 8591,
+    "doubtful": 503,
     "held": 12,
-    "absent": 305,
-    "due": 9358,
-    "appears": 0.9661252404359906,
-    "missing": 0.03387475956400943
+    "absent": 294,
+    "due": 9400,
+    "appears": 0.9674468085106382,
+    "missing": 0.032553191489361755
    },
    "Peṭ": {
-    "shown": 4063,
-    "doubtful": 206,
+    "shown": 4175,
+    "doubtful": 108,
     "held": 3,
-    "absent": 85,
-    "due": 4357,
-    "appears": 0.9798026164792288,
-    "missing": 0.02019738352077116
+    "absent": 82,
+    "due": 4368,
+    "appears": 0.980540293040293,
+    "missing": 0.019459706959707
    },
    "Dhs": {
-    "shown": 6763,
-    "doubtful": 128,
+    "shown": 6888,
+    "doubtful": 47,
     "held": 5,
-    "absent": 182,
-    "due": 7078,
-    "appears": 0.9735801073749647,
-    "missing": 0.0264198926250353
+    "absent": 168,
+    "due": 7108,
+    "appears": 0.9756612267867192,
+    "missing": 0.024338773213280818
    },
    "Kv": {
-    "shown": 10962,
-    "doubtful": 409,
+    "shown": 11212,
+    "doubtful": 227,
     "held": 4,
-    "absent": 509,
-    "due": 11884,
-    "appears": 0.9568327162571525,
-    "missing": 0.043167283742847506
+    "absent": 488,
+    "due": 11931,
+    "appears": 0.9587628865979382,
+    "missing": 0.04123711340206182
    },
    "Vibh": {
-    "shown": 11282,
-    "doubtful": 453,
+    "shown": 11570,
+    "doubtful": 280,
     "held": 6,
-    "absent": 380,
-    "due": 12121,
-    "appears": 0.9681544427027473,
-    "missing": 0.03184555729725269
+    "absent": 349,
+    "due": 12205,
+    "appears": 0.9709135600163867,
+    "missing": 0.029086439983613266
    },
    "Nidd I": {
-    "shown": 18049,
-    "doubtful": 1300,
+    "shown": 18898,
+    "doubtful": 518,
     "held": 21,
-    "absent": 631,
-    "due": 20001,
-    "appears": 0.9674016299185041,
-    "missing": 0.03259837008149591
+    "absent": 613,
+    "due": 20050,
+    "appears": 0.9683790523690773,
+    "missing": 0.03162094763092271
    },
    "Ja": {
-    "shown": 26751,
-    "doubtful": 1241,
+    "shown": 27278,
+    "doubtful": 840,
     "held": 31,
-    "absent": 558,
-    "due": 28581,
-    "appears": 0.9793919037122564,
-    "missing": 0.020608096287743627
+    "absent": 510,
+    "due": 28659,
+    "appears": 0.9811228584388848,
+    "missing": 0.018877141561115196
    },
    "Nett": {
-    "shown": 2849,
-    "doubtful": 161,
+    "shown": 2904,
+    "doubtful": 115,
     "held": 2,
-    "absent": 101,
-    "due": 3113,
-    "appears": 0.9669129457115323,
-    "missing": 0.0330870542884677
+    "absent": 98,
+    "due": 3119,
+    "appears": 0.9679384418082719,
+    "missing": 0.03206155819172807
    },
    "Dhātuk": {
-    "shown": 5021,
-    "doubtful": 184,
+    "shown": 5116,
+    "doubtful": 115,
     "held": 2,
-    "absent": 165,
-    "due": 5372,
-    "appears": 0.9689128816083395,
-    "missing": 0.03108711839166045
+    "absent": 163,
+    "due": 5396,
+    "appears": 0.9694217939214232,
+    "missing": 0.030578206078576753
    },
    "MN": {
-    "shown": 40210,
-    "doubtful": 1299,
+    "shown": 40932,
+    "doubtful": 739,
     "held": 25,
-    "absent": 1350,
-    "due": 42884,
-    "appears": 0.9679367596306314,
-    "missing": 0.032063240369368584
+    "absent": 1284,
+    "due": 42980,
+    "appears": 0.969543973941368,
+    "missing": 0.030456026058631958
    },
    "Mil": {
-    "shown": 2893,
-    "doubtful": 115,
+    "shown": 2955,
+    "doubtful": 61,
     "held": 3,
-    "absent": 199,
-    "due": 3210,
-    "appears": 0.9370716510903426,
-    "missing": 0.06292834890965737
+    "absent": 196,
+    "due": 3215,
+    "appears": 0.9381026438569207,
+    "missing": 0.06189735614307934
    },
    "Tha-ap": {
-    "shown": 20096,
-    "doubtful": 977,
+    "shown": 20428,
+    "doubtful": 717,
     "held": 6,
-    "absent": 351,
-    "due": 21430,
-    "appears": 0.9833411105926272,
-    "missing": 0.016658889407372812
+    "absent": 345,
+    "due": 21496,
+    "appears": 0.9836713807219948,
+    "missing": 0.01632861927800522
    },
    "SN": {
-    "shown": 35305,
-    "doubtful": 3833,
+    "shown": 36713,
+    "doubtful": 2720,
     "held": 66,
-    "absent": 1558,
-    "due": 40762,
-    "appears": 0.9601589715911879,
-    "missing": 0.039841028408812096
+    "absent": 1480,
+    "due": 40979,
+    "appears": 0.9622733595256107,
+    "missing": 0.03772664047438934
    },
    "AN": {
-    "shown": 46223,
-    "doubtful": 2084,
+    "shown": 47248,
+    "doubtful": 1293,
     "held": 31,
-    "absent": 1364,
-    "due": 49702,
-    "appears": 0.9719327190052715,
-    "missing": 0.02806728099472855
+    "absent": 1288,
+    "due": 49860,
+    "appears": 0.9735459286000803,
+    "missing": 0.026454071399919732
    },
    "Bv": {
-    "shown": 3009,
-    "doubtful": 175,
+    "shown": 3116,
+    "doubtful": 71,
     "held": 2,
-    "absent": 79,
-    "due": 3265,
-    "appears": 0.9751914241960183,
-    "missing": 0.02480857580398166
+    "absent": 78,
+    "due": 3267,
+    "appears": 0.97551270278543,
+    "missing": 0.024487297214569992
    },
    "Thī-ap": {
-    "shown": 4682,
-    "doubtful": 159,
+    "shown": 4757,
+    "doubtful": 91,
     "held": 3,
-    "absent": 47,
-    "due": 4891,
-    "appears": 0.9897771416888161,
-    "missing": 0.010222858311183858
+    "absent": 46,
+    "due": 4897,
+    "appears": 0.9899938738002859,
+    "missing": 0.010006126199714083
    },
    "Pv": {
-    "shown": 2905,
-    "doubtful": 94,
+    "shown": 2937,
+    "doubtful": 69,
     "held": 4,
     "absent": 68,
-    "due": 3071,
-    "appears": 0.9765548681211332,
-    "missing": 0.023445131878866765
+    "due": 3078,
+    "appears": 0.9766081871345029,
+    "missing": 0.023391812865497075
    },
    "Ud": {
-    "shown": 3233,
-    "doubtful": 194,
+    "shown": 3332,
+    "doubtful": 117,
     "held": 13,
-    "absent": 135,
-    "due": 3575,
-    "appears": 0.9586013986013986,
-    "missing": 0.04139860139860141
+    "absent": 130,
+    "due": 3592,
+    "appears": 0.9601893095768375,
+    "missing": 0.03981069042316254
    },
    "Snp": {
-    "shown": 4368,
-    "doubtful": 202,
+    "shown": 4431,
+    "doubtful": 158,
     "held": 1,
-    "absent": 95,
-    "due": 4666,
-    "appears": 0.9794256322331761,
-    "missing": 0.020574367766823864
+    "absent": 93,
+    "due": 4683,
+    "appears": 0.9799273969677557,
+    "missing": 0.02007260303224434
    },
    "Thag": {
-    "shown": 3192,
-    "doubtful": 147,
+    "shown": 3239,
+    "doubtful": 110,
     "held": 1,
-    "absent": 71,
-    "due": 3411,
-    "appears": 0.978891820580475,
-    "missing": 0.02110817941952503
+    "absent": 70,
+    "due": 3420,
+    "appears": 0.9792397660818714,
+    "missing": 0.020760233918128645
    },
    "Vv": {
-    "shown": 2729,
-    "doubtful": 171,
+    "shown": 2786,
+    "doubtful": 118,
     "held": 1,
     "absent": 56,
-    "due": 2957,
-    "appears": 0.9807237064592492,
-    "missing": 0.019276293540750777
+    "due": 2961,
+    "appears": 0.9807497467071935,
+    "missing": 0.019250253292806496
    },
    "Thig": {
-    "shown": 1817,
-    "doubtful": 113,
+    "shown": 1866,
+    "doubtful": 64,
     "held": 0,
-    "absent": 42,
-    "due": 1972,
-    "appears": 0.9787018255578094,
-    "missing": 0.02129817444219062
+    "absent": 41,
+    "due": 1971,
+    "appears": 0.9791983764586504,
+    "missing": 0.020801623541349623
    },
    "Dhp": {
-    "shown": 626,
-    "doubtful": 205,
+    "shown": 839,
+    "doubtful": 23,
     "held": 0,
-    "absent": 30,
-    "due": 861,
-    "appears": 0.9651567944250871,
-    "missing": 0.03484320557491294
+    "absent": 23,
+    "due": 885,
+    "appears": 0.9740112994350283,
+    "missing": 0.025988700564971712
    },
    "Cp": {
-    "shown": 1102,
-    "doubtful": 17,
+    "shown": 1115,
+    "doubtful": 9,
     "held": 0,
     "absent": 14,
-    "due": 1133,
-    "appears": 0.9876434245366285,
-    "missing": 0.012356575463371544
+    "due": 1138,
+    "appears": 0.9876977152899824,
+    "missing": 0.012302284710017597
    },
    "Khp": {
-    "shown": 219,
-    "doubtful": 17,
+    "shown": 223,
+    "doubtful": 13,
     "held": 0,
     "absent": 3,
     "due": 239,
@@ -727,13 +727,13 @@
     "missing": 0.012552301255230103
    },
    "Iti": {
-    "shown": 1426,
-    "doubtful": 173,
+    "shown": 1501,
+    "doubtful": 101,
     "held": 0,
-    "absent": 49,
+    "absent": 46,
     "due": 1648,
-    "appears": 0.9702669902912622,
-    "missing": 0.029733009708737823
+    "appears": 0.9720873786407767,
+    "missing": 0.027912621359223344
    }
   }
  }
