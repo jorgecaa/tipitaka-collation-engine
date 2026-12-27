@@ -32,11 +32,11 @@ compiled accelerators were on.
 
 | Sign | Edition | Where the text comes from |
 |---|---|---|
-| Bᵉ | Burmese, Chaṭṭha Saṅgāyana (VRI) | `VipassanaTech/tipitaka-xml`, commit `eb6870b1…` |
+| Bᵉ | Burmese, Chaṭṭha Saṅgāyana (VRI) | `VipassanaTech/tipitaka-xml`, `deva master`, commit `f3baabf6…` (27 December 2026), turned into Roman letters |
 | Sᵉ | Thai, Syāmaraṭṭha | `jorgecaa/tipitaka.rte`, commit `a8903ac7…` |
 | Kᵉ | Cambodian | Taipei group; free distribution; copy included here |
 | Eᵉ | Pali Text Society | GRETIL, `2_pali.zip`, checked by its SHA-256 |
-| Cᵉ | Sinhalese, Buddha Jayanti | `pathnirvana/tipitaka.lk`, commit `0e53332d…` (16 December 2026), turned into Roman letters |
+| Cᵉ | Sinhalese, Buddha Jayanti | `pathnirvana/tipitaka.lk`, commit `dbc3a84f…` (27 December 2026), turned into Roman letters |
 | Mᵉ | Mahāsaṅgīti (SuttaCentral) | `suttacentral/bilara-data`, commit `f6d46478…` |
 
 Bᵉ is the base: every note hangs on a word of Bᵉ. An edition may lack a text, or

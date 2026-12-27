@@ -1,2 +1,2 @@
-0e53332d94648a5a9a57c2cf54fa3dfd22556486 2026-12-16 19:30:32 +0530 The visitor's country comes from Cloudflare; the DB-IP country database is gone
-sha256 3eb08fe25310a9b6a805081a2e50aaa19b5e2ba49878646f9f63c5f103ed0c5d
+dbc3a84f3a9b13e72efd1e726cb14eafbe019ac5 2026-12-27 16:44:01 +0530 Pārājika: corrections from the alignment error flags (review list)
+sha256 fc3f8ffe6c9b1dfb7aa93426bae552bb6ff21ec2eafda2695f8a34a41b73a326

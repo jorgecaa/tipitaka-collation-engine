@@ -2,13 +2,13 @@
 "ediciones": {
  "vri": {
   "archivos": {
-   "data/raw/vri-xml/abh03m7.mul.xml": "c5217dcc97b34065dddc0e2c390dd9a5791c93d84fa1d63ee9cfb1da49e0c3a6",
+   "data/raw/vri-xml/abh03m7.mul.xml": "b63a110e01a607e782ac28a484ea0e0ecbb0c3a793ba23c7b0d8d4fff0cbe41a",
    "data/raw/vri-xml/abh03m8.mul.xml": "048cada01e64457f4815b76a99d591c458ed1d066c9448c3c0e7d7f81b3c6133",
    "data/raw/vri-xml/abh03m9.mul.xml": "23daf694a646f05c6e266dd2dfe46f326e8f54dbc6bf8280269c14606f2c2035",
    "data/raw/vri-xml/abh03m10.mul.xml": "7d9d815dbc2ab2cc6e908d7b46f5099333ab55d912b2e65f04fbc1bc47285bce",
    "data/raw/vri-xml/abh03m11.mul.xml": "e51b9aae5929d5efa4ae6c19aff9455e71c8696884244084de52a0e212607188"
   },
-  "lectura": "5b6ba2d40cab2b744e4afb967daded7e95ba45087e0eaa111f840f17c6077436",
+  "lectura": "42084d6ea2afc22f855c0529e45786e820610bf0ca3829d5c4759dba6d042274",
   "palabras": 370994,
   "en secciones": 370994,
   "origen": {

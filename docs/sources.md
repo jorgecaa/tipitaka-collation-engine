@@ -4,7 +4,7 @@
 
 | Siglum | Edition | Project code | Origin |
 |---|---|---|---|
-| Bᵉ | VRI / Chaṭṭha Saṅgāyana (Burmese) | `vri` | `VipassanaTech/tipitaka-xml`, `romn/` |
+| Bᵉ | VRI / Chaṭṭha Saṅgāyana (Burmese) | `vri` | `VipassanaTech/tipitaka-xml`, `deva master/`, turned into Roman letters (`deva2latn`) |
 | Sᵉ | Syāmaraṭṭha / Thai Royal | `se` | `jorgecaa/tipitaka.rte`, `Canonical/` |
 | Kᵉ | Cambodian (Kambūja) | `ke` | Taipei group; working copy |
 | Eᵉ | Pali Text Society / GRETIL | `pts` | `gretil.sub.uni-goettingen.de` |
