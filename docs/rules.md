@@ -400,13 +400,18 @@ notes, beside 9,970 of Eᵉ.
 **Since 26 December 2026**:
 
 - **A reading that gives what the edition prints** (`PRINTED_TEXT`, `apparatus/printed_text.py`). A reading,
-  omission or addition of Sᵉ, Kᵉ, Cᵉ or Eᵉ set aside only by its score or its routes is reliable when the base,
+  omission or addition of an edition set aside only by its score or its routes is reliable when the base,
   with it and with the readings of that edition that are reliable without this rule, gives the edition's text
   letter by letter, on the note and 15 letters on each side. This is one exception to «No shortcuts».
   The later rules (crossed pairs, visual confusion of Cᵉ, titles) still set it aside, and it is asked
   again at the end with the readings left. Of a claim said `throughout`, only its own place is kept.
-- **Left out of it**: readings that bring or drop a word of a title, or have a digit; places at the edge of a
-  unit; Mᵉ; Eᵉ in the Cūḷaniddesa.
+- **Left out of it**: readings that bring or drop a word of a title, or have a digit; an abbreviation taken for a word (`pe`,
+  `…pe… saṅkhittaṃ`);
+  places at the edge of a unit; Eᵉ in the Cūḷaniddesa.
+- **Mᵉ** entered the rule last, with one condition: a reading with a word of a section label of SuttaCentral
+  (`dhammā dassanenapahātabbattika`) stays out, and so does one whose place in its files is not known. Of 7,145 false
+  readings none stood; of 6,973 false omissions, 2 did. The 118 that stood were all read: none was false, but 7
+  were `saṅkhittaṃ` and are now out, and 35 are omissions of headings, which the rules on titles keep out.
 - **Eᵉ in the Yamaka** is compared paragraph by paragraph, as it is collated there. A word the PTS cuts short
   (`r.kh.`) agrees with the word of the base that has its letters in that order; for the 15 letters on each side only
   those printed count. A note on a word cut short is never made. Of 6,528 false claims, 5 stood: the edition's own

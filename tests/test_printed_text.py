@@ -56,7 +56,7 @@ def test_the_verification_takes_what_the_text_let_in():
 
 
 def test_visual_confusion_is_not_a_reason_the_rule_reaches():
-    assert collated.PRINTED_TEXT and 'Ms' not in collated.PRINTED_TEXT_OF
+    assert collated.PRINTED_TEXT
     assert not 'confusión visual de la escritura cingalés (Ce): v~c'.startswith(collated.PRINTED_TEXT_REASONS)
 
 
@@ -91,3 +91,25 @@ def test_the_sections_of_the_pts_of_the_patthana_are_over_the_words_of_the_base(
     assert all(x[1] <= y[0] for x, y in zip(got, got[1:]))
     assert all(0 <= k < len(said) and n <= len(pt.fold(said[k])) for _, _, said, short in got for k, n in short.items())
     assert any(0 in short.values() for _, _, _, short in got)
+
+
+def _note(lemma: str, reading: str, s: str = 'Ms', start: str = '', end: str = '') -> dict:
+    at = {s: {'start': (start, 1), 'end': (end or start, 1)}} if start else {}
+    return {'lema': lemma, 'posicion': 9, 'testigos': {s: {'lectura': reading}}, 'direcciones': at}
+
+
+def test_a_label_of_the_mahasangiti_is_no_reading():
+    """`ds1.1:22.0` «Dassanenapahātabbattika» is a heading and `ds2.2.2:57.11` «Vatthutikaṃ» a closing."""
+    out = collated._not_a_reading
+    assert out(_note('dhammā', 'dhammā dassanenapahātabbattika', start='ds1.1:21.1', end='ds1.1:22.0'), 'Ms')
+    assert out(_note('vatthu', 'vatthu vatthutikaṃ', start='ds2.2.2:57.10', end='ds2.2.2:57.11'), 'Ms')
+    assert out(_note('vatthu', 'vatthuṃ'), 'Ms')                    # its place is not known
+    assert not out(_note('vīmaṃsīti', 'vimaṃsīti', start='mnd11:124.1'), 'Ms')
+    assert not out(_note('vatthu', 'vatthuṃ', 'Se'), 'Se')
+
+
+def test_an_abbreviation_is_no_reading():
+    assert collated._not_a_reading(_note('kaṇha dukkhaṃ', 'pe', 'Ce'), 'Ce')
+    assert collated._not_a_reading(_note('paṭicca', 'paṭicca saṅkhittaṃ', start='patthana6.1:280.1'), 'Ms')
+    assert not collated._not_a_reading(_note('evaṃ pe', 'evam pe', 'Ce'), 'Ce')
+    assert not collated._not_a_reading(_note('hetuyā', 'saṅkhittaṃ hetuyā ekaṃ', 'Ce'), 'Ce')

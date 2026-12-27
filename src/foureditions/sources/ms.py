@@ -160,6 +160,31 @@ def segments(sc: str, raw: bool = False, con_rotulos: bool = False) -> list:
     return list(_segments(sc, raw, con_rotulos))
 
 
+@functools.lru_cache(maxsize=512)
+def _labels(sc: str) -> dict:
+    """`{segment: (its place in the file, whether it is a heading or a closing)}`, of what is collated."""
+    body = {k for k, _ in _segments(sc, False)}
+    html, templates = archivos()[sc][1], {}
+    if html:
+        with open(html, encoding='utf-8') as fh:
+            templates = json.load(fh)
+    return {k: (i, k not in body or 'endsutta' in templates.get(k, '').split('{')[0])
+            for i, (k, _) in enumerate(_segments(sc, False, True))}
+
+
+def has_a_label(start: str, end: str):
+    """Whether a heading or a closing of its editors is among the segments from `start` to `end`; None when they
+    are not found in one file."""
+    sc = file_of(start.split(':')[0])
+    if not sc or sc != file_of(end.split(':')[0]):
+        return None
+    seen = _labels(sc)
+    if start not in seen or end not in seen:
+        return None
+    a, b = seen[start][0], seen[end][0]
+    return any(label for i, label in seen.values() if a <= i <= b)
+
+
 def texto(sc: str) -> str:
     """The sutta's body, normalised, in one string."""
     return ' '.join(t for _, t in _segments(sc, False))

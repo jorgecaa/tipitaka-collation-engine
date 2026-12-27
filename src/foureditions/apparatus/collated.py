@@ -981,22 +981,25 @@ SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
 
 
 #: **A reading set aside stands if it gives what the edition prints** (Jorge, 2026-12-26: «escribe esa
-#: regla en el código del cotejo»; `printed_text`). A reading, omission or addition of Sᵉ, Kᵉ, Cᵉ or Eᵉ
+#: regla en el código del cotejo»; `printed_text`). A reading, omission or addition of an edition
 #: that only its score or its routes set aside (`PRINTED_TEXT_REASONS`) is reliable when the base, with it
 #: and with the readings of that witness that are reliable without this rule, gives letter by letter the
 #: witness's text at the place. It is asked once the score and the routes have spoken, so that every
 #: later rule (crossed pairs, visual confusion of Cᵉ, spelling, titles…) weighs it as any other, and
 #: again at the end, with the readings left; the verification takes it (`verify.put_printed`). Of a claim
 #: said `throughout`, only its own place is shown, and only that is said.
-#: Left out: what brings or drops a word of a title or a digit, the places at the edge of a unit, Mᵉ, and
-#: Eᵉ in the Cūḷaniddesa. In the Yamaka and the Paṭṭhāna (`PRINTED_TEXT_APART`), where the PTS cuts words
-#: short, Eᵉ is compared part by part, and only the letters it prints count for the margins.
+#: Mᵉ is in it since later that day (Jorge: «Añade Mᵉ a la regla nueva»), but for the readings with a word of
+#: one of its section labels (`ms.has_a_label`, by the address), or whose address is not known.
+#: Left out: what brings or drops a word of a title or a digit, an abbreviation taken for a word (`pe`,
+#: `…pe… saṅkhittaṃ`), the places at the edge of a unit, and Eᵉ in the Cūḷaniddesa. In the Yamaka and the Paṭṭhāna
+#: (`PRINTED_TEXT_APART`), where the PTS cuts words short, Eᵉ is compared part by part, and only the letters it
+#: prints count for the margins.
 #: This is a way in besides the score and the rounds, which the decision of 2026-12-13 had closed (see
 #: `RECOVER_CHECKED`); `False`: as from then on.
 PRINTED_TEXT = True
 PRINTED_TEXT_REASONS = ('puntaje ', 'solo la reconstruye un camino', 'ningún camino la reconstruye',
                         'no hay página, lema o vecinas con que reconstruirla', own_path.UNPROVED)
-PRINTED_TEXT_OF = ('Ce', 'Ee', 'Se', 'Ke')
+PRINTED_TEXT_OF = ('Ce', 'Ee', 'Se', 'Ke', 'Ms')
 PRINTED_TEXT_APART = ('Yam ', 'Paṭṭh ')
 PRINTED_TEXT_IN = 'texto impreso|{}|entra'
 PRINTED_TEXT_OUT = 'texto impreso|{}|vuelve a quedar fuera'
@@ -1032,6 +1035,21 @@ def _stand_by_the_text(notes: list, asked, excluded: dict, held, printed) -> set
     return out
 
 
+def _not_a_reading(note: dict, s: str) -> bool:
+    """Whether what the witness has there is an abbreviation or, in Mᵉ, has a label of its editors."""
+    reading = _said_there(note, s)[2]
+    added = set(reading.split()) - set(note['lema'].split())
+    if added & {'pe', 'pa', 'la'} or added and added <= {'saṅkhittaṃ', 'saṃkhittaṃ'}:
+        return True
+    if s != 'Ms' or not reading:
+        return False
+    at = (note.get('direcciones') or {}).get(s) or {}
+    if not at.get('start') or not at.get('end'):
+        return True
+    from foureditions.sources import ms
+    return ms.has_a_label(str(at['start'][0]), str(at['end'][0])) is not False
+
+
 def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, words: dict) -> tuple:
     """Take out of `excluded` the claims that stand. `({claim: why it was set aside}, the texts)`."""
     printed = printed_text.Printed(record['lema_base'], words)
@@ -1041,7 +1059,7 @@ def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, wo
             got = excluded.get((note['_k'], s))
             if not got or not str(got[0]).startswith(PRINTED_TEXT_REASONS) or sigla(s) not in words \
                     or _kind(note, s) not in ('lectura', 'omisión', 'adición (inserts X)') \
-                    or printed_text.of_a_title(note['lema'], _said_there(note, s)[2]):
+                    or printed_text.of_a_title(note['lema'], _said_there(note, s)[2]) or _not_a_reading(note, s):
                 continue
             asked.add((note['_k'], s))
     stand = _stand_by_the_text(record['notas'], asked, excluded, (), printed)
