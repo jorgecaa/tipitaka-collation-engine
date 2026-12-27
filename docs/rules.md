@@ -504,6 +504,20 @@ notes, beside 9,970 of Eᵉ.
   of them for the formula of the place. In eight files put together from start to end 914 readings more are reliable and 3
   less, in notes that change their extent when another edition enters. Of 60 read one by one, none was false and 2 differ
   in a title alone. The rules on titles still weigh them afterwards.
+- **What no note told** (`TELL_LEFT_OUT`, `alignment/left_out.py`; Jorge, 27 December 2026). The columns of the
+  collation split a change of order in two halves, a word missing and the same word added, and both were withdrawn; words
+  added up to five words from an abbreviation of the base were counted and not told. Now, once the notes of an edition
+  are made, its text and the base's are compared directly. A **change of order** of up to eight words is told whole
+  (`kulaputtassa dhammā`, `dhammā kulaputtassa`), and the notes on a part of it go. Any **other difference** of up to
+  ten words is told if three words agree on each side, the dozen beyond are alike, and neither text has elsewhere what the
+  other has here: that is how a passage paired with its like shows (MN 126, milk and butter). Left out: what touches an
+  abbreviation, titles, numbers, words cut short, the same words joined or divided, the labels of Mᵉ, and in the
+  Paṭṭhāna all but the order. These notes are weighed as any other.
+- **Two proofs more for a reading set aside** (`PRINTED_PLAINLY`, `PRINTED_PAIRED`; the same day). A spelling beside it
+  that no note tells hid the reading. The first asks the proofs above again, comparing the neighbours without length,
+  dots, doubling and nasals; the reading itself must be printed letter by letter, in whole words. The second asks whether
+  the two texts, compared directly, have just that at the place, with the conditions of what no note told. Neither
+  takes a word that stands a few words off, an elision, a title or a word cut short.
 - **The labels of the Yamaka are headings** (`LABELS_ARE_TITLES`). The VRI closes a group of questions with its
   name in brackets, `(Ghānāyatanamūlakaṃ)`. An edition without it has no variant there, as with any other
   heading. Only one word ending in `mūlakaṃ`, alone in its brackets; that form is found in the Yamaka and in no
@@ -547,7 +561,8 @@ unreliable readings never. A short `a` for `a` + `a` is sandhi only in a closed 
 Where an edition declares an abbreviation, its card says `base` if it has the base's words too, `spelling` if it
 writes them otherwise, and `abbreviated-passage` if it has only the declaration; with another word besides, or where
 the base declares one too, the reading is shown whole. In a note that stays, the card keeps the cause of what is not shown;
-a note with nothing left is removed.
+a note with nothing left is removed. Two words in the other order are worded as the model words them: «Cᵉ inverts»,
+«Cᵉ Sᵉ invert» (`inverted`); the reading stays in the `<rdg>`.
 
 ## 12. Diagnostics
 

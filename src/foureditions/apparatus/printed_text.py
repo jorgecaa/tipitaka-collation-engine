@@ -67,9 +67,33 @@ _CLOSES = re.compile(r'(?:ti|iti|nti|pi)$')
 _PLAIN = str.maketrans('āīūṇḷṭḍṁ', 'aiunltdṃ')
 
 
+def has_a_title(reading: str) -> bool:
+    """Whether a word of it names a title, whatever its final nasal is (`diṭṭhisaṃyuttam`)."""
+    return any(_TITLE_WORD.search(_FINAL_NASAL.sub('ṃ', w)) for w in reading.lower().split())
+
+
+_PLAINLY = False
+
+
 def fold(text: str) -> str:
-    """The letters of a text without its word divisions, the nasal before a consonant written in one way."""
-    return _NASAL.sub('ṃ', _NOT_A_LETTER.sub('', text.lower().replace('ṁ', 'ṃ')))
+    """The letters of a text without its word divisions, the nasal before a consonant written in one way; inside
+    `plainly`, without what the editions write now one way now another as well."""
+    text = _NASAL.sub('ṃ', _NOT_A_LETTER.sub('', text.lower().replace('ṁ', 'ṃ')))
+    return _plain(text) if _PLAINLY else text
+
+
+class plainly:
+    """`with plainly():` compares the texts by `_plain` letters. The caller asks apart that the reading be the edition's,
+    letter by letter (`Printed.prints`). For a `Printed` of its own: it keeps the letters it has once folded. A class,
+    for what `contextlib` wraps is not compiled."""
+
+    def __enter__(self):
+        global _PLAINLY
+        _PLAINLY = True
+
+    def __exit__(self, *_):
+        global _PLAINLY
+        _PLAINLY = False
 
 
 def _alike(word: str) -> str:
@@ -246,6 +270,27 @@ def _plain(text: str) -> str:
     return re.sub(r'([kgcjtdpbmnylrsvṃ])\1+', r'\1', text)
 
 
+#: words around among which a word is taken for moved, not for omitted (`Printed.moves`)
+MOVED = 7
+
+
+def _in_whole_words(words: list, reading: str) -> bool:
+    def one(w):
+        return _FINAL_NASAL.sub('ṃ', w.lower().replace('ṁ', 'ṃ'))
+    words, want = [_NASAL.sub('ṃ', one(w)) for w in words], _NASAL.sub('ṃ', ''.join(one(w) for w in reading.split()))
+    if not want:
+        return True
+    for i in range(len(words)):
+        got = ''
+        for w in words[i:]:
+            got = _NASAL.sub('ṃ', got + w)
+            if len(got) >= len(want):
+                break
+        if got == want:
+            return True
+    return False
+
+
 def shared_out(base: list, start: int, end: int, reading: str, others: list) -> bool:
     """Whether the edition's words are shared out among this note and those near it (`NEAR` words of the base
     between two, at most) at the least cost: the letters each note changes, added up, are not more than those of
@@ -287,6 +332,12 @@ class Printed:
         self._alike, self._runs = None, {}
         self._own = {s: [(a, b, Printed(base[a:b], {s: said}, cut)) for a, b, said, cut in w]
                      for s, w in words.items() if isinstance(w, Paragraphs)}
+
+    def anew(self) -> Printed:
+        """The same texts with no letters kept, to be compared by others (`plainly`)."""
+        other = Printed(self.base, self.words, self.short, self.marks)
+        other._alike, other._runs = self._alike, self._runs
+        return other
 
     def _seen(self, first: int, words: list) -> list:
         """How much of each letter of these words the edition prints: less than 1 in a word cut short."""
@@ -395,6 +446,35 @@ class Printed:
                     return True
             p = printed.find(left, p + 1)
         return False
+
+    def near(self, siglum: str, start: int, end: int, beyond: int) -> tuple | None:
+        """The stretch of the edition's words that goes with the base words `[start, end)` and `beyond` more on each
+        side; None where it is compared by parts."""
+        if siglum in self._own or not self.words.get(siglum):
+            return None
+        first, last = self._place(siglum, max(0, start - beyond), min(len(self.base), end + beyond))
+        return max(0, first - BEYOND), min(len(self.words[siglum]), last + BEYOND)
+
+    def prints(self, siglum: str, start: int, end: int, reading: str) -> bool:
+        """Whether whole words of the edition near the place are `reading`, letter by letter but for a final nasal."""
+        if siglum in self._own:
+            got = self._part(siglum, start, end, [])
+            return got is not None and _in_whole_words(got[0].words[siglum], reading)
+        near = self.near(siglum, start, end, 3)
+        return near is not None and _in_whole_words(self.words[siglum][near[0]:near[1]], reading)
+
+    def moves(self, siglum: str, start: int, end: int, reading: str) -> bool:
+        """Whether a word that the note takes away stands in the edition a few words off: a change of order."""
+        if siglum in self._own or not self.words.get(siglum):
+            return False
+        lemma, said = self.base[start:end], reading.split()
+        if len(lemma) == len(said):
+            return False
+        first, last = self._place(siglum, max(0, start - MOVED), min(len(self.base), end + MOVED))
+        there = [_plain(w) for w in self.words[siglum][max(0, first):last]]
+        here = [_plain(w) for w in self.base[max(0, start - MOVED):end + MOVED]]
+        gone = {_plain(w) for w in lemma} - {_plain(w) for w in said}
+        return any(there.count(w) >= here.count(w) for w in gone)
 
     def _letters(self, siglum: str, nasals: bool) -> list:
         """The letters of each word of an edition (`''`: the base); with `nasals`, the final one in one way."""

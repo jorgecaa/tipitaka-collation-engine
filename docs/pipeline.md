@@ -150,6 +150,7 @@ one word. The engine applies these rules before it produces
 | coverage | `coverage`, `_window_surplus`; `EDGE_SURPLUS = 10` | a witness is inspected between its first and last reading; surplus at a unit boundary is discarded when the reading exceeds ten words and ten times the lemma | no `om.` outside coverage; edge surplus is counted, not printed |
 | misalignment | row loop | a reading at least two words longer than its lemma, unless it is an addition or exempt | the reading is removed and counted; the entry disappears if no readings remain |
 | transposition | `transposed`; `MINIMUM_TRANSPOSITION = 2` | the same word multiset in a different order across at least two entries | the readings are removed and counted as transposition |
+| left out | `left_out.left_out`, `_tell_left_out`; `TELL_LEFT_OUT`, `ORDER_WORDS = 8`, `WORDS = 10`, `BESIDE = 3`, `WIDE = 12`, `LIKE = 0.7` | the texts compared directly once the notes are made: the same words in another order, or a difference between neighbours that agree, that no note tells | a note on all the words that move, in the place of those on a part of them; or a note of the difference |
 | Mᵉ merge | `_junta_ms` | exact `(position, lemma)` equality | Mᵉ reading joins the note or remains its own |
 | concordance | `_with_concord` | a witness reads the lemma under the verification rule | recorded in `concord` for the table and the report |
 

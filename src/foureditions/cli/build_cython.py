@@ -63,7 +63,7 @@ _PURE = {
         'collate', 'patthana_align', 'patthana_milestones', 'patthana_pts', 'patthana_windows',
         'own_path', 'ee_apart', 'anchors', 'bounds', 'bounds_settle', 'ce_windows',
         'ce_windows_build', 'colony', 'cython_aligner', 'dop_references', 'ee_apart_build',
-        'elementary', 'expansion', 'idf', 'index', 'pair_ja', 'pali_norm', 'patthana_windows_build',
+        'elementary', 'expansion', 'idf', 'index', 'left_out', 'pair_ja', 'pali_norm', 'patthana_windows_build',
         'peyyala', 'sandhi', 'sequences', 'testimony', 'truncations_source',),
     'rendering': (
         'tex', 'facsimile',),

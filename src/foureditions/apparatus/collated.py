@@ -365,7 +365,10 @@ def _finales(cruda: str, words: list) -> list:
 MINIMUM_PAIRED = 0.95   # minimum proportion of base words required to modify a unit
 
 
-_LABELS_ONLY = re.compile(r'(?:<[^>]*>)+')
+#: What splits a word in two pieces: tags, and before them the marks that close a quotation. The VRI writes
+#: `<hi rend="bold">‘‘… sikkhā karaṇīyā’’</hi>ti`, and the collation reads `karaṇīyāti`: without the marks the word was
+#: not found, and its notes were lost (93 in the canon, 84 of them in Vin II; 2026-12-27).
+_LABELS_ONLY = re.compile(r'[’”]*(?:<[^>]*>)+')
 
 
 #: **Placement in C** (`PLAN-cython-colacion.md`, phase 7): `_joined` and `_lemmas_that_fit`
@@ -399,7 +402,8 @@ def _joined_py(flow: list, raw: str) -> tuple:
     """`(words, first, last)`: stream words rejoined across splitting tags,
     plus each word's first and last fragment indices in the stream. Both
     Niddesas bold the lemma but exclude its particle
-    (`<hi rend="bold">Tare loke visattika</hi>nti`); `walk` splits at tags,
+    (`<hi rend="bold">Tare loke visattika</hi>nti`), and so do others after a closing
+    quotation mark (`_LABELS_ONLY`); `walk` splits at tags,
     yielding `visattika` + `nti` where collation has `visattikanti`
     (2026-10-26: 1,830 in `s0515m`, 1,700 in `s0516m`, none in other collated books)."""
     cs, pri, ult = [], [], []
@@ -1021,6 +1025,14 @@ PRINTED_OPEN = True
 PRINTED_OPEN_NOT_IN = ('Yam ',)
 PRINTED_TITLES = True
 PRINTED_TITLES_NOT_IN = ('Yam ', 'Paṭṭh ')
+#: **Two proofs more of a reading set aside** (Jorge, 2026-12-27: «Sí a todo»), asked of those the others leave out.
+#: `PRINTED_PLAINLY`: the same proofs with the neighbours compared without what the editions write now one way now
+#: another (length, dots, doubling, nasals), for one spelling of which there is no note hid the reading beside it; the
+#: reading itself must be printed letter by letter, in whole words. `PRINTED_PAIRED`: the two texts, compared directly,
+#: have there just what the note says, between neighbours that agree (`left_out.paired`). Neither of a word the edition
+#: has a few words off (a change of order), nor of an elision.
+PRINTED_PLAINLY = True
+PRINTED_PAIRED = True
 PRINTED_TEXT_REASONS = ('puntaje ', 'solo la reconstruye un camino', 'ningún camino la reconstruye',
                         'no hay página, lema o vecinas con que reconstruirla', own_path.UNPROVED)
 PRINTED_IN_FULL_REASONS = ('no hay método que demuestre «escribe entero» en su sitio',
@@ -1080,6 +1092,37 @@ def _stand_by_the_text(notes: list, asked, excluded: dict, held, printed) -> set
         for c in fall:
             del leant[c]
     return out | set(leant)
+
+
+def _stand(notes: list, asked, excluded: dict, held, printed) -> set:
+    """`_stand_by_the_text`, and of what does not stand by it, by `PRINTED_PLAINLY` and `PRINTED_PAIRED`."""
+    from foureditions.alignment import left_out
+    out = _stand_by_the_text(notes, asked, excluded, held, printed)
+    left = {}
+    by_key = {n['_k']: n for n in notes}
+    for k, s in set(asked) - out:
+        said = by_key[k]['testigos'].get(s) or {}
+        if said.get('completa') or said.get('silencio') not in (None, 'om.'):
+            continue
+        a, b, reading = claim = _said_there(by_key[k], s)
+        lemma = ' '.join(printed.base[a:b])
+        if a < 0 or b > len(printed.base) or printed.moves(sigla(s), a, b, reading) \
+                or printed_text.has_a_title(reading) \
+                or reading and (is_elision(lemma, reading) or left_out.cut_or_strange(lemma.split(), reading.split())
+                                or not printed.prints(sigla(s), a, b, reading)):
+            continue
+        left[k, s] = claim
+    if left and PRINTED_PLAINLY:
+        with printed_text.plainly():
+            got = _stand_by_the_text(notes, set(left), excluded, held, printed.anew())
+        out |= got
+        left = {c: x for c, x in left.items() if c not in got}
+    if left and PRINTED_PAIRED:
+        for (k, s), (a, b, reading) in left.items():
+            near = printed.near(sigla(s), a, b, 5 * left_out.WIDE)
+            if near and left_out.paired(printed.base, printed.words[sigla(s)], a, b, reading, near):
+                out.add((k, s))
+    return out
 
 
 class _Open:
@@ -1157,7 +1200,7 @@ def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, wo
                     or _left_to_the_titles(uid, note['lema'], _said_there(note, s)[2]) or _not_a_reading(note, s):
                 continue
             asked.add((note['_k'], s))
-    stand = _stand_by_the_text(record['notas'], asked, excluded, (), printed)
+    stand = _stand(record['notas'], asked, excluded, (), printed)
     by_key = {note['_k']: note for note in record['notas']}
     was = {}
     for claim in stand:
@@ -1171,7 +1214,7 @@ def _still_stand(record: dict, was: dict, excluded: dict, counts: dict, printed)
     """Ask again of the claims let in, once every rule has spoken: one that leant on a reading set aside
     since goes back. Those that stay are named in their note (`impreso`)."""
     asked = {c for c in was if c not in excluded}
-    stand = _stand_by_the_text(record['notas'], asked, excluded, was, printed)
+    stand = _stand(record['notas'], asked, excluded, was, printed)
     for note in record['notas']:
         for s in list(note['testigos']):
             claim = (note['_k'], s)

@@ -388,6 +388,73 @@ def cut_short(base: list, said: list, any_ending: bool = False) -> bool:
     return cut
 
 
+#: words so short and so common that one of them alone is no abbreviation
+_SMALL = frozenset('na ca vā va pi ti so sā te me no yo ye yā ko ke kā hi tu kho taṃ yaṃ kiṃ naṃ nu su tena yena'.split())
+
+
+def by_initials(base: list, said: list) -> bool:
+    """Whether what the edition has is the base's words by their first letters: `c u` for `cittassa upakkileso`, `pay dukk`
+    for `payoge dukkaṭaṃ`, `a ā` for `atthāpatti`. As many words as the base, or the parts of one, in their order, each
+    of four letters at most, with no word's ending (`caraṃ` for `carantaṃ` is a reading), and two or more short of the word
+    it begins; one at least no word by itself."""
+    from foureditions.apparatus import xml_notes_new_style as ns
+    whole, said = [ns._nasal(w) for w in base], [ns._nasal(w) for w in said]
+    if not whole or not said or any(len(w) > 4 or len(w) > 2 and w[-1] in 'aāiīuūeoṃ' for w in said) or all(w in _SMALL for w in said):
+        return False
+    if len(whole) == len(said):
+        return all(w.startswith(x) and len(w) - len(x) > 1 for w, x in zip(whole, said))
+    if len(whole) > 1:
+        return False
+    at = len(said[0]) if whole[0].startswith(said[0]) else -1
+    for x in said[1:]:
+        at = whole[0].find(x, at) + len(x) if at > 0 and whole[0].find(x, at) > 0 else -1
+    return at > 0 and len(whole[0]) - sum(map(len, said)) > 3
+
+
+def not_due(lemma: list, said: list, in_title: list, witness: str) -> str:
+    """Why the new style owes no note for a site, by what the two texts have there; '' if it owes one (Jorge, 2026-12-27:
+    «corrige el contador»). A title or a label, which it does not show, is taken away from both sides and the rest
+    compared; a word our source of the PTS has cut (`qnullq`); initials; the same words joined or divided."""
+    from foureditions.alignment import collate as co, left_out
+    from foureditions.apparatus import printed_text
+    if any('qnull' in w for w in said):
+        return 'palabra truncada en la fuente'
+
+    def named(w):
+        return HEADING.search(w) or printed_text._TITLE_WORD.search(w)
+    mine = [w for w, t in zip(lemma, in_title) if not t and not named(w)]
+    its = [w for w in said if not named(w) and not (witness == 'Ms' and _MS_LABEL.search(w))]
+    if (len(mine), len(its)) != (len(lemma), len(said)):
+        if not mine and not its or mine and its and (
+                outside(' '.join(mine), ' '.join(its)) or left_out.joined(' '.join(mine), ' '.join(its))
+                or co.canonical_sandhi(' '.join(mine)) == co.canonical_sandhi(' '.join(its))):
+            return 'título o rótulo'
+    if by_initials(lemma, said):
+        return 'abreviación del testigo'
+    if lemma and said and _VIRIYA_OF(lemma) == _VIRIYA_OF(said) and left_out.joined(' '.join(lemma), ' '.join(said)):
+        return 'mismas palabras, unidas o divididas'
+    return ''
+
+
+#: how the Mahāsaṅgīti names the pairs and threes of the Abhidhamma, which it prints as headings
+_MS_LABEL = re.compile(r'(?:duka|tika|dukādi|tikādi|ttikādi|gocchaka|gocchakādi|niddeso?|vāra|vibhaṅga|bhājanīya)$')
+
+
+def _VIRIYA_OF(words: list) -> list:
+    return re.findall('v[iī]riy', ' '.join(words).lower())
+
+
+def order_once(base: list, words: list, sites: list) -> list:
+    """The sites with each change of order as one: a word that is lacking here and is there beside is one difference."""
+    from foureditions.alignment import left_out
+    a_, b_ = [left_out._plain(w) for w in base], [left_out._plain(w) for w in words]
+    regions = left_out.orders(a_, b_, sites)
+    if not regions:
+        return sites
+    return sorted(regions + [x for x in sites if not any(a <= x[0] and x[1] <= b and c <= x[2] and x[3] <= d
+                                                         for a, b, c, d in regions)])
+
+
 def unsaid(notes: list, base: list, said: list, site: tuple, titles: list, sites: list) -> list:
     """What `notes` leave untold of a site: the base with their readings in it is compared with the witness, and each
     stretch that still differs is given as a site, `(i1, i2, j1, j2)`. `notes`: those told on the site or up to three
@@ -443,7 +510,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
 
     `parts` (Jorge, 2026-12-27: «corrige el contador»; for `measure_completeness`): a site a note touches is not taken
     for told whole. What its notes leave untold (`unsaid`) is classed as a site of its own; a word added is told by the
-    note that has it inside its words; and words cut short with no mark (`cut_short`) are an abbreviation."""
+    note that has it inside its words; and words cut short with no mark (`cut_short`) are an abbreviation. A change of
+    order is one site (`order_once`), and the new style is not charged with what it does not owe (`not_due`)."""
     from foureditions.alignment import collate as co
     from foureditions.apparatus import collated
     acta, base, bmarks, marks_ok, found = data or aligned(uid, folder)
@@ -475,6 +543,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
     editions = [w for w in found if w in ('Se', 'Ee', 'Ce', 'Ke')]
     rows, counts, patthana = [], {}, uid.startswith('Paṭṭh')
     for w, (ww, wmarks, bl) in found.items():
+        if parts:
+            bl = order_once(base, ww, bl)
         pub, comp = Spans(published.get(w, ())), Spans(composed.get(w, ()))
         every = bl
         bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
@@ -516,6 +586,11 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
                 shown = [x for x in told if x[4] and not outside(x[2], x[3], patthana)]
             else:
                 shown = told
+            if kept is not None and parts and not shown and \
+                    (why := not_due(base[i1:i2], ww[j1:j2], titles[i1:i2], w)):
+                rows.append({'unit': uid, 'words': n, 'witness': w, 'i1': i1, 'i2': i2, 'base': ' '.join(base[i1:i2]),
+                             'reading': ' '.join(ww[j1:j2]), 'class': f'no se debe: {why}', 'context': ''})
+                continue
             counts[w]['S'] += 1
             if shown:
                 counts[w]['T'] += 1

@@ -12,6 +12,7 @@ changes.
 |---|---|---|
 | another word, grammatical form, words added | collated | shown |
 | `vīriya` / `viriya`, in any word | spelling | shown |
+| words in another order | «inverts» | shown; so worded where they are two (`inverted`) |
 | words missing | «omits» | shown, as `absent` (fixed criterion) |
 | abbreviation | «inserts pe» | shown as the published XML has it |
 | spelling, sandhi, word division | «sporadically» | shown where `SPORADIC` says |
@@ -247,9 +248,16 @@ _SIGLUM = {v: k for k, v in un._SHOWN.items()}
 _OPTIONAL = (SPELLING, JOINING)
 
 
-def shown_text(text: str, dropped: set) -> str | None:
+def inverted(lemma: str, reading: str) -> bool:
+    """Whether the reading is the two words of the lemma, letter by letter, in the other order."""
+    a, b = lemma.lower().split(), reading.lower().split()
+    return len(a) == 2 and a[0] != a[1] and a == b[::-1]
+
+
+def shown_text(text: str, dropped: set, lemma: str = None) -> str | None:
     """The note's visible text without the clauses of `dropped` and what follows «‖»; None if it
-    cannot be read clause by clause."""
+    cannot be read clause by clause. Two words of the `lemma` the other way about are told as the model does:
+    «Ce inverts», «Be Ce invert»."""
     text = text.split(un.VISIBLE_MARK)[0].strip()
     head, mark, rest = text.rpartition('] ')
     out = []
@@ -263,6 +271,8 @@ def shown_text(text: str, dropped: set) -> str | None:
             what = m.group(2)
             if len(had) > 1 and len(left) == 1:
                 what = re.sub(r'^insert ', 'inserts ', what)
+            if lemma and inverted(lemma, what):
+                what = 'inverts' if len(left) == 1 else 'invert'
             out.append(f"{' '.join(left)} {what}")
     return head + mark + '; '.join(out) if out else ''
 
@@ -340,7 +350,7 @@ def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patt
     if not keep:
         told['notes | removed'] += 1
         return ''
-    text = shown_text(visible, set(causes) | {w for w, k, _, _ in readings} - {w for w, _ in keep})
+    text = shown_text(visible, set(causes) | {w for w, k, _, _ in readings} - {w for w, _ in keep}, lemma)
     if not text:
         raise ValueError(f'the text of the note does not follow its readings: {whole[:400]}')
     told['notes | kept'] += 1

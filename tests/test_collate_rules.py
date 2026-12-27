@@ -19,7 +19,8 @@ def _quiet(base: str, witness: str) -> tuple:
 def test_half_a_reordering_is_not_written_as_an_omission():
     quiet, report = _quiet('khemo maggo', 'maggo khemo')
     assert report['cambios de orden partidos'] == 1
-    assert [x['Se'] for x in quiet.values()] == ['otro']
+    # the change is told whole (`left_out`, 2026-12-27): neither word is an omission
+    assert [x['Se'] for x in quiet.values()] == ['otro', 'otro']
 
 
 def test_a_silence_beside_the_witness_text_is_not_written_as_an_omission():

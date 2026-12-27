@@ -2,7 +2,7 @@
 """Placement of the apparatus in the VRI XML, in C (`PLAN-cython-colacion.md`, phase 7).
 
 - `joined(flow, raw)`: `collated._joined` —stream words rejoined across tags that split them—,
-  with `re.fullmatch(r'(?:<[^>]*>)+', raw[a:b])` as a scan of the raw text;
+  with `re.fullmatch(r'[’”]*(?:<[^>]*>)+', raw[a:b])` as a scan of the raw text;
 - `lemmas_that_fit(lemmas, raw)`: `collated._lemmas_that_fit` —lemmas whose fragment balances
   its tags (`collated._balanced`, the scan of `re.findall(r'<[^>]+>', …)`) and that are
   disjoint from or nested with each lemma already accepted—, the accepted spans kept in C
@@ -13,12 +13,14 @@ from libc.stdlib cimport malloc, realloc, free
 
 
 cdef bint _only_tags(str raw, Py_ssize_t a, Py_ssize_t b):
-    """`re.fullmatch(r'(?:<[^>]*>)+', raw[a:b] or '') is not None`."""
+    """`re.fullmatch(r'[’”]*(?:<[^>]*>)+', raw[a:b] or '') is not None` (`collated._LABELS_ONLY`)."""
     cdef Py_ssize_t n = PyUnicode_GET_LENGTH(raw), pos, j
     if a < 0:
         a = 0
     if b > n:
         b = n
+    while a < b and PyUnicode_READ_CHAR(raw, a) in (u'\u2019', u'\u201d'):
+        a += 1
     if a >= b:
         return False
     pos = a

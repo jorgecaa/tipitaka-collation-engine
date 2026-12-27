@@ -6604,6 +6604,47 @@ def _referred_ms_only(out: list, vs: list, txt: dict) -> list:
 WITNESSES_APART = True
 
 
+#: **What the two texts show and no note tells** (Jorge, 2026-12-27: «Sí a todo, y anota también los cambios de
+#: orden»). With the notes of a witness made, its text is compared with the base's directly (`left_out`): a change of
+#: order is told whole, on all the words it moves, and a difference between neighbours that agree is told where the
+#: columns kept silent about it (`NEAR_MARK`, a silence beside it). `False`: as before that day.
+TELL_LEFT_OUT = True
+
+
+def _tell_left_out(vs: list, t: str, words: list, base_words: list, base_marks_, marks, agree: dict, quiet: dict,
+                   sheet_words: dict, pages, unit: str, report: dict) -> list:
+    """The notes `vs` of the witness `t` and those `left_out` finds. The notes inside a change of order go: it says
+    whole what they said of a half."""
+    from foureditions.alignment import left_out
+    vs = [v for v in vs if t in v.readings]
+    taken = [(v.position - max(len(v.base.split()), 1), v.position) for v in vs]
+    counts = report.setdefault('lo que ninguna nota decía', {})
+    new = []
+    for a, b, c, d, order in left_out.left_out(base_words, words, base_marks_, marks, taken, unit or '',
+                                               t == SIGLUM['ms'], counts):
+        if not order and any((quiet.get(p) or {}).get(t) in ('abbr.', BEYOND) for p in range(a + 1, max(b, a + 1) + 1)):
+            counts['diferencia: la edición abrevia'] = counts.get('diferencia: la edición abrevia', 0) + 1
+            continue
+        if a == b:                          # words added hang from the word before
+            a, c = a - 1, c - 1
+        lemma, reading = ' '.join(base_words[a:b]), Text(words[c:d])
+        address = _addresses({t: reading}, sheet_words, report) if d > c else {}
+        page = next((p for p in (pages or [])[c:d] if p), None)
+        for p in range(a + 1, b + 1):
+            (agree.get(p) or {}).pop(t, None)
+            quiet.setdefault(p, {})[t] = OTHER if d > c else 'om.'
+        if d > c:
+            _OTHER_TEXT[(b, t)] = (b - a, str(reading))
+        new.append((a, b, order, Variant(b, lemma, {t: str(reading)}, {t: _measure(lemma, str(reading))},
+                                         page={t: page} if page else None, address=address or None)))
+        k = 'orden' if order else 'diferencia'
+        counts[k] = counts.get(k, 0) + 1
+    if not new:
+        return vs
+    out = [v for v, (x, y) in zip(vs, taken) if not any(o and x < b and a < y for a, b, o, _ in new)]
+    return sorted(out + [v for *_, v in new], key=lambda v: (v.position, -len(v.base.split())))
+
+
 def _trim_apart(v, t: str, agree: dict, quiet: dict):
     """The note of witness `t` without the words its reading shares with the lemma at both ends
     (`TRIM_LEMMA`'s rule, for one witness): there it reads the base, and `agree` says so. An
@@ -7246,6 +7287,12 @@ def variantes(txt: dict, report: dict = None,
         parts[ts] = [v for v in out if v.readings]
         if apart:
             parts[ts] = [_trim_apart(v, ts[0], agree_t, quiet_t) for v in parts[ts]]
+        if TELL_LEFT_OUT and len(ts) == 1:
+            t = ts[0]
+            parts[ts] = _tell_left_out(parts[ts], t, prepared[t].split(), base_txt.split(), marks,
+                                       todas_las_marcas.get(t) or (), agree_t, quiet_t, sheet_words, pages_t.get(t),
+                                       (sheets or {}).get(UNIT_ID), report)
+        if apart:
             _merge_per_word(agree, agree_t)
             _merge_per_word(quiet, quiet_t)
     for sig, own in (more or {}).items() if apart else ():
