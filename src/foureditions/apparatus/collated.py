@@ -1004,9 +1004,16 @@ SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
 #: first words after the mark's word and, as many words on as the note says, goes on as the base after its mark
 #: (`Printed.stands_in_full`). Until then every `in full` but `in full in part` was unreliable for want of a
 #: method (2026-12-24).
+#:
+#: **And a third, beside an abbreviation or an edge** (Jorge, the same day: «si»). `PRINTED_OPEN`: a reading, never an
+#: omission, with less than 15 letters on one side, for a `…pe…` or the end of a text cuts it there, stands if the two
+#: sides give 30 between them (`Printed.stands_open`), and none of the notes leant on is left unproved. Not in
+#: the Yamaka (`PRINTED_OPEN_NOT_IN`), where two of those seen were badly paired, until its cases are read.
 PRINTED_TEXT = True
 PRINTED_TOGETHER = True
 PRINTED_IN_FULL = True
+PRINTED_OPEN = True
+PRINTED_OPEN_NOT_IN = ('Yam ',)
 PRINTED_TEXT_REASONS = ('puntaje ', 'solo la reconstruye un camino', 'ningún camino la reconstruye',
                         'no hay página, lema o vecinas con que reconstruirla', own_path.UNPROVED)
 PRINTED_IN_FULL_REASONS = ('no hay método que demuestre «escribe entero» en su sitio',
@@ -1026,16 +1033,18 @@ def _said_there(note: dict, s: str) -> tuple:
 
 def _stand_by_the_text(notes: list, asked, excluded: dict, held, printed) -> set:
     """Which of the claims `asked`, `(note key, witness)`, stand (`PRINTED_TEXT`). `held`: claims that are
-    not to be leant on, besides the `excluded`, but where they are proved together (`PRINTED_TOGETHER`)."""
+    not to be leant on, besides the `excluded`, but where they are proved together (`PRINTED_TOGETHER`,
+    `PRINTED_OPEN`)."""
     by_witness = {}
     for k, s in asked:
         by_witness.setdefault(s, set()).add(k)
-    out = set()
+    out, leant = set(), {}
     for s, keys in by_witness.items():
         reliable = _Beside(_said_there(n, s) for n in notes if s in n['testigos']
                            and (n['_k'], s) not in excluded and (n['_k'], s) not in held)
         every = _Beside(_said_there(n, s) for n in notes if s in n['testigos']
                         and n['testigos'][s].get('silencio') in (None, 'om.')) if PRINTED_TOGETHER else None
+        opened = _Open(notes, s) if PRINTED_OPEN and sigla(s) in printed.marks else None
         for note in notes:
             if note['_k'] not in keys or s not in note['testigos']:
                 continue
@@ -1052,7 +1061,35 @@ def _stand_by_the_text(notes: list, asked, excluded: dict, held, printed) -> set
                     beside is not None and printed.stands_together(sigla(s), a, b, reading, beside)
             if stands:
                 out.add((note['_k'], s))
-    return out
+            elif opened is not None and _kind(note, s) in ('lectura', 'adición (inserts X)'):
+                on = printed.stands_open(sigla(s), a, b, reading, opened.said.near(a, b), opened.stops.near(a, b))
+                if on is not None:
+                    leant[note['_k'], s] = {(k, s) for o in on for k in opened.keys[o]}
+    while leant:                # what leans on a note still unproved does not stand, nor what leans on that
+        fall = [c for c, on in leant.items()
+                if any((o in excluded or o in held) and o not in out and o not in leant for o in on)]
+        if not fall:
+            break
+        for c in fall:
+            del leant[c]
+    return out | set(leant)
+
+
+class _Open:
+    """The notes of one witness as `Printed.stands_open` asks for them: what it `said` (`keys`: in which notes), and
+    where it `stops`, for it abbreviates. A passage `in full` is neither."""
+
+    def __init__(self, notes, s):
+        self.keys, stops = {}, []
+        for n in notes:
+            said = n['testigos'].get(s)
+            if said is None:
+                continue
+            if said.get('silencio') not in (None, 'om.'):
+                stops.append(_said_there(n, s))
+            elif not said.get('completa'):
+                self.keys.setdefault(_said_there(n, s), []).append(n['_k'])
+        self.said, self.stops = _Beside(self.keys), _Beside(stops)
 
 
 class _Beside:
@@ -1088,9 +1125,9 @@ def _not_a_reading(note: dict, s: str) -> bool:
     return ms.has_a_label(str(at['start'][0]), str(at['end'][0])) is not False
 
 
-def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, words: dict) -> tuple:
+def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, words: dict, marks: dict) -> tuple:
     """Take out of `excluded` the claims that stand. `({claim: why it was set aside}, the texts)`."""
-    printed = printed_text.Printed(record['lema_base'], words)
+    printed = printed_text.Printed(record['lema_base'], words, None, marks)
     asked = set()
     for note in record['notas']:
         for s in note['testigos']:
@@ -2049,7 +2086,7 @@ def _weighed(uid: str, review: bool) -> dict:
     excluded, counts, disputed, rows, witness_claim = {}, {}, {}, None, {}
     sources = None          # what the reviewer read (`_recording_reviewer_reads`)
     again = False           # do the rows, once saved, say all this again?
-    printed = {}            # each witness's words (`PRINTED_TEXT`)
+    printed, marks = {}, {}     # each witness's words (`PRINTED_TEXT`), and where it abbreviates (`PRINTED_OPEN`)
     if review:
         from foureditions.apparatus import revision as revision
         por_clave = {n['_k']: n for n in record['notas']}
@@ -2058,8 +2095,10 @@ def _weighed(uid: str, review: bool) -> dict:
         txt = co.texts(U, co.locate(U, uid), sheets=sheets)
         if PRINTED_TEXT:
             own = own_path.covers(uid, 'Ee')
-            printed = printed_text.words_printed(
-                txt, sheets, {s: _EDITION[s] for s in PRINTED_TEXT_OF if s != 'Ee' or not own})
+            texts_of = {s: _EDITION[s] for s in PRINTED_TEXT_OF if s != 'Ee' or not own}
+            printed = printed_text.words_printed(txt, sheets, texts_of)
+            if PRINTED_OPEN and not uid.startswith(PRINTED_OPEN_NOT_IN):
+                marks = printed_text.marks_printed(txt, sheets, texts_of, printed, record['lema_base'])
             if own and uid.startswith(PRINTED_TEXT_APART):
                 printed['Ee'] = printed_text.paragraphs(uid, record['lema_base']) if uid.startswith('Yam ') \
                     else printed_text.sections(uid)
@@ -2433,7 +2472,8 @@ def _weighed(uid: str, review: bool) -> dict:
         _set_aside_false_absences(record, txt, excluded, disputed, counts)
     return {'record': record, 'variants': variants, 'excluded': excluded, 'counts': counts,
             'disputed': disputed, 'rows': rows, 'sources': sources, 'witness_claim': witness_claim,
-            'sin_clave': sin_clave, 'again': again, 'printed': printed}
+            'sin_clave': sin_clave, 'again': again, 'printed': printed,
+            'marks': marks}
 
 
 def _verdicts_of_rows(expected: list, saved: list, matched: list) -> list:
@@ -2495,7 +2535,8 @@ def _composed(uid: str, review: bool, state: dict) -> dict:
     # What the score and the routes set aside, and gives what the witness prints (`PRINTED_TEXT`)
     let_in, printed = {}, None
     if PRINTED_TEXT and state['printed']:
-        let_in, printed = _let_in_by_the_text(uid, record, excluded, counts, state['printed'])
+        let_in, printed = _let_in_by_the_text(uid, record, excluded, counts, state['printed'],
+                                               state['marks'])
         for key, s in let_in:
             if s in (variants[key][0].always or ()):
                 sin_siempre.add((key, s))

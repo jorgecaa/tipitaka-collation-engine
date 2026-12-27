@@ -159,3 +159,39 @@ def test_the_verification_takes_a_passage_the_text_let_in():
 
 def test_a_remark_of_the_editors_is_no_reading():
     assert collated._not_a_reading(_note('ca upalabbhati', 'for rūpaṃ reading', 'Ee'), 'Ee')
+
+
+def _open(reading: str, marks: dict, others=(), before: int = 0):
+    """The PTS prints the base up to `reading`, abbreviates, and goes on further down."""
+    text = pt.Printed(BASE, {'Ee': BASE[before:AT] + reading.split() + BASE[14:]}, None, marks)
+    return text.stands_open('Ee', AT, AT + 1, reading, list(others), [])
+
+
+def test_a_reading_beside_an_abbreviation_stands_by_the_other_side():
+    assert _open('saddaṃ', {'': set(), 'Ee': {AT + 1}}) == []
+    assert _open('saddaṃ', {'': set(), 'Ee': set()}) is None                      # nothing is abbreviated there
+    assert _open('saddaṃ', {'': set(), 'Ee': {AT - 5}}, before=6) is None         # and the other side has too little
+    assert _open('saddaṃ', {}) is None                                            # where it abbreviates is not known
+    assert _open('dukkhena', {'': set(), 'Ee': {AT + 1}}) is None                 # nothing like the lemma
+
+
+def test_a_word_the_edition_abbreviates_is_no_reading_of_it():
+    assert _open('sa', {'': set(), 'Ee': {AT + 1}}) is None
+    # «samaṇebhi aññehīti» with the two words before it under the mark (MN 11): the note takes in what is abbreviated
+    text = pt.Printed(BASE, {'Ee': [*BASE[:4], 'saddaṃ', *BASE[AT + 1:]]}, None, {'': set(), 'Ee': {4}})
+    assert text.stands_open('Ee', AT, AT + 1, 'saddaṃ', [], []) == []
+    assert text.stands_open('Ee', AT - 1, AT + 1, 'saddaṃ', [], []) is None
+
+
+def test_an_omission_beside_an_abbreviation_is_not_proved():
+    assert _open('', {'': set(), 'Ee': {AT}}) is None
+
+
+@pytest.mark.parametrize('proved', [True, False])
+def test_what_leans_on_a_note_not_proved_does_not_stand(proved):
+    printed = [*BASE[:AT - 2], 'vihāsi', BASE[AT - 1], 'saddaṃ', *BASE[14:]]
+    text = pt.Printed(BASE, {'Ee': printed}, None, {'': set(), 'Ee': {AT + 1}})
+    notes = [{'_k': 0, 'lema': 'viharati', 'posicion': AT - 1, 'testigos': {'Ee': {'lectura': 'vihāsi'}}},
+             {'_k': 1, 'lema': 'saraṃ', 'posicion': AT + 1, 'testigos': {'Ee': {'lectura': 'saddaṃ'}}}]
+    excluded = {(1, 'Ee'): ('puntaje bajo',)} | ({} if proved else {(0, 'Ee'): ('título',)})
+    assert collated._stand_by_the_text(notes, {(1, 'Ee')}, excluded, (), text) == ({(1, 'Ee')} if proved else set())

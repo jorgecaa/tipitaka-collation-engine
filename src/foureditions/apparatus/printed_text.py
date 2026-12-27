@@ -18,7 +18,8 @@ better cut. Of 36 read one by one, none was false and 3 were badly shared out be
 
 Two proofs were added the same day, for the readings hidden by mistake: `Printed.stands_together`, for those whose
 neighbours are set aside too, and `Printed.stands_in_full`, for a passage the edition writes whole where the base
-abbreviates. What was measured of each is in docs/rules.md, §9.
+abbreviates. A third, for readings only, is for those beside an abbreviation or an edge: `Printed.stands_open`. What was
+measured of each is in docs/rules.md, §9.
 """
 from __future__ import annotations
 
@@ -37,6 +38,15 @@ AROUND = 30
 BEYOND = 40
 #: words of the base between two notes whose words may have been shared out badly
 NEAR = 2
+#: letters that must agree between the two sides, where one of them stops at an abbreviation or an edge (`stands_open`)
+BOTH = 30
+#: letters compared on each side, at most, to ask that
+FAR = 60
+#: with fewer letters than these on the side that stops, the reading must be like the lemma: `LIKE` of 100
+BESIDE = 6
+LIKE = 60
+#: letters a reading beside an abbreviation may lack of its lemma; with more, some of the lemma is abbreviated there
+SHORTER = 2
 
 #: words of titles, labels, closings and countings: a reading that brings one, or takes one from the lemma, is left to
 #: the rules on titles. Wide on purpose: it also keeps out readings with nothing wrong.
@@ -45,6 +55,11 @@ HEADING = re.compile(
     r'|paṇṇāsak|dasama|navama|aṭṭhama|sattama|chaṭṭh|pañcama')
 _NOT_A_LETTER = re.compile(r'[^a-zāīūṃṅñṇṭḍḷ0-9]')
 _NASAL = re.compile(r'ṅ(?=[kg])|ñ(?=[cj])|ṇ(?=[ṭḍ])|n(?=[td])|m(?=[pb])')
+
+
+_FINAL_NASAL = re.compile(r'[mnñṅ]$')
+_CLOSES = re.compile(r'(?:ti|iti|nti|pi)$')
+_PLAIN = str.maketrans('āīūṇḷṭḍṁ', 'aiunltdṃ')
 
 
 def fold(text: str) -> str:
@@ -92,6 +107,34 @@ def words_printed(texts: dict, sheets: dict, editions: dict) -> dict:
             out[siglum] = words[first:last]
         else:
             out[siglum] = [w for token in str(text).split() for w in co._for_collation(token).split()]
+    return out
+
+
+def marks_printed(texts: dict, sheets: dict, editions: dict, words: dict, base: list) -> dict:
+    """`{siglum: before which of its words the edition prints an abbreviation mark}`, for the editions of `words`, and
+    under `''` those of the base. Empty where the base's cannot be placed; an edition's own are left out likewise."""
+    from foureditions.alignment import collate as co
+
+    def places(text, first, size):
+        out, n = set(), 0
+        parts = co._PEYYALA.split(str(text))
+        for k, part in enumerate(parts):
+            n += len([w for token in part.split() for w in co._for_collation(token).split()])
+            if k < len(parts) - 1:
+                out.add(n - first)
+        return out if size is None or n == size else None
+    own = places(texts['vri'], 0, len(base))
+    if own is None:
+        return {}
+    out = {'': own}
+    for siglum, its in words.items():
+        if isinstance(its, Paragraphs):
+            continue
+        key = editions[siglum]
+        got = places(texts[key], window(texts[key], sheets, key)[1], None) if key == 'bjt' \
+            else places(texts[key], 0, len(its))
+        if got is not None:
+            out[siglum] = got
     return out
 
 
@@ -181,6 +224,13 @@ def _differences(said: str, printed: str) -> tuple:
     return out, j, end, goes
 
 
+def _plain(text: str) -> str:
+    """Letters without what the editions write now one way now another: length, dots, doubling, nasals, `by`/`vy`."""
+    text = text.lower().replace('by', 'vy').translate(_PLAIN)
+    text = _FINAL_NASAL.sub('ṃ', re.sub(r'[ṅñnm](?=[^aeiou])', 'ṃ', text))
+    return re.sub(r'([kgcjtdpbmnylrsvṃ])\1+', r'\1', text)
+
+
 def shared_out(base: list, start: int, end: int, reading: str, others: list) -> bool:
     """Whether the edition's words are shared out among this note and those near it (`NEAR` words of the base
     between two, at most) at the least cost: the letters each note changes, added up, are not more than those of
@@ -216,8 +266,9 @@ def shared_out(base: list, start: int, end: int, reading: str, others: list) -> 
 class Printed:
     """The text of a unit's witnesses against its base, to ask whether a reading stands."""
 
-    def __init__(self, base: list, words: dict, short: dict | None = None):
-        self.base, self.words, self.short = base, words, short or {}
+    def __init__(self, base: list, words: dict, short: dict | None = None, marks: dict | None = None):
+        self.base, self.words, self.short, self.marks = base, words, short or {}, marks or {}
+        self._folded = {}
         self._alike, self._runs = None, {}
         self._own = {s: [(a, b, Printed(base[a:b], {s: said}, cut)) for a, b, said, cut in w]
                      for s, w in words.items() if isinstance(w, Paragraphs)}
@@ -329,6 +380,127 @@ class Printed:
                     return True
             p = printed.find(left, p + 1)
         return False
+
+    def _letters(self, siglum: str, nasals: bool) -> list:
+        """The letters of each word of an edition (`''`: the base); with `nasals`, the final one in one way."""
+        got = self._folded.get((siglum, nasals))
+        if got is None:
+            words = self.words[siglum] if siglum else self.base
+            got = self._folded[siglum, nasals] = [fold(_FINAL_NASAL.sub('ṃ', w) if nasals else w) for w in words]
+        return got
+
+    def _said_from(self, at: int, step: int, others: list, stops: set, nasals: bool) -> tuple:
+        """`(letters, why they stop, [(at which letter it begins, note)])`: what the base, with the `others`, says from
+        the place `at` on (`step` 1) or back (-1, the letters backwards), up to `FAR` letters (`'whole'`), an
+        abbreviation of the base or the unit's edge (`'edge'`), or one of the witness (`'mark'`)."""
+        base, marks = self._letters('', nasals), self.marks['']
+        by_place = {(o[0] if step > 0 else o[1]): o for o in others}
+        out, leant = '', []
+        while len(out) < FAR:
+            if at in marks or at in stops or at >= len(base) and step > 0 or at <= 0 and step < 0:
+                return out, 'mark' if at in stops else 'edge', leant
+            note = by_place.get(at)
+            if note is not None:
+                leant.append((len(out), note))
+                said = ''.join(fold(_FINAL_NASAL.sub('ṃ', w) if nasals else w) for w in note[2].split())
+                at = note[1] if step > 0 else note[0]
+            else:
+                said = base[at if step > 0 else at - 1]
+                at += step
+            out += said if step > 0 else said[::-1]
+        return out, 'whole', leant
+
+    def _agree(self, siglum: str, at: int, step: int, wanted: str, stops: str, nasals: bool) -> tuple:
+        """`(how many letters of `wanted` the edition has from its word `at` on, or back, why no more)`: `'whole'`, with
+        `MARGIN` of them at least or all; `'mark'`, an abbreviation of the edition; `'edge'`, the end of either text or
+        an abbreviation of the base; `''`, they differ. With all of them, it is why these stop (`stops`)."""
+        words, marks, n = self._letters(siglum, nasals), self.marks[siglum], 0
+        while n < len(wanted):
+            if at in marks:
+                return n, 'mark'
+            if at >= len(words) and step > 0 or at <= 0 and step < 0:
+                return n, 'edge'
+            its = words[at if step > 0 else at - 1]
+            for letter in its if step > 0 else reversed(its):
+                if n >= len(wanted):
+                    return n, stops
+                if wanted[n] != letter:
+                    return n, 'whole' if n >= MARGIN else ''
+                n += 1
+            at += step
+        return n, 'mark' if not wanted and at in marks else stops
+
+    def _like(self, start: int, end: int, reading: str, sides: tuple) -> bool:
+        """Whether a reading beside an abbreviation or an edge may be the lemma's. With fewer than `BESIDE` letters
+        there, it must be like it and not be a word the base has beside the note. And it is neither the lemma cut
+        short, nor, close to the abbreviation, some of its words: the edition abbreviates the rest."""
+        from rapidfuzz import fuzz
+        lemma, its = _plain(''.join(self.base[start:end])), _plain(''.join(reading.split()))
+        near = (self.base[max(0, start - 3):start], self.base[end:end + 3])
+        fewer = len(reading.split()) < end - start
+        for k, (n, why) in enumerate(sides):
+            if why == 'mark' and len(its) < len(lemma) - SHORTER and (
+                    lemma.startswith(its) or fewer and n < MARGIN):
+                return False
+            if why == 'whole' or n >= BESIDE:
+                continue
+            if fuzz.ratio(lemma, its) < LIKE or any(_plain(w) == its for w in near[k]):
+                return False
+            if why == 'mark' and len(its) < len(lemma) and (lemma.startswith(its) if k else lemma.endswith(its)):
+                return False
+        return True
+
+    def _found_open(self, siglum: str, start: int, end: int, reading: str, left: tuple, right: tuple,
+                    nasals: bool) -> tuple | None:
+        """The most letters that agree on each side of `reading`, wherever the edition has it near the place."""
+        words = self.words[siglum]
+        letters, marks, sought = self._letters(siglum, False), self.marks[siglum], fold(''.join(reading.split()))
+        first, last = self._place(siglum, max(0, start - AROUND), min(len(self.base), end + AROUND))
+        first, last = max(0, first - BEYOND), min(len(words), last + BEYOND)
+        best = None
+        for i in range(first, last if sought else 0):
+            if letters[i] and sought[:len(letters[i]) - 1] != letters[i][:-1]:
+                continue
+            j, has = i, ''
+            while j < last and len(has) < len(sought) and not (j > i and j in marks):
+                j += 1
+                has = fold(''.join(words[i:j]))
+            if has != sought:
+                continue
+            a, before = self._agree(siglum, i, -1, left[0], left[1], nasals)
+            b, after = self._agree(siglum, j, 1, right[0], right[1], nasals)
+            if not before or not after or before == after == 'whole' or a + b < BOTH \
+                    or not self._like(start, end, reading, ((a, before), (b, after))):
+                continue
+            if after != 'whole' and not b and j < len(words) and j not in marks and _CLOSES.fullmatch(words[j]) \
+                    and not reading.endswith('ti'):
+                continue                        # «vadāmī | ti»: the edition's word goes on
+            if best is None or a + b > sum(best):
+                best = a, b
+        return best
+
+    def stands_open(self, siglum: str, start: int, end: int, reading: str, others: list, stops: list) -> list | None:
+        """Whether a reading stands beside an abbreviation, of the base or the edition, or at the end of either text,
+        where one side has not its `MARGIN` letters: what is lacking there the other gives, `BOTH` letters between
+        the two. `stops`: the notes `(start, end, …)` where only the witness abbreviates. As in `stands_together`, the
+        edition must not have there the base's words too, and the words be well shared out.
+
+        It gives the `others` leant on, which the caller must know to be proved; None if it does not stand. Never of an
+        omission: beside an abbreviation, a word not there is nearly always one abbreviated."""
+        if not reading or siglum not in self.marks or '' not in self.marks or start < 0 or end > len(self.base):
+            return None
+        apart = [o for o in others if o[1] <= start or o[0] >= end]
+        lemma = ' '.join(self.base[start:end])
+        for nasals in (False, True):
+            left = self._said_from(start, -1, apart, {b for _, b, _ in stops}, nasals)
+            right = self._said_from(end, 1, apart, {a for a, _, _ in stops}, nasals)
+            got = self._found_open(siglum, start, end, reading, left, right, nasals)
+            if got is None:
+                continue
+            if self._found_open(siglum, start, end, lemma, left, right, nasals) is None \
+                    and shared_out(self.base, start, end, reading, apart):
+                return [o for side, n in ((left, got[0]), (right, got[1])) for begins, o in side[2] if begins < n]
+        return None
 
     def _cut(self, words: list, first: int, a: int, b: int) -> bool:
         """Whether the letters `[a, b)`, counted from the word `first`, are of a word the edition cuts short."""

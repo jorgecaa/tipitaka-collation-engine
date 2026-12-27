@@ -439,6 +439,18 @@ notes, beside 9,970 of Eᵉ.
   is repeated, the number of words is the least sure part. The 26 read one by one were right. This is the method
   that `in full` lacked on 24 December; until then only `in full in part` could be reliable. A passage told apart
   from its marked word (`Variant.unfolded`) is not asked.
+- **Readings beside an abbreviation or an edge** (`PRINTED_OPEN`). A `…pe…`, of the base or of the edition, or the end of
+  either text leaves less than 15 letters on one side. The reading stands if that side agrees as far as it goes and the two
+  sides give 30 letters between them (`Printed.stands_open`), with the two conditions of the readings proved together. More is
+  asked: no note it leans on may be left unproved; with fewer than 6 letters on the short side, the reading must be like
+  the lemma; and it may not be a word the edition abbreviates (`pakatūpa` for `pakatūpanissayo`), nor lack words of the
+  lemma that are under the mark. Never an omission: of 20 read, about 9 were real, the others were words abbreviated. Not in
+  the Yamaka, until its cases are read (`PRINTED_OPEN_NOT_IN`), nor for Eᵉ in the Paṭṭhāna and the Cūḷaniddesa. Of the 9,368
+  readings still set aside, titles apart, 1,501 stand. Of 36,021 false ones, 52 stood (0.14 %) before the last
+  condition was completed: most are another word of a formula that is repeated (`apaṭiññāya`, `apaṭipucchā`), where the
+  place is the least sure part. In eight files put together from start to end 227
+  readings more are reliable and none less; of 40 read one by one, 38 were right, and in the other 2 the note took in words
+  the PTS abbreviates, which led to that condition.
 - **The labels of the Yamaka are headings** (`LABELS_ARE_TITLES`). The VRI closes a group of questions with its
   name in brackets, `(Ghānāyatanamūlakaṃ)`. An edition without it has no variant there, as with any other
   heading. Only one word ending in `mūlakaṃ`, alone in its brackets; that form is found in the Yamaka and in no
