@@ -1009,11 +1009,18 @@ SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
 #: omission, with less than 15 letters on one side, for a `…pe…` or the end of a text cuts it there, stands if the two
 #: sides give 30 between them (`Printed.stands_open`), and none of the notes leant on is left unproved. Not in
 #: the Yamaka (`PRINTED_OPEN_NOT_IN`), where two of those seen were badly paired, until its cases are read.
+#:
+#: **A title beside a reading does not keep it out** (Jorge, the same day: «Sí, escribe el filtro»). `PRINTED_TITLES`:
+#: what brings or drops a word of a title is asked too if, the titles, closings and ordinals taken away from both
+#: sides, each has text left and it differs (`printed_text.titles_alone`): «abhisamitoti aṭṭhamaṃ», «abhisametoti». The
+#: formula of the place (`sāvatthinidānaṃ`, `sāvatthī`) is text. Not in the Yamaka and the Paṭṭhāna, nor with a digit.
 PRINTED_TEXT = True
 PRINTED_TOGETHER = True
 PRINTED_IN_FULL = True
 PRINTED_OPEN = True
 PRINTED_OPEN_NOT_IN = ('Yam ',)
+PRINTED_TITLES = True
+PRINTED_TITLES_NOT_IN = ('Yam ', 'Paṭṭh ')
 PRINTED_TEXT_REASONS = ('puntaje ', 'solo la reconstruye un camino', 'ningún camino la reconstruye',
                         'no hay página, lema o vecinas con que reconstruirla', own_path.UNPROVED)
 PRINTED_IN_FULL_REASONS = ('no hay método que demuestre «escribe entero» en su sitio',
@@ -1109,6 +1116,14 @@ class _Beside:
 _NOT_PALI = re.compile(r'[fqwxz]')
 
 
+def _left_to_the_titles(uid: str, lemma: str, reading: str) -> bool:
+    """Whether the rules on titles, and not the edition's text, decide on what changes there (`PRINTED_TITLES`)."""
+    if not printed_text.of_a_title(lemma, reading):
+        return False
+    return not PRINTED_TITLES or uid.startswith(PRINTED_TITLES_NOT_IN) or any(c.isdigit() for c in reading) \
+        or printed_text.titles_alone(lemma, reading, _names)
+
+
 def _not_a_reading(note: dict, s: str) -> bool:
     """Whether what the witness has there is an abbreviation or, in Mᵉ, has a label of its editors."""
     reading = _said_there(note, s)[2]
@@ -1139,7 +1154,7 @@ def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, wo
                     continue
             elif kind not in ('lectura', 'omisión', 'adición (inserts X)') \
                     or not str(got[0]).startswith(PRINTED_TEXT_REASONS) \
-                    or printed_text.of_a_title(note['lema'], _said_there(note, s)[2]) or _not_a_reading(note, s):
+                    or _left_to_the_titles(uid, note['lema'], _said_there(note, s)[2]) or _not_a_reading(note, s):
                 continue
             asked.add((note['_k'], s))
     stand = _stand_by_the_text(record['notas'], asked, excluded, (), printed)

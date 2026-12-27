@@ -405,7 +405,7 @@ notes, beside 9,970 of Eᵉ.
   letter by letter, on the note and 15 letters on each side. This is one exception to «No shortcuts».
   The later rules (crossed pairs, visual confusion of Cᵉ, titles) still set it aside, and it is asked
   again at the end with the readings left. Of a claim said `throughout`, only its own place is kept.
-- **Left out of it**: readings that bring or drop a word of a title, or have a digit; an abbreviation taken for a word (`pe`,
+- **Left out of it**: readings that change nothing but titles (see `PRINTED_TITLES`, below), or have a digit; an abbreviation taken for a word (`pe`,
   `…pe… saṅkhittaṃ`);
   places at the edge of a unit; Eᵉ in the Cūḷaniddesa.
 - **Mᵉ** entered the rule last, with one condition: a reading with a word of a section label of SuttaCentral
@@ -451,6 +451,15 @@ notes, beside 9,970 of Eᵉ.
   place is the least sure part. In eight files put together from start to end 227
   readings more are reliable and none less; of 40 read one by one, 38 were right, and in the other 2 the note took in words
   the PTS abbreviates, which led to that condition.
+- **A title beside a reading** (`PRINTED_TITLES`). Until 26 December any reading that brought or dropped a word such as
+  `vagga`, `sutta` or `nidāna` was left out of the rule. Now the titles, closings and ordinals are taken away from both
+  sides, and it is asked if each has text left and it differs (`printed_text.titles_alone`): `abhisamitoti aṭṭhamaṃ`,
+  `abhisametoti`. The formula of the place (`sāvatthinidānaṃ`, `sāvatthī`) counts as text. An omission of a title, a title
+  in the place of a verse, and what differs in a title alone stay out, as titles are not variants. The Yamaka and
+  the Paṭṭhāna keep the old filter. Of the 4,071 claims it kept out and the edition's text proves, 2,094 are now asked, 628
+  of them for the formula of the place. In eight files put together from start to end 914 readings more are reliable and 3
+  less, in notes that change their extent when another edition enters. Of 60 read one by one, none was false and 2 differ
+  in a title alone. The rules on titles still weigh them afterwards.
 - **The labels of the Yamaka are headings** (`LABELS_ARE_TITLES`). The VRI closes a group of questions with its
   name in brackets, `(Ghānāyatanamūlakaṃ)`. An edition without it has no variant there, as with any other
   heading. Only one word ending in `mūlakaṃ`, alone in its brackets; that form is found in the Yamaka and in no

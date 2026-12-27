@@ -195,3 +195,24 @@ def test_what_leans_on_a_note_not_proved_does_not_stand(proved):
              {'_k': 1, 'lema': 'saraṃ', 'posicion': AT + 1, 'testigos': {'Ee': {'lectura': 'saddaṃ'}}}]
     excluded = {(1, 'Ee'): ('puntaje bajo',)} | ({} if proved else {(0, 'Ee'): ('título',)})
     assert collated._stand_by_the_text(notes, {(1, 'Ee')}, excluded, (), text) == ({(1, 'Ee')} if proved else set())
+
+
+@pytest.mark.parametrize('lemma, reading, left_out', [
+    ('abhisamitoti aṭṭhamaṃ', 'abhisametoti', False),                  # SN 22.90: the text differs, besides the ordinal
+    ('aniccasuttaṃ sāvatthinidānaṃ', 'sāvatthī', False),               # SN 22.137: the formula of the place is text
+    ('apāyaṃ duggatiṃ vinipātaṃ', 'apāyaduggativinipātaṃ', False),     # SN 55.25: no title
+    ('abhinandunti aṭṭhamaṃ', 'abhinandunti', True),                   # only the ordinal
+    ('bāvīsatimavaggo', 'dvāvīsatimo vaggo', True),                    # Kv I.151: only the closing
+    ('vaggo sattamo niṭṭhito tassuddānaṃ', 'uddānaṃ', True),           # Thag 1.70
+    ('sammativāro niṭṭhito', 'sammativāraṃ niṭṭhitaṃ', True),          # Vin VIII.56
+    ('kukkuṭajātakaṃ sucittapattachadana', 'chakkanipāte paṭhamo āvāriyavaggo', True),    # Ja 383: a title for a verse
+    ('niṭṭhitaṃ', '', True),
+    ('hohi vaggo', 'hohi7', True)])
+def test_a_title_beside_a_reading_does_not_keep_it_out(lemma, reading, left_out):
+    assert collated._left_to_the_titles('SN 22.90', lemma, reading) is left_out
+
+
+@pytest.mark.parametrize('unit', ['Yam II.5', 'Paṭṭh V.1'])
+def test_in_the_yamaka_and_the_patthana_any_title_keeps_a_reading_out(unit):
+    assert collated._left_to_the_titles(unit, 'abhisamitoti aṭṭhamaṃ', 'abhisametoti')
+    assert not collated._left_to_the_titles(unit, 'abhisamitoti', 'abhisametoti')

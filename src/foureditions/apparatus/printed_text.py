@@ -53,6 +53,11 @@ SHORTER = 2
 HEADING = re.compile(
     r'niṭṭhit|samatt[aoāṃ]|vagg[oaā]|nipāt|jātaka|sutta[ṃm]|uddān|nidāna|apadāna|mūlak|sikkhāpada|vār[oa]ṃ?$'
     r'|paṇṇāsak|dasama|navama|aṭṭhama|sattama|chaṭṭh|pañcama')
+#: a word that names, numbers or closes a part of the text, besides those `collated._names` knows
+_TITLE_WORD = re.compile(
+    r'uddān|bhāṇavār|vagg(?:o|ā|assa)$|(?<!vi)nipāt(?:o|e|aṃ)$|paṇṇāsak|^niṭṭhit|^samatt[aoā]|peyyāl'
+    r'|(?<!vi)saṃyutta(?:ṃ|ssa)$|(?:mūlak|bhājanīy)aṃ$|(?<!d)vār[oa]ṃ?$|kaṇḍ(?:aṃ|o)$'
+    r'|(?:[drḷ]asam|īsatim|vīsam|tiṃsatim|tiṃsam|paññāsam)(?:aṃ|o|ā|a)$')
 _NOT_A_LETTER = re.compile(r'[^a-zāīūṃṅñṇṭḍḷ0-9]')
 _NASAL = re.compile(r'ṅ(?=[kg])|ñ(?=[cj])|ṇ(?=[ṭḍ])|n(?=[td])|m(?=[pb])')
 
@@ -192,6 +197,16 @@ def of_a_title(lemma: str, reading: str) -> bool:
     """Whether what changes between lemma and reading has a word of a title, or the reading a digit."""
     return any(c.isdigit() for c in reading) or any(
         HEADING.search(w) for w in set(lemma.split()) ^ set(reading.split()))
+
+
+def titles_alone(lemma: str, reading: str, names) -> bool:
+    """Whether, the titles, closings and ordinals taken away, one of the two has no text left or both have the same.
+    `names`: whether a word is one of those (`collated._names`)."""
+    def text(words):
+        words = [_FINAL_NASAL.sub('ṃ', w) for w in words.split()]
+        return fold(''.join(w for w in words if not _TITLE_WORD.search(w) and not names(w)))
+    a, b = text(lemma), text(reading)
+    return not a or not b or a == b
 
 
 def _differences(said: str, printed: str) -> tuple:
