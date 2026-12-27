@@ -270,6 +270,56 @@ def test_the_witness_the_common_table_sets_aside_is_not_collated_alone(monkeypat
         c._tables_apart(base, {'Ce': none})
 
 
+def _questions(n, first=0):
+    """Questions each found once, made of words that all come back, as in the Yamaka."""
+    return ' '.join(f'yassa mula{k % 12} anuseti tassa phala{k // 12} anusetiti amanta'
+                    for k in range(first, first + n))
+
+
+@pytest.mark.parametrize('compiled', [True, False])
+def test_a_title_in_another_section_is_not_an_anchor(monkeypatch, compiled):
+    """Yam I.7, Mᵉ: a title found once in each text, in two sections, cut 4,600 words away."""
+    from foureditions.alignment import collate as c
+    monkeypatch.setattr(c, 'PREP_IN_C', compiled)
+    first, second = _questions(70), _questions(70, 70)
+    base, witness = f'{first} anusayavara {second}', f'anusayavara {first} {second}'
+    monkeypatch.setattr(c, 'CROSSED_ANCHORS_OUT', False)
+    assert max(abs(len(text.split()) - len(segs['Ms'].split()))
+               for text, segs in c._blocks_by_anchors(base, {'Ms': witness})) > 400
+    monkeypatch.setattr(c, 'CROSSED_ANCHORS_OUT', True)
+    for text, segs in c._blocks_by_anchors(base, {'Ms': witness}):
+        assert abs(len(text.split()) - len(segs['Ms'].split())) <= 1
+
+
+def test_many_single_words_in_a_row_stay_against_one_repeated_verse():
+    """Vv 33, Cᵉ: the things given are right; the verse they cross is another copy."""
+    from foureditions.alignment import collate as c
+    verse = ' '.join(f'pada{k}' for k in range(12))
+    things = [f'dana{k}' for k in range(20)]
+    base = f"{verse} {' ahamadasim '.join(things)}".split()
+    witness = f"{' aham adasim '.join(things)} {verse}".split()
+    pairs = [(base.index(w), witness.index(w)) for w in things]
+    assert c._uncrossed(base, witness, pairs) == pairs
+    assert c._uncrossed(base, witness, pairs[:1]) == []
+
+
+def test_a_long_span_is_cut_inside_its_long_passages(monkeypatch):
+    """Yam II.5, Kᵉ: a question written out apart moved the next ones by a paragraph."""
+    from foureditions.alignment import collate as c
+    monkeypatch.setattr(c, 'LONG_SPAN', 300)
+    monkeypatch.setattr(c, 'WORDS_PER_BLOCK', 100)
+    base = _questions(100)
+    extra = ' '.join(['yassa mula5 anuseti'] * 20)
+    witness = f'{_questions(50)} {extra} {_questions(50, 50)}'
+    pieces = c._long_spans_cut([(base, {'Ke': c.Text(witness.split())})])
+    assert len(pieces) > 3
+    assert ' '.join(b for b, _ in pieces) == base
+    assert ' '.join(s['Ke'] for _, s in pieces) == witness
+    assert sum(len(b.split()) != len(s['Ke'].split()) for b, s in pieces) == 1
+    monkeypatch.setattr(c, 'LONG_SPAN', 0)
+    assert len(c._long_spans_cut([(base, {'Ke': witness})])) == 1
+
+
 def test_a_passage_in_full_inside_the_lemma_of_another_is_a_reading_there():
     """Paṭṭh I.3: Eᵉ `sj` for four words, and Cᵉ `ekaṃ saṅkhittaṃ` on the second."""
     from foureditions.alignment import collate as c

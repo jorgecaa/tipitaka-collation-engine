@@ -1292,7 +1292,10 @@ def blocks_by_anchors(C, base_txt, dict prepared, bint always=False):
     Text = C.Text
     if (len(base) < 2 * C.WORDS_PER_BLOCK and not always) or not prepared:
         return [(base_txt, dict(prepared))]
-    por_testigo = {s: dict(anchors(base, t.split())) for s, t in prepared.items()}
+    por_testigo = {}
+    for s, t in prepared.items():
+        words_s = t.split()
+        por_testigo[s] = dict(C._uncrossed(base, words_s, anchors(base, words_s)))
     sets = [set(d) for d in por_testigo.values()]
     comunes = sorted(set.intersection(*sets)) if sets else []
     if not comunes:
@@ -1486,6 +1489,10 @@ def without_blocker(C, base_segment, dict segs, Py_ssize_t n, bint aparte=False)
     cdef list sigla = sorted(segs), chunks, out
     cdef Py_ssize_t k, j, mayor
     limit = C.BLOCK_LIMIT
+    if aparte and C.LONG_SPAN and len(sigla) == 1:
+        out = C._cut_by_passages(base_segment, sigla[0], segs[sigla[0]])
+        if max(len(b.split()) for b, _ in out) <= limit:
+            return out
     for k in range(1, len(sigla) + (1 if aparte else 0)):
         best = None
         for excluded_ in itertools.combinations(sigla, k):

@@ -5502,6 +5502,101 @@ class _Uncollated(str):
     skipped = 0
 
 
+#: **An anchor that long passages contradict** (2026-12-27). A cut falls on a word found once in the
+#: base and once in the witness; in a text of formulas that word may be a title printed in another
+#: section. Yam I.7: the VRI names «anusayavāra» at its word 4,665 and the Mahāsaṅgīti at its word
+#: 69, and from there on each question was collated with that of another section («anuseti» for
+#: «nānuseti»: 230 false notes). Passages of `CROSSED_NGRAM` words found once in each text tell it:
+#: that word crosses 1,882 of them. A word is not an anchor when it crosses more passages than there
+#: are single words crossing the same ones (Vv 33: twenty things given, in a row, are right against
+#: one repeated verse). `False`: every single word cuts, as before.
+CROSSED_ANCHORS_OUT = True
+CROSSED_NGRAM = 8
+CROSSED_LEAST = 2
+
+#: **A span of many words, cut by its own long passages** (2026-12-27). In a span of up to
+#: `BLOCK_LIMIT` words CollateX lost the place by a paragraph where the witness writes out questions
+#: the VRI joins (Yam II.5, Kᵉ, Sᵉ, Cᵉ: 54 false notes). Over `LONG_SPAN` base words, the span of
+#: one witness is cut inside the passages found once in each text, where those in a row at the same
+#: distance add up to `LONG_PASSAGE` words: one cut every `WORDS_PER_BLOCK` words, and two around
+#: each place where one text has over `LONG_SHIFT` words more. `0`: whole, as before.
+LONG_SPAN = 8000
+LONG_PASSAGE = 24
+LONG_SHIFT = 20
+LONG_INSIDE = 4           # words of the passage left on the other side of the cut
+
+
+def _uncrossed(base: list, witness: list, pairs: list) -> list:
+    """The anchors `pairs` without those that long passages contradict (`CROSSED_ANCHORS_OUT`)."""
+    import bisect
+    if not CROSSED_ANCHORS_OUT or not pairs:
+        return pairs
+    n = CROSSED_NGRAM
+    passages = _ngram_anchors(base, witness, n)
+    if len(passages) < CROSSED_LEAST:
+        return pairs
+    at_b, at_w = [a for a, _ in passages], [j for _, j in passages]     # both increase
+    singles_b, singles_w = [b for b, _ in pairs], [w for _, w in pairs]
+    out = []
+    for b, w in pairs:
+        # passages that end before the word in the base and after it in the witness, or the reverse
+        b_end, w_end = bisect.bisect_right(at_b, b - n), bisect.bisect_right(at_w, w - n)
+        b_next, w_next = bisect.bisect_right(at_b, b), bisect.bisect_right(at_w, w)
+        lo, hi = (w_end, b_end) if b_end > w_end else (b_next, w_next)
+        if hi - lo >= CROSSED_LEAST:
+            a, j = passages[(lo + hi) // 2]
+            k, q = bisect.bisect_left(singles_b, a), bisect.bisect_left(singles_w, j)
+            if hi - lo > abs(k - q):
+                continue
+        out.append((b, w))
+    return out
+
+
+def _cut_by_passages(base_segment: str, siglum: str, text) -> list:
+    """The span of one witness in the pieces its long passages allow (`LONG_SPAN`)."""
+    base, words = base_segment.split(), text.split()
+    n, groups = CROSSED_NGRAM, []               # passages in a row with the same shift: `[shift, [[start, end]…]]`
+    for a, j in _ngram_anchors(base, words, n):
+        if not groups or groups[-1][0] != j - a:
+            groups.append([j - a, [[a, a + n]]])
+        elif a <= groups[-1][1][-1][1]:
+            groups[-1][1][-1][1] = a + n
+        else:
+            groups[-1][1].append([a, a + n])
+    cuts, last, before = [], (0, 0), None
+    for shift, passages in groups:
+        if sum(end - start for start, end in passages) < LONG_PASSAGE:
+            continue
+        new = []
+        if before and abs(shift - before[1]) > LONG_SHIFT:
+            new = [(before[0] - LONG_INSIDE, before[1]), (passages[0][0] + LONG_INSIDE, shift)]
+        new += [((start + end) // 2, shift) for start, end in passages]
+        for k, (b, d) in enumerate(new):
+            around = len(new) - k > len(passages)       # the two of a change of shift
+            if b > last[0] and b + d > last[1] and (around or b - last[0] >= WORDS_PER_BLOCK):
+                last = (b, b + d)
+                cuts.append(last)
+        before = (passages[-1][1], shift)
+    out, b0, w0 = [], 0, 0
+    for b, w in cuts + [(len(base), len(words))]:
+        out.append((' '.join(base[b0:b]), {siglum: Text(words[w0:w])}))
+        b0, w0 = b, w
+    return out
+
+
+def _long_spans_cut(chunks: list) -> list:
+    """The spans of one witness, those over `LONG_SPAN` words cut by its long passages."""
+    out = []
+    for base_segment, segs in chunks:
+        if LONG_SPAN and len(segs) == 1 and len(base_segment.split()) > LONG_SPAN:
+            (siglum, text), = segs.items()
+            if text and not isinstance(text, _Uncollated):
+                out.extend(_cut_by_passages(base_segment, siglum, text))
+                continue
+        out.append((base_segment, segs))
+    return out
+
+
 def blocks(base_txt: str, prepared: dict, aparte: bool = False) -> list:
     if PREP_IN_C and _prep_fast is not None:
         return _prep_fast.blocks(sys.modules[__name__], base_txt, prepared, aparte)
@@ -5553,6 +5648,10 @@ def _without_blocker(base_segment: str, segs: dict, n: int, aparte: bool = False
 def _without_blocker_py(base_segment: str, segs: dict, n: int, aparte: bool = False) -> list:
     import itertools
     sigla = sorted(segs)
+    if aparte and LONG_SPAN and len(sigla) == 1:        # its long passages, before leaving it out
+        out = _cut_by_passages(base_segment, sigla[0], segs[sigla[0]])
+        if max(len(b.split()) for b, _ in out) <= BLOCK_LIMIT:
+            return out
     for k in range(1, len(sigla) + (1 if aparte else 0)):
         best = None
         for excluded_ in itertools.combinations(sigla, k):
@@ -5596,11 +5695,12 @@ def _tables_apart(base_txt: str, prepared: dict) -> list:
     if common is None or not any(isinstance(t, _Uncollated)
                                  for _, segs in common for t in segs.values()):
         try:
-            return [((s,), blocks(base_txt, {s: t})) for s, t in prepared.items()]
+            return [((s,), _long_spans_cut(blocks(base_txt, {s: t})))
+                    for s, t in prepared.items()]
         except TooBigBlock:
             if common is None:
                 raise
-    return [((s,), [(b, {s: segs[s]} if s in segs else {}) for b, segs in common])
+    return [((s,), _long_spans_cut([(b, {s: segs[s]} if s in segs else {}) for b, segs in common]))
             for s in prepared]
 
 
@@ -5752,8 +5852,10 @@ def _blocks_by_anchors_py(base_txt: str, prepared: dict, always: bool = False) -
         return [(base_txt, dict(prepared))]
 
     # base position → each witness position, where ALL are anchored
-    por_testigo = {s: dict(anchors(base, t.split()))
-                   for s, t in prepared.items()}
+    por_testigo = {}
+    for s, t in prepared.items():
+        words_s = t.split()
+        por_testigo[s] = dict(_uncrossed(base, words_s, anchors(base, words_s)))
     # (written so that Cython's compiler, which crashes on `sorted(x if c else [])`, takes it)
     comunes = (sorted(set.intersection(*[set(d) for d in por_testigo.values()]))
                if por_testigo else [])
@@ -6897,7 +6999,7 @@ def variantes(txt: dict, report: dict = None,
     # …one table per witness (`WITNESSES_APART`), or one for all.
     apart = WITNESSES_APART and not aparte
     tables = _tables_apart(base_txt, prepared) if apart \
-        else [(tuple(prepared), blocks(base_txt, prepared, aparte=aparte))]
+        else [(tuple(prepared), _long_spans_cut(blocks(base_txt, prepared, aparte=aparte)))]
     if max(len(chunks) for _, chunks in tables) > 1:
         report['bloques cotejados'] = max(len(chunks) for _, chunks in tables)
     # Carry `topes` between blocks like `ultimo`: a span bounded in one block

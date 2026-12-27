@@ -201,10 +201,22 @@ A base of at least 800 words is divided at words that occur once in the base and
 once in every witness. Each block before the last has at least
 `WORDS_PER_BLOCK = 400` base words.
 
+Such a word may be a title printed in another section. It does not cut when it
+crosses more long passages (`CROSSED_NGRAM = 8` words, found once in each text)
+than there are single words crossing the same passages (`CROSSED_ANCHORS_OUT`).
+In Yam I.7 five titles of Mᵉ, up to 4,596 words away, had given 230 false readings.
+
 A block over `BLOCK_LIMIT = 14000` words is divided again. If that fails, the
 fewest possible witnesses are left uncollated there and reported. Cuts can also
 use a witness's own five-word anchors (`OWN_ANCHOR_NGRAM = 5`). If nothing works,
-`TooBigBlock` is raised. In the separate Mᵉ call, Mᵉ is left out of that block.
+`TooBigBlock` is raised. In the separate Mᵉ call, the block is cut by the long
+passages of Mᵉ; if that is not enough, Mᵉ is left out of it.
+
+A block of one witness over `LONG_SPAN = 8000` words is cut inside the passages
+found once in each text, where those in a row at the same distance add up to
+`LONG_PASSAGE = 24` words: every 400 words, and around each place where one text
+has over `LONG_SHIFT = 20` words more.
+Without it, CollateX lost the place by a paragraph in Yam II.5 (Kᵉ, Sᵉ, Cᵉ).
 
 **Tokens.** `_tokens()` divides each word with `\w+\s*|\W+`. Each piece keeps the
 number of its word.
