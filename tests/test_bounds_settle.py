@@ -85,11 +85,14 @@ def test_the_number_of_a_vagga():
 def test_the_notes_set_by_hand_find_their_place(uid, sig, at):
     from foureditions.alignment import collate as co
     from foureditions.apparatus import collated as cl
-    seen, report, run = {}, {}, co._note_exceptions
+    seen, silent, report, run = {}, set(), {}, co._note_exceptions
 
     def spy(out, base_words, unit, rep):
         got = run(out, base_words, unit, report)
         seen.update({v.position: v.readings[sig] for v in got if sig in v.readings})
+        # a silence may be told in one note with the words around it (SN 55.19, 2026-12-27)
+        silent.update(p for v in got if v.readings.get(sig) == ''
+                      for p in range(v.position - len(v.base.split()) + 1, v.position + 1))
         return got
     co._note_exceptions = spy
     try:
@@ -97,7 +100,7 @@ def test_the_notes_set_by_hand_find_their_place(uid, sig, at):
     finally:
         co._note_exceptions = run
     assert 'excepción de nota sin su sitio' not in report
-    assert {k: seen.get(k) for k in at} == at
+    assert {k: '' if x == '' and k in silent else seen.get(k) for k, x in at.items()} == at
 
 
 @pytest.mark.parametrize('uid, at', [
@@ -324,8 +327,8 @@ def test_the_vinaya_unit_is_collated_with_its_own_text(units, uid, e, first, las
 
 #: unit → siglum → place → what the note says there, None where there is no note of that edition
 @pytest.mark.parametrize('uid, at', [
-    ('Vin I.13', {'Ee': {2001: '', 2027: '', 2793: None, 2841: '', 2847: '', 2876: '', 2884: '', 2886: '',
-        2902: '', 2907: '', 2910: '', 2920: '', 2928: '', 2994: ''}, 'Se': {3098: '', 3112: '', 3144: '', 3149: '',
+    ('Vin I.13', {'Ee': {2001: '', 2027: '', 2793: None, 2841: None, 2847: None, 2876: None, 2884: '', 2886: '',
+        2902: None, 2907: '', 2910: '', 2920: '', 2928: '', 2994: ''}, 'Se': {3098: '', 3112: '', 3144: '', 3149: '',
         3153: '', 3165: ''}, 'Ke': {3098: '', 3112: '', 3144: '', 3149: '', 3153: '', 3165: ''}}),
     ('Vin I.16', {'Ee': {741: '', 1703: None, 1718: None, 1745: None}}),
     ('Vin II.127', {'Ee': {336: None, 434: None, 534: None}}),

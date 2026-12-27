@@ -41,6 +41,7 @@ from .anchors import _increasing, anchors, _ngram_anchors, _walk, align
 import collections
 import bisect
 import dataclasses
+import difflib
 import functools
 import json
 import os
@@ -2242,6 +2243,32 @@ WINDOW_EXCEPTIONS = {
     ('Vin IV.135', 'ke'): (('Kh 7:115', 71), ('Kh 7:118', 31)),
     ('Vin VI.38', 'ke'): (('Kh 9:147', 1), ('Kh 9:150', 46)),
     ('Vin VI.87', 'ke'): (('Kh 9:432', 69), ('Kh 9:440', 34)),
+    # the cut kept the neighbour's text and lost the unit's own, which the window holds (2026-12-27;
+    # every cut of the corpus that pairs far fewer words than its window was read)
+    ('SN 45.70', 'pts'): (('SN V 34', 35), ('SN V 34', 84)),
+    ('SN 45.62', 'pts'): (('SN V 32', 25), ('SN V 32', 82)),
+    ('SN 45.121', 'pts'): (('SN V 41', 2), ('SN V 41', 17)),
+    ('SN 35.206', 'pts'): (('SN IV 153', 140), ('SN IV 153', 209)),
+    ('SN 24.36', 'pts'): (('SN III 218', 54), ('SN III 218', 133)),
+    ('SN 24.36', 'bjt'): (('sn-3-2:424', 104), ('sn-3-2:426', 55)),
+    ('SN 35.54', 'bjt'): (('sn-4:70', 4), ('sn-4:70', 81)),
+    ('SN 35.55', 'bjt'): (('sn-4:70', 85), ('sn-4:70', 169)),
+    ('SN 35.169', 'bjt'): (('sn-4-1-12:296', 54), ('sn-4-1-12:296', 97)),
+    ('SN 12.53', 'pts'): (('SN II 86', 1), ('SN II 86', 146)),
+    ('SN 22.39', 'pts'): (('SN III 40', 124), ('SN III 41', 19)),
+    ('SN 22.118', 'pts'): (('SN III 165', 134), ('SN III 166', 38)),
+    ('SN 32.13-52', 'pts'): (('SN III 255', 87), ('SN III 255', 182)),
+    ('SN 35.75', 'pts'): (('SN IV 47', 175), ('SN IV 48', 68)),
+    ('AN 3.55', 'pts'): (('AN I 158', 1), ('AN I 158', 191)),
+    ('AN 3.76', 'pts'): (('AN I 223', 2), ('AN I 223', 70)),
+    ('AN 4.79', 'pts'): (('AN II 81', 127), ('AN II 82', 173)),
+    ('AN 10.171', 'bjt'): (('an-10-4:464', 57), ('an-10-4:464', 171)),
+    ('AN 10.173', 'bjt'): (('an-10-4:476', 36), ('an-10-4:476', 218)),
+    ('Thag 1.8', 'pts'): (('Th & Th 2', 107), ('Th & Th 2', 122)),
+    ('Kv I.9', 'pts'): (('Kv 159', 23), ('Kv 163', 182)),
+    ('SN 48.71-82', 'bjt'): (('sn-5-4:418', 6), ('sn-5-4:420', 39)),
+    # the PTS prints of this sutta only «na tumhākaṃ …pe…»; what was collated was the end of 35.101
+    ('SN 35.102', 'pts'): NOT_COLLATED,
 }
 
 #: **Note exceptions** (2026-11-24): runs of notes the aligner misplaces INSIDE
@@ -2252,6 +2279,20 @@ WINDOW_EXCEPTIONS = {
 #: A sixth element, when given, is the reading put there instead of removing it
 #: ('' = the witness is silent, as where it abbreviates).
 NOTE_EXCEPTIONS = {
+    # Both editions abridge the rounds of robe, alms, lodging, village… one by one with «…pe…»,
+    # where the VRI joins them: the next round shares more words with the VRI's than its own does,
+    # so no weighing of words puts them right (2026-12-27).
+    ('MN 114', 'Ee'): [(a, b, wa, wb, 'la edición abrevia cada serie por su lado', '')
+                       for a, b, wa, wb in ((2295, 2295, 'gāmaṃpāhaṃ', 'gāmaṃpāhaṃ'),
+                                            (2326, 2366, 'sāriputta', 'sevitabbo'),
+                                            (2441, 2465, 'yathārūpañca', 'mayā'),
+                                            (2480, 2480, 'nigamo', 'nigamo'))],
+    ('MN 114', 'Ce'): [(a, b, wa, wb, 'la edición abrevia cada serie por su lado', '')
+                       for a, b, wa, wb in ((1683, 1751, 'attabhāvapaṭilābhanti', 'abhivaḍḍhanti'),
+                                            (2326, 2366, 'sāriputta', 'sevitabbo'),
+                                            (2441, 2468, 'yathārūpañca', 'vuttaṃ'))]
+                      + [(1752, 1752, 'attabhāvapaṭilābhaṃpāhaṃ', 'attabhāvapaṭilābhaṃpāhaṃ',
+                          'palabras de las series que solo la edición repite')],
     # The PTS abbreviates the rest of the rule with «(see VII.2.1-3. Instead of māyye kupitā
     # etc. read …)» (Vin IV 238); the instruction's words were taken as Eᵉ's reading of
     # «sace paṭinissajjati … sā bhikkhunī» («see instead of»). Eᵉ is silent there.
@@ -2352,12 +2393,10 @@ NOTE_EXCEPTIONS = {
         (2001, 2001, 'paṭhamaṃ', 'paṭhamaṃ', 'la edición abrevia', ''),
         (2027, 2027, 'paṭhamaṃ', 'paṭhamaṃ', 'la edición abrevia', ''),
         (2793, 2793, 'rāgo', 'rāgo', 'palabras de otra frase de la unidad'),
-        (2841, 2841, 'mohā', 'mohā', 'la edición abrevia', ''),
-        (2847, 2847, 'bhaṇantassa', 'bhaṇantassa', 'la edición abrevia', ''),
-        (2876, 2876, 'tatiyañca', 'tatiyañca', 'la edición abrevia', ''),
+        # not at 2841, 2847, 2876 and 2902: the PTS prints «mohā ca me cittaṃ vinīvaraṇan ti
+        # sampajānamusā bhaṇantassa», «tatiyañ ca jhānaṃ» and «catutthañ ca jhānaṃ» (2026-12-27)
         (2884, 2884, 'tatiyassa', 'tatiyassa', 'la edición abrevia', ''),
         (2886, 2886, 'jhānassa', 'jhānassa', 'la edición abrevia', ''),
-        (2902, 2902, 'catutthañca', 'catutthañca', 'la edición abrevia', ''),
         (2907, 2907, 'dutiyassa', 'dutiyassa', 'la edición abrevia', ''),
         (2910, 2910, 'catutthassa', 'catutthassa', 'la edición abrevia', ''),
         (2920, 2920, 'mayāti', 'mayāti', 'la edición abrevia', ''),
@@ -2652,10 +2691,14 @@ def _window_exception(t, sheets, e: str, report: dict):
         report['excepción de ventana sin su hoja'] = \
             report.get('excepción de ventana sin su hoja', 0) + 1
         return None
-    keep = [w for w in t.split() if getattr(w, 'origin', None)
-            and lo <= (order.get(w.origin[0][0], -1), w.origin[0][1])
-            and (order.get(w.origin[-1][0], len(order)), w.origin[-1][1]) <= hi]
-    n = len(t.split()) - len(keep)
+    words = t.split()
+    inside = [i for i, w in enumerate(words) if getattr(w, 'origin', None)
+              and lo <= (order.get(w.origin[0][0], -1), w.origin[0][1])
+              and (order.get(w.origin[-1][0], len(order)), w.origin[-1][1]) <= hi]
+    # a word with no address on the sheets —a hyphen joined, an abbreviation developed— between two
+    # of the window is of the window (2026-12-27: left out, 33 units told it omitted: Vin VI.18, Eᵉ)
+    keep = words[inside[0]:inside[-1] + 1] if inside else []
+    n = len(words) - len(keep)
     report[cut] = report.get(cut, 0) + n
     return Text(keep)
 
@@ -4943,7 +4986,65 @@ def _own_chain(base: list, test: list, chain: list) -> list:
     return chain
 
 
+#: **The unit's own edge is not cut** (2026-12-27). Sᵉ and Kᵉ come by their lines, already bounded.
+#: Where the text opens (closes) with the base's first (last) words and the anchors cut it further
+#: in, they had taken a neighbour's copy of the formula, or the unit's own second one: SN 46.77-88
+#: lost its first sutta and told «bojjhaṅge bhāvento → bojjhaṅgā bhāvetabbā». The edge stays if
+#: `OWN_EDGE_LEAST` of `OWN_EDGE_WORDS` words are there, up to `OWN_EDGE_SKIP` of either side (a
+#: title) before them, what the cut left does not have them too, and the text pairs with the base
+#: `OWN_EDGE_GAIN` words better. 8 units of 6,950 change. `False`: as before.
+OWN_EDGE = True
+OWN_EDGE_WORDS = 10
+OWN_EDGE_LEAST = 9
+OWN_EDGE_SKIP = 5
+OWN_EDGE_GAIN = 5.0
+
+
+def _has_edge(base: list, witness: list) -> bool:
+    """Does the witness open with the base's first words? Both by `_spelling`."""
+    n = OWN_EDGE_WORDS
+    for s in range(min(OWN_EDGE_SKIP, len(base) - n + 1)):
+        for q in range(min(OWN_EDGE_SKIP, len(witness) - n + 1)):
+            if sum(x == y for x, y in zip(base[s:s + n], witness[q:q + n])) >= OWN_EDGE_LEAST:
+                return True
+    return False
+
+
+def _own_edges(base_txt: str, whole: str, cut: str) -> str:
+    """`cut`, a stretch of `whole`, with the edge of `whole` where that is the unit's (`OWN_EDGE`)."""
+    words, kept = whole.split(), cut.split()
+    over = len(words) - len(kept)
+    if over <= 0 or not kept:
+        return cut
+    placed = [(str(w), origin_of(w)) for w in words]        # a formula has copies: its own place
+    mine = [(str(w), origin_of(w)) for w in kept]
+    start = next((k for k in range(over + 1) if placed[k:k + len(mine)] == mine), None)
+    if start is None:
+        return cut
+    end = start + len(kept)
+    base = [_spelling(str(w)) for w in base_txt.split()]
+    form = [_spelling(str(w)) for w in words]
+    lo, hi = start, end
+    if start and _has_edge(base, form) and not _has_edge(base, form[start:end]):
+        lo = 0
+    if end < len(form) and _has_edge(base[::-1], form[::-1]) \
+            and not _has_edge(base[::-1], form[start:end][::-1]):
+        hi = len(form)
+    if (lo, hi) == (start, end) or len(base) * (hi - lo) > PAIRED_CELLS:
+        return cut
+
+    def won(side):
+        return _pairs_worth(_spelled_paired(base, side), base, side, (0, 0), (len(base), len(side)))
+    return Text(words[lo:hi]) if won(form[lo:hi]) - won(form[start:end]) >= OWN_EDGE_GAIN else cut
+
+
 def trim_window(base_txt: str, txt_witness: str) -> str:
+    """`_trim_window`, without cutting the unit's own edges."""
+    cut = _trim_window(base_txt, txt_witness)
+    return _own_edges(base_txt, txt_witness, cut) if OWN_EDGE else cut
+
+
+def _trim_window(base_txt: str, txt_witness: str) -> str:
     if TRIM_CROSSED_CHAIN and not TRIM_BY_NGRAMS:
         base, test = base_txt.split(), txt_witness.split()
         chain = anchors(base, test)
@@ -8707,6 +8808,13 @@ def _pairs_free_at_marks_py(base: list, witness: list, marks: set) -> list:
     return pairs[::-1]
 
 
+def _row_of(jb: int, base: list, witness: list) -> list:
+    """One row of a table of two, of those words."""
+    row = ['', '']
+    row[jb], row[1 - jb] = Text(base) if base else '', Text(witness) if witness else ''
+    return row
+
+
 def _rows_of_pairs(base: list, witness: list, pairs: list, marks: set, jb: int) -> list:
     """The rows those pairs make: equal words together; a word in another spelling, alone; what
     neither pairs, one against the other, except after a mark, where the witness's words
@@ -10190,7 +10298,209 @@ def _silence_at_own_mark(rows: list, jb: int, witnesses: list, shift: int, marks
             report.get('silencio llevado a la marca del testigo', 0) + 1
 
 
+#: **A stretch that slipped to another repetition is paired again** (2026-12-27). CollateX does not
+#: look for the best pairing of the whole: one word equal by chance —the only «paṭikūlasaññī» of
+#: Cᵉ, which writes «paṭikkūla», in SN 46.54— ties a clause to the next one, and all that follows
+#: slips by a clause: SN 12.66 told «passanti → dakkhinti», DN 34 «bahukārā → uppādetabbā». In a
+#: table of the base and one witness, the two are paired in order again (`rows_fast.weighted_pairs`,
+#: by `_spelling`: an equal word 1, an alike one `PAIRED_ALIKE`, each run of words alone
+#: `-PAIRED_OPENING`). Between two pairs both arrangements share, the new one is taken only if it
+#: wins `PAIRED_GAIN` and sets at least `PAIRED_FACED` words fewer against words that are not
+#: theirs: a silence that only moves among equal passages stays. `False`: as before.
+PAIRED_AGAIN = True
+#: Where the witness tells each term with the PTS's «k. h.», `TERMS_TOLD` times or more, the new pairs
+#: must keep this share of the equal words: in Vin VI.3 one long silence cost less than the forty short
+#: ones, which were right. Not asked elsewhere: of 260 units drawn it changed six, and in AN 2.230-279
+#: and Tha-ap 503 it kept equal words of other sentences (2026-12-27).
+PAIRED_KEPT = 0.8
+TERMS_TOLD = 3
+PAIRED_ALIKE = 0.4
+PAIRED_OPENING = 1.5
+PAIRED_GAIN = 3.0
+PAIRED_FACED = 2
+PAIRED_CELLS = 60_000_000   # base words by witness words, at most
+
+
+def _spelled_paired(base: list, witness: list) -> list:
+    """The pairs `(base word, witness word)` of the best pairing in order, of words by `_spelling`."""
+    in_c = ROWS_IN_C and _rows_fast is not None
+    of_b, of_w, alike = (_alike_codes if in_c else _alike_codes_py)(base, witness)
+    return (_rows_fast.weighted_pairs if in_c else _weighted_pairs_py)(
+        of_b, of_w, alike, [1.0] * len(base), PAIRED_ALIKE, PAIRED_OPENING)
+
+
+def _pairs_worth(pairs: list, base: list, witness: list, start: tuple, end: tuple) -> float:
+    """What those pairs win from `start` to `end`, less what each run of words alone costs."""
+    worth, (b, w) = 0.0, start
+    for i, k in [*pairs, end]:
+        worth -= PAIRED_OPENING * ((i > b) + (k > w))
+        if (i, k) != end:
+            worth += 1.0 if base[i] == witness[k] else PAIRED_ALIKE if _alike(base[i], witness[k]) else 0.0
+        b, w = i + 1, k + 1
+    return worth
+
+
+def _words_faced(pairs: list, base: list, witness: list, start: tuple, end: tuple) -> int:
+    """How many words those pairs set against others: alike ones, and in each gap the fewer."""
+    faced, (b, w) = 0, start
+    for i, k in [*pairs, end]:
+        faced += min(i - b, k - w) + ((i, k) != end and base[i] != witness[k])
+        b, w = i + 1, k + 1
+    return faced
+
+
+def _pairs_of_rows(rows: list, jb: int, base: list, witness: list) -> tuple:
+    """`(pairs, equal ones, words alone of the base, of the witness)` of the table as it is."""
+    pairs, equal, b, w, alone_b, alone_w = [], set(), 0, 0, 0, 0
+    for r in rows:
+        n, m = len(r[jb].split()), len(r[1 - jb].split())
+        if n == m and r[jb] == r[1 - jb]:
+            here = [(b + x, w + x) for x in range(n)]
+            equal.update(here)
+        elif n == m == 1:
+            here = [(b, w)] if base[b] == witness[w] or _alike(base[b], witness[w]) else []
+        else:
+            here = [(b + i, w + k) for i, k in
+                    _spelled_paired(base[b:b + n], witness[w:w + m])] if n and m else []
+        pairs += here
+        alone_b, alone_w = alone_b + n - len(here), alone_w + m - len(here)
+        b, w = b + n, w + m
+    return pairs, equal, alone_b, alone_w
+
+
+def _near(a: str, b: str) -> bool:
+    """Two forms of one word that `_alike` does not join."""
+    a, b = _spelling(str(a)), _spelling(str(b))
+    return a[:2] == b[:2] and difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= 0.6
+
+
+def _stretch_rows(pairs: list, jb: int, base: list, witness: list, start: tuple, end: tuple) -> list:
+    """The rows of those pairs: equal runs in one row, the rest between them in another, whose last
+    words have a row of their own if they are near: «upapajja → uppajje», AN 3.34, Eᵉ."""
+    rows, (b, w), run = [], start, None
+
+    for i, k in [*pairs, end]:
+        if run and (i > b or k > w or (i, k) == end or (base[i] == witness[k]) != run[4]):
+            rows.append(_row_of(jb, base[run[0]:run[1]], witness[run[2]:run[3]]))
+            run = None
+        if i > b or k > w:
+            last = i > b and k > w and (i - b > 1 or k - w > 1) and _near(base[i - 1], witness[k - 1])
+            rows.append(_row_of(jb, base[b:i - last], witness[w:k - last]))
+            if last:
+                rows.append(_row_of(jb, base[i - 1:i], witness[k - 1:k]))
+        if (i, k) != end:
+            run = [run[0], i + 1, run[2], k + 1, run[4]] if run else \
+                [i, i + 1, k, k + 1, base[i] == witness[k]]
+        b, w = i + 1, k + 1
+    return rows
+
+
+#: **An omission the witness's own text disproves** (Jorge, 2026-12-27: «las lecturas falsas de
+#: ausencia se pueden descartar usando comparación simple con la referencia»). Counted, not looked
+#: for once: where every word of a run told as omitted stands in the witness between the same
+#: `PRINTED_BESIDE` words before and after, as many times as in the base, the witness prints it, and
+#: the stretch is paired again however little it wins (MN 148, Sᵉ: «etaṃ mama»). A formula the base
+#: has three times and the witness two is still an omission (AN 2.33-42, Cᵉ: «namo tassa…»).
+#: `False`: only what wins `PAIRED_GAIN`.
+DISPROVED_BY_COUNT = True
+PRINTED_BESIDE = 2
+
+
+def _disproved(pairs: list, base: list, witness: list) -> list:
+    """The runs `(first, after the last)` of base words with no pair that the witness prints."""
+    k = PRINTED_BESIDE
+    runs, b = [], 0
+    for i in [i for i, _ in pairs] + [len(base)]:
+        if i > b:
+            runs.append((b, i))
+        b = i + 1
+    if not runs:
+        return []
+
+    def around(words):
+        edged = [''] * k + words + [''] * k
+        return [tuple(edged[i:i + 2 * k + 1]) for i in range(len(words))]
+    of_b = around(base)
+    asked = {of_b[i] for a, z in runs for i in range(a, z)}
+    n_b = collections.Counter(g for g in of_b if g in asked)
+    n_w = collections.Counter(g for g in around(witness) if g in asked)
+    return [(a, z) for a, z in runs if all(n_w[g] >= n_b[g] for g in of_b[a:z])]
+
+
+def _paired_again(rows: list, jb: int) -> list:
+    """`rows`, of the base and one witness, with the stretches that slipped paired again
+    (`PAIRED_AGAIN`)."""
+    base = [w for r in rows for w in r[jb].split()]
+    witness = [w for r in rows for w in r[1 - jb].split()]
+    n, m = len(base), len(witness)
+    if not n or not m or n * m > PAIRED_CELLS:
+        return rows
+    b_form, w_form = [_spelling(str(w)) for w in base], [_spelling(str(w)) for w in witness]
+    now, equal, alone_b, alone_w = _pairs_of_rows(rows, jb, b_form, w_form)
+    printed = _disproved(now, b_form, w_form) if DISPROVED_BY_COUNT and alone_b else []
+    if not printed and min(alone_b, alone_w) < 2 and max(alone_b, alone_w) < 8:
+        return rows
+    best = _spelled_paired(b_form, w_form)
+    zones, start = [], (0, 0)
+    for end in sorted(equal.intersection(best)) + [(n, m)]:
+        if end != start:
+            a = now[bisect.bisect_left(now, start):bisect.bisect_left(now, end)]
+            z = best[bisect.bisect_left(best, start):bisect.bisect_left(best, end)]
+            if a != z:
+                won = _pairs_worth(z, b_form, w_form, start, end) \
+                    - _pairs_worth(a, b_form, w_form, start, end)
+                same = {i for i, k in z if b_form[i] == w_form[k]}
+                told = sum(w_form[k:k + 2] == ['k', 'h'] for k in range(start[1], end[1]))
+                if told >= TERMS_TOLD \
+                        and len(same) < PAIRED_KEPT * sum(b_form[i] == w_form[k] for i, k in a):
+                    pass
+                elif won >= PAIRED_GAIN and _words_faced(a, b_form, w_form, start, end) \
+                        - _words_faced(z, b_form, w_form, start, end) >= PAIRED_FACED \
+                        or won > 0 and any(start[0] <= x and y <= end[0] and same.issuperset(range(x, y))
+                                           for x, y in printed):
+                    zones.append((start, end, z))
+        start = (end[0] + 1, end[1] + 1)
+    if not zones:
+        return rows
+    placed, b, w = [], 0, 0             # (base word, witness word, row)
+    for r in rows:
+        b1, w1 = b + len(r[jb].split()), w + len(r[1 - jb].split())
+        left = [(b, b1, w, w1)]         # the row, or what of an equal one stays outside
+        for (zb, zw), (yb, yw), _ in zones:
+            outside = []
+            for b2, b3, w2, w3 in left:
+                if (b3 <= zb and w3 <= zw) or (b2 >= yb and w2 >= yw):
+                    outside.append((b2, b3, w2, w3))
+                    continue
+                if b2 < zb:
+                    outside.append((b2, zb, w2, zw))
+                if b3 > yb:
+                    outside.append((yb, b3, yw, w3))
+            left = outside
+        for b2, b3, w2, w3 in left:
+            if (b2, b3, w2, w3) == (b, b1, w, w1):
+                placed.append((b2, w2, r))
+            else:
+                placed.append((b2, w2, _row_of(jb, base[b2:b3], witness[w2:w3])))
+        b, w = b1, w1
+    for start, end, pairs in zones:
+        b, w = start
+        for r in _stretch_rows(pairs, jb, base, witness, start, end):
+            placed.append((b, w, r))
+            b, w = b + len(r[jb].split()), w + len(r[1 - jb].split())
+    placed.sort(key=lambda x: (x[0] + x[1], x[0]))
+    return [r for _, _, r in placed if r[0] or r[1]]
+
+
 def _aligned(base_txt: str, prepared: dict) -> tuple:
+    """(witnesses, rows) of the table of the base and those texts."""
+    witnesses, rows = _table_of(base_txt, prepared)
+    if PAIRED_AGAIN and len(witnesses) == 2:
+        rows = _paired_again(rows, witnesses.index(SIGLUM[BASE]))
+    return witnesses, rows
+
+
+def _table_of(base_txt: str, prepared: dict) -> tuple:
     """(witnesses, rows) of the CollateX table of the base and those texts."""
     if ALIGN_IN_C and ROWS_IN_C and _text_fast is not None:
         # from the texts to the rows in C, without a `dict` per word

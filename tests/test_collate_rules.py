@@ -706,7 +706,10 @@ def test_what_was_set_by_hand_reaches_the_note(uid, sig, at):
     units = c._units()
     _, vs, _, _ = c.aparato(units, c.locate(units, uid))
     said = {v.position: v.readings[sig] for v in vs if sig in v.readings}
-    assert {k: said.get(k) for k in at} == at
+    # a silence may be told in one note with the words around it (2026-12-27, SN 55.19)
+    silent = {p for v in vs if v.readings.get(sig) == ''
+              for p in range(v.position - len(v.base.split()) + 1, v.position + 1)}
+    assert {k: '' if x == '' and k in silent else said.get(k) for k, x in at.items()} == at
 
 
 def test_the_report_names_an_end_the_witness_does_not_reach():
@@ -813,3 +816,137 @@ def test_a_passage_with_its_own_mark_is_not_whole_though_it_is_written_whole_els
     assert said() == [(('Ce',), ('Ce',) if partial else ())]
     monkeypatch.setattr(c, 'MARKED_IS_NOT_WHOLE', False)
     assert said() == [(('Ce',), ())]
+
+
+ROUND = 'puna caparaṃ bhikkhu {0} upasampajja viharati ayaṃ vuccati {0} ti'
+
+
+def _table(base, witness, monkeypatch, on=True):
+    """`{lemma: reading}` of the rows that differ, of the table of the two."""
+    from foureditions.alignment import collate as c
+    monkeypatch.setattr(c, 'PAIRED_AGAIN', on)
+    witnesses, rows = c._aligned(base, {'Ce': c.Text(witness.split())})
+    jb = witnesses.index('Be')
+    for j, text in ((jb, base), (1 - jb, witness)):      # no word is lost nor moved
+        assert ' '.join(str(r[j]) for r in rows if r[j]) == text
+    return [(str(r[jb]), str(r[1 - jb])) for r in rows if r[0] != r[1]]
+
+
+#: SN 46.54: Cᵉ writes «paṭikkūla», but once as the VRI does, and one clause too soon
+CLAUSES = ('sace ākaṅkhati appaṭikūle paṭikūlasaññī vihareyyanti paṭikūlasaññī tattha viharati '
+           'sace ākaṅkhati paṭikūle appaṭikūlasaññī vihareyyanti appaṭikūlasaññī tattha viharati '
+           'sace ākaṅkhati appaṭikūle ca paṭikūle ca paṭikūlasaññī vihareyyanti paṭikūlasaññī tattha viharati')
+
+
+def test_a_clause_that_slipped_is_paired_again(monkeypatch):
+    witness = CLAUSES.replace('paṭikūl', 'paṭikkūl')
+    head, _, tail = witness.partition('paṭikkūlasaññī tattha')
+    witness = f'{head}paṭikūlasaññī tattha{tail}'
+    for lemma, reading in _table(CLAUSES, witness, monkeypatch):
+        assert reading == lemma.replace('paṭikūl', 'paṭikkūl')
+
+
+def test_only_the_stretch_that_slipped_changes():
+    """The rows before and after are the same objects: later steps know them by identity."""
+    from foureditions.alignment import collate as c
+    row = lambda b, w: [c.Text(b.split()) if b else '', c.Text(w.split()) if w else '']
+    rows = [row('evaṃ me sutaṃ', 'evaṃ me sutaṃ'),
+            row('ye etarahi passanti te', 'ye anāgate dakkhinti te bhavissanti'),
+            row('', 'ye etarahi passanti te'), row('sukhaṃ seti', 'sukhaṃ seti')]
+    out = c._paired_again(rows, 0)
+    assert out[0] is rows[0] and out[-1] is rows[-1]
+    assert [(str(b), str(w)) for b, w in out[1:-1]] == [
+        ('', 'ye anāgate dakkhinti te bhavissanti'), ('ye etarahi passanti te', 'ye etarahi passanti te')]
+
+
+def test_a_silence_that_only_moves_among_equal_passages_stays(monkeypatch):
+    rounds = [ROUND.format(x) for x in ('paṭhamaṃ', 'dutiyaṃ', 'tatiyaṃ', 'catutthaṃ')]
+    base, witness = ' '.join(rounds), ' '.join((rounds[0], rounds[3]))
+    assert _table(base, witness, monkeypatch) == _table(base, witness, monkeypatch, on=False)
+
+
+@pytest.mark.parametrize('on', [True, False])
+def test_an_omission_the_text_disproves_is_paired_again(on, monkeypatch):
+    """Nidd I 15: «haṭabhakkho» told as omitted, and put against the next word."""
+    from foureditions.alignment import collate as c
+    monkeypatch.setattr(c, 'DISPROVED_BY_COUNT', on)
+    row = lambda b, w: [c.Text(b.split()) if b else '', c.Text(w.split()) if w else '']
+    rows = [row('hoti daddulabhakkho', 'hoti daddulabhakkho'), row('vā hoti haṭabhakkho', ''),
+            row('vā hoti', 'vā hoti'), row('kaṇabhakkho', 'haṭabhakkho'),
+            row('vā hoti ācāmabhakkho', 'vā hoti ācāmabhakkho')]
+    out = [(str(b), str(w)) for b, w in c._paired_again(rows, 0) if b != w]
+    if on:
+        assert out in ([('vā hoti kaṇabhakkho', '')], [('kaṇabhakkho vā hoti', '')])
+    else:
+        assert ('kaṇabhakkho', 'haṭabhakkho') in out
+
+
+def test_a_formula_printed_once_less_is_an_omission():
+    """AN 2.33-42, Cᵉ: three times in the VRI, twice in the witness."""
+    from foureditions.alignment import collate as c
+    formula = 'namo tassa bhagavato arahato sammāsambuddhassa'.split()
+    base = ['udānesi'] + formula * 3 + ['yo']
+    witness = ['udānesi'] + formula * 2 + ['yo']
+    pairs = [(0, 0)] + [(i + 5, i) for i in range(1, 12)]
+    assert c._disproved(pairs, base, witness) == []
+
+
+OPENING = 'seyyathāpi bhikkhave gaṅgā nadī pācīnaninnā pācīnapoṇā pācīnapabbhārā evameva kho bhikkhave'
+
+
+@pytest.mark.parametrize('on', [True, False])
+def test_the_beginning_of_the_unit_is_not_cut(on, monkeypatch):
+    """SN 46.77-88, Sᵉ and Kᵉ: the anchors were in a second sutta of the same lines."""
+    from foureditions.alignment import collate as c
+    own = ' '.join(f'pada{i}' for i in range(30))
+    monkeypatch.setattr(c, '_trim_window', lambda b, w: c.Text(w.split()[45:]))
+    monkeypatch.setattr(c, 'OWN_EDGE', on)
+    witness = f'{OPENING} {own} pañcimāni bhikkhave uddhambhāgiyāni katamāni pañca ' + own
+    text = c.Text([c.Word(w, (('A 1', i),)) for i, w in enumerate(witness.split())])
+    out = c.trim_window(f'gaṅgāsuttaṃ {OPENING} {own}', text)
+    assert (str(out) == witness) is on      # and with two copies, the cut is known by its place
+
+
+def test_a_neighbour_that_opens_alike_is_still_cut(monkeypatch):
+    """SN 37.14: the sutta before opens with the same words, and the unit's own beginning is there."""
+    from foureditions.alignment import collate as c
+    own = f'{OPENING} ' + ' '.join(f'pada{i}' for i in range(30))
+    monkeypatch.setattr(c, '_trim_window', lambda b, w: c.Text(w.split()[14:]))
+    witness = f'{OPENING} assaddho ahiriko anottappī kusīto {own}'
+    text = c.Text([c.Word(w, (('A 1', i),)) for i, w in enumerate(witness.split())])
+    assert str(c.trim_window(own, text)) == own
+
+
+def test_terms_told_with_an_abbreviation_each_are_not_joined():
+    """Vin VI.3, Eᵉ: «dhammena k. h. samaggena k. h.»; one long silence cost less than the short ones."""
+    from foureditions.alignment import collate as c
+    row = lambda b, w: [c.Text(b.split()) if b else '', c.Text(w.split()) if w else '']
+    rows = []
+    for term in ('asammukhā', 'appaṭipucchā', 'appaṭiññāya', 'anāpattiyā', 'adhammena', 'vaggena') * 2:
+        rows += [row(term, term), row('kataṃ hoti', 'k h')]
+    assert c._paired_again(rows, 0) == rows
+
+
+def test_a_word_without_address_stays_inside_its_window(monkeypatch):
+    """Vin VI.18, Eᵉ: a hyphen joined has no place on the sheet, and was told omitted."""
+    from foureditions.alignment import collate as c
+    monkeypatch.setitem(c.WINDOW_EXCEPTIONS, ('X 1', 'pts'), (('A 1', 2), ('A 1', 4)))
+    text = c.Text([c.Word('a', (('A 1', 1),)), c.Word('b', (('A 1', 2),)), c.Word('c'),
+                   c.Word('d', (('A 1', 4),)), c.Word('e', (('A 1', 5),))])
+    sheets = {c.UNIT_ID: 'X 1', 'pts': [('A 1', 'a b x d e')]}
+    assert str(c._window_exception(text, sheets, 'pts', {})) == 'b c d'
+
+
+@pytest.mark.parametrize('uid, siglum, lemma, false', [
+    ('SN 12.66', 'Ce', 'passanti', 'dakkhinti'),
+    ('SN 46.54', 'Ce', 'paṭikūlasaññī', 'appaṭikkūlasaññī'),
+    ('SN 46.77-88', 'Se', 'bojjhaṅge bhāvento', 'bojjhaṅgā bhāvetabbā katame'),
+    ('MN 114', 'Ce', 'cīvaraṃ', 'piṇḍapātaṃ'),
+    ('DN 34', 'Se', 'bahukārā', 'uppādetabbā'),
+    ('AN 4.79', 'Ee', 'ko', 'ayaṃ')])
+def test_the_false_notes_of_december_are_gone(uid, siglum, lemma, false):
+    from foureditions.alignment import collate as c
+    U, sheets = c._units(), {}
+    texts = c.texts(U, c.locate(U, uid), {}, sheets=sheets)
+    notes = c.variantes(texts, {}, sheets)
+    assert notes and not [v for v in notes if v.base == lemma and v.readings.get(siglum) == false]

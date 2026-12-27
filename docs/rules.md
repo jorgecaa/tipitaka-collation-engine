@@ -194,6 +194,14 @@ still has its readings there; do not count them.
    and once in the witness, in the same order. The text is cut at the first and
    last anchor, allowing for the base words outside them, plus
    `ANCHOR_MARGIN = 20` words. With fewer than two anchors nothing is cut.
+   In Sᵉ and Kᵉ an edge that opens or closes with the base's own words is not cut
+   when the text kept pairs with the base five words better (`OWN_EDGE`): the
+   anchors had taken another copy of the formula (SN 46.77-88).
+4. **Windows read one by one** (`WINDOW_EXCEPTIONS`). Where the cut keeps a
+   neighbour's text and loses the unit's own, the window is written down by hand.
+   On 27 December 2026 every cut that pairs far fewer words than its page was read:
+   94, of which 23 were wrong. A word of the window with no address of its own on
+   the page stays in it.
 
 ## 5. Blocks
 
@@ -221,6 +229,26 @@ Without it, CollateX lost the place by a paragraph in Yam II.5 (Kᵉ, Sᵉ, Cᵉ
 A witness left uncollated in a stretch is collated there after all when its long
 passages cut the stretch into pieces of 8,000 words at most: it prints the text.
 This concerns Kᵉ in Paṭṭh I.3 (39,508 words); Eᵉ, which abridges it, stays out.
+
+**A stretch that slipped is paired again** (`PAIRED_AGAIN`). CollateX does not look
+for the best pairing of the whole, and one word equal by chance can tie a clause to
+the next one. In a table of the base and one witness, the two texts are paired in
+order once more, by their spelling. Between two places where both agree, the new
+pairing is taken only if it wins three words and sets two words fewer against words
+that are not theirs. So SN 12.66 (Cᵉ) no longer reads «dakkhinti» for «passanti». A
+silence that only moves among equal passages stays where it was.
+Where the PTS tells each term with «k. h.», three times or more, the new pairs must
+also keep 80 % of the equal words (`PAIRED_KEPT`, `TERMS_TOLD`): in Vin VI.3 one long
+silence cost less than the short ones, which were right. The last word of a
+stretch keeps a row of its own when both forms are near (`_near`): «upapajja →
+uppajje», AN 3.34, Eᵉ.
+
+An omission is checked by a direct comparison (`DISPROVED_BY_COUNT`): if every word
+of it stands in the witness between the same two words before and after, as many
+times as in the base, the witness prints it, and the stretch is paired again. It is
+counted because one copy proves nothing in a formula: in AN 2.33-42 the VRI has
+«namo tassa…» three times and Cᵉ two, and that omission is true. The note is not
+simply deleted, since the same slip often leaves a false reading beside it.
 
 **Tokens.** `_tokens()` divides each word with `\w+\s*|\W+`. Each piece keeps the
 number of its word.
