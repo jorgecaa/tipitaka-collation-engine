@@ -76,13 +76,15 @@ Measured against fabricated ground truth (`calidad-aparato/mide_metodos.py`,
                   and the two exact preceding words before the mark.
     in full       NOT demonstrated: no method distinguishes the location
                   (shifting the note three words still gave VERDAD in 44 %).
-                  Except `in full in part` (`IN_PART`): the three routes of `in_full`.
+                  Except `in full in part` (`IN_PART`): the three routes of `in_full`; and any
+                  passage found whole in the edition's text (`collated.PRINTED_IN_FULL`).
     throughout    beyond its own location, the reading must occur at EVERY
                   occurrence of the lemma in the unit.
 
 **What still does NOT satisfy the definition**, as the output reports:
 
-- `in full`: no method; every such claim receives NO, but `in part` (`IN_PART`).
+- `in full`: no method here; every such claim receives NO, but `in part` (`IN_PART`) and those the
+  collation proved with the edition's text (`impreso`).
 - `throughout` for additions, `inserts …pe…` and subvariants: this occurrence only.
 - At the other occurrences of a `throughout`, the reading is sought by just
   one route (letters), not two.
@@ -1472,7 +1474,7 @@ def put_printed(population: list) -> list:
         key = f"{p['unidad']}|{p['nota']}"
         if p.get('dentro') is not None:
             key += f"|°{p['dentro']}|{p['edicion']}"
-        if not p['aparato'] and p['clase'] in TEXT_CLASSES and p['edicion'] in known.get(key, ()):
+        if not p['aparato'] and p['clase'] in (*TEXT_CLASSES, 'in full') and p['edicion'] in known.get(key, ()):
             p['impreso'] = True
     return population
 
@@ -1827,7 +1829,7 @@ def verdict(p: dict, con_revisor: bool = False) -> tuple:
     among those rated VERDAD, recovering 91.7 % / 75.6 % / 97.8 % of faithful ones.
 
     **Subvariants**: both form and order (`vl_routes`). **`inserts …pe…`**:
-    two of three (`pe_routes`). **`in full`**: `passage_routes`, or no method and NO
+    two of three (`pe_routes`). **`in full`**: `impreso`, `passage_routes`, or no method and NO
     (`informe.md`, §31). `throughout` is checked by `verdicts`, which
     has the entire population.
 
@@ -1856,6 +1858,8 @@ def verdict(p: dict, con_revisor: bool = False) -> tuple:
                     + ('la forma' if r['forma'] else 'el orden')), routes
         elif kind == 'in full':
             r = passage_routes(p)
+            if p.get('impreso'):            # by the edition's own text (`collated.PRINTED_IN_FULL`)
+                return True, '', sum((r or {}).values())
             if r is None:
                 return False, 'no hay método que demuestre «escribe entero» en su sitio', 0
             routes = sum(r.values())

@@ -424,6 +424,21 @@ notes, beside 9,970 of Eᵉ.
   stands as well, and the words may be paired badly inside the note. Of 1,843 false notes, 3 stood. Of 40
   readings that stood, read one by one, none was false, 2 were badly paired and 3 looked like misprints of
   Cᵉ (`v` and `c`), which the rule of visual confusion already keeps out.
+- **Readings proved together** (`PRINTED_TOGETHER`). Two readings of one edition side by side, both set aside, hid
+  each other, for the rule leant only on reliable ones. Now a reading is asked also with all that the edition has in
+  the notes near it. Two conditions are added: the words must be shared out among those notes at the least cost
+  (`shared_out`), and the edition must not have there the base's own words too. Measured on the 43,874 claims set
+  aside, titles apart: 10,905 stand so, and 2,258 agree but fail the first condition. Of 19,546 false readings, 1
+  stood; of 20,039 false omissions, 41. Of 45 read one by one, 44 were right; the other was a remark in English of the
+  PTS's editor, and readings with a letter that is not Pāli are now out. In eight files put together from start to
+  end, with both proofs, 4,141 claims more are reliable and 1 less; of 40 of them read one by one, none was false.
+- **Passages «in full»** (`PRINTED_IN_FULL`). The edition must have, letter by letter, the 15 letters before the
+  passage, its first words and, as many words on as the note says, the 15 letters that the base has after its mark.
+  7,061 of the 8,110 set aside stand. Of 32,434 false ones moved one or three words, 74 stood; of 7,016 with the words of
+  another passage, 28; of 23,374 with one or two words more or less than they have, 492 (2.1 %): where a formula
+  is repeated, the number of words is the least sure part. The 26 read one by one were right. This is the method
+  that `in full` lacked on 24 December; until then only `in full in part` could be reliable. A passage told apart
+  from its marked word (`Variant.unfolded`) is not asked.
 - **The labels of the Yamaka are headings** (`LABELS_ARE_TITLES`). The VRI closes a group of questions with its
   name in brackets, `(Ghānāyatanamūlakaṃ)`. An edition without it has no variant there, as with any other
   heading. Only one word ending in `mūlakaṃ`, alone in its brackets; that form is found in the Yamaka and in no

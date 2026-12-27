@@ -14,7 +14,7 @@ notes moved three words passed (2.8 %, over the bar of 2.5 %); with three, none 
 
 The page is read here, from the edition's file and with `verify`'s words and letters, not with the
 collation's. `verify` asks them of `in full in part` in Cᵉ (`verify.IN_PART`; Jorge, 2026-12-24), and
-still answers NO to every other `in full`.
+still answers NO to every other `in full` that the edition's text did not prove (`collated.PRINTED_IN_FULL`).
 
 A claim is a dict: `before` and `after`, the VRI's words on each side of the mark, with
 `verify.MARK` where the VRI abbreviates; `start`, the first words of the passage; `words`, how many

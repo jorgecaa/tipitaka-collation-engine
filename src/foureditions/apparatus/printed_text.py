@@ -15,6 +15,10 @@ drawn among those that stand and read one by one, none was false (up to 9 % coul
 The PTS of the Yamaka cuts most words short (`r.kh.`), and is compared paragraph by paragraph (`Paragraphs`): 236 of its
 658 claims not proved stand. Of 6,528 false ones, 5 stand, and each is the edition's reading with another final nasal, or
 better cut. Of 36 read one by one, none was false and 3 were badly shared out between two notes.
+
+Two proofs were added the same day, for the readings hidden by mistake: `Printed.stands_together`, for those whose
+neighbours are set aside too, and `Printed.stands_in_full`, for a passage the edition writes whole where the base
+abbreviates. What was measured of each is in docs/rules.md, §9.
 """
 from __future__ import annotations
 
@@ -31,6 +35,8 @@ MARGIN = 15
 AROUND = 30
 #: words of the witness read beyond the place that answers to those
 BEYOND = 40
+#: words of the base between two notes whose words may have been shared out badly
+NEAR = 2
 
 #: words of titles, labels, closings and countings: a reading that brings one, or takes one from the lemma, is left to
 #: the rules on titles. Wide on purpose: it also keeps out readings with nothing wrong.
@@ -175,6 +181,38 @@ def _differences(said: str, printed: str) -> tuple:
     return out, j, end, goes
 
 
+def shared_out(base: list, start: int, end: int, reading: str, others: list) -> bool:
+    """Whether the edition's words are shared out among this note and those near it (`NEAR` words of the base
+    between two, at most) at the least cost: the letters each note changes, added up, are not more than those of
+    the best pairing of the same words one by one."""
+    from rapidfuzz.distance import Levenshtein
+    chain = sorted([(start, end, reading)] + [o for o in others if o[1] <= start or o[0] >= end])
+    i = j = chain.index((start, end, reading))
+    while i > 0 and 0 <= chain[i][0] - chain[i - 1][1] <= NEAR and start - chain[i - 1][0] <= AROUND:
+        i -= 1
+    while j + 1 < len(chain) and 0 <= chain[j + 1][0] - chain[j][1] <= NEAR and chain[j + 1][1] - end <= AROUND:
+        j += 1
+    if i == j:
+        return True
+    cost, has, needs, at = 0, [], [], chain[i][0]
+    for a, b, said in chain[i:j + 1]:
+        own = [fold(w) for w in base[at:a]]
+        lemma, new = [fold(w) for w in base[a:b]], [fold(w) for w in said.split()]
+        cost += Levenshtein.distance(''.join(lemma), ''.join(new))
+        has += own + lemma
+        needs += own + new
+        at = b
+    row = [0]
+    for w in needs:
+        row.append(row[-1] + len(w))
+    for x in has:
+        new = [row[0] + len(x)]
+        for k, w in enumerate(needs):
+            new.append(min(row[k + 1] + len(x), new[k] + len(w), row[k] + Levenshtein.distance(x, w)))
+        row = new
+    return cost <= row[-1]
+
+
 class Printed:
     """The text of a unit's witnesses against its base, to ask whether a reading stands."""
 
@@ -208,6 +246,100 @@ class Printed:
                 last = b + max(hi - a, 0)
                 break
         return first, max(first, last)
+
+    def _part(self, siglum: str, start: int, end: int, others: list) -> tuple | None:
+        """`(the paragraph that has the base words `[start, end)`, its first word, the `others` in it)`, of an
+        edition compared by paragraphs; None if none has them."""
+        for a, b, its in self._own[siglum]:
+            if a <= start and end <= b:
+                return its, a, [(x - a, y - a, said) for x, y, said in others if a <= x and y <= b]
+        return None
+
+    def _sides(self, start: int, end: int, others: list) -> tuple:
+        """`(first word, the one after the last, the words before the note, those after it)`: `AROUND` words of the
+        base on each side, with what the `others` say in them."""
+        lo, hi = max(0, start - AROUND), min(len(self.base), end + AROUND)
+        before, after, at = [], [], lo
+        for a, b, said in sorted(others):
+            if a >= at and b <= start:
+                before += self.base[at:a] + [said]
+                at = b
+        before += self.base[at:start]
+        at = end
+        for a, b, said in sorted(others):
+            if a >= at and b <= hi:
+                after += self.base[at:a] + [said]
+                at = b
+        return lo, hi, before, after + self.base[at:hi]
+
+    def stands_together(self, siglum: str, start: int, end: int, reading: str, others: list) -> bool:
+        """`stands`, where some of the `others` are set aside too: they are proved together, for what the edition
+        prints is given by all of them. Two things more are asked. The words are shared out among the notes at the
+        least cost (`shared_out`); and the edition has not there the base's words as well, with the same others
+        beside them, for then it is not known which of the two places is the note's."""
+        if siglum in self._own:
+            got = self._part(siglum, start, end, others)
+            return got is not None and got[0].stands_together(siglum, start - got[1], end - got[1], reading, got[2])
+        if not self.stands(siglum, start, end, reading, others) \
+                or not shared_out(self.base, start, end, reading, others):
+            return False
+        lo, hi, before, after = self._sides(start, end, others)
+        first, last = self._place(siglum, lo, hi)
+        printed = fold(''.join(self.words[siglum][max(0, first - BEYOND):last + BEYOND]))
+        left, right = ''.join(before), ''.join(after)
+        kept = fold(left + ''.join(self.base[start:end]) + right)
+        a = len(fold(left))
+        b = a + len(fold(''.join(self.base[start:end])))
+        return kept[max(0, a - MARGIN):b + MARGIN] not in printed
+
+    def stands_in_full(self, siglum: str, start: int, end: int, reading: str, count: int, others: list) -> bool:
+        """Whether the edition writes a passage of `count` words where the base, after the words `[start, end)`,
+        abbreviates; `reading` is those words and the first of the passage. The edition has, letter by letter,
+        `MARGIN` letters before the passage, its first words, and, `count` words after its beginning, `MARGIN`
+        letters of what the base has after the mark."""
+        if siglum in self._own:
+            got = self._part(siglum, start, end, others)
+            return got is not None and got[0].stands_in_full(siglum, start - got[1], end - got[1], reading, count,
+                                                             got[2])
+        words, marked = self.words.get(siglum), end - start
+        said = reading.split()
+        if not words or start < 0 or end > len(self.base) or not 0 < len(said) - marked <= count:
+            return False
+        lo, hi, before, after = self._sides(start, end, others)
+        first, last = self._place(siglum, lo, hi)
+        first, last = max(0, first - BEYOND), min(len(words), last + BEYOND + count)
+        printed, at = fold(''.join(words[first:last])), {0: first}
+        size = 0
+        for k in range(first, last):
+            size += len(fold(words[k]))
+            at[size] = k + 1
+        ends = {k: n for n, k in at.items()}
+        left, head = fold(''.join(before) + ' '.join(said[:marked])), fold(' '.join(said[marked:]))
+        right = fold(''.join(after))
+        if len(left) < MARGIN or len(right) < MARGIN:
+            return False
+        left, right = left[-MARGIN:], right[:MARGIN]
+        p = printed.find(left)
+        while p >= 0:
+            passage = at.get(p + MARGIN)
+            if passage is not None and printed.startswith(head, p + MARGIN):
+                upto = ends.get(passage + count)
+                if upto is not None and printed.startswith(right, upto) and not self._cut(
+                        words, first, p, p + MARGIN + len(head)) and not self._cut(words, first, upto, upto + MARGIN):
+                    return True
+            p = printed.find(left, p + 1)
+        return False
+
+    def _cut(self, words: list, first: int, a: int, b: int) -> bool:
+        """Whether the letters `[a, b)`, counted from the word `first`, are of a word the edition cuts short."""
+        size = 0
+        for k in range(first, len(words) if self.short else 0):
+            if size >= b:
+                break
+            size += len(fold(words[k]))
+            if size > a and k in self.short:
+                return True
+        return False
 
     def stands(self, siglum: str, start: int, end: int, reading: str, others: list) -> bool:
         """Whether `reading` (empty: omitted) at the base words `[start, end)` gives, with the `others` of the witness,

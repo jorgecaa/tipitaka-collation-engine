@@ -113,3 +113,49 @@ def test_an_abbreviation_is_no_reading():
     assert collated._not_a_reading(_note('paṭicca', 'paṭicca saṅkhittaṃ', start='patthana6.1:280.1'), 'Ms')
     assert not collated._not_a_reading(_note('evaṃ pe', 'evam pe', 'Ce'), 'Ce')
     assert not collated._not_a_reading(_note('hetuyā', 'saṅkhittaṃ hetuyā ekaṃ', 'Ce'), 'Ce')
+
+
+def _together(printed: str, a: int, b: int, reading: str, others=()) -> bool:
+    return pt.Printed(BASE, {'Se': printed.split()}).stands_together('Se', a, b, reading, list(others))
+
+
+def test_two_readings_set_aside_are_proved_together():
+    printed = _with(AT, AT + 2, 'saddaṃ icchāma')
+    assert _together(printed, AT, AT + 1, 'saddaṃ', [(AT + 1, AT + 2, 'icchāma')])
+    assert _together(printed, AT + 1, AT + 2, 'icchāma', [(AT, AT + 1, 'saddaṃ')])
+    assert not _together(printed, AT, AT + 1, 'saddaṃ', [(AT + 1, AT + 2, 'gacchāma')])
+
+
+def test_words_badly_shared_out_between_two_notes_do_not_stand():
+    printed = _with(AT, AT + 2, 'saddaṃ')                       # it reads «saddaṃ» for «saraṃ» and omits «ākaṅkhāma»
+    assert _together(printed, AT, AT + 1, 'saddaṃ', [(AT + 1, AT + 2, '')])
+    assert _stands(printed, AT, AT + 1, '', [(AT + 1, AT + 2, 'saddaṃ')])
+    assert not _together(printed, AT, AT + 1, '', [(AT + 1, AT + 2, 'saddaṃ')])
+
+
+def test_a_reading_does_not_stand_where_the_edition_has_the_words_of_the_base_as_well():
+    printed = _with(AT, AT + 1, 'saddaṃ')
+    assert _together(printed, AT, AT + 1, 'saddaṃ')
+    assert not _together(' '.join([printed, *BASE]), AT, AT + 1, 'saddaṃ')
+
+
+PASSAGE = 'vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ'
+
+
+@pytest.mark.parametrize('at, count, stands', [(0, 4, True), (0, 3, False), (0, 5, False), (1, 4, False), (-1, 4, False)])
+def test_a_passage_in_full_stands_at_its_mark_and_with_its_length(at, count, stands):
+    printed = _with(AT + 1, AT + 1, PASSAGE)
+    a = AT + at
+    reading = ' '.join([BASE[a], *PASSAGE.split()[:3]])
+    assert pt.Printed(BASE, {'Se': printed.split()}).stands_in_full('Se', a, a + 1, reading, count, []) is stands
+
+
+def test_the_verification_takes_a_passage_the_text_let_in():
+    claim = {'unidad': 'SN 45.2', 'nota': 1, 'edicion': 'Ms', 'aparato': False, 'clase': 'in full', 'texto': '',
+             'archivo': '', '_antes': ''}
+    assert verify.verdict({**claim, 'impreso': True})[:2] == (True, '')
+    assert not verify.verdict(claim)[0]
+
+
+def test_a_remark_of_the_editors_is_no_reading():
+    assert collated._not_a_reading(_note('ca upalabbhati', 'for rūpaṃ reading', 'Ee'), 'Ee')

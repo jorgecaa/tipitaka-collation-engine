@@ -996,9 +996,21 @@ SECOND_CHANCE_OUT = 'segunda oportunidad|{}|sigue fuera'
 #: prints count for the margins.
 #: This is a way in besides the score and the rounds, which the decision of 2026-12-13 had closed (see
 #: `RECOVER_CHECKED`); `False`: as from then on.
+#:
+#: **Two proofs more** (Jorge, 2026-12-26, on the false negatives: «Sí»). `PRINTED_TOGETHER`: a reading set aside
+#: whose neighbours of the same witness are set aside as well is asked with all of them, for one hid the other;
+#: the words must also be well shared out among the notes, and the base's own words not stand there too
+#: (`Printed.stands_together`). `PRINTED_IN_FULL`: a passage said `in full` is reliable when the edition has its
+#: first words after the mark's word and, as many words on as the note says, goes on as the base after its mark
+#: (`Printed.stands_in_full`). Until then every `in full` but `in full in part` was unreliable for want of a
+#: method (2026-12-24).
 PRINTED_TEXT = True
+PRINTED_TOGETHER = True
+PRINTED_IN_FULL = True
 PRINTED_TEXT_REASONS = ('puntaje ', 'solo la reconstruye un camino', 'ningún camino la reconstruye',
                         'no hay página, lema o vecinas con que reconstruirla', own_path.UNPROVED)
+PRINTED_IN_FULL_REASONS = ('no hay método que demuestre «escribe entero» en su sitio',
+                           'no pasa los tres caminos del pasaje escrito en parte', own_path.NO_ROUTE)
 PRINTED_TEXT_OF = ('Ce', 'Ee', 'Se', 'Ke', 'Ms')
 PRINTED_TEXT_APART = ('Yam ', 'Paṭṭh ')
 PRINTED_TEXT_IN = 'texto impreso|{}|entra'
@@ -1014,32 +1026,58 @@ def _said_there(note: dict, s: str) -> tuple:
 
 def _stand_by_the_text(notes: list, asked, excluded: dict, held, printed) -> set:
     """Which of the claims `asked`, `(note key, witness)`, stand (`PRINTED_TEXT`). `held`: claims that are
-    not to be leant on, besides the `excluded`."""
+    not to be leant on, besides the `excluded`, but where they are proved together (`PRINTED_TOGETHER`)."""
     by_witness = {}
     for k, s in asked:
         by_witness.setdefault(s, set()).add(k)
     out = set()
     for s, keys in by_witness.items():
-        others = sorted(_said_there(n, s) for n in notes if s in n['testigos']
-                        and (n['_k'], s) not in excluded and (n['_k'], s) not in held)
-        starts = [a for a, _, _ in others]
-        ends = list(itertools.accumulate((b for _, b, _ in others), max))    # an inner note ends before its outer one
+        reliable = _Beside(_said_there(n, s) for n in notes if s in n['testigos']
+                           and (n['_k'], s) not in excluded and (n['_k'], s) not in held)
+        every = _Beside(_said_there(n, s) for n in notes if s in n['testigos']
+                        and n['testigos'][s].get('silencio') in (None, 'om.')) if PRINTED_TOGETHER else None
         for note in notes:
             if note['_k'] not in keys or s not in note['testigos']:
                 continue
-            a, b, reading = _said_there(note, s)
-            near = others[bisect.bisect_left(ends, a - printed_text.AROUND):
-                          bisect.bisect_right(starts, b + printed_text.AROUND)]
-            if printed.stands(sigla(s), a, b, reading, near):
+            claim, said = _said_there(note, s), note['testigos'][s]
+            a, b, reading = claim
+            near = reliable.near(a, b)
+            beside = [o for o in every.near(a, b) if o != claim] if every is not None else None
+            if said.get('completa'):
+                count = int((said.get('extension') or {}).get('words') or 0)
+                stands = any(o is not None and printed.stands_in_full(sigla(s), a, b, reading, count, o)
+                             for o in (near, beside))
+            else:
+                stands = printed.stands(sigla(s), a, b, reading, near) or \
+                    beside is not None and printed.stands_together(sigla(s), a, b, reading, beside)
+            if stands:
                 out.add((note['_k'], s))
     return out
+
+
+class _Beside:
+    """What one witness has in its notes, `(start, end, reading)`, to ask for those near a place."""
+
+    def __init__(self, claims):
+        self.claims = sorted(claims)
+        self.starts = [a for a, _, _ in self.claims]
+        self.ends = list(itertools.accumulate((b for _, b, _ in self.claims), max))    # an inner note ends before its outer one
+
+    def near(self, a: int, b: int) -> list:
+        return self.claims[bisect.bisect_left(self.ends, a - printed_text.AROUND):
+                           bisect.bisect_right(self.starts, b + printed_text.AROUND)]
+
+
+#: letters no Pāli word has: a reading with one is a remark of the editors («for rūpaṃ reading», Kv I.1)
+_NOT_PALI = re.compile(r'[fqwxz]')
 
 
 def _not_a_reading(note: dict, s: str) -> bool:
     """Whether what the witness has there is an abbreviation or, in Mᵉ, has a label of its editors."""
     reading = _said_there(note, s)[2]
     added = set(reading.split()) - set(note['lema'].split())
-    if added & {'pe', 'pa', 'la'} or added and added <= {'saṅkhittaṃ', 'saṃkhittaṃ'}:
+    if added & {'pe', 'pa', 'la'} or added and added <= {'saṅkhittaṃ', 'saṃkhittaṃ'} \
+            or any(_NOT_PALI.search(w.lower()) for w in added):
         return True
     if s != 'Ms' or not reading:
         return False
@@ -1056,9 +1094,14 @@ def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, wo
     asked = set()
     for note in record['notas']:
         for s in note['testigos']:
-            got = excluded.get((note['_k'], s))
-            if not got or not str(got[0]).startswith(PRINTED_TEXT_REASONS) or sigla(s) not in words \
-                    or _kind(note, s) not in ('lectura', 'omisión', 'adición (inserts X)') \
+            got, kind = excluded.get((note['_k'], s)), _kind(note, s)
+            if not got or sigla(s) not in words:
+                continue
+            if kind == 'in full':
+                if not PRINTED_IN_FULL or not str(got[0]).startswith(PRINTED_IN_FULL_REASONS):
+                    continue
+            elif kind not in ('lectura', 'omisión', 'adición (inserts X)') \
+                    or not str(got[0]).startswith(PRINTED_TEXT_REASONS) \
                     or printed_text.of_a_title(note['lema'], _said_there(note, s)[2]) or _not_a_reading(note, s):
                 continue
             asked.add((note['_k'], s))
