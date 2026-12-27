@@ -486,14 +486,18 @@ each reading by its kind (`kind_of`):
 | Kind | When | Shown |
 |---|---|---|
 | nasals | the two differ only in how a nasal is written | never |
-| sandhi or division | the same words joined or divided; two vowels in contact written apart or as one (`naadhipatiyā`, `nādhipatiyā`) | by the three conditions |
+| sandhi or division | the same words joined or divided; two vowels in contact written apart or as one (`naadhipatiyā`, `nādhipatiyā`) | by the four conditions |
 | declared abbreviation | in the Paṭṭhāna, a reading that only adds `saṅkhittaṃ`, `vitthāretabbaṃ`, `kātabbaṃ`… to the base's words, or has them in their place | never |
-| spelling | `v`/`b`, retroflex or dental, double or single consonant, or a long or short vowel outside the last syllable | by the three conditions |
+| spelling | `v`/`b`, retroflex or dental, double or single consonant, or a long or short vowel outside the last syllable | by the four conditions |
 | substantive | all the rest; also two forms the DPD gives different meanings, a compound against a phrase, and `vīriya` / `viriya` in any word (Jorge, 2026-12-25). Not for what is one word written in two ways, whatever the DPD says: `by`/`vy`, `kathina`/`kaṭhina`, and the ending `-iya`/`-īya` after two syllables (`rajanīya`) | always |
 
-The three conditions (`SPORADIC`): the first time that edition makes that change in that file;
-beside a reading of another kind in the same note; or when every other collated edition, Mᵉ
-aside, has the same reading against the base. `absent` and «inserts …pe…» are always shown,
+The four conditions (`SPORADIC`): the first time that edition makes that change in that file;
+beside a reading of another kind in the same note; when every other collated edition, Mᵉ
+aside, has the same reading against the base; or, since 27 December 2026, when the PTS stands alone: every
+other edition collated, two at least, has the base's words. This last is told the first time the PTS writes
+that word so in that file. The model's own text is the PTS's, and it notes a spelling where all the others agree
+against it. Compared with the model in Saṃyutta IV, of the 158 places where it notes a spelling or a sandhi
+between the PTS and Bᵉ, 89 are now shown (48 before). `absent` and «inserts …pe…» are always shown,
 unreliable readings never. A short `a` for `a` + `a` is sandhi only in a closed syllable
 (`maghadevambavane`): in `avitakkavicāro`, for `avitakkaavicāro`, what is lost is the negation, and it is shown.
 Where an edition declares an abbreviation, its card says `base` if it has the base's words too, `spelling` if it

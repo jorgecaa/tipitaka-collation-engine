@@ -5,10 +5,10 @@ by word, and records where they differ. This comparison is called a *collation*.
 
 The result is 61 XML files. They hold the Burmese (VRI) text and 292,940 notes
 with the readings of the other editions (27 December 2026). A shorter version, the
-*new style*, keeps 182,160 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 187,344 notes: the kinds of data a printed critical apparatus shows.
 
-**How complete is it?** Of every 100 readings it should have by its own rules, the new style has **93** and lacks **7**.
-The full notes have **96**, 1 of them marked unreliable, and lack **4**. This counts what is there, not
+**How complete is it?** Of every 100 readings it should have by its own rules, the new style has **92** and lacks **8**.
+The full notes have **96**, 2 of them marked unreliable, and lack **4**. This counts what is there, not
 whether it is right: see [How much it finds](#how-much-it-finds).
 
 The source texts are included. The notes are made by a program, and they were
@@ -258,6 +258,9 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   side, proves that an edition gives a passage in full, and reads what stands beside an abbreviation, the end of a text or a title
   ([rules.md](docs/rules.md), §9). Samples of what each change lets in were read before; these files were not read one by one. The
   complete test suite was run on that code: 1,515 passed, 6 were skipped and 1 failed as expected.
+- The new style alone was made again later that day: 187,344 notes, 5,191 readings more and none less. It now shows a spelling of the
+  PTS where all the other editions agree against it, once for each word and file, as the printed model does ([rules.md](docs/rules.md),
+  §11). The complete test suite was run on that code: 1,526 passed, 6 were skipped and 1 failed as expected.
 
 ## How much it finds
 
@@ -270,39 +273,42 @@ What the rules leave out on purpose (in the new style: spelling, sandhi, word di
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
 counted, not a sample, and each reading counts one (27 December 2026).
 
-**The new style** should have 313,228 readings. It has 92.6% of them.
+**The new style** should have 320,261 readings. It has 92.4% of them.
 
 | Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |
 |---|---|---|---|---|
-| **All** | 92.6% | 7.4% | 2.6% | 4.8% |
-| Sᵉ | 95.6% | 4.4% | 1.9% | 2.5% |
-| Kᵉ | 95.6% | 4.4% | 2.0% | 2.4% |
-| Cᵉ | 90.9% | 9.1% | 2.4% | 6.7% |
-| Mᵉ | 91.8% | 8.2% | 1.3% | 6.9% |
-| Eᵉ | 89.1% | 10.9% | 3.8% | 7.1% |
+| **All** | 92.4% | 7.6% | 2.6% | 5.0% |
+| Sᵉ | 94.8% | 5.2% | 1.8% | 3.5% |
+| Kᵉ | 94.8% | 5.2% | 2.0% | 3.2% |
+| Cᵉ | 91.3% | 8.7% | 2.6% | 6.1% |
+| Mᵉ | 93.1% | 6.9% | 1.0% | 5.9% |
+| Eᵉ | 89.3% | 10.7% | 3.8% | 6.9% |
 
-It lacks 6.3% of the places where an edition has other words, 8.0% of those where it lacks words, and
-16.3% of those where it adds words. The least complete books are the Paṭṭhāna (it lacks 16.2%), the Vinaya (12.0%)
-and the Milindapañha (10.3%).
+It lacks 5.4% of the places where an edition has other words, 11.6% of those where it lacks words, and
+19.8% of those where it adds words. The least complete books are the Paṭṭhāna (it lacks 14.0%), the Dhātukathā (11.9%)
+and the Vinaya (10.8%).
 
-On the files before these, measured in the same way, it lacked 9.9%.
+The first figures given on 27 December, 92.6% for the new style and 96.3% for the full notes, came from a count with three faults. It took
+a place for told if a note told only a part of it, it missed some words added that a note does tell, and it took words cut short
+(`uposatha` for `uposathakammaṃ`) for readings. With that count the files before these lacked 9.9%, and these 7.4%.
 
-**The full notes** should have 460,752 readings. They have 96.3% of them, because they also show the unreliable ones.
+**The full notes** should have 469,875 readings. They have 96.0% of them, because they also show the unreliable ones.
 
 | Edition | They have | Reliable | Marked unreliable | They lack |
 |---|---|---|---|---|
-| **All** | 96.3% | 94.8% | 1.5% | 3.7% |
-| Sᵉ | 97.9% | 97.0% | 0.9% | 2.1% |
-| Kᵉ | 98.1% | 97.1% | 1.0% | 1.9% |
-| Cᵉ | 95.0% | 93.2% | 1.9% | 5.0% |
-| Mᵉ | 94.7% | 93.9% | 0.8% | 5.3% |
-| Eᵉ | 94.1% | 92.0% | 2.1% | 5.9% |
+| **All** | 96.0% | 94.3% | 1.8% | 4.0% |
+| Sᵉ | 97.2% | 96.2% | 1.1% | 2.8% |
+| Kᵉ | 97.5% | 96.4% | 1.2% | 2.5% |
+| Cᵉ | 95.4% | 93.1% | 2.3% | 4.6% |
+| Mᵉ | 94.6% | 93.8% | 0.8% | 5.4% |
+| Eᵉ | 94.2% | 91.5% | 2.6% | 5.8% |
 
 What these figures do not say:
 
 - They do not say that a reading is right, only that there is a note in that place.
-- They do not say that 7% of the text is wrong: they count the places where the editions differ, not all the words.
-- A program decides what should be there. If it sets aside a real difference by mistake, more is missing than it says.
+- They do not say that 8% of the text is wrong: they count the places where the editions differ, not all the words.
+- A program decides what should be there. If it sets aside a real difference by mistake, more is missing than it says. It also errs
+  the other way: of 36 places without a note that were read, about 5 were owed none.
 - The editions are compared in their digital texts, not in the printed books.
 
 The program is `measure_completeness`, and its results are in `research/precision/completeness.json`.

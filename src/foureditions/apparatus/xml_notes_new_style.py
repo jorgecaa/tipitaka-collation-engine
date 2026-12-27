@@ -47,8 +47,11 @@ TARGET = 'tipitaka-new_style'
 #: there is a note anyway, or when Be Ce Se agree against Ee. Similarly … sandhi, punctuation and
 #: word division». First occurrence: the first change of those letters in that edition and that
 #: file. «Agree against»: every other collated edition (Mᵉ aside, it shares the base's origin)
-#: has the same reading, against the base.
-SPORADIC = ('first', 'note anyway', 'all against')
+#: has the same reading, against the base. **The PTS alone** (Jorge, 2026-12-27: «añade esa condición»): the model's
+#: text is the PTS's, and what it notes is its spelling where all the others agree against it. Here the base is another,
+#: so that is a rule of its own: every other edition collated, two at least, has the base's words. Told the first time
+#: the PTS writes that word so in that file, since the model does not repeat it either.
+SPORADIC = ('first', 'note anyway', 'all against', 'pts alone')
 SUBSTANTIVE, SPELLING, JOINING, NASAL = 'substantive', 'spelling', 'sandhi or division', 'nasals'
 ABSENT, PE, UNVERIFIED = 'absent', 'inserts pe', 'unverified'
 DECLARED = 'declared abbreviation'
@@ -228,6 +231,12 @@ def changes(lemma: str, reading: str) -> set:
     return out | ({'division'} if len(a) != len(b) else set())
 
 
+def words_changed(lemma: str, reading: str) -> set:
+    """The words a reading writes otherwise, `(the base's, its own)`; the whole, if they are not as many."""
+    a, b = lemma.lower().split(), reading.lower().split()
+    return {(x, y) for x, y in zip(a, b) if x != y} if len(a) == len(b) else {(' '.join(a), ' '.join(b))}
+
+
 _NOTE = re.compile(r'<note type="collation" ([^>]*)>(.*?)</note>', re.S)
 _PIECE = re.compile(r'<seg type="collation" n="(\d+)">|<seg [^>]*>|</seg>|(<note type="collation" [^>]*>.*?</note>)'
                     r'|<note type="collation-unit"[^>]*>[^<]*</note>', re.S)
@@ -276,9 +285,11 @@ def _card(attributes: str, causes: dict, forms: dict) -> str:
     return un.with_unknown(un._ATTRIBUTE.sub('', attributes), value, un.reading_value(texts))
 
 
-def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patthana: bool = False) -> str:
+def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patthana: bool = False,
+             agreeing: set = None) -> str:
     """The note in the new style, or '' if nothing of it is shown. `seen` holds the
-    (edition, change) pairs already shown in the file."""
+    (edition, change) pairs already shown in the file, and the words of the PTS shown. `agreeing`: the editions that
+    have the base's words there."""
     m = _NOTE.match(whole)
     attributes, body = ' ' + m.group(1), m.group(2)
     lemma = _LEMMA.search(body)
@@ -302,16 +313,19 @@ def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patt
     anyway = any(k in (SUBSTANTIVE, ABSENT, PE) for _, k, _, _ in readings)
     agree = {t.lower() for w, k, t, _ in readings if k in _OPTIONAL}
     against = others and len(agree) == 1 and others <= {w for w, k, _, _ in readings if k in _OPTIONAL}
+    alone = len(others - {'Ee'}) > 1 and others - {'Ee'} <= (agreeing or set())
     keep, causes, forms = [], {}, {}
     for wit, kind, text, raw in readings:
         shown = kind in (SUBSTANTIVE, ABSENT, PE)
         if kind in _OPTIONAL:
             new = {(wit, c) for c in changes(lemma, text)} - seen
-            why = 'note anyway' if anyway else 'all against' if against else 'first' if new else ''
+            its = {('PTS', *c) for c in words_changed(lemma, text)} if wit == 'Ee' else set()
+            why = 'note anyway' if anyway else 'all against' if against else 'first' if new else \
+                'pts alone' if alone and its - seen else ''
             shown = why in SPORADIC
             told[f'{kind} | {why if shown else "not shown"}'] += 1
             if shown:
-                seen |= new
+                seen |= new | its
         else:
             told[f'{kind} | {"shown" if shown else "not shown"}'] += 1
         if shown:
@@ -336,8 +350,9 @@ def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patt
     return f'<note type="collation"{_card(attributes, causes, forms)}>{text}{app}</note>'
 
 
-def cut(raw: str, editions_of, told: collections.Counter) -> str:
-    """A file's XML in the new style. `editions_of(unit, n)`: the editions the unit collates."""
+def cut(raw: str, editions_of, told: collections.Counter, agreeing_of=None) -> str:
+    """A file's XML in the new style. `editions_of(unit, n)`: the editions the unit collates; `agreeing_of(unit, n)`:
+    those that have the base's words at that note."""
     unit, seen, pieces = '', set(), []
     for m in _PIECE.finditer(raw):
         s = m.group(0)
@@ -347,8 +362,9 @@ def cut(raw: str, editions_of, told: collections.Counter) -> str:
         elif m.group(2):
             n = re.search(r' n="(\d+)"', s).group(1)
             others = {e for e in editions_of(unit, n) if e in ('Ce', 'Ee', 'Se', 'Ke')}
+            agree = set(agreeing_of(unit, n)) if agreeing_of else set()
             pieces.append([m.start(), m.end(), 'note', n, cut_note(s, others, seen, told,
-                                                                       unit.startswith('Paṭṭh'))])
+                                                                       unit.startswith('Paṭṭh'), agree)])
         else:
             pieces.append([m.start(), m.end(), 'close' if s == '</seg>' else 'open', m.group(1), s])
     # the lemma marks of a removed note go with it: each `<seg n>` belongs to the next note `n`
@@ -405,10 +421,13 @@ def run(write: bool = False, source: str = None, target: str = None) -> dict:
 
     def editions_of(unit, n):
         return (notes.get(f'{unit}|{n}') or {}).get('cotejados') or ()
+
+    def agreeing_of(unit, n):
+        return (notes.get(f'{unit}|{n}') or {}).get('concuerda') or ()
     for name in un._files(source):
         with open(os.path.join(source, name), encoding='utf-16', newline='') as fh:
             raw = fh.read()
-        new = cut(raw, editions_of, told)
+        new = cut(raw, editions_of, told, agreeing_of)
         if base_text(new) != base_text(raw):
             raise SystemExit(f'{name}: the base text would change; nothing is written')
         etree.fromstring(new.encode('utf-16'), etree.XMLParser(resolve_entities=False, no_network=True))

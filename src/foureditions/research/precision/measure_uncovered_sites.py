@@ -360,15 +360,90 @@ def more_than(notes: list, base: list, said: list, site: tuple, titles: list, pa
     return False
 
 
+#: how a word cut short in the middle ends: not as those before a vowel do (`etad`, `tass'`, `yam`)
+_CUT_END = re.compile(r'(?:^|(.)(?!\1))[^aāiīuūeoṃṅñnmdry]$')
+
+
+def cut_short(base: list, said: list, any_ending: bool = False) -> bool:
+    """Whether what the witness has is the base's words cut short with no mark: `uposatha` for `uposathakammaṃ`,
+    `adhipati pacca` for `adhipatipaccayena paccayo`, `āp` for `āpatti`. Every word, or two or three taken as one
+    (`no gantho`), is one of the base's or its beginning, in their order, and one at least lacks three letters or more.
+    `any_ending`: in the Paṭṭhāna Cᵉ cuts them anywhere; elsewhere what is cut ends in a consonant no word ends in
+    (`_CUT_END`)."""
+    from foureditions.apparatus import xml_notes_new_style as ns
+    whole, said, k, cut, q = [ns._nasal(w) for w in base], [ns._nasal(w) for w in said], 0, False, 0
+    while q < len(said):
+        for take in (3, 2, 1):
+            x = ''.join(said[q:q + take])
+            stem = x[:-1] if any_ending and x.endswith('ṃ') else x
+            if q + take > len(said) or not stem:
+                continue
+            at = next((at for at in range(k, len(whole)) if whole[at] == x or len(whole[at]) - len(stem) > 2
+                       and whole[at].startswith(stem) and (len(stem) > 2 if any_ending else _CUT_END.search(stem))), None)
+            if at is not None:
+                cut, k, q = cut or whole[at] != x, at + 1, q + take
+                break
+        else:
+            return False
+    return cut
+
+
+def unsaid(notes: list, base: list, said: list, site: tuple, titles: list, sites: list) -> list:
+    """What `notes` leave untold of a site: the base with their readings in it is compared with the witness, and each
+    stretch that still differs is given as a site, `(i1, i2, j1, j2)`. `notes`: those told on the site or up to three
+    words from it, and at the end of each whether it gives a passage in full, of which it has the first words only;
+    `sites`: all those of the witness, in order, to know where its words stand."""
+    i1, i2, j1, j2 = site
+    lo, hi = min([i1, *(x[0] for x in notes)]), max([i2, *(x[1] for x in notes)])
+    wide = True
+    while wide:                                     # a border inside another site goes to that site's
+        wide = False
+        for a, b, _, _ in sites:
+            if a < lo < b:
+                lo, wide = a, True
+            if a < hi < b:
+                hi, wide = b, True
+    # counted from the site, whose place in the witness is known: words divided otherwise farther off are no site
+    first = j1 - (i1 - lo) - sum((d - c) - (b - a) for a, b, c, d in sites if (a, b, c, d) != site and lo <= a and b <= i1 and d <= j1)
+    last = j2 + (hi - i2) + sum((d - c) - (b - a) for a, b, c, d in sites if (a, b, c, d) != site and i2 <= a and b <= hi and c >= j2)
+    first, last = max(first, 0), max(last, j2)
+    words, whence, at = [], [], lo
+    for a, b, _, reading, *_ in sorted(notes, key=lambda x: x[:2]):
+        if a < at:
+            continue                                # two notes on the same words: the first
+        words += base[at:a] + reading.lower().split()
+        whence += [*range(at, a), *[None] * len(reading.split())]
+        at = b
+    words += base[at:hi]
+    whence += range(at, hi)
+    out = []
+    for a, b, c, d in blocks(words, said[first:last], edges=(False, False)):
+        own = [k for k in whence[a:b] if k is not None]
+        if b > a and not own or own and all(titles[k] for k in own):
+            continue                                # the note's own words, or titles alone
+        x = own[0] if own else next((k for k in whence[b:] if k is not None), hi)
+        y = own[-1] + 1 if own else x
+        if not own and any(n[1] == x and n[-1] is True and len(n) > 5 for n in notes):
+            continue                                # the rest of a passage in full
+        if x <= i2 and y >= i1:                     # what is outside the site is of another
+            out.append((x, y, first + c, first + d))
+    return out
+
+
 def _span(note: dict) -> tuple:
     """The first base word of a note's lemma, and the one after its last."""
     return note['posicion'] - max(len((note.get('lema') or '').split()), 1), note['posicion']
 
 
-def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple = None, told_sites: list = None) -> tuple:
+def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple = None, told_sites: list = None,
+             parts: bool = False) -> tuple:
     """The sites of a unit no note tells, each with its class, and those told of each witness. `notes`: all those
     of the full XML; `kept`: for the new style, the readings it shows (`kept_readings`). `told_sites` receives
-    `(witness, words of the base, words of the witness)`, how many, of each site told."""
+    `(witness, words of the base, words of the witness)`, how many, of each site told.
+
+    `parts` (Jorge, 2026-12-27: «corrige el contador»; for `measure_completeness`): a site a note touches is not taken
+    for told whole. What its notes leave untold (`unsaid`) is classed as a site of its own; a word added is told by the
+    note that has it inside its words; and words cut short with no mark (`cut_short`) are an abbreviation."""
     from foureditions.alignment import collate as co
     from foureditions.apparatus import collated
     acta, base, bmarks, marks_ok, found = data or aligned(uid, folder)
@@ -382,7 +457,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
         entries.append((e, a, b))
         for w, x in e['lecturas'].items():
             published.setdefault(w, []).append((a, b, note.get('lema') or '', _text(x),
-                                                kept is None or w in kept.get(k, ())))
+                                                kept is None or w in kept.get(k, ()),
+                                                isinstance(x, dict) and x.get('clase') == 'in full'))
         for w, x in (e.get('apartan') or {}).items():
             unshown[e['k'], w] = _text((x or {}).get('que'))
     for k, note in enumerate(acta['notas']):
@@ -400,13 +476,39 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
     rows, counts, patthana = [], {}, uid.startswith('Paṭṭh')
     for w, (ww, wmarks, bl) in found.items():
         pub, comp = Spans(published.get(w, ())), Spans(composed.get(w, ()))
+        every = bl
         bl = [(i1, i2, j1, j2) for i1, i2, j1, j2 in bl
               if not only_title(i1, i2, titles, aside.get(w, ()), bool(pub.on(i1, i2)))]
         counts[w] = {'S': 0, 'T': 0}
-        for i1, i2, j1, j2 in bl:
-            told = pub.on(i1, i2)
+        out = {x[:3] for x in published.get(w, ())}
+        hidden = Spans([x for x in published.get(w, ()) if not x[4]] + [x for x in composed.get(w, ()) if x[:3] not in out])
+        whole = len(bl)
+        for at, (i1, i2, j1, j2) in enumerate(bl):          # `parts` adds to it, at the end, what is left untold
+            left_over = at >= whole
+            told, mine = ([], hidden) if left_over else (pub.on(i1, i2), comp)
+            if parts and not left_over:
+                if i1 == i2:                                # a word added inside the words of a note
+                    told = told + [x for x in pub.at.get(i1, ()) if x[0] < i1]
+
+                def says(x):
+                    return x[4] or outside(x[2], x[3], patthana)
+                said = {x for x in told if says(x)}
+                if said:
+                    beside = {x for k in range(i1 - 3, i2 + 3) for x in pub.at.get(k, ()) if says(x)}
+                    left = unsaid(sorted(said | beside), base, ww, (i1, i2, j1, j2), titles, every)
+                    shown = sorted(x for x in said if kept is None or not outside(x[2], x[3], patthana))
+                    if shown and left != [(i1, i2, j1, j2)]:
+                        # notes one after another tell one difference
+                        shown = [x for k, x in enumerate(shown) if not k or x[0] > shown[k - 1][1]]
+                        counts[w]['S'] += len(shown)
+                        counts[w]['T'] += len(shown)
+                        if told_sites is not None:
+                            told_sites.extend([(w, i2 - i1, j2 - j1)] if len(shown) == 1 else
+                                              [(w, len(x[2].split()), len(x[3].split())) for x in shown])
+                    bl += left
+                    continue
             if kept is not None:
-                on = told or comp.on(i1, i2)
+                on = told or mine.on(i1, i2)
                 if outside(' '.join(base[i1:i2]), ' '.join(ww[j1:j2]), patthana) or \
                         on and all(outside(x[2], x[3], patthana) for x in on) \
                         and not more_than(on, base, ww, (i1, i2, j1, j2), titles, patthana):
@@ -425,6 +527,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             cls = None
             if any(not outside(x[2], x[3], patthana) for x in told):       # owed by the new style, not shown
                 cls = 'apartada por el filtro'
+            elif parts and rd and cut_short(base[i1:i2], ww[j1:j2], patthana and w == 'Ce'):
+                cls = 'abreviación del testigo'
             elif i2 - i1 == 1 and not (len(same) == len(editions) and len(set(same.values())) == 1) \
                     and cb.spelling_by_rule(base[i1], rd, w == 'Ee'):
                 cls = 'grafía por regla'
@@ -443,14 +547,14 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             # a note composed on the site itself and set aside is a loss before any rule by
             # position (Jorge, 2026-12-11): in 45 Eᵉ sites judged by hand, 8 of the 9 losses
             # had been taken for a neighbouring note, a heading or the window's edge
-            elif comp.near(i1, i2, 0) or (i1 == i2 and comp.near(i1, i1 + 1, 0)):
+            elif mine.near(i1, i2, 0) or (i1 == i2 and mine.near(i1, i1 + 1, 0)):
                 cls = 'apartada por el filtro'
             elif any(HEADING.search(x) for x in base[i1:i2] + ww[j1:j2]) and \
                     (not rd or not lem or i2 - i1 <= 3 or j2 - j1 <= 3):
                 cls = 'rótulo o colofón'
             elif (i1 < 10 or i2 > n - 10) and (j2 - j1) > (i2 - i1):
                 cls = 'borde de ventana'
-            elif pub.near(i1, i2, 3):
+            elif not left_over and pub.near(i1, i2, 3):
                 cls = 'nota vecina'
             else:
                 cls = 'sin nota compuesta'

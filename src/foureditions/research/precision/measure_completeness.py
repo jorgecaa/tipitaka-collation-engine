@@ -55,7 +55,8 @@ def of_unit(uid: str, folder: str, notes: dict, shown: dict) -> dict:
     marked = {w: mu.Spans(x) for w, x in marked.items()}
     for style in STYLES:
         told = []
-        rows, _, _ = mu.classify(uid, folder, notes, shown[style] if style == 'new_style' else None, data, told)
+        rows, _, _ = mu.classify(uid, folder, notes, shown[style] if style == 'new_style' else None, data, told,
+                                parts=True)
         for w, a, b in told:
             out[style, w, kind(a, b), 'shown'] += 1
         for r in rows:

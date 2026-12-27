@@ -67,6 +67,21 @@ def test_spelling_beside_a_variant_and_against_the_base():
     assert J.cut_note(every, {'Ce', 'Ee', 'Se', 'Ke'}, seen, told) == ''
 
 
+@needs_dpd
+def test_a_spelling_of_the_pts_alone_is_told_once():
+    """The model notes the spelling of its text where all the others agree against it."""
+    seen, told = {('Ee', 'ū→u'), ('Ce', 'ū→u')}, collections.Counter()
+    note = _note(1, 'Eᵉ suriyo', _rdg('Ee', 'suriyo'), 'sūriyo')
+    every, others = {'Ce', 'Ee', 'Se'}, {'Ce', 'Se', 'Ms'}
+    assert J.cut_note(note, every, seen, told) == ''                             # who agrees is not known
+    assert J.cut_note(note, every, seen, told, False, {'Ce'}) == ''              # Sᵉ does not agree
+    assert J.cut_note(note, {'Ce', 'Ee'}, seen, told, False, others) == ''       # one other edition is not all
+    assert 'Eᵉ suriyo' in J.cut_note(note, every, seen, told, False, others)
+    assert J.cut_note(note, every, seen, told, False, others) == ''              # the same word again
+    alone = _note(2, 'Cᵉ suriyo', _rdg('Ce', 'suriyo'), 'sūriyo')
+    assert J.cut_note(alone, every, seen, told, False, {'Ee', 'Se'}) == ''       # of the PTS only
+
+
 def test_the_verb_agrees_with_the_editions_left():
     assert J.shown_text('Cᵉ Sᵉ insert kho; Eᵉ absent ‖ Kᵉ x', {'Ce', 'Ee'}) == 'Sᵉ inserts kho'
     assert J.shown_text('a … b] Eᵉ c', {'Ee'}) == ''

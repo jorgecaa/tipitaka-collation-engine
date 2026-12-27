@@ -119,6 +119,34 @@ def test_a_word_missing_beside_a_spelling_is_counted():
     assert not M.more_than(note, base, 'evaṃ nāraṇo gahito ñāyaṃ ārādhessati hoti'.split(), (1, 4, 1, 5), [False] * 5)
 
 
+@needs_dpd
+@pytest.mark.parametrize('base, said, any_ending, is_cut', [
+    ('uposathakammaṃ', 'uposatha', True, True), ('adhipatipaccayena paccayo', 'adhipati pacca', True, True),
+    ('nogantho dhammo hetupaccayā noganthaṃ', 'no gantho hetu no ganthaṃ', True, True),
+    ('nahetu', 'na hetu', True, False),
+    ('āpatti', 'āp', False, True), ('bhuñjitabbaṃ', 'bh', False, True), ('etadavoca', 'etad', False, False),
+    ('tassāyaṃ', 'tass', False, False), ('uposathakammaṃ', 'uposatha', False, False)])
+def test_words_cut_short_with_no_mark(base, said, any_ending, is_cut):
+    assert M.cut_short(base.split(), said.split(), any_ending) is is_cut
+
+
+@needs_dpd
+def test_what_the_notes_of_a_site_leave_untold():
+    base = 'evaṃ dhammo ca puriso hoti'.split()
+    note, plain = (1, 2, 'dhammo', 'dhammā', True, False), [False] * 5
+    said, site = 'evaṃ dhammā itthī hoti'.split(), (1, 4, 1, 3)
+    assert M.unsaid([note], base, said, site, plain, [site]) == [(2, 4, 2, 3)]
+    assert M.unsaid([note, (2, 4, 'ca puriso', 'itthī', True, False)], base, said, site, plain, [site]) == []
+    # words divided otherwise before the site do not move it
+    said = 'e vaṃ dhammā itthī hoti'.split()
+    assert M.unsaid([note], base, said, (1, 4, 2, 4), plain, [(1, 4, 2, 4)]) == [(2, 4, 3, 4)]
+    # the rest of a passage in full, of which the note has the first words
+    said, site = 'evaṃ dhammo ca eko dve tayo puriso hoti'.split(), (3, 3, 3, 6)
+    full = (2, 3, 'ca', 'ca eko', True, True)
+    assert M.unsaid([full], base, said, site, plain, [site]) == []
+    assert M.unsaid([(*full[:5], False)], base, said, site, plain, [site]) == [(3, 3, 4, 6)]
+
+
 @pytest.mark.skipif(not os.path.exists(project_path('data', 'derived', 'foureditions.json')),
                     reason='needs the derived units table')
 def test_ce_is_measured_in_its_window():
