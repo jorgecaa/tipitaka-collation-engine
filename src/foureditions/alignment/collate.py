@@ -5516,7 +5516,7 @@ CROSSED_LEAST = 2
 
 #: **A span of many words, cut by its own long passages** (2026-12-27). In a span of up to
 #: `BLOCK_LIMIT` words CollateX lost the place by a paragraph where the witness writes out questions
-#: the VRI joins (Yam II.5, Kᵉ, Sᵉ, Cᵉ: 54 false notes). Over `LONG_SPAN` base words, the span of
+#: the VRI joins (Yam II.5, Kᵉ, Sᵉ, Cᵉ: some 50 false notes). Over `LONG_SPAN` base words, the span of
 #: one witness is cut inside the passages found once in each text, where those in a row at the same
 #: distance add up to `LONG_PASSAGE` words: one cut every `WORDS_PER_BLOCK` words, and two around
 #: each place where one text has over `LONG_SHIFT` words more. `0`: whole, as before.
@@ -5594,6 +5594,35 @@ def _long_spans_cut(chunks: list) -> list:
                 out.extend(_cut_by_passages(base_segment, siglum, text))
                 continue
         out.append((base_segment, segs))
+    return out
+
+
+def _set_aside_by_passages(chunks: list, siglum: str, text) -> list:
+    """The spans of one witness; where the common table set it aside, its own long passages cut the
+    stretch when every piece is of `LONG_SPAN` words at most, that is, when it prints the text there.
+
+    Paṭṭh I.3: Kᵉ prints 39,508 words for 40,611 of the VRI and was set aside with Eᵉ, which has
+    5,496. Kᵉ gives 102 pieces, the largest of 1,175 words; Eᵉ one of 17,841, and stays out."""
+    if not LONG_SPAN:
+        return chunks
+    words, out, w0, i = text.split(), [], 0, 0
+    while i < len(chunks):
+        segment = chunks[i][1].get(siglum)
+        if not isinstance(segment, _Uncollated):
+            out.append(chunks[i])
+            w0 += len(segment.split()) if segment else 0
+            i += 1
+            continue
+        j, own = i, 0
+        while j < len(chunks) and isinstance(chunks[j][1].get(siglum), _Uncollated):
+            own += chunks[j][1][siglum].skipped
+            j += 1
+        pieces = _cut_by_passages(' '.join(b for b, _ in chunks[i:j]), siglum,
+                                  Text(words[w0:w0 + own]))
+        fits = max(len(b.split()) for b, _ in pieces) <= min(LONG_SPAN, BLOCK_LIMIT)
+        out.extend(pieces if fits else chunks[i:j])
+        w0 += own
+        i = j
     return out
 
 
@@ -5688,7 +5717,8 @@ def _tables_apart(base_txt: str, prepared: dict) -> list:
 
     In a unit over `BLOCK_LIMIT` where `blocks` sets a witness aside, or refuses the unit, that
     decision holds: each witness is collated alone in the spans of the common table, and
-    nothing is said of the one set aside. Collated by its own anchors, Eᵉ was said to omit
+    nothing is said of the one set aside, unless its long passages show that it prints the
+    text there (`_set_aside_by_passages`). Collated by its own anchors, Eᵉ was said to omit
     some 10,000 places of Paṭṭh I.3, which it abridges and where it is out of scope
     (`docs/rules.md`, «Where Eᵉ is out of scope»)."""
     common = blocks(base_txt, prepared) if len(base_txt.split()) > BLOCK_LIMIT else None
@@ -5700,8 +5730,9 @@ def _tables_apart(base_txt: str, prepared: dict) -> list:
         except TooBigBlock:
             if common is None:
                 raise
-    return [((s,), _long_spans_cut([(b, {s: segs[s]} if s in segs else {}) for b, segs in common]))
-            for s in prepared]
+    return [((s,), _long_spans_cut(_set_aside_by_passages(
+                [(b, {s: segs[s]} if s in segs else {}) for b, segs in common], s, t)))
+            for s, t in prepared.items()]
 
 
 #: n-gram length of each witness's own anchors with the base, for spans that

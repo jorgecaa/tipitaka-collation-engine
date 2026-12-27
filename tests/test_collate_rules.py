@@ -320,6 +320,32 @@ def test_a_long_span_is_cut_inside_its_long_passages(monkeypatch):
     assert len(c._long_spans_cut([(base, {'Ke': witness})])) == 1
 
 
+def test_a_witness_set_aside_is_collated_where_it_prints_the_text(monkeypatch):
+    """Paṭṭh I.3: Kᵉ, set aside with Eᵉ, prints the text; Eᵉ abridges it and stays out."""
+    from foureditions.alignment import collate as c
+    monkeypatch.setattr(c, 'LONG_SPAN', 400)
+    monkeypatch.setattr(c, 'WORDS_PER_BLOCK', 100)
+    head, body = 'evam me sutam', _questions(100)
+    parts = body.split()
+
+    def aside(siglum, words):
+        first, second = c._Uncollated(''), c._Uncollated('')
+        first.skipped = len(words)
+        return [(head, {siglum: head}), (' '.join(parts[:350]), {siglum: first}),
+                (' '.join(parts[350:]), {siglum: second})], c.Text(head.split() + words)
+
+    chunks, text = aside('Ke', parts)
+    out = c._set_aside_by_passages(chunks, 'Ke', text)
+    assert not any(isinstance(t['Ke'], c._Uncollated) for _, t in out)
+    assert all(b == t['Ke'] for b, t in out)
+    assert ' '.join(b for b, _ in out) == f'{head} {body}'
+    chunks, text = aside('Ee', parts[:70])
+    assert c._set_aside_by_passages(chunks, 'Ee', text) == chunks
+    monkeypatch.setattr(c, 'LONG_SPAN', 0)
+    chunks, text = aside('Ke', parts)
+    assert c._set_aside_by_passages(chunks, 'Ke', text) == chunks
+
+
 def test_a_passage_in_full_inside_the_lemma_of_another_is_a_reading_there():
     """Paṭṭh I.3: Eᵉ `sj` for four words, and Cᵉ `ekaṃ saṅkhittaṃ` on the second."""
     from foureditions.alignment import collate as c

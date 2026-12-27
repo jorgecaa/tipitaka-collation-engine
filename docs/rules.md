@@ -218,6 +218,10 @@ found once in each text, where those in a row at the same distance add up to
 has over `LONG_SHIFT = 20` words more.
 Without it, CollateX lost the place by a paragraph in Yam II.5 (Kᵉ, Sᵉ, Cᵉ).
 
+A witness left uncollated in a stretch is collated there after all when its long
+passages cut the stretch into pieces of 8,000 words at most: it prints the text.
+This concerns Kᵉ in Paṭṭh I.3 (39,508 words); Eᵉ, which abridges it, stays out.
+
 **Tokens.** `_tokens()` divides each word with `\w+\s*|\W+`. Each piece keeps the
 number of its word.
 
