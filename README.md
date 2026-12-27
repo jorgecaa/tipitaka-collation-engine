@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 292,940 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 291,273 notes
 with the readings of the other editions (27 December 2026). A shorter version, the
-*new style*, keeps 187,344 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 186,948 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **92** and lacks **8**.
 The full notes have **96**, 2 of them marked unreliable, and lack **4**. This counts what is there, not
@@ -261,6 +261,11 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - The new style alone was made again later that day: 187,344 notes, 5,191 readings more and none less. It now shows a spelling of the
   PTS where all the other editions agree against it, once for each word and file, as the printed model does ([rules.md](docs/rules.md),
   §11). The complete test suite was run on that code: 1,526 passed, 6 were skipped and 1 failed as expected.
+- All 61 files, and the new style, were made again later that day with the VRI and Cᵉ of 27 December, without errors: 291,273 notes.
+  Stretches of the collation that had slipped are paired again, and an omission is not said where the edition prints the words
+  ([rules.md](docs/rules.md), §5). Compared with the files before, 1,515 readings with a very different word are gone and 353 are
+  new. Those 353 were read: 325 are right, 17 are wrong and 11 are in doubt. The other 19,021 readings of that kind, which
+  were there before, were not read. The complete test suite was run on that code: 1,548 passed, 6 were skipped and 1 failed as expected.
 
 ## How much it finds
 
@@ -273,35 +278,35 @@ What the rules leave out on purpose (in the new style: spelling, sandhi, word di
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
 counted, not a sample, and each reading counts one (27 December 2026).
 
-**The new style** should have 320,261 readings. It has 92.4% of them.
+**The new style** should have 319,889 readings. It has 92.5% of them.
 
 | Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |
 |---|---|---|---|---|
-| **All** | 92.4% | 7.6% | 2.6% | 5.0% |
-| Sᵉ | 94.8% | 5.2% | 1.8% | 3.5% |
+| **All** | 92.5% | 7.5% | 2.6% | 5.0% |
+| Sᵉ | 94.8% | 5.2% | 1.8% | 3.4% |
 | Kᵉ | 94.8% | 5.2% | 2.0% | 3.2% |
-| Cᵉ | 91.3% | 8.7% | 2.6% | 6.1% |
-| Mᵉ | 93.1% | 6.9% | 1.0% | 5.9% |
-| Eᵉ | 89.3% | 10.7% | 3.8% | 6.9% |
+| Cᵉ | 91.3% | 8.7% | 2.6% | 6.0% |
+| Mᵉ | 93.2% | 6.8% | 1.0% | 5.8% |
+| Eᵉ | 89.4% | 10.6% | 3.8% | 6.9% |
 
-It lacks 5.4% of the places where an edition has other words, 11.6% of those where it lacks words, and
-19.8% of those where it adds words. The least complete books are the Paṭṭhāna (it lacks 14.0%), the Dhātukathā (11.9%)
-and the Vinaya (10.8%).
+It lacks 5.4% of the places where an edition has other words, 11.4% of those where it lacks words, and
+19.7% of those where it adds words. The least complete books are the Paṭṭhāna (it lacks 14.0%), the Dhātukathā (11.9%)
+and the Vinaya (10.7%).
 
 The first figures given on 27 December, 92.6% for the new style and 96.3% for the full notes, came from a count with three faults. It took
 a place for told if a note told only a part of it, it missed some words added that a note does tell, and it took words cut short
-(`uposatha` for `uposathakammaṃ`) for readings. With that count the files before these lacked 9.9%, and these 7.4%.
+(`uposatha` for `uposathakammaṃ`) for readings. With that count the files of 26 December lacked 9.9%, and the first ones of 27 December 7.4%.
 
-**The full notes** should have 469,875 readings. They have 96.0% of them, because they also show the unreliable ones.
+**The full notes** should have 469,629 readings. They have 96.1% of them, because they also show the unreliable ones.
 
 | Edition | They have | Reliable | Marked unreliable | They lack |
 |---|---|---|---|---|
-| **All** | 96.0% | 94.3% | 1.8% | 4.0% |
-| Sᵉ | 97.2% | 96.2% | 1.1% | 2.8% |
-| Kᵉ | 97.5% | 96.4% | 1.2% | 2.5% |
-| Cᵉ | 95.4% | 93.1% | 2.3% | 4.6% |
-| Mᵉ | 94.6% | 93.8% | 0.8% | 5.4% |
-| Eᵉ | 94.2% | 91.5% | 2.6% | 5.8% |
+| **All** | 96.1% | 94.4% | 1.7% | 3.9% |
+| Sᵉ | 97.3% | 96.2% | 1.1% | 2.7% |
+| Kᵉ | 97.6% | 96.4% | 1.2% | 2.4% |
+| Cᵉ | 95.4% | 93.6% | 1.8% | 4.6% |
+| Mᵉ | 94.7% | 93.9% | 0.8% | 5.3% |
+| Eᵉ | 94.2% | 91.6% | 2.6% | 5.8% |
 
 What these figures do not say:
 
