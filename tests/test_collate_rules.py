@@ -951,3 +951,49 @@ def test_the_false_notes_of_december_are_gone(uid, siglum, lemma, false):
     texts = c.texts(U, c.locate(U, uid), {}, sheets=sheets)
     notes = c.variantes(texts, {}, sheets)
     assert notes and not [v for v in notes if v.base == lemma and v.readings.get(siglum) == false]
+
+
+@pytest.mark.parametrize('uid, siglum, last', [
+    ('Vin I.13', 'Ce', 3594), ('Vin I.13', 'Ee', 4125), ('Vin I.13', 'Se', 4125), ('Vin I.16', 'Ee', 1686),
+    ('Vin IV.21', 'Ee', 85), ('Vin IV.95', 'Ee', 702), ('Vin VII.28', 'Ee', 19), ('AN 3.61', 'Ee', 880),
+    ('SN 33.6-10', 'Ce', 44), ('SN 45.98-102', 'Ee', 34), ('SN 51.32', 'Ee', 58)])
+def test_the_false_notes_of_28_december_are_gone(uid, siglum, last):
+    from foureditions.alignment import collate as c
+    U, sheets, report = c._units(), {}, {}
+    texts = c.texts(U, c.locate(U, uid), {}, sheets=sheets)
+    notes = c.variantes(texts, report, sheets)
+    assert notes and not [v for v in notes if v.position == last and v.readings.get(siglum)]
+    assert not [k for k in report if 'sin su sitio' in k]
+
+
+CUT = frozenset({'dvem', 'vin', 'sam', 'an'})
+
+
+@pytest.mark.parametrize('base, reading, short', [
+    ('dvemāsappaṭicchannānaṃ', 'dvem', True),
+    ('dvemāsappaṭicchannāya dvemāsaparivāsaṃ', 'dvem dvem', True),
+    ('samannāgato vinayadharo paṇḍito tveva', 'sam vin paṇḍitotveva', True),
+    ('samannāgato vinayadharo paṇḍito tveva', 'sam vin bālotveva', False),
+    ('vinayadharo', 'vin vin', False),           # a word more than the base
+    ('vinayadharo paṇḍito', 'vin', False),       # and one less
+    ('vinaṃ', 'vin', False),                     # the niggahīta, not a cut
+    ('ekamāsappaṭicchannānaṃ', 'dvem', False)])  # not that word
+def test_a_word_cut_at_a_nasal_with_its_point_is_no_reading(base, reading, short):
+    from foureditions.alignment import collate as c
+    assert c.cut_at_a_nasal(base, reading, CUT) is short
+
+
+def test_a_word_as_often_whole_as_with_a_point_is_not_cut():
+    from foureditions.alignment import collate as c
+    assert 'dvem' in c._printed_nasal_cuts('so saṅghaṃ dvem. dvem. yācati')
+    assert 'saraṇam' not in c._printed_nasal_cuts('buddhaṃ saraṇam gacchāmi. dhammaṃ saraṇam.')
+
+
+@pytest.mark.parametrize('uid, cut', [('Vin II.64', {'ūn'}), ('Vin VI.79', {'dvem'})])
+def test_no_step_puts_the_cut_words_back(uid, cut):
+    """`_tell_left_out` compares the two texts again, and gave them as readings."""
+    from foureditions.alignment import collate as c
+    U, sheets = c._units(), {}
+    texts = c.texts(U, c.locate(U, uid), {}, sheets=sheets)
+    notes = c.variantes(texts, {}, sheets)
+    assert notes and not [v for v in notes if cut & set((v.readings.get('Ee') or '').split())]

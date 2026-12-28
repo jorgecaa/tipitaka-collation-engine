@@ -455,10 +455,27 @@ def _readings(lecturas: tuple) -> tuple:
     return tuple(out)
 
 
+@lru_cache(maxsize=64)
+def _note_goes_on(filename: str) -> frozenset:
+    """Lines (0-based) after the first `footnote:` of a page that are not one: they go on with the note before, and
+    the source does not mark them. Every place that has them was read (2026-12-28: 82 after the last note, 17 between
+    two), and in none are they text: the sentence of the page goes on in the next one. In Vin IV.6 the note on
+    `tatiyasāratthadīpanī` was given as a reading."""
+    out, seen = set(), False
+    for i, raw in enumerate(_raw(filename)):
+        s = raw.strip()
+        if _PAGE_RE.match(s):
+            seen = False
+        elif s.startswith('footnote:'):
+            seen = True
+        elif seen and s and not _SEPARATOR_REGEX.match(s):
+            out.add(i)
+    return frozenset(out)
+
+
 def _parse(filename: str) -> dict[int, Page]:
     """Split a volume into pages, from each `page number:` line to the next.
-    Notes do NOT close a page: 416 cases have body text after the footnote
-    block (SE-FORMAT.md §3)."""
+    The first note closes the text of the page: what comes after it is notes (`_note_goes_on`)."""
     n = int(filename.split('-')[0])
     out: dict[int, Page] = {}
     num = None
@@ -483,6 +500,7 @@ def _parse(filename: str) -> dict[int, Page]:
             out[num] = Page(n, num, filename, _text,
                             tuple(notes), start, end, tuple(body))
 
+    goes_on = _note_goes_on(filename)
     for i, raw in enumerate(_raw(filename), start=1):
         s = raw.strip()
         m = _PAGE_RE.match(s)
@@ -493,6 +511,8 @@ def _parse(filename: str) -> dict[int, Page]:
             continue
         elif s.startswith('footnote:'):
             notes.append(s[len('footnote:'):].strip())
+        elif i - 1 in goes_on:
+            notes[-1] += ' ' + s
         elif s and not _SEPARATOR_REGEX.match(s):
             body.append(s)
     cerrar(len(_raw(filename)))
@@ -545,8 +565,9 @@ def _body_of(location: str, keep_markup: bool = True) -> str:
     lo, _, hi = spec.partition('-')
     doc = _raw(fichero)
     span = doc[int(lo) - 1:int(hi or lo)]
-    body = [l.strip() for l in span
-              if not l.startswith(('footnote:', 'page number:')) and l.strip()
+    goes_on = _note_goes_on(fichero)
+    body = [l.strip() for i, l in enumerate(span, start=int(lo) - 1)
+              if i not in goes_on and not l.startswith(('footnote:', 'page number:')) and l.strip()
               and not _SEPARATOR_REGEX.match(l.strip())]
     t = ' '.join(body).strip()
     return t if keep_markup else clean(t)

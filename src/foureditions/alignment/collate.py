@@ -1876,7 +1876,8 @@ def texts(units: list, i: int, report: dict = None,
     if PRINTED_ELISION and pn.SIGNS and out.get('pts') and raw.get('pts'):
         _record_elisions(out['pts'], _printed_elisions(raw['pts'], pts_book))
     if PRINTED_TRUNCATION and out.get('pts') and raw.get('pts'):
-        _record_truncations(out['pts'], _printed_truncations(raw['pts'], pts_book))
+        _record_truncations(out['pts'], _printed_truncations(raw['pts'], pts_book),
+                            _printed_nasal_cuts(raw['pts'], pts_book))
     if PTS_EXPLICIT_REPEAT and pts_window and out.get('pts') and not ja_pts:
         borrowed = [pn.normalize(b, 'pts', libro=pts_book)
                     for b in _explicit_repeats(*pts_window, base=out.get(BASE))]
@@ -1998,6 +1999,8 @@ SE_SPAN = 'se·tramo'
 UNIT_ID = 'unidad·id'
 NOT_COLLATED = 'no se coteja'    # the witness is left out of that unit
 WINDOW_EXCEPTIONS = {
+    # the window began inside Ud 3.8, whose monks speak in the same words
+    ('Ud 3.9', 'pts'): (('Ud 31', 131), ('Ud 32', 102)),
     # the Rāgapeyyāla on A I 100, from «Rāgassa» to the «ti» before «Vaggo sattarasamo»
     # (start page: `PTS_START_EXCEPTIONS`)
     ('AN 2.231-246', 'pts'): (('AN I 100', 37), ('AN I 100', 118)),
@@ -2291,7 +2294,8 @@ NOTE_EXCEPTIONS = {
                        for a, b, wa, wb in ((1683, 1751, 'attabhāvapaṭilābhanti', 'abhivaḍḍhanti'),
                                             (2326, 2366, 'sāriputta', 'sevitabbo'),
                                             (2441, 2468, 'yathārūpañca', 'vuttaṃ'))]
-                      + [(1752, 1752, 'attabhāvapaṭilābhaṃpāhaṃ', 'attabhāvapaṭilābhaṃpāhaṃ',
+                      + [(1658, 1658, 'vadāmi', 'vadāmi', 'la edición abrevia'),
+                         (1752, 1752, 'attabhāvapaṭilābhaṃpāhaṃ', 'attabhāvapaṭilābhaṃpāhaṃ',
                           'palabras de las series que solo la edición repite')],
     # The PTS abbreviates the rest of the rule with «(see VII.2.1-3. Instead of māyye kupitā
     # etc. read …)» (Vin IV 238); the instruction's words were taken as Eᵉ's reading of
@@ -2390,6 +2394,7 @@ NOTE_EXCEPTIONS = {
     # the unit. Where the edition abridges the passage it is silent; where it prints the base's own
     # words, the reading goes.
     ('Vin I.13', 'Ee'): [
+        (4125, 4125, 'ca', 'ca', 'la edición abrevia'),
         (2001, 2001, 'paṭhamaṃ', 'paṭhamaṃ', 'la edición abrevia', ''),
         (2027, 2027, 'paṭhamaṃ', 'paṭhamaṃ', 'la edición abrevia', ''),
         (2793, 2793, 'rāgo', 'rāgo', 'palabras de otra frase de la unidad'),
@@ -2403,6 +2408,7 @@ NOTE_EXCEPTIONS = {
         (2928, 2928, 'suññatañca', 'suññatañca', 'la edición abrevia', ''),
         (2994, 2994, 'dutiyañca', 'dutiyañca', 'la edición abrevia', '')],
     ('Vin I.13', 'Se'): [
+        (4125, 4125, 'ca', 'ca', 'palabras de otra frase de la unidad'),
         (3098, 3098, 'arahattassa', 'arahattassa', 'la edición abrevia', ''),
         (3112, 3112, 'tatiyañca', 'tatiyañca', 'la edición abrevia', ''),
         (3144, 3144, 'rāgā', 'rāgā', 'la edición abrevia', ''),
@@ -2410,6 +2416,7 @@ NOTE_EXCEPTIONS = {
         (3153, 3153, 'vinīvaraṇaṃ', 'vinīvaraṇaṃ', 'la edición abrevia', ''),
         (3165, 3165, 'jhānaṃ', 'jhānaṃ', 'la edición abrevia', '')],
     ('Vin I.13', 'Ke'): [
+        (4125, 4125, 'ca', 'ca', 'palabras de otra frase de la unidad'),
         (3098, 3098, 'arahattassa', 'arahattassa', 'la edición abrevia', ''),
         (3112, 3112, 'tatiyañca', 'tatiyañca', 'la edición abrevia', ''),
         (3144, 3144, 'rāgā', 'rāgā', 'la edición abrevia', ''),
@@ -2417,6 +2424,7 @@ NOTE_EXCEPTIONS = {
         (3153, 3153, 'vinīvaraṇaṃ', 'vinīvaraṇaṃ', 'la edición abrevia', ''),
         (3165, 3165, 'jhānaṃ', 'jhānaṃ', 'la edición abrevia', '')],
     ('Vin I.16', 'Ee'): [
+        (1686, 1686, 'dadhivaṇṇaṃ', 'dadhivaṇṇaṃ', 'la edición abrevia'),
         (741, 741, 'ārogyatthāya', 'ārogyatthāya', 'la edición abrevia', ''),
         (1703, 1703, 'pītakaṃ', 'pītakaṃ', 'palabras de otra frase de la unidad'),
         (1718, 1718, 'pītakaṃ', 'pītakaṃ', 'palabras de otra frase de la unidad'),
@@ -2430,6 +2438,8 @@ NOTE_EXCEPTIONS = {
     ('Vin IV.86', 'Se'): [
         (9, 9, 'abyattā', 'abyattā', 'la página trae la frase (vol. 4, p. 232); el texto digital la omite')],
     ('Vin IV.95', 'Ee'): [
+        (702, 702, 'ārocetabbā', 'ārocetabbā', 'palabras de otra frase de la unidad'),
+        (704, 704, 'anāpatti', 'anāpatti', 'palabras de otra frase de la unidad'),
         (739, 739, 'vuṭṭhitāya', 'vuṭṭhitāya', 'palabras de otra frase de la unidad')],
     ('Vin V.54', 'Ee'): [
         (133, 133, 'satta', 'satta', 'la edición abrevia', ''),
@@ -2443,6 +2453,7 @@ NOTE_EXCEPTIONS = {
     ('Vin VI.34', 'Ee'): [
         (126, 126, 'nappaṭippassambhetabbaṃ', 'nappaṭippassambhetabbaṃ', 'la edición abrevia', '')],
     ('Vin VII.28', 'Ee'): [
+        (19, 19, 'sāmaṇerā', 'sāmaṇerā', 'palabras de otra frase de la unidad'),
         (56, 56, 'yācitvā', 'yācitvā', 'la edición abrevia', ''),
         (81, 81, 'itthannāmaṃ', 'itthannāmaṃ', 'la edición abrevia', ''),
         (89, 89, 'sāmaṇerapesakassa', 'sāmaṇerapesakassa', 'la edición abrevia', '')],
@@ -2477,6 +2488,34 @@ NOTE_EXCEPTIONS = {
         (193, 193, 'bahuṃ', 'bahuṃ', 'palabras de otra frase de la unidad'),
         (205, 205, 'samuṭṭhāti', 'samuṭṭhāti', 'la edición abrevia', ''),
         (213, 213, 'dukkaṭaṃ', 'dukkaṭaṃ', 'palabras de otra frase de la unidad')],
+    # 2026-12-28: read in the editions' texts, and false; no rule tells them from the true ones
+    ('Vin I.13', 'Ce'): [
+        (3594, 3594, 'samukkheṭitoti', 'samukkheṭitoti', 'palabras de otra frase de la unidad')],
+    ('Vin IV.21', 'Ee'): [
+        (85, 85, 'paṇāmitā', 'paṇāmitā', 'palabras de otra frase de la unidad'),
+        (234, 234, 'paṇāmetabbo', 'paṇāmetabbo', 'palabras de otra frase de la unidad')],
+    ('SN 33.6-10', 'Ce'): [
+        (44, 44, 'adassanā', 'adassanā', 'título de la edición, no texto'),
+        (46, 46, 'saññāya', 'saññāya', 'título de la edición, no texto')],
+    ('SN 35.153', 'Ee'): [
+        (234, 234, 'vā', 'vā', 'palabras de otra frase de la unidad')],
+    ('SN 45.98-102', 'Ee'): [
+        (34, 34, 'bhikkhu', 'bhikkhu', 'título de la edición, no texto'),
+        (45, 45, 'bhikkhu', 'bhikkhu', 'título de la edición, no texto')],
+    ('SN 46.55', 'Ce'): [
+        (693, 693, 'yathābhūtaṃ', 'yathābhūtaṃ', 'palabras de otra frase de la unidad')],
+    ('SN 51.32', 'Ee'): [
+        (58, 58, 'vikkhitto', 'vikkhitto', 'palabras de otra frase de la unidad')],
+    ('AN 3.61', 'Ee'): [
+        (880, 880, 'pajahatha', 'pajahatha', 'la edición abrevia')],
+    ('AN 11.6', 'Ee'): [
+        (83, 83, 'nigaccheyya', 'nigaccheyya', 'palabras de otra frase de la unidad')],
+    ('Peṭ 17.8', 'Ce'): [
+        (11659, 11659, 'adhippāyo', 'adhippāyo', 'palabras de otra frase de la unidad')],
+    ('Yam I.3', 'Ee'): [
+        (12299, 12299, 'yassa', 'yassa', 'la edición abrevia'),
+        (12300, 12300, 'yattha', 'yattha', 'la edición abrevia'),
+        (12302, 12302, 'āmantā', 'āmantā', 'la edición abrevia')],
 }
 
 #: **Read the Mahāsaṅgīti to where the unit ends** (phase 1 of
@@ -3277,6 +3316,7 @@ def _printed_elisions_py(raw: str, libro=None) -> frozenset:
 #: whole words the PTS prints with the sign (`samayena°`, `sambuddhassa°`).
 PRINTED_TRUNCATION = True
 _TRUNCATIONS: dict = {}
+_NASAL_CUTS: dict = {}          # the words cut at an `m` or an `n`, by the same text (`_printed_nasal_cuts`)
 #: **What PTS sends the reader to read elsewhere** (2026-12-06). PTS sometimes abbreviates
 #: a passage with an instruction printed in its text, in parentheses: «(repeat from Vol. I
 #: p. 163 l. 28 to p. 167 l. 35; for bhikkhave substitute rājakumāra)» (MN 85), «(repeat from
@@ -3987,6 +4027,7 @@ def _mark_referred_line(out: list, edition: str, report: dict) -> list:
     report[f'{edition}: notas en pasajes remitidos'] = len(out)
     return out
 _UNIT_CUT: frozenset = frozenset()     # the unit being collated (set by `variantes`)
+_UNIT_NASAL_CUT: frozenset = frozenset()
 _CUT_WORD = re.compile(r"(’?[^\W\d_](?:[^\W\d_]|’|-(?=[^\W\d_]))*’?)([.°]?)")
 _WORD_FINAL = frozenset('aāiīuūeoṃmnñṅ')
 
@@ -4438,10 +4479,46 @@ def _printed_truncations_py(raw: str, libro=None) -> frozenset:
     return frozenset(out)
 
 
-def _record_truncations(text: str, words: frozenset) -> None:
+def _printed_nasal_cuts(raw: str, libro=None) -> frozenset:
+    """As `_printed_truncations`, for the words cut short at an `m` or an `n`: `dvem.` for `dvemāsappaṭicchannānaṃ`
+    (Vin VI.79). The PTS also writes the niggahīta so, and the point may end a sentence (`saraṇam.`): they cut
+    nothing by themselves, and the base decides (`cut_at_a_nasal`)."""
+    impreso = pn.normalize(raw, 'pts', libro=libro, signs=True)
+    cut, whole = collections.Counter(), collections.Counter()
+    for m in _CUT_WORD.finditer(impreso):
+        ws = _for_collation(pn.for_comparison(m.group(1))).split()
+        if ws and ws[-1][-1] in 'mn' and len(ws[-1]) > 1 and not a_letter(ws[-1]):
+            (cut if m.group(2) == '.' else whole)[ws[-1]] += 1
+    return frozenset(w for w, n in cut.items() if n > whole[w])
+
+
+def cut_at_a_nasal(base: str, reading: str, cut: frozenset) -> bool:
+    """Whether the reading is the base's words, in their order, one at least cut short at a nasal with its point: it
+    lacks three letters or more. The others are the base's, divided as they may be (`sam. vin. paṇḍito tv eva`)."""
+    b, r = (base or '').split(), (reading or '').split()
+    if not any(w in cut for w in r):
+        return False
+    i = short = 0
+    for w in r:
+        if i >= len(b):
+            return False
+        if b[i] != w and (w in cut or w in _UNIT_CUT) and b[i].startswith(w) and len(b[i]) - len(w) > 2:
+            i, short = i + 1, short + 1
+            continue
+        whole = ''
+        while i < len(b) and len(whole) < len(w):
+            whole, i = whole + b[i], i + 1
+        if whole != w:
+            return False
+    return i == len(b) and short > 0
+
+
+def _record_truncations(text: str, words: frozenset, nasal: frozenset = frozenset()) -> None:
     if len(_TRUNCATIONS) > 256:
         _TRUNCATIONS.clear()
+        _NASAL_CUTS.clear()
     _TRUNCATIONS[text] = words
+    _NASAL_CUTS[text] = nasal
 
 
 def truncated(base: str, reading: str, cut: frozenset):
@@ -6625,6 +6702,10 @@ def _tell_left_out(vs: list, t: str, words: list, base_words: list, base_marks_,
         if not order and any((quiet.get(p) or {}).get(t) in ('abbr.', BEYOND) for p in range(a + 1, max(b, a + 1) + 1)):
             counts['diferencia: la edición abrevia'] = counts.get('diferencia: la edición abrevia', 0) + 1
             continue
+        if _UNIT_NASAL_CUT and t == SIGLUM['pts'] and b > a \
+                and cut_at_a_nasal(' '.join(base_words[a:b]), ' '.join(words[c:d]), _UNIT_NASAL_CUT):
+            counts['diferencia: la edición abrevia'] = counts.get('diferencia: la edición abrevia', 0) + 1
+            continue                        # as the rows' loop: cut short at a nasal, with its point
         if a == b:                          # words added hang from the word before
             a, c = a - 1, c - 1
         lemma, reading = ' '.join(base_words[a:b]), Text(words[c:d])
@@ -7021,9 +7102,10 @@ def variantes(txt: dict, report: dict = None,
     if peyyala:
         report['peyyāla'] = peyyala
     base_txt = _for_collation(txt[BASE])
-    global _UNIT_CUT
+    global _UNIT_CUT, _UNIT_NASAL_CUT
     _UNIT_CUT = _TRUNCATIONS.get(txt.get('pts'), frozenset()) if PRINTED_TRUNCATION \
         else frozenset()
+    _UNIT_NASAL_CUT = _NASAL_CUTS.get(txt.get('pts'), frozenset()) if PRINTED_TRUNCATION else frozenset()
     prepared = {}
     for e in order:
         if e == BASE:
@@ -10858,6 +10940,10 @@ def _collate(base_txt: str, prepared: dict, report: dict, tras: dict,
             if only_abbreviation(base, v) or is_abbreviation(v):
                 report['abreviatura'] = report.get('abreviatura', 0) + 1
                 continue                      # formula abbreviated by initials
+            if _UNIT_NASAL_CUT and t == SIGLUM['pts'] and cut_at_a_nasal(base, v, _UNIT_NASAL_CUT):
+                report['abreviatura por truncamiento'] = report.get('abreviatura por truncamiento', 0) + 1
+                leen.append(t)
+                continue                      # cut short at a nasal, with its point
             if _UNIT_CUT and t == SIGLUM['pts'] and (tr := truncated(base, v, _UNIT_CUT)) is not None:
                 k_ = 'abreviatura por truncamiento' if tr \
                     else 'truncamiento que no abrevia la base'

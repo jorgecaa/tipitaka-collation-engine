@@ -64,7 +64,7 @@ for comparison.
 | Edition | Extra rules |
 |---|---|
 | Bᵉ | a split `…pe. …` is read as `…pe…` |
-| Sᵉ | embedded PTS references and note calls are removed |
+| Sᵉ | embedded PTS references and note calls are removed; the text of a page ends at its first note: unmarked lines after it go on with the note (99 places read, `se._note_goes_on`, 2026-12-28) |
 | Kᵉ | `nṭ` becomes `nt`; then the Sᵉ rules |
 | Eᵉ | English headings and recognisable Roman numerals are removed; `-pe-` becomes `…pe…`; `â î û ê ô` become `ā ī ū e o`; `º` becomes `°`; note digits are removed |
 | Cᵉ | formatting marks, `{…}` note calls, Kathāvatthu labels and two Roman verse numbers are removed |
@@ -266,6 +266,11 @@ number of its word.
 | `expansion.PAGES` | 4 | pages read after a match |
 | `expansion.LIMIT` | 900 | longest passage opened, in words |
 | `expansion.DEPTH` | 2 | times an opened passage is opened again |
+
+- **A word of the PTS cut short with its point is no reading** (`PRINTED_TRUNCATION`): `dukkhas.` for
+  `dukkhasamudayo`. One that ends in `m` or `n` (`dvem.` for `dvemāsappaṭicchannānaṃ`, Vin VI.79) may also be
+  a niggahīta at the end of a sentence: it counts as cut only where the reading is the base's words, in
+  order, and lacks three letters or more (`cut_at_a_nasal`, 2026-12-28).
 
 ## 7. Mᵉ is collated apart
 

@@ -109,25 +109,26 @@ def test_texto_corrido_concatena_paginas():
     assert t.count('\n') == 4
 
 
-def test_trampa_las_notas_no_cierran_la_pagina():
-    """416 pages have body text AFTER footnotes (SE-FORMAT.md §3). Splitting
-    at the first note loses this text."""
-    p = se.page(1, 79)                       # actual case: 01-Mahavibhanga-1, p. 79
-    crudas = se._raw('01-Mahavibhanga-1.txt')[p.first_line - 1:p.last_line]
-    after_note = [l.strip() for l in crudas[
-        max(i for i, l in enumerate(crudas) if l.startswith('footnote:')) + 1:] if l.strip()]
-    assert after_note, 'esta página ya no tiene cuerpo tras el aparato; busca otra'
-    assert after_note[0] in p.crudo           # module retains it
+def test_trampa_una_nota_sigue_en_lineas_sin_marca():
+    """The lines after a note are the note, not text (all the places read, 2026-12-28): on p. 79 the note tells
+    what other books have, and the sentence of the page goes on in the next."""
+    p, following = se.page(1, 79), se.page(1, 80)
+    assert p.crudo.endswith('athakho vassakāro brāhmaṇo magadhamahāmatto')
+    assert following.crudo.startswith('anattamano ahosi')
+    crudas = [l.strip() for l in se._raw('01-Mahavibhanga-1.txt')[p.first_line - 1:p.last_line]]
+    assert crudas.count('dārugahegaṇako āyasmantaṁ dhaniyaṁ kumbhakāraputtaṁ etadavoca harāpetha') == 1
 
 
 def test_la_pagina_no_pierde_ninguna_linea_de_cuerpo():
-    """Page text must contain all body lines, before or after the apparatus."""
+    """Page text must contain all the lines before its notes, and none after."""
     for v in se.volumes()[:3]:
         for p in list(se._pages(v.filename).values())[:200]:
-            crudas = [l.strip() for l in se._raw(v.filename)[p.first_line - 1:p.last_line]]
-            body = [l for l in crudas
-                      if l and not l.startswith(('footnote:', 'page number:'))
-                      and not re.fullmatch(r'-{3,}', l)]
+            body = []
+            for l in (l.strip() for l in se._raw(v.filename)[p.first_line - 1:p.last_line]):
+                if l.startswith('footnote:'):
+                    break
+                if l and not l.startswith('page number:') and not re.fullmatch(r'-{3,}', l):
+                    body.append(l)
             assert p.crudo == ' '.join(body).strip()
 
 
@@ -345,6 +346,25 @@ def test_el_concilio_sexto_no_esta_en_el_canon():
                 for _, sigla in n.readings:
                     vistas += sum(1 for s in sigla if s == 'cha')
     assert vistas == 0
+
+
+# ------------------------------------------------- notes over several lines
+def test_the_lines_after_a_note_go_on_with_it(monkeypatch):
+    lines = ('page number: 1', 'eko', 'footnote: 1 dve', 'tayo', 'footnote: 2 cattāro', 'pañca', '',
+             'page number: 2', 'cha')
+    monkeypatch.setattr(se, '_raw', lambda filename: lines)
+    se._note_goes_on.cache_clear()
+    try:
+        assert se._note_goes_on('01-x.txt') == {3, 5}
+    finally:
+        se._note_goes_on.cache_clear()
+
+
+def test_the_page_of_the_first_sermon_has_no_note_in_its_text():
+    from foureditions.alignment import collate as c
+    U = c._units()
+    text = c.texts(U, c.locate(U, 'Vin IV.6'), {})['se']
+    assert text and 'tatiyasāratthadīpanī' not in text
 
 
 # ------------------------------------------------- corpus encapsulation
