@@ -210,6 +210,146 @@
    "posicion": 2008,
    "lema": "yassatthi",
    "lectura": "tassatthi"
+  },
+  {
+   "unidad": "AN 4.129",
+   "testigo": "Ee",
+   "posicion": 56,
+   "lema": "bhāsitenapi sā attamanā hoti atittāva",
+   "lectura": "tuṇhī bhavati sace"
+  },
+  {
+   "unidad": "AN 4.129",
+   "testigo": "Ee",
+   "posicion": 61,
+   "lema": "bhikkhuniparisā hoti atha ānando",
+   "lectura": "upāsakaparisā"
+  },
+  {
+   "unidad": "AN 4.129",
+   "testigo": "Ee",
+   "posicion": 66,
+   "lema": "upāsakaparisā",
+   "lectura": "upāsikāparisā"
+  },
+  {
+   "unidad": "AN 4.129",
+   "testigo": "Ee",
+   "posicion": 104,
+   "lema": "ānando dhammaṃ",
+   "lectura": "rājā cakkavattī"
+  },
+  {
+   "unidad": "AN 4.251",
+   "testigo": "Ee",
+   "posicion": 13,
+   "lema": "aviññāte",
+   "lectura": "viññāte"
+  },
+  {
+   "unidad": "SN 48.4",
+   "testigo": "Ee",
+   "posicion": 18,
+   "lema": "indriyānaṃ",
+   "lectura": "indriyānam samudayañca atthagamañca"
+  },
+  {
+   "unidad": "SN 22.134",
+   "testigo": "Ee",
+   "posicion": 95,
+   "lema": "ettāvatā",
+   "lectura": "kittāvatā"
+  },
+  {
+   "unidad": "AN 4.17",
+   "testigo": "Ee",
+   "posicion": 4,
+   "lema": "agatigamanāni",
+   "lectura": "agatigamanāni katamāni cattāri chandāgatiṃ gacchati dosāgatiṃ gacchati mohāgatiṃ gacchati bhayāgatiṃ gacchati imāni kho bhikkhave cattāri agatigamanānīti chandā dosā bhayā mohā yo dhammam ativattati nihīyati tassa yaso kāḷapakkheva candimāti cattārimāni bhikkhave nāgatigamanāni"
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1283,
+   "lema": "sotaṃ",
+   "lectura": ""
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1284,
+   "lema": "cakkhu",
+   "lectura": ""
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1285,
+   "lema": "indriyaṃ",
+   "lectura": "sotindriyaṃ"
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1293,
+   "lema": "indriyaṃ",
+   "lectura": "ghānindriyaṃ"
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1301,
+   "lema": "indriyaṃ",
+   "lectura": "jivhindriyaṃ"
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1309,
+   "lema": "indriyaṃ",
+   "lectura": "kāyindriyaṃ"
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1317,
+   "lema": "indriyaṃ",
+   "lectura": "manindriyaṃ"
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1323,
+   "lema": "somanassaṃ",
+   "lectura": ""
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1324,
+   "lema": "cakkhu",
+   "lectura": ""
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1343,
+   "lema": "sati",
+   "lectura": ""
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1344,
+   "lema": "cakkhu",
+   "lectura": ""
+  },
+  {
+   "unidad": "Yam II.5",
+   "testigo": "Se",
+   "posicion": 1345,
+   "lema": "indriyaṃ",
+   "lectura": "paññindriyaṃ"
   }
  ]
 }
