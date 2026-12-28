@@ -125,9 +125,20 @@ def test_a_word_missing_beside_a_spelling_is_counted():
     ('nogantho dhammo hetupaccayā noganthaṃ', 'no gantho hetu no ganthaṃ', True, True),
     ('nahetu', 'na hetu', True, False),
     ('āpatti', 'āp', False, True), ('bhuñjitabbaṃ', 'bh', False, True), ('etadavoca', 'etad', False, False),
+    ('sukkavissaṭṭhiṃ pakkhappaṭicchannaṃ sohaṃ', 'sukk pakkhapaṭicchannaṃ so haṃ', False, True),
     ('tassāyaṃ', 'tass', False, False), ('uposathakammaṃ', 'uposatha', False, False)])
 def test_words_cut_short_with_no_mark(base, said, any_ending, is_cut):
     assert M.cut_short(base.split(), said.split(), any_ending) is is_cut
+
+
+@needs_dpd
+def test_a_difference_the_notes_tell_with_another_cut_is_told():
+    base = 'eka dve tayo samuṭṭhāti kāyato ca samuṭṭhāti na vācato pañca cha satta aṭṭha'.split()
+    said = 'eka dve tayo samuṭṭhāti paṭhamapārājike pañca cha satta aṭṭha'.split()
+    site = [{'i1': 4, 'i2': 9}]
+    notes = [(3, 6, ''), (7, 9, 'paṭhamapārājike')]
+    assert M.told_another_way(notes, base, said, site) == {0}
+    assert M.told_another_way(notes[1:], base, said, site) == set()       # half of it is not told
 
 
 @needs_dpd

@@ -133,6 +133,16 @@ def test_words_badly_shared_out_between_two_notes_do_not_stand():
     assert not _together(printed, AT, AT + 1, '', [(AT + 1, AT + 2, 'saddaṃ')])
 
 
+def test_a_little_more_than_the_least_cost_is_let_pass_where_no_word_is_misplaced():
+    """Vin VIII.15, Sᵉ and Kᵉ: `paṭhamapārājike` for `kāyato ca cittato ca samuṭṭhāti na vācato`."""
+    base = 'ekena samuṭṭhānena samuṭṭhāti kāyato ca cittato ca samuṭṭhāti na vācato anādariyaṃ'.split()
+    assert pt.shared_out(base, 2, 7, '', [(8, 10, 'paṭhamapārājike')], pt.OVER)
+    assert not pt.shared_out(base, 2, 7, '', [(8, 10, 'paṭhamapārājike')])               # only in the Vinaya
+    assert pt.shared_out(base, 8, 10, 'paṭhamapārājike', [(2, 7, '')], pt.OVER)
+    base = 'na dhutatthāya na pāsādikatāya na apacayāya vīriyārambhāya'.split()      # `dhūtattāya` is the second word
+    assert not pt.shared_out(base, 6, 7, 'dhūtattāya', [(0, 1, ''), (1, 2, ''), (2, 6, '')], pt.OVER)
+
+
 def test_a_reading_does_not_stand_where_the_edition_has_the_words_of_the_base_as_well():
     printed = _with(AT, AT + 1, 'saddaṃ')
     assert _together(printed, AT, AT + 1, 'saddaṃ')

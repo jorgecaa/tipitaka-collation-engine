@@ -36,6 +36,9 @@ this order except that `elisión` and `unión` come before `in full`, and `apart
 filtro` before `rótulo o colofón`, `borde de ventana` and `nota vecina` (2026-12-11): a note composed on the site and set aside is a loss
 whatever stands near it.
 
+  dicha por sus notas…    with the edition's notes put into the base its text comes out: they tell the difference, cut
+                          at other words (`told_another_way`, 2026-12-27; not in the Paṭṭhāna)
+
 **In the Paṭṭhāna, what is left is counted another way** (`left_untold`, 2026-12-27). Its sentences are so alike that a
 blocks' diff pairs the wrong ones; so the base with the notes of an edition put in is compared with its text, and the
 fewest words that still differ are what is missing. It errs both ways, so its figure is no bound: some of what it lists
@@ -92,6 +95,7 @@ import collections
 import csv
 import difflib
 import functools
+import itertools
 import glob
 import json
 import os
@@ -109,6 +113,7 @@ OUT_JSON = os.path.join(ROOT, 'research', 'precision', 'uncovered_sites.json')
 NOISE = ('idéntica (lista)', 'sandhi (canónica del cotejo)', 'rótulo o colofón', 'in full', 'abreviación del testigo',
          'borde de ventana', 'elisión', 'unión', 'nota vecina')
 LOSS = ('apartada por el filtro', 'sin nota compuesta')
+TOLD_ELSEWHERE = 'dicha por sus notas, con otro corte'
 NEW_STYLE = 'tipitaka-new_style'
 HEADING = re.compile(
     r'(niṭṭhit|suttaṃ$|suttanta[ṃ]?$|vaggo$|vaggassa|vaggaṃ$|uddān|pāḷi$|pāli$|^namo$|^tassa$'
@@ -650,8 +655,39 @@ def more_than(notes: list, base: list, said: list, site: tuple, titles: list, pa
     return False
 
 
-#: how a word cut short in the middle ends: not as those before a vowel do (`etad`, `tass'`, `yam`)
-_CUT_END = re.compile(r'(?:^|(.)(?!\1))[^aāiīuūeoṃṅñnmdry]$')
+#: how a word cut short in the middle ends: not as those before a vowel do (`etad`, `tass'`, `yam`); but `sukk`,
+#: `thull`, `samm`, `paṭiññ` are cut
+_CUT_END = re.compile(r'(?:^|(.)(?!\1))[^aāiīuūeoṃṅñnmdry]$|(?:kk|ll|mm|ññ|ṃñ|ṃm)$')
+
+
+_TWICE = re.compile(r'([^aāiīuūeo])\1')
+#: words on each side of a site where nothing may be left, for it to be told by notes cut another way
+BESIDE_TOLD = 3
+
+
+def told_another_way(notes: list, base: list, words: list, rows: list) -> set:
+    """Which of `rows` (their places in the list) the notes tell already, paired with other words: the notes are put into
+    the whole base, and where what comes out is the edition's text, `BESIDE_TOLD` words around too, nothing is missing.
+    `notes`: `(first, end, reading)` of those shown."""
+    from rapidfuzz.distance import Indel
+    from foureditions.apparatus import xml_notes_new_style as ns
+    made, whence, at = [], [], 0
+    for a, b, reading in sorted(notes, key=lambda x: x[:2]):
+        if a < at:
+            continue
+        said = reading.lower().split()
+        made += base[at:a] + said
+        whence += [*range(at, a), *[a] * len(said)]
+        at = b
+    made += base[at:]
+    whence += [*range(at, len(base)), len(base)]
+    left = []                                       # stretches of the base where something is
+    for tag, i1, i2, *_ in Indel.opcodes([ns._nasal(w) for w in made], [ns._nasal(w) for w in words]):
+        if tag != 'equal':
+            left.append((whence[i1], whence[i2 - 1] + 1 if i2 > i1 else whence[i1]))
+    starts, ends = [x[0] for x in left], list(itertools.accumulate((x[1] for x in left), max))
+    return {k for k, r in enumerate(rows) if bisect.bisect_left(ends, r['i1'] - BESIDE_TOLD)
+            >= bisect.bisect_right(starts, r['i2'] + BESIDE_TOLD)}
 
 
 def cut_short(base: list, said: list, any_ending: bool = False) -> bool:
@@ -661,15 +697,17 @@ def cut_short(base: list, said: list, any_ending: bool = False) -> bool:
     `any_ending`: in the Paṭṭhāna Cᵉ cuts them anywhere; elsewhere what is cut ends in a consonant no word ends in
     (`_CUT_END`)."""
     from foureditions.apparatus import xml_notes_new_style as ns
-    whole, said, k, cut, q = [ns._nasal(w) for w in base], [ns._nasal(w) for w in said], 0, False, 0
+    one = (lambda w: ns._nasal(w)) if any_ending else (lambda w: _TWICE.sub(r'\1', ns._nasal(w)))   # `pakkhap(p)aṭicchannaṃ`
+    whole, said, written, k, cut, q = [one(w) for w in base], [one(w) for w in said], said, 0, False, 0
     while q < len(said):
         for take in (3, 2, 1):
             x = ''.join(said[q:q + take])
             stem = x[:-1] if any_ending and x.endswith('ṃ') else x
+            ends = ns._nasal(''.join(written[q:q + take]))          # `tass` is no `tas`
             if q + take > len(said) or not stem:
                 continue
             at = next((at for at in range(k, len(whole)) if whole[at] == x or len(whole[at]) - len(stem) > 2
-                       and whole[at].startswith(stem) and (len(stem) > 2 if any_ending else _CUT_END.search(stem))), None)
+                       and whole[at].startswith(stem) and (len(stem) > 2 if any_ending else _CUT_END.search(ends))), None)
             if at is not None:
                 cut, k, q = cut or whole[at] != x, at + 1, q + take
                 break
@@ -907,7 +945,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
                 cls = 'elisión'
             elif lem and rd and collated.only_juncture(lem, rd):
                 cls = 'unión'
-            elif (j2 - j1) - (i2 - i1) >= 2 and any(abs(i1 - m) <= 3 or abs(i2 - m) <= 3 for m in bmarks):
+            elif (j2 - j1) - (i2 - i1) >= 2 and any(abs(i1 - m) <= 3 or abs(i2 - m) <= 3 for m in bmarks) \
+                    or parts and i1 == i2 and i1 in bmarks:      # `aparehipi` where the base has `…pe…`
                 cls = 'in full'
             elif (i2 - i1) - (j2 - j1) >= 1 and any(j1 - 1 <= m <= j2 + 1 for m in wmarks):
                 cls = 'abreviación del testigo'
@@ -928,6 +967,13 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             ctx = ' '.join(base[max(0, i1 - 4):i1]) + ' [' + lem + '] ' + ' '.join(base[i2:i2 + 4])
             rows.append({'unit': uid, 'words': n, 'witness': w, 'i1': i1, 'i2': i2,
                          'base': lem, 'reading': rd, 'class': cls, 'context': ctx})
+        if parts and not patthana:
+            lost = [r for r in rows if r['witness'] == w and r['class'] in LOSS]
+            said = [(x[0], x[1], x[3]) for x in published.get(w, ()) if not x[5] and (
+                x[4] or outside(x[2], x[3], patthana))] if lost else []
+            for k in told_another_way(said, base, ww, lost) if said else ():
+                lost[k]['class'] = TOLD_ELSEWHERE
+                counts[w]['S'] -= 1
         if parts and patthana and (uid, w) in _CELLS:
             said = [(a, b, _text((acta['notas'][e['k']].get('testigos') or {}).get(w))) for e, a, b in entries
                     if w in e['lecturas']]

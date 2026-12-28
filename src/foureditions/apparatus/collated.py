@@ -1185,7 +1185,8 @@ def _not_a_reading(note: dict, s: str) -> bool:
 
 def _let_in_by_the_text(uid: str, record: dict, excluded: dict, counts: dict, words: dict, marks: dict) -> tuple:
     """Take out of `excluded` the claims that stand. `({claim: why it was set aside}, the texts)`."""
-    printed = printed_text.Printed(record['lema_base'], words, None, marks)
+    printed = printed_text.Printed(record['lema_base'], words, None, marks,
+                                   printed_text.OVER if uid.startswith(printed_text.OVER_IN) else 0.0)
     asked = set()
     for note in record['notas']:
         for s in note['testigos']:

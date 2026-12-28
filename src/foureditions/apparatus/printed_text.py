@@ -38,6 +38,10 @@ AROUND = 30
 BEYOND = 40
 #: words of the base between two notes whose words may have been shared out badly
 NEAR = 2
+#: how much more than the least cost the notes may change, for their words to be well shared out, and where. Only in the
+#: Vinaya: of 51 readings it let in elsewhere, in 1,300 units, some were badly paired (Ja 546, `negamā`)
+OVER = 0.125
+OVER_IN = ('Vin ',)
 #: letters that must agree between the two sides, where one of them stops at an abbreviation or an edge (`stands_open`)
 BOTH = 30
 #: letters compared on each side, at most, to ask that
@@ -291,10 +295,13 @@ def _in_whole_words(words: list, reading: str) -> bool:
     return False
 
 
-def shared_out(base: list, start: int, end: int, reading: str, others: list) -> bool:
+def shared_out(base: list, start: int, end: int, reading: str, others: list, over: float = 0.0) -> bool:
     """Whether the edition's words are shared out among this note and those near it (`NEAR` words of the base
     between two, at most) at the least cost: the letters each note changes, added up, are not more than those of
-    the best pairing of the same words one by one."""
+    the best pairing of the same words one by one.
+
+    With `over`, that much more of it is let pass where no word is in another note's place (`_misplaced`): `na vācato`,
+    `paṭhamapārājike` beside an omission costs more than its words one by one, and is what the edition has."""
     from rapidfuzz.distance import Levenshtein
     chain = sorted([(start, end, reading)] + [o for o in others if o[1] <= start or o[0] >= end])
     i = j = chain.index((start, end, reading))
@@ -320,13 +327,30 @@ def shared_out(base: list, start: int, end: int, reading: str, others: list) -> 
         for k, w in enumerate(needs):
             new.append(min(row[k + 1] + len(x), new[k] + len(w), row[k] + Levenshtein.distance(x, w)))
         row = new
-    return cost <= row[-1]
+    return cost <= row[-1] or cost <= row[-1] * (1 + over) and not _misplaced(
+        [(base[a:b], said.split()) for a, b, said in chain[i:j + 1]])
+
+
+def _misplaced(notes: list) -> bool:
+    """Whether a word of a reading is like one of another note's lemma, more than any of its own, or is in the reading of
+    another note too: `dhutatthāya` omitted, and `dhūtattāya` for `vīriyārambhāya` a few words on."""
+    from rapidfuzz import fuzz
+    lemmas, said = ([[_plain(w) for w in x[k]] for x in notes] for k in (0, 1))
+    for k, words in enumerate(said):
+        for w in words:
+            own = max([fuzz.ratio(w, v) for v in lemmas[k]], default=0)
+            if any(m != k and (own < 100 and w in said[m] or any(fuzz.ratio(w, v) >= max(LIKE, own + 0.01) for v in lemmas[m]))
+                   for m in range(len(notes))):
+                return True
+    return False
 
 
 class Printed:
     """The text of a unit's witnesses against its base, to ask whether a reading stands."""
 
-    def __init__(self, base: list, words: dict, short: dict | None = None, marks: dict | None = None):
+    def __init__(self, base: list, words: dict, short: dict | None = None, marks: dict | None = None,
+                 over: float = 0.0):
+        self.over = over                # what `shared_out` lets pass
         self.base, self.words, self.short, self.marks = base, words, short or {}, marks or {}
         self._folded = {}
         self._alike, self._runs = None, {}
@@ -335,7 +359,7 @@ class Printed:
 
     def anew(self) -> Printed:
         """The same texts with no letters kept, to be compared by others (`plainly`)."""
-        other = Printed(self.base, self.words, self.short, self.marks)
+        other = Printed(self.base, self.words, self.short, self.marks, self.over)
         other._alike, other._runs = self._alike, self._runs
         return other
 
@@ -398,7 +422,7 @@ class Printed:
             got = self._part(siglum, start, end, others)
             return got is not None and got[0].stands_together(siglum, start - got[1], end - got[1], reading, got[2])
         if not self.stands(siglum, start, end, reading, others) \
-                or not shared_out(self.base, start, end, reading, others):
+                or not shared_out(self.base, start, end, reading, others, self.over):
             return False
         lo, hi, before, after = self._sides(start, end, others)
         first, last = self._place(siglum, lo, hi)

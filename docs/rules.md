@@ -478,6 +478,8 @@ notes, beside 9,970 of Eᵉ.
   stood; of 20,039 false omissions, 41. Of 45 read one by one, 44 were right; the other was a remark in English of the
   PTS's editor, and readings with a letter that is not Pāli are now out. In eight files put together from start to
   end, with both proofs, 4,141 claims more are reliable and 1 less; of 40 of them read one by one, none was false.
+  Since 27 December, in the Vinaya only, the notes may cost up to an eighth more than the least (`OVER`) if no word of a reading is like one
+  of another note's lemma (`_misplaced`): in Vin VIII, `paṭhamapārājike` for `na vācato` beside an omission.
 - **Passages «in full»** (`PRINTED_IN_FULL`). The edition must have, letter by letter, the 15 letters before the
   passage, its first words and, as many words on as the note says, the 15 letters that the base has after its mark.
   7,061 of the 8,110 set aside stand. Of 32,434 false ones moved one or three words, 74 stood; of 7,016 with the words of
