@@ -147,6 +147,34 @@ def test_what_the_notes_of_a_site_leave_untold():
     assert M.unsaid([(*full[:5], False)], base, said, site, plain, [site]) == [(3, 3, 4, 6)]
 
 
+@needs_dpd
+def test_what_stays_missing_however_the_texts_are_paired(monkeypatch):
+    base = 'paṭicca eko dhammo paṭicca eko dhammo hoti'.split()
+    words = 'paṭicca eko dhammo paṭicca eko dhammā hoti'.split()
+    monkeypatch.setitem(M._CELLS, ('X', 'Ce'), [(0, 7, 0, 7)])
+    left = lambda notes, words, marks=frozenset(): [x[:4] for x in M.left_untold('X', 'Ce', notes, base, words, marks, [False] * 7)]
+    assert left([], words) == [(5, 6, 'dhammo', 'dhammā')]
+    assert left([(5, 6, 'dhammā')], words) == []
+    monkeypatch.setitem(M._CELLS, ('X', 'Ce'), [(0, 7, 0, 3)])
+    assert left([], 'paṭicca eko hoti'.split(), {2}) == []                        # abridged: nothing is missing
+    assert [x[3] for x in left([], 'paṭicca dve hoti'.split(), {2})] == ['dve']   # beside a mark, a reading is one all the same
+
+
+@needs_dpd
+def test_a_mark_joined_to_a_word_stands_after_it():
+    assert M.marks_map('pahīne kilese…pe… vikkhambhite') == (['pahīne', 'kilese', 'vikkhambhite'], {2})
+    assert M.marks_map('pahīne …pe… kilese') == (['pahīne', 'kilese'], {1})
+
+
+@needs_dpd
+def test_the_fewest_differences():
+    f = lambda a, b, marks=(), witness='': M.fewest_left(a.split(), b.split(), set(marks), [False] * len(a.split()), witness)
+    assert f('hetusahajātanissayaatthiavigatanti ekaṃ', 'hetu sahajāta nissaya atthi avigatanti ekaṃ') == []
+    assert f('eko khandho dve khandhe paṭicca dve khandhā khandhe paṭicca', 'eko dve dve khandhe paṭicca', (1, 2, 3)) == []
+    assert f('khandhā ca', 'khandhe ca') == [(0, 1, 0, 1)]
+    assert f('viriyaṃ ca', 'vīriyaṃ ca') == [(0, 1, 0, 1)]                         # the folding makes them alike; the style owes it
+
+
 @pytest.mark.skipif(not os.path.exists(project_path('data', 'derived', 'foureditions.json')),
                     reason='needs the derived units table')
 def test_ce_is_measured_in_its_window():

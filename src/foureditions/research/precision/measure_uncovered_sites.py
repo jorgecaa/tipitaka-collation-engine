@@ -36,6 +36,12 @@ this order except that `elisión` and `unión` come before `in full`, and `apart
 filtro` before `rótulo o colofón`, `borde de ventana` and `nota vecina` (2026-12-11): a note composed on the site and set aside is a loss
 whatever stands near it.
 
+**In the Paṭṭhāna, what is left is counted another way** (`left_untold`, 2026-12-27). Its sentences are so alike that a
+blocks' diff pairs the wrong ones; so the base with the notes of an edition put in is compared with its text, and the
+fewest words that still differ are what is missing. It errs both ways, so its figure is no bound: some of what it lists
+is an abbreviation or a spelling, and of 1,004 readings taken away where it sees a difference it charged 795; it took
+119 for an abbreviation of the edition and 69 for the same words.
+
 **Titles are no sites, covered or not** (Jorge, 2026-12-23). Since 2026-12-22 the XML does not
 publish titles, labels and closings as variants (`collated.HEADINGS_NOT_VARIANTS`), and each one
 set aside by that rule counted as a loss: Mᵉ, which writes the titles as bare stems, fell from
@@ -81,6 +87,7 @@ those counted, and the shares published for the new style were too low (78.0 % i
 """
 from __future__ import annotations
 
+import bisect
 import collections
 import csv
 import difflib
@@ -117,8 +124,8 @@ def marks_map(text) -> tuple:
     from foureditions.alignment import collate as co
     words, marks = [], set()
     for tok in str(text).split():
-        if '…' in tok:
-            marks.add(len(words))
+        if '…' in tok:                   # after the word it is joined to (`kilese…pe…`): until 2026-12-27, before it
+            marks.add(len(words) + len(co._for_collation(tok[:tok.index('…')]).split()))
         words.extend(co._for_collation(tok).split())
     return words, marks
 
@@ -172,12 +179,280 @@ def own_ee(uid: str, base: list) -> tuple:
     words, marks, out = [], set(), []
     for a, b, said in cells:
         ww, mm = marks_map(' '.join(said))
+        if own_path.whole(uid):
+            ww, mm = _divided(base[a:b], *_joined(base[a:b], ww, mm))
         k = len(words)
         for i1, i2, j1, j2 in blocks(base[a:b], ww, edges=(a == 0, b == len(base))):
             if not any(j1 <= m <= j2 for m in mm):
                 out.append((a + i1, a + i2, k + j1, k + j2))
         marks |= {k + m for m in mm}
         words += ww
+    return words, marks, out
+
+
+def _tail_of_cut(base: list, words: list, marks: set, site: tuple) -> bool:
+    """Whether what an edition has at a site is the end of the base's words there, after its mark: `…ṭṭhānaṃ` for
+    `āhārasamuṭṭhānaṃ`, `bhāvanāya…hetukaṃ` for `bhāvanāya pahātabbahetukaṃ`."""
+    from foureditions.alignment import patthana_milestones as pm
+    a, b, c, d = site
+    if not (a < b and c < d and c in marks):
+        return False
+    whole, said = pm.fold(''.join(base[a:b])), pm.fold(''.join(words[c:d]))
+    return 2 < len(said) < len(whole) and whole.endswith(said)
+
+
+def _joined(base: list, words: list, marks: set) -> tuple:
+    """`(words, marks)` of an edition with those it writes apart (`na hetuyā`) as one word where `base` has them so
+    (`nahetuyā`). Never across a mark."""
+    from foureditions.alignment import patthana_milestones as pm
+    known, out, at, i, inside = {pm.fold(w) for w in base}, [], {}, 0, frozenset(marks)
+    while i < len(words):
+        n = next((n for n in (4, 3, 2) if i + n <= len(words) and inside.isdisjoint(range(i + 1, i + n))
+                  and pm.fold(''.join(words[i:i + n])) in known), 1)
+        at.update((k, len(out)) for k in range(i, i + n))
+        out.append(''.join(words[i:i + n]))
+        i += n
+    at[len(words)] = len(out)
+    return out, {at[m] for m in marks}
+
+
+def _divided(base: list, words: list, marks: set) -> tuple:
+    """The other way: a word an edition writes as one (`sahetukocevanacahetu`) cut, in its own letters, where the base
+    divides it (`sahetuko ceva na ca hetu`)."""
+    from foureditions.alignment import patthana_milestones as pm
+    single, runs = [pm.fold(w) for w in base], {}
+    for n in range(2, 8):
+        for i in range(len(base) - n + 1):
+            runs.setdefault(''.join(single[i:i + n]), single[i:i + n])
+    known, out, at = set(single), [], {}
+    for k, w in enumerate(words):
+        at[k], f = len(out), pm.fold(w)
+        pieces, rest = [], w
+        for x in runs[f][:-1] if len(f) > 5 and f not in known and f in runs else ():
+            cut = next((c for c in range(1, len(rest)) if pm.fold(rest[:c]) == x and pm.fold(rest[:c + 1]) != x), None)
+            if cut is None:
+                pieces, rest = [], w
+                break
+            pieces.append(rest[:cut])
+            rest = rest[cut:]
+        out += [*pieces, rest]
+    at[len(words)] = len(out)
+    return out, {at[m] for m in marks}
+
+
+#: (unit, edition) → the cells `own_sections` compared: `(first word of the base, end, first of the edition, end)`
+_CELLS = {}
+
+
+#: beyond these many words apart, or steps, `fewest_left` gives up, and the texts are paired as `blocks` does
+APART, STEPS = 60, 400_000
+#: what a word costs that the edition lacks, one it adds, and one for another. The first is the least: where the two are
+#: as good, `dhammo` is what `āsavo nosavassa …pe…` leaves out, and `nosavassa` is not added
+LACKED, ADDED, CHANGED = 2, 3, 4
+#: a label of Mᵉ: bare stems (`saṅkhyāvāra suddha`, `hetvādi`), and no number
+_LABEL = re.compile(r'(?!(?:nava|pañca|satta|aṭṭha|dasa|soḷasa|terasa|cuddasa|bārasa|dvādasa|ekādasa|vīsa|ca|na)$).*(?:[^āīūeoṃ]a|ādi|tyādi|tvādi)$')
+
+
+def _plain(text: str) -> str:
+    """Folded letters put together, with what meets at a join as inside a word: `…ānañ` + `ca`, `nissaya` + `atthi`."""
+    return re.sub(r'(.)\1+', r'\1', re.sub(r'[ñṅṇnm](?=[kgcjṭḍtdpb]|$)', 'ṃ', text))
+
+
+def letters_alike(lemma: str, reading: str) -> bool:
+    from foureditions.alignment import patthana_milestones as pm
+    one, two = (_plain(''.join(pm.fold(w) for w in x.split())) for x in (lemma, reading))
+    return one == two
+
+
+def fewest_left(made: list, its: list, marks: set, spare: list, witness: str = '', bmarks: set = frozenset()):
+    """The differences `(a, b, c, d)` between the base with its notes and an edition, paired so that the fewest words
+    differ; None if there are too many. Every word the edition prints has to be explained: it is the base's, whole or
+    cut short beside a mark, or it is counted. Words of the base are free only where the edition prints a mark, or
+    if they are not owed (`spare`: titles); of the edition, those that only declare an abbreviation (`saṅkhittaṃ`).
+    `bmarks`: before which words the base prints a mark. Two words that only the folding makes alike count, if the new
+    style owes what tells them apart. In Cᵉ a word may be cut short with no mark (`cut_short`), and so in any where
+    the base abridges after it. By cost, the cheapest first: it goes only as far from the diagonal as the texts differ."""
+    from foureditions.alignment import collate as co
+    from foureditions.alignment import patthana_milestones as pm
+
+    @functools.lru_cache(None)
+    def key(w):
+        k = pm.fold(cb.letters([w]))
+        if witness == 'Ee':
+            k = k.replace('vy', 'by').replace('ñoj', 'ṃyoj')
+        return _plain(k)
+
+    @functools.lru_cache(None)
+    def alike(v, w):
+        return v == w or outside(v, w, True) or co.same_reading(w, v, witness) or cb.spelling_by_rule(v, w, witness == 'Ee')
+    x, y, n, m = [key(w) for w in made], [key(w) for w in its], len(made), len(its)
+    declares = [outside('', w, True) for w in its]
+    wide = m + 1
+    came, done, costs, rows, cost = {0: None}, set(), {0: 0}, collections.defaultdict(list), 0
+    rows[0] = [0]
+    end = n * wide + m
+    while rows:
+        if not rows[cost]:
+            del rows[cost]
+            if not rows:
+                break
+            cost = min(rows)
+            if cost > APART * ADDED:
+                return None
+        at = rows[cost].pop()
+        if at in done:
+            continue
+        done.add(at)
+        if at == end:
+            break
+        if len(done) > STEPS:
+            return None
+        i, j = divmod(at, wide)
+        free, paid = [], []
+        if i < n and j < m and x[i] == y[j] and alike(made[i], its[j]):
+            free.append((i + 1, j + 1))
+            if j not in marks and not spare[i]:      # nothing is cheaper than going on
+                paid = None
+        elif i < n and j < m:
+            a, b, p, q = x[i], y[j], i + 1, j + 1
+            while a != b:                # `hetu dhammo`, `hetudhammo`
+                if len(a) < len(b) and b.startswith(a.rstrip('ṃ')) and p < n:
+                    a, p = _plain(a + x[p]), p + 1
+                elif len(b) < len(a) and a.startswith(b.rstrip('ṃ')) and q < m and q not in marks:
+                    b, q = _plain(b + y[q]), q + 1
+                else:
+                    break
+            if a == b and (p, q) != (i + 1, j + 1):
+                free.append((p, q))
+            stem = y[j]                  # `āsavaṃ` is no `āsavañca` cut short
+            if stem and x[i] != y[j] and (x[i].startswith(stem) and (
+                    j + 1 in marks or spare[i] or len(x[i]) - len(stem) > 2 < len(stem) and (witness == 'Ce' or i + 1 in bmarks))
+                    or j in marks and len(y[j]) > 2 and x[i].endswith(y[j])):
+                free.append((i + 1, j + 1))
+            paid = [(CHANGED, i + 1, j + 1)]
+        if paid is not None:
+            if i < n:
+                paid.append((0 if j in marks or spare[i] else LACKED, i + 1, j))
+            if j < m:
+                paid.append((0 if declares[j] else ADDED, i, j + 1))
+        for more, p, q in [*((0, *x) for x in free), *(paid or ())]:
+            k = p * wide + q
+            if k not in done and cost + more < costs.get(k, cost + more + 1):
+                costs[k], came[k] = cost + more, (at, more > 0)
+                rows[cost + more].append(k)
+    out, at = [], end
+    while came[at]:
+        before, pays = came[at]
+        if pays:
+            (a, c), (b, d) = divmod(before, wide), divmod(at, wide)
+            if out and out[-1][0] == b and out[-1][2] == d:
+                out[-1] = (a, out[-1][1], c, out[-1][3])
+            else:
+                out.append((a, b, c, d))
+        at = before
+    return out[::-1]
+
+
+def left_untold(uid: str, witness: str, notes: list, base: list, words: list, marks: set, titles: list,
+                bmarks: set = frozenset()) -> list:
+    """What the notes of a witness leave untold in the Paṭṭhāna, **however the texts are paired**: the notes are applied to
+    the base, cell by cell, and what comes out is compared with the edition (`fewest_left`): `(first word of the base,
+    end, lemma, reading, what stands before, after, the same in the edition)`. In a formula said ten times a difference
+    may be told on one of them and paired with another; and one inside a passage the edition abridges is a difference
+    all the same. `notes`: `(first, end, reading)` of those the XML gives as reliable."""
+    from foureditions.alignment.patthana_align import _REFERS as refers, _fold
+    out, notes, ordered = [], sorted(notes, key=lambda x: x[:2]), sorted(marks)
+    before = None                        # what is left at the end of a cell, if it goes on in the next
+    starts = [x[0] for x in notes]
+    for lo, hi, c, d in _CELLS.get((uid, witness), ()):
+        made, whence, at = [], [], lo
+        for a, b, reading in notes[bisect.bisect_left(starts, lo):bisect.bisect_left(starts, hi)]:
+            if a < at:
+                continue
+            said = reading.lower().split()
+            made += base[at:a] + said
+            whence += [*range(at, a), *[a] * len(said)]
+            at = b
+        made += base[at:hi]
+        whence += range(at, hi)
+        its, mm = words[c:d], {m - c for m in ordered[bisect.bisect_left(ordered, c):bisect.bisect_right(ordered, d)]}
+        if made == its:
+            before = None
+            continue
+        spare = [q < len(titles) and titles[q] or outside(w, '', True) for q, w in zip(whence, made)]
+        said_at = {k for k, q in enumerate(whence) if q in bmarks and (not k or whence[k - 1] != q)}
+        sites = fewest_left(made, its, mm, spare, witness, said_at)
+        sites, over = blocks(made, its, edges=(False, False)) if sites is None else sites, None
+        for a, b, j1, j2 in sites:
+            lem, rd = ' '.join(made[a:b]), ' '.join(its[j1:j2])
+            if b == len(made) and j2 == len(its):
+                over = (lem, rd, len(out))
+            if before and a == 0 and j1 == 0:        # `kusalo hetu` | `dhammo`, `kusalo hetudhammo`: one difference, or none
+                lem, rd, at = f'{before[0]} {lem}'.strip(), f'{before[1]} {rd}'.strip(), before[2]
+                del out[at:]
+                if letters_alike(lem, rd):
+                    continue
+            if j1 == j2 and any(j1 - 1 <= m <= j2 + 1 for m in mm) or outside(lem, rd, True) \
+                    or not_due(made[a:b], its[j1:j2], [titles[q] if q < len(titles) else False for q in whence[a:b]], witness) \
+                    or rd and (cut_short(made[a:b], its[j1:j2], witness == 'Ce') or _tail_of_cut(made, its, mm, (a, b, j1, j2))):
+                continue
+            where = whence[a] if a < len(whence) else hi
+            if a == b and (witness == 'Ms' and all(map(_LABEL.match, its[j1:j2])) or 'bandhitab' in _fold(rd)
+                           or refers.search(_fold(rd))):
+                continue                 # a label; or `cakkaṃ (bandhitabbaṃ)`, which says that it abridges
+            if a == b and (where in bmarks or j2 - j1 > 1 and {where - 1, where + 1} & bmarks):
+                continue                 # the base abridges there
+            if b > a and refers.search(_fold(rd)) and not refers.search(_fold(lem)):
+                continue                 # the edition refers to another place (`itare pana dvepi vārā …`)
+            shown = lambda f, g: ' '.join(('… ' if k in mm else '') + its[k] for k in range(max(0, f), min(len(its), g)))
+            out.append((where, whence[b - 1] + 1 if b > a else where, lem, rd, ' '.join(made[max(0, a - 6):a]),
+                        ' '.join(made[b:b + 6]), shown(j1 - 6, j1), shown(j2, j2 + 6)))
+        before = over
+    return out
+
+
+def own_sections(uid: str, base: list, edition: str) -> tuple:
+    """As `own_ee`, for the other editions in the Paṭṭhāna, which its own aligner collates. The book says the same hundreds
+    of times, so the two texts are first cut where its structure says they are at the same place (the question and
+    the condition: `patthana_milestones.cells`), and **compared here inside each cell**, not as the aligner does. The words an
+    edition writes apart are taken as the base has them (Cᵉ `na hetuyā`), and those it cuts short (`na…pe…hetuko`,
+    `atthi,`) as a mark."""
+    from foureditions.alignment import patthana_align as pa, patthana_milestones as pm, patthana_windows as pw
+    words, marks, out, at = [], set(), [], 0
+    held = _CELLS[uid, next(w for w, e in cb.KEY.items() if e == edition)] = []
+    for s in pw.sections(uid):
+        own = pw.text_of(s, 'vri').split()
+        mine = pa.prepare(own, 'vri')
+        end = at + len(mine.text)
+        if 'ausente' not in s[edition]:
+            given = pa.given(s, edition)[0]
+            said = pa.prepare(given, edition)
+            x, y = pm.milestones(own, 'vri'), pm.milestones(given, edition)
+            for i, i2, j, j2 in pm.cells(x, y, pm.pair(x, y), len(own), len(given)):
+                a, b, c, d = pa._whole(mine, i), pa._whole(mine, i2), pa._whole(said, j), pa._whole(said, j2)
+                cut = {k for k in said.cut if c <= k < d}
+                for k in sorted(cut):               # `na purejāta°`: one word cut short, written as two
+                    while k > c and said.text[k - 1] in ('na', 'no'):
+                        k -= 1
+                        cut.add(k)
+                kept = [k for k in range(c, d) if k not in cut]
+                mm = {bisect.bisect_left(kept, m) for m in said.marks | cut if c <= m <= d}
+                here = base[at + a:at + b]
+                ww, mm = _divided(here, *_joined(here, [said.text[k] for k in kept], mm))
+                k = len(words)
+                for i1, i2_, j1, j2_ in blocks(here, ww, edges=(at + a == 0, at + b == len(base))):
+                    if edition == 'pts' and any(j1 <= m <= j2_ for m in mm):
+                        continue                    # as in `own_ee`: what touches a word cut short
+                    place = (at + a + i1, at + a + i2_, k + j1, k + j2_)
+                    if out and out[-1][1] == place[0] and out[-1][3] == place[2]:       # one difference over two cells
+                        place = (out[-1][0], place[1], out.pop()[2], place[3])
+                    out.append(place)
+                marks |= {k + m for m in mm}
+                words += ww
+                held.append((at + a, at + b, k, len(words)))
+        at = end
+    if at != len(base):
+        raise ValueError(f'{uid}: {at} words in its sections, {len(base)} collated')
     return words, marks, out
 
 
@@ -230,6 +505,17 @@ def _text(x) -> str:
     while isinstance(x, dict):
         x = x.get('lectura')
     return x if isinstance(x, str) else ''
+
+
+def _whole(lemma: str, said: str, composed: str) -> str:
+    """A published reading over the whole lemma. The XML writes a note on `atthipaccayena paccayo` ] `atthipaccayena` as
+    `paccayo` ] absent, and the sidecar keeps that `''`: the words both have, before it or after, are given back."""
+    own, mine, its = lemma.lower().split(), said.lower().split(), composed.lower().split()
+    n = len(its) - len(mine)
+    if n > 0 and any(its[:k] == own[:k] and its[k:k + len(mine)] == mine and its[k + len(mine):] == own[len(own) - n + k:]
+                     for k in range(n, -1, -1)):
+        return composed
+    return said
 
 
 _FILE_OF = {}
@@ -319,8 +605,12 @@ def aligned(uid: str, folder: str, only: str = '') -> tuple:
     for w in acta.get('cotejados') or []:
         if only and w != only:
             continue
-        if w == 'Ee' and own_path.covers(uid, 'Ee'):
+        if w == 'Ee' and own_path.covers(uid, 'Ee') and not own_path.whole(uid):
             if (got := own_ee(uid, base))[0]:
+                found[w] = got
+            continue
+        if own_path.whole(uid):
+            if (got := own_sections(uid, base, cb.KEY[w]))[0]:
                 found[w] = got
             continue
         t = txt.get(cb.KEY.get(w))
@@ -524,7 +814,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
         a, b = _span(note)
         entries.append((e, a, b))
         for w, x in e['lecturas'].items():
-            published.setdefault(w, []).append((a, b, note.get('lema') or '', _text(x),
+            said = _whole(note.get('lema') or '', _text(x), _text((note.get('testigos') or {}).get(w)))
+            published.setdefault(w, []).append((a, b, note.get('lema') or '', said,
                                                 kept is None or w in kept.get(k, ()),
                                                 isinstance(x, dict) and x.get('clase') == 'in full'))
         for w, x in (e.get('apartan') or {}).items():
@@ -602,7 +893,8 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             cls = None
             if any(not outside(x[2], x[3], patthana) for x in told):       # owed by the new style, not shown
                 cls = 'apartada por el filtro'
-            elif parts and rd and cut_short(base[i1:i2], ww[j1:j2], patthana and w == 'Ce'):
+            elif parts and rd and (cut_short(base[i1:i2], ww[j1:j2], patthana and w == 'Ce')
+                                   or patthana and _tail_of_cut(base, ww, wmarks, (i1, i2, j1, j2))):
                 cls = 'abreviación del testigo'
             elif i2 - i1 == 1 and not (len(same) == len(editions) and len(set(same.values())) == 1) \
                     and cb.spelling_by_rule(base[i1], rd, w == 'Ee'):
@@ -636,6 +928,16 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             ctx = ' '.join(base[max(0, i1 - 4):i1]) + ' [' + lem + '] ' + ' '.join(base[i2:i2 + 4])
             rows.append({'unit': uid, 'words': n, 'witness': w, 'i1': i1, 'i2': i2,
                          'base': lem, 'reading': rd, 'class': cls, 'context': ctx})
+        if parts and patthana and (uid, w) in _CELLS:
+            said = [(a, b, _text((acta['notas'][e['k']].get('testigos') or {}).get(w))) for e, a, b in entries
+                    if w in e['lecturas']]
+            rows = [r for r in rows if r['witness'] != w or r['class'] not in LOSS]
+            left = left_untold(uid, w, said, base, ww, wmarks, titles, bmarks)
+            for i1, i2, lem, rd, before, after, *its in left:
+                cls = LOSS[0] if hidden.near(i1, i2, 1) else LOSS[1]
+                rows.append({'unit': uid, 'words': n, 'witness': w, 'i1': i1, 'i2': i2, 'base': lem, 'reading': rd,
+                             'class': cls, 'context': f'{before} [{lem}] {after} || {its[0]} [{rd}] {its[1]}'})
+            counts[w]['S'] = counts[w]['T'] + len(left)
     return rows, counts, marks_ok
 
 

@@ -180,7 +180,9 @@ def test_a_note_is_worth_what_reaches_it(unit):
     good, bad = (own_path.score({'Ee': n}, 'Ee', 'lectura', unit) for n in (pv.NEEDED, 1))
     assert good[0] >= THRESHOLD > bad[0] and not good[1] and bad[1]
     assert own_path.score({}, 'Ee', 'lectura', unit) == bad          # its proof was lost on the way
-    assert own_path.score({'Ee': 3}, 'Ee', 'in full', unit)[0] is None
+    assert own_path.score({'Ee': 1}, 'Ee', 'in full', unit)[0] is None
+    # proved, a passage in full is reliable in the Paṭṭhāna, and in the other works it has no route
+    assert own_path.score({'Ee': 3}, 'Ee', 'in full', unit) == (good if own_path.whole(unit) else (None, own_path.NO_ROUTE))
 
 
 def test_a_joined_note_is_worth_its_least_proved_part():

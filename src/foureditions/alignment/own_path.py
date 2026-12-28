@@ -180,9 +180,9 @@ def score(proof, siglum: str, kind: str, unit: str) -> tuple:
     """`(score or None, why it is not reliable)` of an edition's claim in a note of `unit`. A claim whose proof was
     lost on the way to the note counts as not proved."""
     from foureditions.verification.patthana_verify import NEEDED
-    if kind == 'in full':
-        return None, NO_ROUTE
     level = (proof or {}).get(siglum)
+    if kind == 'in full' and not (whole(unit) and level is not None and level >= NEEDED):
+        return None, NO_ROUTE
     r = rates()['puntaje']['Paṭṭhāna' if whole(unit) else 'Yamaka y Cūḷaniddesa']
     return (r['demostrada'], '') if level is not None and level >= NEEDED else (r['sin demostrar'], UNPROVED)
 

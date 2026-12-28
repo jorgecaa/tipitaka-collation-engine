@@ -132,7 +132,40 @@ def test_exchanged_conditions_are_two_variants():
 
 def test_a_list_in_another_order_is_a_change_of_order():
     got = pa.collate('sampayuttake ca khandhe paccayā moho'.split(), 'sampayuttake khandhe ca paccayā moho'.split(), 'se', 'Se')
-    assert got.notes == [] and got.counts['cambio de orden'] == 2
+    assert [(n.first, n.end, n.reading) for n in got.notes] == [(1, 3, 'khandhe ca')] and got.counts['cambio de orden'] == 2
+
+
+def test_an_abbreviation_inside_a_change_of_order_leaves_it_untold():
+    assert ('ca khandhe', 'khandhe ca') not in notes('sampayuttake ca khandhe paccayā moho', 'sampayuttake khandhe …pe… ca paccayā moho')
+
+
+# ─────────────────────────────────────────────── what no note told (2026-12-27)
+def test_one_compound_for_several_words_is_one_reading():
+    base = 'purimā purimā domanassasahagatā vicikicchāsahagatā uddhaccasahagatā khandhā pacchimassa'
+    assert notes(base, 'purimā purimā domanassavicikicchāuddhaccasahagatā khandhā pacchimassa', 'pts') == [
+        ('domanassasahagatā vicikicchāsahagatā uddhaccasahagatā', 'domanassavicikicchāuddhaccasahagatā')]
+
+
+def test_a_reading_goes_with_the_missing_words_it_is_like():
+    base = 'ekaṃ savipākaṃ nissayamūlakaṃ upanissayasabhāgaṃ natthiyā satta'
+    assert notes(base, 'ekaṃ upanissayamūlakaṃ natthiyā satta', 'se') == [
+        ('savipākaṃ nissayamūlakaṃ upanissayasabhāgaṃ', 'upanissayamūlakaṃ')]
+
+
+def test_a_word_that_lost_its_dot_is_an_abbreviation():
+    base = 'ārammaṇapurejātaṃ vatthuṃ aniccato ārammaṇapurejātaṃ cakkhuṃ aniccato'
+    assert ('ārammaṇapurejātaṃ', 'ārammaṇapure') not in notes(base, 'ārammaṇapure…pe… vatthuṃ aniccato ārammaṇapure cakkhuṃ aniccato')
+
+
+def test_a_word_joined_with_the_next_is_not_missing():
+    base = 'paccayo kusalo hetu dhammo kusalassa hetussa dhammassa'
+    assert notes(base, 'paccayo kusalo hetudhammo kusalassa hetussa dhammassa') == []
+
+
+def test_what_is_missing_of_two_alike_is_the_one_that_is_not_there():
+    """`naadhipatiyā nava` is missing: `nanissaye` is not a reading of `naadhipatiyā`."""
+    (lemma, said), = notes('naanantare nava naadhipatiyā nava nanissaye nava naupanissaye dve', 'naanantare nava nanissaye nava naupanissaye dve', 'se')
+    assert sorted(lemma.split()) == ['naadhipatiyā', 'nava'] and said == 'om.'       # with either `nava`
 
 
 def test_two_endings_exchanged_are_two_readings():
@@ -179,3 +212,15 @@ def test_a_unit_has_the_form_of_the_engine():
     text = {'vri': ' '.join(pw.text_of(s, 'vri') for s in pw.sections(unit))}
     kept, _ = tex.prune(list(found), text['vri'], text)
     assert kept
+
+
+def test_what_an_edition_abridges_in_a_joined_lemma_is_no_reading():
+    """`domanassasahagatā, vicikicchā…pe…` beside another edition's reading of both words is an abbreviation."""
+    co, base = pa._engine(), 'domanassasahagatā vicikicchāsahagatā khandhā'.split()
+    def joined(ce, quiet):
+        v = co.Variant(2, ' '.join(base[:2]), {'Ee': 'domanassavicikicchāsahagatā', 'Ce': ce})
+        return pa._abbreviated_still([v], base, quiet, {})[0]
+    v = joined('domanassasahagatā', {2: {'Ce': 'abbr.'}})
+    assert v.readings == {'Ee': 'domanassavicikicchāsahagatā', 'Ce': ''} and v.abbreviate == ('Ce',)
+    assert joined('domanassasahagatā', {}).readings['Ce'] == 'domanassasahagatā'          # it lacks the other word
+    assert joined('domanassagatā', {2: {'Ce': 'abbr.'}}).readings['Ce'] == 'domanassagatā'    # another word

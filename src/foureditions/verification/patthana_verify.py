@@ -11,6 +11,11 @@ that finding it shows nothing: each route must reach the place, by a way of its 
     sitio     the words the note cites are the reading, and there the question asked is that of the
               base, and so is the formula before or after; or both formulas are, where it leaves the question out
 
+In the Paṭṭhāna there is a fourth, `vecinas` (2026-12-27): where the note cites the edition, the `CLOSE` letters before
+the reading and those after it are the base's, one by one, with no abbreviation between them, or are like them as
+`letras` compares them (one twin of 31,673 passes; of 30 read, 28 right and two at a doubtful place). It counts only beside
+`orden`, which is what tells a formula from its twin.
+
 **They are not independent**: the three read the same normalised text, and `letras` shares the
 milestones with the collation. `orden` and `sitio` do not use the pairs. Two that agree demonstrate a
 note, as in the rest of the canon (`verify.verdict`); of a `…pe…`, which says no words, one of them must
@@ -27,10 +32,13 @@ import functools
 from foureditions.alignment import patthana_align as pa
 from foureditions.alignment import patthana_milestones as pm
 
-ROUTES = ('letras', 'orden', 'sitio')
+ROUTES = ('letras', 'orden', 'sitio', 'vecinas')
+CLOSE = 14               # letters that must be the same on each side of the reading, for `vecinas`
+CLOSE_TOLD = 8           # the same, with the other notes of the edition put in the base (`know`)
 NEEDED = 2
 PAD = 2                  # words over the edges of a cell where the neighbours may be
 NEIGHBOURS = 4           # words from the lemma where an aligned one is looked for
+NEIGHBOURS_FAR = 8       # in the Paṭṭhāna, where Cᵉ cuts short most of a formula: no twin more, no false one more
 SPARE = 5                # letters of a reading that may do with one neighbour
 EDGE = '¦'               # before the first word and after the last
 BESIDE, ALIKE = 10, 0.75     # letters compared on each side, and how alike they must be
@@ -49,7 +57,12 @@ def _join(words) -> str:
 class Place:
     """A section of the base and of an edition, ready to ask about its notes."""
 
-    def __init__(self, base: list, other: list, edition: str):
+    #: `ee_apart.Place` makes one without `__init__`: in its works neither the fourth route nor `know`
+    near, made, whence = False, None, None
+
+    def __init__(self, base: list, other: list, edition: str, near: bool = False):
+        self.near = near                 # whether `vecinas` counts: in the Paṭṭhāna
+        self.made = self.whence = None   # the base with the notes of the edition (`know`)
         self.b, self.t = pa.prepare(base, 'vri'), pa.prepare(other, edition)
         self.fb = [pa._fold(w) for w in self.b.text]
         self.ft = [pa._fold(w) for w in self.t.text]
@@ -128,9 +141,10 @@ class Place:
 
     def orden(self, a: int, b: int, reading: str, silence: str) -> bool:
         from rapidfuzz import fuzz
+        far = NEIGHBOURS_FAR if self.near else NEIGHBOURS
         order = self.order
-        left = next((i for i in range(a - 1, a - 2 - NEIGHBOURS, -1) if i in order), None)
-        right = next((i for i in range(b, b + 1 + NEIGHBOURS) if i in order), None)
+        left = next((i for i in range(a - 1, a - 2 - far, -1) if i in order), None)
+        right = next((i for i in range(b, b + 1 + far) if i in order), None)
         if left is None or right is None:
             return False
         k, r = order[left] + 1, order[right]
@@ -169,12 +183,104 @@ class Place:
         mine, its = self._around(0, a, b), self._around(1, k, r)
         return sum(x == y for x, y in zip(mine, its)) >= 2
 
+    def vecinas(self, a: int, b: int, reading: str, silence: str, start: int, stop: int, alike: bool = True) -> bool:
+        """`alike`: whether neighbours that are like the base's do."""
+        if silence == 'abbr.' or _letters(reading) == _join(self.b.text[a:b]):
+            return False
+        if reading:
+            k, r = self.t.at[start], self.t.at[stop]
+            if _join(self.t.text[k:r]) != _letters(reading):
+                return False
+            places = ((k, r),)
+        else:
+            k = self.t.at[start + 1] if start < len(self.t.at) - 1 else len(self.t.text)
+            places = tuple((i, i) for i in (k, k - 1, k + 1) if 0 <= i <= len(self.t.text))
+        before, after = _join(self.b.text[max(0, a - CLOSE):a])[-CLOSE:], _join(self.b.text[b:b + CLOSE])[:CLOSE]
+        if alike and any(self._beside(a, k, False) and self._beside(b, r, True) for k, r in places):
+            return True
+        if len(before) < CLOSE or len(after) < CLOSE:
+            return False
+        for k, r in places:
+            if not _join(self.t.text[max(0, k - CLOSE):k]).endswith(before) \
+                    or not _join(self.t.text[r:r + CLOSE]).startswith(after):
+                continue
+            low, high = k, r                 # the words that hold those letters
+            while low and len(_join(self.t.text[low:k])) < CLOSE:
+                low -= 1
+            while high < len(self.t.text) and len(_join(self.t.text[r:high])) < CLOSE:
+                high += 1
+            if not any(low < m < high for m in self.t.marks) and not any(low <= c < high for c in self.t.cut):
+                return True
+        return False
+
+    def know(self, notes: list) -> None:
+        """The notes of the edition: a neighbour that varies too is compared as its own note says it."""
+        made, whence, at = [], [], 0
+        for n in sorted(notes, key=lambda n: (n.first, n.end)):
+            if n.first < at:
+                continue
+            for w in range(at, n.first):
+                whence.append(len(made))
+                made.append(self.b.text[w])
+            whence += [len(made)] * (n.end - n.first)
+            made += [EDGE] if n.silence == 'abbr.' else n.reading.split()
+            at = n.end
+        for w in range(at, len(self.b.text)):
+            whence.append(len(made))
+            made.append(self.b.text[w])
+        self.made, self.whence = made, [*whence, len(made)]
+
+    def _side(self, i: int, k: int, after: bool) -> tuple:
+        """`(letters that agree, whether both texts end there)` beside word `i` of the base with its notes and word `k` of
+        the edition. Both end at an abbreviation, or with the section."""
+        marks, cut, last = self.t.marks, self.t.cut, len(self.t.text)
+        mine, its, j, r = [], [], i, k
+        while (j < len(self.made) if after else j > 0) and len(mine) < CLOSE:
+            w = self.made[j if after else j - 1]
+            if w == EDGE:
+                break
+            mine.append(w)
+            j += 1 if after else -1
+        ended = j == (len(self.made) if after else 0) or len(mine) < CLOSE
+        while (r < last if after else r > 0) and len(its) < CLOSE and r not in marks and (r if after else r - 1) not in cut:
+            its.append(self.t.text[r if after else r - 1])
+            r += 1 if after else -1
+        closed = len(its) < CLOSE
+        x, y = (_join(v if after else v[::-1]) for v in (mine, its))
+        if not after:
+            x, y = x[::-1], y[::-1]
+        n = next((q for q, (c, d) in enumerate(zip(x, y)) if c != d), min(len(x), len(y)))
+        return n, ended and closed and x == y
+
+    def told(self, a: int, b: int, reading: str, silence: str, start: int, stop: int) -> bool:
+        """`vecinas`, with the other notes in the base; one side may be short where an abbreviation of both ends it."""
+        if self.made is None or silence == 'abbr.' or _letters(reading) == _join(self.b.text[a:b]):
+            return False
+        if reading:
+            k, r = self.t.at[start], self.t.at[stop]
+            if _join(self.t.text[k:r]) != _letters(reading):
+                return False
+            places = ((k, r),)
+        else:
+            k = self.t.at[start + 1] if start < len(self.t.at) - 1 else len(self.t.text)
+            places = tuple((i, i) for i in (k, k - 1, k + 1) if 0 <= i <= len(self.t.text))
+        for k, r in places:
+            (n, short), (m, brief) = self._side(self.whence[a], k, False), self._side(self.whence[b], r, True)
+            if min(n, m) >= CLOSE_TOLD or short and m >= CLOSE or brief and n >= CLOSE:
+                return True
+        return False
+
     def routes(self, note) -> tuple:
         """The routes that carry a note of `patthana_align.collate`."""
-        if note.complete:
-            return ()
         claim = (note.first, note.end, note.reading, note.silence)
-        says = self.letras(*claim), self.orden(*claim), self.sitio(*claim, note.start, note.stop)
+        if note.complete:                # a passage in full: only the letters on both sides, one by one, and in order
+            stands = self.near and note.reading and self.orden(*claim) \
+                and (self.vecinas(*claim, note.start, note.stop, alike=False) or self.told(*claim, note.start, note.stop))
+            return ('orden', 'vecinas') if stands else ()
+        ordered = self.orden(*claim)
+        # with `sitio` it would not do: a formula has twins, with the same letters around (bench: 6,269 of 31,673 moved)
+        says = self.letras(*claim), ordered, self.sitio(*claim, note.start, note.stop), \
+            self.near and ordered and (self.vecinas(*claim, note.start, note.stop) or self.told(*claim, note.start, note.stop))
         return tuple(r for r, yes in zip(ROUTES, says) if yes)
 
 

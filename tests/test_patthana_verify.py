@@ -52,6 +52,31 @@ def test_a_passage_the_base_abbreviates_has_no_route():
     assert where.routes(notes[0]._replace(complete=True)) == ()
 
 
+def test_the_letters_on_both_sides_count_only_with_the_order():
+    """`vecinas`, in the Paṭṭhāna: a formula has twins, with the same letters around."""
+    base, other = TEXT.split(), changed('sampayuttakānaṃ', 'sampayuttānaṃ', 2).split()
+    n, = pa.collate(base, other, 'ms', 'Ms').notes
+    where = pv.Place(base, other, 'ms', near=True)
+    assert {'orden', 'vecinas'} <= set(where.routes(n))
+    assert where.routes(n._replace(complete=True)) == ('orden', 'vecinas')
+    for i, w in enumerate(where.b.text):
+        if w == 'sampayuttakānaṃ' and i != n.first:
+            assert pv.level(where.routes(n._replace(first=i, end=i + 1)), '') < pv.NEEDED
+
+
+def test_a_neighbour_that_varies_too_is_compared_as_its_note_says():
+    base = TEXT.split()
+    k = [i for i, w in enumerate(base) if w == 'sampayuttakānaṃ'][1]
+    other = [*base[:k], 'sampayuttānaṃ', 'khandhassa', *base[k + 2:]]
+    got = pa.collate(base, other, 'ms', 'Ms').notes
+    where = pv.Place(base, other, 'ms', near=True)
+    n = next(x for x in got if x.first <= k < x.end)
+    claim = (n.first, n.end, n.reading, n.silence, n.start, n.stop)
+    assert not where.told(*claim)
+    where.know(got)
+    assert where.told(*claim)
+
+
 def test_the_table_is_a_proposal_that_nothing_reads_but_its_measure():
     with open(os.path.join(OUT_DIR, truth.TABLE), encoding='utf-8') as fh:
         assert json.load(fh)['qué es'].startswith('PROPUESTA')

@@ -34,6 +34,8 @@ from __future__ import annotations
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.alignment.patthana_align')
 
+import bisect
+import dataclasses
 import functools
 import re
 from typing import NamedTuple
@@ -61,6 +63,22 @@ NEARLY, LONG_WORD = 0.8, 8               # the same long word with another endin
 NEAR = 7                                 # steps beside added words where a word may be one of them
 # a change of order
 MOVED, OVER = 2, 3                       # words moved, and words they go over, at most
+#: A change of order is told whole (`ca khandhā` ] `khandhā ca`; Jorge, 2026-12-27: «anota también los cambios de orden»),
+#: and not withdrawn. `False`: as before.
+TELL_ORDER = True
+#: What an edition has after a `…pe…` of the base is set against the words the base has there, if they are the same
+#: or nearly (`_faced`; the same day). `False`: it hangs from the word before, as the passage in full.
+FACE_AFTER_MARK = True
+#: One compound of the edition for several words of the base (Eᵉ `domanassavicikicchāuddhaccasahagatā` for `domanassasahagatā
+#: vicikicchāsahagatā uddhaccasahagatā`) is one reading (`_compounded`). `False`: of the first word, and the rest missing.
+ONE_COMPOUND = True
+#: A word that the edition cuts short with a dot elsewhere in the section, and here without it (Cᵉ `ārammaṇapure cakkhuṃ` for
+#: `ārammaṇapurejātaṃ`), is cut short here too, if the word of the base begins with it (`_undotted`). `False`: it is a reading.
+WITHOUT_ITS_DOT = True
+#: What the notes of a section leave untold is told (`_left_untold`): they are applied to the base, and what comes out is
+#: compared with the edition. `False`: only what the alignment says.
+TELL_UNTOLD = True
+UNTOLD, UNTOLD_BESIDE = 30, 2            # the longest told, in words, and the words that agree on each side
 
 _CUT_SIGN = re.compile(r'[°º]\W*$')
 _HYPHEN = re.compile(r'\w[-–]\W*$')
@@ -70,6 +88,7 @@ _DENIES = ('na', 'no')
 _LEANS = (*_DENIES, 'neva', 'ne', 'va', 'vipāka')      # what no phrase ends in (Cᵉ `ne va vipāka na …`)
 #: words that send the reader elsewhere
 _REFERS = re.compile(r'saṃkhit|vithar|(?:gaṇ|gan|kat|bhaj|sajhay|nin)etab|katab|sadis|peyal|yojetab|nitab')
+_LIKE = re.compile('sadis')
 _ANSWER = re.compile(rf'(?:na|no|n)?(?:{pm._ALT})pacay(?:a|ena)$')
 _COUNTED = re.compile(rf'(?:na|no|n)?(?:{"|".join(sorted(pm._LOCATIVE, key=lambda c: (-len(c), c)))})$')
 _ARISES = frozenset(('upajati', 'upajaṃti'))
@@ -443,11 +462,12 @@ def _of_a_formula(words) -> bool:
     return any(_ANSWER.match(f) or _COUNTED.match(f) or f in _NUMBERS for f in map(_fold, words))
 
 
-def _out_of_order(b: Words, t: Words, blocks: list) -> set:
-    """The blocks that are one change of order: a word or two of the base that the edition has
+def _out_of_order(b: Words, t: Words, blocks: list) -> list:
+    """The blocks that are one change of order, together: a word or two of the base that the edition has
     `OVER` words before or after at most, or neighbouring words in another order. A list of
     conditions (`hetupaccayo, ārammaṇapaccayo`) is in it; the conditions of two formulas are not."""
     out: set = set()
+    runs: list = []
     said = [(_key(' '.join(b.text[p:q])), _key(' '.join(t.text[u:v]))) for _, p, q, u, v in blocks]
     differs = [n for n, x in enumerate(blocks) if x[0] != SAME]
     for at, n in enumerate(differs):
@@ -468,8 +488,19 @@ def _out_of_order(b: Words, t: Words, blocks: list) -> set:
                     or len(run) == 2 and {blocks[k][0] for k in run} == {LACKS, ADDS} and mine == its \
                     and max(q - p, v - u) <= MOVED:
                 out.update(run)
+                runs.append(run)
                 break
-    return out
+    return runs
+
+
+def _order_told(b: Words, t: Words, blocks: list, run: list) -> tuple:
+    """`(first, end, first, end)` of a change of order that can be told: the same words on both sides, and no mark or
+    word cut short among them; or ()."""
+    p, q, u, v = blocks[run[0]][1], blocks[run[-1]][2], blocks[run[0]][3], blocks[run[-1]][4]
+    if any(p < m < q for m in b.marks) or any(u < m < v for m in t.marks) or any(u <= k < v for k in t.cut):
+        return ()
+    mine, its = ([_fold(w) for w in z] for z in (b.text[p:q], t.text[u:v]))
+    return (p, q, u, v) if mine != its and sorted(mine) == sorted(its) else ()
 
 
 def _divided_apart(b: Words, t: Words, blocks: list) -> list:
@@ -562,6 +593,188 @@ def _printed(b: Words, t: Words, path: list, titles: frozenset) -> list:
                     new.append((LACKS, q, last, v, v))
                 out[-size:] = new
                 break
+    return out
+
+
+def _faced(b: Words, t: Words, path: list) -> list:
+    """The path, with what the edition adds and what the base alone has beside it aligned again as if the base had no mark.
+    Added words cost little at one, and `pañca …pe… saṅkhittaṃ sahajātavārampi vitthāretabbaṃ` against `pañca
+    sahajātavāropi vitthāretabbā` came out as a passage in full and three words missing. Only if a word finds its like."""
+    out: list = []
+    alone = (ADDS, FULL, LACKS, SKIPS)
+    k = 0
+    while k < len(path):
+        r = k
+        while r < len(path) and path[r][0] in alone:
+            r += 1
+        run = path[k:r]
+        kinds = {x[0] for x in run}
+        if FULL in kinds and kinds & {LACKS, SKIPS}:
+            p, q, u, v = run[0][1], run[-1][2], run[0][3], run[-1][4]
+            cut = frozenset(c - u for c in t.cut if u <= c < v)
+            new = [(x[0], p + x[1], p + x[2], u + x[3], u + x[4]) for x in
+                   _path(b.text[p:q], t.text[u:v], frozenset(), frozenset(m - u for m in t.marks if u < m <= v), cut)]
+            like = [x for x in new if x[0] in (SAME, READS) and all(
+                len(w) > 3 and _alike(w, y) for w, y in zip(b.text[x[1]:x[2]], t.text[x[3]:x[4]]))]
+            if like:
+                # a pair of words that are not alike is what each text has alone
+                run = []
+                for x in new:
+                    if x[0] == READS and x not in like:
+                        run += [(LACKS, x[1], x[2], x[3], x[3]), (ADDS, x[2], x[2], x[3], x[4])]
+                    else:
+                        run.append(x)
+        out += run
+        if r < len(path):
+            out.append(path[r])
+        k = r + 1
+    return out
+
+
+def _is_compound(lemma: tuple, word: str) -> bool:
+    """Whether `word` has the beginning of every word of the base, in their order, and ends as the last."""
+    w, at = _fold(word), 0
+    parts = [_fold(x) for x in lemma]
+    if len(parts) < 2 or len(w) < COMPOUND - 10 or min(map(len, parts)) < 6 or w[-3:] != parts[-1][-3:]:
+        return False
+    for k, x in enumerate(parts):
+        found = w.find(x[:6], at)
+        if found < 0 or not k and found:
+            return False
+        at = found + 6
+    return True
+
+
+def _undotted(b: Words, t: Words, blocks: list) -> list:
+    """The blocks, with a word that lost its dot as cut short."""
+    short = {_fold(t.text[k]) for k in t.cut}
+    return [(CUT_SHORT, *x[1:]) if x[0] == READS and x[2] - x[1] == x[4] - x[3] == 1 and len(w := _fold(t.text[x[3]])) >= 5
+            and w in short and len(own := _fold(b.text[x[1]])) >= len(w) + 3 and own.startswith(w) else x for x in blocks]
+
+
+def _the_first_of_two(b: Words, t: Words, out: list, k: int):
+    """`(block after, blocks instead)` where the sentence said to be missing at block `k` is what the edition has, and the
+    next one, like it, is what it has not: `mahaggato hetu dhammo parittassa … paccayo tīṇi`, read as the sentence of
+    `appamāṇassa` with another word in it."""
+    _, g, h, u, _ = out[k]
+    changed, j, best = False, k + 1, None
+    said, want, m, at = '', '', 0, u     # letters of the edition, of the missing sentence, and how far each goes
+    while j < len(out) and out[j][0] in (SAME, READS) and out[j][1] < h + h - g:
+        changed = changed or out[j][0] == READS
+        r, v = out[j][2], out[j][4]
+        said, at = said + ''.join(map(_fold, t.text[at:v])), v
+        while m < h - g and len(want) < len(said):
+            want += _fold(b.text[g + m])
+            m += 1
+        if not (want.startswith(said) or said.startswith(want)):
+            break                        # they part here: no longer stretch is alike
+        if changed and m >= 4 and want == said:
+            best = (j + 1, m, r, v)
+        j += 1
+    if not best:
+        return None
+    j, m, r, v = best
+    if j < len(out) and out[j][0] in (ADDS, FULL):
+        return j + 1, [(SAME, g, g + m, u, v), (READS, g + m, r, v, out[j][4])]
+    return j, [(SAME, g, g + m, u, v), (LACKS, g + m, r, v, v)]
+
+
+def _shifted(b: Words, t: Words, blocks: list) -> list:
+    """The blocks, with a reading that is only the words of the base a gap farther on or back: `naadhipatiyā nava nanissaye
+    nava`, Sᵉ `nanissaye nava`, is not `nanissaye` for `naadhipatiyā` with the rest missing, but `naadhipatiyā nava` missing."""
+    gone = (LACKS, SKIPS)
+
+    def alike(p, u, n):
+        return p >= 0 and p + n <= len(b.text) and [_fold(w) for w in b.text[p:p + n]] == [_fold(w) for w in t.text[u:u + n]]
+    def begins(p, q, u, v, back):
+        """How many words of the edition, from `u` on or back from `v`, are the words `p:q` of the base, by their letters."""
+        want, said = ''.join(map(_fold, b.text[p:q])), ''
+        for n in range(1, v - u + 1):
+            said = said + _fold(t.text[u + n - 1]) if not back else _fold(t.text[v - n]) + said
+            if len(said) >= len(want):
+                return n if said == want else 0
+        return 0
+    abridged = frozenset(t.marks).union(t.cut, (c + 1 for c in t.cut))
+
+    def gone_at(what, p, u):
+        """A condition of a count (`naadhipatiyā nava`) that is not there, with no mark at its place, is missing."""
+        return LACKS if u not in abridged and _COUNTED.match(_fold(b.text[p])) else what
+    out, k = list(blocks), 0
+    while k < len(out):
+        if out[k][0] == LACKS and out[k][2] - out[k][1] >= 4 and (new := _the_first_of_two(b, t, out, k)):
+            out[k:new[0]] = new[1]
+        k += 1
+    k = 0
+    while k < len(out):
+        kind, p, q, u, v = out[k]
+        if kind == READS and k and out[k - 1][0] == LACKS and (n := begins(*out[k - 1][1:3], u, v, False)):
+            _, g, h, _, _ = out[k - 1]   # the edition has the first of two alike, and something for the second
+            out[k - 1:k + 1] = [(SAME, g, h, u, u + n), (READS, p, q, u + n, v) if u + n < v else (LACKS, p, q, v, v)]
+        elif kind == READS and k + 1 < len(out) and out[k + 1][0] == LACKS and (n := begins(*out[k + 1][1:3], u, v, True)):
+            _, g, h, _, _ = out[k + 1]
+            out[k:k + 2] = [(READS, p, q, u, v - n) if u < v - n else (LACKS, p, q, u, u), (SAME, g, h, v - n, v)]
+        elif kind == READS and q - p == v - u:
+            for step in (1, -1):         # the gap after the reading, or before it
+                j = k + step
+                while 0 <= j < len(out) and out[j][0] == SAME and out[j][2] - out[j][1] == out[j][4] - out[j][3] and abs(j - k) < 5:
+                    j += step
+                if not 0 <= j < len(out) or out[j][0] not in gone:
+                    continue
+                what, g, h, x, _ = out[j]
+                size = h - g
+                if step == 1 and alike(p + size, u, g - p) and x - u == g - p:
+                    out[k:j + 1] = [(gone_at(what, p, u), p, p + size, u, u), (SAME, p + size, h, u, x)]
+                elif step == -1 and alike(g, x, q - h) and v - x == q - h:
+                    out[j:k + 1] = [(SAME, g, g + q - h, x, v), (gone_at(what, g + q - h, v), g + q - h, q, v, v)]
+                    k = j
+                else:
+                    continue
+                break
+        k += 1
+    return out
+
+
+def _joined_beside(b: Words, t: Words, blocks: list) -> list:
+    """The blocks, with a word missing beside one it is written with (`hetu dhammo`, Cᵉ `hetudhammo`) as the same: the
+    border of a formula falls between the two."""
+    out: list = []
+    for x in blocks:
+        if out and LACKS in (out[-1][0], x[0]) and {out[-1][0], x[0]} <= {LACKS, READS, SAME} and x[2] - out[-1][1] <= 6:
+            _, p, _, u, _ = out[-1]
+            _, _, q, _, v = x
+            if u < v and ''.join(map(_fold, b.text[p:q])) == ''.join(map(_fold, t.text[u:v])):
+                out[-1] = (SAME, p, q, u, v)
+                continue
+        out.append(x)
+    return out
+
+
+def _crossed(b: Words, t: Words, first: tuple, last: tuple) -> bool:
+    """Whether a reading is more like the words missing beside it than like its lemma: `savipākaṃ nissayamūlakaṃ
+    upanissayasabhāgaṃ`, Sᵉ `upanissayamūlakaṃ`. The two are one reading, of all the words."""
+    from rapidfuzz import fuzz
+    if {first[0], last[0]} != {READS, LACKS} or last[2] - first[1] > 12:
+        return False
+    if any(first[3] - 1 <= k <= last[4] + 1 for k in t.marks) or any(first[3] - 1 <= k <= last[4] for k in t.cut):
+        return False                     # what is missing may be what is abridged
+    read, lacks = (first, last) if first[0] == READS else (last, first)
+    said, lemma, gone = (_fold(''.join(w)) for w in (t.text[read[3]:read[4]], b.text[read[1]:read[2]], b.text[lacks[1]:lacks[2]]))
+    beside = max([fuzz.ratio(said, gone)] + [fuzz.ratio(said, _fold(w)) for w in b.text[lacks[1]:lacks[2]]])
+    return beside >= 60 and beside >= fuzz.ratio(said, lemma)
+
+
+def _compounded(b: Words, t: Words, blocks: list) -> list:
+    """The blocks, with one compound against the first or the last of the words it is made of, and the others missing beside
+    it, as one reading; and so a reading beside what it is more like (`_crossed`)."""
+    out: list = []
+    for x in blocks:
+        if out and {out[-1][0], x[0]} in ({READS, LACKS}, {READS, SKIPS}):
+            _, p, _, u, _ = out[-1]
+            _, _, q, _, v = x
+            if v - u == 1 and _is_compound(b.text[p:q], t.text[u]) or _crossed(b, t, out[-1], x):
+                out[-1] = (READS, p, q, u, v)
+                continue
+        out.append(x)
     return out
 
 
@@ -675,7 +888,9 @@ def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple, titles: fro
                 runs.append(op)
         kinds = {op[0] for op in runs}
         if LACKS in kinds and kinds & {ADDS, FULL} \
-                and _REFERS.search(_fold(' '.join(t.text[ops[0][3]:ops[-1][4]]))):
+                and _REFERS.search(_fold(' '.join(t.text[ops[0][3]:ops[-1][4]]))) \
+                and not (_LIKE.search(_fold(' '.join(t.text[ops[0][3]:ops[-1][4]])))      # `lokiyadukasadisaṃ`, both
+                         and _LIKE.search(_fold(' '.join(b.text[ops[0][1]:ops[-1][2]])))):
             count('remite a otro lugar')
             runs = [(SKIPS, *op[1:]) if op[0] == LACKS else op for op in runs]
         elif kinds in ({LACKS, ADDS}, {LACKS, FULL}):    # one text for another
@@ -685,15 +900,26 @@ def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple, titles: fro
         if flat[n][0] == CUT_SHORT and flat[n - 1][0] == LACKS and flat[n - 1][2] - flat[n - 1][1] <= SHORTENED:
             flat[n - 1] = (SKIPS, *flat[n - 1][1:])
     flat = [(CUT_SHORT, *x[1:]) if x[0] == READS and _stem(b, t, x) else x for x in _divided_apart(b, t, flat)]
+    flat = _joined_beside(b, t, _shifted(b, t, flat))
+    if WITHOUT_ITS_DOT:
+        flat = _undotted(b, t, flat)
+    if ONE_COMPOUND:
+        flat = _compounded(b, t, flat)
     if siglum == 'Ee':
         said = [_strict(b, t, x) for x in flat]
         if None in said:
             count('añadido junto a una abreviatura', said.count(None))
         flat = [x for x in said if x]
     flat = _untitled(titles, flat)
-    moved = _out_of_order(b, t, flat)
+    runs = _out_of_order(b, t, flat)
+    moved = {n for r in runs for n in r}
+    orders = {}                          # the blocks of a change of order that is told → where, at its first
     if moved:
         count('cambio de orden', len(moved))
+    for r in runs if TELL_ORDER else ():
+        if place := _order_told(b, t, flat, r):
+            orders.update((n, place if n == r[0] else ()) for n in range(r[0], r[-1] + 1))
+            count('cambio de orden, dicho')
     notes, before, after = [], {}, {}
     for n, (kind, p, q, u, v) in enumerate(flat):
         if kind not in (ADDS, FULL) or n in moved:
@@ -718,6 +944,14 @@ def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple, titles: fro
             count('añadido sin palabra al lado')
     run = None                           # an abbreviation goes on over the words after it
     for n, (kind, p, q, u, v) in enumerate(flat):
+        if n in orders:                  # the first of its blocks tells it whole
+            if orders[n]:
+                first, end, u, v = orders[n]
+                notes.append(Note(first, end, ' '.join(t.text[u:v]), '', u, v))
+                for k in range(first, end):
+                    says[k], page_of[k] = 'otro', t.raw[min(v - 1, u + k - first)]
+            run = None
+            continue
         if kind in (ADDS, FULL):
             continue
         code, note = 'otro', None
@@ -768,6 +1002,101 @@ def _notes(b: Words, t: Words, path: list, siglum: str, ends: tuple, titles: fro
     return Collated(out, says, page_of, counts)
 
 
+def _grouped(words: list, known: set) -> list:
+    """`(first, end)` of the words taken together: those that are one word of the base (`na hetuyā`, `nahetuyā`)."""
+    out, k = [], 0
+    while k < len(words):
+        n = next((n for n in (4, 3, 2) if k + n <= len(words) and ''.join(words[k:k + n]) in known), 1)
+        out.append((k, k + n))
+        k += n
+    return out
+
+
+def _left_untold(b: Words, t: Words, cells: list, got: Collated, siglum: str, ends: tuple, titles: frozenset) -> list:
+    """The notes that are missing: the base with its notes in it is set against the edition, cell by cell, and what still
+    differs is told, if neighbours agree on both sides and no abbreviation is near. However the words were paired, the
+    text of the edition comes out of the base and its notes."""
+    from foureditions.alignment import sequences
+    key = lambda w: _fold(w).replace('ññoj', 'ṃyoj')           # `saññojana`, `saṃyojana`
+    fb, ft = [key(w) for w in b.text], [key(w) for w in t.text]
+    notes = sorted(got.notes, key=lambda x: (x.first, x.end))
+    starts = [x.first for x in notes]
+    known = set(fb) | {key(w) for x in notes for w in x.reading.split()}
+    out: list = []
+    made: list = []                      # the base with its notes, and the word of the base each is, or None
+    whence: list = []
+    mine: list = []
+    groups: list = []
+    its: list = []
+    found: list = []
+    at = 0
+    for i, j, k, r in cells:
+        p0, u0 = len(made), len(its)
+        at = max(at, i)
+        for x in notes[bisect.bisect_left(starts, at):bisect.bisect_left(starts, j)]:
+            if x.end <= i or x.first < at:
+                continue
+            made += fb[at:x.first]
+            whence += range(at, x.first)
+            said = [key(w) for w in x.reading.split()]
+            made += said
+            whence += [None] * len(said)
+            at = x.end
+        made += fb[at:j]
+        whence += range(at, j)
+        at = max(at, j)
+        here = [n for n in range(k, r) if n not in t.cut]
+        gg = _grouped([ft[n] for n in here], known)
+        groups += [(len(mine) + g, len(mine) + h) for g, h in gg]
+        mine += here
+        its += [''.join(ft[here[n]] for n in range(*g)) for g in gg]
+        for op, p, q, u, v in sequences.opcodes(made[p0:], its[u0:]):
+            if op == 'equal':
+                continue
+            p, q, u, v = p + p0, q + p0, u + u0, v + u0
+            if found and found[-1][1] == p and found[-1][3] == u:      # the same one, on both sides of a border
+                found[-1] = (found[-1][0], q, found[-1][2], v)
+            else:
+                found.append((p, q, u, v))
+    if not mine:
+        return out
+    for p, q, u, v in found:
+        if ''.join(made[p:q]) == ''.join(its[u:v]) or max(q - p, v - u) > UNTOLD:
+            continue
+        if any(w is None for w in whence[p:q]) or u == v and p == q:
+            continue
+        a = whence[p] if p < q else None
+        z = whence[q - 1] + 1 if p < q else None
+        if p < q and z - a != q - p:
+            continue
+        before = min(UNTOLD_BESIDE, p, u)
+        after = min(UNTOLD_BESIDE, len(made) - q, len(its) - v)
+        if not before and not after or before < min(p, UNTOLD_BESIDE) or after < min(len(made) - q, UNTOLD_BESIDE) \
+                or made[p - before:p] != its[u - before:u] or made[q:q + after] != its[v:v + after]:
+            continue
+        if u == v and (made[p:q] == its[u:u + q - p] or made[p:q] == its[u - (q - p):u]):
+            continue                     # it is there: said twice, or paired with its like
+        if p == q:                   # words added hang from the word before them
+            if not p or not u or whence[p - 1] is None:
+                continue
+            a, z, u = whence[p - 1], whence[p - 1] + 1, u - 1
+        if not a and not ends[0] or z == len(b.text) and not ends[1]:
+            continue
+        first, last = (mine[groups[u][0]], mine[groups[v - 1][1] - 1] + 1) if v > u else \
+            (mine[groups[u][0]],) * 2 if u < len(groups) else (mine[-1] + 1,) * 2
+        if last - first > UNTOLD or any(first - 1 <= m <= last + 1 for m in t.marks) \
+                or any(first - 1 <= c <= last for c in t.cut) or any(a < m <= z for m in b.marks) and p == q:
+            continue
+        reading = ' '.join(t.text[first:last])
+        lemma = ' '.join(b.text[a:z])
+        if reading and (_engine().sandhi_only(lemma, reading) or _engine().same_reading(reading, lemma, siglum)) \
+                or reading and _REFERS.search(_fold(reading)) or all(x in titles for x in range(a, z)):
+            continue
+        start, stop = (t.raw[first], t.raw[last - 1] + 1) if reading else (t.raw[first - 1] if first else 0,) * 2
+        out.append(Note(a, z, reading, '' if reading else 'om.', start, stop))
+    return out
+
+
 def collate(base: list, other: list, edition: str, siglum: str = '', ends: tuple = (True, True),
             titles: frozenset = frozenset()) -> Collated:
     """One edition against the base over one section. `base` and `other`: their words as the source
@@ -775,7 +1104,22 @@ def collate(base: list, other: list, edition: str, siglum: str = '', ends: tuple
     and not an estimate. `titles`: which words of `base` are of a heading (`headings`)."""
     b, t, path = align(base, other, edition)
     mine = frozenset(k for k, raw in enumerate(b.raw) if raw in titles)
-    return _notes(b, t, _printed(b, t, path, mine), siglum, ends, mine)
+    path = _printed(b, t, path, mine)
+    if FACE_AFTER_MARK and edition != 'pts':
+        path = _faced(b, t, path)
+    got = _notes(b, t, path, siglum, ends, mine)
+    if TELL_UNTOLD:
+        x, y = pm.milestones(base, 'vri'), pm.milestones(other, edition)
+        cells = [(_whole(b, i), _whole(b, j), _whole(t, k), _whole(t, r))
+                 for i, j, k, r in pm.cells(x, y, pm.pair(x, y), len(base), len(other))]
+        more = _left_untold(b, t, cells, got, siglum, ends, mine)
+        for n in more:
+            for p in range(n.first, n.end):
+                got.says[p] = n.silence or 'otro'
+        if more:
+            got.counts['lo que ninguna nota decía'] = len(more)
+            got = got._replace(notes=sorted([*got.notes, *more], key=lambda n: (n.end, n.first)))
+    return got
 
 
 # ─────────────────────────────────────────────── a unit, from the windows
@@ -877,7 +1221,9 @@ def of_edition(unit: str, edition: str, proved: bool = False) -> OfEdition:
                 agree[p] = {siglum: where.sheet[first[at]]}
             else:
                 quiet[p] = {siglum: code}
-        there = ver.Place(base, said, edition) if proved and got.notes else None
+        there = ver.Place(base, said, edition, near=True) if proved and got.notes else None
+        if there:
+            there.know(got.notes)
         for n in got.notes:
             if edition == 'pts' and n.silence == 'abbr.':        # R3, D4: it says nothing there
                 quiet.update((shift + p, {siglum: 'abbr.'}) for p in range(n.first + 1, n.end + 1))
@@ -915,6 +1261,35 @@ def _address(edition: str, first: int, end: int, reading: str) -> dict | None:
     return own_path.address(*spots, check)
 
 
+def _abbreviated_still(variants: list, base: list, quiet: dict, report: dict) -> list:
+    """The joined notes, without the readings that are only what an edition writes of a lemma it abridges.
+
+    `domanassasahagatā, vicikicchā…pe…, uddhacca…pe…` against a lemma of three words, which another edition made so
+    long, is no reading `domanassasahagatā`: but for what it abridges it is the base. Where what it writes is another
+    word too (`vikkhambhita …pe…` for `vikkhambhite kilese`), the reading stays."""
+    out = []
+    for v in variants:
+        span = range(v.position - len(v.base.split()) + 1, v.position + 1)
+        cut = []
+        for t, reading in v.readings.items():
+            short = [(quiet.get(p) or {}).get(t) == 'abbr.' for p in span] if reading and t not in v.complete else []
+            if any(short) and _fold(''.join(reading.split())) == _fold(''.join(
+                    base[p - 1] for p, x in zip(span, short) if not x)):
+                cut.append(t)
+        if cut:
+            report['abreviado en un lema unido'] = report.get('abreviado en un lema unido', 0) + len(cut)
+            says = [t for t in cut if t != 'Ee']             # R3, D4: Eᵉ says nothing there
+            readings = {t: '' if t in says else r for t, r in v.readings.items() if t in says or t not in cut}
+            if not readings:
+                continue
+            v = dataclasses.replace(
+                v, readings=readings, abbreviate=tuple(v.abbreviate) + tuple(says),
+                lectura={t: x for t, x in (v.lectura or {}).items() if t not in cut} or None,
+                address={t: x for t, x in (v.address or {}).items() if t not in cut} or None)
+        out.append(v)
+    return out
+
+
 def variantes(unit: str, report: dict = None, editions: tuple = EDITIONS) -> list:
     """The notes of a unit of the Paṭṭhāna, as `collate.variantes` gives them: the editions collated
     apart, their notes joined, and what each has on every lemma (`concord`, `quiet`)."""
@@ -937,5 +1312,5 @@ def variantes(unit: str, report: dict = None, editions: tuple = EDITIONS) -> lis
         report[co.SIGLUM[e]] = counts
     ms = parts.pop(co.SIGLUM['ms'], [])
     out = co._junta_ms(co._join_apart(parts, base, report, agree=agree), ms)
-    out = co._head_word_apart(out, report)
+    out = _abbreviated_still(co._head_word_apart(out, report), base, quiet, report)
     return own_path.prove(co._with_concord(out, agree, quiet, collated, report), levels)

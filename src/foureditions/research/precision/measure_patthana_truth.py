@@ -70,7 +70,7 @@ def in_section(job: tuple) -> list:
     own = pw.sections(s['unidad'])
     got = pa.collate(base, said, edition, siglum, pa._known_ends(own, [x['id'] for x in own].index(s['id']), edition),
                      pa.headings(s))
-    place, out = pv.Place(base, said, edition), []
+    place, out = pv.Place(base, said, edition, near=True), []
     for n in got.notes:
         lemma, routes = ' '.join(place.b.text[n.first:n.end]), place.routes(n)
         out.append(Claim(siglum, s['id'], n.first, n.end, pv.kind(lemma, n), form(lemma, n.reading),
@@ -132,7 +132,8 @@ def on_stretch(job: tuple) -> tuple:
     if s == 'Ee':
         text = pp.ready([w.lower() for w in text])
     got = pa.collate(words, text, measure.ON_BENCH[s], s)
-    place = pv.Place(words, text, measure.ON_BENCH[s])
+    place = pv.Place(words, text, measure.ON_BENCH[s], near=True)
+    place.know(got.notes)
     _, judged = bench.judge(words, changes, [(n.first, n.end, n.reading, n.silence) for n in got.notes],
                             {p for p, x in enumerate(got.says) if x == 'igual'})
     rows, twins = [], collections.Counter()

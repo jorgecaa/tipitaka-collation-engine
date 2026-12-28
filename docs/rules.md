@@ -171,8 +171,10 @@ still has its readings there; do not count them.
   short stands for, a sentence of more than six words, a passage it does not print.
 - **The score comes from the routes** that reach the note at its place. In the Paṭṭhāna they are
   the letters around it, the order and the question it is in; in the other two, the letters, the
-  order and the likeness of the paragraph. Two or more: 0.99 (0.96 in the other two). Fewer: 0.8 (0.84), and the note is marked
-  unreliable. A passage written out in full has no route and no score. The figures are in
+  order and the likeness of the paragraph. In the Paṭṭhāna a fourth counts beside the order, never alone or with another:
+  the letters just before and just after the place it cites are the base's (`vecinas`); a neighbour that varies too is compared as its own note says it. Two or more: 0.99 (0.96 in the other two). Fewer: 0.8 (0.84), and the note is marked
+  unreliable. A passage written out in full has no route and no score, but in the Paṭṭhāna, where it is demonstrated if
+  the order and fourteen letters on each side, one by one, bear it out. The figures are in
   `editorial/cotejo/fiabilidad-camino-propio.json`; they come from two samples **judged by a language
   model**, not by a person.
 - `COLACIONADA_CAMINO_PROPIO=0` sends every unit back to the general engine, without Eᵉ.
@@ -511,8 +513,23 @@ notes, beside 9,970 of Eᵉ.
   (`kulaputtassa dhammā`, `dhammā kulaputtassa`), and the notes on a part of it go. Any **other difference** of up to
   ten words is told if three words agree on each side, the dozen beyond are alike, and neither text has elsewhere what the
   other has here: that is how a passage paired with its like shows (MN 126, milk and butter). Left out: what touches an
-  abbreviation, titles, numbers, words cut short, the same words joined or divided, the labels of Mᵉ, and in the
-  Paṭṭhāna all but the order. These notes are weighed as any other.
+  abbreviation, titles, numbers, words cut short, the same words joined or divided, and the labels of Mᵉ. These notes are
+  weighed as any other.
+- **The same in the Paṭṭhāna, by its own path** (`patthana_align.py`; Jorge, the same day). A change of order is told whole
+  (`TELL_ORDER`). What an edition adds after a `…pe…` of the base is set against the words beside it (`FACE_AFTER_MARK`).
+  One compound for several words, or a reading that is more like the missing words beside it than like its lemma, is one
+  reading of them all (`ONE_COMPOUND`). The base with its notes is set against the edition, and a difference left over is
+  told if two words agree on each side (`TELL_UNTOLD`). A word that lost the dot it has elsewhere in the section is an
+  abbreviation, not a reading (`WITHOUT_ITS_DOT`), and a word written as one with the next is not missing. Of two
+  sentences alike of which the edition has one, the missing one is the one it has not (`_shifted`): `nanissaye nava` is not
+  a reading of `naadhipatiyā nava`.
+- **What an edition abridges in a joined note** (`_abbreviated_still`; the same day). Where another edition's reading makes
+  the lemma longer, `domanassasahagatā, vicikicchā…pe…` was told as the reading `domanassasahagatā`. If but for the words
+  it abridges the edition has the base, the note says that it abridges. Where it writes another word too, the reading stays.
+- **How the Paṭṭhāna is counted** (`measure_uncovered_sites.left_untold`; the same day). The base with the notes of an
+  edition is set against that edition so that the fewest words differ, and what is left is missing, also inside a passage
+  it abridges. An abbreviation, a title, a spelling the style does not show and what the base itself abridges are not
+  charged. A mark joined to a word (`kilese…pe…`) stands after it; until that day it was put before, in every work.
 - **Two proofs more for a reading set aside** (`PRINTED_PLAINLY`, `PRINTED_PAIRED`; the same day). A spelling beside it
   that no note tells hid the reading. The first asks the proofs above again, comparing the neighbours without length,
   dots, doubling and nasals; the reading itself must be printed letter by letter, in whole words. The second asks whether
