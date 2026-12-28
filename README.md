@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 291,812 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 291,711 notes
 with the readings of the other editions (28 December 2026). A shorter version, the
-*new style*, keeps 188,532 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 188,410 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. This counts what is there, not
@@ -276,6 +276,11 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   proved together ([rules.md](docs/rules.md), §9). The new notes were not read one by one, and nothing was done yet about the 17 wrong and 11
   doubtful readings above. The complete test suite was run on that code: 1,590 passed, one of them after a fault in the count was
   corrected, 6 were skipped and 1 failed as expected. The count of what is missing was corrected again after that, and the tests that use it were repeated: all 97 passed.
+- All 61 files, and the new style, were made once more on 28 December, without errors: 291,711 notes. Of the 17 wrong and 11 doubtful
+  readings of 27 December, 24 were wrong and are corrected, one is wrong and shown only as unreliable, and three are right. Sᵉ's notes at the foot of the page
+  that take several lines are no longer read as its text, and words the PTS cuts short (`dvem.`, `sam. vin.`, `aṭṭh. bhed.`) are no
+  longer given as readings ([rules.md](docs/rules.md), §2 and §6). The notes changed in 80 text units; not every change was read. The complete test
+  suite was run on that code: 1,616 passed, 6 were skipped and 1 failed as expected.
 
 ## How much it finds
 
@@ -288,7 +293,7 @@ What the rules leave out on purpose (in the new style: spelling, sandhi, word di
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
 counted, not a sample, and each reading counts one (28 December 2026).
 
-**The new style** should have 313,060 readings. It has 95.8% of them.
+**The new style** should have 312,995 readings. It has 95.8% of them.
 
 | Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |
 |---|---|---|---|---|
@@ -315,7 +320,7 @@ The files of the evening of 27 December were given as 94.4%, and the full notes 
 Paṭṭhāna, words cut short that it did not recognise, and differences that the notes tell with another cut. Counted as now, those files had
 95.6% and 97.7%: nearly all of the rise since then is from the count, not from the files.
 
-**The full notes** should have 465,214 readings. They have 97.7% of them, because they also show the unreliable ones.
+**The full notes** should have 465,152 readings. They have 97.7% of them, because they also show the unreliable ones.
 
 | Edition | They have | Reliable | Marked unreliable | They lack |
 |---|---|---|---|---|
