@@ -780,6 +780,88 @@ def _set_aside_ms_headings(notes: list, excluded: dict, counts: dict):
             counts[k] = counts.get(k, 0) + 1
 
 
+#: **A reading that is not on the page it cites is set aside** (Jorge, 2026-12-28: «no sirve para
+#: afirmar, sino para descartar»). That it is there proves nothing. Only the claims whose words were not
+#: found at their very address are looked for, on the page cited and the ones beside it, in letters
+#: alike for what is only spelling (`_page_letters`), and set aside only if a word is missing. Not looked
+#: at: the Paṭṭhāna, proved on its own path, whose tables the PTS prints in two columns; the Jātaka of
+#: the PTS, read by verses amid the page's commentary; what an edition's own apparatus reports; the
+#: claims read one by one; and a claim without a page, or whose page, or one beside it, is not
+#: in the copy. `False`: as before.
+NOT_ON_PAGE_OUT = True
+NOT_ON_PAGE = 'no está en la página que cita'
+_PE_MARK = re.compile(r'[-–]?\s*(?:…|\.{2,})\s*(?:pe|la|pa)\s*(?:…|\.{2,})\s*\.?\s*[-–]?|\bpe\b|\.pe\.')
+#: pages from one to the next: the BJT numbers only those of the Pāli, two by two
+_PAGE_STEP = {'Ce': 2}
+
+
+def _page_letters(text: str) -> str:
+    """The letters of a text without its abbreviation marks, one for all nasals (and `ññ` as `ṃy`), no long `ā`, no `a`
+    before another vowel and no letter doubled: what only the joining or the spelling of two words
+    changes («satta anusayā», «sattānusayā»)."""
+    t = ''.join(letters(_PE_MARK.sub(' ', text).split()))
+    t = re.sub('ṃ+y?', 'ṃ', re.sub('[ṅñṇnmṁ]', 'ṃ', t)).replace('ā', 'a')
+    return re.sub(r'(.)\1+', r'\1', re.sub('a(?=[aiīuūeo])', '', t))
+
+
+@functools.lru_cache(maxsize=512)
+def _letters_around(sig: str, ref: str):
+    """`_page_letters` of the page `ref` with the ones before and after, or None if one of the
+    three is not in the copy: a text of Cᵉ goes on in another file (SN 22.102, Vin VIII.38)."""
+    from foureditions.sources import raw_map
+    m = re.match(r'^(.*?)(\d+)$', ref)
+    got = raw_map.sheet(sig, ref) if m else None
+    if not got:
+        return None
+    step, text = _PAGE_STEP.get(sig, 1), []
+    for d in (-step, 0, step):
+        try:
+            there = raw_map.sheet(sig, f'{m.group(1)}{int(m.group(2)) + d}') if d else got
+        except Exception:                       # no such page: the first or the last of its file
+            there = None
+        if not there:
+            return None
+        text += list(there[0])
+    return _page_letters(' '.join(text))
+
+
+def _set_aside_not_on_page(uid: str, notes: list, variants: dict, excluded: dict, grafia: dict,
+                           disputed: dict, counts: dict) -> None:
+    """Set aside the readings that are not on the page they cite (`NOT_ON_PAGE_OUT`). Each is judged as
+    it is published, over the lemma its note needs (`trimmed_variant`): the words of a long lemma that
+    are taken out of it are the base's («uppādavāraṃ niṭṭhitaṃ», Yam I.2)."""
+    for note in notes:
+        key, short = note['_k'], None
+        for s, t in (note.get('testigos') or {}).items():
+            sig = sigla(s)
+            if not (t or {}).get('lectura') or t.get('completa') or (key, s) in excluded or '-vl' in s \
+                    or sig not in _EDITION or sig == 'Ms' or sig == 'Ee' and uid.startswith('Ja ') \
+                    or (note.get('citas') or {}).get(s):
+                continue
+            where = (note.get('direcciones') or {}).get(s) or {}
+            ref = (note.get('paginas') or {}).get(s) or (where.get('start') or [None])[0]
+            if where.get('check') in ('literal', 'division') or not ref or _one_by_one(uid, note, s):
+                continue
+            there = _letters_around(sig, ref)
+            if there is None:
+                continue
+            if short is None:
+                v = variants[key][0]
+                short = trimmed_variant(v, [x for x in v.readings if (key, x) not in excluded]
+                                        + list(grafia.get(key) or {}))[0].readings
+            reading = short.get(s) or t['lectura']
+            # as a whole or word by word: words that are all there, apart or in another order, are the
+            # edition's (it abbreviates between them). The last `a` is dropped where the next word of
+            # the page begins with a vowel
+            if _page_letters(reading).rstrip('a') in there \
+                    or all(_page_letters(w).rstrip('a') in there for w in reading.split()):
+                continue
+            excluded[(key, s)] = (NOT_ON_PAGE, '', (note.get('puntajes') or {}).get(s),
+                                  _form(note['lema'], reading))
+            disputed.pop((key, s), None)
+            counts['lectura|' + NOT_ON_PAGE] = counts.get('lectura|' + NOT_ON_PAGE, 0) + 1
+
+
 _INDICES = {}
 
 
@@ -2948,6 +3030,8 @@ def _composed(uid: str, review: bool, state: dict) -> dict:
                    (disputed, witness_claim if review else {}))
     if let_in:
         _still_stand(record, let_in, excluded, counts, printed)
+    if NOT_ON_PAGE_OUT and not own_path.whole(uid):
+        _set_aside_not_on_page(uid, record['notas'], variants, excluded, grafia, disputed, counts)
     elide = tex.elide
     tex.elide = tex.elide_xml  # module: survives multiprocessing without recursion
     # **Plain `throughout`** (Jorge, 2026-10-15): no `similarly …, except as

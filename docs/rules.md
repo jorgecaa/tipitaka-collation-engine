@@ -282,6 +282,11 @@ blocks are handled. `agree`, `quiet` and `collated` gather agreements, reasons f
 silence and admitted witnesses. Mᵉ readings join a note only when its position and
 lemma are exactly equal; otherwise they get their own note.
 
+The headings of its editors («13. Nīvaraṇanīvaraṇasampayuttaduka») are no part of a reading (`HEADINGS_OFF_READINGS`,
+2026-12-28). They hung from the word before or after: Dhs I.1, `nīvaraṇā nīvaraṇanīvaraṇasampayuttaduka` for `nīvaraṇā`.
+Their words are taken out of the reading, by its address, where that brings it nearer the lemma. If what is left is the
+lemma, or the same words joined by sandhi, there is no note. A reading that is all heading stands, against the VRI's title.
+
 ## 8. Cutting the next unit's title
 
 The VRI text can end with the next unit's title. The engine searches backwards for
@@ -449,6 +454,12 @@ notes, beside 9,970 of Eᵉ.
   manual review. 3,824 were taken out of the corpus. 1,667 more, found on one side only and not
   supported by that check, are still published as `absent`.
 - **Additions not confirmed** by the check no longer use the score of the confirmed ones.
+- **A reading that is not on the page it cites** (`NOT_ON_PAGE_OUT`, 2026-12-28). It is set aside when, on that page
+  and the ones beside it, the reading is not there and at least one of its words is not there either. Being on the page
+  proves nothing and gives nothing. It is judged as published, with its lemma cut to
+  what the note needs. Nasals, doubled letters, `ññ` for `ṃy`, `ā` for `a`, joined words and «…pe…» make no difference. Only readings
+  not found at their exact words are looked for. The Paṭṭhāna, the PTS Jātaka, an edition's own apparatus, the readings
+  confirmed one by one, Mᵉ, and readings without a page, or beside a page the copy lacks, are not looked at.
 
 **Since 26 December 2026**:
 

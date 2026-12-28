@@ -1008,3 +1008,16 @@ def test_no_step_puts_the_cut_words_back(uid, cut):
     texts = c.texts(U, c.locate(U, uid), {}, sheets=sheets)
     notes = c.variantes(texts, {}, sheets)
     assert notes and not [v for v in notes if cut & set((v.readings.get('Ee') or '').split())]
+
+
+def test_the_headings_of_the_mahasangiti_are_no_part_of_its_readings():
+    """Dhs I.1: the heading of the next group hung from the word before it («nīvaraṇā
+    nīvaraṇanīvaraṇasampayuttaduka»), or that of its own from the word after («upādinnattika …»)."""
+    from foureditions.alignment import collate as c
+    U, sheets, report = c._units(), {}, {}
+    notes = c.variantes(c.texts(U, c.locate(U, 'Dhs I.1'), {}, sheets=sheets), report, sheets)
+    ms = {v.position: (v.base, v.readings['Ms']) for v in notes if v.readings.get('Ms')}
+    assert ms[23] == ('upādiṇṇupādāniyā', 'upādinnupādāniyā')
+    assert 467 not in ms and 277 not in ms
+    assert not [r for b, r in ms.values() if b == 'dhammā' and r != b]
+    assert ms[195][1].startswith('cūḷantaraduka')           # against the VRI's own title it stands

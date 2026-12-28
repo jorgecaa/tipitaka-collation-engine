@@ -1107,6 +1107,35 @@ def test_una_ausencia_falsa_no_se_publica():
     assert unknown.unreliable_of('Ee', 'base', {}, '') is None
 
 
+def test_a_reading_that_is_not_on_the_page_it_cites_is_set_aside(monkeypatch):
+    """It serves to discard, not to affirm (2026-12-28): a missing word sets the reading aside; what the
+    page writes otherwise, abbreviates or orders otherwise does not, and without a page nothing is decided."""
+    from foureditions.apparatus import collated as c
+    from foureditions.alignment.collate import Variant
+    from foureditions.sources import raw_map
+    page = 'uppanne mūlacīvare …pe… pañcāhā kāretabbaṃ. mā āyasmā evaṃ, saññojana kinnu kho sukhañca ariyā.'.split()
+    monkeypatch.setattr(raw_map, 'sheet', lambda sig, ref: (page, []) if ref in ('M I 11', 'M I 12', 'M I 13') else None)
+    c._letters_around.cache_clear()
+    readings = ['uppanne mūlacīvare pañcāhā', 'māyasmā', 'kiṃ nu kho', 'sukhañca', 'pañcāhā uppanne',
+                'pañcāhā paṇṇattivāro', 'pañcāhā paṇṇattivāro', 'pañcāhā paṇṇattivāro', 'pañcāhā paṇṇattivāro', 'pañcāhā paṇṇattivāro']
+    pages, checks = ['M I 12'] * 7 + ['M I 13', 'M I 99', None], [None] * 6 + ['literal', None, None, None]
+    notes = [{'_k': i, 'lema': 'x', 'posicion': i, 'testigos': {'Ee': {'lectura': r}}, 'paginas': {'Ee': p},
+              'direcciones': {'Ee': {'check': k}}} for i, (r, p, k) in enumerate(zip(readings, pages, checks))]
+    # what the base's own words do in a long lemma is no word of the edition: they are taken out
+    notes.append({'_k': 10, 'lema': 'kāretabbo paṇṇattivāro', 'posicion': 10, 'paginas': {'Ee': 'M I 12'},
+                  'testigos': {'Ee': {'lectura': 'kāretabbaṃ paṇṇattivāro'}}, 'direcciones': {}})
+    variants = {n['_k']: (Variant(n['posicion'], n['lema'], {'Ee': n['testigos']['Ee']['lectura']}), n['_k'], 1, True)
+                for n in notes}
+    assert c._page_letters('saṃyojana') == c._page_letters('saññojana')
+    excluded, counts = {}, {}
+    try:
+        c._set_aside_not_on_page('MN 2', notes, variants, excluded, {}, {}, counts)
+    finally:
+        c._letters_around.cache_clear()
+    assert list(excluded) == [(5, 'Ee')] and excluded[(5, 'Ee')][0] == c.NOT_ON_PAGE
+    assert sum(counts.values()) == 1
+
+
 def test_the_pe_half_of_a_note_keeps_the_mark_of_a_passage():
     """AN 4.273 (2026-12-24): Eᵉ abbreviates where Cᵉ writes part of the passage, and the note is split
     in two. The half `inserts …pe…` also carries Cᵉ's reading, and must say it is a passage."""

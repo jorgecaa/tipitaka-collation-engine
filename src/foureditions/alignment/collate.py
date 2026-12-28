@@ -6769,6 +6769,75 @@ def _trim_apart(v, t: str, agree: dict, quiet: dict):
         address={t: where} if where else None)
 
 
+#: **The headings of the Mahāsaṅgīti's editors are no part of a reading** (Jorge, 2026-12-28). It heads
+#: each group («13. Nīvaraṇanīvaraṇasampayuttaduka»), and the heading hung from the word before or
+#: after: Dhs I.1, «nīvaraṇā nīvaraṇanīvaraṇasampayuttaduka» for «nīvaraṇā», «upādinnattika
+#: upādinnupādāniyā» for «upādiṇṇupādāniyā». Its words are taken out where that brings the reading
+#: nearer the lemma; a reading that is all heading stands, against the VRI's title. `False`: as before.
+HEADINGS_OFF_READINGS = True
+
+
+def _heading_flags(t: str, where: dict, sheet_words) -> list:
+    """`[(collation word, whether its segment is a heading)]` from the address of a reading of Mᵉ,
+    or `[]` where the segments are not found in one file."""
+    from foureditions.sources import layout_kinds, ms, ms_books
+    (r1, a), (r2, b) = where['start'], where['end']
+    try:
+        # one file may hold several rules (`pli-tv-bu-vb-as1-7`)
+        sc = ms.file_of(r1.split(':')[0])
+        texts = layout_kinds._ms_by_ref(sc) if sc else {}
+    except (ms.MSError, FileNotFoundError):
+        return []
+    refs = list(texts)
+    if r1 not in texts or r2 not in texts:
+        return []
+    out = []
+    for r in refs[refs.index(r1):refs.index(r2) + 1]:
+        n = len(pn.normalize(texts[r], 'ms').split())
+        i, j = a if r == r1 else 1, b if r == r2 else n
+        there = _sheet_span(sheet_words, (r, i), (r, j)) if i <= j else []
+        if there is None or len(there) != j - i + 1 or j > n:
+            return []
+        heading = ms_books.segment_kind(sc, r) == ms_books.HEADING
+        out += [(x, heading, (r, i + k)) for k, w in enumerate(there) for x in _for_collation(w).split()]
+    return out
+
+
+def _headings_off(v, t: str, sheet_words, agree: dict, quiet: dict, report: dict):
+    """The note of Mᵉ without the headings its reading carries (`HEADINGS_OFF_READINGS`); None if
+    what is left is the lemma, or differs from it only as sandhi writes it (`saññojanā`)."""
+    from foureditions.alignment.bounds import distance
+    where = (v.address or {}).get(t)
+    if not where or not v.readings.get(t):
+        return v
+    got = _heading_flags(t, where, sheet_words)
+    kept = [x for x in got if not x[1]]
+    letters = ''.join(v.readings[t].split()).lower()
+    if not kept or len(kept) == len(got) or ''.join(x[0] for x in got).lower() != letters:
+        return v
+    reading, lemma = ' '.join(x[0] for x in kept), ''.join(v.base.split())
+    if distance(''.join(reading.split()), lemma) >= distance(letters, lemma):
+        return v
+    report['Ms: rótulos quitados de la lectura'] = report.get('Ms: rótulos quitados de la lectura', 0) + 1
+    _OTHER_TEXT.pop((v.position, t), None)
+    words, own = v.base.split(), reading.split()
+    first = v.position - len(words) + 1
+    if ''.join(own) == lemma or same_reading(reading, v.base, t):       # as `_hush`
+        for p in range(first, v.position + 1):
+            (quiet.get(p) or {}).pop(t, None)
+            agree.setdefault(p, {})[t] = (v.page or {}).get(t)
+        if len(own) == len(words):
+            _SAME_TEXT.update({((first + k, t)): ((first + k, first + k), x)
+                               for k, (x, y) in enumerate(zip(own, words)) if x != y})
+        return None
+    _OTHER_TEXT[(v.position, t)] = (len(words), reading)
+    if sandhi_only(v.base, reading):                                    # as the rows' loop: no note
+        return None
+    return dataclasses.replace(
+        v, readings={**v.readings, t: reading}, lectura={**(v.lectura or {}), t: _measure(v.base, reading)},
+        address={**v.address, t: {**where, 'start': kept[0][2], 'end': kept[-1][2]}})
+
+
 #: A reading over more base words than these, with less than half of them its own in any
 #: spelling, does not widen the notes of the others: it stands on its first words, up to the next
 #: note, and the witness is silent on the rest (Vin VI.10: the Eᵉ text of another passage over
@@ -7382,6 +7451,9 @@ def variantes(txt: dict, report: dict = None,
             parts[ts] = _tell_left_out(parts[ts], t, prepared[t].split(), base_txt.split(), marks,
                                        todas_las_marcas.get(t) or (), agree_t, quiet_t, sheet_words, pages_t.get(t),
                                        (sheets or {}).get(UNIT_ID), report)
+        if HEADINGS_OFF_READINGS and ts == (SIGLUM['ms'],):
+            parts[ts] = [w for v in parts[ts]
+                         if (w := _headings_off(v, ts[0], sheet_words, agree_t, quiet_t, report)) is not None]
         if apart:
             _merge_per_word(agree, agree_t)
             _merge_per_word(quiet, quiet_t)
