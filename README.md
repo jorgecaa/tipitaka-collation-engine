@@ -3,12 +3,13 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 291,711 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 291,308 notes
 with the readings of the other editions (28 December 2026). A shorter version, the
-*new style*, keeps 188,410 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 188,138 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
-The full notes have **98**, 1 of them marked unreliable, and lack **2**. This counts what is there, not
+The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
+by samples read by an AI model, the real figures are nearer **98** (96.5–98.6) and **99** (97.7–99.3). This counts what is there, not
 whether it is right: see [How much it finds](#how-much-it-finds).
 
 The source texts are included. The notes are made by a program, and they were
@@ -281,6 +282,13 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   that take several lines are no longer read as its text, and words the PTS cuts short (`dvem.`, `sam. vin.`, `aṭṭh. bhed.`) are no
   longer given as readings ([rules.md](docs/rules.md), §2 and §6). The notes changed in 80 text units; not every change was read. The complete test
   suite was run on that code: 1,616 passed, 6 were skipped and 1 failed as expected.
+- All 61 files, and the new style, were made again later on 28 December, without errors: 291,308 notes. Before a reading is published it is
+  now compared a last time with the edition's text, and 50 readings found false one by one are set aside by hand
+  ([rules.md](docs/rules.md), §9). The headings of Mᵉ's editors are no longer given as readings. In all, 368 fewer
+  readings are given as reliable; four volumes were made once more to take out the last 20 false ones. The Paṭṭhāna and
+  Mᵉ were not part of that review, and about 1,170 omissions were not read. The complete test suite was run on that code: 1,601 passed,
+  6 were skipped and 1 failed as expected. The count of what is missing was corrected after that, and the tests that use it were
+  repeated: all 100 passed.
 
 ## How much it finds
 
@@ -293,20 +301,20 @@ What the rules leave out on purpose (in the new style: spelling, sandhi, word di
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
 counted, not a sample, and each reading counts one (28 December 2026).
 
-**The new style** should have 312,995 readings. It has 95.8% of them.
+**The new style** should have 311,284 readings. It has 96.3% of them.
 
 | Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |
 |---|---|---|---|---|
-| **All** | 95.8% | 4.2% | 2.1% | 2.1% |
-| Sᵉ | 97.2% | 2.8% | 1.9% | 0.9% |
-| Kᵉ | 97.5% | 2.5% | 1.6% | 0.9% |
-| Cᵉ | 96.9% | 3.1% | 2.0% | 1.2% |
-| Mᵉ | 96.0% | 4.0% | 1.4% | 2.6% |
-| Eᵉ | 92.1% | 7.9% | 3.0% | 4.9% |
+| **All** | 96.3% | 3.7% | 2.1% | 1.6% |
+| Sᵉ | 97.3% | 2.7% | 1.9% | 0.8% |
+| Kᵉ | 97.7% | 2.3% | 1.6% | 0.8% |
+| Cᵉ | 97.1% | 2.9% | 1.9% | 1.0% |
+| Mᵉ | 96.3% | 3.7% | 1.4% | 2.3% |
+| Eᵉ | 93.4% | 6.6% | 2.9% | 3.7% |
 
-It lacks 3.1% of the places where an edition has other words, 6.6% of those where it lacks words, and
-10.2% of those where it adds words. The least complete large books are the Dhātukathā (it lacks 6.6%), the Saṃyutta (6.4%)
-and the Vinaya (6.1%).
+It lacks 2.7% of the places where an edition has other words, 5.9% of those where it lacks words, and
+9.5% of those where it adds words. The least complete large books are the Paṭṭhāna (it lacks 6.0%), the Vinaya (5.8%)
+and the Dhātukathā (5.5%).
 
 The first figures given on 27 December, 92.6% for the new style and 96.3% for the full notes, came from a count with three faults. It took
 a place for told if a note told only a part of it, it missed some words added that a note does tell, and it took words cut short
@@ -320,25 +328,47 @@ The files of the evening of 27 December were given as 94.4%, and the full notes 
 Paṭṭhāna, words cut short that it did not recognise, and differences that the notes tell with another cut. Counted as now, those files had
 95.6% and 97.7%: nearly all of the rise since then is from the count, not from the files.
 
-**The full notes** should have 465,152 readings. They have 97.7% of them, because they also show the unreliable ones.
+The files published in the morning of 28 December were given as 95.8%, and the full notes as 97.7%. That count took for missing the headings of
+Mᵉ, the numbers of footnotes, and passages said twice that the notes do tell. Counted as now, those files had 96.3% and 98.1%, the same as
+these: all of the rise is from the count. What the new files have is fewer false readings, not more readings.
+
+**The full notes** should have 463,398 readings. They have 98.1% of them, because they also show the unreliable ones.
 
 | Edition | They have | Reliable | Marked unreliable | They lack |
 |---|---|---|---|---|
-| **All** | 97.7% | 96.2% | 1.5% | 2.3% |
-| Sᵉ | 98.6% | 97.5% | 1.1% | 1.4% |
-| Kᵉ | 98.9% | 97.8% | 1.1% | 1.1% |
-| Cᵉ | 98.7% | 97.3% | 1.4% | 1.3% |
-| Mᵉ | 95.4% | 94.3% | 1.1% | 4.6% |
-| Eᵉ | 95.0% | 92.7% | 2.3% | 5.0% |
+| **All** | 98.1% | 96.6% | 1.5% | 1.9% |
+| Sᵉ | 98.7% | 97.5% | 1.1% | 1.3% |
+| Kᵉ | 99.0% | 97.9% | 1.1% | 1.0% |
+| Cᵉ | 98.8% | 97.5% | 1.4% | 1.2% |
+| Mᵉ | 97.5% | 96.3% | 1.2% | 2.5% |
+| Eᵉ | 95.9% | 93.6% | 2.3% | 4.1% |
 
 What these figures do not say:
 
 - They do not say that a reading is right, only that there is a note in that place.
 - They do not say that 4% of the text is wrong: they count the places where the editions differ, not all the words.
 - A program decides what should be there. If it sets aside a real difference by mistake, more is missing than it says. It also errs
-  the other way: with the count used before, of 36 places without a note that were read, about 5 were owed none. In the Paṭṭhāna, of 1,004
-  readings taken away on purpose, it charged 795.
+  the other way, and more often: see below.
 - The editions are compared in their digital texts, not in the printed books.
+
+**How far the count can be wrong.** All the text units are counted, so there is no error of sampling; the error is in what the program takes for
+missing or for not owed. On 28 December places drawn at random were read against the digital texts of the editions:
+
+| The count says | Read | Found |
+|---|---|---|
+| New style: missing | 60 | 23 are missing, 25 were not owed, 12 are in doubt |
+| New style: not owed | 120 | 3 were owed |
+| New style: there | 40 | all 40 have their note |
+| Full notes: missing | 40 | 13 are missing, 23 were not owed, 4 are in doubt |
+| Full notes: not owed | 80 | 2 were owed |
+
+| | The count | Estimate | 95% interval |
+|---|---|---|---|
+| New style | 96.3% | 97.7% | 96.5–98.6% |
+| Full notes | 98.1% | 98.8% | 97.7–99.3% |
+
+The estimate counts half of the places in doubt; the interval goes from none of them to all. The places were judged once, by an AI model, not by a
+philologist. Half of those not owed were read before the count was corrected. By edition and by book the error was not measured.
 
 The program is `measure_completeness`, and its results are in `research/precision/completeness.json`.
 
