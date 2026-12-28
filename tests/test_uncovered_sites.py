@@ -142,6 +142,31 @@ def test_a_difference_the_notes_tell_with_another_cut_is_told():
 
 
 @needs_dpd
+def test_what_is_only_written_otherwise_is_nothing_missing():
+    """A passage said twice, paired with its other copy: the notes give the edition's text but for `loko ti`."""
+    base = 'sassato lokoti diṭṭhiyā abhiniveso asassato lokoti'.split()
+    said = 'sassato loko ti diṭṭhiyā abhivineso asassato loko ti'.split()
+    site, note = [{'i1': 1, 'i2': 2}], [(3, 4, 'abhivineso')]
+    assert M.told_another_way(note, base, said, site, 'Ee') == {0}
+    assert M.told_another_way([], base, said, site, 'Ee') == set()            # another word there, untold
+    assert M.told_another_way(note, base, 'sassato diṭṭhiyā abhivineso asassato loko ti'.split(), site, 'Ee') == set()
+
+
+def test_the_number_of_a_footnote_is_no_letter():
+    assert M.without_note_numbers('bahu4 dinnaṃ 2tattha 12'.split()) == 'bahu dinnaṃ tattha 12'.split()
+
+
+def test_the_headings_of_the_mahasangiti_are_not_missing():
+    base = 'cittaṃ uppādetabbaṃ seyyathāpi cunda'.split()
+    words = 'cittaṃ uppādetabbaṃ parikkamanapariyāya seyyathāpi cunda'.split()
+    site, heading = [(2, 2, 2, 3)], [k == 2 for k in range(5)]
+    assert M.but_labels(base, words, heading, site) == []
+    assert M.but_labels(base, words, [False] * 5, site) == site               # a word added by the text
+    assert M.but_labels(base, words, heading, [(2, 3, 2, 3)]) == [(2, 3, 2, 3)]     # the base's word is lacking all the same
+    assert M.but_labels(base, words, heading, [(2, 3, 2, 4)]) == []
+
+
+@needs_dpd
 def test_what_the_notes_of_a_site_leave_untold():
     base = 'evaṃ dhammo ca puriso hoti'.split()
     note, plain = (1, 2, 'dhammo', 'dhammā', True, False), [False] * 5

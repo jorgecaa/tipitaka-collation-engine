@@ -606,6 +606,38 @@ def in_window(text: str, sheets: dict, e: str = 'bjt') -> tuple:
     return words[first:last], {m - first for m in marks if first <= m <= last}
 
 
+_NOTE_NUMBER = re.compile(r'^\d+(?=\D)|(?<=\D)\d+$')
+
+
+def without_note_numbers(words: list) -> list:
+    """The words without the number of a footnote joined to them (`bahu4`), which our source of Kᵉ and Sᵉ has kept."""
+    return [_NOTE_NUMBER.sub('', w) if any(c.isdigit() for c in w) else w for w in words]
+
+
+def ms_labels(sheets: dict, words: list) -> list:
+    """Per word of the Mahāsaṅgīti's text, whether its editors wrote it as a heading or a closing; all False if the
+    segments do not give those words."""
+    from foureditions.sources import ms
+    out, there = [], []
+    for ref, text in sheets.get('ms') or ():
+        sc, own = ms.file_of(ref.split(':')[0]), marks_map(text)[0]
+        there += own
+        out += [bool(sc and ms._labels(sc).get(ref, (0, False))[1])] * len(own)
+    return out if there == words else [False] * len(words)
+
+
+def but_labels(base: list, words: list, labels: list, sites: list) -> list:
+    """The sites without those that are of headings of the Mahāsaṅgīti alone, which are no readings
+    (`collate.HEADINGS_OFF_READINGS`): the words added are all of them, or the others are the base's."""
+    out = []
+    for i1, i2, j1, j2 in sites:
+        rest = [words[k] for k in range(j1, j2) if not labels[k]]
+        if len(rest) == j2 - j1 or (rest or i2 > i1) and \
+                cb.letters(map(cb.canon, rest)) != cb.letters(map(cb.canon, base[i1:i2])):
+            out.append((i1, i2, j1, j2))
+    return out
+
+
 def aligned(uid: str, folder: str, only: str = '') -> tuple:
     """What is compared of a unit, the same for the two styles: `(record, words of the base, its marks, whether
     they are those collated, {witness: (words, marks, blocks)})`."""
@@ -633,7 +665,10 @@ def aligned(uid: str, folder: str, only: str = '') -> tuple:
         t = txt.get(cb.KEY.get(w))
         if t:
             ww, wmarks = in_window(t, sheets) if w == 'Ce' else marks_map(t)
-            found[w] = (ww, wmarks, blocks(base, ww))
+            labels = ms_labels(sheets, ww) if w == 'Ms' else ()
+            ww = without_note_numbers(ww)
+            bl = blocks(base, ww)
+            found[w] = (ww, wmarks, but_labels(base, ww, labels, bl) if any(labels) else bl)
     return acta, base, bmarks, bw == base, found
 
 
@@ -677,10 +712,27 @@ _TWICE = re.compile(r'([^aāiīuūeo])\1')
 BESIDE_TOLD = 3
 
 
-def told_another_way(notes: list, base: list, words: list, rows: list) -> set:
+@functools.lru_cache(maxsize=1 << 16)
+def only_written(lemma: str, reading: str, witness: str, new_style: bool) -> bool:
+    """Whether two texts differ only in what is no loss as a site either (`classify`): the division of the words
+    (`lokoti`, `loko ti`), sandhi, spelling by rule; in the new style, all that it does not owe (`outside`)."""
+    from foureditions.alignment import collate as co
+    from foureditions.apparatus import collated
+    if not lemma or not reading:
+        return False
+    a, b = ([cb.canon(w) for w in x.split()] for x in (lemma, reading))
+    return cb.letters(a) == cb.letters(b) or co.same_reading(reading, lemma, witness) \
+        or co.canonical_sandhi(reading) == co.canonical_sandhi(lemma) \
+        or collated.is_elision(lemma, reading) or collated.only_juncture(lemma, reading) \
+        or cb.spelling_by_rule(lemma, reading, witness == 'Ee') or new_style and outside(lemma, reading)
+
+
+def told_another_way(notes: list, base: list, words: list, rows: list, witness: str = '', new_style: bool = False) -> set:
     """Which of `rows` (their places in the list) the notes tell already, paired with other words: the notes are put into
     the whole base, and where what comes out is the edition's text, `BESIDE_TOLD` words around too, nothing is missing.
-    `notes`: `(first, end, reading)` of those shown."""
+    `notes`: `(first, end, reading)` of those shown. What is only written otherwise (`only_written`) is nothing missing:
+    until 2026-12-28 it was, and in a passage said twice, paired with its other copy, one `loko ti` for `lokoti` made
+    the whole passage a loss."""
     from rapidfuzz.distance import Indel
     from foureditions.apparatus import xml_notes_new_style as ns
     made, whence, at = [], [], 0
@@ -693,13 +745,20 @@ def told_another_way(notes: list, base: list, words: list, rows: list) -> set:
         at = b
     made += base[at:]
     whence += [*range(at, len(base)), len(base)]
-    left = []                                       # stretches of the base where something is
-    for tag, i1, i2, *_ in Indel.opcodes([ns._nasal(w) for w in made], [ns._nasal(w) for w in words]):
-        if tag != 'equal':
-            left.append((whence[i1], whence[i2 - 1] + 1 if i2 > i1 else whence[i1]))
+    spans = []                                      # what differs, a word lacking and another added there as one
+    for tag, i1, i2, j1, j2 in Indel.opcodes([ns._nasal(w) for w in made], [ns._nasal(w) for w in words]):
+        if tag == 'equal':
+            continue
+        if spans and spans[-1][1] == i1 and spans[-1][3] == j1:
+            spans[-1][1], spans[-1][3] = i2, j2
+        else:
+            spans.append([i1, i2, j1, j2])
+    # stretches of the base where something is
+    left = [(whence[i1], whence[i2 - 1] + 1 if i2 > i1 else whence[i1]) for i1, i2, _, _ in spans]
     starts, ends = [x[0] for x in left], list(itertools.accumulate((x[1] for x in left), max))
-    return {k for k, r in enumerate(rows) if bisect.bisect_left(ends, r['i1'] - BESIDE_TOLD)
-            >= bisect.bisect_right(starts, r['i2'] + BESIDE_TOLD)}
+    return {k for k, r in enumerate(rows) if all(
+        only_written(' '.join(made[spans[n][0]:spans[n][1]]), ' '.join(words[spans[n][2]:spans[n][3]]), witness, new_style)
+        for n in range(bisect.bisect_left(ends, r['i1'] - BESIDE_TOLD), bisect.bisect_right(starts, r['i2'] + BESIDE_TOLD)))}
 
 
 def cut_short(base: list, said: list, any_ending: bool = False) -> bool:
@@ -983,7 +1042,7 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
             lost = [r for r in rows if r['witness'] == w and r['class'] in LOSS]
             said = [(x[0], x[1], x[3]) for x in published.get(w, ()) if not x[5] and (
                 x[4] or outside(x[2], x[3], patthana))] if lost else []
-            for k in told_another_way(said, base, ww, lost) if said else ():
+            for k in told_another_way(said, base, ww, lost, w, kept is not None) if said else ():
                 lost[k]['class'] = TOLD_ELSEWHERE
                 counts[w]['S'] -= 1
         if parts and patthana and (uid, w) in _CELLS:
