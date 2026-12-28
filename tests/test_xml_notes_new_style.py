@@ -132,6 +132,11 @@ def test_the_coverage_leaves_out_the_titles():
     assert m.only_title(4, 5, titles, aside['Ms'], False)
     assert not m.only_title(4, 5, titles, aside['Ms'], True)
     assert not m.only_title(2, 2, titles, aside['Ms'], False)
+    # the own count of the Paṭṭhāna: only what the note set aside as a title says, and nothing if text is set aside there too
+    title = (4, 5, 'anulomaṃ', '', f'{collated.TITULO}: {collated.HEADING_ONLY}')
+    assert m.of_a_title('anulomaṃ', '', 4, 5, [title]) and not m.of_a_title('kātabbo', '', 4, 5, [title])
+    assert not m.of_a_title('anulomaṃ', '', 4, 5, [title, (4, 5, 'anulomaṃ', 'nava', f'{collated.TITULO}: cuerpo de texto')])
+    assert not m.of_a_title('anulomaṃ', '', 4, 5, [])
 
 
 def test_a_complete_regeneration_ends_with_the_new_style(tmp_path, monkeypatch):

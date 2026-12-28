@@ -50,7 +50,8 @@ publish titles, labels and closings as variants (`collated.HEADINGS_NOT_VARIANTS
 set aside by that rule counted as a loss: Mᵉ, which writes the titles as bare stems, fell from
 49.9 % to 17.9 % in the new style with its readings of the text untouched. Left out are the sites
 whose base words are all headings of the VRI (`title_words`), and those a reading set aside as a
-title touches (`title_reasons`).  Weighted as the
+title touches (`title_reasons`); in the own count of the Paṭṭhāna, those such a reading has the words of
+(`of_a_title`).  Weighted as the
 coverage estimate (each site 1/words of its unit), 95 % intervals by a bootstrap over units.
 Writes `var/investigacion/uncovered-sites.tsv` (every site, with its context) and
 `research/precision/uncovered_sites.json`.  Named `measure_`: outside the collation
@@ -583,6 +584,17 @@ def only_title(i1: int, i2: int, titles: list, aside: set, is_covered: bool) -> 
     return not is_covered and any(i in aside for i in (range(i1, i2) if i2 > i1 else (i1 - 1, i1)))
 
 
+def of_a_title(lemma: str, reading: str, i1: int, i2: int, aside: list) -> bool:
+    """Whether what is left untold is of titles alone: every note set aside there is for that, and one of them has
+    these words. `aside`: `(first base word, the one after its last, lemma, reading, why)` of the witness. A text the
+    edition has where the VRI has a title is owed."""
+    from foureditions.apparatus import collated
+    alone = {f'{collated.TITULO}: {x}' for x in (collated.HEADING_ONLY, collated.TITLE_ON_COLOPHON, 'colofón')}
+    here = [x for x in aside if x[0] <= max(i2, i1 + 1) and x[1] >= i1]
+    return bool(here) and all(x[4] in alone for x in here) and any(
+        set(lemma.split()) <= set(x[2].split()) and set(reading.split()) <= set(x[3].split()) for x in here)
+
+
 def in_window(text: str, sheets: dict, e: str = 'bjt') -> tuple:
     """`marks_map` of the words of `text` the collation compares: those between the borders of the unit's window
     (`collate._window_exception`), where it has one. `collate.texts` gives the pages where the unit is, with its
@@ -979,11 +991,14 @@ def classify(uid: str, folder: str, notes: dict, kept: dict = None, data: tuple 
                     if w in e['lecturas']]
             rows = [r for r in rows if r['witness'] != w or r['class'] not in LOSS]
             left = left_untold(uid, w, said, base, ww, wmarks, titles, bmarks)
+            put_aside = [(a, b, acta['notas'][e['k']].get('lema') or '', _text(x.get('que')).lower(), x.get('por') or '')
+                         for e, a, b in entries for v, x in (e.get('apartan') or {}).items() if v == w and x]
             for i1, i2, lem, rd, before, after, *its in left:
-                cls = LOSS[0] if hidden.near(i1, i2, 1) else LOSS[1]
+                titled = collated.HEADINGS_NOT_VARIANTS and of_a_title(lem, rd, i1, i2, put_aside)
+                cls = 'no se debe: título o rótulo' if titled else LOSS[0] if hidden.near(i1, i2, 1) else LOSS[1]
                 rows.append({'unit': uid, 'words': n, 'witness': w, 'i1': i1, 'i2': i2, 'base': lem, 'reading': rd,
                              'class': cls, 'context': f'{before} [{lem}] {after} || {its[0]} [{rd}] {its[1]}'})
-            counts[w]['S'] = counts[w]['T'] + len(left)
+            counts[w]['S'] = counts[w]['T'] + sum(r['witness'] == w and r['class'] in LOSS for r in rows)
     return rows, counts, marks_ok
 
 
