@@ -4482,14 +4482,22 @@ def _printed_truncations_py(raw: str, libro=None) -> frozenset:
 def _printed_nasal_cuts(raw: str, libro=None) -> frozenset:
     """As `_printed_truncations`, for the words cut short at an `m` or an `n`: `dvem.` for `dvemāsappaṭicchannānaṃ`
     (Vin VI.79). The PTS also writes the niggahīta so, and the point may end a sentence (`saraṇam.`): they cut
-    nothing by themselves, and the base decides (`cut_at_a_nasal`)."""
+    nothing by themselves, and the base decides (`cut_at_a_nasal`). So too a form the pages also print elided:
+    `aṭṭh. bhed.` (Vin VIII.56) is cut, `aṭṭh’ eva` and `bhed’ -ānuvattā` are not."""
+    from foureditions.alignment import truncations_source as ts
     impreso = pn.normalize(raw, 'pts', libro=libro, signs=True)
-    cut, whole = collections.Counter(), collections.Counter()
+    cut, whole, elided = collections.Counter(), collections.Counter(), collections.Counter()
     for m in _CUT_WORD.finditer(impreso):
         ws = _for_collation(pn.for_comparison(m.group(1))).split()
-        if ws and ws[-1][-1] in 'mn' and len(ws[-1]) > 1 and not a_letter(ws[-1]):
-            (cut if m.group(2) == '.' else whole)[ws[-1]] += 1
-    return frozenset(w for w, n in cut.items() if n > whole[w])
+        if not ws or len(ws[-1]) < 2 or a_letter(ws[-1]):
+            continue
+        w = ws[-1]
+        if w[-1] in 'mn':
+            (cut if m.group(2) == '.' else whole)[w] += 1
+        elif w[-1] not in _WORD_FINAL:
+            (elided if m.group(1).endswith('’') else cut if m.group(2) == '.' else whole)[w] += 1
+    return frozenset(w for w, n in cut.items() if n > whole[w] and (
+        w[-1] in 'mn' or n <= whole[w] + elided[w] and ts.decision(libro, w) != 'palabra'))
 
 
 def cut_at_a_nasal(base: str, reading: str, cut: frozenset) -> bool:

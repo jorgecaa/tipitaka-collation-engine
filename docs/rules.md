@@ -271,6 +271,8 @@ number of its word.
   `dukkhasamudayo`. One that ends in `m` or `n` (`dvem.` for `dvemāsappaṭicchannānaṃ`, Vin VI.79) may also be
   a niggahīta at the end of a sentence: it counts as cut only where the reading is the base's words, in
   order, and lacks three letters or more (`cut_at_a_nasal`, 2026-12-28).
+  So too a form the pages also print elided: `aṭṭh. bhed.` for `aṭṭhārasa bhedakaravatthūni` (Vin VIII.56)
+  is cut, `aṭṭh’ eva` is not.
 
 ## 7. Mᵉ is collated apart
 

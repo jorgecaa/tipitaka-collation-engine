@@ -989,7 +989,18 @@ def test_a_word_as_often_whole_as_with_a_point_is_not_cut():
     assert 'saraṇam' not in c._printed_nasal_cuts('buddhaṃ saraṇam gacchāmi. dhammaṃ saraṇam.')
 
 
-@pytest.mark.parametrize('uid, cut', [('Vin II.64', {'ūn'}), ('Vin VI.79', {'dvem'})])
+def test_a_form_also_printed_elided_is_cut_only_where_the_base_says_so():
+    """`aṭṭh’ eva` counted as `aṭṭh` whole, and `aṭṭh. bhed.` passed for a reading (Vin VIII.56)."""
+    from foureditions.alignment import collate as c
+    raw = "kati bhūmiyo 'ti aṭṭh. bhed. bhūmiyo. aṭṭh' eva pārājikā. aṭṭh' ettha. bhed' -ānuvattā"
+    cut = c._printed_nasal_cuts(raw)
+    assert {'aṭṭh', 'bhed'} <= cut
+    assert 'aṭṭh' not in c._printed_nasal_cuts(raw + ' aṭṭh aṭṭh')
+    assert c.cut_at_a_nasal('aṭṭhārasa bhedakaravatthūni', 'aṭṭh bhed', cut)
+    assert not c.cut_at_a_nasal('bhedānuvattadubbaca', 'bhed ānuvattā dubbaca', cut)
+
+
+@pytest.mark.parametrize('uid, cut', [('Vin II.64', {'ūn'}), ('Vin VI.79', {'dvem'}), ('Vin VIII.56', {'aṭṭh'})])
 def test_no_step_puts_the_cut_words_back(uid, cut):
     """`_tell_left_out` compares the two texts again, and gave them as readings."""
     from foureditions.alignment import collate as c
