@@ -1126,7 +1126,9 @@ def test_a_reading_that_is_not_on_the_page_it_cites_is_set_aside(monkeypatch):
                   'testigos': {'Ee': {'lectura': 'kāretabbaṃ paṇṇattivāro'}}, 'direcciones': {}})
     variants = {n['_k']: (Variant(n['posicion'], n['lema'], {'Ee': n['testigos']['Ee']['lectura']}), n['_k'], 1, True)
                 for n in notes}
-    assert c._page_letters('saṃyojana') == c._page_letters('saññojana')
+    assert c._on_the_page('saṃyojana', c._page_letters('saññojana'))
+    # the `y` after a nasal is not taken: 31 true readings were set aside for it (MN 129, SN 1.49)
+    assert c._on_the_page('yāvatā hoti', c._page_letters('dukkhaṃ yāvatā hoti'))
     excluded, counts = {}, {}
     try:
         c._set_aside_not_on_page('MN 2', notes, variants, excluded, {}, {}, counts)

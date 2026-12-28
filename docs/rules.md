@@ -460,6 +460,24 @@ notes, beside 9,970 of Eᵉ.
   what the note needs. Nasals, doubled letters, `ññ` for `ṃy`, `ā` for `a`, joined words and «…pe…» make no difference. Only readings
   not found at their exact words are looked for. The Paṭṭhāna, the PTS Jātaka, an edition's own apparatus, the readings
   confirmed one by one, Mᵉ, and readings without a page, or beside a page the copy lacks, are not looked at.
+- **The last check** (`LAST_CHECK`, `apparatus/last_check.py`, 2026-12-28). When every other rule has spoken, the base
+  with all the notes of an edition is set against that edition's text. A reading is set aside, never let in, when
+  1. with the notes beside it, it gives the base again (one adds `vedanā`, the next gives `khandho` for
+     `vedanākkhandho`);
+  2. without it the edition is better explained in every stretch compared, short and long, and in the nearest no more
+     than 2 letters are left unexplained: a word told in two notes, a false absence, a word of another place;
+  3. the edition prints there the phrase as the base has it, and not the phrase the note makes. Only phrases the base has once.
+     Where the edition's text also has the units beside (whole pages of the PTS), the note has to say what one of those
+     has in the base: the `aniccā` of SN 22.12 in SN 22.14;
+  4. it is one of several absences side by side and the edition prints them all (`tassatthi muñcitabbaṃ tassa`, Nidd I 14);
+  5. the words it adds hold the opening of this sutta again or of one beside: the note ran on into the next (AN 4.61, Eᵉ).
+
+  A reading that brings the base nearer to the edition by itself stays. Length of vowels, doubled letters and the kind
+  of nasal are not judged. The Paṭṭhāna, and Eᵉ in the Yamaka, are only asked the first question.
+
+  After it, a reading that is its lemma, spelling aside, with a heading before or after is set aside
+  (`HEADING_BESIDE_OUT`: `cakkavaggo cattārīmāni`), and so are the few that no rule tells from a good one, checked one by
+  one against the edition's text (`editorial/cotejo/falsas-una-por-una.json`).
 
 **Since 26 December 2026**:
 

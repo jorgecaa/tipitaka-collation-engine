@@ -1,0 +1,215 @@
+{
+ "descripcion": "Lecturas y ausencias falsas, comprobadas una por una contra el texto de la edición, que ninguna regla de `apparatus/last_check.py` separa de una buena. Se apartan al final, las haya admitido quien las haya admitido (`collated.false_one_by_one`). «posicion» y «lema» son los de la nota; «lectura» vacía es una ausencia. Una fila que ya no coincide con ninguna nota no hace nada.",
+ "lecturas": [
+  {
+   "unidad": "Kv I.85",
+   "testigo": "Ee",
+   "posicion": 243,
+   "lema": "sukhavedaniyo",
+   "lectura": "dukkhavedanīyo"
+  },
+  {
+   "unidad": "AN 4.153",
+   "testigo": "Ee",
+   "posicion": 8,
+   "lema": "paññābalaṃ vīriyabalaṃ",
+   "lectura": "paṭisaṅkhānabalaṃ bhāvanābalaṃ"
+  },
+  {
+   "unidad": "Nidd II 23",
+   "testigo": "Ce",
+   "posicion": 2000,
+   "lema": "nīcaṃ",
+   "lectura": "nīcaṃ ṭhapento paraṃ uccaṃ"
+  },
+  {
+   "unidad": "SN 35.33",
+   "testigo": "Ce",
+   "posicion": 89,
+   "lema": "byādhidhammaṃ",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 35.33",
+   "testigo": "Ce",
+   "posicion": 93,
+   "lema": "sabbaṃ bhikkhave maraṇadhammaṃ",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 35.33",
+   "testigo": "Ce",
+   "posicion": 97,
+   "lema": "sabbaṃ bhikkhave sokadhammaṃ",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 35.33",
+   "testigo": "Ce",
+   "posicion": 100,
+   "lema": "sabbaṃ bhikkhave",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 35.33",
+   "testigo": "Ce",
+   "posicion": 105,
+   "lema": "sabbaṃ bhikkhave khayadhammaṃ",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 35.33",
+   "testigo": "Ce",
+   "posicion": 109,
+   "lema": "sabbaṃ bhikkhave vayadhammaṃ",
+   "lectura": ""
+  },
+  {
+   "unidad": "Vin VIII.14",
+   "testigo": "Ce",
+   "posicion": 145,
+   "lema": "uccāsaddaṃ mahāsaddaṃ karontā",
+   "lectura": "sīsappacālakaṃ"
+  },
+  {
+   "unidad": "AN 4.129",
+   "testigo": "Ee",
+   "posicion": 85,
+   "lema": "upāsakaparisā",
+   "lectura": "upāsikāparisā"
+  },
+  {
+   "unidad": "AN 4.129",
+   "testigo": "Ee",
+   "posicion": 94,
+   "lema": "upāsikāparisā ānandaṃ",
+   "lectura": "khattiyaparisā rājānaṃ cakkavattiṃ"
+  },
+  {
+   "unidad": "AN 4.17",
+   "testigo": "Ee",
+   "posicion": 8,
+   "lema": "gacchati",
+   "lectura": "gacchati na"
+  },
+  {
+   "unidad": "AN 4.17",
+   "testigo": "Ee",
+   "posicion": 10,
+   "lema": "gacchati",
+   "lectura": "gacchati na"
+  },
+  {
+   "unidad": "AN 4.17",
+   "testigo": "Ee",
+   "posicion": 30,
+   "lema": "kāḷapakkheva",
+   "lectura": "sukkapakkhe va"
+  },
+  {
+   "unidad": "AN 7.38",
+   "testigo": "Ee",
+   "posicion": 99,
+   "lema": "vihareyyāti sattamaṃ",
+   "lectura": "viharatī ti"
+  },
+  {
+   "unidad": "SN 34.2",
+   "testigo": "Ee",
+   "posicion": 101,
+   "lema": "hoti",
+   "lectura": "hoti samādhismiṃ vuṭṭhānakusalo ca tatra bhikkhave yvāyaṃ jhāyī samādhismiṃ samādhikusalo ca"
+  },
+  {
+   "unidad": "SN 34.2",
+   "testigo": "Ee",
+   "posicion": 103,
+   "lema": "ṭhitikusalo",
+   "lectura": "vuṭṭhānakusalo"
+  },
+  {
+   "unidad": "SN 34.19",
+   "testigo": "Ee",
+   "posicion": 7,
+   "lema": "samāpattimūlakasappāyakārīsuttaṃ sāvatthinidānaṃ cattārome bhikkhave jhāyī katame cattāro",
+   "lectura": "samāpattisātaccakārī sāvatthi cattārome bhikkhave jhāyī katame cattāro"
+  },
+  {
+   "unidad": "SN 34.20-27",
+   "testigo": "Ee",
+   "posicion": 38,
+   "lema": "na",
+   "lectura": "na samādhismiṃ vuṭṭhānakusalo idha pana bhikkhave ekacco jhāyī samādhismiṃ ṭhitikusalo"
+  },
+  {
+   "unidad": "SN 34.20-27",
+   "testigo": "Ee",
+   "posicion": 39,
+   "lema": "ca",
+   "lectura": "ca hoti"
+  },
+  {
+   "unidad": "SN 34.20-27",
+   "testigo": "Ee",
+   "posicion": 50,
+   "lema": "hoti",
+   "lectura": "hoti na"
+  },
+  {
+   "unidad": "SN 34.20-27",
+   "testigo": "Ee",
+   "posicion": 51,
+   "lema": "samādhismiṃ",
+   "lectura": "samādhismiṃ kallitakusalo samādhismim"
+  },
+  {
+   "unidad": "SN 34.20-27",
+   "testigo": "Se",
+   "posicion": 50,
+   "lema": "hoti",
+   "lectura": "hoti na samādhismiṃ kallitakusalo"
+  },
+  {
+   "unidad": "SN 34.20-27",
+   "testigo": "Ke",
+   "posicion": 50,
+   "lema": "hoti",
+   "lectura": "hoti na samādhismiṃ kallitakusalo"
+  },
+  {
+   "unidad": "SN 45.96",
+   "testigo": "Ee",
+   "posicion": 36,
+   "lema": "bhikkhu",
+   "lectura": "bhikkhu sīlam nissāya sīle patiṭṭhāya ariyam aṭṭhaṅgikam maggam bhāvento"
+  },
+  {
+   "unidad": "SN 45.96",
+   "testigo": "Ee",
+   "posicion": 61,
+   "lema": "evaṃ",
+   "lectura": "evameva"
+  },
+  {
+   "unidad": "Nidd I 14",
+   "testigo": "Se",
+   "posicion": 2008,
+   "lema": "yassatthi",
+   "lectura": "tassatthi"
+  },
+  {
+   "unidad": "Nidd I 14",
+   "testigo": "Ke",
+   "posicion": 2008,
+   "lema": "yassatthi",
+   "lectura": "tassatthi"
+  },
+  {
+   "unidad": "Nidd I 14",
+   "testigo": "Ee",
+   "posicion": 2008,
+   "lema": "yassatthi",
+   "lectura": "tassatthi"
+  }
+ ]
+}

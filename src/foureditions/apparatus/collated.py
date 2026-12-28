@@ -795,13 +795,20 @@ _PE_MARK = re.compile(r'[-–]?\s*(?:…|\.{2,})\s*(?:pe|la|pa)\s*(?:…|\.{2,})
 _PAGE_STEP = {'Ce': 2}
 
 
-def _page_letters(text: str) -> str:
-    """The letters of a text without its abbreviation marks, one for all nasals (and `ññ` as `ṃy`), no long `ā`, no `a`
+def _page_letters(text: str) -> tuple:
+    """The letters of a text without its abbreviation marks, one for all nasals, no long `ā`, no `a`
     before another vowel and no letter doubled: what only the joining or the spelling of two words
-    changes («satta anusayā», «sattānusayā»)."""
+    changes («satta anusayā», «sattānusayā»). Twice: as they are, and with `ññ` as `ṃy`, which would
+    take the `y` of a word after a nasal («dukkhaṃ yāvatā») if it were the only one."""
     t = ''.join(letters(_PE_MARK.sub(' ', text).split()))
-    t = re.sub('ṃ+y?', 'ṃ', re.sub('[ṅñṇnmṁ]', 'ṃ', t)).replace('ā', 'a')
-    return re.sub(r'(.)\1+', r'\1', re.sub('a(?=[aiīuūeo])', '', t))
+    t = re.sub('[ṅñṇnmṁ]', 'ṃ', t).replace('ā', 'a')
+    return tuple(re.sub(r'(.)\1+', r'\1', re.sub('a(?=[aiīuūeo])', '', x)) for x in (t, re.sub('ṃ+y?', 'ṃ', t)))
+
+
+def _on_the_page(text: str, there: tuple) -> bool:
+    """Whether `text` is in the page `there` (`_letters_around`). Its last `a` is dropped where the next
+    word of the page begins with a vowel."""
+    return any(a.rstrip('a') in b for a, b in zip(_page_letters(text), there))
 
 
 @functools.lru_cache(maxsize=512)
@@ -851,15 +858,108 @@ def _set_aside_not_on_page(uid: str, notes: list, variants: dict, excluded: dict
                                         + list(grafia.get(key) or {}))[0].readings
             reading = short.get(s) or t['lectura']
             # as a whole or word by word: words that are all there, apart or in another order, are the
-            # edition's (it abbreviates between them). The last `a` is dropped where the next word of
-            # the page begins with a vowel
-            if _page_letters(reading).rstrip('a') in there \
-                    or all(_page_letters(w).rstrip('a') in there for w in reading.split()):
+            # edition's (it abbreviates between them)
+            if _on_the_page(reading, there) or all(_on_the_page(w, there) for w in reading.split()):
                 continue
             excluded[(key, s)] = (NOT_ON_PAGE, '', (note.get('puntajes') or {}).get(s),
                                   _form(note['lema'], reading))
             disputed.pop((key, s), None)
             counts['lectura|' + NOT_ON_PAGE] = counts.get('lectura|' + NOT_ON_PAGE, 0) + 1
+
+
+#: **The last check** (Jorge, 2026-12-28: «necesitamos detectar agresivamente las lecturas falsas que pasen a nuevo
+#: estilo»). The base with all the notes of an edition is set against its text, once every rule has spoken
+#: (`last_check`). It only sets aside. The editions compared by paragraphs, and the Paṭṭhāna, are asked only whether
+#: some notes together are the base again, which needs no text. `False`: as before.
+LAST_CHECK = True
+LAST_CHECK_WORSE = 'sin esta nota, la edición queda mejor explicada'
+LAST_CHECK_PRINTED = 'la edición imprime ahí la frase sin esta diferencia'
+LAST_CHECK_CANCEL = 'con las notas de al lado, vuelve a dar el texto de la VRI'
+LAST_CHECK_CROSSES = 'lo que añade trae el comienzo de otro sutta'
+
+
+def _set_aside_by_the_last_check(uid: str, record: dict, excluded: dict, disputed: dict, counts: dict,
+                                 printed: dict) -> None:
+    """Set aside the claims that `last_check` finds false. Those set aside before are read with the rest, for they too
+    say what the edition has, and keep their reason; not those the text belies: an absence belied would lend its words
+    to the note beside it that tells them again (SN 3.13)."""
+    from foureditions.apparatus import last_check
+    claims, notes, whole = {}, {n['_k']: n for n in record['notas']}, own_path.whole(uid)
+    for note in record['notas']:
+        for s, t in note['testigos'].items():
+            if _is_vri_vl(s) or '-vl' in s or t.get('completa') or t.get('silencio') not in (None, 'om.') \
+                    or not t.get('lectura') and not t.get('silencio') \
+                    or (excluded.get((note['_k'], s)) or ('',))[0] in (PRESENT, NOT_ON_PAGE):
+                continue
+            a, b, said = _said_there(note, s)
+            if 0 <= a and b <= len(record['lema_base']):
+                claims.setdefault(s, []).append((a, b, said.lower().split(), note['_k']))
+    for s, said in claims.items():
+        if all((c[3], s) in excluded for c in said):
+            continue
+        words = (printed or {}).get(sigla(s))
+        text = None if whole or not words or isinstance(words, printed_text.Paragraphs) else words
+        check = last_check.Check(record['lema_base'], text or [], said, uid)
+        found, cancel = check.false() if text else ({}, check.cancelling())
+        why = {k: LAST_CHECK_WORSE if how[1] else LAST_CHECK_PRINTED for k, how in found.items()}
+        why.update((k, LAST_CHECK_CANCEL) for keys, _ in cancel for k in keys)
+        if text:
+            why.update((k, LAST_CHECK_CROSSES) for k in check.crossing())
+        for k, reason in why.items():
+            if (k, s) in excluded:
+                continue
+            excluded[(k, s)] = (reason, '', (notes[k].get('puntajes') or {}).get(s),
+                                _form(notes[k]['lema'], notes[k]['testigos'][s].get('lectura') or ''))
+            disputed.pop((k, s), None)
+            counts['última comprobación|' + reason] = counts.get('última comprobación|' + reason, 0) + 1
+
+
+#: **A heading beside the lemma is no reading** (2026-12-28). `HEADING_ONLY` asks for the lemma letter by letter in what
+#: is left, so a spelling besides let the heading through: `upāli khiṇāsavasahassehi` for `khīṇāsavasahassehi` (Tha-ap
+#: 43, Eᵉ), `cakkavaggo cattārīmāni` for `cattārimāni` (AN 4.31, Kᵉ). Here what is left may differ in spelling, and the
+#: words added, all before or all after, are a heading by the edition's layout, by what they say (`_CLOSING`), or because
+#: they stand before the first word of the unit or after its last. `False`: as before.
+HEADING_BESIDE_OUT = True
+_CLOSING = re.compile(r'(?:\S+ ){0,3}(?:niṭṭhit|samatt)(?:aṃ|o|ā)|(?:\S+ )?\S*(?:vaggo|paṇṇāsako)(?:ti)?(?: \S+)?|'
+                      r'\S*(?:bhāṇavār(?:aṃ|o)|suttanta|mūlakaṃ|saṃyuttaṃ|vāraniddeso|uddānaṃ)')
+#: what an edition prints before a sutta that is text: where it was given
+_WHERE_GIVEN = re.compile(r'sāvatth|nidāna|tatra|bhagavā|voca|^evaṃ$|^me$|^sutaṃ$|viharati|samay')
+
+
+def _heading_beside(note: dict, s: str, reading: str, first: bool, last: bool) -> bool:
+    """Whether the reading of `s` is its lemma, spelling aside, with a heading before or after it (`HEADING_BESIDE_OUT`).
+    `first`, `last`: whether the lemma begins or ends the unit."""
+    from foureditions.apparatus.last_check import letters as plainly
+    words, lemma = reading.lower().replace('ṁ', 'ṃ').split(), ''.join(map(plainly, note['lema'].lower().split()))
+    for i in range(1, len(words)):
+        for before in (True, False):
+            more, rest = (words[:i], words[i:]) if before else (words[i:], words[:i])
+            if ''.join(map(plainly, rest)) != lemma:
+                continue
+            if _CLOSING.fullmatch(' '.join(more)) or (first if before else last) \
+                    and not any(_WHERE_GIVEN.search(w) for w in more):
+                return True
+            flags = _heading_words(note, s, words)
+            if all(flags[:i] if before else flags[i:]) and not all(flags) \
+                    and any(_names(w) or printed_text.has_a_title(w) for w in more):
+                return True
+    return False
+
+
+def _set_aside_headings_beside(record: dict, excluded: dict, disputed: dict, counts: dict) -> None:
+    """Set aside the readings that only add a heading to their lemma (`HEADING_BESIDE_OUT`)."""
+    for note in record['notas']:
+        size, end = len(note['lema'].split()), note['posicion']
+        for s, t in note['testigos'].items():
+            reading, key = t.get('lectura') or '', (note['_k'], s)
+            if key in excluded or _of_the_vri(s) or '-vl' in s or t.get('completa') \
+                    or len(reading.split()) < 2 \
+                    or not _heading_beside(note, s, reading, end - size <= 0, end >= len(record['lema_base'])):
+                continue
+            why = f'{TITULO}: {HEADING_ONLY}'
+            excluded[key] = (why, '', (note.get('puntajes') or {}).get(s), _form(note['lema'], reading))
+            disputed.pop(key, None)
+            counts['lectura|' + why] = counts.get('lectura|' + why, 0) + 1
 
 
 _INDICES = {}
@@ -1044,6 +1144,37 @@ def _one_by_one(uid: str, note: dict, s: str) -> bool:
         return said.get('silencio') == 'om.'
     a, b = (''.join(letters(x.lower().split())) for x in (want, said.get('lectura') or ''))
     return a == b
+
+
+#: **False, checked one by one against the edition's text** (2026-12-28): the few that no rule of `last_check` tells
+#: from a good one. They are set aside last, whatever let them in; a row that no longer matches does nothing.
+FALSE_BY_HAND = 'comprobada una por una: la edición no la trae'
+FALSE_ONE_BY_ONE = project_path('editorial', 'cotejo', 'falsas-una-por-una.json')
+
+
+@functools.lru_cache(maxsize=1)
+def false_one_by_one() -> dict:
+    """(unit, base position, siglum) → (the lemma, the reading; '' for an absence)."""
+    if not os.path.exists(FALSE_ONE_BY_ONE):
+        return {}
+    with open(FALSE_ONE_BY_ONE, encoding='utf-8') as fh:
+        return {(x['unidad'], x['posicion'], x['testigo']): (x['lema'], x['lectura'])
+                for x in json.load(fh)['lecturas']}
+
+
+def _set_aside_one_by_one(uid: str, record: dict, excluded: dict, disputed: dict, counts: dict) -> None:
+    rows = {k[1:]: v for k, v in false_one_by_one().items() if k[0] == uid}
+    for note in record['notas'] if rows else ():
+        for s, t in note['testigos'].items():
+            lemma, reading = rows.get((note['posicion'], sigla(s))) or (None, None)
+            said = t.get('lectura') or ''
+            if lemma != note['lema'] or '-vl' in s or (note['_k'], s) in excluded \
+                    or (said.lower() != reading if reading else said or t.get('silencio') != 'om.'):
+                continue
+            excluded[(note['_k'], s)] = (FALSE_BY_HAND, '', (note.get('puntajes') or {}).get(s),
+                                         _form(note['lema'], said))
+            disputed.pop((note['_k'], s), None)
+            counts['última comprobación|' + FALSE_BY_HAND] = counts.get('última comprobación|' + FALSE_BY_HAND, 0) + 1
 
 
 #: **Second chance** (Jorge, 2026-12-12: «un sistema de second_chance, donde la lectura que no
@@ -3032,6 +3163,11 @@ def _composed(uid: str, review: bool, state: dict) -> dict:
         _still_stand(record, let_in, excluded, counts, printed)
     if NOT_ON_PAGE_OUT and not own_path.whole(uid):
         _set_aside_not_on_page(uid, record['notas'], variants, excluded, grafia, disputed, counts)
+    if LAST_CHECK:
+        _set_aside_by_the_last_check(uid, record, excluded, disputed, counts, state['printed'])
+    if HEADING_BESIDE_OUT:
+        _set_aside_headings_beside(record, excluded, disputed, counts)
+    _set_aside_one_by_one(uid, record, excluded, disputed, counts)
     elide = tex.elide
     tex.elide = tex.elide_xml  # module: survives multiprocessing without recursion
     # **Plain `throughout`** (Jorge, 2026-10-15): no `similarly …, except as
