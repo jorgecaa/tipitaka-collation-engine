@@ -9,7 +9,7 @@ you read its results.
 - The volume target collates SN I, 271 units.
 - `regenerate` builds the full SN I XML and the other volumes. All 61 were built on
   3 December 2026 with no engine errors; their readings were not all checked one by one.
-- 158 text units are in quarantine and are not collated: fewer than two editions agree enough with the base there, or their lines
+- 124 text units are in quarantine and are not collated: fewer than two editions agree enough with the base there, or their lines
   belong to another unit. The XML does not say so at the place ([units](units.md#rows-released-from-quarantine)).
 - The base edition is always the VRI.
 - `all` and `sn1` make only small results, without the review steps. Use `regenerate`

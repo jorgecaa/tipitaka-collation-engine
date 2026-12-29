@@ -112,8 +112,9 @@ VRI belongs to a unit already collated. A locator that is not good is left aside
 
 The start of a released row does not close the window of a unit that was never in quarantine (`collate.passed_over`). The layer
 is worked out without looking at itself nor at the layers made from it, so it comes out the same each time. After it, make
-the next layer and the windows of Cᵉ again, in this order. The rows that fail the rule stay in quarantine: 158 with a
-place of their own in the XML, where they have no notes, and 55 without one, which only group or repeat others.
+the next layer and the windows of Cᵉ again, in this order. The rows that fail the rule stay in quarantine: 124 with a
+place of their own in the XML, where they have no notes, and 89 without one, which only group or repeat others. Of these 89, 34 had
+a place of their own while their neighbours were in quarantine; their text is now inside a released row (AN 5.295-302, in AN 5.294).
 
 ### Locators that stop short
 

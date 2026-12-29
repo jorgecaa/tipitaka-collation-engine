@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 291,264 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 297,474 notes
 with the readings of the other editions (29 December 2026). A shorter version, the
-*new style*, keeps 188,353 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 192,489 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
@@ -317,6 +317,15 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - The new style alone was made again later on 29 December: 188,353 notes and 312,394 readings, 631 more and none less. It now also shows a
   spelling where the VRI's own note gives that very form from Sinhalese books (`sī.`) or Burmese manuscripts (`ka.`): `bahūpāyāsā` of Sᵉ and Kᵉ
   in MN 14. A program found the VRI's form beside each of the 631, and 25 drawn at random were read. Only the tests of the new style were run: 46 passed.
+- All 61 files, and the new style, were made again at midday on 29 December, without errors: 297,474 notes, 192,489 of them in the new style. The
+  only change in the full notes is that 399 text units that had none are now compared ([units.md](docs/units.md#rows-released-from-quarantine)): they
+  have 6,210 notes, with 9,228 readings and omissions given as reliable. Three of them (AN 5.241, AN 6.141, AN 9.94) are compared and have no note.
+  In the units compared before, no note of the full files changes. In the new style they lose 71 readings and gain one, because many
+  spellings are shown only the first time in a volume, and that first time is now in one of the 399. The new style has 318,852 readings. Of the new
+  ones, only samples and the suspicious ones were read, and 16 false ones were set aside by hand; how many are still wrong was not measured. The Bᵉ text did not change. The complete test
+  suite was run on that code before the files were made: 1,704 passed, 6 were skipped, 1 failed as expected and 1 failed. The one that failed
+  finds a place of the Paṭṭhāna (`abh03m11`, notes 581 and 582) where the omission of two words side by side by Cᵉ is told twice, as unreliable. The omission is real; the
+  repetition is in these files too, and is not corrected yet.
 
 ## How much it finds
 
@@ -326,14 +335,16 @@ Think of an ideal version of these files: the same rules, the same editorial cho
 That is 100%. The figures say how much of it is here now.
 
 What the rules leave out on purpose (in the new style: spelling, sandhi, word division, nasals…) is not
-counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
+counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated until then were
 counted, not a sample, and each reading counts one (29 December 2026). The 631 spellings
 added to the new style after that are of the kinds not counted: 12 text units that have some, counted before and after, gave the same share.
 
-**Not in the count: 557 text units with no notes at all**, 2.4% of the words of the Pāli text, most of them in the Saṃyutta (326) and the
-Aṅguttara (215). They had been set apart because their place in the Siamese edition was in doubt, and no edition is compared
-there: a text without notes is not a text without variants. The program now compares 399 of them, but the published files do not have
-those notes yet ([how they were chosen](docs/units.md#rows-released-from-quarantine)). The other 158 stay apart.
+**Not in the count: the 399 text units compared since then**, 2.3% of the words of the Pāli text, most of them in the Saṃyutta and the
+Aṅguttara. They had been set apart because their place in the Siamese edition was in doubt
+([how they were chosen](docs/units.md#rows-released-from-quarantine)). How complete their notes are has not been measured.
+
+**124 text units still have no notes at all**, 0.2% of the words: 59 in the Saṃyutta, 56 in the Aṅguttara and 9 in other books. No edition is
+compared there: a text without notes is not a text without variants.
 
 **The new style** should have 312,162 readings. It has 96.2% of them.
 
