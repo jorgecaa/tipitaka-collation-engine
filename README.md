@@ -3,9 +3,9 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 291,405 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 291,264 notes
 with the readings of the other editions (29 December 2026). A shorter version, the
-*new style*, keeps 187,939 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 188,081 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
@@ -132,10 +132,10 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# 6b5f0f98f2433165e5575b33fd592220b4653a17fa430ca60aab65d007672d2a
+# 60a5730bfd71934067fa821e8e0d0e5e6d17efa05001be893d8d26e46eca6b9d
 ```
 
-That is the file made on 24 December 2026 on the development computer. It was not checked
+That is the file made on 29 December 2026 on the development computer. It was not checked
 that a new copy of the project, with the dictionary version above, gives the same file.
 
 `sn1-full` is an older command that needs a separate, larger workspace that is
@@ -168,11 +168,11 @@ In a note that stays, the `unknown` field says why an edition is not shown. A no
 left to show is removed, and nothing marks its place: a word without a note does not prove
 that the editions agree there. The published files keep everything.
 
-Two limits. 3,707 readings are always shown because the dictionary gives the two forms
+Two limits. 3,707 readings (counted on 25 December) are always shown because the dictionary gives the two forms
 different meanings; some of them may be only spellings. Three kinds are taken for spellings whatever the
 dictionary says: `by` / `vy`, `kathina` / `kaṭhina`, and `-iya` / `-īya` after two syllables.
-And «in full», that an edition writes out what Bᵉ abbreviates, is said only where the edition's text proves it: in 8,716
-readings (2,652 of Cᵉ, 2,447 of Sᵉ, 2,047 of Kᵉ, 1,046 of Mᵉ, 524 of Eᵉ). The full XML has 1,346 more that are marked unreliable.
+And «in full», that an edition writes out what Bᵉ abbreviates, is said only where the edition's text proves it: on 28 December, in 8,716
+readings (2,652 of Cᵉ, 2,447 of Sᵉ, 2,047 of Kᵉ, 1,046 of Mᵉ, 524 of Eᵉ). The full XML had 1,346 more that are marked unreliable.
 
 ## What a note looks like
 
@@ -306,6 +306,14 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   310,288 readings. Of those of Eᵉ, 37 have no page to look at (Yamaka, Cūḷaniddesa), and several may be right. Omissions are not looked for.
   Also, 62 unreliable omissions told twice are told once. The Bᵉ text did not change. The complete test suite was run
   on that code and those files: 1,680 passed, 6 were skipped and 1 failed as expected.
+- All 61 files, and the new style, were made again later on 29 December, without errors: 291,264 notes, 188,081 of them in the new style. In
+  the files before, the program stopped reading Kᵉ or Sᵉ too early, or began too late, in some text units: in SN 1.5 it read the first stanza of
+  Kᵉ and not the second. It now reads them whole in 326 units of Kᵉ, 125 of which it had not read at all, and in 90 of Sᵉ
+  ([units.md](docs/units.md)). The new style has 311,763 readings, 1,475 more: 1,093 of Kᵉ, 272 of Sᵉ, 81 of Eᵉ, 26 of Cᵉ and 3 of Mᵉ. Of the omissions
+  given as reliable, 67 of Kᵉ and 2 of Sᵉ in those units are gone. The new readings least like the word of Bᵉ, the new omissions, and 40 other new readings
+  drawn at random were read, and 15 false ones were set aside by hand; the rest were not read one by one. In 61 places of Kᵉ and 40
+  of Sᵉ the program could not tell which unit the lines belong to, and they are still not read. The Bᵉ text did not change. The complete
+  test suite was run on that code before the files were made: 1,689 passed, 6 were skipped and 1 failed as expected.
 
 ## How much it finds
 
@@ -316,8 +324,9 @@ That is 100%. The figures say how much of it is here now.
 
 What the rules leave out on purpose (in the new style: spelling, sandhi, word division, nasals…) is not
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
-counted, not a sample, and each reading counts one (28 December 2026). The files were not counted again after the step of 29 December, which took
-69 readings of 310,357 out of the new style: the figures below are of the files before it.
+counted, not a sample, and each reading counts one (28 December 2026). The files of 29 December were not counted again: the figures
+below are of the files of the night of 28 December, whose new style had 310,357 readings; it now has 311,763. Those files lacked the lines of Kᵉ and Sᵉ
+that were not read (see [What was checked](#what-was-checked)), and whether the count took them for missing was not measured.
 
 **The new style** should have 311,041 readings. It has 96.2% of them.
 
