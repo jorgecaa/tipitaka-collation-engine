@@ -5,7 +5,7 @@ by word, and records where they differ. This comparison is called a *collation*.
 
 The result is 61 XML files. They hold the Burmese (VRI) text and 297,474 notes
 with the readings of the other editions (29 December 2026). A shorter version, the
-*new style*, keeps 187,630 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 187,614 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
@@ -345,9 +345,12 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   (`vitthāretabbaṁ`). Every note was compared with the one before, and no other changed. The Bᵉ text did not change.
 - The same afternoon, the readings and absences of Cᵉ that already said their paragraph also got their printed line, by calculation (`calculated-line`):
   112,855 in the full notes, 81,236 in the new style. 7,207 of Cᵉ in the new style have no exact place, and so no line. Nothing else in the files changed.
-- Last, 18 readings of Sᵉ were set aside: where the book splits a word at the end of a line, its digital text sometimes gives twice that word or the
+- Then 18 readings of Sᵉ were set aside: where the book splits a word at the end of a line, its digital text sometimes gives twice that word or the
   next (`Sᵉ inserts khattiyamahāsālepi`, SN 3.7), and the page has it once. The 28 places where only Sᵉ repeats at a line break were read on the scans: 10
   are printed so and stay. The new style has 187,630 notes and 318,436 readings. The repetitions inside a line, or shared by another edition, were not read.
+- Last, 24 readings of Sᵉ in the *Sagāthāvagga* (SN 1–11) were set aside: errors of its digital text that the printed page does not have (`ḷahudukkhā`,
+  SN 1.20), found by hand on the scans. In SN 2.26 and SN 4.7 the page has a reading of its own, `asitakhāyitasāyitā` and `sambūpadhīnaṃ parikkhayā`,
+  which the notes do not give. The new style has 187,614 notes and 318,409 readings.
 
 ## How much it finds
 
@@ -358,7 +361,7 @@ That is 100%. The figures say how much of it is here now.
 
 What the rules leave out on purpose (in the new style: spelling, sandhi, word division, nasals…) is not
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,648 text units collated are
-counted, not a sample, and each reading counts one (29 December 2026, before the last steps told above: the 4,887 abbreviations and 18 readings set aside).
+counted, not a sample, and each reading counts one (29 December 2026, before the last steps told above: the 4,887 abbreviations and 42 readings set aside).
 
 **The 399 text units added that day** are counted here for the first time ([how they were chosen](docs/units.md#rows-released-from-quarantine)).
 They are less complete than the rest: 91.3% in the new style and 97.0% in the full notes. Eᵉ (86.0%) and Mᵉ (81.2%, few readings) are the lowest in the new style.
