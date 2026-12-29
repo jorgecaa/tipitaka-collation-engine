@@ -27,3 +27,14 @@ equivalencia aprobada deriva exactamente; todo lo demás es variante y entra al 
   formas unidas largas, a verificar con las reglas; su fiabilidad en estos casos no está medida.
 - **`phrase_sandhi` sin DPD falla en silencio**: si falta `data/dpd/dpd.db`, todo compuesto pasa
   por convención. Debería detenerse con un error.
+
+## Tramos de Kᵉ y Sᵉ (`src/foureditions/alignment/edge_spans.py`, `editorial/cotejo/tramos-bordes.json`)
+
+- **Huecos sin decidir**: 61 de Kᵉ y 40 de Sᵉ (medido el 2026-12-29). Son líneas entre dos suttas
+  de las que menos de la mitad de las palabras casan con uno de los dos; no se le dan a ninguno y
+  siguen sin cotejarse. La lista no se guarda: el módulo los descarta en `shares`. Habría que
+  sacarla y leerlos uno por uno.
+- **SN 22.101, posición 380**: Kᵉ trae `satippaṭṭhānānaṃ` donde Bᵉ tiene `satipaṭṭhānānaṃ`
+  (`Kh 33:350#48`, línea 8, palabra 4). La lectura salía como fiable y desde la regeneración del
+  2026-12-29 no tiene nota. En esa posición desapareció la nota entera, también las lecturas no
+  fiables de Cᵉ y Sᵉ. El tramo de Kᵉ en ese sutta es de los que se alargaron. Causa no buscada.
