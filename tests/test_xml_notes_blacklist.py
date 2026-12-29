@@ -63,3 +63,16 @@ def test_set_aside_in_the_finished_xml():
     gone = bl._note_without(note, {'Ce': [{**ROW, 'testigo': 'Ce', 'lectura': ''}]}, done)
     assert f'>Eᵉ Sᵉ tassatthi vā {VISIBLE_MARK} Cᵉ absent<app' in gone
     assert bl._note_without(note, {'Ee': [{**ROW, 'posicion': 21}]}, done) == note
+
+
+def test_dots_are_no_peyyala():
+    """Vin III 2: «inserts …pe…» where the PTS prints only dots. The edition beside it, which prints it, stays."""
+    row, done = {'unidad': 'X 1', 'testigo': 'Ee', 'posicion': 20, 'lema': 'loke', 'signo': 'puntos'}, []
+    note = ('<note type="collation" n="1" agree3="Ce Ee" agree2="">Cᵉ Eᵉ insert …pe…<app after="loke" base-position="20">'
+            '<rdg wit="Ce" silence="absent"/><rdg wit="Ee" silence="absent"/></app></note>')
+    new = bl._note_without(note, {'Ee': [row]}, done)
+    assert done == [row] and 'agree3="Ce"' in new and '<rdg wit="Ee" silence="absent" unreliable="true"/>' in new
+    assert '>Cᵉ inserts …pe… ' in new
+    absence = note.replace('after=', 'lemma=')                                              # another claim: `loke` is missing
+    assert bl._note_without(absence, {'Ee': [row]}, done) == absence
+    assert bl._note_without(note, {'Ee': [{**row, 'posicion': 21}]}, done) == note

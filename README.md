@@ -5,7 +5,7 @@ by word, and records where they differ. This comparison is called a *collation*.
 
 The result is 61 XML files. They hold the Burmese (VRI) text and 297,474 notes
 with the readings of the other editions (29 December 2026). A shorter version, the
-*new style*, keeps 192,289 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 187,662 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
@@ -158,7 +158,7 @@ editor's introduction to the revised *Saṃyutta-nikāya IV* (Pali Text Society)
 | Another word, another grammatical form, added words | shown |
 | `vīriya` / `viriya`, in any word | shown |
 | Missing words | shown, as `absent` |
-| An abbreviation where Bᵉ writes in full | shown, as «inserts …pe…» |
+| An abbreviation where Bᵉ writes in full | shown, as «inserts …pe…»; not where the PTS is known to print only dots (`. . .`) or «etc.» |
 | Spelling (single or double consonants too), sandhi, word division | shown at its first occurrence in the file, beside another variant, where all the other editions agree against Bᵉ, or where the VRI's own note gives that very form from Sinhalese books or Burmese manuscripts |
 | Nasals (`ṃ`, `ṅ`, `ñ`…) | not shown |
 | Words that declare an abbreviation in the Paṭṭhāna (`saṅkhittaṃ`) | not shown |
@@ -332,6 +332,12 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   sutta (Eᵉ 23, Kᵉ 10, Sᵉ 8). They were judged one by one by an AI model. In the full notes they are there, marked unreliable. Four spellings that the new
   style showed only beside one of them are gone too. In the 399 units the readings most like the word of Bᵉ, the omissions and the added words were not all read; in the
   rest, only headings were looked for. The Bᵉ text did not change. No test was run on this step.
+- Later that afternoon 4,756 notes of «Eᵉ inserts …pe…» were set aside in the same way: 297,474 notes, 187,662 of them in the new style, which still has
+  318,455 readings; it shows 7,820 abbreviations, 12,576 before. There the PTS prints no *peyyāla*, which is Pāli and part of the text, but its
+  editor's own sign: dots (4,675) or «etc.» (81). 3,714 are in the Vinaya. A program found each sign in the text of the page, right after the word. In the full notes they are
+  there, marked unreliable. Left as they were: 1,559 of Eᵉ whose exact place the notes do not give, which may be dots too; 24 where the sign is not
+  right after the word; 97 where no sign was found; and about 130 of Sᵉ, Mᵉ and Kᵉ with only dots. Every note was compared with the one
+  before, and no other changed. The Bᵉ text did not change. Only the 7 tests of the list were run. How complete the files are was measured before this step, not after it.
 
 ## How much it finds
 
@@ -342,7 +348,7 @@ That is 100%. The figures say how much of it is here now.
 
 What the rules leave out on purpose (in the new style: spelling, sandhi, word division, nasals…) is not
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,648 text units collated are
-counted, not a sample, and each reading counts one (29 December 2026, on the files published now).
+counted, not a sample, and each reading counts one (29 December 2026, before the last step told above: the 4,756 abbreviations of Eᵉ set aside).
 
 **The 399 text units added that day** are counted here for the first time ([how they were chosen](docs/units.md#rows-released-from-quarantine)).
 They are less complete than the rest: 91.3% in the new style and 97.0% in the full notes. Eᵉ (86.0%) and Mᵉ (81.2%, few readings) are the lowest in the new style.

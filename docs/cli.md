@@ -164,10 +164,12 @@ folder, from the XML just made (since 14 December 2026). It is skipped with `--n
 
 After it, the false readings of `editorial/cotejo/falsas-una-por-una.json` are looked for in the files just made. If one
 is given as reliable again, at its place, near it or in a note cut otherwise, a line that begins with `WARNING` says which;
-the files stay as they are, and the reading has to be looked at. To do only that, in a few seconds:
+the files stay as they are, and the reading has to be looked at. The rows of `editorial/cotejo/abreviadas-con-puntos.json` (places where the PTS
+prints dots or «etc.», and no *peyyāla*) are looked for with them; the collation does not read that list, so after a complete regeneration they are
+all back and `--set-aside`, below, is needed. To do only the check, in a few seconds:
 `python -m foureditions.apparatus.xml_notes_blacklist [folder]` (exit status 1 if there is something to look at).
 
-A row added to the list after a regeneration does not need another one. With `--set-aside` before the folder, the listed
+A row added to either list after a regeneration does not need another one. With `--set-aside` before the folder, the listed
 readings are marked `unreliable` in the full XML already made, and nothing else changes in it; then
 `python -m foureditions.apparatus.xml_notes_new_style --write` cuts the new style again. Both take less than a minute.
 

@@ -488,6 +488,10 @@ notes, beside 9,970 of Eᵉ.
   by looking for them in the XML, and warns if one is reliable again (`apparatus/xml_notes_blacklist.py`).
   The list also has the headings an edition prints that were compared as if they were text, and the places where an edition was
   compared with the text of the next or the previous sutta. `--set-aside` applies it to an XML already made.
+- **Dots and «etc.» are no `…pe…`** (Jorge, 29 December 2026). A *peyyāla* is Pāli and part of the text; the dots (`. . .`) and the «etc.» of
+  the PTS are its editor's notation, and the model of the new style does not note them. The 4,756 places where the note said
+  «Eᵉ inserts …pe…» and the page has only those signs, right after the word, are in `editorial/cotejo/abreviadas-con-puntos.json`, and
+  `--set-aside` marks them unreliable. A place that the notes do not give exactly is not in the list.
 
 **Since 26 December 2026**:
 
@@ -623,7 +627,7 @@ against it. Compared with the model in Saṃyutta IV, of the 158 places where it
 between the PTS and Bᵉ, 89 are now shown (48 before). Since 29 December 2026 there is a fifth: the VRI's own note there, at most three
 words later in the same paragraph, gives that very form, letter by letter, from `sī.` (Sinhalese books) or `ka.` (Burmese manuscripts):
 `bahūpāyāsā`, MN 14, Sᵉ and Kᵉ. It is asked last and is not counted as a first time, so no other spelling is shown or hidden
-for it (631 readings). `absent` and «inserts …pe…» are always shown,
+for it (631 readings). `absent` and «inserts …pe…» are always shown (but see «Dots and «etc.»» above),
 unreliable readings never. A short `a` for `a` + `a` is sandhi only in a closed syllable
 (`maghadevambavane`): in `avitakkavicāro`, for `avitakkaavicāro`, what is lost is the negation, and it is shown.
 Where an edition declares an abbreviation, its card says `base` if it has the base's words too, `spelling` if it

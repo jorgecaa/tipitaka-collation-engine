@@ -263,7 +263,7 @@ where the edition's own mark was found:
 | Note | What it says |
 |---|---|
 | `<app lemma="…">` with `silence="absent"` | the lemma is not there |
-| `<app after="…">`, no `lemma`, text «inserts …pe…» | the edition prints its abbreviation mark after that word |
+| `<app after="…">`, no `lemma`, text «inserts …pe…» | the edition prints its abbreviation mark after that word (`unreliable`: for Eᵉ, also where it prints only dots or «etc.») |
 
 A count of omissions must leave out the notes with `after`. Among the readings marked
 `unreliable="true"` in a note with a lemma, some are abbreviations, and the XML does not say which.

@@ -15,7 +15,11 @@ alone: `python3 -m foureditions.apparatus.xml_notes_blacklist [folder]`, which e
 
 A row added after a regeneration takes effect without another one: with `--set-aside`, `set_aside` marks `unreliable` in
 the full XML of the folder what is `the same`, and writes nothing else; the new style is then cut again from it
-(`xml_notes_new_style`), with the notes it had left out because that reading came first."""
+(`xml_notes_new_style`), with the notes it had left out because that reading came first.
+
+A second list, `editorial/cotejo/abreviadas-con-puntos.json`, holds what is not false but is no variant either: the places
+where a note says «inserts …pe…» and the page has only its editor's notation, dots (`. . .`) or «etc.», no peyyāla. Its
+rows (`signo`) are only looked for in the notes of insertion, at their very place."""
 import collections
 import html
 import json
@@ -26,6 +30,7 @@ import sys
 from foureditions.config.runtime import project_path, workspace_root
 
 LIST = project_path('editorial', 'cotejo', 'falsas-una-por-una.json')
+NOTATION = project_path('editorial', 'cotejo', 'abreviadas-con-puntos.json')
 STYLES = ('tipitaka-collated', 'tipitaka-new_style')
 NEAR = 30                                   # base words a place can have moved
 SAME, CUT, MOVED = 'the same', 'another cut', 'another place'
@@ -34,6 +39,15 @@ _NOTE = re.compile(r'<note type="collation" .*?</note>', re.S)
 _APP = re.compile(r'<app\b([^>]*)>(.*?)</app>', re.S)
 _RDG = re.compile(r'<rdg\b([^>]*?)/?>')
 _ATTR = re.compile(r'([\w-]+)=(?:"([^"]*)"|\'([^\']*)\')')
+
+
+def listed() -> list:
+    """The rows of both lists."""
+    rows = []
+    for path in (LIST, NOTATION):
+        with open(path, encoding='utf-8') as fh:
+            rows += json.load(fh)['lecturas']
+    return rows
 
 
 def _attributes(text: str) -> dict:
@@ -55,20 +69,27 @@ def _holds(longer: list, shorter: list) -> bool:
 def compare(row: dict, claim: tuple) -> str | None:
     """How a reliable claim of the row's unit and witness, `(position, lemma, readings)`, stands to the row; `readings`
     are its forms, as printed and as compared, none for an absence. The position is that of the lemma's last word."""
-    position, lemma, forms = claim
-    said, listed, mine = _words(row['lectura']), _words(row['lema']), _words(lemma)
+    position, lemma, forms = claim[:3]
+    if 'signo' in row:                      # an abbreviation mark added after the word, and no other claim
+        return SAME if len(claim) > 3 and claim[3] and position == row['posicion'] and lemma == row['lema'] else None
+    said, theirs, mine = _words(row['lectura']), _words(row['lema']), _words(lemma)
     if bool(said) != bool(forms):
         return None
     alike = not said or any(''.join(_words(f)) == ''.join(said) for f in forms)
-    if alike and ''.join(mine) == ''.join(listed) and abs(position - row['posicion']) <= NEAR:
+    if alike and ''.join(mine) == ''.join(theirs) and abs(position - row['posicion']) <= NEAR:
         return SAME if position == row['posicion'] else MOVED
-    apart = position - len(mine) >= row['posicion'] or row['posicion'] - len(listed) >= position
+    apart = position - len(mine) >= row['posicion'] or row['posicion'] - len(theirs) >= position
     if apart:
         return None
     for form in map(_words, forms):
         if _holds(form, said) or 2 * len(form) >= len(said) and _holds(said, form):
             return CUT
     return None if said else CUT
+
+
+def _adds(app: dict, forms: list) -> bool:
+    """Whether a silence of the note is an abbreviation mark added after a word (`after`), not the absence of a lemma."""
+    return not forms and 'after' in app and not app.get('lemma')
 
 
 def _claims(raw: str, wanted: set):
@@ -86,14 +107,12 @@ def _claims(raw: str, wanted: set):
                     if 'unreliable' in r or not ('reading' in r or r.get('silence') == 'absent'):
                         continue
                     forms = [r[k] for k in ('reading', 'compared') if r.get(k)]
-                    yield unit, r.get('wit'), (int(a['base-position']), lemma, forms)
+                    yield unit, r.get('wit'), (int(a['base-position']), lemma, forms, _adds(a, forms))
 
 
 def run(folder: str, rows: list = None) -> dict:
     """`rows`, how many of them are in a unit of the files, and `found`: (style, how, row, claim)."""
-    if rows is None:
-        with open(LIST, encoding='utf-8') as fh:
-            rows = json.load(fh)['lecturas']
+    rows = listed() if rows is None else rows
     of = collections.defaultdict(list)
     for row in rows:
         of[row['unidad'], row['testigo']].append(row)
@@ -125,7 +144,8 @@ def _cited_without(cited: str, siglum: str, kept: list) -> str:
             said = _words(raw_form._TAIL.sub('', raw_form._VERB.sub(r'\2', m[2])))
             if not any(_holds(_words(form), said) for form in kept):
                 left = [s for s in m[1].split() if raw_form.SHOWN[s] != siglum]
-                clause = ' '.join(left) + ' ' + m[2] if left else ''
+                what = re.sub(r'^insert ', 'inserts ', m[2]) if len(left) == 1 else m[2]
+                clause = ' '.join(left) + ' ' + what if left else ''
         if clause:
             clauses.append(clause)
     return head + mark + '; '.join(clauses) if clauses else ''
@@ -148,7 +168,7 @@ def _note_without(note: str, of: dict, done: list) -> str:
             return m[0]
         forms = [r[k] for k in ('reading', 'compared') if r.get(k)]
         if forms or r.get('silence') == 'absent':
-            row = next((x for x in of.get(siglum, ()) if compare(x, (int(a['base-position']), lemma, forms)) == SAME), None)
+            row = next((x for x in of.get(siglum, ()) if compare(x, (int(a['base-position']), lemma, forms, _adds(a, forms))) == SAME), None)
             if row:
                 out.add(siglum)
                 done.append(row)
@@ -171,9 +191,7 @@ def _note_without(note: str, of: dict, done: list) -> str:
 
 def set_aside(folder: str, rows: list = None) -> list:
     """The rows marked unreliable now in the full XML of `folder`; the files that have none are not touched."""
-    if rows is None:
-        with open(LIST, encoding='utf-8') as fh:
-            rows = json.load(fh)['lecturas']
+    rows = listed() if rows is None else rows
     of = collections.defaultdict(lambda: collections.defaultdict(list))
     for row in rows:
         of[row['unidad']][row['testigo']].append(row)
@@ -201,9 +219,9 @@ def told(result: dict) -> str:
     found = result['found']
     lines = [f"false readings of the list: {result['looked for']} of {result['rows']} looked for in the XML, "
              + (f'WARNING: {len(found)} to read, given as reliable' if found else 'none given as reliable')]
-    for style, how, row, (position, lemma, forms) in found:
+    for style, how, row, (position, lemma, forms, *_) in found:
         lines.append(f"  {style}: {how}: {row['unidad']} {row['testigo']} {row['posicion']} «{row['lema']}» → "
-                     f"«{row['lectura'] or 'absent'}»; now {position} «{lemma}» → «{forms[0] if forms else 'absent'}»")
+                     f"«{row.get('signo') or row['lectura'] or 'absent'}»; now {position} «{lemma}» → «{forms[0] if forms else 'absent'}»")
     return '\n'.join(lines)
 
 
