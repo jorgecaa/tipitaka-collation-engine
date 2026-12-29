@@ -966,6 +966,39 @@ def test_the_false_notes_of_28_december_are_gone(uid, siglum, last):
     assert not [k for k in report if 'sin su sitio' in k]
 
 
+
+@pytest.mark.parametrize('uid, title, text', [
+    ('SN 1.4', {'Ee': 'accenti', 'Ms': 'accentisutta'},
+     ('sāvatthinidānaṃ', {'Ce': 'sāvatthiyaṃ', 'Ee': '', 'Se': '', 'Ke': ''})),
+    ('SN 45.29', {'Ee': 'vedanā', 'Ms': 'vedanāsutta'},
+     ('sāvatthinidānaṃ', {'Ce': 'sāvatthiyaṃ', 'Ee': 'sāvatthi tatravoca', 'Se': 'sāvatthīnidānaṃ',
+                          'Ke': 'sāvatthīnidānaṃ'})),
+    ('Tha-ap 405', {'Ee': 'mettagū', 'Ce': 'mettaguttherāpadānaṃ', 'Se': 'tatiyaṃ mettaguttherāpadānaṃ',
+                    'Ms': 'mettaguttheraapadāna'}, ('himavantassāvidūre', {'Ee': 'himavantass avidūre'}))])
+def test_the_title_goes_in_a_note_of_its_own(monkeypatch, uid, title, text):
+    """`TITLE_NOTE_APART` (2026-12-28): a reading that ran from the title into the text gave the title of Kᵉ and Sᵉ as
+    their reading of a text they only lack."""
+    from foureditions.alignment import collate as c
+
+    def first(on):
+        monkeypatch.setattr(c, 'TITLE_NOTE_APART', on)
+        U, sheets = c._units(), {}
+        texts = c.texts(U, c.locate(U, uid), {}, sheets=sheets)
+        return [(v.position, v.base, dict(v.readings)) for v in c.variantes(texts, {}, sheets) if v.position <= 2]
+    assert first(True) == [(1, first(True)[0][1], title), (2, *text)]
+    assert any(len(base.split()) == 2 for _, base, _ in first(False))
+
+
+def test_the_passages_of_a_file_are_listed_once_and_anew_when_it_is_read_again():
+    from foureditions.alignment import collate as c
+    from foureditions.sources import vri
+    one = c._passages('s0301m')
+    assert c._passages('s0301m') is one and one[1][id(one[0][7])] == 7
+    vri._document.cache_clear()
+    two = c._passages('s0301m')
+    assert two is not one and two[1][id(next(vri.paragraphs('s0301m')))] == 0
+
+
 CUT = frozenset({'dvem', 'vin', 'sam', 'an'})
 
 

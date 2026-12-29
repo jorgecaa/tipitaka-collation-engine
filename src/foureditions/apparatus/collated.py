@@ -1297,9 +1297,14 @@ def _stand_by_the_text(notes: list, asked, excluded: dict, held, printed) -> set
                 on = printed.stands_open(sigla(s), a, b, reading, opened.said.near(a, b), opened.stops.near(a, b))
                 if on is not None:
                     leant[note['_k'], s] = {(k, s) for o in on for k in opened.keys[o]}
+    # the note of the unit's own title (`collate.TITLE_NOTE_APART`) is set aside for being a title, not for being
+    # unproved: the letters compared had it in them («vedanā sāvatthi tatra voca», SN 45.29, Eᵉ)
+    titles = {(n['_k'], s) for n in notes if n['posicion'] == 1 for s in n['testigos']
+              if printed_text.of_a_title(n['lema'], _said_there(n, s)[2])} if leant and co.TITLE_NOTE_APART else ()
     while leant:                # what leans on a note still unproved does not stand, nor what leans on that
         fall = [c for c, on in leant.items()
-                if any((o in excluded or o in held) and o not in out and o not in leant for o in on)]
+                if any((o in excluded or o in held) and o not in out and o not in leant and o not in titles
+                       for o in on)]
         if not fall:
             break
         for c in fall:
@@ -2503,6 +2508,23 @@ def _weighed(uid: str, review: bool) -> dict:
                 tl = witness_letters(txt[_EDITION[ed]])
                 _en_letras[ed] = (''.join(tl), moorings(base_letters, tl))
             return _en_letras[ed]
+        from foureditions.alignment.bounds import _whole_title
+        # what each edition has for the unit's title, where that is a note of its own (`collate.TITLE_NOTE_APART`)
+        titles = {s: '' if t.get('silencio') else t.get('lectura') or ''
+                  for n in record['notas'] if n['posicion'] == 1 and _whole_title(n['lema'])
+                  for s, t in n['testigos'].items() if '-vl' not in s and t.get('silencio') != 'abbr.'} \
+            if co.TITLE_NOTE_APART else {}
+
+        def after_its_title(note, s, ed):
+            """The score of the claim on what follows the title, measured with the title before it, as when the two were one
+            note: a word alone at the head of the unit («sāvatthi», SN 22.10, Eᵉ) has too few letters to be told by."""
+            words = f"{titles[s]} {note['testigos'][s].get('lectura') or ''}".split()
+            chain, am = en_letras(ed)
+            zone, together = zone_of(0, note['posicion'], am), ''.join(letters(words))
+            form = refine_form(_form(' '.join(record['lema_base'][:note['posicion']]), ' '.join(words)), 0,
+                               note['posicion'], base_letters, together, chain, zone)
+            heat_ = reading_heat(0, note['posicion'], base_letters, together, chain, zone)
+            return puntaje('lectura', form, heat_, table), heat_
         for note in record['notas']:
             key = note['_k']
             for s in list(note['testigos']):
@@ -2604,6 +2626,12 @@ def _weighed(uid: str, review: bool) -> dict:
                         form = 'nota doble (una palabra varía y otra se añade)'
                         counts['notas dobles comprobadas por mitades'] = \
                             counts.get('notas dobles comprobadas por mitades', 0) + 1
+                if s in titles and note['posicion'] - len(note['lema'].split()) == 1 and kind in ('lectura', 'omisión') \
+                        and ed in _EDITION and _EDITION[ed] in txt:
+                    with_it = after_its_title(note, s, ed)
+                    if with_it[0] >= THRESHOLD > (double[0] if double else puntaje(kind, form, como, table)):
+                        double = with_it
+                        counts['puntuadas con el título delante'] = counts.get('puntuadas con el título delante', 0) + 1
                 if double is not None:
                     q, como = double
                     note.setdefault('puntajes', {})[s] = round(q, 3)

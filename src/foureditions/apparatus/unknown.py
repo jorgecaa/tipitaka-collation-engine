@@ -744,7 +744,7 @@ def cited_of(whole: str) -> dict:
     for r in _RDG.finditer(UNRELIABLE_RDG.sub('', whole)):
         a = xml_notes._attributes(r.group(1))
         for s in (a.get('wit') or '').split():
-            out.setdefault(s.split('-')[0], html.unescape(a.get('reading') or ''))
+            out.setdefault(s.split('-')[0], html.unescape(a.get('compared') or a.get('reading') or ''))
     return out
 
 
@@ -1169,6 +1169,10 @@ def run() -> dict:
         # frequency step runs before it and never saw them (Jorge, 2026-12-11: «los xml deben
         # indicar frecuencia»). Every reading is marked anew; twice gives the same XML.
         out['freq'] = frequency.mark(xml_notes.XML)
+    # last, for it reads every note as it stands: each reading as its edition prints it, and the exact
+    # place of each reading and absence
+    from foureditions.apparatus import word_place
+    out['word_place'] = word_place.run(xml_notes.XML)
     return out
 
 

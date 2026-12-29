@@ -218,7 +218,7 @@ def mark(folder: str = None) -> dict:
         for m in _RDG.finditer(_read(path)):
             a = dict(_ATTR.findall(m.group(0)))
             if a.get('wit') in EDITIONS and a.get('reading'):
-                k = _key(a['reading'])
+                k = _key(a.get('compared') or a['reading'])      # `compared`: `raw_form`
                 if k:
                     wanted[a['wit']].add(k)
     freq = {}
@@ -230,7 +230,7 @@ def mark(folder: str = None) -> dict:
     def put(m):
         tag = m.group(0)
         a = dict(_ATTR.findall(tag))
-        s, r = a.get('wit'), a.get('reading')
+        s, r = a.get('wit'), a.get('compared') or a.get('reading')
         if s not in EDITIONS or not r or not _key(r):
             return tag
         n = freq[s, _key(r)]

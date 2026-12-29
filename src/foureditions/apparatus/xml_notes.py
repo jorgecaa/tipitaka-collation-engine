@@ -249,7 +249,7 @@ def population_of(name: str, raw: str) -> list:
                 continue        # set aside (`unknown`): not a reading the note cites
             if a_.get('reading') is not None:
                 completas.setdefault(elementary.unescape(a_.get('wit') or ''),
-                                     elementary.unescape(a_['reading']))
+                                     elementary.unescape(a_.get('compared') or a_['reading']))
             # the reading's word address and raw form (phase D of
             # PLAN-direccion-por-palabra.md): carried, never used to decide
             if a_.get('at'):
@@ -257,7 +257,8 @@ def population_of(name: str, raw: str) -> list:
                     k: elementary.unescape(a_[k]) for k in ('at', 'at-check', 'raw') if k in a_})
             if a_.get('full'):          # a passage written out: what `verify.passage_routes` asks
                 pasajes[elementary.unescape(a_.get('wit') or '')] = {
-                    k: elementary.unescape(a_[k]) for k in ('reading', 'full', 'full-words', 'full-from', 'full-to')
+                    k: elementary.unescape(a_.get('compared') or a_[k] if k == 'reading' else a_[k])
+                    for k in ('reading', 'full', 'full-words', 'full-from', 'full-to')
                     if k in a_}
         # the `°…°` clauses speak of a subsegment: they are matched in order with
         # those of the note, each with the witnesses its `wit` says

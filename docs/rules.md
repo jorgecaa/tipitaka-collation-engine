@@ -294,6 +294,13 @@ the **last** exact occurrence of that title and cuts there. It does this in the
 comparison text and in the displayed text. Trailing punctuation and numbers such
 as `2.` are also removed from the displayed text.
 
+**A title and the text after it are two notes** (`TITLE_NOTE_APART`, 28 December 2026). One edition's reading ran from
+the unit's title into its text, and joining the notes took the other editions with it: in SN 1.4 the note on
+`accentisuttaṃ sāvatthinidānaṃ` gave `accentisuttaṃ` as the reading of Kᵉ and Sᵉ, which only lack the place. Each edition's
+note is parted before they are joined: title against title, text against text. What is title is told by the edition's
+layout, and where the layout does not say it, by the words (`_title_head`). Titles are still not shown in the new
+style. Not covered: titles inside a unit, and SN 49.1-12 and Vin V.82.
+
 ## 9. What a note says of a reading that was set aside
 
 The composition of the XML sets claims aside by rules in `apparatus/collated.py`:
@@ -619,7 +626,38 @@ the base declares one too, the reading is shown whole. In a note that stays, the
 a note with nothing left is removed. Two words in the other order are worded as the model words them: «Cᵉ inverts»,
 «Cᵉ Sᵉ invert» (`inverted`); the reading stays in the `<rdg>`.
 
-## 12. Diagnostics
+## 12. The form and the place of a reading
+
+`apparatus/word_place.py` runs last over the finished XML, before the new style is cut. It changes neither the base nor the
+lemmas, nor what was decided of each edition.
+
+**As the edition prints it** (`raw_form.py`, `AS_PRINTED`; Jorge, 28 December 2026: «la lectura que está establecida como
+variante, debe encontrarse perfectamente en su fuente»). The collation compares words brought to one notation
+(`katam’ assa` as `katamassa`), and that form was also the one written. Now `reading` and the note's text have the
+edition's own form, from the words at its address: its division, its letters, its apostrophes and hyphens, and its
+marks of abbreviation as it prints them (`-pe-`, `.pe.`, `. pe .`, `viharati… tatra`). This replaces, for readings, the
+common `…pe…` of 22 November; a note that only tells an abbreviation («Cᵉ inserts …pe…») keeps it. Editions that
+print a reading differently are told apart in the note.
+
+- The form compared stays in `compared`, where it is not the one written. The new style sorts the readings by it.
+- Left out of the printed text: capitals, sentence punctuation, quotation marks, brackets, and the digits of note calls. `ṁ`
+  is written `ṃ`, and the Cambodian `nṭ` is read `nt`. A word broken at the end of a line is joined.
+- **Without its exact words, a reading is not reliable** and leaves the new style. Most are part of a longer word of the
+  edition: `atha`, where Kᵉ prints `athakho`. Some of these are true variants. Where the edition has no page to read,
+  nothing is set aside.
+
+**Its place on the page.** Only words with the very same letters count.
+
+| Attribute | On | Meaning |
+|---|---|---|
+| `line="12:6"`, `"12:6-8"`, `"12:6-13:1"` | readings of Eᵉ, Sᵉ, Kᵉ | the line of the page and the word on it |
+| `paragraph="4:28-29"` | readings of Cᵉ, whose text has no lines | the paragraph of the page and the word in it |
+| `gap="AN I 116#94^95"` | absences | the two words between which the lemma would stand |
+| `gap-words="adhigantuṃ ^ vā"` | absences | those two words |
+
+Mᵉ is cited by its segment and has no line. An absence has a `gap` only where the edition prints the two words side by side.
+
+## 13. Diagnostics
 
 `07-diagnostics.json` keeps its Spanish keys. These are the keys found in the
 SN 56.11 and SN 1.20 builds; other units can produce more.

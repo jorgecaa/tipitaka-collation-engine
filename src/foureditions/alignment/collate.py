@@ -351,6 +351,23 @@ def _hint(c: dict) -> Optional[str]:
 UNITS_IT_LOOKS_AT = 50      # rows examined when seeking the span end
 
 
+_PASSAGES = {}
+
+
+def _passages(name: str) -> tuple:
+    """`(a VRI file's passages, {id of a passage: its place})`, made once while the file stays read: a unit asks
+    for some 28 spans, its own and those around it. Not to be changed by who asks."""
+    from foureditions.sources import vri as _vri
+    first = next(iter(_vri.paragraphs(name)), None)
+    got = _PASSAGES.get(name)
+    if got is None or not got[0] or got[0][0] is not first:      # not read yet, or read anew
+        passages = list(_vri.paragraphs(name))
+        if len(_PASSAGES) >= 4:
+            _PASSAGES.clear()
+        got = _PASSAGES[name] = passages, {id(p): k for k, p in enumerate(passages)}
+    return got
+
+
 def _vri_span(units: list, i: int) -> list:
     """VRI passages forming unit `i`, from its passage to the next unit's.
 
@@ -389,8 +406,7 @@ def _vri_span(units: list, i: int) -> list:
     if inicio is None:
         return []
 
-    passages = list(_vri.paragraphs(c['file']))
-    where = {id(p): k for k, p in enumerate(passages)}
+    passages, where = _passages(c['file'])
     desde = where.get(id(inicio))
     if desde is None:
         return []
@@ -2509,7 +2525,7 @@ NOTE_EXCEPTIONS = {
     ('AN 3.61', 'Ee'): [
         (880, 880, 'pajahatha', 'pajahatha', 'la edición abrevia')],
     ('AN 11.6', 'Ee'): [
-        (83, 83, 'nigaccheyya', 'nigaccheyya', 'palabras de otra frase de la unidad')],
+        (83, 87, 'nigaccheyya', 'bhikkhu', 'palabras de otra frase de la unidad')],
     ('Peṭ 17.8', 'Ce'): [
         (11659, 11659, 'adhippāyo', 'adhippāyo', 'palabras de otra frase de la unidad')],
     ('Yam I.3', 'Ee'): [
@@ -6838,6 +6854,115 @@ def _headings_off(v, t: str, sheet_words, agree: dict, quiet: dict, report: dict
         address={**v.address, t: {**where, 'start': kept[0][2], 'end': kept[-1][2]}})
 
 
+#: **The unit's title goes in a note of its own** (Jorge, 2026-12-28). One edition's reading ran from the title into the
+#: text, and in joining the notes it took the others with it: SN 1.4, «accentisuttaṃ sāvatthinidānaṃ», where Eᵉ prints
+#: «Accenti.» and goes on with «Ekamantaṃ», gave «accentisuttaṃ» as the reading of Kᵉ and Sᵉ too, that only lack the place.
+#: Each edition's note over the VRI's title and what follows is parted before they are joined: title against title, and
+#: text against text; an edition with no text left lacks those words. `False`: as before.
+TITLE_NOTE_APART = True
+#: words an edition's own title may have before the word that says it is one («pañcamaṃ katicchindisuttaṃ»)
+TITLE_NOTE_WORDS = 4
+#: edits per letter under which a word is the VRI's title without its «…suttaṃ» («ogho»)
+TITLE_NOTE_RATE = 0.34
+_TITLE_ORDINAL = re.compile(r'(?:paṭham|dutiy|tatiy|catutth|pañcam|chaṭṭh|sattam|aṭṭham|navam|dasam)(?:o|ā|a[ṃṁ])')
+
+
+def _title_head(words: list, lemma: list, kinds_: list) -> int:
+    """How many of the first `words` of an edition are its title: by its layout (`kinds_`, one per word, or empty), and
+    where it does not say so, by the words: «…suttaṃ», or the VRI's title in another form, if it is not the text the
+    VRI has next («mettagū himavantass avidūre», Tha-ap 405, Eᵉ)."""
+    from foureditions.alignment.bounds import _name, _rate, _whole_title, letters, like_title
+    from foureditions.sources.layout_kinds import COLOPHON, TITLE
+    if not words:
+        return 0
+    if kinds_ and kinds_[0] in (TITLE, COLOPHON):
+        return next((k for k, x in enumerate(kinds_) if x not in (TITLE, COLOPHON)), len(words))
+    head = next((k + 1 for k, w in enumerate(words[:TITLE_NOTE_WORDS]) if _whole_title(w)), 0)
+    if not head:
+        after, name = letters(lemma[1]), _name(lemma[0])
+        far = [_rate(letters(w), after) for w in words[:2]]
+        head = int((like_title(words[0], lemma[0]) or _rate(letters(words[0]), name) <= TITLE_NOTE_RATE)
+                   and far[0] > (far[1] if len(far) > 1 else 0.5))
+    while 0 < head < len(words) and _TITLE_ORDINAL.fullmatch(words[head]):       # «puññābhisandavaggo catuttho»
+        head += 1
+    return head
+
+
+def _title_apart(v, t: str, sheet_words, agree: dict, quiet: dict, report: dict) -> list:
+    """The note of witness `t` as those of its title and of its text, when its lemma begins with the unit's title and
+    goes on (`TITLE_NOTE_APART`)."""
+    from foureditions.alignment.bounds import _rate, _whole_title, letters
+    from foureditions.sources import layout_kinds
+    lemma = v.base.split()
+    if v.position != len(lemma) or len(lemma) < 2 or t in v.complete or t in (v.unfolded or {}) \
+            or not _whole_title(lemma[0]):
+        return [v]
+    words, where, page = v.readings[t].split(), (v.address or {}).get(t), (v.page or {}).get(t)
+    at, kinds_ = [], []                         # the address and the kind of each word, where they are known
+    if where and words:
+        (r1, a), (r2, b) = where['start'], where['end']
+        refs = [r1] if r1 == r2 else [r1, r2]
+        for r in refs:
+            of, i, j = layout_kinds.kinds(t, r), a if r == r1 else 1, b if r == r2 else None
+            j = j or (len(of) if of else 0)
+            there = _sheet_span(sheet_words, (r, i), (r, j)) if 1 <= i <= j else None
+            for k, w in enumerate(there or ()):
+                kind = of[i - 1 + k] if of and i + k <= len(of) else None
+                for x in _for_collation(w).split():
+                    at.append((r, i + k))
+                    kinds_.append(kind)
+        if len(at) != len(words):
+            at, kinds_ = [], []
+    head = _title_head(words, lemma, kinds_)
+    if head and _whole_title(lemma[1]) and _rate(letters(words[head - 1]), letters(lemma[1])) \
+            < _rate(letters(words[head - 1]), letters(lemma[0])):
+        return [v]                              # two titles in a row, and it is the second (Mil 4.1, Mᵉ)
+    # a section's heading is not the unit's title: the text was not found there, and nothing says it lacks it
+    # («dukanipāte dutiyo santhavavaggo», Ja 169, Kᵉ). Nor is anything said of a long rest (`LONG_REST_SILENT`)
+    lost = head == len(words) > 0 and (len(lemma) > LONG_LEMMA or _division_heading(v.readings[t])
+                                       and not _division_heading(lemma[0]))
+    report['título aparte de su texto'] = report.get('título aparte de su texto', 0) + 1
+    _OTHER_TEXT.pop((v.position, t), None)
+    out = []
+    for first, base, said, cells in ((1, lemma[:1], words[:head], at[:head]), (2, lemma[1:], words[head:], at[head:])):
+        front = back = 0
+        while front < min(len(base), len(said)) and base[front] == said[front]:
+            front += 1
+        while back < min(len(base), len(said)) - front and base[-1 - back] == said[-1 - back]:
+            back += 1
+        if front + back == len(base) < len(said):               # words added hang from the one before
+            front, back = (front - 1, back) if front else (front, back - 1)
+        end = first + len(base) - 1
+        same = [*range(first, first + front), *range(end - back + 1, end + 1)]
+        base, said, cells = (x[front:len(x) - back] for x in (base, said, cells))
+        first, end = first + front, end - back
+        reading, old = ' '.join(said), ' '.join(base)
+        if base and said and (''.join(said) == ''.join(base) or same_reading(reading, old, t)):
+            if len(said) == len(base):
+                _SAME_TEXT.update({(first + k, t): ((first + k, first + k), x)
+                                   for k, (x, y) in enumerate(zip(said, base)) if x != y})
+            same, base = [*same, *range(first, end + 1)], []
+        for p in same:
+            (quiet.get(p) or {}).pop(t, None)
+            agree.setdefault(p, {})[t] = page
+        if not base:
+            continue
+        for p in range(first, end + 1):
+            (agree.get(p) or {}).pop(t, None)
+            quiet.setdefault(p, {})[t] = OTHER if said or lost else 'abbr.' if t in v.abbreviate else 'om.'
+        if said:
+            _OTHER_TEXT[(end, t)] = (len(base), reading)
+            if sandhi_only(old, reading):
+                continue
+        elif lost or set(base) <= {'pe'}:                      # there, the VRI abbreviates and it prints nothing
+            continue
+        out.append(dataclasses.replace(
+            v, position=end, base=old, readings={t: reading}, lectura={t: _measure(old, reading)} if said else None,
+            abbreviate=v.abbreviate if not said else (), mark=v.mark if first == 1 else (),
+            address={t: {**where, 'start': cells[0], 'end': cells[-1]}} if said and len(cells) == len(said) else None))
+    return out
+
+
 #: A reading over more base words than these, with less than half of them its own in any
 #: spelling, does not widen the notes of the others: it stands on its first words, up to the next
 #: note, and the witness is silent on the rest (Vin VI.10: the Eᵉ text of another passage over
@@ -7454,6 +7579,9 @@ def variantes(txt: dict, report: dict = None,
         if HEADINGS_OFF_READINGS and ts == (SIGLUM['ms'],):
             parts[ts] = [w for v in parts[ts]
                          if (w := _headings_off(v, ts[0], sheet_words, agree_t, quiet_t, report)) is not None]
+        if TITLE_NOTE_APART and (apart or ts == (SIGLUM['ms'],)):
+            parts[ts] = [w for v in parts[ts]
+                         for w in _title_apart(v, ts[0], sheet_words, agree_t, quiet_t, report)]
         if apart:
             _merge_per_word(agree, agree_t)
             _merge_per_word(quiet, quiet_t)

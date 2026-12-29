@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -1352,9 +1353,11 @@ def test_the_page_of_ce_bears_out_a_set_aside_reading(tmp_path, monkeypatch):
     lema, lectura = 'vīriyaṃ vīriyindriyaṃ vīriyabalaṃ', 'viriyaṃ virindriyaṃ viriyabalaṃ'
     nota = next(nt for nt in notas if nt.get('lema') == lema and ce(nt) == lectura)
     assert nota['paginas']['Ce'] == 'ap-dhs:30'
-    with open(sidecar / 'informes' / 'notas-del-xml.json', encoding='utf-8') as fh:
-        n = next(int(key.split('|')[1]) for key, e in json.load(fh).items()
-                 if key.startswith('Dhs I.2|') and e.get('k') == nota['_k'])
+    # the published note of that lemma at that place: its key is of the collation that published it
+    raw = (xml_dir / 'abh01m.mul.xml').read_text(encoding='utf-16')
+    raw = raw[raw.index(' unit="Dhs I.2"'):]
+    n = int(re.search(r'<note type="collation" n="(\d+)"(?:(?!</note>).)*?<app lemma="%s" base-position="%d"'
+                      % (lema, nota['posicion']), raw, re.S).group(1))
     row = {'archivo': 'abh01m', 'unidad': 'Dhs I.2', 'n': n, 'k': nota['_k'],
            'posicion': nota['posicion'], 'lema': lema,
            'apartada': lectura, 'origen': 'apartada: puntaje 0.69, bajo el umbral 0.93',

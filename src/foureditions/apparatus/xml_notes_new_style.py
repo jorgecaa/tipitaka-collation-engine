@@ -250,7 +250,7 @@ _OPTIONAL = (SPELLING, JOINING)
 
 def inverted(lemma: str, reading: str) -> bool:
     """Whether the reading is the two words of the lemma, letter by letter, in the other order."""
-    a, b = lemma.lower().split(), reading.lower().split()
+    a, b = lemma.lower().split(), re.sub('[-’]', '', reading.lower()).split()
     return len(a) == 2 and a[0] != a[1] and a == b[::-1]
 
 
@@ -306,10 +306,13 @@ def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patt
     lemma = html.unescape(lemma.group(1)) if lemma else None
     visible = body[:body.find('<app')]
     in_text = {_SIGLUM[s] for s in re.findall('[CESKM]ᵉ', visible.split(un.VISIBLE_MARK)[0])}
-    readings, declared = [], {}
+    readings, declared, printed_of = [], {}, {}
     for r in _READING.finditer(body):
         a = xml_notes._attributes(r.group(1))
-        text = html.unescape(a.get('reading') or '')
+        printed = html.unescape(a.get('reading') or '')
+        # the kind is told by the form the collation compared; what is written is the printed one
+        text = html.unescape(a.get('compared') or '') or printed
+        printed_of[a['wit']] = printed
         kind = UNVERIFIED if 'unreliable' in a else PE if lemma is None and 'silence' in a \
             else ABSENT if 'silence' in a else 'not in the text' if a['wit'] not in in_text \
             else SUBSTANTIVE if lemma is None else kind_of(lemma, text)
@@ -344,7 +347,7 @@ def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patt
             causes[wit] = declared[wit] if kind == DECLARED else 'spelling' if kind in _OPTIONAL + (NASAL,) else \
                 'variant' if text else 'absent'
             if causes[wit] == 'spelling':
-                forms[wit] = text
+                forms[wit] = printed_of[wit]
     for wit in {w for w, _ in keep}:       # an edition cited twice, once shown: nothing on the card
         causes.pop(wit, None), forms.pop(wit, None)
     if not keep:

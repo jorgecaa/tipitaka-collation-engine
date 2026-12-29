@@ -234,3 +234,19 @@ def test_one_word_written_in_two_ways_is_a_spelling(a, b):
                                   ('niyyāti', 'nīyāti'), ('tapanti', 'tappanti')])
 def test_another_word_stays_a_variant(a, b):
     assert J.kind_of(a, b) == J.SUBSTANTIVE
+
+
+@needs_dpd
+def test_the_kind_is_told_by_the_form_compared_and_the_printed_one_is_shown():
+    """`raw_form` (2026-12-28): `sandiṭṭhikam -pe- opanayikaṃ` is what the edition prints; the kind is that of the words."""
+    raw = ('<note type="collation-unit" status="collated" unit="SN 1.1">SN 1.1: 2 entries</note>'
+           '<seg type="collation" n="1">ceva</seg>'
+           + _note(1, 'Cᵉ ceva; Eᵉ c’ eva', _rdg('Ce', 'cāpi') + _rdg('Ee', 'c’ eva', ' compared="ceva"'), 'ceva')
+           .replace('Cᵉ ceva', 'Cᵉ cāpi')
+           + ' <seg type="collation" n="2">gacchati</seg>'
+           + _note(2, 'Eᵉ gacchati -pe- vadati', _rdg('Ee', 'gacchati -pe- vadati', ' compared="gacchati vadati"'),
+                   'gacchati'))
+    told = collections.Counter()
+    new = J.cut(raw, lambda unit, n: ('Ce', 'Ee', 'Se'), told)
+    assert 'Eᵉ gacchati -pe- vadati' in new
+    assert told[f'{J.JOINING} | note anyway'] == 1 and told[f'{J.SUBSTANTIVE} | shown'] == 2

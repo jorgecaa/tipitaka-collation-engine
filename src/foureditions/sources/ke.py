@@ -380,6 +380,30 @@ def page_text(ref: str):
     return None
 
 
+@lru_cache(maxsize=8)
+def _printed_lines(filename: str) -> dict:
+    """`{page: its body lines}` of a whole file, by the rules of `_body_lines`, but each line as
+    the file has it: a word broken at a line end stays broken."""
+    running, page_headers = _headers().get(filename, set()), _page_headers(filename)
+    headings, pages, out = _heading_lines(filename), _line_pages(filename), {}
+    for k, line in enumerate(_raw(filename)):
+        text = line.strip()
+        if text and not line.startswith(('footnote:', 'page number:')) and not _SEPARATOR_RE.match(text) \
+                and text not in running and k not in page_headers and (TITLES_IN or k not in headings):
+            out.setdefault(pages[k], []).append(text)
+    return out
+
+
+def page_lines(ref: str) -> tuple:
+    """The body lines of the page `ref` (`Kh 15:221`), or `()`."""
+    vol, _, page = ref.removeprefix('Kh ').partition(':')
+    if vol.isdigit() and page.isdigit():
+        for k, lines in _printed_lines(_file_of_volume(int(vol))).items():
+            if k.isdigit() and int(k) == int(page):
+                return tuple(lines)
+    return ()
+
+
 def _page_basis_file() -> str:
     return os.path.join(project_path('khmer'), 'ke-page-basis.json')
 
