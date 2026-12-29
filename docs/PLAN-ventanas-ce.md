@@ -43,6 +43,8 @@ la unidad vuelve a la regla general y el informe lo cuenta. El archivo entra en 
 Las 5.982 unidades que se cotejan con Cᵉ por el camino general tienen ventana. Fuera quedan las 733 en cuarentena, el
 Paṭṭhāna (tiene la suya) y el Milindapañha (Cᵉ no lo trae).
 
+Desde el 2026-12-29 salen de la cuarentena 399 unidades (`docs/units.md`), y las ventanas son 6.381. Las 5.982 de antes no cambian.
+
 ## Resultado, medido en memoria sobre las 5.982 unidades
 
 | | Antes | Ahora |

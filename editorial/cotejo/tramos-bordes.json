@@ -1,4 +1,262 @@
 {
+ "AN 1.322-365": {
+  "ke": {
+   "ahora": "40-an1.txt:1564-1587",
+   "antes": "",
+   "palabras": 99,
+   "propias": 90,
+   "ref": "(Kh) 40 80"
+  },
+  "se": {
+   "ahora": "20-Anguttara-1.txt:1294-1308",
+   "antes": "",
+   "palabras": 89,
+   "propias": 79,
+   "ref": "(Se) 20"
+  }
+ },
+ "AN 1.81": {
+  "ke": {
+   "ahora": "40-an1.txt:581-673",
+   "antes": "",
+   "palabras": 352,
+   "propias": 311,
+   "ref": "(Kh) 40 30"
+  },
+  "se": {
+   "ahora": "20-Anguttara-1.txt:496-574",
+   "antes": "",
+   "palabras": 335,
+   "propias": 327,
+   "ref": "(Se) 20"
+  }
+ },
+ "AN 10.167": {
+  "ke": {
+   "ahora": "51-an12.txt:1529-1626",
+   "antes": "",
+   "palabras": 388,
+   "propias": 347,
+   "ref": "(Kh) 51 86"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:6740-6797",
+   "antes": "",
+   "palabras": 368,
+   "propias": 338,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.168": {
+  "ke": {
+   "ahora": "51-an12.txt:1627-1672",
+   "antes": "",
+   "palabras": 201,
+   "propias": 116,
+   "ref": "(Kh) 51 91"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:6799-6832",
+   "antes": "",
+   "palabras": 183,
+   "propias": 115,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.169": {
+  "ke": {
+   "ahora": "51-an12.txt:1673-1710",
+   "antes": "",
+   "palabras": 171,
+   "propias": 159,
+   "ref": "(Kh) 51 93"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:6834-6862",
+   "antes": "",
+   "palabras": 170,
+   "propias": 162,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.170": {
+  "ke": {
+   "ahora": "51-an12.txt:1715-1750",
+   "antes": "",
+   "palabras": 153,
+   "propias": 145,
+   "ref": "(Kh) 51 96"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:6864-6889",
+   "antes": "",
+   "palabras": 153,
+   "propias": 146,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.171": {
+  "ke": {
+   "ahora": "51-an12.txt:1751-1779",
+   "antes": "",
+   "palabras": 114,
+   "propias": 107,
+   "ref": "(Kh) 51 98"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:6891-6908",
+   "antes": "",
+   "palabras": 113,
+   "propias": 108,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.172": {
+  "se": {
+   "ahora": "24-Anguttara-5.txt:6910-7077",
+   "antes": "",
+   "palabras": 1050,
+   "propias": 915,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.173": {
+  "ke": {
+   "ahora": "51-an12.txt:2033-2068",
+   "antes": "",
+   "palabras": 168,
+   "propias": 157,
+   "ref": "(Kh) 51 115"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7079-7105",
+   "antes": "",
+   "palabras": 166,
+   "propias": 159,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.174": {
+  "ke": {
+   "ahora": "51-an12.txt:2073-2102",
+   "antes": "",
+   "palabras": 98,
+   "propias": 72,
+   "ref": "(Kh) 51 118"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7107-7126",
+   "antes": "",
+   "palabras": 86,
+   "propias": 84,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.175": {
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7128-7141",
+   "antes": "",
+   "palabras": 88,
+   "propias": 77,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.176": {
+  "ke": {
+   "ahora": "51-an12.txt:2129-2380",
+   "antes": "",
+   "palabras": 1057,
+   "propias": 931,
+   "ref": "(Kh) 51 121"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7143-7311",
+   "antes": "",
+   "palabras": 1022,
+   "propias": 958,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.178": {
+  "ke": {
+   "ahora": "51-an12.txt:2591-2604",
+   "antes": "",
+   "palabras": 66,
+   "propias": 51,
+   "ref": "(Kh) 51 146"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7451-7463",
+   "antes": "",
+   "palabras": 66,
+   "propias": 55,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.179": {
+  "ke": {
+   "ahora": "51-an12.txt:2611-2619",
+   "antes": "",
+   "palabras": 44,
+   "propias": 31,
+   "ref": "(Kh) 51 147"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7465-7471",
+   "antes": "",
+   "palabras": 44,
+   "propias": 31,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.181": {
+  "ke": {
+   "ahora": "51-an12.txt:2633-2640",
+   "antes": "",
+   "palabras": 40,
+   "propias": 27,
+   "ref": "(Kh) 51 148"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7485-7490",
+   "antes": "",
+   "palabras": 40,
+   "propias": 27,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.182": {
+  "ke": {
+   "ahora": "51-an12.txt:2645-2652",
+   "antes": "",
+   "palabras": 40,
+   "propias": 27,
+   "ref": "(Kh) 51 149"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7492-7497",
+   "antes": "",
+   "palabras": 40,
+   "propias": 27,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.183": {
+  "ke": {
+   "ahora": "51-an12.txt:2653-2665",
+   "antes": "",
+   "palabras": 44,
+   "propias": 31,
+   "ref": "(Kh) 51 149"
+  },
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7499-7512",
+   "antes": "",
+   "palabras": 44,
+   "propias": 31,
+   "ref": "(Se) 24"
+  }
+ },
  "AN 10.199": {
   "se": {
    "ahora": "24-Anguttara-5.txt:7641-7679",
@@ -7,12 +265,22 @@
    "propias": 89
   }
  },
- "AN 10.34": {
-  "ke": {
-   "ahora": "50-an11.txt:2852-2908",
-   "antes": "50-an11.txt:2852-2885",
-   "palabras": 90,
-   "propias": 53
+ "AN 10.35": {
+  "se": {
+   "ahora": "24-Anguttara-5.txt:1842-1846",
+   "antes": "",
+   "palabras": 13,
+   "propias": 9,
+   "ref": "(Se) 24"
+  }
+ },
+ "AN 10.36": {
+  "se": {
+   "ahora": "24-Anguttara-5.txt:1847-1857",
+   "antes": "",
+   "palabras": 77,
+   "propias": 77,
+   "ref": "(Se) 24"
   }
  },
  "AN 10.55": {
@@ -22,6 +290,54 @@
    "palabras": 581,
    "propias": 540,
    "ref": "(Kh) 50 221"
+  }
+ },
+ "AN 2.11-20": {
+  "ke": {
+   "ahora": "40-an1.txt:2237-2579",
+   "antes": "",
+   "palabras": 1424,
+   "propias": 1301,
+   "ref": "(Kh) 40 114"
+  },
+  "se": {
+   "ahora": "20-Anguttara-1.txt:1820-2062",
+   "antes": "",
+   "palabras": 1385,
+   "propias": 1318,
+   "ref": "(Se) 20"
+  }
+ },
+ "AN 2.151-162": {
+  "ke": {
+   "ahora": "40-an1.txt:3991-4057",
+   "antes": "",
+   "palabras": 249,
+   "propias": 243,
+   "ref": "(Kh) 40 208"
+  },
+  "se": {
+   "ahora": "20-Anguttara-1.txt:3176-3233",
+   "antes": "",
+   "palabras": 240,
+   "propias": 240,
+   "ref": "(Se) 20"
+  }
+ },
+ "AN 2.163-179": {
+  "ke": {
+   "ahora": "40-an1.txt:4059-4121",
+   "antes": "",
+   "palabras": 236,
+   "propias": 217,
+   "ref": "(Kh) 40 212"
+  },
+  "se": {
+   "ahora": "20-Anguttara-1.txt:3236-3296",
+   "antes": "",
+   "palabras": 236,
+   "propias": 216,
+   "ref": "(Se) 20"
   }
  },
  "AN 3.10": {
@@ -72,6 +388,14 @@
    "propias": 28
   }
  },
+ "AN 3.8": {
+  "se": {
+   "ahora": "20-Anguttara-1.txt:3583-3598",
+   "antes": "20-Anguttara-1.txt:3585-3598",
+   "palabras": 12,
+   "propias": 10
+  }
+ },
  "AN 4.105": {
   "ke": {
    "ahora": "42-an3.txt:5009-5071",
@@ -93,6 +417,69 @@
    "antes": "21-Anguttara-2.txt:7686-7689",
    "palabras": 5,
    "propias": 5
+  }
+ },
+ "AN 4.218": {
+  "se": {
+   "ahora": "21-Anguttara-2.txt:7692-7695",
+   "antes": "",
+   "palabras": 24,
+   "propias": 24,
+   "ref": "(Se) 21"
+  }
+ },
+ "AN 4.221": {
+  "se": {
+   "ahora": "21-Anguttara-2.txt:7718-7722",
+   "antes": "",
+   "palabras": 32,
+   "propias": 31,
+   "ref": "(Se) 21"
+  }
+ },
+ "AN 4.222": {
+  "se": {
+   "ahora": "21-Anguttara-2.txt:7724-7736",
+   "antes": "",
+   "palabras": 92,
+   "propias": 90,
+   "ref": "(Se) 21"
+  }
+ },
+ "AN 4.224": {
+  "se": {
+   "ahora": "21-Anguttara-2.txt:7748-7751",
+   "antes": "",
+   "palabras": 22,
+   "propias": 18,
+   "ref": "(Se) 21"
+  }
+ },
+ "AN 4.225": {
+  "se": {
+   "ahora": "21-Anguttara-2.txt:7753-7755",
+   "antes": "",
+   "palabras": 16,
+   "propias": 16,
+   "ref": "(Se) 21"
+  }
+ },
+ "AN 4.239": {
+  "se": {
+   "ahora": "21-Anguttara-2.txt:8012-8019",
+   "antes": "",
+   "palabras": 56,
+   "propias": 56,
+   "ref": "(Se) 21"
+  }
+ },
+ "AN 4.240": {
+  "se": {
+   "ahora": "21-Anguttara-2.txt:8023-8031",
+   "antes": "",
+   "palabras": 56,
+   "propias": 48,
+   "ref": "(Se) 21"
   }
  },
  "AN 4.253": {
@@ -128,12 +515,147 @@
    "propias": 5
   }
  },
+ "AN 5.151": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:4916-4931",
+   "antes": "",
+   "palabras": 83,
+   "propias": 81,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.152": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:4933-4950",
+   "antes": "",
+   "palabras": 86,
+   "propias": 86,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.181": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:6194-6215",
+   "antes": "",
+   "palabras": 121,
+   "propias": 105,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.182": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:6217-6217",
+   "antes": "",
+   "palabras": 3,
+   "propias": 3,
+   "ref": "(Se) 22"
+  }
+ },
  "AN 5.211": {
   "se": {
    "ahora": "22-Anguttara-3.txt:7083-7089",
    "antes": "22-Anguttara-3.txt:7083-7088",
    "palabras": 6,
    "propias": 6
+  }
+ },
+ "AN 5.252": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7623-7629",
+   "antes": "22-Anguttara-3.txt:7623-7628",
+   "palabras": 4,
+   "propias": 3
+  }
+ },
+ "AN 5.264": {
+  "ke": {
+   "ahora": "45-an6.txt:5460-5474",
+   "antes": "",
+   "palabras": 57,
+   "propias": 53,
+   "ref": "(Kh) 45 286"
+  },
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7674-7681",
+   "antes": "",
+   "palabras": 56,
+   "propias": 54,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.265-271": {
+  "ke": {
+   "ahora": "45-an6.txt:5475-5490",
+   "antes": "",
+   "palabras": 60,
+   "propias": 52,
+   "ref": "(Kh) 45 287"
+  },
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7683-7696",
+   "antes": "",
+   "palabras": 57,
+   "propias": 55,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.272": {
+  "ke": {
+   "ahora": "45-an6.txt:5491-5517",
+   "antes": "",
+   "palabras": 119,
+   "propias": 114,
+   "ref": "(Kh) 45 288"
+  },
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7698-7721",
+   "antes": "",
+   "palabras": 118,
+   "propias": 115,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.273-285": {
+  "ke": {
+   "ahora": "45-an6.txt:5518-5569",
+   "antes": "",
+   "palabras": 184,
+   "propias": 152,
+   "ref": "(Kh) 45 289"
+  },
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7723-7756",
+   "antes": "",
+   "palabras": 176,
+   "propias": 161,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.287-292": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7772-7783",
+   "antes": "",
+   "palabras": 76,
+   "propias": 72,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.293": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7785-7794",
+   "antes": "",
+   "palabras": 32,
+   "propias": 32,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 5.294": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7796-7800",
+   "antes": "",
+   "palabras": 28,
+   "propias": 24,
+   "ref": "(Se) 22"
   }
  },
  "AN 5.59": {
@@ -150,6 +672,22 @@
    "antes": "22-Anguttara-3.txt:2437-2463",
    "palabras": 18,
    "propias": 18
+  }
+ },
+ "AN 6.116": {
+  "ke": {
+   "ahora": "46-an7.txt:6412-6424",
+   "antes": "",
+   "palabras": 59,
+   "propias": 51,
+   "ref": "(Kh) 46 331"
+  },
+  "se": {
+   "ahora": "22-Anguttara-3.txt:12609-12618",
+   "antes": "",
+   "palabras": 58,
+   "propias": 52,
+   "ref": "(Se) 22"
   }
  },
  "AN 6.117": {
@@ -204,12 +742,99 @@
    "propias": 12
   }
  },
+ "AN 6.98": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:12419-12434",
+   "antes": "",
+   "palabras": 70,
+   "propias": 70,
+   "ref": "(Se) 22"
+  }
+ },
+ "AN 6.99": {
+  "ke": {
+   "ahora": "46-an7.txt:6180-6202",
+   "antes": "46-an7.txt:6180-6199",
+   "palabras": 11,
+   "propias": 11
+  },
+  "se": {
+   "ahora": "22-Anguttara-3.txt:12436-12437",
+   "antes": "",
+   "palabras": 11,
+   "propias": 11,
+   "ref": "(Se) 22"
+  }
+ },
  "AN 7.21": {
   "se": {
    "ahora": "23-Anguttara-4.txt:381-422",
    "antes": "23-Anguttara-4.txt:381-421",
    "palabras": 3,
    "propias": 3
+  }
+ },
+ "AN 7.24": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:574-587",
+   "antes": "",
+   "palabras": 87,
+   "propias": 85,
+   "ref": "(Se) 23"
+  }
+ },
+ "AN 7.25": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:589-603",
+   "antes": "",
+   "palabras": 67,
+   "propias": 63,
+   "ref": "(Se) 23"
+  }
+ },
+ "AN 7.615": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:3791-3818",
+   "antes": "",
+   "palabras": 109,
+   "propias": 108,
+   "ref": "(Se) 23"
+  }
+ },
+ "AN 7.86": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:3708-3708",
+   "antes": "",
+   "palabras": 6,
+   "propias": 6,
+   "ref": "(Se) 23"
+  }
+ },
+ "AN 8.118": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:9070-9073",
+   "antes": "",
+   "palabras": 23,
+   "propias": 22,
+   "ref": "(Se) 23"
+  }
+ },
+ "AN 8.119": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:9075-9090",
+   "antes": "",
+   "palabras": 95,
+   "propias": 89,
+   "ref": "(Se) 23"
+  }
+ },
+ "AN 8.120": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:9092-9105",
+   "antes": "",
+   "palabras": 67,
+   "propias": 65,
+   "ref": "(Se) 23"
   }
  },
  "AN 8.16": {
@@ -240,6 +865,15 @@
    "antes": "23-Anguttara-4.txt:7669-7677",
    "palabras": 432,
    "propias": 405
+  }
+ },
+ "AN 8.90": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:9043-9053",
+   "antes": "",
+   "palabras": 52,
+   "propias": 40,
+   "ref": "(Se) 23"
   }
  },
  "AN 9.47": {
@@ -1206,6 +1840,22 @@
    "propias": 36
   }
  },
+ "SN 12.82": {
+  "ke": {
+   "ahora": "31-sn3.txt:5129-5197",
+   "antes": "",
+   "palabras": 215,
+   "propias": 171,
+   "ref": "(Kh) 31 291"
+  },
+  "se": {
+   "ahora": "16-Samyutta-2.txt:4097-4145",
+   "antes": "",
+   "palabras": 199,
+   "propias": 184,
+   "ref": "(Se) 16"
+  }
+ },
  "SN 13.4": {
   "ke": {
    "ahora": "31-sn3.txt:5273-5292",
@@ -1402,6 +2052,42 @@
    "propias": 39
   }
  },
+ "SN 22.140": {
+  "se": {
+   "ahora": "17-Samyutta-3.txt:5625-5626",
+   "antes": "",
+   "palabras": 12,
+   "propias": 8,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 22.143": {
+  "se": {
+   "ahora": "17-Samyutta-3.txt:5628-5632",
+   "antes": "",
+   "palabras": 38,
+   "propias": 35,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 22.144": {
+  "se": {
+   "ahora": "17-Samyutta-3.txt:5634-5638",
+   "antes": "",
+   "palabras": 36,
+   "propias": 35,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 22.15": {
+  "se": {
+   "ahora": "17-Samyutta-3.txt:696-696",
+   "antes": "",
+   "palabras": 7,
+   "propias": 4,
+   "ref": "(Se) 17"
+  }
+ },
  "SN 22.20": {
   "ke": {
    "ahora": "33-sn5.txt:909-920",
@@ -1537,6 +2223,159 @@
    "ref": "(Kh) 34 73"
   }
  },
+ "SN 23.23": {
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6239-6278",
+   "antes": "",
+   "palabras": 132,
+   "propias": 130,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.36": {
+  "ke": {
+   "ahora": "34-sn6.txt:2330-2359",
+   "antes": "",
+   "palabras": 162,
+   "propias": 150,
+   "ref": "(Kh) 34 139"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6867-6895",
+   "antes": "",
+   "palabras": 161,
+   "propias": 151,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.37": {
+  "ke": {
+   "ahora": "34-sn6.txt:2364-2389",
+   "antes": "",
+   "palabras": 148,
+   "propias": 114,
+   "ref": "(Kh) 34 141"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6897-6921",
+   "antes": "",
+   "palabras": 145,
+   "propias": 116,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.38": {
+  "ke": {
+   "ahora": "34-sn6.txt:2394-2396",
+   "antes": "",
+   "palabras": 18,
+   "propias": 16,
+   "ref": "(Kh) 34 143"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6923-6924",
+   "antes": "",
+   "palabras": 17,
+   "propias": 16,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.40": {
+  "ke": {
+   "ahora": "34-sn6.txt:2399-2399",
+   "antes": "",
+   "palabras": 4,
+   "propias": 3,
+   "ref": "(Kh) 34 143"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6930-6930",
+   "antes": "",
+   "palabras": 7,
+   "propias": 6,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.41": {
+  "ke": {
+   "ahora": "34-sn6.txt:2401-2401",
+   "antes": "",
+   "palabras": 4,
+   "propias": 4,
+   "ref": "(Kh) 34 143"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6932-6932",
+   "antes": "",
+   "palabras": 5,
+   "propias": 4,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.42": {
+  "ke": {
+   "ahora": "34-sn6.txt:2403-2403",
+   "antes": "",
+   "palabras": 4,
+   "propias": 4,
+   "ref": "(Kh) 34 143"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6934-6934",
+   "antes": "",
+   "palabras": 5,
+   "propias": 4,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.43": {
+  "ke": {
+   "ahora": "34-sn6.txt:2405-2405",
+   "antes": "",
+   "palabras": 4,
+   "propias": 4,
+   "ref": "(Kh) 34 143"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6936-6936",
+   "antes": "",
+   "palabras": 5,
+   "propias": 4,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.44": {
+  "ke": {
+   "ahora": "34-sn6.txt:2411-2437",
+   "antes": "",
+   "palabras": 134,
+   "propias": 124,
+   "ref": "(Kh) 34 144"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6938-6972",
+   "antes": "",
+   "palabras": 200,
+   "propias": 191,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 24.45": {
+  "ke": {
+   "ahora": "34-sn6.txt:2438-2484",
+   "antes": "",
+   "palabras": 166,
+   "propias": 152,
+   "ref": "(Kh) 34 145"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:6980-7008",
+   "antes": "",
+   "palabras": 161,
+   "propias": 157,
+   "ref": "(Se) 17"
+  }
+ },
  "SN 27.4": {
   "ke": {
    "ahora": "34-sn6.txt:2948-2967",
@@ -1552,6 +2391,38 @@
    "palabras": 22,
    "propias": 18,
    "ref": "(Kh) 34 193"
+  }
+ },
+ "SN 29.11-20": {
+  "ke": {
+   "ahora": "34-sn6.txt:3403-3419",
+   "antes": "",
+   "palabras": 108,
+   "propias": 94,
+   "ref": "(Kh) 34 201"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:7748-7763",
+   "antes": "",
+   "palabras": 102,
+   "propias": 101,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 29.21-50": {
+  "ke": {
+   "ahora": "34-sn6.txt:3424-3455",
+   "antes": "",
+   "palabras": 143,
+   "propias": 102,
+   "ref": "(Kh) 34 202"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:7765-7788",
+   "antes": "",
+   "palabras": 138,
+   "propias": 107,
+   "ref": "(Se) 17"
   }
  },
  "SN 29.7": {
@@ -1611,12 +2482,708 @@
    "propias": 18
   }
  },
+ "SN 30.17-46": {
+  "ke": {
+   "ahora": "34-sn6.txt:3544-3572",
+   "antes": "",
+   "palabras": 125,
+   "propias": 94,
+   "ref": "(Kh) 34 208"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:7858-7879",
+   "antes": "",
+   "palabras": 124,
+   "propias": 96,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 30.4-6": {
+  "ke": {
+   "ahora": "34-sn6.txt:3504-3523",
+   "antes": "",
+   "palabras": 90,
+   "propias": 74,
+   "ref": "(Kh) 34 206"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:7829-7840",
+   "antes": "",
+   "palabras": 85,
+   "propias": 79,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 30.7-16": {
+  "ke": {
+   "ahora": "34-sn6.txt:3524-3543",
+   "antes": "",
+   "palabras": 105,
+   "propias": 98,
+   "ref": "(Kh) 34 207"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:7844-7856",
+   "antes": "",
+   "palabras": 102,
+   "propias": 100,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 31.13-22": {
+  "ke": {
+   "ahora": "34-sn6.txt:3682-3702",
+   "antes": "",
+   "palabras": 111,
+   "propias": 106,
+   "ref": "(Kh) 34 216"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:7967-7979",
+   "antes": "",
+   "palabras": 109,
+   "propias": 108,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 31.23-112": {
+  "ke": {
+   "ahora": "34-sn6.txt:3703-3740",
+   "antes": "",
+   "palabras": 160,
+   "propias": 139,
+   "ref": "(Kh) 34 217"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:7981-8006",
+   "antes": "",
+   "palabras": 154,
+   "propias": 144,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 31.4-12": {
+  "ke": {
+   "ahora": "34-sn6.txt:3637-3681",
+   "antes": "",
+   "palabras": 177,
+   "propias": 165,
+   "ref": "(Kh) 34 213"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:7936-7965",
+   "antes": "",
+   "palabras": 172,
+   "propias": 171,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 33.51": {
+  "ke": {
+   "ahora": "34-sn6.txt:4069-4093",
+   "antes": "",
+   "palabras": 94,
+   "propias": 72,
+   "ref": "(Kh) 34 237"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:8280-8301",
+   "antes": "",
+   "palabras": 88,
+   "propias": 81,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 33.56": {
+  "ke": {
+   "ahora": "34-sn6.txt:4094-4128",
+   "antes": "",
+   "palabras": 143,
+   "propias": 93,
+   "ref": "(Kh) 34 238"
+  },
+  "se": {
+   "ahora": "17-Samyutta-3.txt:8303-8326",
+   "antes": "",
+   "palabras": 137,
+   "propias": 98,
+   "ref": "(Se) 17"
+  }
+ },
+ "SN 35.100": {
+  "ke": {
+   "ahora": "35-sn7.txt:3129-3138",
+   "antes": "",
+   "palabras": 54,
+   "propias": 44,
+   "ref": "(Kh) 35 181"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2513-2520",
+   "antes": "",
+   "palabras": 50,
+   "propias": 47,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.101": {
+  "ke": {
+   "ahora": "35-sn7.txt:3139-3197",
+   "antes": "",
+   "palabras": 301,
+   "propias": 287,
+   "ref": "(Kh) 35 181"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2522-2563",
+   "antes": "",
+   "palabras": 296,
+   "propias": 291,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.102": {
+  "ke": {
+   "ahora": "35-sn7.txt:3198-3215",
+   "antes": "",
+   "palabras": 98,
+   "propias": 90,
+   "ref": "(Kh) 35 185"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2565-2580",
+   "antes": "",
+   "palabras": 95,
+   "propias": 93,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.105": {
+  "ke": {
+   "ahora": "35-sn7.txt:3305-3338",
+   "antes": "",
+   "palabras": 162,
+   "propias": 140,
+   "ref": "(Kh) 35 191"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2646-2671",
+   "antes": "",
+   "palabras": 160,
+   "propias": 142,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.106": {
+  "ke": {
+   "ahora": "35-sn7.txt:3339-3379",
+   "antes": "",
+   "palabras": 164,
+   "propias": 135,
+   "ref": "(Kh) 35 193"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2673-2709",
+   "antes": "",
+   "palabras": 158,
+   "propias": 140,
+   "ref": "(Se) 18"
+  }
+ },
  "SN 35.113": {
   "ke": {
    "ahora": "35-sn7.txt:3495-3551",
    "antes": "35-sn7.txt:3495-3533",
    "palabras": 63,
    "propias": 54
+  }
+ },
+ "SN 35.116": {
+  "ke": {
+   "ahora": "35-sn7.txt:3631-3809",
+   "antes": "",
+   "palabras": 805,
+   "propias": 705,
+   "ref": "(Kh) 35 210"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2916-3056",
+   "antes": "",
+   "palabras": 779,
+   "propias": 746,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.117": {
+  "ke": {
+   "ahora": "35-sn7.txt:3810-3991",
+   "antes": "35-sn7.txt:3810-3863",
+   "palabras": 608,
+   "propias": 533
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:3058-3209",
+   "antes": "",
+   "palabras": 844,
+   "propias": 778,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.118": {
+  "ke": {
+   "ahora": "35-sn7.txt:3992-4044",
+   "antes": "",
+   "palabras": 232,
+   "propias": 203,
+   "ref": "(Kh) 35 231"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:3211-3255",
+   "antes": "",
+   "palabras": 227,
+   "propias": 212,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.119": {
+  "ke": {
+   "ahora": "35-sn7.txt:4045-4080",
+   "antes": "",
+   "palabras": 167,
+   "propias": 144,
+   "ref": "(Kh) 35 234"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:3257-3285",
+   "antes": "",
+   "palabras": 162,
+   "propias": 151,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.122": {
+  "ke": {
+   "ahora": "35-sn7.txt:4248-4258",
+   "antes": "",
+   "palabras": 66,
+   "propias": 59,
+   "ref": "(Kh) 35 246"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:3419-3430",
+   "antes": "",
+   "palabras": 62,
+   "propias": 61,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.123": {
+  "ke": {
+   "ahora": "35-sn7.txt:4263-4285",
+   "antes": "",
+   "palabras": 84,
+   "propias": 76,
+   "ref": "(Kh) 35 247"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:3432-3450",
+   "antes": "",
+   "palabras": 83,
+   "propias": 80,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.145": {
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4179-4190",
+   "antes": "",
+   "palabras": 15,
+   "propias": 9,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.147": {
+  "ke": {
+   "ahora": "35-sn7.txt:5270-5292",
+   "antes": "",
+   "palabras": 102,
+   "propias": 92,
+   "ref": "(Kh) 35 307"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4225-4239",
+   "antes": "",
+   "palabras": 98,
+   "propias": 97,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.155": {
+  "ke": {
+   "ahora": "35-sn7.txt:5577-5616",
+   "antes": "",
+   "palabras": 145,
+   "propias": 108,
+   "ref": "(Kh) 35 324"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4482-4519",
+   "antes": "",
+   "palabras": 141,
+   "propias": 114,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.156": {
+  "ke": {
+   "ahora": "35-sn7.txt:5624-5634",
+   "antes": "",
+   "palabras": 58,
+   "propias": 58,
+   "ref": "(Kh) 35 327"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4521-4529",
+   "antes": "",
+   "palabras": 58,
+   "propias": 58,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.157": {
+  "ke": {
+   "ahora": "35-sn7.txt:5639-5646",
+   "antes": "",
+   "palabras": 47,
+   "propias": 43,
+   "ref": "(Kh) 35 328"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4531-4537",
+   "antes": "",
+   "palabras": 45,
+   "propias": 45,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.158": {
+  "ke": {
+   "ahora": "35-sn7.txt:5647-5666",
+   "antes": "",
+   "palabras": 81,
+   "propias": 68,
+   "ref": "(Kh) 35 328"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4539-4556",
+   "antes": "",
+   "palabras": 76,
+   "propias": 71,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.159": {
+  "ke": {
+   "ahora": "35-sn7.txt:5671-5682",
+   "antes": "",
+   "palabras": 58,
+   "propias": 48,
+   "ref": "(Kh) 35 330"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4558-4571",
+   "antes": "",
+   "palabras": 55,
+   "propias": 51,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.160": {
+  "ke": {
+   "ahora": "35-sn7.txt:5687-5701",
+   "antes": "",
+   "palabras": 88,
+   "propias": 69,
+   "ref": "(Kh) 35 331"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4573-4585",
+   "antes": "",
+   "palabras": 83,
+   "propias": 72,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.161": {
+  "ke": {
+   "ahora": "35-sn7.txt:5708-5723",
+   "antes": "",
+   "palabras": 89,
+   "propias": 65,
+   "ref": "(Kh) 35 332"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4587-4606",
+   "antes": "",
+   "palabras": 84,
+   "propias": 70,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.162": {
+  "ke": {
+   "ahora": "35-sn7.txt:5728-5759",
+   "antes": "",
+   "palabras": 172,
+   "propias": 167,
+   "ref": "(Kh) 35 333"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4608-4637",
+   "antes": "",
+   "palabras": 172,
+   "propias": 170,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.163": {
+  "ke": {
+   "ahora": "35-sn7.txt:5764-5784",
+   "antes": "",
+   "palabras": 111,
+   "propias": 106,
+   "ref": "(Kh) 35 335"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4639-4655",
+   "antes": "",
+   "palabras": 111,
+   "propias": 110,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.164": {
+  "ke": {
+   "ahora": "35-sn7.txt:5785-5804",
+   "antes": "",
+   "palabras": 103,
+   "propias": 98,
+   "ref": "(Kh) 35 336"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4657-4670",
+   "antes": "",
+   "palabras": 101,
+   "propias": 100,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.165": {
+  "ke": {
+   "ahora": "35-sn7.txt:5805-5821",
+   "antes": "",
+   "palabras": 76,
+   "propias": 68,
+   "ref": "(Kh) 35 337"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4672-4684",
+   "antes": "",
+   "palabras": 74,
+   "propias": 73,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.166": {
+  "ke": {
+   "ahora": "35-sn7.txt:5822-5837",
+   "antes": "",
+   "palabras": 66,
+   "propias": 61,
+   "ref": "(Kh) 35 338"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4686-4695",
+   "antes": "",
+   "palabras": 65,
+   "propias": 65,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.167": {
+  "ke": {
+   "ahora": "35-sn7.txt:5838-5864",
+   "antes": "",
+   "palabras": 105,
+   "propias": 90,
+   "ref": "(Kh) 35 339"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4697-4719",
+   "antes": "",
+   "palabras": 107,
+   "propias": 97,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.168": {
+  "ke": {
+   "ahora": "35-sn7.txt:5869-5873",
+   "antes": "",
+   "palabras": 36,
+   "propias": 33,
+   "ref": "(Kh) 35 341"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4726-4730",
+   "antes": "",
+   "palabras": 39,
+   "propias": 35,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.169": {
+  "ke": {
+   "ahora": "35-sn7.txt:5874-5879",
+   "antes": "",
+   "palabras": 43,
+   "propias": 34,
+   "ref": "(Kh) 35 341"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4731-4734",
+   "antes": "",
+   "palabras": 33,
+   "propias": 32,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.170": {
+  "ke": {
+   "ahora": "35-sn7.txt:5884-5888",
+   "antes": "",
+   "palabras": 31,
+   "propias": 30,
+   "ref": "(Kh) 35 342"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4735-4739",
+   "antes": "",
+   "palabras": 36,
+   "propias": 35,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.171-173": {
+  "ke": {
+   "ahora": "35-sn7.txt:5889-5897",
+   "antes": "",
+   "palabras": 49,
+   "propias": 46,
+   "ref": "(Kh) 35 342"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4741-4751",
+   "antes": "",
+   "palabras": 48,
+   "propias": 47,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.174-176": {
+  "ke": {
+   "ahora": "35-sn7.txt:5904-5913",
+   "antes": "",
+   "palabras": 58,
+   "propias": 48,
+   "ref": "(Kh) 35 343"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4753-4762",
+   "antes": "",
+   "palabras": 67,
+   "propias": 56,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.177-179": {
+  "ke": {
+   "ahora": "35-sn7.txt:5918-5932",
+   "antes": "",
+   "palabras": 91,
+   "propias": 81,
+   "ref": "(Kh) 35 344"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4764-4781",
+   "antes": "",
+   "palabras": 86,
+   "propias": 85,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.180-182": {
+  "ke": {
+   "ahora": "35-sn7.txt:5937-5945",
+   "antes": "",
+   "palabras": 52,
+   "propias": 48,
+   "ref": "(Kh) 35 345"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4783-4789",
+   "antes": "",
+   "palabras": 50,
+   "propias": 50,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.183-185": {
+  "ke": {
+   "ahora": "35-sn7.txt:5950-5959",
+   "antes": "",
+   "palabras": 56,
+   "propias": 45,
+   "ref": "(Kh) 35 346"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4791-4801",
+   "antes": "",
+   "palabras": 51,
+   "propias": 51,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.186": {
+  "ke": {
+   "ahora": "35-sn7.txt:5960-5970",
+   "antes": "",
+   "palabras": 40,
+   "propias": 35,
+   "ref": "(Kh) 35 346"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4803-4808",
+   "antes": "",
+   "palabras": 38,
+   "propias": 37,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.187": {
+  "ke": {
+   "ahora": "35-sn7.txt:5971-5974",
+   "antes": "",
+   "palabras": 16,
+   "propias": 12,
+   "ref": "(Kh) 35 347"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:4810-4812",
+   "antes": "",
+   "palabras": 15,
+   "propias": 14,
+   "ref": "(Se) 18"
   }
  },
  "SN 35.42": {
@@ -1633,12 +3200,229 @@
    "propias": 99
   }
  },
- "SN 37.8": {
+ "SN 35.49": {
   "se": {
-   "ahora": "18-Samyutta-4.txt:7698-7703",
-   "antes": "18-Samyutta-4.txt:7700-7703",
-   "palabras": 13,
-   "propias": 13
+   "ahora": "18-Samyutta-4.txt:1152-1155",
+   "antes": "18-Samyutta-4.txt:1153-1155",
+   "palabras": 7,
+   "propias": 7
+  }
+ },
+ "SN 35.50": {
+  "se": {
+   "ahora": "18-Samyutta-4.txt:1156-1156",
+   "antes": "",
+   "palabras": 6,
+   "propias": 6,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.87": {
+  "ke": {
+   "ahora": "35-sn7.txt:2094-2270",
+   "antes": "",
+   "palabras": 768,
+   "propias": 655,
+   "ref": "(Kh) 35 124"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:1700-1846",
+   "antes": "",
+   "palabras": 735,
+   "propias": 698,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.88": {
+  "ke": {
+   "ahora": "35-sn7.txt:2271-2401",
+   "antes": "",
+   "palabras": 601,
+   "propias": 533,
+   "ref": "(Kh) 35 133"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:1848-1981",
+   "antes": "",
+   "palabras": 698,
+   "propias": 557,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.89": {
+  "ke": {
+   "ahora": "35-sn7.txt:2402-2447",
+   "antes": "",
+   "palabras": 225,
+   "propias": 194,
+   "ref": "(Kh) 35 140"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:1983-2018",
+   "antes": "",
+   "palabras": 218,
+   "propias": 211,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.90": {
+  "ke": {
+   "ahora": "35-sn7.txt:2452-2494",
+   "antes": "",
+   "palabras": 229,
+   "propias": 214,
+   "ref": "(Kh) 35 143"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2020-2056",
+   "antes": "",
+   "palabras": 225,
+   "propias": 215,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.91": {
+  "ke": {
+   "ahora": "35-sn7.txt:2495-2538",
+   "antes": "",
+   "palabras": 243,
+   "propias": 221,
+   "ref": "(Kh) 35 145"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2058-2095",
+   "antes": "",
+   "palabras": 242,
+   "propias": 223,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.92": {
+  "ke": {
+   "ahora": "35-sn7.txt:2543-2551",
+   "antes": "",
+   "palabras": 65,
+   "propias": 52,
+   "ref": "(Kh) 35 148"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2097-2109",
+   "antes": "",
+   "palabras": 64,
+   "propias": 53,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.93": {
+  "ke": {
+   "ahora": "35-sn7.txt:2552-2643",
+   "antes": "",
+   "palabras": 359,
+   "propias": 325,
+   "ref": "(Kh) 35 148"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2111-2177",
+   "antes": "",
+   "palabras": 352,
+   "propias": 335,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.94": {
+  "ke": {
+   "ahora": "35-sn7.txt:2650-2719",
+   "antes": "",
+   "palabras": 227,
+   "propias": 197,
+   "ref": "(Kh) 35 154"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2184-2223",
+   "antes": "",
+   "palabras": 224,
+   "propias": 196,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.95": {
+  "ke": {
+   "ahora": "35-sn7.txt:2720-2972",
+   "antes": "",
+   "palabras": 764,
+   "propias": 681,
+   "ref": "(Kh) 35 158"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2225-2384",
+   "antes": "",
+   "palabras": 756,
+   "propias": 695,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.96": {
+  "ke": {
+   "ahora": "35-sn7.txt:2973-3020",
+   "antes": "",
+   "palabras": 233,
+   "propias": 187,
+   "ref": "(Kh) 35 172"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2386-2430",
+   "antes": "",
+   "palabras": 230,
+   "propias": 190,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.97": {
+  "ke": {
+   "ahora": "35-sn7.txt:3025-3071",
+   "antes": "",
+   "palabras": 206,
+   "propias": 170,
+   "ref": "(Kh) 35 175"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2432-2467",
+   "antes": "",
+   "palabras": 199,
+   "propias": 176,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.98": {
+  "ke": {
+   "ahora": "35-sn7.txt:3078-3106",
+   "antes": "",
+   "palabras": 147,
+   "propias": 124,
+   "ref": "(Kh) 35 178"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2469-2495",
+   "antes": "",
+   "palabras": 142,
+   "propias": 129,
+   "ref": "(Se) 18"
+  }
+ },
+ "SN 35.99": {
+  "ke": {
+   "ahora": "35-sn7.txt:3111-3124",
+   "antes": "",
+   "palabras": 73,
+   "propias": 67,
+   "ref": "(Kh) 35 180"
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:2497-2511",
+   "antes": "",
+   "palabras": 71,
+   "propias": 69,
+   "ref": "(Se) 18"
   }
  },
  "SN 4.10": {
@@ -1704,6 +3488,166 @@
    "antes": "19-Samyutta-5.txt:1556-1585",
    "palabras": 20,
    "propias": 18
+  }
+ },
+ "SN 45.161": {
+  "ke": {
+   "ahora": "37-sn9.txt:2451-2546",
+   "antes": "",
+   "palabras": 343,
+   "propias": 289,
+   "ref": "(Kh) 37 146"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2097-2182",
+   "antes": "",
+   "palabras": 332,
+   "propias": 313,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.162": {
+  "ke": {
+   "ahora": "37-sn9.txt:2552-2564",
+   "antes": "",
+   "palabras": 65,
+   "propias": 60,
+   "ref": "(Kh) 37 152"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2184-2194",
+   "antes": "",
+   "palabras": 60,
+   "propias": 59,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.163": {
+  "ke": {
+   "ahora": "37-sn9.txt:2570-2575",
+   "antes": "",
+   "palabras": 29,
+   "propias": 25,
+   "ref": "(Kh) 37 153"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2197-2203",
+   "antes": "",
+   "palabras": 28,
+   "propias": 26,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.164": {
+  "ke": {
+   "ahora": "37-sn9.txt:2576-2581",
+   "antes": "",
+   "palabras": 28,
+   "propias": 26,
+   "ref": "(Kh) 37 153"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2205-2215",
+   "antes": "",
+   "palabras": 28,
+   "propias": 26,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.165": {
+  "ke": {
+   "ahora": "37-sn9.txt:2586-2592",
+   "antes": "",
+   "palabras": 30,
+   "propias": 25,
+   "ref": "(Kh) 37 154"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2217-2223",
+   "antes": "",
+   "palabras": 29,
+   "propias": 26,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.166": {
+  "ke": {
+   "ahora": "37-sn9.txt:2593-2598",
+   "antes": "",
+   "palabras": 32,
+   "propias": 29,
+   "ref": "(Kh) 37 154"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2225-2231",
+   "antes": "",
+   "palabras": 31,
+   "propias": 30,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.167": {
+  "ke": {
+   "ahora": "37-sn9.txt:2603-2608",
+   "antes": "",
+   "palabras": 32,
+   "propias": 29,
+   "ref": "(Kh) 37 155"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2233-2242",
+   "antes": "",
+   "palabras": 31,
+   "propias": 30,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.168": {
+  "ke": {
+   "ahora": "37-sn9.txt:2609-2615",
+   "antes": "",
+   "palabras": 32,
+   "propias": 29,
+   "ref": "(Kh) 37 155"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2244-2250",
+   "antes": "",
+   "palabras": 31,
+   "propias": 30,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.169": {
+  "ke": {
+   "ahora": "37-sn9.txt:2620-2626",
+   "antes": "",
+   "palabras": 32,
+   "propias": 31,
+   "ref": "(Kh) 37 156"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2252-2258",
+   "antes": "",
+   "palabras": 32,
+   "propias": 31,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 45.170": {
+  "ke": {
+   "ahora": "37-sn9.txt:2627-2643",
+   "antes": "",
+   "palabras": 64,
+   "propias": 58,
+   "ref": "(Kh) 37 156"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:2260-2274",
+   "antes": "",
+   "palabras": 61,
+   "propias": 61,
+   "ref": "(Se) 19"
   }
  },
  "SN 45.172": {
@@ -1777,12 +3721,111 @@
    "propias": 18
   }
  },
+ "SN 46.45": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:3691-3699",
+   "antes": "",
+   "palabras": 37,
+   "propias": 36,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 46.46": {
+  "ke": {
+   "ahora": "37-sn9.txt:4329-4333",
+   "antes": "",
+   "palabras": 24,
+   "propias": 18,
+   "ref": "(Kh) 37 254"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:3701-3707",
+   "antes": "",
+   "palabras": 32,
+   "propias": 31,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 46.47": {
+  "ke": {
+   "ahora": "37-sn9.txt:4334-4345",
+   "antes": "",
+   "palabras": 35,
+   "propias": 28,
+   "ref": "(Kh) 37 254"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:3709-3718",
+   "antes": "",
+   "palabras": 32,
+   "propias": 31,
+   "ref": "(Se) 19"
+  }
+ },
  "SN 46.55": {
   "ke": {
    "ahora": "37-sn9.txt:5179-5464",
    "antes": "37-sn9.txt:5195-5464",
    "palabras": 56,
    "propias": 47
+  }
+ },
+ "SN 46.76": {
+  "ke": {
+   "ahora": "37-sn9.txt:5672-5720",
+   "antes": "37-sn9.txt:5672-5701",
+   "palabras": 72,
+   "propias": 62
+  }
+ },
+ "SN 47.51-62": {
+  "ke": {
+   "ahora": "38-sn10.txt:2100-2119",
+   "antes": "",
+   "palabras": 77,
+   "propias": 65,
+   "ref": "(Kh) 38 127"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:6696-6708",
+   "antes": "",
+   "palabras": 71,
+   "propias": 71,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 48.105-114": {
+  "ke": {
+   "ahora": "38-sn10.txt:4142-4163",
+   "antes": "",
+   "palabras": 74,
+   "propias": 53,
+   "ref": "(Kh) 38 246"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:8430-8446",
+   "antes": "",
+   "palabras": 66,
+   "propias": 57,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 48.12": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:6980-6986",
+   "antes": "",
+   "palabras": 40,
+   "propias": 40,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 48.13": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:6988-6996",
+   "antes": "",
+   "palabras": 48,
+   "propias": 48,
+   "ref": "(Se) 19"
   }
  },
  "SN 48.32": {
@@ -1845,6 +3888,119 @@
    "ref": "(Kh) 38 235"
   }
  },
+ "SN 49.35-44": {
+  "ke": {
+   "ahora": "38-sn10.txt:4255-4271",
+   "antes": "",
+   "palabras": 63,
+   "propias": 61,
+   "ref": "(Kh) 38 252"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:8519-8533",
+   "antes": "",
+   "palabras": 62,
+   "propias": 62,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 49.45-54": {
+  "ke": {
+   "ahora": "38-sn10.txt:4272-4290",
+   "antes": "",
+   "palabras": 75,
+   "propias": 62,
+   "ref": "(Kh) 38 253"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:8535-8547",
+   "antes": "",
+   "palabras": 66,
+   "propias": 66,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 50.1-12": {
+  "ke": {
+   "ahora": "38-sn10.txt:4296-4317",
+   "antes": "",
+   "palabras": 79,
+   "propias": 72,
+   "ref": "(Kh) 38 255"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:8555-8571",
+   "antes": "",
+   "palabras": 81,
+   "propias": 79,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 50.45-54": {
+  "ke": {
+   "ahora": "38-sn10.txt:4318-4331",
+   "antes": "",
+   "palabras": 67,
+   "propias": 59,
+   "ref": "(Kh) 38 256"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:8573-8586",
+   "antes": "",
+   "palabras": 63,
+   "propias": 63,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 50.55-66": {
+  "ke": {
+   "ahora": "38-sn10.txt:4336-4347",
+   "antes": "",
+   "palabras": 57,
+   "propias": 53,
+   "ref": "(Kh) 38 257"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:8588-8598",
+   "antes": "",
+   "palabras": 56,
+   "propias": 56,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 50.99-108": {
+  "ke": {
+   "ahora": "38-sn10.txt:4355-4368",
+   "antes": "",
+   "palabras": 66,
+   "propias": 49,
+   "ref": "(Kh) 38 258"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:8604-8615",
+   "antes": "",
+   "palabras": 58,
+   "propias": 55,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 51.1": {
+  "ke": {
+   "ahora": "38-sn10.txt:4375-4383",
+   "antes": "",
+   "palabras": 41,
+   "propias": 33,
+   "ref": "(Kh) 38 259"
+  }
+ },
+ "SN 51.25": {
+  "ke": {
+   "ahora": "38-sn10.txt:5644-5652",
+   "antes": "38-sn10.txt:5644-5648",
+   "palabras": 19,
+   "propias": 19
+  }
+ },
  "SN 51.28": {
   "ke": {
    "ahora": "38-sn10.txt:5713-5741",
@@ -1862,6 +4018,123 @@
    "ref": "(Kh) 38 260"
   }
  },
+ "SN 51.33-44": {
+  "ke": {
+   "ahora": "38-sn10.txt:5901-5910",
+   "antes": "",
+   "palabras": 41,
+   "propias": 34,
+   "ref": "(Kh) 38 345"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:9895-9903",
+   "antes": "",
+   "palabras": 40,
+   "propias": 40,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 51.77-86": {
+  "ke": {
+   "ahora": "38-sn10.txt:5915-5928",
+   "antes": "",
+   "palabras": 65,
+   "propias": 52,
+   "ref": "(Kh) 38 346"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:9906-9920",
+   "antes": "",
+   "palabras": 61,
+   "propias": 58,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 54.14": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:11187-11211",
+   "antes": "19-Samyutta-5.txt:11187-11210",
+   "palabras": 3,
+   "propias": 3
+  }
+ },
+ "SN 54.16": {
+  "ke": {
+   "ahora": "39-sn11.txt:1129-1155",
+   "antes": "",
+   "palabras": 125,
+   "propias": 114,
+   "ref": "(Kh) 39 57"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:11235-11255",
+   "antes": "",
+   "palabras": 123,
+   "propias": 118,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 55.15": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:12087-12088",
+   "antes": "",
+   "palabras": 11,
+   "propias": 11,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 55.16": {
+  "ke": {
+   "ahora": "39-sn11.txt:2199-2218",
+   "antes": "",
+   "palabras": 73,
+   "propias": 66,
+   "ref": "(Kh) 39 115"
+  },
+  "se": {
+   "ahora": "19-Samyutta-5.txt:12090-12103",
+   "antes": "",
+   "palabras": 70,
+   "propias": 70,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 55.45": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:13388-13389",
+   "antes": "",
+   "palabras": 7,
+   "propias": 7,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 55.56": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:13640-13641",
+   "antes": "",
+   "palabras": 7,
+   "propias": 7,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 56.105-107": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:15423-15429",
+   "antes": "",
+   "palabras": 28,
+   "propias": 24,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 56.64": {
+  "ke": {
+   "ahora": "39-sn11.txt:6228-6231",
+   "antes": "",
+   "palabras": 16,
+   "propias": 15,
+   "ref": "(Kh) 39 324"
+  }
+ },
  "SN 56.65": {
   "ke": {
    "ahora": "39-sn11.txt:6232-6234",
@@ -1869,6 +4142,33 @@
    "palabras": 14,
    "propias": 13,
    "ref": "(Kh) 39 324"
+  }
+ },
+ "SN 56.66": {
+  "ke": {
+   "ahora": "39-sn11.txt:6235-6237",
+   "antes": "",
+   "palabras": 14,
+   "propias": 13,
+   "ref": "(Kh) 39 324"
+  }
+ },
+ "SN 56.67": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:15240-15240",
+   "antes": "",
+   "palabras": 7,
+   "propias": 7,
+   "ref": "(Se) 19"
+  }
+ },
+ "SN 56.69": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:15249-15249",
+   "antes": "",
+   "palabras": 8,
+   "propias": 8,
+   "ref": "(Se) 19"
   }
  },
  "SN 6.1": {
@@ -2835,6 +5135,15 @@
    "ref": "(Kh) 1 179"
   }
  },
+ "Vin II.120": {
+  "ke": {
+   "ahora": "04-vin4.txt:7139-7189",
+   "antes": "",
+   "palabras": 210,
+   "propias": 191,
+   "ref": "(Kh) 4 396"
+  }
+ },
  "Vin II.130": {
   "ke": {
    "ahora": "04-vin4.txt:8236-8401",
@@ -2962,6 +5271,15 @@
    "palabras": 84,
    "propias": 75,
    "ref": "(Kh) 6 437"
+  }
+ },
+ "Vin IV.106": {
+  "se": {
+   "ahora": "04-Mahavagga-1.txt:6766-6766",
+   "antes": "",
+   "palabras": 7,
+   "propias": 7,
+   "ref": "(Se) 4"
   }
  },
  "Vin IV.112": {
@@ -3249,6 +5567,15 @@
    "antes": "06-Cullavagga-1.txt:5005-5019",
    "palabras": 5,
    "propias": 5
+  }
+ },
+ "Vin VI.77": {
+  "ke": {
+   "ahora": "09-vin9.txt:6864-6930",
+   "antes": "",
+   "palabras": 268,
+   "propias": 235,
+   "ref": "(Kh) 9 339"
   }
  },
  "Vin VI.78": {

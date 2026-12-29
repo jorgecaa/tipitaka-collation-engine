@@ -455,6 +455,118 @@
    "posicion": 3,
    "lema": "evaṃ me sutaṃ",
    "lectura": "vajjīvaggo tatiyo"
+  },
+  {
+   "unidad": "AN 4.18",
+   "testigo": "Ee",
+   "posicion": 23,
+   "lema": "nāgatigamanānīti",
+   "lectura": "nāgatigamanānīti chandā dosā bhayā mohā yo dhammaṃ ativattati nihīyati tassa yaso kālapakkhe va candimā"
+  },
+  {
+   "unidad": "AN 5.182",
+   "testigo": "Ee",
+   "posicion": 4,
+   "lema": "paṃsukūlikā",
+   "lectura": "paṃsukūlikā pañcime bhikkhave rukkhamūlikā pañcime bhikkhave sosānikā pañcime bhikkhave abbhokāsikā pañcime bhikkhave nesajjikā pañcime bhikkhave yathāsanthatikā pañcime bhikkhave ekāsanikā pañcime bhikkhave khalupacchābhattikā pañcime bhikkhave pattapiṇḍikā"
+  },
+  {
+   "unidad": "AN 5.182",
+   "testigo": "Ee",
+   "posicion": 13,
+   "lema": "paṃsukūliko",
+   "lectura": "pattapiṇḍiko"
+  },
+  {
+   "unidad": "AN 7.1",
+   "testigo": "Se",
+   "posicion": 40,
+   "lema": "sattahi bhikkhave dhammehi samannāgato bhikkhu sabrahmacārīnaṃ appiyo ca hoti amanāpo ca agaru ca abhāvanīyo ca katamehi",
+   "lectura": ""
+  },
+  {
+   "unidad": "AN 7.1",
+   "testigo": "Se",
+   "posicion": 49,
+   "lema": "idha bhikkhave bhikkhu lābhakāmo ca hoti sakkārakāmo ca",
+   "lectura": ""
+  },
+  {
+   "unidad": "AN 7.1",
+   "testigo": "Se",
+   "posicion": 50,
+   "lema": "hoti",
+   "lectura": ""
+  },
+  {
+   "unidad": "AN 7.1",
+   "testigo": "Se",
+   "posicion": 52,
+   "lema": "anavaññattikāmo ca",
+   "lectura": ""
+  },
+  {
+   "unidad": "AN 7.1",
+   "testigo": "Se",
+   "posicion": 53,
+   "lema": "hoti",
+   "lectura": ""
+  },
+  {
+   "unidad": "AN 7.1",
+   "testigo": "Se",
+   "posicion": 55,
+   "lema": "ahiriko ca",
+   "lectura": ""
+  },
+  {
+   "unidad": "AN 7.1",
+   "testigo": "Se",
+   "posicion": 66,
+   "lema": "sattahi",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 33.51",
+   "testigo": "Ce",
+   "posicion": 54,
+   "lema": "rūpe kho vaccha",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 33.51",
+   "testigo": "Ce",
+   "posicion": 61,
+   "lema": "rūpanirodhagāminiyā paṭipadāya",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 33.51",
+   "testigo": "Ce",
+   "posicion": 62,
+   "lema": "appaccakkhakammā",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 35.230",
+   "testigo": "Ee",
+   "posicion": 168,
+   "lema": "na anayaṃ āpanno",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 35.230",
+   "testigo": "Ee",
+   "posicion": 170,
+   "lema": "byasanaṃ",
+   "lectura": "anayam"
+  },
+  {
+   "unidad": "SN 56.69",
+   "testigo": "Se",
+   "posicion": 11,
+   "lema": "atha kho",
+   "lectura": ""
   }
  ]
 }

@@ -330,6 +330,11 @@ counted. A real reading that is hidden because it is unreliable counts as missin
 counted, not a sample, and each reading counts one (29 December 2026). The 631 spellings
 added to the new style after that are of the kinds not counted: 12 text units that have some, counted before and after, gave the same share.
 
+**Not in the count: 557 text units with no notes at all**, 2.4% of the words of the Pāli text, most of them in the Saṃyutta (326) and the
+Aṅguttara (215). They had been set apart because their place in the Siamese edition was in doubt, and no edition is compared
+there: a text without notes is not a text without variants. The program now compares 399 of them, but the published files do not have
+those notes yet ([how they were chosen](docs/units.md#rows-released-from-quarantine)). The other 158 stay apart.
+
 **The new style** should have 312,162 readings. It has 96.2% of them.
 
 | Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |

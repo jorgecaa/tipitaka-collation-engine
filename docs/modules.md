@@ -51,6 +51,8 @@ and its data. `alignment/collate.py` opens it with `sandhi_engine.load()`.
 | `alignment/colony.py` | `swarm` | abbreviation-span walk |
 | `alignment/ce_windows.py` | `bounds`, `sheets`, `stale` | the prepared windows of Cᵉ (`data/units/ce-ventanas.json`) |
 | `alignment/ce_windows_build.py` | `pairs`, `borders`, `build` | makes that file: the two editions aligned word by word, book by book; not part of the collation |
+| `alignment/quarantine_release.py` | `decide`, `measured` | makes `editorial/cotejo/cuarentena-liberada.json`, the rows released from quarantine; not part of the collation |
+| `alignment/edge_spans.py` | `measured` | makes `editorial/cotejo/tramos-bordes.json`, the locators of Kᵉ and Sᵉ that are lengthened; not part of the collation |
 | `alignment/expansion.py` | `spans_in_base` | expansion-based span location |
 | `alignment/anchors.py` | anchor and block helpers | block construction |
 | `alignment/sequences.py`, `elementary.py`, `peyyala.py` | sequence and abbreviation helpers | preparation |

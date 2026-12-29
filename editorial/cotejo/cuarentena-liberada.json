@@ -1,0 +1,4490 @@
+{
+ "AN 1.11-20": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.89,
+   "pts": 0.69,
+   "se": 0.89
+  },
+  "sin": {}
+ },
+ "AN 1.140-149": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.78
+  },
+  "sin": {}
+ },
+ "AN 1.170-187": {
+  "comparte": {
+   "bjt": 0.44,
+   "ke": 0.87,
+   "pts": 0.93,
+   "se": 0.97
+  },
+  "sin": {}
+ },
+ "AN 1.188-197": {
+  "comparte": {
+   "bjt": 0.95,
+   "ke": 0.73,
+   "pts": 0.82,
+   "se": 0.7
+  },
+  "sin": {}
+ },
+ "AN 1.21-30": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.92,
+   "pts": 0.82,
+   "se": 0.93
+  },
+  "sin": {}
+ },
+ "AN 1.322-365": {
+  "comparte": {
+   "bjt": 0.98,
+   "pts": 0.87
+  },
+  "sin": {
+   "pts": {
+    "antes": "A i 34,5 – A i 34,15",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "AN 1.81": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "AN 10.100": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.93,
+   "pts": 0.87,
+   "se": 0.93
+  },
+  "sin": {
+   "pts": {
+    "antes": "A v 209,7",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "AN 10.101": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.85,
+   "se": 0.87
+  },
+  "sin": {}
+ },
+ "AN 10.141": {
+  "comparte": {
+   "bjt": 0.83,
+   "ke": 0.66,
+   "pts": 0.74,
+   "se": 0.63
+  },
+  "sin": {}
+ },
+ "AN 10.142": {
+  "comparte": {
+   "bjt": 0.83,
+   "ke": 0.83,
+   "pts": 0.74,
+   "se": 0.8
+  },
+  "sin": {}
+ },
+ "AN 10.167": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.8,
+   "se": 0.87
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:6740-6798",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.168": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.78,
+   "se": 0.8
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:6799-6833",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.169": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.88,
+   "se": 0.95
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:6834-6863",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.170": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.86,
+   "se": 0.95
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:6864-6890",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.171": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "AN 10.172": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.93,
+   "pts": 0.86,
+   "se": 0.94
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:6910-7077",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.173": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "AN 10.174": {
+  "comparte": {
+   "bjt": 0.86,
+   "pts": 0.51,
+   "se": 0.85
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:7123-7126",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.175": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.92,
+   "pts": 0.83,
+   "se": 0.9
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:7128-7141",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.176": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.85,
+   "se": 0.92
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:7143-7311",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.178": {
+  "comparte": {
+   "bjt": 0.8,
+   "pts": 0.7,
+   "se": 0.09
+  },
+  "sin": {
+   "pts": {
+    "antes": "A v 273,9",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "24-Anguttara-5.txt:7631-7631",
+    "por": "otro texto"
+   }
+  }
+ },
+ "AN 10.179": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.74,
+   "se": 0.17
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:7631-7631",
+    "por": "otro texto"
+   }
+  }
+ },
+ "AN 10.18": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.91,
+   "pts": 0.79,
+   "se": 0.9
+  },
+  "sin": {}
+ },
+ "AN 10.181": {
+  "comparte": {
+   "bjt": 0.77,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "AN 10.182": {
+  "comparte": {
+   "bjt": 0.77,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "AN 10.183": {
+  "comparte": {
+   "bjt": 0.81,
+   "pts": 0.75
+  },
+  "sin": {}
+ },
+ "AN 10.19": {
+  "comparte": {
+   "bjt": 0.86,
+   "pts": 0.84
+  },
+  "sin": {}
+ },
+ "AN 10.198": {
+  "comparte": {
+   "bjt": 0.85,
+   "ke": 0.85,
+   "pts": 0.77,
+   "se": 0.85
+  },
+  "sin": {}
+ },
+ "AN 10.20": {
+  "comparte": {
+   "bjt": 0.9,
+   "ke": 0.9,
+   "pts": 0.83,
+   "se": 0.9
+  },
+  "sin": {}
+ },
+ "AN 10.211": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.89
+  },
+  "sin": {}
+ },
+ "AN 10.213": {
+  "comparte": {
+   "bjt": 0.74,
+   "pts": 0.69
+  },
+  "sin": {}
+ },
+ "AN 10.216": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.87
+  },
+  "sin": {}
+ },
+ "AN 10.217": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "AN 10.218": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.79
+  },
+  "sin": {}
+ },
+ "AN 10.219": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.85
+  },
+  "sin": {}
+ },
+ "AN 10.220": {
+  "comparte": {
+   "bjt": 0.85,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "AN 10.221": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.91
+  },
+  "sin": {}
+ },
+ "AN 10.222": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "AN 10.223": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.86
+  },
+  "sin": {}
+ },
+ "AN 10.224": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.85
+  },
+  "sin": {}
+ },
+ "AN 10.35": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.89,
+   "pts": 0.86,
+   "se": 0.88
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:1842-1858",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.36": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.89,
+   "se": 0.93
+  },
+  "sin": {
+   "se": {
+    "antes": "24-Anguttara-5.txt:1842-1857",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 10.65": {
+  "comparte": {
+   "bjt": 0.95,
+   "ke": 0.9,
+   "pts": 0.9,
+   "se": 0.9
+  },
+  "sin": {}
+ },
+ "AN 10.66": {
+  "comparte": {
+   "bjt": 0.82,
+   "ke": 0.9,
+   "pts": 0.75,
+   "se": 0.75
+  },
+  "sin": {}
+ },
+ "AN 11.22": {
+  "comparte": {
+   "bjt": 0.81,
+   "ke": 0.78,
+   "pts": 0.79,
+   "se": 0.78
+  },
+  "sin": {}
+ },
+ "AN 2.10": {
+  "comparte": {
+   "bjt": 0.88,
+   "ke": 0.56,
+   "pts": 0.62,
+   "se": 0.56
+  },
+  "sin": {}
+ },
+ "AN 2.11-20": {
+  "comparte": {
+   "bjt": 0.96,
+   "pts": 0.86
+  },
+  "sin": {}
+ },
+ "AN 2.119-130": {
+  "comparte": {
+   "bjt": 0.98,
+   "ke": 0.97,
+   "pts": 0.88,
+   "se": 1.0
+  },
+  "sin": {}
+ },
+ "AN 2.142-151": {
+  "comparte": {
+   "bjt": 1.0,
+   "ke": 0.99,
+   "pts": 0.8,
+   "se": 1.0
+  },
+  "sin": {}
+ },
+ "AN 2.151-162": {
+  "comparte": {
+   "bjt": 1.0,
+   "pts": 0.61
+  },
+  "sin": {}
+ },
+ "AN 2.163-179": {
+  "comparte": {
+   "bjt": 1.0,
+   "pts": 0.86
+  },
+  "sin": {}
+ },
+ "AN 2.181-190": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.85
+  },
+  "sin": {}
+ },
+ "AN 2.191-200": {
+  "comparte": {
+   "bjt": 0.77,
+   "ke": 0.74,
+   "se": 0.75
+  },
+  "sin": {}
+ },
+ "AN 2.43-52": {
+  "comparte": {
+   "bjt": 0.96,
+   "ke": 0.93,
+   "pts": 0.89,
+   "se": 0.93
+  },
+  "sin": {}
+ },
+ "AN 2.53-64": {
+  "comparte": {
+   "bjt": 0.95,
+   "ke": 0.95,
+   "pts": 0.8,
+   "se": 0.95
+  },
+  "sin": {}
+ },
+ "AN 2.99-118": {
+  "comparte": {
+   "bjt": 1.0,
+   "ke": 1.0,
+   "pts": 0.93,
+   "se": 1.0
+  },
+  "sin": {}
+ },
+ "AN 3.140": {
+  "comparte": {
+   "bjt": 0.88,
+   "ke": 0.59,
+   "pts": 0.82,
+   "se": 0.59
+  },
+  "sin": {}
+ },
+ "AN 3.147": {
+  "comparte": {
+   "bjt": 0.98,
+   "pts": 0.96,
+   "se": 0.49
+  },
+  "sin": {
+   "se": {
+    "antes": "20-Anguttara-1.txt:9751-9751",
+    "por": "otro texto"
+   }
+  }
+ },
+ "AN 3.148": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.94,
+   "pts": 0.92,
+   "se": 0.94
+  },
+  "sin": {}
+ },
+ "AN 3.157": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.86,
+   "pts": 0.76,
+   "se": 0.85
+  },
+  "sin": {}
+ },
+ "AN 3.163-182": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.79
+  },
+  "sin": {}
+ },
+ "AN 3.8": {
+  "comparte": {
+   "bjt": 0.83,
+   "ke": 0.85,
+   "pts": 0.78,
+   "se": 0.82
+  },
+  "sin": {}
+ },
+ "AN 4.18": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.89
+  },
+  "sin": {}
+ },
+ "AN 4.218": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.79,
+   "pts": 0.82,
+   "se": 0.79
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:7692-7695",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 4.219": {
+  "comparte": {
+   "bjt": 0.8,
+   "pts": 0.6,
+   "se": 0.35
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:7693-7694",
+    "por": "otro texto"
+   }
+  }
+ },
+ "AN 4.221": {
+  "comparte": {
+   "bjt": 0.67,
+   "ke": 0.88,
+   "pts": 0.61,
+   "se": 0.88
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:7718-7722",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 4.222": {
+  "comparte": {
+   "bjt": 0.96,
+   "ke": 0.96,
+   "pts": 0.8,
+   "se": 0.25
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:7719-7724",
+    "por": "otro texto"
+   }
+  }
+ },
+ "AN 4.224": {
+  "comparte": {
+   "bjt": 0.75,
+   "ke": 0.71,
+   "pts": 0.67,
+   "se": 0.71
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:7748-7751",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 4.225": {
+  "comparte": {
+   "bjt": 0.8,
+   "ke": 0.75,
+   "pts": 0.75,
+   "se": 0.75
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:7753-7755",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 4.226": {
+  "comparte": {
+   "bjt": 0.65,
+   "pts": 0.75,
+   "se": 0.35
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:7749-7755",
+    "por": "otro texto"
+   }
+  }
+ },
+ "AN 4.239": {
+  "comparte": {
+   "bjt": 0.97,
+   "ke": 0.97,
+   "pts": 0.85,
+   "se": 0.95
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:8012-8022",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 4.240": {
+  "comparte": {
+   "bjt": 0.83,
+   "ke": 0.83,
+   "pts": 0.71,
+   "se": 0.81
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:8012-8031",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 4.256": {
+  "comparte": {
+   "bjt": 1.0,
+   "ke": 0.88,
+   "pts": 0.82,
+   "se": 0.71
+  },
+  "sin": {}
+ },
+ "AN 4.257": {
+  "comparte": {
+   "bjt": 0.85,
+   "ke": 0.82,
+   "pts": 0.9,
+   "se": 0.83
+  },
+  "sin": {}
+ },
+ "AN 4.270": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.9,
+   "pts": 0.79,
+   "se": 0.88
+  },
+  "sin": {}
+ },
+ "AN 4.271": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.89,
+   "pts": 0.75,
+   "se": 0.81
+  },
+  "sin": {}
+ },
+ "AN 4.54": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.96,
+   "pts": 0.88,
+   "se": 0.93
+  },
+  "sin": {}
+ },
+ "AN 4.55": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.92,
+   "pts": 0.79,
+   "se": 0.93
+  },
+  "sin": {}
+ },
+ "AN 4.92": {
+  "comparte": {
+   "bjt": 0.99,
+   "ke": 0.91,
+   "pts": 0.91,
+   "se": 0.96
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:2981-2989",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 4.93": {
+  "comparte": {
+   "bjt": 0.98,
+   "ke": 0.92,
+   "pts": 0.87,
+   "se": 0.97
+  },
+  "sin": {}
+ },
+ "AN 4.97": {
+  "comparte": {
+   "bjt": 0.97,
+   "ke": 0.93,
+   "pts": 0.88,
+   "se": 0.93
+  },
+  "sin": {}
+ },
+ "AN 4.98": {
+  "comparte": {
+   "bjt": 0.94,
+   "pts": 0.83,
+   "se": 0.28
+  },
+  "sin": {
+   "se": {
+    "antes": "21-Anguttara-2.txt:3212-3212",
+    "por": "otro texto"
+   }
+  }
+ },
+ "AN 4.99": {
+  "comparte": {
+   "bjt": 0.98,
+   "ke": 0.91,
+   "pts": 0.88,
+   "se": 0.93
+  },
+  "sin": {}
+ },
+ "AN 5.151": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.92,
+   "pts": 0.91,
+   "se": 0.92
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:4916-4932",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 5.152": {
+  "comparte": {
+   "bjt": 0.98,
+   "ke": 0.98,
+   "pts": 0.94,
+   "se": 0.97
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:4916-4949",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 5.163": {
+  "comparte": {
+   "bjt": 0.87,
+   "ke": 0.82,
+   "pts": 0.83,
+   "se": 0.83
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:5354-5365",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 5.164": {
+  "comparte": {
+   "bjt": 0.85,
+   "ke": 0.86,
+   "pts": 0.89,
+   "se": 0.94
+  },
+  "sin": {}
+ },
+ "AN 5.181": {
+  "comparte": {
+   "bjt": 0.74,
+   "pts": 0.71,
+   "se": 0.72
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:6194-6211",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 5.182": {
+  "comparte": {
+   "bjt": 0.29,
+   "ke": 0.62,
+   "pts": 0.67,
+   "se": 0.57
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:6194-6216",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 5.19": {
+  "comparte": {
+   "bjt": 0.97,
+   "pts": 0.96
+  },
+  "sin": {}
+ },
+ "AN 5.241": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.93,
+   "pts": 0.88,
+   "se": 0.93
+  },
+  "sin": {}
+ },
+ "AN 5.244": {
+  "comparte": {
+   "bjt": 0.87,
+   "ke": 0.87,
+   "pts": 0.82,
+   "se": 0.84
+  },
+  "sin": {}
+ },
+ "AN 5.251": {
+  "comparte": {
+   "bjt": 0.97,
+   "ke": 0.8,
+   "pts": 0.95,
+   "se": 0.95
+  },
+  "sin": {}
+ },
+ "AN 5.252": {
+  "comparte": {
+   "bjt": 0.88,
+   "ke": 0.69,
+   "pts": 0.81,
+   "se": 0.77
+  },
+  "sin": {}
+ },
+ "AN 5.264": {
+  "comparte": {
+   "bjt": 0.97,
+   "pts": 0.95,
+   "se": 0.92
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:7674-7682",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 5.265-271": {
+  "comparte": {
+   "bjt": 0.74,
+   "pts": 0.78,
+   "se": 0.75
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:7683-7697",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 5.272": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.92
+  },
+  "sin": {}
+ },
+ "AN 5.273-285": {
+  "comparte": {
+   "bjt": 0.68,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "AN 5.287-292": {
+  "comparte": {
+   "bjt": 0.88,
+   "ke": 0.92,
+   "pts": 0.87,
+   "se": 0.87
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:7772-7783",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 5.293": {
+  "comparte": {
+   "bjt": 0.94,
+   "pts": 0.94
+  },
+  "sin": {}
+ },
+ "AN 5.294": {
+  "comparte": {
+   "bjt": 0.72,
+   "pts": 0.69
+  },
+  "sin": {}
+ },
+ "AN 5.57": {
+  "comparte": {
+   "bjt": 0.96,
+   "ke": 0.94,
+   "pts": 0.9,
+   "se": 0.92
+  },
+  "sin": {}
+ },
+ "AN 5.58": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.91,
+   "pts": 0.83,
+   "se": 0.89
+  },
+  "sin": {}
+ },
+ "AN 6.116": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.78
+  },
+  "sin": {}
+ },
+ "AN 6.141": {
+  "comparte": {
+   "bjt": 1.0,
+   "pts": 0.95
+  },
+  "sin": {}
+ },
+ "AN 6.142": {
+  "comparte": {
+   "bjt": 1.0,
+   "pts": 0.91
+  },
+  "sin": {}
+ },
+ "AN 6.98": {
+  "comparte": {
+   "bjt": 0.96,
+   "pts": 0.82,
+   "se": 0.96
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:12419-12433",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 6.99": {
+  "comparte": {
+   "bjt": 0.56,
+   "ke": 0.61,
+   "pts": 0.61,
+   "se": 0.61
+  },
+  "sin": {
+   "se": {
+    "antes": "22-Anguttara-3.txt:12419-12435",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 7.1": {
+  "comparte": {
+   "bjt": 0.99,
+   "pts": 0.96,
+   "se": 0.76
+  },
+  "sin": {}
+ },
+ "AN 7.17": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.74,
+   "se": 0.74
+  },
+  "sin": {}
+ },
+ "AN 7.19": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.86,
+   "pts": 0.83,
+   "se": 0.88
+  },
+  "sin": {}
+ },
+ "AN 7.2": {
+  "comparte": {
+   "bjt": 0.97,
+   "ke": 0.98,
+   "pts": 0.97,
+   "se": 0.97
+  },
+  "sin": {}
+ },
+ "AN 7.24": {
+  "comparte": {
+   "bjt": 0.82,
+   "ke": 0.81,
+   "pts": 0.79,
+   "se": 0.81
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:574-588",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 7.25": {
+  "comparte": {
+   "bjt": 0.71,
+   "ke": 0.79,
+   "pts": 0.73,
+   "se": 0.77
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:574-602",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 7.26": {
+  "comparte": {
+   "bjt": 0.74,
+   "ke": 0.79,
+   "pts": 0.71,
+   "se": 0.75
+  },
+  "sin": {}
+ },
+ "AN 7.27": {
+  "comparte": {
+   "bjt": 0.78,
+   "ke": 0.8,
+   "pts": 0.74,
+   "se": 0.77
+  },
+  "sin": {}
+ },
+ "AN 7.31": {
+  "comparte": {
+   "bjt": 0.75,
+   "ke": 0.92,
+   "pts": 0.8,
+   "se": 0.91
+  },
+  "sin": {}
+ },
+ "AN 7.615": {
+  "comparte": {
+   "bjt": 0.61,
+   "pts": 0.64,
+   "se": 0.47
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:3791-3795",
+    "por": "otro texto"
+   }
+  }
+ },
+ "AN 7.74": {
+  "comparte": {
+   "bjt": 0.9,
+   "ke": 0.86,
+   "pts": 0.81,
+   "se": 0.86
+  },
+  "sin": {}
+ },
+ "AN 7.75": {
+  "comparte": {
+   "bjt": 0.98,
+   "ke": 0.98,
+   "pts": 0.9,
+   "se": 0.98
+  },
+  "sin": {}
+ },
+ "AN 7.86": {
+  "comparte": {
+   "bjt": 0.67,
+   "pts": 0.67,
+   "se": 0.56
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:3708-3708",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 7.93": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.85,
+   "se": 0.85
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:3723-3725",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 7.94": {
+  "comparte": {
+   "bjt": 0.72,
+   "ke": 0.65,
+   "pts": 0.62,
+   "se": 0.6
+  },
+  "sin": {}
+ },
+ "AN 8.118": {
+  "comparte": {
+   "bjt": 1.0,
+   "pts": 0.96,
+   "se": 0.96
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:9070-9073",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 8.119": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.89,
+   "se": 0.97
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:9075-9092",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 8.120": {
+  "comparte": {
+   "bjt": 0.98,
+   "pts": 0.94,
+   "se": 1.0
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:9096-9105",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 8.90": {
+  "comparte": {
+   "bjt": 0.76,
+   "ke": 0.69,
+   "pts": 0.74,
+   "se": 0.7
+  },
+  "sin": {
+   "se": {
+    "antes": "23-Anguttara-4.txt:9043-9069",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "AN 8.91-117": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "AN 9.1": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.91,
+   "pts": 0.85,
+   "se": 0.92
+  },
+  "sin": {}
+ },
+ "AN 9.61": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.85,
+   "pts": 0.77,
+   "se": 0.85
+  },
+  "sin": {}
+ },
+ "AN 9.82": {
+  "comparte": {
+   "bjt": 0.87,
+   "pts": 0.84
+  },
+  "sin": {}
+ },
+ "AN 9.83": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "AN 9.93": {
+  "comparte": {
+   "bjt": 0.96,
+   "pts": 0.96
+  },
+  "sin": {}
+ },
+ "AN 9.94": {
+  "comparte": {
+   "bjt": 1.0,
+   "pts": 0.96
+  },
+  "sin": {}
+ },
+ "Dhātuk I.16": {
+  "comparte": {
+   "bjt": 0.95,
+   "ke": 0.71,
+   "pts": 0.88,
+   "se": 0.64
+  },
+  "sin": {}
+ },
+ "Ja 70": {
+  "comparte": {
+   "bjt": 0.7,
+   "ke": 0.85,
+   "pts": 0.4,
+   "se": 0.85
+  },
+  "sin": {}
+ },
+ "Kv I.162": {
+  "comparte": {
+   "bjt": 0.8,
+   "ke": 0.72,
+   "pts": 0.68,
+   "se": 0.54
+  },
+  "sin": {}
+ },
+ "SN 12.6": {
+  "comparte": {
+   "bjt": 0.86,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "SN 12.7": {
+  "comparte": {
+   "bjt": 0.86,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "SN 12.8": {
+  "comparte": {
+   "bjt": 0.86,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "SN 12.82": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.81
+  },
+  "sin": {}
+ },
+ "SN 12.9": {
+  "comparte": {
+   "bjt": 0.86,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "SN 22.107": {
+  "comparte": {
+   "bjt": 0.85,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "SN 22.140": {
+  "comparte": {
+   "bjt": 0.78,
+   "ke": 0.78,
+   "pts": 0.72,
+   "se": 0.72
+  },
+  "sin": {
+   "se": {
+    "antes": "17-Samyutta-3.txt:5625-5634",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 22.141": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.72,
+   "se": 0.5
+  },
+  "sin": {
+   "se": {
+    "antes": "17-Samyutta-3.txt:5635-5638",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 22.142": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 22.143": {
+  "comparte": {
+   "bjt": 0.85,
+   "pts": 0.82,
+   "se": 0.82
+  },
+  "sin": {
+   "se": {
+    "antes": "17-Samyutta-3.txt:5628-5633",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 22.144": {
+  "comparte": {
+   "bjt": 0.85,
+   "ke": 0.85,
+   "pts": 0.82,
+   "se": 0.82
+  },
+  "sin": {
+   "se": {
+    "antes": "17-Samyutta-3.txt:5634-5639",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 22.15": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.92,
+   "pts": 0.72,
+   "se": 0.91
+  },
+  "sin": {
+   "se": {
+    "antes": "17-Samyutta-3.txt:696-706",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 22.16": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.86,
+   "pts": 0.7,
+   "se": 0.84
+  },
+  "sin": {
+   "se": {
+    "antes": "17-Samyutta-3.txt:707-714",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 22.17": {
+  "comparte": {
+   "bjt": 0.84,
+   "ke": 0.66,
+   "pts": 0.7,
+   "se": 0.82
+  },
+  "sin": {}
+ },
+ "SN 23.10": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.85,
+   "pts": 0.81,
+   "se": 0.87
+  },
+  "sin": {}
+ },
+ "SN 23.11": {
+  "comparte": {
+   "bjt": 0.95,
+   "ke": 0.94,
+   "pts": 0.62,
+   "se": 0.94
+  },
+  "sin": {}
+ },
+ "SN 23.23": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "SN 23.35": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.85
+  },
+  "sin": {}
+ },
+ "SN 24.36": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 24.37": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 24.38": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 24.40": {
+  "comparte": {
+   "bjt": 0.73,
+   "pts": 0.73
+  },
+  "sin": {}
+ },
+ "SN 24.41": {
+  "comparte": {
+   "bjt": 0.67,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "SN 24.42": {
+  "comparte": {
+   "bjt": 0.67,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "SN 24.43": {
+  "comparte": {
+   "bjt": 0.67,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "SN 24.44": {
+  "comparte": {
+   "bjt": 0.85,
+   "pts": 0.86
+  },
+  "sin": {}
+ },
+ "SN 24.45": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.79
+  },
+  "sin": {}
+ },
+ "SN 29.11-20": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.78
+  },
+  "sin": {}
+ },
+ "SN 29.21-50": {
+  "comparte": {
+   "bjt": 0.76,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 30.17-46": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.77
+  },
+  "sin": {}
+ },
+ "SN 30.4-6": {
+  "comparte": {
+   "bjt": 0.81,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 30.7-16": {
+  "comparte": {
+   "bjt": 0.81,
+   "pts": 0.77
+  },
+  "sin": {}
+ },
+ "SN 31.13-22": {
+  "comparte": {
+   "bjt": 0.77,
+   "pts": 0.78
+  },
+  "sin": {}
+ },
+ "SN 31.23-112": {
+  "comparte": {
+   "bjt": 0.74,
+   "pts": 0.73
+  },
+  "sin": {}
+ },
+ "SN 31.4-12": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.79
+  },
+  "sin": {}
+ },
+ "SN 32.13-52": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.81
+  },
+  "sin": {}
+ },
+ "SN 32.53": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "SN 32.54": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "SN 32.55": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "SN 32.56": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "SN 32.57": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.76
+  },
+  "sin": {}
+ },
+ "SN 33.16": {
+  "comparte": {
+   "bjt": 0.7,
+   "ke": 0.35,
+   "pts": 0.65,
+   "se": 0.33
+  },
+  "sin": {
+   "ke": {
+    "antes": "34-sn6.txt:4094-4132",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iii 262,25",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "17-Samyutta-3.txt:8303-8331",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 33.21-25": {
+  "comparte": {
+   "bjt": 0.7,
+   "pts": 0.7
+  },
+  "sin": {}
+ },
+ "SN 33.4": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.93,
+   "pts": 0.77,
+   "se": 0.91
+  },
+  "sin": {}
+ },
+ "SN 33.5": {
+  "comparte": {
+   "bjt": 0.88,
+   "ke": 0.95,
+   "pts": 0.78,
+   "se": 0.92
+  },
+  "sin": {}
+ },
+ "SN 33.51": {
+  "comparte": {
+   "bjt": 0.6,
+   "pts": 0.67,
+   "se": 0.81
+  },
+  "sin": {
+   "se": {
+    "antes": "17-Samyutta-3.txt:8280-8301",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 33.56": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.8,
+   "se": 0.91
+  },
+  "sin": {
+   "se": {
+    "antes": "17-Samyutta-3.txt:8303-8326",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 34.28-34": {
+  "comparte": {
+   "bjt": 0.7,
+   "pts": 0.7
+  },
+  "sin": {}
+ },
+ "SN 34.41-45": {
+  "comparte": {
+   "bjt": 0.67,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "SN 34.46": {
+  "comparte": {
+   "bjt": 0.8,
+   "pts": 0.8
+  },
+  "sin": {}
+ },
+ "SN 34.50": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.78
+  },
+  "sin": {}
+ },
+ "SN 34.53": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 34.55": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 35.100": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.1,
+   "pts": 0.76,
+   "se": 0.19
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:3864-3906;3942-3991",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 97,17",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3064-3209",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.101": {
+  "comparte": {
+   "bjt": 0.96,
+   "ke": 0.2,
+   "pts": 0.92,
+   "se": 0.2
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:3992-4044",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 101,27",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3211-3255",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.102": {
+  "comparte": {
+   "bjt": 0.96,
+   "ke": 0.22,
+   "pts": 0.92,
+   "se": 0.22
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:4045-4084",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 103,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3257-3285",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.105": {
+  "comparte": {
+   "bjt": 0.78,
+   "ke": 0.08,
+   "pts": 0.89,
+   "se": 0.07
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:4248-4262",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 107,33",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3419-3430",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.106": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.12,
+   "pts": 0.9,
+   "se": 0.12
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:4263-4289",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 108,14",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3432-3450",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.116": {
+  "comparte": {
+   "bjt": 0.97,
+   "pts": 0.89,
+   "se": 0.94
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 121,17",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2915-3056",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.117": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.82,
+   "pts": 0.86,
+   "se": 0.94
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 124,23",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3057-3209",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.118": {
+  "comparte": {
+   "bjt": 0.98,
+   "pts": 0.91,
+   "se": 0.92
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 126,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3210-3255",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.119": {
+  "comparte": {
+   "bjt": 0.96,
+   "pts": 0.91,
+   "se": 0.92
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 126,28",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3256-3285",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.122": {
+  "comparte": {
+   "bjt": 0.81,
+   "pts": 0.28,
+   "se": 0.75
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 129,15",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3418-3430",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.123": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.89,
+   "se": 0.85
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 129,30",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:3432-3450",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.142": {
+  "comparte": {
+   "bjt": 0.81,
+   "ke": 0.08,
+   "pts": 0.78,
+   "se": 0.06
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5671-5686",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 143,16",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4558-4571",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.144": {
+  "comparte": {
+   "bjt": 0.78,
+   "ke": 0.16,
+   "pts": 0.75,
+   "se": 0.14
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5708-5727",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 144,17",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4587-4606",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.145": {
+  "comparte": {
+   "bjt": 0.71,
+   "ke": 0.08,
+   "pts": 0.69,
+   "se": 0.06
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5728-5763",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 145,5",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4608-4637",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.147": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.42,
+   "pts": 0.91,
+   "se": 0.43
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5785-5804",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 146,20",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4657-4670",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.155": {
+  "comparte": {
+   "bjt": 0.85,
+   "ke": 0.04,
+   "pts": 0.8,
+   "se": 0.02
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5902-5917",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 150,3",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4754-4762",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.156": {
+  "comparte": {
+   "bjt": 0.87,
+   "ke": 0.07,
+   "pts": 0.77,
+   "se": 0.05
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5918-5936",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 150,14",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4764-4781",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.157": {
+  "comparte": {
+   "bjt": 0.87,
+   "ke": 0.06,
+   "pts": 0.74,
+   "se": 0.04
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5937-5949",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 150,25",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4783-4789",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.158": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.09,
+   "pts": 0.82,
+   "se": 0.08
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5950-5959",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 151,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4791-4801",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.159": {
+  "comparte": {
+   "bjt": 0.88,
+   "ke": 0.12,
+   "pts": 0.76,
+   "se": 0.1
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5960-5970",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 151,11",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4803-4808",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.160": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.09,
+   "pts": 0.88,
+   "se": 0.08
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5971-5974",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 151,21",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4810-4812",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.161": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.08,
+   "pts": 0.8,
+   "se": 0.07
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5975-5982",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 151,27",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4814-4816",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.162": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.91,
+   "se": 0.96
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 152,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4608-4637",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.163": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.03,
+   "pts": 0.9,
+   "se": 0.02
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5988-5991",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 152,7",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4823-4829",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.164": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.04,
+   "pts": 0.89,
+   "se": 0.03
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:5992-5999",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 152,13",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4831-4834",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.165": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.04,
+   "pts": 0.89,
+   "se": 0.03
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:6000-6003",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 152,18",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4836-4838",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.166": {
+  "comparte": {
+   "bjt": 0.9,
+   "ke": 0.04,
+   "pts": 0.9,
+   "se": 0.03
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:6004-6007",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 152,23",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4840-4843",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.167": {
+  "comparte": {
+   "bjt": 0.85,
+   "pts": 0.85
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 152,28",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 35.168": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.89
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 153,11",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 35.169": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.89
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 153,24",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 35.170": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.92
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 154,1",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 35.171-173": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.94
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 154,12 – S iv 155,1",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 35.174-176": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.93
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 155,13 – S iv 155,27",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 35.177-179": {
+  "comparte": {
+   "bjt": 0.99,
+   "pts": 0.98
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 156,1 – S iv 156,9",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 35.180-182": {
+  "comparte": {
+   "bjt": 0.9,
+   "ke": 0.27,
+   "pts": 0.88,
+   "se": 0.25
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:6148-6215",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 156,12 – S iv 157,26",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:4960-5002",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.183-185": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.36,
+   "pts": 0.89,
+   "se": 0.36
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:6216-6504",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 158,18 – S iv 162,23",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:5004-5232",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.186": {
+  "comparte": {
+   "bjt": 0.85,
+   "ke": 0.12,
+   "pts": 0.75,
+   "se": 0.12
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:6505-6544",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 165,13",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:5234-5269",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.187": {
+  "comparte": {
+   "bjt": 0.71,
+   "ke": 0.29,
+   "pts": 0.76,
+   "se": 0.24
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:6545-6616",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 166,15",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:5271-5325",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.189-191": {
+  "comparte": {
+   "bjt": 0.83,
+   "ke": 0.25,
+   "pts": 0.83,
+   "se": 0.25
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:6739-6924",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 171,18 – S iv 172,18",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:5422-5572",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.192-194": {
+  "comparte": {
+   "bjt": 0.8,
+   "ke": 0.15,
+   "pts": 0.8,
+   "se": 0.15
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:6925-7117",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 175,25 – S iv 179,5",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:5576-5748",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.195-197": {
+  "comparte": {
+   "bjt": 0.73,
+   "ke": 0.23,
+   "pts": 0.73,
+   "se": 0.23
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:7146-7430;7449-7528",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 181,24 – S iv 188,3",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:5751-6060",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.198-200": {
+  "comparte": {
+   "bjt": 0.73,
+   "ke": 0.23,
+   "pts": 0.73,
+   "se": 0.23
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:7529-7810;7829-7917",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 191,25 – S iv 198,3",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:6066-6368",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.201-203": {
+  "comparte": {
+   "bjt": 0.73,
+   "ke": 0.14,
+   "pts": 0.73,
+   "se": 0.09
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:7918-8055",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 201,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:6370-6489",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.204": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 35.205": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 35.206": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 35.207-209": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.74
+  },
+  "sin": {}
+ },
+ "SN 35.210-212": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.77
+  },
+  "sin": {}
+ },
+ "SN 35.213-215": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 35.216-218": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.73
+  },
+  "sin": {}
+ },
+ "SN 35.219-221": {
+  "comparte": {
+   "bjt": 0.87,
+   "pts": 0.74
+  },
+  "sin": {}
+ },
+ "SN 35.222": {
+  "comparte": {
+   "bjt": 0.71,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "SN 35.223": {
+  "comparte": {
+   "bjt": 0.71,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "SN 35.224": {
+  "comparte": {
+   "bjt": 0.71,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "SN 35.225": {
+  "comparte": {
+   "bjt": 0.62,
+   "pts": 0.62
+  },
+  "sin": {}
+ },
+ "SN 35.226": {
+  "comparte": {
+   "bjt": 0.62,
+   "pts": 0.62
+  },
+  "sin": {}
+ },
+ "SN 35.227": {
+  "comparte": {
+   "bjt": 0.7,
+   "pts": 0.7
+  },
+  "sin": {}
+ },
+ "SN 35.228": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 35.229": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 35.230": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.9
+  },
+  "sin": {}
+ },
+ "SN 35.231": {
+  "comparte": {
+   "bjt": 0.98,
+   "pts": 0.96
+  },
+  "sin": {}
+ },
+ "SN 35.232": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.89
+  },
+  "sin": {}
+ },
+ "SN 35.233": {
+  "comparte": {
+   "bjt": 0.82,
+   "pts": 0.85
+  },
+  "sin": {}
+ },
+ "SN 35.234": {
+  "comparte": {
+   "bjt": 0.94,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 35.235": {
+  "comparte": {
+   "bjt": 0.96,
+   "pts": 0.87
+  },
+  "sin": {}
+ },
+ "SN 35.236": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 35.237": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.86
+  },
+  "sin": {}
+ },
+ "SN 35.238": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.88,
+   "se": 0.91
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:5470-5572",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.239": {
+  "comparte": {
+   "bjt": 0.96,
+   "pts": 0.9,
+   "se": 0.93
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:5576-5634",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.240": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.82,
+   "se": 0.91
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:5636-5673",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.241": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.45,
+   "pts": 0.8,
+   "se": 0.91
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:7118-7145",
+    "por": "otro texto"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:5675-5749",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.242": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.83,
+   "se": 0.84
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:5751-5766",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.243": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.86,
+   "se": 0.9
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:5768-5940",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.244": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.89,
+   "se": 0.95
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:5942-6060",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.245": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.89,
+   "se": 0.93
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:6094-6181",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.246": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.85,
+   "se": 0.9
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:6183-6269",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.247": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.88,
+   "se": 0.92
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:6271-6368",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.248": {
+  "comparte": {
+   "bjt": 0.87,
+   "pts": 0.8,
+   "se": 0.88
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:6370-6481",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.39": {
+  "comparte": {
+   "bjt": 0.67,
+   "pts": 0.75,
+   "se": 0.67
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:922-922",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.40": {
+  "comparte": {
+   "bjt": 0.77,
+   "ke": 0.85,
+   "pts": 0.77,
+   "se": 0.77
+  },
+  "sin": {}
+ },
+ "SN 35.49": {
+  "comparte": {
+   "bjt": 0.81,
+   "pts": 0.75,
+   "se": 0.75
+  },
+  "sin": {}
+ },
+ "SN 35.50": {
+  "comparte": {
+   "bjt": 0.81,
+   "pts": 0.81,
+   "se": 0.81
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:1155-1156",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.69": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.89,
+   "se": 0.89
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 54,17",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1173-1206",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.70": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.35,
+   "pts": 0.84,
+   "se": 0.36
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:2117-2270",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 55,28",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1702-1846",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.71": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.3,
+   "pts": 0.88,
+   "se": 0.79
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:2271-2401",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 60,6",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1848-1981",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.72": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.88,
+   "se": 0.3
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 63,19",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1983-2018",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.73": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.86,
+   "se": 0.18
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 64,32",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2020-2056",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.74": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.92,
+   "se": 0.19
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 66,3",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2058-2095",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.75": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.05,
+   "pts": 0.81,
+   "se": 0.04
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:2543-2551",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 67,10",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2097-2109",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.76": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.17,
+   "pts": 0.84,
+   "se": 0.16
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:2552-2649",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 67,23",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2111-2177",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.77": {
+  "comparte": {
+   "bjt": 0.83,
+   "ke": 0.27,
+   "pts": 0.8,
+   "se": 0.27
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:2650-2719",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 69",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2177-2223",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.78": {
+  "comparte": {
+   "bjt": 0.82,
+   "ke": 0.3,
+   "pts": 0.81,
+   "se": 0.3
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:2720-2972",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 72,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2225-2384",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.79": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.17,
+   "pts": 0.9,
+   "se": 0.16
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:2973-3024",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 76,21",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2386-2430",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.81": {
+  "comparte": {
+   "bjt": 0.96,
+   "ke": 0.15,
+   "pts": 0.9,
+   "se": 0.14
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:3078-3110",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 79,14",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2469-2495",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.82": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.4,
+   "pts": 0.87,
+   "se": 0.42
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:3111-3128",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 80,11",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2497-2510",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.83": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.03,
+   "pts": 0.82,
+   "se": 0.02
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:3129-3138",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 80,29",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2513-2520",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 35.84": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.83,
+   "se": 0.89
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 81,9",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1632-1647",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.85": {
+  "comparte": {
+   "bjt": 0.96,
+   "pts": 0.9,
+   "se": 0.95
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 82,29",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1648-1665",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.87": {
+  "comparte": {
+   "bjt": 0.97,
+   "ke": 0.29,
+   "pts": 0.9,
+   "se": 0.92
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:2094-2116",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 84,2",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1699-1846",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.88": {
+  "comparte": {
+   "bjt": 0.98,
+   "pts": 0.92,
+   "se": 0.93
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 85,19",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1847-1981",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.89": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.89,
+   "se": 0.95
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 86,14",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:1983-2018",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.90": {
+  "comparte": {
+   "bjt": 0.94,
+   "pts": 0.21,
+   "se": 0.92
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 87,9",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2019-2060",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.91": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.77,
+   "se": 0.85
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 88,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2061-2095",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.92": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.89,
+   "se": 0.84
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 89,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2097-2109",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.93": {
+  "comparte": {
+   "bjt": 0.96,
+   "pts": 0.87,
+   "se": 0.94
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 89,12",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2111-2177",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.94": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.85,
+   "se": 0.87
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 89,23",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2184-2223",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.95": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.91,
+   "se": 0.91
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 90,1",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2225-2384",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.96": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.85,
+   "se": 0.9
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 90,10",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2386-2430",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.97": {
+  "comparte": {
+   "bjt": 0.87,
+   "pts": 0.88,
+   "se": 0.88
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 91,18",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2432-2467",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.98": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.87,
+   "se": 0.86
+  },
+  "sin": {
+   "pts": {
+    "antes": "S iv 92,15",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2469-2495",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 35.99": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.07,
+   "pts": 0.82,
+   "se": 0.07
+  },
+  "sin": {
+   "ke": {
+    "antes": "35-sn7.txt:3631-3809",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S iv 93,5",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "18-Samyutta-4.txt:2916-3058",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 37.1": {
+  "comparte": {
+   "bjt": 1.0,
+   "ke": 0.95,
+   "pts": 0.97,
+   "se": 0.97
+  },
+  "sin": {}
+ },
+ "SN 37.11": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.86,
+   "pts": 0.83,
+   "se": 0.89
+  },
+  "sin": {}
+ },
+ "SN 37.12": {
+  "comparte": {
+   "bjt": 0.9,
+   "ke": 0.9,
+   "pts": 0.85,
+   "se": 0.9
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:7726-7735",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 37.13": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.83,
+   "se": 0.67
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:7723-7724",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 37.14": {
+  "comparte": {
+   "bjt": 0.83,
+   "ke": 0.69,
+   "pts": 0.84,
+   "se": 0.67
+  },
+  "sin": {}
+ },
+ "SN 37.15": {
+  "comparte": {
+   "bjt": 0.88,
+   "ke": 0.91,
+   "pts": 0.89,
+   "se": 0.96
+  },
+  "sin": {}
+ },
+ "SN 37.16": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.92
+  },
+  "sin": {}
+ },
+ "SN 37.17": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.92
+  },
+  "sin": {}
+ },
+ "SN 37.18": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "SN 37.19": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "SN 37.2": {
+  "comparte": {
+   "bjt": 1.0,
+   "ke": 0.93,
+   "pts": 0.99,
+   "se": 0.95
+  },
+  "sin": {}
+ },
+ "SN 37.20": {
+  "comparte": {
+   "bjt": 0.67,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "SN 37.21": {
+  "comparte": {
+   "bjt": 0.78,
+   "pts": 0.67,
+   "se": 0.44
+  },
+  "sin": {
+   "se": {
+    "antes": "18-Samyutta-4.txt:7763-7763",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 37.6": {
+  "comparte": {
+   "bjt": 0.84,
+   "ke": 0.92,
+   "pts": 0.94,
+   "se": 0.94
+  },
+  "sin": {}
+ },
+ "SN 37.7": {
+  "comparte": {
+   "bjt": 0.84,
+   "ke": 0.94,
+   "pts": 0.94,
+   "se": 0.96
+  },
+  "sin": {}
+ },
+ "SN 42.13": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.95,
+   "pts": 0.92,
+   "se": 0.95
+  },
+  "sin": {}
+ },
+ "SN 43.1": {
+  "comparte": {
+   "bjt": 0.92,
+   "ke": 0.96,
+   "pts": 0.86,
+   "se": 0.94
+  },
+  "sin": {}
+ },
+ "SN 45.161": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.93
+  },
+  "sin": {}
+ },
+ "SN 45.162": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 45.163": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 45.164": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 45.165": {
+  "comparte": {
+   "bjt": 0.9,
+   "pts": 0.86
+  },
+  "sin": {}
+ },
+ "SN 45.166": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.85
+  },
+  "sin": {}
+ },
+ "SN 45.167": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 45.168": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.67
+  },
+  "sin": {}
+ },
+ "SN 45.169": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 45.170": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.91
+  },
+  "sin": {}
+ },
+ "SN 46.111-120": {
+  "comparte": {
+   "bjt": 0.69,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 46.121-128": {
+  "comparte": {
+   "bjt": 0.75,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 46.45": {
+  "comparte": {
+   "bjt": 0.9,
+   "ke": 0.92,
+   "pts": 0.74,
+   "se": 0.9
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:3691-3701",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 46.46": {
+  "comparte": {
+   "bjt": 0.74,
+   "pts": 0.71
+  },
+  "sin": {}
+ },
+ "SN 46.47": {
+  "comparte": {
+   "bjt": 0.77,
+   "pts": 0.74,
+   "se": 0.77
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:3692-3699",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 46.57": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.94,
+   "pts": 0.91,
+   "se": 0.94
+  },
+  "sin": {}
+ },
+ "SN 46.76": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.73,
+   "pts": 0.9,
+   "se": 0.9
+  },
+  "sin": {}
+ },
+ "SN 46.89-98": {
+  "comparte": {
+   "bjt": 0.8,
+   "pts": 0.83
+  },
+  "sin": {
+   "pts": {
+    "antes": "S v 138,17 – S v 138,8",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 46.99-110": {
+  "comparte": {
+   "bjt": 0.75,
+   "pts": 0.81
+  },
+  "sin": {}
+ },
+ "SN 47.51-62": {
+  "comparte": {
+   "bjt": 0.71,
+   "pts": 0.93
+  },
+  "sin": {}
+ },
+ "SN 48.105-114": {
+  "comparte": {
+   "bjt": 0.76,
+   "pts": 0.86
+  },
+  "sin": {}
+ },
+ "SN 48.12": {
+  "comparte": {
+   "bjt": 0.93,
+   "ke": 0.93,
+   "pts": 0.93,
+   "se": 0.91
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:6980-6986",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 48.13": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.92,
+   "pts": 0.92,
+   "se": 0.92
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:6988-6996",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 48.14": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.89,
+   "se": 0.74
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:6980-6993",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 48.71-82": {
+  "comparte": {
+   "bjt": 0.82,
+   "pts": 0.74
+  },
+  "sin": {}
+ },
+ "SN 48.83-92": {
+  "comparte": {
+   "bjt": 0.72,
+   "pts": 0.85
+  },
+  "sin": {}
+ },
+ "SN 49.35-44": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.84
+  },
+  "sin": {}
+ },
+ "SN 49.45-54": {
+  "comparte": {
+   "bjt": 0.94,
+   "pts": 0.88
+  },
+  "sin": {}
+ },
+ "SN 50.1-12": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.8
+  },
+  "sin": {}
+ },
+ "SN 50.45-54": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.89
+  },
+  "sin": {}
+ },
+ "SN 50.55-66": {
+  "comparte": {
+   "bjt": 0.6,
+   "pts": 0.79
+  },
+  "sin": {}
+ },
+ "SN 50.99-108": {
+  "comparte": {
+   "bjt": 0.82,
+   "pts": 0.85
+  },
+  "sin": {}
+ },
+ "SN 51.1": {
+  "comparte": {
+   "bjt": 0.87,
+   "pts": 0.71,
+   "se": 0.84
+  },
+  "sin": {}
+ },
+ "SN 51.2": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.82,
+   "pts": 0.79,
+   "se": 0.77
+  },
+  "sin": {}
+ },
+ "SN 51.23": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.91,
+   "pts": 0.87,
+   "se": 0.84
+  },
+  "sin": {}
+ },
+ "SN 51.24": {
+  "comparte": {
+   "bjt": 0.75,
+   "pts": 0.67,
+   "se": 0.67
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:9665-9668",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 51.25": {
+  "comparte": {
+   "bjt": 0.87,
+   "ke": 0.51,
+   "pts": 0.82,
+   "se": 0.82
+  },
+  "sin": {}
+ },
+ "SN 51.33-44": {
+  "comparte": {
+   "bjt": 0.69,
+   "pts": 0.74
+  },
+  "sin": {}
+ },
+ "SN 51.77-86": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.82
+  },
+  "sin": {}
+ },
+ "SN 54.13": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.87,
+   "se": 0.02
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:11187-11187",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 54.14": {
+  "comparte": {
+   "bjt": 0.9,
+   "ke": 0.94,
+   "pts": 0.85,
+   "se": 0.96
+  },
+  "sin": {}
+ },
+ "SN 54.16": {
+  "comparte": {
+   "bjt": 0.94,
+   "ke": 0.34,
+   "pts": 0.9,
+   "se": 0.35
+  },
+  "sin": {
+   "ke": {
+    "antes": "39-sn11.txt:1129-1174",
+    "por": "otro texto"
+   },
+   "pts": {
+    "antes": "S v 334,15",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "19-Samyutta-5.txt:11235-11275",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 54.20": {
+  "comparte": {
+   "bjt": 0.73,
+   "ke": 0.46,
+   "pts": 0.68,
+   "se": 0.63
+  },
+  "sin": {
+   "ke": {
+    "antes": "39-sn11.txt:1175-1198",
+    "por": "otro texto"
+   },
+   "se": {
+    "antes": "19-Samyutta-5.txt:11265-11286",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 55.15": {
+  "comparte": {
+   "bjt": 0.87,
+   "ke": 0.24,
+   "pts": 0.73,
+   "se": 0.67
+  },
+  "sin": {
+   "ke": {
+    "antes": "39-sn11.txt:2199-2218",
+    "por": "otro texto"
+   },
+   "se": {
+    "antes": "19-Samyutta-5.txt:12087-12103",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 55.16": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.81,
+   "se": 0.9
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:12090-12104",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 55.21": {
+  "comparte": {
+   "bjt": 0.92,
+   "pts": 0.87,
+   "se": 0.03
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:12288-12288",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 55.22": {
+  "comparte": {
+   "bjt": 0.9,
+   "ke": 0.89,
+   "pts": 0.58,
+   "se": 0.91
+  },
+  "sin": {}
+ },
+ "SN 55.44": {
+  "comparte": {
+   "bjt": 0.87,
+   "pts": 0.77,
+   "se": 0.23
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:13388-13388",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 55.45": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.78,
+   "se": 0.33
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:13388-13389",
+    "por": "otro texto"
+   }
+  }
+ },
+ "SN 55.46": {
+  "comparte": {
+   "bjt": 0.88,
+   "ke": 0.74,
+   "pts": 0.76,
+   "se": 0.82
+  },
+  "sin": {}
+ },
+ "SN 55.47": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.71,
+   "pts": 0.74,
+   "se": 0.62
+  },
+  "sin": {}
+ },
+ "SN 55.56": {
+  "comparte": {
+   "bjt": 0.71,
+   "ke": 0.57,
+   "pts": 0.64,
+   "se": 0.5
+  },
+  "sin": {
+   "pts": {
+    "antes": "S v 410,14",
+    "por": "otra página que la marca de la VRI"
+   },
+   "se": {
+    "antes": "19-Samyutta-5.txt:13640-13641",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 55.62": {
+  "comparte": {
+   "bjt": 0.8,
+   "pts": 0.68,
+   "se": 0.68
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:13690-13693",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 55.74": {
+  "comparte": {
+   "bjt": 0.61,
+   "ke": 0.61,
+   "pts": 0.45,
+   "se": 0.65
+  },
+  "sin": {}
+ },
+ "SN 56.102": {
+  "comparte": {
+   "bjt": 0.88,
+   "pts": 0.83
+  },
+  "sin": {}
+ },
+ "SN 56.103": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.76
+  },
+  "sin": {}
+ },
+ "SN 56.104": {
+  "comparte": {
+   "bjt": 0.84,
+   "pts": 0.72
+  },
+  "sin": {
+   "pts": {
+    "antes": "S v 476,1",
+    "por": "otra página que la marca de la VRI"
+   }
+  }
+ },
+ "SN 56.105-107": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.62
+  },
+  "sin": {}
+ },
+ "SN 56.111-113": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.76
+  },
+  "sin": {}
+ },
+ "SN 56.114-116": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 56.117-119": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 56.120-122": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 56.123-125": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.72
+  },
+  "sin": {}
+ },
+ "SN 56.126-128": {
+  "comparte": {
+   "bjt": 0.79,
+   "pts": 0.66
+  },
+  "sin": {}
+ },
+ "SN 56.129-130": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.76
+  },
+  "sin": {}
+ },
+ "SN 56.131": {
+  "comparte": {
+   "bjt": 0.77,
+   "pts": 0.63
+  },
+  "sin": {}
+ },
+ "SN 56.5": {
+  "comparte": {
+   "bjt": 0.85,
+   "pts": 0.76
+  },
+  "sin": {}
+ },
+ "SN 56.63": {
+  "comparte": {
+   "bjt": 0.91,
+   "ke": 0.74,
+   "pts": 0.78,
+   "se": 0.83
+  },
+  "sin": {}
+ },
+ "SN 56.64": {
+  "comparte": {
+   "bjt": 0.81,
+   "pts": 0.67,
+   "se": 0.71
+  },
+  "sin": {}
+ },
+ "SN 56.66": {
+  "comparte": {
+   "bjt": 0.89,
+   "pts": 0.74,
+   "se": 0.79
+  },
+  "sin": {}
+ },
+ "SN 56.67": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.74,
+   "pts": 0.74,
+   "se": 0.79
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:15239-15240",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 56.69": {
+  "comparte": {
+   "bjt": 0.89,
+   "ke": 0.68,
+   "pts": 0.74,
+   "se": 0.74
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:15249-15250",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 56.70": {
+  "comparte": {
+   "bjt": 0.67,
+   "ke": 0.56,
+   "pts": 0.58,
+   "se": 0.61
+  },
+  "sin": {}
+ },
+ "SN 56.85": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.62,
+   "pts": 0.76,
+   "se": 0.76
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:15338-15340",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 56.86": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.62,
+   "pts": 0.67,
+   "se": 0.67
+  },
+  "sin": {
+   "se": {
+    "antes": "19-Samyutta-5.txt:15342-15344",
+    "por": "líneas de otra fila"
+   }
+  }
+ },
+ "SN 56.87": {
+  "comparte": {
+   "bjt": 0.86,
+   "ke": 0.62,
+   "pts": 0.67,
+   "se": 0.67
+  },
+  "sin": {}
+ },
+ "Vin II.120": {
+  "comparte": {
+   "bjt": 0.93,
+   "pts": 0.82,
+   "se": 0.05
+  },
+  "sin": {
+   "se": {
+    "antes": "02-Mahavibhanga-2.txt:11773-11773",
+    "por": "otro texto"
+   }
+  }
+ },
+ "Vin IV.106": {
+  "comparte": {
+   "bjt": 0.95,
+   "pts": 0.81,
+   "se": 0.2
+  },
+  "sin": {
+   "se": {
+    "antes": "04-Mahavagga-1.txt:6766-6768",
+    "por": "otro texto"
+   }
+  }
+ },
+ "Vin VI.65": {
+  "comparte": {
+   "bjt": 0.83,
+   "pts": 0.45,
+   "se": 0.87
+  },
+  "sin": {}
+ },
+ "Vin VI.77": {
+  "comparte": {
+   "bjt": 0.91,
+   "pts": 0.8,
+   "se": 0.88
+  },
+  "sin": {}
+ }
+}

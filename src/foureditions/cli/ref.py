@@ -43,6 +43,9 @@ FLAGS = {
         'cotejo del texto entre la VRI y la tailandesa no cuadra, o no hay con '
         'qué cotejarla. No dice que la fila esté mal, dice que nadie la ha '
         'comprobado',
+    'quarantine-released':
+        'salió de la cuarentena (editorial/cotejo/cuarentena-liberada.json): se coteja porque '
+        'dos ediciones o más tienen su texto, pero su página no acota a las filas que nunca estuvieron en ella',
     'pts:not-collated':
         'la referencia PTS no está cotejada contra el texto (obra sin colación)',
     'name-differs':

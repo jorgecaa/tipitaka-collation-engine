@@ -28,6 +28,7 @@ Two qualifications determine the output:
 """
 from __future__ import annotations
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
+from foureditions.config import unit_table
 
 # **This module can run compiled by Cython** (`PLAN-cython-colacion.md`, phase 6; see
 # `accelerators/pure.py`): imported, it gives way to its compiled copy when that copy is sealed
@@ -757,6 +758,18 @@ def in_quarantine(u: dict) -> bool:
     return 'quarantine' in (u.get('flags') or ()) and u.get('id') not in QUARANTINE_RELEASED
 
 
+def released(u: dict) -> bool:
+    """The row was in quarantine and is collated, by the layer of `quarantine_release`."""
+    return unit_table.RELEASED_FLAG in (u.get('flags') or ())
+
+
+def passed_over(v: dict, u: dict) -> bool:
+    """Where the row `v` begins is not where `u`, before it, ends: `v` is in quarantine, or was, and `u` was not. The pages
+    of a released row are less sure (2026-12-29): bounded by AN 4.18, AN 4.17 lost its last lines, and by SN 54.16, SN
+    54.15 got six false omissions of Eᵉ. Two released rows do bound each other: AN 10.19 took the text of AN 10.20."""
+    return in_quarantine(v) or released(v) and not released(u)
+
+
 def _until_the_next(units: list, i: int, pagina,
                         limit_: int = MAXIMUM_PAGES, same_start_bounds: bool = True,
                         skip_quarantine: bool = False) -> Optional[int]:
@@ -795,7 +808,7 @@ def _until_the_next(units: list, i: int, pagina,
     book, desde = aqui
     for v in units[i + 1:]:
         if (skip_quarantine or (not same_start_bounds and PTS_WINDOW_SKIPS_QUARANTINE)) \
-                and in_quarantine(v):
+                and passed_over(v, units[i]):
             continue                    # not collated: a duplicate under the PTS's numbering
         if start is not None and _vri_start(v) == start and not (v.get('pts') or {}).get('ref'):
             continue                    # begins where this unit does, paged by the VRI mark only
@@ -815,7 +828,7 @@ def _bjt_next_row(units: list, i: int):
     """The first later row with a BJT page, over the rows in quarantine as the window
     passes over them: the row `_until_the_next` stops at for `_bjt_page`. None if none."""
     for v in units[i + 1:]:
-        if BJT_WINDOW_SKIPS_QUARANTINE and in_quarantine(v):
+        if BJT_WINDOW_SKIPS_QUARANTINE and passed_over(v, units[i]):
             continue
         if _bjt_page(v) is not None:
             return v
