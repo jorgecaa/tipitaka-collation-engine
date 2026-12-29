@@ -5,7 +5,7 @@ by word, and records where they differ. This comparison is called a *collation*.
 
 The result is 61 XML files. They hold the Burmese (VRI) text and 291,264 notes
 with the readings of the other editions (29 December 2026). A shorter version, the
-*new style*, keeps 188,081 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 188,353 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
@@ -159,7 +159,7 @@ editor's introduction to the revised *Saṃyutta-nikāya IV* (Pali Text Society)
 | `vīriya` / `viriya`, in any word | shown |
 | Missing words | shown, as `absent` |
 | An abbreviation where Bᵉ writes in full | shown, as «inserts …pe…» |
-| Spelling (single or double consonants too), sandhi, word division | shown at its first occurrence in the file, beside another variant, or where all the other editions agree against Bᵉ |
+| Spelling (single or double consonants too), sandhi, word division | shown at its first occurrence in the file, beside another variant, where all the other editions agree against Bᵉ, or where the VRI's own note gives that very form from Sinhalese books or Burmese manuscripts |
 | Nasals (`ṃ`, `ṅ`, `ñ`…) | not shown |
 | Words that declare an abbreviation in the Paṭṭhāna (`saṅkhittaṃ`) | not shown |
 | Readings marked unreliable | not shown |
@@ -314,6 +314,9 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   drawn at random were read, and 15 false ones were set aside by hand; the rest were not read one by one. In 61 places of Kᵉ and 40
   of Sᵉ the program could not tell which unit the lines belong to, and they are still not read. The Bᵉ text did not change. The complete
   test suite was run on that code before the files were made: 1,689 passed, 6 were skipped and 1 failed as expected.
+- The new style alone was made again later on 29 December: 188,353 notes and 312,394 readings, 631 more and none less. It now also shows a
+  spelling where the VRI's own note gives that very form from Sinhalese books (`sī.`) or Burmese manuscripts (`ka.`): `bahūpāyāsā` of Sᵉ and Kᵉ
+  in MN 14. A program found the VRI's form beside each of the 631, and 25 drawn at random were read. Only the tests of the new style were run: 46 passed.
 
 ## How much it finds
 
@@ -324,7 +327,8 @@ That is 100%. The figures say how much of it is here now.
 
 What the rules leave out on purpose (in the new style: spelling, sandhi, word division, nasals…) is not
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
-counted, not a sample, and each reading counts one (29 December 2026, on the files published now).
+counted, not a sample, and each reading counts one (29 December 2026). The 631 spellings
+added to the new style after that are of the kinds not counted: 12 text units that have some, counted before and after, gave the same share.
 
 **The new style** should have 312,162 readings. It has 96.2% of them.
 

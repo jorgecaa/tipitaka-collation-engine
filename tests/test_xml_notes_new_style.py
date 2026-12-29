@@ -35,6 +35,32 @@ def test_kinds():
     assert J.kind_of('paṭhamaṃ jhānaṃ', 'paṭhamajjhānaṃ') == J.SUBSTANTIVE
 
 
+def test_the_forms_of_a_note_of_the_vri():
+    assert J.vri_forms('bahūpāyāsā (sī. syā. pī.)') == {'bahūpāyāsā'}
+    assert J.vri_forms('sukhā seyyā (pī.), sukhaseyyo (ka.)') == {'sukhaseyyo'}
+    assert J.vri_forms('patidissati (sī.) jā. 1.4.55, paṭidissatī (ka.)') == {'patidissati', 'paṭidissatī'}
+    assert J.vri_forms('eko (ka) dve (?) dī. ni. 2.258') == set()
+
+
+@needs_dpd
+def test_a_spelling_that_the_vri_reports_too_is_shown():
+    """MN 14: `bahūpāyāsā` of Sᵉ and Kᵉ, that the VRI gives from `sī.`. No other spelling is shown or hidden for it."""
+    def shown(vri, after=' ādīnavo '):
+        word = lambda n, lemma, form: (f'<seg type="collation" n="{n}">{lemma}</seg>'
+                                       + _note(n, f'Sᵉ {form}', _rdg('Se', form), lemma))
+        raw = ('<p><note type="collation-unit" status="collated" unit="MN 14">MN 14: 4 entries</note>'
+               + word(1, 'sukhumaṃ', 'sukhūmaṃ') + ' ca ' + word(2, 'bahupāyāsā', 'bahūpāyāsā') + f',{after}{vri} ettha '
+               + word(3, 'sukhumaṃ', 'sukhūmaṃ') + ' ca ' + word(4, 'pathaviṃ', 'paṭhaviṃ') + '</p>')
+        new = J.cut(raw, lambda unit, n: ('Ce', 'Se'), collections.Counter())
+        assert J.base_text(new) == J.base_text(raw)
+        return [n for n in '1234' if f'<note type="collation" n="{n}"' in new]
+    assert shown('<note>bahūpāyāsā (sī. syā. pī.)</note>') == ['1', '2', '4']
+    # u→ū is told at the first word; the rest as always
+    for other in ('', '<note>bahūpāyāsā (syā. pī.)</note>', '<note>bahupāyāso (sī.)</note>'):
+        assert shown(other) == ['1', '4']
+    assert shown('<note>bahūpāyāsā (sī.)</note>', ' ādīnavo ettha bhiyyo iti ') == ['1', '4']
+
+
 @needs_dpd
 def test_the_file_is_cut_and_the_base_stays():
     raw = ('<p><note type="collation-unit" status="collated" unit="SN 1.1">SN 1.1: 4 entries</note>evaṃ '

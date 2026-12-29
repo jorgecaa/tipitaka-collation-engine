@@ -15,7 +15,7 @@ changes.
 | words in another order | «inverts» | shown; so worded where they are two (`inverted`) |
 | words missing | «omits» | shown, as `absent` (fixed criterion) |
 | abbreviation | «inserts pe» | shown as the published XML has it |
-| spelling, sandhi, word division | «sporadically» | shown where `SPORADIC` says |
+| spelling, sandhi, word division | «sporadically» | shown where `SPORADIC` says; also the form that the VRI's own note gives there |
 | nasals | «not collated at all» | not shown |
 | words that declare an abbreviation (`saṅkhittaṃ`), in the Paṭṭhāna | no such class | not shown |
 | readings the engine did not verify | no such class | not shown |
@@ -28,9 +28,11 @@ that silence about an edition is not taken for agreement with the base.
 from foureditions.accelerators import pure as _pure
 _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.apparatus.xml_notes_new_style')
 
+import bisect
 import collections
 import functools
 import html
+import itertools
 import json
 import os
 import re
@@ -52,7 +54,13 @@ TARGET = 'tipitaka-new_style'
 #: text is the PTS's, and what it notes is its spelling where all the others agree against it. Here the base is another,
 #: so that is a rule of its own: every other edition collated, two at least, has the base's words. Told the first time
 #: the PTS writes that word so in that file, since the model does not repeat it either.
-SPORADIC = ('first', 'note anyway', 'all against', 'pts alone')
+#: **Beside a note of the VRI** (Jorge, 2026-12-29: «añade la excepción»): the VRI's own note there gives that very form,
+#: letter by letter, from Sinhalese books (`sī.`) or Burmese manuscripts (`ka.`). The reader shows those two always, and
+#: seemed to say that nobody else reads so (`bahūpāyāsā`, MN 14, Sᵉ and Kᵉ). It is asked last and does not count as a
+#: first occurrence, so that no other spelling is shown or hidden for it.
+SPORADIC = ('first', 'note anyway', 'all against', 'pts alone', 'vri note')
+#: words of the base between the word of a collation note and the VRI's note on it, at most
+VRI_NOTE_WITHIN = 3
 SUBSTANTIVE, SPELLING, JOINING, NASAL = 'substantive', 'spelling', 'sandhi or division', 'nasals'
 ABSENT, PE, UNVERIFIED = 'absent', 'inserts pe', 'unverified'
 DECLARED = 'declared abbreviation'
@@ -295,11 +303,50 @@ def _card(attributes: str, causes: dict, forms: dict) -> str:
     return un.with_unknown(un._ATTRIBUTE.sub('', attributes), value, un.reading_value(texts))
 
 
+_VRI_NOTE = re.compile(r'<note>(.*?)</note>', re.S)
+_VRI_SOURCE = re.compile(r'(?:sī|syā|kaṃ|pī|ka)\.?,?')
+_NO_TEXT = re.compile(r'<note\b[^>]*>.*?</note>|<[^>]+>', re.S)
+
+
+def _letters(text: str) -> str:
+    return ''.join(c for c in text.lower().replace('ṁ', 'ṃ') if c.isalpha())
+
+
+def vri_forms(note: str) -> set:
+    """The forms, only their letters, that a note of the VRI gives from `sī.` or `ka.`: «sukhā seyyā (pī.), sukhaseyyo
+    (ka.)». A number before them is a reference of the form before: «patidissati (sī.) jā. 1.4.55, paṭidissati (ka.)»."""
+    out = set()
+    for text, group in re.findall(r'([^()]*)\(([^()]*)\)', re.sub(r'<[^>]+>', '', html.unescape(note))):
+        sources = group.split()
+        if sources and _VRI_SOURCE.fullmatch(sources[0]) and {'sī.', 'ka.'} & {x.rstrip(',') for x in sources}:
+            out.add(_letters(text.rsplit(',', 1)[-1] if re.search(r'\d', text) else text))
+    return out - {''}
+
+
+def beside_the_vri(raw: str, notes: list) -> dict:
+    """`{i: forms}`: those that a note of the VRI gives on the word of `notes[i]`, `(start, end)` of the collation's notes in
+    `raw`, or at most `VRI_NOTE_WITHIN` words after it in the same paragraph."""
+    out, starts = collections.defaultdict(set), [a for a, _ in notes]
+    for m in _VRI_NOTE.finditer(raw):
+        forms = vri_forms(m.group(1)) if '(' in m.group(1) else None
+        if not forms:
+            continue
+        i, at, words = bisect.bisect(starts, m.start()) - 1, m.start(), 0
+        while i >= 0:
+            between = raw[notes[i][1]:at]
+            words += len(re.findall(r'[^\W\d_]+', _NO_TEXT.sub(' ', between)))
+            if words > VRI_NOTE_WITHIN or '</p>' in between:
+                break
+            out[i] |= forms
+            i, at = i - 1, notes[i][0]
+    return dict(out)
+
+
 def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patthana: bool = False,
-             agreeing: set = None) -> str:
+             agreeing: set = None, vri: set = None) -> str:
     """The note in the new style, or '' if nothing of it is shown. `seen` holds the
     (edition, change) pairs already shown in the file, and the words of the PTS shown. `agreeing`: the editions that
-    have the base's words there."""
+    have the base's words there. `vri`: the forms the VRI's own notes give there (`beside_the_vri`)."""
     m = _NOTE.match(whole)
     attributes, body = ' ' + m.group(1), m.group(2)
     lemma = _LEMMA.search(body)
@@ -334,10 +381,11 @@ def cut_note(whole: str, others: set, seen: set, told: collections.Counter, patt
             new = {(wit, c) for c in changes(lemma, text)} - seen
             its = {('PTS', *c) for c in words_changed(lemma, text)} if wit == 'Ee' else set()
             why = 'note anyway' if anyway else 'all against' if against else 'first' if new else \
-                'pts alone' if alone and its - seen else ''
+                'pts alone' if alone and its - seen else \
+                'vri note' if vri and not vri.isdisjoint({_letters(text), _letters(printed_of[wit])}) else ''
             shown = why in SPORADIC
             told[f'{kind} | {why if shown else "not shown"}'] += 1
-            if shown:
+            if shown and why != 'vri note':
                 seen |= new | its
         else:
             told[f'{kind} | {"shown" if shown else "not shown"}'] += 1
@@ -367,6 +415,8 @@ def cut(raw: str, editions_of, told: collections.Counter, agreeing_of=None) -> s
     """A file's XML in the new style. `editions_of(unit, n)`: the editions the unit collates; `agreeing_of(unit, n)`:
     those that have the base's words at that note."""
     unit, seen, pieces = '', set(), []
+    vri = beside_the_vri(raw, [m.span() for m in _NOTE.finditer(raw)])
+    count = itertools.count()
     for m in _PIECE.finditer(raw):
         s = m.group(0)
         if s.startswith('<note type="collation-unit"'):
@@ -377,7 +427,8 @@ def cut(raw: str, editions_of, told: collections.Counter, agreeing_of=None) -> s
             others = {e for e in editions_of(unit, n) if e in ('Ce', 'Ee', 'Se', 'Ke')}
             agree = set(agreeing_of(unit, n)) if agreeing_of else set()
             pieces.append([m.start(), m.end(), 'note', n, cut_note(s, others, seen, told,
-                                                                       unit.startswith('Paṭṭh'), agree)])
+                                                                       unit.startswith('Paṭṭh'), agree,
+                                                                       vri.get(next(count)))])
         else:
             pieces.append([m.start(), m.end(), 'close' if s == '</seg>' else 'open', m.group(1), s])
     # the lemma marks of a removed note go with it: each `<seg n>` belongs to the next note `n`
