@@ -189,7 +189,8 @@ Eᵉ. The other four editions agree with Bᵉ. The example is shortened.
 
 A reading is written **as its edition prints it**, with its own word division and marks of abbreviation: `katam’ assa`, `-pe-`,
 `viharati… tatra`. Where the program compared another form of it, that form is in `compared`. Most readings say where they
-stand on the page: `line="12:6"` is line 12, word 6 (Sᵉ, Kᵉ, Eᵉ); `paragraph="4:28"` is for Cᵉ, whose text keeps no lines.
+stand on the page: `line="12:6"` is line 12, word 6 (Sᵉ, Kᵉ, Eᵉ); `paragraph="4:28"` is for Cᵉ, whose text keeps no lines:
+`calculated-line="38"` beside it is its printed line, worked out from the widths of the letters and right to within one line in 94 of 100 cases tried.
 Most notes of a missing word say between which two words of the edition it would stand: `gap-words="adhigantuṃ ^ vā"`. What
 could not be placed with the very same letters has no such field ([rules.md](docs/rules.md), §12). Other
 fields are explained in [`docs/outputs.md`](docs/outputs.md) and
@@ -342,6 +343,8 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   shows 7,689 abbreviations; its 318,455 readings are the same. Left as they were: the places that the notes do not give exactly (Kᵉ 177, Sᵉ 70, Mᵉ 7) or
   that could not be read on the page (Kᵉ 17, Sᵉ 3), and 18 of Sᵉ and Kᵉ with neither a *peyyāla* nor those signs, most of them with a direction in Pāli
   (`vitthāretabbaṁ`). Every note was compared with the one before, and no other changed. The Bᵉ text did not change.
+- Last on 29 December, the readings and absences of Cᵉ that already said their paragraph also got their printed line, by calculation (`calculated-line`):
+  112,855 in the full notes, 81,236 in the new style. 7,207 of Cᵉ in the new style have no exact place, and so no line. Nothing else in the files changed.
 
 ## How much it finds
 

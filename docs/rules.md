@@ -671,8 +671,14 @@ the Yamaka and the Cūḷaniddesa.
 |---|---|---|
 | `line="12:6"`, `"12:6-8"`, `"12:6-13:1"` | readings of Eᵉ, Sᵉ, Kᵉ | the line of the page and the word on it |
 | `paragraph="4:28-29"` | readings of Cᵉ, whose text has no lines | the paragraph of the page and the word in it |
+| `calculated-line="38"`, `"38-39"`, `"38^39"` | readings and absences of Cᵉ that have a `paragraph` | the printed line, by calculation |
 | `gap="AN I 116#94^95"` | absences | the two words between which the lemma would stand |
 | `gap-words="adhigantuṃ ^ vā"` | absences | those two words |
+
+**The lines of Cᵉ** (Jorge, 29 December 2026). Its text has no lines, but the edition is set in one type, one size and one measure, so
+`apparatus/calculated_lines.py` works them out from the widths of the letters, counted from the top of the page's text with its headings.
+Against the scans, 142 paragraphs begin on the line calculated in 70% of the cases and within one line of it in 94%: it is a guide to
+find the word, and `paragraph` stays the exact place. No word on the line is given, since the text does not tell where a word is divided.
 
 Mᵉ is cited by its segment and has no line. An absence has a `gap` only where the edition prints the two words side by side.
 

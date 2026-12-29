@@ -162,6 +162,9 @@ With `--all`, the last step writes the new-style XML to `tipitaka-new_style/` in
 folder, from the XML just made (since 14 December 2026). It is skipped with `--no-review` or
 `--no-mark`, which leave out data it reads.
 
+Then the readings of Cᵉ get their printed line by calculation (`calculated-line`), in both styles. To do only that, on an XML already made, in
+half a minute: `python -m foureditions.apparatus.calculated_lines [folder]`. If the new style is cut again from the full XML, the lines come with it.
+
 After it, the false readings of `editorial/cotejo/falsas-una-por-una.json` are looked for in the files just made. If one
 is given as reliable again, at its place, near it or in a note cut otherwise, a line that begins with `WARNING` says which;
 the files stay as they are, and the reading has to be looked at. The rows of `editorial/cotejo/abreviadas-con-puntos.json` (places where an edition
