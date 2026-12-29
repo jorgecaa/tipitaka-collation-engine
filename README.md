@@ -9,7 +9,7 @@ with the readings of the other editions (29 December 2026). A shorter version, t
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
-by samples read by an AI model, the real figures are nearer **98** (96.5–98.6) and **99** (97.7–99.4). This counts what is there, not
+by samples read by an AI model, the real figures are nearer **98** (96.4–98.6) and **99** (97.7–99.4). This counts what is there, not
 whether it is right: see [How much it finds](#how-much-it-finds).
 
 The source texts are included. The notes are made by a program, and they were
@@ -331,7 +331,7 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   (Kᵉ 105, Sᵉ 100, Cᵉ 88, Eᵉ 59, Mᵉ 1); in 41, all in the 399 units above, the edition had been compared with the text of the next or the previous
   sutta (Eᵉ 23, Kᵉ 10, Sᵉ 8). They were judged one by one by an AI model. In the full notes they are there, marked unreliable. Four spellings that the new
   style showed only beside one of them are gone too. In the 399 units the readings most like the word of Bᵉ, the omissions and the added words were not all read; in the
-  rest, only headings were looked for. The Bᵉ text did not change. No test was run on this step, and the coverage was not measured again.
+  rest, only headings were looked for. The Bᵉ text did not change. No test was run on this step.
 
 ## How much it finds
 
@@ -341,31 +341,29 @@ Think of an ideal version of these files: the same rules, the same editorial cho
 That is 100%. The figures say how much of it is here now.
 
 What the rules leave out on purpose (in the new style: spelling, sandhi, word division, nasals…) is not
-counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated until then were
-counted, not a sample, and each reading counts one (29 December 2026). The 631 spellings
-added to the new style after that are of the kinds not counted: 12 text units that have some, counted before and after, gave the same share.
+counted. A real reading that is hidden because it is unreliable counts as missing. All 6,648 text units collated are
+counted, not a sample, and each reading counts one (29 December 2026, on the files published now).
 
-**Not in the count: the 399 text units compared since then**, 2.3% of the words of the Pāli text, most of them in the Saṃyutta and the
-Aṅguttara. They had been set apart because their place in the Siamese edition was in doubt
-([how they were chosen](docs/units.md#rows-released-from-quarantine)). How complete their notes are has not been measured.
+**The 399 text units added that day** are counted here for the first time ([how they were chosen](docs/units.md#rows-released-from-quarantine)).
+They are less complete than the rest: 91.3% in the new style and 97.0% in the full notes. Eᵉ (86.0%) and Mᵉ (81.2%, few readings) are the lowest in the new style.
 
 **124 text units still have no notes at all**, 0.2% of the words: 59 in the Saṃyutta, 56 in the Aṅguttara and 9 in other books. No edition is
 compared there: a text without notes is not a text without variants.
 
-**The new style** should have 312,162 readings. It has 96.2% of them.
+**The new style** should have 318,809 readings. It has 96.1% of them.
 
 | Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |
 |---|---|---|---|---|
-| **All** | 96.2% | 3.8% | 2.1% | 1.6% |
-| Sᵉ | 97.2% | 2.8% | 2.0% | 0.8% |
-| Kᵉ | 97.7% | 2.3% | 1.6% | 0.7% |
-| Cᵉ | 97.1% | 2.9% | 1.9% | 1.0% |
-| Mᵉ | 96.5% | 3.5% | 1.5% | 2.0% |
-| Eᵉ | 93.3% | 6.7% | 3.0% | 3.7% |
+| **All** | 96.1% | 3.9% | 2.3% | 1.7% |
+| Sᵉ | 97.1% | 2.9% | 2.1% | 0.8% |
+| Kᵉ | 97.5% | 2.5% | 1.7% | 0.8% |
+| Cᵉ | 96.9% | 3.1% | 2.1% | 1.0% |
+| Mᵉ | 96.3% | 3.7% | 1.6% | 2.1% |
+| Eᵉ | 93.1% | 6.9% | 3.2% | 3.7% |
 
-It lacks 2.8% of the places where an edition has other words, 5.8% of those where it lacks words, and
-9.6% of those where it adds words. The least complete large books are the Paṭṭhāna (it lacks 6.0%), the Vinaya (5.8%)
-and the Yamaka (5.8%).
+It lacks 2.9% of the places where an edition has other words, 6.0% of those where it lacks words, and
+9.7% of those where it adds words. The least complete large books are the Dhātukathā with the Puggalapaññatti (it lacks 7.8%), the Paṭṭhāna
+(6.0%) and the Saṃyutta (6.0%).
 
 The first figures given on 27 December, 92.6% for the new style and 96.3% for the full notes, came from a count with three faults. It took
 a place for told if a note told only a part of it, it missed some words added that a note does tell, and it took words cut short
@@ -388,18 +386,21 @@ Those counts did not see the lines of Kᵉ and Sᵉ that the program was not rea
 missing. Kᵉ was given as 97.5% in the new style; of what it should have as counted now, it had about 96.2%. The lines still not read, in
 61 places of Kᵉ and 40 of Sᵉ, are not counted as missing either.
 
-**The full notes** should have 464,882 readings. They have 98.1% of them, because they also show the unreliable ones.
+The files of the morning of 29 December were given as 96.2% and 98.1%, without the 399 units. The same units have 96.2% and 98.1% now. The 394 false readings
+set aside that day lower the new style by about 0.1 points: the count takes some 280 of their places for missing, and a false reading is not owed.
+
+**The full notes** should have 474,379 readings. They have 98.0% of them, because they also show the unreliable ones.
 
 | Edition | They have | Reliable | Marked unreliable | They lack |
 |---|---|---|---|---|
-| **All** | 98.1% | 96.6% | 1.4% | 1.9% |
+| **All** | 98.0% | 96.6% | 1.5% | 2.0% |
 | Sᵉ | 98.7% | 97.6% | 1.1% | 1.3% |
 | Kᵉ | 99.0% | 98.0% | 1.0% | 1.0% |
-| Cᵉ | 98.8% | 97.5% | 1.3% | 1.2% |
-| Mᵉ | 97.7% | 96.4% | 1.3% | 2.3% |
-| Eᵉ | 95.9% | 93.6% | 2.3% | 4.1% |
+| Cᵉ | 98.8% | 97.4% | 1.4% | 1.2% |
+| Mᵉ | 97.7% | 96.2% | 1.4% | 2.3% |
+| Eᵉ | 95.9% | 93.5% | 2.4% | 4.1% |
 
-The count does not see the readings that the last step marks unreliable, so «Reliable» is about 0.1 points too high here.
+The count does not see the readings that the last steps mark unreliable, so «Reliable» is between 0.1 and 0.2 points too high here.
 
 What these figures do not say:
 
@@ -422,11 +423,11 @@ missing or for not owed. On 28 December places drawn at random were read against
 
 | | The count | Estimate | 95% interval |
 |---|---|---|---|
-| New style | 96.2% | 97.7% | 96.5–98.6% |
-| Full notes | 98.1% | 98.8% | 97.7–99.4% |
+| New style | 96.1% | 97.6% | 96.4–98.6% |
+| Full notes | 98.0% | 98.8% | 97.7–99.4% |
 
 The estimate counts half of the places in doubt; the interval goes from none of them to all. The places were judged once, by an AI model, not by a
-philologist. They were drawn from the files of the evening of 28 December, and no new ones were read for the files made since. Half of those not owed were read before the count was corrected. By edition and by book the error was not measured.
+philologist. They were drawn from the files of the evening of 28 December, and no new ones were read for the files made since, nor in the 399 units. Half of those not owed were read before the count was corrected. By edition and by book the error was not measured.
 
 The program is `measure_completeness`, and its results are in `research/precision/completeness.json`.
 
