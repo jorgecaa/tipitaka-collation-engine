@@ -3719,6 +3719,150 @@
    "lema": "attahitāya",
    "lectura": "attahitāya ca paṭipanno hoti parahitāya ca nevattahitāya",
    "clase": "sutta vecino"
+  },
+  {
+   "unidad": "Vibh I.6",
+   "testigo": "Se",
+   "posicion": 964,
+   "lema": "saṅkhārapaccayā",
+   "lectura": "saṅkhārapaccayā viññāṇaṃ",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Kv I.2",
+   "testigo": "Se",
+   "posicion": 268,
+   "lema": "sakadāgāmiphaleti",
+   "lectura": "sakadāgāmiphaleti sakadāgāmī",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Yam I.2",
+   "testigo": "Se",
+   "posicion": 651,
+   "lema": "na",
+   "lectura": "na saññākkhandho",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Yam I.2",
+   "testigo": "Se",
+   "posicion": 949,
+   "lema": "na",
+   "lectura": "na saññākkhandho",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Yam I.2",
+   "testigo": "Se",
+   "posicion": 1074,
+   "lema": "saññākkhandho",
+   "lectura": "saññākkhandho khandho",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Yam I.2",
+   "testigo": "Se",
+   "posicion": 1098,
+   "lema": "viññāṇakkhandho",
+   "lectura": "viññāṇakkhandho khandho",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Yam I.5",
+   "testigo": "Se",
+   "posicion": 8731,
+   "lema": "na",
+   "lectura": "na nirujjhissatīti",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Yam I.6",
+   "testigo": "Se",
+   "posicion": 5540,
+   "lema": "na",
+   "lectura": "na nirujjhitthāti",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Yam I.7",
+   "testigo": "Se",
+   "posicion": 11034,
+   "lema": "avijjānusayena",
+   "lectura": "avijjānusayena ca",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Paṭṭh II.1",
+   "testigo": "Se",
+   "posicion": 66888,
+   "lema": "sanidassanasappaṭigho",
+   "lectura": "sanidassanasappaṭigho ca",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Paṭṭh III.1",
+   "testigo": "Se",
+   "posicion": 41375,
+   "lema": "avijjānīvaraṇaṃ",
+   "lectura": "avijjānīvaraṇaṃ nīvaraṇaṃ",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "DN 13",
+   "testigo": "Se",
+   "posicion": 287,
+   "lema": "yvāyaṃ",
+   "lectura": "yvāyaṃ akkhāto",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "DN 17",
+   "testigo": "Se",
+   "posicion": 325,
+   "lema": "lohitaṅkamayāni",
+   "lectura": "lohitaṅkamayāni pattāni ca",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "DN 24",
+   "testigo": "Se",
+   "posicion": 3214,
+   "lema": "upasaṅkamitvā",
+   "lectura": "upasaṅkamitvā acelaṃ",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "SN 3.7",
+   "testigo": "Se",
+   "posicion": 15,
+   "lema": "passāmi",
+   "lectura": "passāmi khattiyamahāsālepi",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Iti 79",
+   "testigo": "Se",
+   "posicion": 69,
+   "lema": "niddārāmo",
+   "lectura": "niddārāmo hoti",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Nidd I 10",
+   "testigo": "Se",
+   "posicion": 4442,
+   "lema": "lābhakāraṇā",
+   "lectura": "lābhakāraṇā lābhābhinibbattiyā",
+   "clase": "palabra duplicada en el texto digital"
+  },
+  {
+   "unidad": "Ps 1.5",
+   "testigo": "Se",
+   "posicion": 4343,
+   "lema": "diṭṭhippatto",
+   "lectura": "diṭṭhippatto hoti",
+   "clase": "palabra duplicada en el texto digital"
   }
  ]
 }
