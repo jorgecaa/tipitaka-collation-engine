@@ -3,13 +3,13 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 291,308 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 291,405 notes
 with the readings of the other editions (28 December 2026). A shorter version, the
-*new style*, keeps 188,138 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 187,985 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
-by samples read by an AI model, the real figures are nearer **98** (96.5–98.6) and **99** (97.7–99.3). This counts what is there, not
+by samples read by an AI model, the real figures are nearer **98** (96.4–98.6) and **99** (97.7–99.3). This counts what is there, not
 whether it is right: see [How much it finds](#how-much-it-finds).
 
 The source texts are included. The notes are made by a program, and they were
@@ -64,7 +64,7 @@ You need:
   was 11 GB, with 3 processes. One volume used up to 1.5 GB (two volumes measured, one
   process). Less memory was not tested for all 61 files;
 - a processor with AVX2: the code is always compiled for it. One core was enough for one volume; all 61 files
-  took 1 hour and 7 minutes with 3 processes on 4 cores.
+  took 55 minutes with 3 processes on 4 cores.
 
 ```bash
 git clone https://github.com/jorgecaa/tipitaka-collation-engine.git
@@ -171,14 +171,13 @@ that the editions agree there. The published files keep everything.
 Two limits. 3,707 readings are always shown because the dictionary gives the two forms
 different meanings; some of them may be only spellings. Three kinds are taken for spellings whatever the
 dictionary says: `by` / `vy`, `kathina` / `kaṭhina`, and `-iya` / `-īya` after two syllables.
-And few notes say «in full», that an edition writes out what Bᵉ abbreviates: 1,486 readings (531 of Cᵉ, 425 of
-Sᵉ, 411 of Kᵉ, 119 of Eᵉ), and only where the edition writes part of the passage (`in full in part`). The full
-XML has 8,231 more, still marked unreliable.
+And «in full», that an edition writes out what Bᵉ abbreviates, is said only where the edition's text proves it: in 8,716
+readings (2,652 of Cᵉ, 2,447 of Sᵉ, 2,047 of Kᵉ, 1,046 of Mᵉ, 524 of Eᵉ). The full XML has 1,346 more that are marked unreliable.
 
 ## What a note looks like
 
 ```xml
-<note type="collation" n="1" concord="Be Ce Ke Ms Se" …>Eᵉ avuso
+<note type="collation" n="2" concord="Be Ce Ke Ms Se" …>Eᵉ avuso
   <app lemma="āvuso" base-position="44" …>
     <rdg wit="Ee" reading="avuso" freq="30" at="SN I 1#63" …/>
   </app>
@@ -186,7 +185,13 @@ XML has 8,231 more, still marked unreliable.
 ```
 
 Bᵉ has `āvuso`. Eᵉ has `avuso`, at SN I page 1, and that word occurs 30 times in
-Eᵉ. The other four editions agree with Bᵉ. The example is shortened. Other
+Eᵉ. The other four editions agree with Bᵉ. The example is shortened.
+
+A reading is written **as its edition prints it**, with its own word division and marks of abbreviation: `katam’ assa`, `-pe-`,
+`viharati… tatra`. Where the program compared another form of it, that form is in `compared`. Most readings say where they
+stand on the page: `line="12:6"` is line 12, word 6 (Sᵉ, Kᵉ, Eᵉ); `paragraph="4:28"` is for Cᵉ, whose text keeps no lines.
+Most notes of a missing word say between which two words of the edition it would stand: `gap-words="adhigantuṃ ^ vā"`. What
+could not be placed with the very same letters has no such field ([rules.md](docs/rules.md), §12). Other
 fields are explained in [`docs/outputs.md`](docs/outputs.md) and
 [`docs/glossary.md`](docs/glossary.md).
 
@@ -289,6 +294,12 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   Mᵉ were not part of that review, and about 1,170 omissions were not read. The complete test suite was run on that code: 1,601 passed,
   6 were skipped and 1 failed as expected. The count of what is missing was corrected after that, and the tests that use it were
   repeated: all 100 passed.
+- All 61 files, and the new style, were made again that night, without errors: 291,405 notes. Each reading is now written as its edition
+  prints it, with its line and word, and a unit's title has a note of its own ([rules.md](docs/rules.md), §8 and §12). The Bᵉ text did not
+  change. A reading whose very words are not on its edition's pages is no longer reliable: the new style shows 491 readings fewer, net,
+  of 310,848. Of the 310,357 it shows, 99.9% were found word for word in the edition's text by a second program; the
+  other 337 were not confirmed, and not all were read. In the Paṭṭhāna, 39 readings of Sᵉ have no line. The complete test suite was run on that
+  code: 1,665 passed, 6 were skipped, 1 failed as expected and 1 failed, on a note number that had changed; the test was corrected and passes.
 
 ## How much it finds
 
@@ -301,20 +312,20 @@ What the rules leave out on purpose (in the new style: spelling, sandhi, word di
 counted. A real reading that is hidden because it is unreliable counts as missing. All 6,249 text units collated were
 counted, not a sample, and each reading counts one (28 December 2026).
 
-**The new style** should have 311,284 readings. It has 96.3% of them.
+**The new style** should have 311,041 readings. It has 96.2% of them.
 
 | Edition | It has | It lacks | Lacks: found, but hidden as unreliable | Lacks: not found |
 |---|---|---|---|---|
-| **All** | 96.3% | 3.7% | 2.1% | 1.6% |
-| Sᵉ | 97.3% | 2.7% | 1.9% | 0.8% |
-| Kᵉ | 97.7% | 2.3% | 1.6% | 0.8% |
+| **All** | 96.2% | 3.8% | 2.2% | 1.6% |
+| Sᵉ | 97.2% | 2.8% | 2.0% | 0.8% |
+| Kᵉ | 97.5% | 2.5% | 1.7% | 0.8% |
 | Cᵉ | 97.1% | 2.9% | 1.9% | 1.0% |
-| Mᵉ | 96.3% | 3.7% | 1.4% | 2.3% |
+| Mᵉ | 96.5% | 3.5% | 1.5% | 2.1% |
 | Eᵉ | 93.4% | 6.6% | 2.9% | 3.7% |
 
-It lacks 2.7% of the places where an edition has other words, 5.9% of those where it lacks words, and
-9.5% of those where it adds words. The least complete large books are the Paṭṭhāna (it lacks 6.0%), the Vinaya (5.8%)
-and the Dhātukathā (5.5%).
+It lacks 2.8% of the places where an edition has other words, 5.9% of those where it lacks words, and
+9.6% of those where it adds words. The least complete large books are the Paṭṭhāna (it lacks 6.0%), the Vinaya (5.8%)
+and the Dhātukathā (5.6%).
 
 The first figures given on 27 December, 92.6% for the new style and 96.3% for the full notes, came from a count with three faults. It took
 a place for told if a note told only a part of it, it missed some words added that a note does tell, and it took words cut short
@@ -329,19 +340,22 @@ Paṭṭhāna, words cut short that it did not recognise, and differences that t
 95.6% and 97.7%: nearly all of the rise since then is from the count, not from the files.
 
 The files published in the morning of 28 December were given as 95.8%, and the full notes as 97.7%. That count took for missing the headings of
-Mᵉ, the numbers of footnotes, and passages said twice that the notes do tell. Counted as now, those files had 96.3% and 98.1%, the same as
-these: all of the rise is from the count. What the new files have is fewer false readings, not more readings.
+Mᵉ, the numbers of footnotes, and passages said twice that the notes do tell. Counted as now, those files had 96.3% and 98.1%:
+all of the rise is from the count. The files of that evening had the same, with fewer false readings. Those published now have 96.2% and 98.1%:
+the new style lost readings that are not word for word in their edition, most of them part of a longer word, and some of those are true variants.
 
-**The full notes** should have 463,398 readings. They have 98.1% of them, because they also show the unreliable ones.
+**The full notes** should have 463,257 readings. They have 98.1% of them, because they also show the unreliable ones.
 
 | Edition | They have | Reliable | Marked unreliable | They lack |
 |---|---|---|---|---|
 | **All** | 98.1% | 96.6% | 1.5% | 1.9% |
-| Sᵉ | 98.7% | 97.5% | 1.1% | 1.3% |
+| Sᵉ | 98.7% | 97.6% | 1.1% | 1.3% |
 | Kᵉ | 99.0% | 97.9% | 1.1% | 1.0% |
-| Cᵉ | 98.8% | 97.5% | 1.4% | 1.2% |
-| Mᵉ | 97.5% | 96.3% | 1.2% | 2.5% |
+| Cᵉ | 98.8% | 97.5% | 1.3% | 1.2% |
+| Mᵉ | 97.7% | 96.4% | 1.3% | 2.3% |
 | Eᵉ | 95.9% | 93.6% | 2.3% | 4.1% |
+
+The count does not see the readings that the last step marks unreliable, so «Reliable» is about 0.1 points too high here.
 
 What these figures do not say:
 
@@ -364,11 +378,11 @@ missing or for not owed. On 28 December places drawn at random were read against
 
 | | The count | Estimate | 95% interval |
 |---|---|---|---|
-| New style | 96.3% | 97.7% | 96.5–98.6% |
+| New style | 96.2% | 97.7% | 96.4–98.6% |
 | Full notes | 98.1% | 98.8% | 97.7–99.3% |
 
 The estimate counts half of the places in doubt; the interval goes from none of them to all. The places were judged once, by an AI model, not by a
-philologist. Half of those not owed were read before the count was corrected. By edition and by book the error was not measured.
+philologist. They were drawn from the files of the evening of 28 December, and no new ones were read for those of that night. Half of those not owed were read before the count was corrected. By edition and by book the error was not measured.
 
 The program is `measure_completeness`, and its results are in `research/precision/completeness.json`.
 
