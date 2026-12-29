@@ -331,12 +331,16 @@ def _do_regenerate(args) -> int:
 def _new_style(out_path: Path) -> int:
     """The last step of every complete regeneration: the new-style XML, cut from the one just
     written (Jorge, 2026-12-14: «siempre debe generar xml de nuevo estilo»). A run without review
-    or final marking lacks the record and the cards it reads, so it makes none."""
-    from foureditions.apparatus import xml_notes_new_style
+    or final marking lacks the record and the cards it reads, so it makes none.
+
+    Then the readings known to be false are looked for in both XML: it warns if one is given as
+    reliable again, and the files stay (Jorge, 2026-12-29)."""
+    from foureditions.apparatus import xml_notes_blacklist, xml_notes_new_style
     done = xml_notes_new_style.run(write=True, source=str(out_path / 'tipitaka-collated'),
                                    target=str(out_path / xml_notes_new_style.TARGET))
     print(f"new style: {done['counts'].get('files', 0)} files in {done['target']}",
           file=sys.stderr, flush=True)
+    print(xml_notes_blacklist.told(xml_notes_blacklist.run(str(out_path))), file=sys.stderr, flush=True)
     return 0
 
 

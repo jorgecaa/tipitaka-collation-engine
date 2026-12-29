@@ -141,8 +141,8 @@ def test_the_coverage_leaves_out_the_titles():
 
 def test_a_complete_regeneration_ends_with_the_new_style(tmp_path, monkeypatch):
     """Jorge, 2026-12-14: «siempre debe generar xml de nuevo estilo». Not after a failure, nor
-    without the review or the marking it reads."""
-    from foureditions.apparatus import collated
+    without the review or the marking it reads. Then the false readings of the list are looked for in both."""
+    from foureditions.apparatus import collated, xml_notes_blacklist as blacklist
     from tipitaka_collation_engine import cli, dpd, resources, workspace
     for name in ('FOUREDITIONS_HOME', 'FOUREDITIONS_SALIDAS', 'FOUREDITIONS_ALINEADOR',
                  'FOUREDITIONS_COLMENA', 'PYTHONDONTWRITEBYTECODE'):
@@ -156,12 +156,15 @@ def test_a_complete_regeneration_ends_with_the_new_style(tmp_path, monkeypatch):
     monkeypatch.setattr(collated, 'main', lambda argv: status[0])
     monkeypatch.setattr(J, 'run', lambda write, source, target: made.append((write, source, target))
                         or {'target': target, 'counts': {'files': 61}})
+    looked = []
+    monkeypatch.setattr(blacklist, 'run', lambda folder: looked.append((folder, len(made))) or {'rows': 0, 'looked for': 0, 'found': []})
     run = lambda *more: cli.main(['regenerate', '--output', str(tmp_path), *more])
     assert run('--all') == 0
     assert made == [(True, str(tmp_path / 'tipitaka-collated'), str(tmp_path / 'tipitaka-new_style'))]
     assert run('--all', '--no-mark') == 0 and run('--all', '--no-review') == 0 and run('s0301m') == 0
     status[0] = 3
     assert run('--all') == 3 and len(made) == 1
+    assert looked == [(str(tmp_path), 1)]
 
 
 @needs_dpd

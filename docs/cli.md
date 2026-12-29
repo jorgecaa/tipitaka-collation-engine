@@ -162,6 +162,11 @@ With `--all`, the last step writes the new-style XML to `tipitaka-new_style/` in
 folder, from the XML just made (since 14 December 2026). It is skipped with `--no-review` or
 `--no-mark`, which leave out data it reads.
 
+After it, the false readings of `editorial/cotejo/falsas-una-por-una.json` are looked for in the files just made. If one
+is given as reliable again, at its place, near it or in a note cut otherwise, a line that begins with `WARNING` says which;
+the files stay as they are, and the reading has to be looked at. To do only that, in a few seconds:
+`python -m foureditions.apparatus.xml_notes_blacklist [folder]` (exit status 1 if there is something to look at).
+
 | Option | Meaning |
 |---|---|
 | volume names | VRI file names without extension, such as `s0103m` |

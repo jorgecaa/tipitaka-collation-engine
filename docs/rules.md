@@ -484,7 +484,8 @@ notes, beside 9,970 of Eᵉ.
 
   After it, a reading that is its lemma, spelling aside, with a heading before or after is set aside
   (`HEADING_BESIDE_OUT`: `cakkavaggo cattārīmāni`), and so are the few that no rule tells from a good one, checked one by
-  one against the edition's text (`editorial/cotejo/falsas-una-por-una.json`).
+  one against the edition's text (`editorial/cotejo/falsas-una-por-una.json`). Since 29 December every complete regeneration ends
+  by looking for them in the XML, and warns if one is reliable again (`apparatus/xml_notes_blacklist.py`).
 
 **Since 26 December 2026**:
 
