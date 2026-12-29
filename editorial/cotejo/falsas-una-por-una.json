@@ -350,6 +350,111 @@
    "posicion": 1345,
    "lema": "indriyaṃ",
    "lectura": "paññindriyaṃ"
+  },
+  {
+   "unidad": "SN 6.1",
+   "testigo": "Ke",
+   "posicion": 273,
+   "lema": "appekacce",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 6.1",
+   "testigo": "Ke",
+   "posicion": 274,
+   "lema": "paralokavajjabhayadassāvine",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 6.1",
+   "testigo": "Ke",
+   "posicion": 275,
+   "lema": "viharante",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 6.1",
+   "testigo": "Ke",
+   "posicion": 346,
+   "lema": "appekacce",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 6.1",
+   "testigo": "Ke",
+   "posicion": 347,
+   "lema": "paralokavajjabhayadassāvine",
+   "lectura": ""
+  },
+  {
+   "unidad": "SN 6.1",
+   "testigo": "Ke",
+   "posicion": 348,
+   "lema": "viharante",
+   "lectura": ""
+  },
+  {
+   "unidad": "Vin I.13",
+   "testigo": "Ke",
+   "posicion": 3007,
+   "lema": "sacchikataṃ mayā",
+   "lectura": "samāpajjiṃ"
+  },
+  {
+   "unidad": "Vin I.13",
+   "testigo": "Se",
+   "posicion": 3007,
+   "lema": "sacchikataṃ mayā",
+   "lectura": "samāpajjiṃ"
+  },
+  {
+   "unidad": "Vin I.13",
+   "testigo": "Ke",
+   "posicion": 4270,
+   "lema": "sattahākārehi",
+   "lectura": ""
+  },
+  {
+   "unidad": "Vin I.13",
+   "testigo": "Se",
+   "posicion": 4270,
+   "lema": "sattahākārehi",
+   "lectura": ""
+  },
+  {
+   "unidad": "Dhp 383-423",
+   "testigo": "Ke",
+   "posicion": 604,
+   "lema": "dasa",
+   "lectura": ""
+  },
+  {
+   "unidad": "Dhp 383-423",
+   "testigo": "Se",
+   "posicion": 604,
+   "lema": "dasa",
+   "lectura": ""
+  },
+  {
+   "unidad": "AN 6.118",
+   "testigo": "Se",
+   "posicion": 12,
+   "lema": "ajjhattaṃ kāye bahiddhā kāye ajjhattabahiddhā kāye",
+   "lectura": "vedanāsu vedanānupassī viharituṃ"
+  },
+  {
+   "unidad": "AN 6.118",
+   "testigo": "Se",
+   "posicion": 24,
+   "lema": "citte",
+   "lectura": "citte cha bhikkhave dhamme"
+  },
+  {
+   "unidad": "AN 7.21",
+   "testigo": "Se",
+   "posicion": 3,
+   "lema": "evaṃ me sutaṃ",
+   "lectura": "vajjīvaggo tatiyo"
   }
  ]
 }

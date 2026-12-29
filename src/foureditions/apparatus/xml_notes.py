@@ -323,8 +323,8 @@ def _unit(uid: str) -> dict:
 
 @functools.lru_cache(maxsize=1)
 def _unit_table() -> dict:
-    with open(project_path('foureditions.json'), encoding='utf-8') as fh:
-        return {u['id']: u for u in json.load(fh)}
+    from foureditions.config import unit_table
+    return {u['id']: u for u in unit_table.load(project_path('foureditions.json'))}
 
 
 def bjt_page(nikaya: str, ref: str, file: str = None) -> dict:

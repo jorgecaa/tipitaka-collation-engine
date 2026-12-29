@@ -89,6 +89,21 @@ builder is not part of this repository.
 | `bjt:pagina-añadida` | a page of the BJT was given to a row that had none |
 | `enlace:corregido` | link corrected |
 
+Since 29 December 2026 the locators of Kᵉ and Sᵉ that stop short of their unit are
+lengthened when the table is read (`config/unit_table.py`), by a layer apart:
+`editorial/cotejo/tramos-bordes.json`. The table is not changed, and a row of the
+layer holds only while the table has the locator it was made for (`antes`). In SN 1.5
+the table gives lines 93-98 of the Cambodian file, the first stanza; the layer adds the
+second, lines 99-102. The layer has 326 units of Kᵉ, 125 of them without a locator
+before (`ke:ausente` is then taken off the row in memory), and 90 of Sᵉ. It is made by
+
+    python3 -m foureditions.alignment.edge_spans --escribe
+
+The lines between two consecutive locators are aligned against the Burmese text of both
+units, and go to the unit whose words they are, if at least half of them are. The rest
+stays out. Rows in quarantine and the works with a path of their own are not looked at.
+When the table or the texts of Kᵉ, Sᵉ or Bᵉ change, make the layer again.
+
 A row marked absent must not carry a locator of that edition: the card would
 print `absent` over a reading. `ke:ausente` never has one; `se:ausente` may name
 a Siamese page without lines. `python -m foureditions.cli.ref` explains the

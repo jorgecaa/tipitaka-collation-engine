@@ -150,7 +150,10 @@ def _all_unit_starts() -> dict:
     path = os.path.normpath(path)
     if not os.path.exists(path):
         return {}
-    for u in json.load(open(path, encoding='utf-8')):
+    # with the locators lengthened: a start in the middle of a unit, right under the running head of a page, made a
+    # title of it («dukanipāte dutiyo santhavavaggo», Ja 169; 2026-12-29)
+    from foureditions.config import unit_table
+    for u in unit_table.load(path):
         k = u.get('ke') or {}
         if k.get('file') and k.get('lines'):
             first = str(k['lines']).split(';')[0].split('-')[0]

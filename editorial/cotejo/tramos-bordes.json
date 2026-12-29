@@ -1,0 +1,3439 @@
+{
+ "AN 10.199": {
+  "se": {
+   "ahora": "24-Anguttara-5.txt:7641-7679",
+   "antes": "24-Anguttara-5.txt:7641-7657",
+   "palabras": 98,
+   "propias": 89
+  }
+ },
+ "AN 10.34": {
+  "ke": {
+   "ahora": "50-an11.txt:2852-2908",
+   "antes": "50-an11.txt:2852-2885",
+   "palabras": 90,
+   "propias": 53
+  }
+ },
+ "AN 10.55": {
+  "ke": {
+   "ahora": "50-an11.txt:4053-4188",
+   "antes": "",
+   "palabras": 581,
+   "propias": 540,
+   "ref": "(Kh) 50 221"
+  }
+ },
+ "AN 3.10": {
+  "se": {
+   "ahora": "20-Anguttara-1.txt:3618-3639",
+   "antes": "20-Anguttara-1.txt:3619-3639",
+   "palabras": 6,
+   "propias": 6
+  }
+ },
+ "AN 3.125": {
+  "se": {
+   "ahora": "20-Anguttara-1.txt:9185-9219",
+   "antes": "20-Anguttara-1.txt:9192-9219",
+   "palabras": 51,
+   "propias": 46
+  }
+ },
+ "AN 3.144": {
+  "se": {
+   "ahora": "20-Anguttara-1.txt:9718-9726",
+   "antes": "20-Anguttara-1.txt:9718-9724",
+   "palabras": 7,
+   "propias": 7
+  }
+ },
+ "AN 3.34": {
+  "ke": {
+   "ahora": "41-an2.txt:1661-1750",
+   "antes": "41-an2.txt:1661-1702",
+   "palabras": 177,
+   "propias": 153
+  }
+ },
+ "AN 3.4": {
+  "se": {
+   "ahora": "20-Anguttara-1.txt:3541-3549",
+   "antes": "20-Anguttara-1.txt:3542-3549",
+   "palabras": 6,
+   "propias": 6
+  }
+ },
+ "AN 3.66": {
+  "se": {
+   "ahora": "20-Anguttara-1.txt:6340-6512",
+   "antes": "20-Anguttara-1.txt:6350-6512",
+   "palabras": 32,
+   "propias": 28
+  }
+ },
+ "AN 4.105": {
+  "ke": {
+   "ahora": "42-an3.txt:5009-5071",
+   "antes": "",
+   "palabras": 272,
+   "propias": 228,
+   "ref": "(Kh) 42 266"
+  },
+  "se": {
+   "ahora": "21-Anguttara-2.txt:3513-3558",
+   "antes": "21-Anguttara-2.txt:3513-3551",
+   "palabras": 27,
+   "propias": 27
+  }
+ },
+ "AN 4.217": {
+  "se": {
+   "ahora": "21-Anguttara-2.txt:7686-7690",
+   "antes": "21-Anguttara-2.txt:7686-7689",
+   "palabras": 5,
+   "propias": 5
+  }
+ },
+ "AN 4.253": {
+  "ke": {
+   "ahora": "43-an4.txt:5050-5059",
+   "antes": "",
+   "palabras": 32,
+   "propias": 25,
+   "ref": "(Kh) 43 264"
+  }
+ },
+ "AN 5.116": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:3960-3974",
+   "antes": "22-Anguttara-3.txt:3960-3968",
+   "palabras": 19,
+   "propias": 19
+  }
+ },
+ "AN 5.117": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:3976-3985",
+   "antes": "22-Anguttara-3.txt:3980-3985",
+   "palabras": 27,
+   "propias": 26
+  }
+ },
+ "AN 5.146": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:4825-4841",
+   "antes": "22-Anguttara-3.txt:4825-4840",
+   "palabras": 5,
+   "propias": 5
+  }
+ },
+ "AN 5.211": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:7083-7089",
+   "antes": "22-Anguttara-3.txt:7083-7088",
+   "palabras": 6,
+   "propias": 6
+  }
+ },
+ "AN 5.59": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:2248-2252",
+   "antes": "22-Anguttara-3.txt:2248-2251",
+   "palabras": 4,
+   "propias": 4
+  }
+ },
+ "AN 5.72": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:2434-2463",
+   "antes": "22-Anguttara-3.txt:2437-2463",
+   "palabras": 18,
+   "propias": 18
+  }
+ },
+ "AN 6.117": {
+  "ke": {
+   "ahora": "46-an7.txt:6429-6440",
+   "antes": "46-an7.txt:6429-6434",
+   "palabras": 28,
+   "propias": 28
+  },
+  "se": {
+   "ahora": "22-Anguttara-3.txt:12627-12636",
+   "antes": "22-Anguttara-3.txt:12627-12631",
+   "palabras": 28,
+   "propias": 28
+  }
+ },
+ "AN 6.118": {
+  "ke": {
+   "ahora": "46-an7.txt:6445-6471",
+   "antes": "46-an7.txt:6455-6471",
+   "palabras": 41,
+   "propias": 23
+  },
+  "se": {
+   "ahora": "22-Anguttara-3.txt:12638-12661",
+   "antes": "22-Anguttara-3.txt:12648-12661",
+   "palabras": 41,
+   "propias": 23
+  }
+ },
+ "AN 6.15": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:8298-8331",
+   "antes": "22-Anguttara-3.txt:8298-8329",
+   "palabras": 11,
+   "propias": 11
+  }
+ },
+ "AN 6.84": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:12221-12245",
+   "antes": "22-Anguttara-3.txt:12222-12245",
+   "palabras": 6,
+   "propias": 6
+  }
+ },
+ "AN 6.89": {
+  "se": {
+   "ahora": "22-Anguttara-3.txt:12329-12336",
+   "antes": "22-Anguttara-3.txt:12331-12336",
+   "palabras": 12,
+   "propias": 12
+  }
+ },
+ "AN 7.21": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:381-422",
+   "antes": "23-Anguttara-4.txt:381-421",
+   "palabras": 3,
+   "propias": 3
+  }
+ },
+ "AN 8.16": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:5043-5056",
+   "antes": "23-Anguttara-4.txt:5044-5056",
+   "palabras": 6,
+   "propias": 6
+  }
+ },
+ "AN 8.4": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:3993-4010",
+   "antes": "23-Anguttara-4.txt:3995-4010",
+   "palabras": 17,
+   "propias": 17
+  }
+ },
+ "AN 8.62": {
+  "ke": {
+   "ahora": "48-an9.txt:5103-5210",
+   "antes": "48-an9.txt:5103-5118",
+   "palabras": 436,
+   "propias": 402
+  },
+  "se": {
+   "ahora": "23-Anguttara-4.txt:7669-7756",
+   "antes": "23-Anguttara-4.txt:7669-7677",
+   "palabras": 432,
+   "propias": 405
+  }
+ },
+ "AN 9.47": {
+  "se": {
+   "ahora": "23-Anguttara-4.txt:11876-11884",
+   "antes": "23-Anguttara-4.txt:11876-11883",
+   "palabras": 4,
+   "propias": 4
+  }
+ },
+ "DN 7": {
+  "ke": {
+   "ahora": "15-dn2.txt:1430-1489",
+   "antes": "15-dn2.txt:1430-1458",
+   "palabras": 171,
+   "propias": 146
+  }
+ },
+ "DN 8": {
+  "ke": {
+   "ahora": "15-dn2.txt:1495-2090",
+   "antes": "15-dn2.txt:1495-2060",
+   "palabras": 113,
+   "propias": 94
+  }
+ },
+ "Dhp 383-423": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:1829-1998",
+   "antes": "52-khp-dhp-ud1.txt:1829-1971",
+   "palabras": 109,
+   "propias": 87
+  },
+  "se": {
+   "ahora": "25-Khp-Dhp-Ud-Iti-Sn.txt:1588-1724",
+   "antes": "25-Khp-Dhp-Ud-Iti-Sn.txt:1588-1700",
+   "palabras": 109,
+   "propias": 87
+  }
+ },
+ "Dhs I.9": {
+  "ke": {
+   "ahora": "79-dhs2.txt:2551-5137",
+   "antes": "79-dhs2.txt:2551-5134",
+   "palabras": 11,
+   "propias": 9
+  }
+ },
+ "Iti 110": {
+  "se": {
+   "ahora": "25-Khp-Dhp-Ud-Iti-Sn.txt:8121-8179",
+   "antes": "25-Khp-Dhp-Ud-Iti-Sn.txt:8121-8178",
+   "palabras": 7,
+   "propias": 7
+  }
+ },
+ "Iti 111": {
+  "ke": {
+   "ahora": "53-iti1.txt:3025-3087",
+   "antes": "",
+   "palabras": 245,
+   "propias": 207,
+   "ref": "(Kh) 53 150"
+  }
+ },
+ "Iti 12": {
+  "ke": {
+   "ahora": "53-iti1.txt:183-199",
+   "antes": "",
+   "palabras": 58,
+   "propias": 56,
+   "ref": "(Kh) 53 10"
+  }
+ },
+ "Iti 41": {
+  "ke": {
+   "ahora": "53-iti1.txt:909-932",
+   "antes": "",
+   "palabras": 94,
+   "propias": 84,
+   "ref": "(Kh) 53 46"
+  }
+ },
+ "Iti 56": {
+  "ke": {
+   "ahora": "53-iti1.txt:1280-1296",
+   "antes": "",
+   "palabras": 53,
+   "propias": 51,
+   "ref": "(Kh) 53 64"
+  }
+ },
+ "Iti 62": {
+  "ke": {
+   "ahora": "53-iti1.txt:1393-1411",
+   "antes": "",
+   "palabras": 65,
+   "propias": 59,
+   "ref": "(Kh) 53 70"
+  }
+ },
+ "Iti 64": {
+  "ke": {
+   "ahora": "53-iti1.txt:1431-1447",
+   "antes": "",
+   "palabras": 52,
+   "propias": 48,
+   "ref": "(Kh) 53 72"
+  }
+ },
+ "Iti 67": {
+  "ke": {
+   "ahora": "53-iti1.txt:1474-1488",
+   "antes": "",
+   "palabras": 40,
+   "propias": 37,
+   "ref": "(Kh) 53 74"
+  }
+ },
+ "Iti 81": {
+  "se": {
+   "ahora": "25-Khp-Dhp-Ud-Iti-Sn.txt:7323-7352",
+   "antes": "25-Khp-Dhp-Ud-Iti-Sn.txt:7323-7351",
+   "palabras": 5,
+   "propias": 5
+  }
+ },
+ "Iti 91": {
+  "ke": {
+   "ahora": "53-iti1.txt:2358-2393",
+   "antes": "",
+   "palabras": 120,
+   "propias": 104,
+   "ref": "(Kh) 53 118"
+  }
+ },
+ "Iti 92": {
+  "se": {
+   "ahora": "25-Khp-Dhp-Ud-Iti-Sn.txt:7671-7698",
+   "antes": "25-Khp-Dhp-Ud-Iti-Sn.txt:7671-7697",
+   "palabras": 6,
+   "propias": 6
+  }
+ },
+ "Ja 169": {
+  "ke": {
+   "ahora": "58-ja1.txt:1344-1353",
+   "antes": "58-ja1.txt:1350-1353",
+   "palabras": 11,
+   "propias": 10
+  }
+ },
+ "Ja 172": {
+  "ke": {
+   "ahora": "58-ja1.txt:1380-1391",
+   "antes": "58-ja1.txt:1388-1391",
+   "palabras": 12,
+   "propias": 11
+  }
+ },
+ "Ja 189": {
+  "ke": {
+   "ahora": "58-ja1.txt:1562-1573",
+   "antes": "58-ja1.txt:1570-1573",
+   "palabras": 12,
+   "propias": 12
+  }
+ },
+ "Ja 195": {
+  "ke": {
+   "ahora": "58-ja1.txt:1630-1639",
+   "antes": "58-ja1.txt:1636-1639",
+   "palabras": 11,
+   "propias": 9
+  }
+ },
+ "Ja 212": {
+  "ke": {
+   "ahora": "58-ja1.txt:1820-1830",
+   "antes": "58-ja1.txt:1826-1830",
+   "palabras": 13,
+   "propias": 12
+  }
+ },
+ "Ja 215": {
+  "ke": {
+   "ahora": "58-ja1.txt:1851-1863",
+   "antes": "58-ja1.txt:1859-1863",
+   "palabras": 10,
+   "propias": 6
+  }
+ },
+ "Ja 218": {
+  "ke": {
+   "ahora": "58-ja1.txt:1884-1897",
+   "antes": "58-ja1.txt:1892-1897",
+   "palabras": 15,
+   "propias": 12
+  }
+ },
+ "Ja 254": {
+  "ke": {
+   "ahora": "58-ja1.txt:2334-2345",
+   "antes": "58-ja1.txt:2340-2345",
+   "palabras": 11,
+   "propias": 10
+  }
+ },
+ "Ja 264": {
+  "ke": {
+   "ahora": "58-ja1.txt:2485-2498",
+   "antes": "58-ja1.txt:2493-2498",
+   "palabras": 10,
+   "propias": 7
+  }
+ },
+ "Ja 280": {
+  "ke": {
+   "ahora": "58-ja1.txt:2710-2731",
+   "antes": "58-ja1.txt:2716-2731",
+   "palabras": 12,
+   "propias": 11
+  }
+ },
+ "Ja 292": {
+  "ke": {
+   "ahora": "58-ja1.txt:2893-2906",
+   "antes": "58-ja1.txt:2901-2906",
+   "palabras": 8,
+   "propias": 8
+  }
+ },
+ "Ja 338": {
+  "ke": {
+   "ahora": "58-ja1.txt:3688-3703",
+   "antes": "58-ja1.txt:3696-3703",
+   "palabras": 12,
+   "propias": 11
+  }
+ },
+ "Ja 344": {
+  "ke": {
+   "ahora": "58-ja1.txt:3801-3813",
+   "antes": "58-ja1.txt:3801-3804",
+   "palabras": 25,
+   "propias": 22
+  }
+ },
+ "Ja 347": {
+  "ke": {
+   "ahora": "58-ja1.txt:3843-3870",
+   "antes": "58-ja1.txt:3853-3870",
+   "palabras": 14,
+   "propias": 12
+  }
+ },
+ "Ja 383": {
+  "ke": {
+   "ahora": "59-ja2.txt:817-844",
+   "antes": "59-ja2.txt:825-844",
+   "palabras": 8,
+   "propias": 7
+  }
+ },
+ "Ja 390": {
+  "ke": {
+   "ahora": "59-ja2.txt:1030-1047",
+   "antes": "59-ja2.txt:1036-1044",
+   "palabras": 24,
+   "propias": 23
+  }
+ },
+ "Ja 397": {
+  "ke": {
+   "ahora": "59-ja2.txt:1245-1276",
+   "antes": "59-ja2.txt:1247-1276",
+   "palabras": 12,
+   "propias": 12
+  }
+ },
+ "Ja 402": {
+  "ke": {
+   "ahora": "59-ja2.txt:1395-1435",
+   "antes": "59-ja2.txt:1395-1430",
+   "palabras": 18,
+   "propias": 16
+  }
+ },
+ "Ja 404": {
+  "ke": {
+   "ahora": "59-ja2.txt:1467-1485",
+   "antes": "59-ja2.txt:1467-1474",
+   "palabras": 37,
+   "propias": 31
+  }
+ },
+ "Ja 405": {
+  "ke": {
+   "ahora": "59-ja2.txt:1487-1547",
+   "antes": "59-ja2.txt:1491-1547",
+   "palabras": 12,
+   "propias": 11
+  }
+ },
+ "Ja 412": {
+  "ke": {
+   "ahora": "59-ja2.txt:1733-1759",
+   "antes": "59-ja2.txt:1741-1759",
+   "palabras": 9,
+   "propias": 8
+  }
+ },
+ "Ja 423": {
+  "ke": {
+   "ahora": "59-ja2.txt:2148-2178",
+   "antes": "59-ja2.txt:2156-2178",
+   "palabras": 11,
+   "propias": 10
+  }
+ },
+ "Ja 424": {
+  "ke": {
+   "ahora": "59-ja2.txt:2179-2216",
+   "antes": "59-ja2.txt:2187-2216",
+   "palabras": 14,
+   "propias": 14
+  }
+ },
+ "Ja 425": {
+  "ke": {
+   "ahora": "59-ja2.txt:2217-2256",
+   "antes": "59-ja2.txt:2223-2256",
+   "palabras": 13,
+   "propias": 13
+  }
+ },
+ "Ja 432": {
+  "ke": {
+   "ahora": "59-ja2.txt:2475-2507",
+   "antes": "59-ja2.txt:2475-2494",
+   "palabras": 38,
+   "propias": 37
+  }
+ },
+ "Ja 472": {
+  "ke": {
+   "ahora": "59-ja2.txt:4550-4600",
+   "antes": "59-ja2.txt:4556-4600",
+   "palabras": 10,
+   "propias": 8
+  }
+ },
+ "Ja 486": {
+  "ke": {
+   "ahora": "60-ja3.txt:151-245",
+   "antes": "60-ja3.txt:161-245",
+   "palabras": 15,
+   "propias": 13
+  }
+ },
+ "Ja 500": {
+  "ke": {
+   "ahora": "60-ja3.txt:1500-1651",
+   "antes": "60-ja3.txt:1508-1651",
+   "palabras": 13,
+   "propias": 13
+  }
+ },
+ "Ja 536": {
+  "ke": {
+   "ahora": "61-ja4.txt:2761-3421",
+   "antes": "61-ja4.txt:2825-3421",
+   "palabras": 312,
+   "propias": 208
+  }
+ },
+ "Ja 547": {
+  "ke": {
+   "ahora": "63-ja6.txt:1891-4227",
+   "antes": "63-ja6.txt:1897-4227",
+   "palabras": 11,
+   "propias": 11
+  }
+ },
+ "Khp 2": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:18-35",
+   "antes": "",
+   "palabras": 36,
+   "propias": 23,
+   "ref": "(Kh) 52 1"
+  }
+ },
+ "Khp 8": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:285-336",
+   "antes": "",
+   "palabras": 171,
+   "propias": 157,
+   "ref": "(Kh) 52 15"
+  }
+ },
+ "Kv I.43": {
+  "ke": {
+   "ahora": "85-kv2.txt:4803-4842",
+   "antes": "85-kv2.txt:4817-4842",
+   "palabras": 48,
+   "propias": 41
+  }
+ },
+ "Kv I.51": {
+  "ke": {
+   "ahora": "85-kv2.txt:5271-5357",
+   "antes": "85-kv2.txt:5271-5353",
+   "palabras": 14,
+   "propias": 13
+  }
+ },
+ "Kv I.79": {
+  "ke": {
+   "ahora": "86-kv3.txt:262-330",
+   "antes": "86-kv3.txt:262-325",
+   "palabras": 24,
+   "propias": 24
+  }
+ },
+ "MN 11": {
+  "ke": {
+   "ahora": "20-mn1.txt:4414-4691",
+   "antes": "20-mn1.txt:4414-4643",
+   "palabras": 157,
+   "propias": 136
+  }
+ },
+ "MN 111": {
+  "ke": {
+   "ahora": "26-mn7.txt:3961-4175",
+   "antes": "26-mn7.txt:3961-4161",
+   "palabras": 53,
+   "propias": 48
+  }
+ },
+ "MN 120": {
+  "se": {
+   "ahora": "14-Majjhima-3.txt:5486-5707",
+   "antes": "14-Majjhima-3.txt:5486-5702",
+   "palabras": 10,
+   "propias": 5
+  }
+ },
+ "MN 139": {
+  "ke": {
+   "ahora": "28-mn9.txt:2516-2938",
+   "antes": "28-mn9.txt:2516-2924",
+   "palabras": 39,
+   "propias": 36
+  }
+ },
+ "MN 14": {
+  "ke": {
+   "ahora": "20-mn1.txt:6136-6484",
+   "antes": "20-mn1.txt:6136-6381",
+   "palabras": 462,
+   "propias": 370
+  }
+ },
+ "MN 146": {
+  "ke": {
+   "ahora": "28-mn9.txt:4695-5265",
+   "antes": "28-mn9.txt:4695-5249",
+   "palabras": 68,
+   "propias": 57
+  }
+ },
+ "MN 18": {
+  "ke": {
+   "ahora": "20-mn1.txt:7504-7871",
+   "antes": "20-mn1.txt:7504-7852",
+   "palabras": 68,
+   "propias": 50
+  }
+ },
+ "MN 19": {
+  "ke": {
+   "ahora": "20-mn1.txt:7878-8158",
+   "antes": "20-mn1.txt:7878-8141",
+   "palabras": 56,
+   "propias": 53
+  }
+ },
+ "MN 20": {
+  "se": {
+   "ahora": "12-Majjhima-1.txt:5847-6013",
+   "antes": "12-Majjhima-1.txt:5847-6009",
+   "palabras": 10,
+   "propias": 5
+  }
+ },
+ "MN 21": {
+  "ke": {
+   "ahora": "21-mn2.txt:6-471",
+   "antes": "21-mn2.txt:6-456",
+   "palabras": 48,
+   "propias": 42
+  }
+ },
+ "MN 37": {
+  "ke": {
+   "ahora": "22-mn3.txt:2657-2916",
+   "antes": "22-mn3.txt:2657-2862",
+   "palabras": 197,
+   "propias": 170
+  }
+ },
+ "MN 4": {
+  "ke": {
+   "ahora": "20-mn1.txt:921-1386",
+   "antes": "20-mn1.txt:921-1368",
+   "palabras": 59,
+   "propias": 54
+  }
+ },
+ "MN 42": {
+  "ke": {
+   "ahora": "22-mn3.txt:4883-4989;5041-5124",
+   "antes": "22-mn3.txt:4883-4989;5041-5108",
+   "palabras": 58,
+   "propias": 53
+  }
+ },
+ "MN 53": {
+  "ke": {
+   "ahora": "23-mn4.txt:750-1051",
+   "antes": "23-mn4.txt:750-1034",
+   "palabras": 51,
+   "propias": 43
+  }
+ },
+ "MN 55": {
+  "ke": {
+   "ahora": "23-mn4.txt:1577-1746",
+   "antes": "23-mn4.txt:1577-1730",
+   "palabras": 68,
+   "propias": 34
+  }
+ },
+ "MN 67": {
+  "ke": {
+   "ahora": "23-mn4.txt:6385-6702",
+   "antes": "23-mn4.txt:6385-6670",
+   "palabras": 115,
+   "propias": 104
+  }
+ },
+ "MN 74": {
+  "ke": {
+   "ahora": "24-mn5.txt:894-1115",
+   "antes": "24-mn5.txt:894-1095",
+   "palabras": 68,
+   "propias": 54
+  }
+ },
+ "MN 8": {
+  "ke": {
+   "ahora": "20-mn1.txt:2394-2821",
+   "antes": "20-mn1.txt:2394-2799",
+   "palabras": 69,
+   "propias": 57
+  }
+ },
+ "MN 80": {
+  "ke": {
+   "ahora": "24-mn5.txt:4469-4707",
+   "antes": "24-mn5.txt:4469-4692",
+   "palabras": 37,
+   "propias": 22
+  }
+ },
+ "MN 91": {
+  "ke": {
+   "ahora": "25-mn6.txt:6-713",
+   "antes": "25-mn6.txt:6-698",
+   "palabras": 36,
+   "propias": 30
+  }
+ },
+ "MN 94": {
+  "ke": {
+   "ahora": "25-mn6.txt:1641-2237",
+   "antes": "25-mn6.txt:1641-2213",
+   "palabras": 91,
+   "propias": 74
+  }
+ },
+ "Ps 1.10": {
+  "se": {
+   "ahora": "31-Patisambhidamagga.txt:10660-10852",
+   "antes": "31-Patisambhidamagga.txt:10660-10839",
+   "palabras": 25,
+   "propias": 15
+  }
+ },
+ "Ps 2.3": {
+  "ke": {
+   "ahora": "71-ps3.txt:1217-1821",
+   "antes": "71-ps3.txt:1217-1794",
+   "palabras": 98,
+   "propias": 83
+  }
+ },
+ "Pv 10": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:225-269",
+   "antes": "",
+   "palabras": 149,
+   "propias": 127,
+   "ref": "(Kh) 56 12"
+  }
+ },
+ "Pv 11": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:270-336",
+   "antes": "",
+   "palabras": 182,
+   "propias": 158,
+   "ref": "(Kh) 56 14"
+  }
+ },
+ "Pv 28": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:1509-1553",
+   "antes": "",
+   "palabras": 122,
+   "propias": 93,
+   "ref": "(Kh) 56 74"
+  }
+ },
+ "Pv 29": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:1554-1577",
+   "antes": "",
+   "palabras": 80,
+   "propias": 70,
+   "ref": "(Kh) 56 76"
+  }
+ },
+ "Pv 3": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:30-48",
+   "antes": "",
+   "palabras": 52,
+   "propias": 47,
+   "ref": "(Kh) 56 2"
+  }
+ },
+ "Pv 31": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:1644-1694",
+   "antes": "",
+   "palabras": 205,
+   "propias": 111,
+   "ref": "(Kh) 56 80"
+  }
+ },
+ "Pv 34": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:1762-1789",
+   "antes": "",
+   "palabras": 93,
+   "propias": 81,
+   "ref": "(Kh) 56 86"
+  }
+ },
+ "Pv 51": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:2781-2811",
+   "antes": "",
+   "palabras": 118,
+   "propias": 93,
+   "ref": "(Kh) 56 133"
+  }
+ },
+ "Pv 6": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:105-135",
+   "antes": "",
+   "palabras": 103,
+   "propias": 98,
+   "ref": "(Kh) 56 6"
+  }
+ },
+ "SN 1.16": {
+  "ke": {
+   "ahora": "29-sn1.txt:291-306",
+   "antes": "29-sn1.txt:302-306",
+   "palabras": 10,
+   "propias": 9
+  }
+ },
+ "SN 1.19": {
+  "ke": {
+   "ahora": "29-sn1.txt:333-358",
+   "antes": "29-sn1.txt:343-350",
+   "palabras": 39,
+   "propias": 39
+  }
+ },
+ "SN 1.22": {
+  "ke": {
+   "ahora": "29-sn1.txt:586-598",
+   "antes": "29-sn1.txt:594-598",
+   "palabras": 10,
+   "propias": 10
+  }
+ },
+ "SN 1.24": {
+  "ke": {
+   "ahora": "29-sn1.txt:620-634",
+   "antes": "29-sn1.txt:630-634",
+   "palabras": 17,
+   "propias": 16
+  }
+ },
+ "SN 1.25": {
+  "ke": {
+   "ahora": "29-sn1.txt:635-666",
+   "antes": "29-sn1.txt:644-666",
+   "palabras": 26,
+   "propias": 15
+  }
+ },
+ "SN 1.27": {
+  "ke": {
+   "ahora": "29-sn1.txt:686-702",
+   "antes": "29-sn1.txt:696-702",
+   "palabras": 12,
+   "propias": 12
+  }
+ },
+ "SN 1.29": {
+  "ke": {
+   "ahora": "29-sn1.txt:724-731",
+   "antes": "29-sn1.txt:724-727",
+   "palabras": 11,
+   "propias": 8
+  }
+ },
+ "SN 1.33": {
+  "ke": {
+   "ahora": "29-sn1.txt:927-1022",
+   "antes": "29-sn1.txt:927-1014",
+   "palabras": 33,
+   "propias": 26
+  }
+ },
+ "SN 1.34": {
+  "ke": {
+   "ahora": "29-sn1.txt:1031-1088",
+   "antes": "29-sn1.txt:1037-1088",
+   "palabras": 27,
+   "propias": 24
+  }
+ },
+ "SN 1.40": {
+  "ke": {
+   "ahora": "29-sn1.txt:1412-1440",
+   "antes": "29-sn1.txt:1412-1417",
+   "palabras": 64,
+   "propias": 58
+  }
+ },
+ "SN 1.48": {
+  "ke": {
+   "ahora": "29-sn1.txt:1579-1598",
+   "antes": "",
+   "palabras": 45,
+   "propias": 40,
+   "ref": "(Kh) 29 84"
+  }
+ },
+ "SN 1.5": {
+  "ke": {
+   "ahora": "29-sn1.txt:93-102",
+   "antes": "29-sn1.txt:93-98",
+   "palabras": 12,
+   "propias": 10
+  }
+ },
+ "SN 1.52": {
+  "ke": {
+   "ahora": "29-sn1.txt:1766-1778",
+   "antes": "29-sn1.txt:1774-1778",
+   "palabras": 12,
+   "propias": 10
+  }
+ },
+ "SN 1.55": {
+  "ke": {
+   "ahora": "29-sn1.txt:1805-1816",
+   "antes": "",
+   "palabras": 20,
+   "propias": 20,
+   "ref": "(Kh) 29 96"
+  }
+ },
+ "SN 1.58": {
+  "ke": {
+   "ahora": "29-sn1.txt:1840-1856",
+   "antes": "29-sn1.txt:1850-1856",
+   "palabras": 10,
+   "propias": 9
+  }
+ },
+ "SN 1.63": {
+  "ke": {
+   "ahora": "29-sn1.txt:1917-1924",
+   "antes": "29-sn1.txt:1917-1920",
+   "palabras": 9,
+   "propias": 8
+  }
+ },
+ "SN 1.67": {
+  "ke": {
+   "ahora": "29-sn1.txt:1961-1975",
+   "antes": "29-sn1.txt:1971-1975",
+   "palabras": 11,
+   "propias": 11
+  }
+ },
+ "SN 1.73": {
+  "ke": {
+   "ahora": "29-sn1.txt:2051-2064",
+   "antes": "",
+   "palabras": 28,
+   "propias": 26,
+   "ref": "(Kh) 29 109"
+  }
+ },
+ "SN 1.76": {
+  "ke": {
+   "ahora": "29-sn1.txt:2102-2132",
+   "antes": "29-sn1.txt:2102-2111",
+   "palabras": 44,
+   "propias": 40
+  }
+ },
+ "SN 10.2": {
+  "ke": {
+   "ahora": "30-sn2.txt:3909-3939",
+   "antes": "30-sn2.txt:3918-3939",
+   "palabras": 7,
+   "propias": 7
+  }
+ },
+ "SN 10.5": {
+  "ke": {
+   "ahora": "30-sn2.txt:4016-4082",
+   "antes": "30-sn2.txt:4016-4062",
+   "palabras": 43,
+   "propias": 42
+  }
+ },
+ "SN 11.10": {
+  "ke": {
+   "ahora": "30-sn2.txt:5025-5101",
+   "antes": "30-sn2.txt:5025-5083",
+   "palabras": 30,
+   "propias": 26
+  }
+ },
+ "SN 11.14": {
+  "ke": {
+   "ahora": "30-sn2.txt:5266-5326",
+   "antes": "30-sn2.txt:5266-5307",
+   "palabras": 43,
+   "propias": 41
+  }
+ },
+ "SN 11.19": {
+  "ke": {
+   "ahora": "30-sn2.txt:5451-5498",
+   "antes": "30-sn2.txt:5451-5494",
+   "palabras": 9,
+   "propias": 9
+  }
+ },
+ "SN 12.19": {
+  "ke": {
+   "ahora": "31-sn3.txt:889-941",
+   "antes": "31-sn3.txt:904-941",
+   "palabras": 59,
+   "propias": 55
+  }
+ },
+ "SN 12.26": {
+  "ke": {
+   "ahora": "31-sn3.txt:1573-1615",
+   "antes": "31-sn3.txt:1573-1595",
+   "palabras": 92,
+   "propias": 83
+  }
+ },
+ "SN 12.32": {
+  "ke": {
+   "ahora": "31-sn3.txt:1915-2172",
+   "antes": "31-sn3.txt:1931-2172",
+   "palabras": 61,
+   "propias": 47
+  }
+ },
+ "SN 12.35": {
+  "ke": {
+   "ahora": "31-sn3.txt:2336-2442",
+   "antes": "31-sn3.txt:2344-2442",
+   "palabras": 13,
+   "propias": 11
+  }
+ },
+ "SN 12.36": {
+  "ke": {
+   "ahora": "31-sn3.txt:2443-2506",
+   "antes": "31-sn3.txt:2451-2506",
+   "palabras": 15,
+   "propias": 11
+  }
+ },
+ "SN 12.4": {
+  "ke": {
+   "ahora": "31-sn3.txt:161-343",
+   "antes": "31-sn3.txt:161-251",
+   "palabras": 390,
+   "propias": 326
+  }
+ },
+ "SN 12.40": {
+  "ke": {
+   "ahora": "31-sn3.txt:2587-2627",
+   "antes": "31-sn3.txt:2587-2607",
+   "palabras": 68,
+   "propias": 61
+  }
+ },
+ "SN 12.47": {
+  "ke": {
+   "ahora": "31-sn3.txt:2935-2956",
+   "antes": "31-sn3.txt:2935-2953",
+   "palabras": 12,
+   "propias": 11
+  }
+ },
+ "SN 12.66": {
+  "ke": {
+   "ahora": "31-sn3.txt:4162-4395",
+   "antes": "31-sn3.txt:4162-4312",
+   "palabras": 369,
+   "propias": 346
+  }
+ },
+ "SN 12.71": {
+  "ke": {
+   "ahora": "31-sn3.txt:5079-5100",
+   "antes": "31-sn3.txt:5079-5089",
+   "palabras": 38,
+   "propias": 36
+  }
+ },
+ "SN 13.4": {
+  "ke": {
+   "ahora": "31-sn3.txt:5273-5292",
+   "antes": "31-sn3.txt:5273-5290",
+   "palabras": 7,
+   "propias": 5
+  }
+ },
+ "SN 13.6": {
+  "ke": {
+   "ahora": "31-sn3.txt:5313-5326",
+   "antes": "31-sn3.txt:5313-5324",
+   "palabras": 7,
+   "propias": 5
+  }
+ },
+ "SN 13.8": {
+  "ke": {
+   "ahora": "31-sn3.txt:5350-5364",
+   "antes": "31-sn3.txt:5350-5362",
+   "palabras": 7,
+   "propias": 5
+  }
+ },
+ "SN 14.14": {
+  "ke": {
+   "ahora": "32-sn4.txt:480-500",
+   "antes": "",
+   "palabras": 82,
+   "propias": 61,
+   "ref": "(Kh) 32 30"
+  }
+ },
+ "SN 14.26": {
+  "ke": {
+   "ahora": "32-sn4.txt:935-959",
+   "antes": "32-sn4.txt:949-959",
+   "palabras": 49,
+   "propias": 38
+  }
+ },
+ "SN 14.27": {
+  "ke": {
+   "ahora": "32-sn4.txt:960-981",
+   "antes": "32-sn4.txt:960-968",
+   "palabras": 42,
+   "propias": 38
+  }
+ },
+ "SN 14.31": {
+  "ke": {
+   "ahora": "32-sn4.txt:1035-1081",
+   "antes": "32-sn4.txt:1063-1081",
+   "palabras": 100,
+   "propias": 93
+  }
+ },
+ "SN 14.37": {
+  "ke": {
+   "ahora": "32-sn4.txt:1248-1269",
+   "antes": "32-sn4.txt:1248-1257",
+   "palabras": 43,
+   "propias": 42
+  }
+ },
+ "SN 16.13": {
+  "ke": {
+   "ahora": "32-sn4.txt:3042-3122",
+   "antes": "32-sn4.txt:3057-3122",
+   "palabras": 62,
+   "propias": 55
+  }
+ },
+ "SN 16.3": {
+  "ke": {
+   "ahora": "32-sn4.txt:2038-2122",
+   "antes": "32-sn4.txt:2038-2106",
+   "palabras": 71,
+   "propias": 54
+  }
+ },
+ "SN 17.12": {
+  "ke": {
+   "ahora": "32-sn4.txt:3389-3402",
+   "antes": "32-sn4.txt:3395-3402",
+   "palabras": 6,
+   "propias": 5
+  }
+ },
+ "SN 17.27": {
+  "ke": {
+   "ahora": "32-sn4.txt:3517-3527",
+   "antes": "",
+   "palabras": 30,
+   "propias": 24,
+   "ref": "(Kh) 32 204"
+  }
+ },
+ "SN 18.2": {
+  "ke": {
+   "ahora": "32-sn4.txt:3802-3813",
+   "antes": "32-sn4.txt:3810-3813",
+   "palabras": 24,
+   "propias": 24
+  }
+ },
+ "SN 19.12": {
+  "ke": {
+   "ahora": "32-sn4.txt:4246-4257",
+   "antes": "",
+   "palabras": 41,
+   "propias": 37,
+   "ref": "(Kh) 32 248"
+  }
+ },
+ "SN 2.15": {
+  "ke": {
+   "ahora": "29-sn1.txt:2643-2656",
+   "antes": "29-sn1.txt:2643-2648",
+   "palabras": 17,
+   "propias": 15
+  }
+ },
+ "SN 2.20": {
+  "ke": {
+   "ahora": "29-sn1.txt:2750-2826",
+   "antes": "29-sn1.txt:2750-2808",
+   "palabras": 57,
+   "propias": 53
+  }
+ },
+ "SN 2.22": {
+  "ke": {
+   "ahora": "29-sn1.txt:2881-2918",
+   "antes": "",
+   "palabras": 75,
+   "propias": 70,
+   "ref": "(Kh) 29 152"
+  }
+ },
+ "SN 2.24": {
+  "ke": {
+   "ahora": "29-sn1.txt:3035-3117",
+   "antes": "29-sn1.txt:3063-3117",
+   "palabras": 49,
+   "propias": 42
+  }
+ },
+ "SN 2.26": {
+  "ke": {
+   "ahora": "29-sn1.txt:3157-3223",
+   "antes": "29-sn1.txt:3157-3199",
+   "palabras": 71,
+   "propias": 43
+  }
+ },
+ "SN 2.4": {
+  "ke": {
+   "ahora": "29-sn1.txt:2306-2324",
+   "antes": "29-sn1.txt:2316-2324",
+   "palabras": 20,
+   "propias": 18
+  }
+ },
+ "SN 22.1": {
+  "ke": {
+   "ahora": "33-sn5.txt:10-184",
+   "antes": "33-sn5.txt:10-131",
+   "palabras": 249,
+   "propias": 214
+  }
+ },
+ "SN 22.101": {
+  "ke": {
+   "ahora": "33-sn5.txt:5955-6067",
+   "antes": "33-sn5.txt:5955-6044",
+   "palabras": 96,
+   "propias": 67
+  }
+ },
+ "SN 22.105": {
+  "ke": {
+   "ahora": "34-sn6.txt:67-94",
+   "antes": "34-sn6.txt:74-94",
+   "palabras": 11,
+   "propias": 7
+  }
+ },
+ "SN 22.134": {
+  "ke": {
+   "ahora": "34-sn6.txt:729-757",
+   "antes": "34-sn6.txt:744-757",
+   "palabras": 47,
+   "propias": 39
+  }
+ },
+ "SN 22.20": {
+  "ke": {
+   "ahora": "33-sn5.txt:909-920",
+   "antes": "",
+   "palabras": 49,
+   "propias": 42,
+   "ref": "(Kh) 33 54"
+  }
+ },
+ "SN 22.35": {
+  "ke": {
+   "ahora": "33-sn5.txt:1299-1347",
+   "antes": "33-sn5.txt:1299-1333",
+   "palabras": 55,
+   "propias": 50
+  }
+ },
+ "SN 22.37": {
+  "ke": {
+   "ahora": "33-sn5.txt:1394-1427",
+   "antes": "33-sn5.txt:1394-1419",
+   "palabras": 44,
+   "propias": 37
+  }
+ },
+ "SN 22.5": {
+  "ke": {
+   "ahora": "33-sn5.txt:532-611",
+   "antes": "33-sn5.txt:546-611",
+   "palabras": 51,
+   "propias": 46
+  }
+ },
+ "SN 22.52": {
+  "ke": {
+   "ahora": "33-sn5.txt:1982-2028",
+   "antes": "",
+   "palabras": 148,
+   "propias": 116,
+   "ref": "(Kh) 33 118"
+  }
+ },
+ "SN 22.56": {
+  "ke": {
+   "ahora": "33-sn5.txt:2226-2366",
+   "antes": "33-sn5.txt:2226-2338",
+   "palabras": 109,
+   "propias": 89
+  }
+ },
+ "SN 22.58": {
+  "ke": {
+   "ahora": "33-sn5.txt:2530-2574",
+   "antes": "33-sn5.txt:2548-2574",
+   "palabras": 76,
+   "propias": 59
+  }
+ },
+ "SN 22.60": {
+  "ke": {
+   "ahora": "33-sn5.txt:2663-2753",
+   "antes": "33-sn5.txt:2726-2753",
+   "palabras": 278,
+   "propias": 246
+  }
+ },
+ "SN 22.62": {
+  "ke": {
+   "ahora": "33-sn5.txt:2760-2850",
+   "antes": "33-sn5.txt:2788-2850",
+   "palabras": 115,
+   "propias": 104
+  }
+ },
+ "SN 22.64": {
+  "ke": {
+   "ahora": "33-sn5.txt:2899-2926",
+   "antes": "",
+   "palabras": 122,
+   "propias": 107,
+   "ref": "(Kh) 33 176"
+  }
+ },
+ "SN 22.68": {
+  "ke": {
+   "ahora": "33-sn5.txt:3001-3026",
+   "antes": "",
+   "palabras": 115,
+   "propias": 108,
+   "ref": "(Kh) 33 182"
+  }
+ },
+ "SN 22.76": {
+  "ke": {
+   "ahora": "33-sn5.txt:3177-3238",
+   "antes": "33-sn5.txt:3177-3196",
+   "palabras": 80,
+   "propias": 73
+  }
+ },
+ "SN 22.77": {
+  "ke": {
+   "ahora": "33-sn5.txt:3239-3256",
+   "antes": "",
+   "palabras": 67,
+   "propias": 60,
+   "ref": "(Kh) 33 196"
+  }
+ },
+ "SN 22.78": {
+  "ke": {
+   "ahora": "33-sn5.txt:3257-3328",
+   "antes": "33-sn5.txt:3257-3306",
+   "palabras": 37,
+   "propias": 34
+  }
+ },
+ "SN 22.91": {
+  "ke": {
+   "ahora": "33-sn5.txt:5298-5320",
+   "antes": "",
+   "palabras": 118,
+   "propias": 97,
+   "ref": "(Kh) 33 310"
+  }
+ },
+ "SN 23.2": {
+  "ke": {
+   "ahora": "34-sn6.txt:1244-1280",
+   "antes": "",
+   "palabras": 154,
+   "propias": 123,
+   "ref": "(Kh) 34 73"
+  }
+ },
+ "SN 27.4": {
+  "ke": {
+   "ahora": "34-sn6.txt:2948-2967",
+   "antes": "34-sn6.txt:2948-2960",
+   "palabras": 31,
+   "propias": 22
+  }
+ },
+ "SN 29.1": {
+  "ke": {
+   "ahora": "34-sn6.txt:3259-3263",
+   "antes": "",
+   "palabras": 22,
+   "propias": 18,
+   "ref": "(Kh) 34 193"
+  }
+ },
+ "SN 29.7": {
+  "ke": {
+   "ahora": "34-sn6.txt:3349-3366",
+   "antes": "",
+   "palabras": 83,
+   "propias": 78,
+   "ref": "(Kh) 34 198"
+  }
+ },
+ "SN 3.18": {
+  "ke": {
+   "ahora": "29-sn1.txt:4476-4594",
+   "antes": "29-sn1.txt:4514-4594",
+   "palabras": 125,
+   "propias": 104
+  }
+ },
+ "SN 3.19": {
+  "ke": {
+   "ahora": "29-sn1.txt:4595-4684",
+   "antes": "29-sn1.txt:4617-4684",
+   "palabras": 78,
+   "propias": 59
+  }
+ },
+ "SN 3.22": {
+  "ke": {
+   "ahora": "29-sn1.txt:4968-5021",
+   "antes": "29-sn1.txt:4999-5021",
+   "palabras": 120,
+   "propias": 93
+  }
+ },
+ "SN 3.24": {
+  "ke": {
+   "ahora": "29-sn1.txt:5051-5154",
+   "antes": "29-sn1.txt:5051-5115",
+   "palabras": 76,
+   "propias": 69
+  }
+ },
+ "SN 3.3": {
+  "ke": {
+   "ahora": "29-sn1.txt:3652-3683",
+   "antes": "29-sn1.txt:3661-3683",
+   "palabras": 15,
+   "propias": 13
+  }
+ },
+ "SN 3.5": {
+  "ke": {
+   "ahora": "29-sn1.txt:3756-3802",
+   "antes": "29-sn1.txt:3756-3795",
+   "palabras": 18,
+   "propias": 18
+  }
+ },
+ "SN 35.113": {
+  "ke": {
+   "ahora": "35-sn7.txt:3495-3551",
+   "antes": "35-sn7.txt:3495-3533",
+   "palabras": 63,
+   "propias": 54
+  }
+ },
+ "SN 35.42": {
+  "ke": {
+   "ahora": "35-sn7.txt:1154-1188",
+   "antes": "35-sn7.txt:1154-1166",
+   "palabras": 111,
+   "propias": 91
+  },
+  "se": {
+   "ahora": "18-Samyutta-4.txt:933-961",
+   "antes": "18-Samyutta-4.txt:933-939",
+   "palabras": 102,
+   "propias": 99
+  }
+ },
+ "SN 37.8": {
+  "se": {
+   "ahora": "18-Samyutta-4.txt:7698-7703",
+   "antes": "18-Samyutta-4.txt:7700-7703",
+   "palabras": 13,
+   "propias": 13
+  }
+ },
+ "SN 4.10": {
+  "ke": {
+   "ahora": "29-sn1.txt:5572-5600",
+   "antes": "29-sn1.txt:5572-5576",
+   "palabras": 57,
+   "propias": 50
+  }
+ },
+ "SN 4.2": {
+  "ke": {
+   "ahora": "29-sn1.txt:5326-5351",
+   "antes": "29-sn1.txt:5326-5337",
+   "palabras": 34,
+   "propias": 31
+  }
+ },
+ "SN 4.6": {
+  "ke": {
+   "ahora": "29-sn1.txt:5452-5492",
+   "antes": "29-sn1.txt:5452-5472",
+   "palabras": 68,
+   "propias": 58
+  }
+ },
+ "SN 4.9": {
+  "ke": {
+   "ahora": "29-sn1.txt:5544-5571",
+   "antes": "29-sn1.txt:5556-5571",
+   "palabras": 45,
+   "propias": 42
+  }
+ },
+ "SN 40.10": {
+  "ke": {
+   "ahora": "36-sn8.txt:2528-3026",
+   "antes": "36-sn8.txt:2573-3026",
+   "palabras": 172,
+   "propias": 150
+  }
+ },
+ "SN 40.9": {
+  "ke": {
+   "ahora": "36-sn8.txt:2503-2527",
+   "antes": "",
+   "palabras": 112,
+   "propias": 83,
+   "ref": "(Kh) 36 144"
+  }
+ },
+ "SN 45.128-132": {
+  "ke": {
+   "ahora": "37-sn9.txt:1732-1766",
+   "antes": "37-sn9.txt:1732-1758",
+   "palabras": 41,
+   "propias": 36
+  }
+ },
+ "SN 45.134-138": {
+  "se": {
+   "ahora": "19-Samyutta-5.txt:1556-1592",
+   "antes": "19-Samyutta-5.txt:1556-1585",
+   "palabras": 20,
+   "propias": 18
+  }
+ },
+ "SN 45.172": {
+  "ke": {
+   "ahora": "37-sn9.txt:2671-2678",
+   "antes": "",
+   "palabras": 35,
+   "propias": 31,
+   "ref": "(Kh) 37 159"
+  }
+ },
+ "SN 45.173": {
+  "ke": {
+   "ahora": "37-sn9.txt:2679-2689",
+   "antes": "",
+   "palabras": 31,
+   "propias": 26,
+   "ref": "(Kh) 37 159"
+  }
+ },
+ "SN 45.174": {
+  "ke": {
+   "ahora": "37-sn9.txt:2690-2696",
+   "antes": "",
+   "palabras": 30,
+   "propias": 27,
+   "ref": "(Kh) 37 160"
+  }
+ },
+ "SN 45.177": {
+  "ke": {
+   "ahora": "37-sn9.txt:2721-2730",
+   "antes": "",
+   "palabras": 48,
+   "propias": 45,
+   "ref": "(Kh) 37 162"
+  }
+ },
+ "SN 45.178": {
+  "ke": {
+   "ahora": "37-sn9.txt:2735-2741",
+   "antes": "",
+   "palabras": 33,
+   "propias": 26,
+   "ref": "(Kh) 37 163"
+  }
+ },
+ "SN 45.179": {
+  "ke": {
+   "ahora": "37-sn9.txt:2742-2754",
+   "antes": "",
+   "palabras": 34,
+   "propias": 24,
+   "ref": "(Kh) 37 163"
+  }
+ },
+ "SN 45.180": {
+  "ke": {
+   "ahora": "37-sn9.txt:2755-2763",
+   "antes": "",
+   "palabras": 36,
+   "propias": 27,
+   "ref": "(Kh) 37 164"
+  }
+ },
+ "SN 46.30": {
+  "ke": {
+   "ahora": "37-sn9.txt:3885-3958",
+   "antes": "37-sn9.txt:3890-3958",
+   "palabras": 25,
+   "propias": 18
+  }
+ },
+ "SN 46.55": {
+  "ke": {
+   "ahora": "37-sn9.txt:5179-5464",
+   "antes": "37-sn9.txt:5195-5464",
+   "palabras": 56,
+   "propias": 47
+  }
+ },
+ "SN 48.32": {
+  "ke": {
+   "ahora": "38-sn10.txt:2757-2768",
+   "antes": "",
+   "palabras": 36,
+   "propias": 28,
+   "ref": "(Kh) 38 166"
+  }
+ },
+ "SN 48.33": {
+  "ke": {
+   "ahora": "38-sn10.txt:2769-2778",
+   "antes": "",
+   "palabras": 42,
+   "propias": 36,
+   "ref": "(Kh) 38 167"
+  }
+ },
+ "SN 48.34": {
+  "ke": {
+   "ahora": "38-sn10.txt:2779-2802",
+   "antes": "",
+   "palabras": 104,
+   "propias": 87,
+   "ref": "(Kh) 38 167"
+  }
+ },
+ "SN 48.35": {
+  "ke": {
+   "ahora": "38-sn10.txt:2809-2841",
+   "antes": "38-sn10.txt:2829-2841",
+   "palabras": 72,
+   "propias": 60
+  }
+ },
+ "SN 48.48": {
+  "ke": {
+   "ahora": "38-sn10.txt:3437-3456",
+   "antes": "38-sn10.txt:3437-3452",
+   "palabras": 20,
+   "propias": 20
+  }
+ },
+ "SN 48.58": {
+  "ke": {
+   "ahora": "38-sn10.txt:3862-3916",
+   "antes": "38-sn10.txt:3868-3916",
+   "palabras": 29,
+   "propias": 28
+  }
+ },
+ "SN 48.63": {
+  "ke": {
+   "ahora": "38-sn10.txt:3957-3961",
+   "antes": "",
+   "palabras": 20,
+   "propias": 18,
+   "ref": "(Kh) 38 235"
+  }
+ },
+ "SN 51.28": {
+  "ke": {
+   "ahora": "38-sn10.txt:5713-5741",
+   "antes": "38-sn10.txt:5726-5741",
+   "palabras": 45,
+   "propias": 41
+  }
+ },
+ "SN 51.3": {
+  "ke": {
+   "ahora": "38-sn10.txt:4400-4411",
+   "antes": "",
+   "palabras": 39,
+   "propias": 31,
+   "ref": "(Kh) 38 260"
+  }
+ },
+ "SN 56.65": {
+  "ke": {
+   "ahora": "39-sn11.txt:6232-6234",
+   "antes": "",
+   "palabras": 14,
+   "propias": 13,
+   "ref": "(Kh) 39 324"
+  }
+ },
+ "SN 6.1": {
+  "ke": {
+   "ahora": "30-sn2.txt:442-550",
+   "antes": "30-sn2.txt:442-475",
+   "palabras": 266,
+   "propias": 233
+  }
+ },
+ "SN 6.9": {
+  "ke": {
+   "ahora": "30-sn2.txt:1048-1088",
+   "antes": "30-sn2.txt:1048-1065",
+   "palabras": 60,
+   "propias": 55
+  }
+ },
+ "SN 7.12": {
+  "ke": {
+   "ahora": "30-sn2.txt:2221-2269",
+   "antes": "30-sn2.txt:2229-2269",
+   "palabras": 19,
+   "propias": 15
+  }
+ },
+ "SN 7.14": {
+  "ke": {
+   "ahora": "30-sn2.txt:2337-2429",
+   "antes": "30-sn2.txt:2337-2421",
+   "palabras": 16,
+   "propias": 14
+  }
+ },
+ "SN 7.18": {
+  "ke": {
+   "ahora": "30-sn2.txt:2576-2636",
+   "antes": "30-sn2.txt:2592-2636",
+   "palabras": 61,
+   "propias": 57
+  }
+ },
+ "SN 7.9": {
+  "ke": {
+   "ahora": "30-sn2.txt:1910-2022",
+   "antes": "30-sn2.txt:1910-2018",
+   "palabras": 15,
+   "propias": 14
+  }
+ },
+ "SN 8.1": {
+  "ke": {
+   "ahora": "30-sn2.txt:2801-2848",
+   "antes": "30-sn2.txt:2801-2821",
+   "palabras": 68,
+   "propias": 64
+  }
+ },
+ "SN 8.5": {
+  "ke": {
+   "ahora": "30-sn2.txt:2986-3032",
+   "antes": "30-sn2.txt:2986-3010",
+   "palabras": 58,
+   "propias": 55
+  }
+ },
+ "SN 8.9": {
+  "ke": {
+   "ahora": "30-sn2.txt:3244-3287",
+   "antes": "30-sn2.txt:3244-3268",
+   "palabras": 36,
+   "propias": 34
+  }
+ },
+ "SN 9.10": {
+  "ke": {
+   "ahora": "30-sn2.txt:3699-3722",
+   "antes": "30-sn2.txt:3699-3717",
+   "palabras": 20,
+   "propias": 18
+  }
+ },
+ "SN 9.2": {
+  "ke": {
+   "ahora": "30-sn2.txt:3448-3497",
+   "antes": "30-sn2.txt:3457-3497",
+   "palabras": 17,
+   "propias": 15
+  }
+ },
+ "SN 9.4": {
+  "ke": {
+   "ahora": "30-sn2.txt:3526-3545",
+   "antes": "",
+   "palabras": 69,
+   "propias": 53,
+   "ref": "(Kh) 30 188"
+  }
+ },
+ "SN 9.8": {
+  "ke": {
+   "ahora": "30-sn2.txt:3638-3670",
+   "antes": "30-sn2.txt:3648-3670",
+   "palabras": 20,
+   "propias": 18
+  }
+ },
+ "Snp 1.4": {
+  "ke": {
+   "ahora": "54-snp1.txt:441-562",
+   "antes": "54-snp1.txt:441-526",
+   "palabras": 126,
+   "propias": 105
+  }
+ },
+ "Snp 2.10": {
+  "ke": {
+   "ahora": "54-snp1.txt:1811-1824",
+   "antes": "",
+   "palabras": 53,
+   "propias": 49,
+   "ref": "(Kh) 54 106"
+  }
+ },
+ "Snp 3.1": {
+  "ke": {
+   "ahora": "54-snp1.txt:2248-2304",
+   "antes": "",
+   "palabras": 199,
+   "propias": 181,
+   "ref": "(Kh) 54 131"
+  }
+ },
+ "Snp 3.7": {
+  "ke": {
+   "ahora": "54-snp1.txt:3206-3533",
+   "antes": "54-snp1.txt:3206-3502",
+   "palabras": 115,
+   "propias": 83
+  }
+ },
+ "Snp 3.8": {
+  "ke": {
+   "ahora": "54-snp1.txt:3535-3597",
+   "antes": "",
+   "palabras": 237,
+   "propias": 217,
+   "ref": "(Kh) 54 202"
+  }
+ },
+ "Snp 4.11": {
+  "ke": {
+   "ahora": "54-snp1.txt:5155-5253",
+   "antes": "",
+   "palabras": 257,
+   "propias": 227,
+   "ref": "(Kh) 54 290"
+  }
+ },
+ "Snp 4.12": {
+  "ke": {
+   "ahora": "54-snp1.txt:5256-5352",
+   "antes": "",
+   "palabras": 269,
+   "propias": 241,
+   "ref": "(Kh) 54 296"
+  }
+ },
+ "Snp 4.4": {
+  "ke": {
+   "ahora": "54-snp1.txt:4787-4839",
+   "antes": "",
+   "palabras": 135,
+   "propias": 126,
+   "ref": "(Kh) 54 270"
+  }
+ },
+ "Snp 4.9": {
+  "ke": {
+   "ahora": "54-snp1.txt:5015-5103",
+   "antes": "",
+   "palabras": 246,
+   "propias": 230,
+   "ref": "(Kh) 54 282"
+  }
+ },
+ "Snp 5.11": {
+  "ke": {
+   "ahora": "54-snp1.txt:6324-6341",
+   "antes": "",
+   "palabras": 54,
+   "propias": 52,
+   "ref": "(Kh) 54 354"
+  }
+ },
+ "Snp 5.15": {
+  "ke": {
+   "ahora": "54-snp1.txt:6428-6446",
+   "antes": "",
+   "palabras": 51,
+   "propias": 46,
+   "ref": "(Kh) 54 360"
+  }
+ },
+ "Snp 5.5": {
+  "ke": {
+   "ahora": "54-snp1.txt:6056-6126",
+   "antes": "",
+   "palabras": 206,
+   "propias": 187,
+   "ref": "(Kh) 54 340"
+  }
+ },
+ "Tha-ap 102": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:4936-4972",
+   "antes": "32-Apadana-1.txt:4936-4955",
+   "palabras": 44,
+   "propias": 30
+  }
+ },
+ "Tha-ap 112": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:5181-5199",
+   "antes": "32-Apadana-1.txt:5181-5195",
+   "palabras": 17,
+   "propias": 15
+  }
+ },
+ "Tha-ap 12": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:1874-1933",
+   "antes": "32-Apadana-1.txt:1874-1928",
+   "palabras": 22,
+   "propias": 15
+  }
+ },
+ "Tha-ap 122": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:5459-5494",
+   "antes": "32-Apadana-1.txt:5459-5484",
+   "palabras": 11,
+   "propias": 7
+  }
+ },
+ "Tha-ap 132": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:5790-5821",
+   "antes": "32-Apadana-1.txt:5790-5817",
+   "palabras": 13,
+   "propias": 9
+  }
+ },
+ "Tha-ap 142": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:6054-6082",
+   "antes": "32-Apadana-1.txt:6054-6077",
+   "palabras": 21,
+   "propias": 15
+  }
+ },
+ "Tha-ap 152": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:6265-6286",
+   "antes": "32-Apadana-1.txt:6265-6282",
+   "palabras": 17,
+   "propias": 12
+  }
+ },
+ "Tha-ap 162": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:6476-6503",
+   "antes": "32-Apadana-1.txt:6476-6499",
+   "palabras": 14,
+   "propias": 9
+  }
+ },
+ "Tha-ap 172": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:6688-6712",
+   "antes": "32-Apadana-1.txt:6688-6708",
+   "palabras": 12,
+   "propias": 8
+  }
+ },
+ "Tha-ap 182": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:6893-6909",
+   "antes": "32-Apadana-1.txt:6893-6905",
+   "palabras": 13,
+   "propias": 10
+  }
+ },
+ "Tha-ap 192": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:7123-7148",
+   "antes": "32-Apadana-1.txt:7123-7139",
+   "palabras": 17,
+   "propias": 13
+  }
+ },
+ "Tha-ap 202": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:7343-7373",
+   "antes": "32-Apadana-1.txt:7343-7357",
+   "palabras": 46,
+   "propias": 30
+  }
+ },
+ "Tha-ap 212": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:7542-7568",
+   "antes": "32-Apadana-1.txt:7542-7564",
+   "palabras": 15,
+   "propias": 10
+  }
+ },
+ "Tha-ap 22": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:2307-2358",
+   "antes": "32-Apadana-1.txt:2307-2353",
+   "palabras": 22,
+   "propias": 20
+  }
+ },
+ "Tha-ap 222": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:7755-7776",
+   "antes": "32-Apadana-1.txt:7755-7772",
+   "palabras": 17,
+   "propias": 13
+  }
+ },
+ "Tha-ap 232": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:7957-7978",
+   "antes": "32-Apadana-1.txt:7957-7969",
+   "palabras": 12,
+   "propias": 6
+  }
+ },
+ "Tha-ap 240": {
+  "ke": {
+   "ahora": "73-ap2.txt:3186-3193",
+   "antes": "",
+   "palabras": 38,
+   "propias": 31,
+   "ref": "(Kh) 73 176"
+  }
+ },
+ "Tha-ap 241": {
+  "ke": {
+   "ahora": "73-ap2.txt:3199-3206",
+   "antes": "",
+   "palabras": 35,
+   "propias": 29,
+   "ref": "(Kh) 73 177"
+  }
+ },
+ "Tha-ap 242": {
+  "ke": {
+   "ahora": "73-ap2.txt:3209-3227",
+   "antes": "",
+   "palabras": 58,
+   "propias": 42,
+   "ref": "(Kh) 73 177"
+  },
+  "se": {
+   "ahora": "32-Apadana-1.txt:8125-8142",
+   "antes": "32-Apadana-1.txt:8125-8138",
+   "palabras": 17,
+   "propias": 10
+  }
+ },
+ "Tha-ap 243": {
+  "ke": {
+   "ahora": "73-ap2.txt:3236-3243",
+   "antes": "",
+   "palabras": 39,
+   "propias": 28,
+   "ref": "(Kh) 73 179"
+  }
+ },
+ "Tha-ap 246": {
+  "ke": {
+   "ahora": "73-ap2.txt:3288-3301",
+   "antes": "",
+   "palabras": 33,
+   "propias": 23,
+   "ref": "(Kh) 73 181"
+  }
+ },
+ "Tha-ap 247": {
+  "ke": {
+   "ahora": "73-ap2.txt:3304-3311",
+   "antes": "",
+   "palabras": 37,
+   "propias": 30,
+   "ref": "(Kh) 73 182"
+  }
+ },
+ "Tha-ap 248": {
+  "ke": {
+   "ahora": "73-ap2.txt:3320-3327",
+   "antes": "",
+   "palabras": 36,
+   "propias": 29,
+   "ref": "(Kh) 73 183"
+  }
+ },
+ "Tha-ap 250": {
+  "ke": {
+   "ahora": "73-ap2.txt:3346-3357",
+   "antes": "",
+   "palabras": 34,
+   "propias": 26,
+   "ref": "(Kh) 73 184"
+  }
+ },
+ "Tha-ap 252": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:8285-8306",
+   "antes": "32-Apadana-1.txt:8285-8302",
+   "palabras": 12,
+   "propias": 8
+  }
+ },
+ "Tha-ap 257": {
+  "ke": {
+   "ahora": "73-ap2.txt:3469-3480",
+   "antes": "",
+   "palabras": 33,
+   "propias": 25,
+   "ref": "(Kh) 73 191"
+  }
+ },
+ "Tha-ap 258": {
+  "ke": {
+   "ahora": "73-ap2.txt:3483-3490",
+   "antes": "",
+   "palabras": 40,
+   "propias": 30,
+   "ref": "(Kh) 73 192"
+  }
+ },
+ "Tha-ap 262": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:8453-8476",
+   "antes": "32-Apadana-1.txt:8453-8467",
+   "palabras": 14,
+   "propias": 8
+  }
+ },
+ "Tha-ap 268": {
+  "ke": {
+   "ahora": "73-ap2.txt:3668-3675",
+   "antes": "",
+   "palabras": 37,
+   "propias": 27,
+   "ref": "(Kh) 73 203"
+  }
+ },
+ "Tha-ap 272": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:8631-8652",
+   "antes": "32-Apadana-1.txt:8631-8648",
+   "palabras": 18,
+   "propias": 13
+  }
+ },
+ "Tha-ap 278": {
+  "ke": {
+   "ahora": "73-ap2.txt:3847-3854",
+   "antes": "",
+   "palabras": 36,
+   "propias": 27,
+   "ref": "(Kh) 73 214"
+  }
+ },
+ "Tha-ap 282": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:8810-8834",
+   "antes": "32-Apadana-1.txt:8810-8822",
+   "palabras": 17,
+   "propias": 10
+  }
+ },
+ "Tha-ap 289": {
+  "ke": {
+   "ahora": "73-ap2.txt:4045-4052",
+   "antes": "",
+   "palabras": 38,
+   "propias": 32,
+   "ref": "(Kh) 73 225"
+  }
+ },
+ "Tha-ap 292": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:8999-9025",
+   "antes": "32-Apadana-1.txt:8999-9015",
+   "palabras": 16,
+   "propias": 10
+  }
+ },
+ "Tha-ap 301": {
+  "ke": {
+   "ahora": "73-ap2.txt:4274-4281",
+   "antes": "",
+   "palabras": 38,
+   "propias": 27,
+   "ref": "(Kh) 73 238"
+  }
+ },
+ "Tha-ap 302": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:9194-9224",
+   "antes": "32-Apadana-1.txt:9194-9206",
+   "palabras": 49,
+   "propias": 32
+  }
+ },
+ "Tha-ap 312": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:9399-9422",
+   "antes": "32-Apadana-1.txt:9399-9418",
+   "palabras": 14,
+   "propias": 11
+  }
+ },
+ "Tha-ap 32": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:2887-2911",
+   "antes": "32-Apadana-1.txt:2887-2906",
+   "palabras": 21,
+   "propias": 15
+  }
+ },
+ "Tha-ap 322": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:9620-9639",
+   "antes": "32-Apadana-1.txt:9620-9635",
+   "palabras": 14,
+   "propias": 9
+  }
+ },
+ "Tha-ap 332": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:9904-9975",
+   "antes": "32-Apadana-1.txt:9904-9971",
+   "palabras": 15,
+   "propias": 11
+  }
+ },
+ "Tha-ap 342": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:10358-10405",
+   "antes": "32-Apadana-1.txt:10358-10400",
+   "palabras": 18,
+   "propias": 10
+  }
+ },
+ "Tha-ap 352": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:10623-10645",
+   "antes": "32-Apadana-1.txt:10623-10641",
+   "palabras": 17,
+   "propias": 14
+  }
+ },
+ "Tha-ap 362": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:10800-10816",
+   "antes": "32-Apadana-1.txt:10800-10812",
+   "palabras": 13,
+   "propias": 9
+  }
+ },
+ "Tha-ap 372": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:10969-10994",
+   "antes": "32-Apadana-1.txt:10969-10985",
+   "palabras": 14,
+   "propias": 12
+  }
+ },
+ "Tha-ap 392": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:11424-11531",
+   "antes": "32-Apadana-1.txt:11424-11524",
+   "palabras": 22,
+   "propias": 14
+  }
+ },
+ "Tha-ap 4": {
+  "ke": {
+   "ahora": "72-ap1.txt:1283-1355",
+   "antes": "",
+   "palabras": 213,
+   "propias": 188,
+   "ref": "(Kh) 72 71"
+  }
+ },
+ "Tha-ap 402": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:12868-12981",
+   "antes": "32-Apadana-1.txt:12868-12965",
+   "palabras": 46,
+   "propias": 31
+  }
+ },
+ "Tha-ap 42": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:3239-3264",
+   "antes": "32-Apadana-1.txt:3239-3260",
+   "palabras": 13,
+   "propias": 8
+  }
+ },
+ "Tha-ap 422": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:525-567",
+   "antes": "33-Apadana-2.txt:525-562",
+   "palabras": 23,
+   "propias": 17
+  }
+ },
+ "Tha-ap 45": {
+  "ke": {
+   "ahora": "72-ap1.txt:3821-3873",
+   "antes": "",
+   "palabras": 158,
+   "propias": 142,
+   "ref": "(Kh) 72 216"
+  }
+ },
+ "Tha-ap 452": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:1570-1607",
+   "antes": "33-Apadana-2.txt:1570-1602",
+   "palabras": 18,
+   "propias": 12
+  }
+ },
+ "Tha-ap 472": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:2025-2073",
+   "antes": "33-Apadana-2.txt:2025-2068",
+   "palabras": 20,
+   "propias": 13
+  }
+ },
+ "Tha-ap 482": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:2347-2372",
+   "antes": "33-Apadana-2.txt:2347-2362",
+   "palabras": 15,
+   "propias": 10
+  }
+ },
+ "Tha-ap 492": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:2918-3006",
+   "antes": "33-Apadana-2.txt:2918-2998",
+   "palabras": 18,
+   "propias": 15
+  }
+ },
+ "Tha-ap 512": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:3627-3658",
+   "antes": "33-Apadana-2.txt:3627-3653",
+   "palabras": 19,
+   "propias": 11
+  }
+ },
+ "Tha-ap 52": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:3643-3696",
+   "antes": "32-Apadana-1.txt:3643-3692",
+   "palabras": 17,
+   "propias": 9
+  }
+ },
+ "Tha-ap 522": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:3905-3930",
+   "antes": "33-Apadana-2.txt:3905-3920",
+   "palabras": 20,
+   "propias": 14
+  }
+ },
+ "Tha-ap 532": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:4181-4319",
+   "antes": "33-Apadana-2.txt:4181-4309",
+   "palabras": 20,
+   "propias": 12
+  }
+ },
+ "Tha-ap 542": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:5233-5335",
+   "antes": "33-Apadana-2.txt:5233-5330",
+   "palabras": 21,
+   "propias": 19
+  }
+ },
+ "Tha-ap 552": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:6091-6211",
+   "antes": "33-Apadana-2.txt:6091-6193",
+   "palabras": 58,
+   "propias": 43
+  }
+ },
+ "Tha-ap 62": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:3956-3999",
+   "antes": "32-Apadana-1.txt:3956-3995",
+   "palabras": 17,
+   "propias": 13
+  }
+ },
+ "Tha-ap 72": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:4232-4260",
+   "antes": "32-Apadana-1.txt:4232-4250",
+   "palabras": 17,
+   "propias": 9
+  }
+ },
+ "Tha-ap 82": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:4443-4522",
+   "antes": "32-Apadana-1.txt:4443-4518",
+   "palabras": 12,
+   "propias": 7
+  }
+ },
+ "Tha-ap 92": {
+  "se": {
+   "ahora": "32-Apadana-1.txt:4709-4734",
+   "antes": "32-Apadana-1.txt:4709-4730",
+   "palabras": 16,
+   "propias": 12
+  }
+ },
+ "Thag 1.104": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:3455-3458",
+   "antes": "",
+   "palabras": 16,
+   "propias": 16,
+   "ref": "(Kh) 56 168"
+  }
+ },
+ "Thag 1.24": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:2978-2980",
+   "antes": "",
+   "palabras": 12,
+   "propias": 12,
+   "ref": "(Kh) 56 142"
+  }
+ },
+ "Thag 1.5": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:2858-2861",
+   "antes": "",
+   "palabras": 17,
+   "propias": 16,
+   "ref": "(Kh) 56 136"
+  }
+ },
+ "Thag 1.64": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:3230-3232",
+   "antes": "",
+   "palabras": 11,
+   "propias": 9,
+   "ref": "(Kh) 56 156"
+  }
+ },
+ "Thag 1.97": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:3413-3415",
+   "antes": "",
+   "palabras": 11,
+   "propias": 11,
+   "ref": "(Kh) 56 166"
+  }
+ },
+ "Thag 2.17": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:3698-3702",
+   "antes": "",
+   "palabras": 22,
+   "propias": 22,
+   "ref": "(Kh) 56 180"
+  }
+ },
+ "Thag 2.18": {
+  "ke": {
+   "ahora": "56-pv-thag1.txt:3703-3713",
+   "antes": "",
+   "palabras": 18,
+   "propias": 17,
+   "ref": "(Kh) 56 180"
+  }
+ },
+ "Thig 4.1": {
+  "ke": {
+   "ahora": "57-thag-thig1.txt:3042-3049",
+   "antes": "",
+   "palabras": 42,
+   "propias": 39,
+   "ref": "(Kh) 57 158"
+  }
+ },
+ "Thī-ap 26": {
+  "ke": {
+   "ahora": "76-ap5.txt:2806-2878",
+   "antes": "",
+   "palabras": 261,
+   "propias": 214,
+   "ref": "(Kh) 76 157"
+  }
+ },
+ "Thī-ap 32": {
+  "ke": {
+   "ahora": "76-ap5.txt:3678-3818",
+   "antes": "",
+   "palabras": 434,
+   "propias": 333,
+   "ref": "(Kh) 76 205"
+  }
+ },
+ "Thī-ap 7": {
+  "se": {
+   "ahora": "33-Apadana-2.txt:6409-6434",
+   "antes": "33-Apadana-2.txt:6409-6433",
+   "palabras": 7,
+   "propias": 7
+  }
+ },
+ "Ud 2.2": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:2474-2520",
+   "antes": "",
+   "palabras": 198,
+   "propias": 166,
+   "ref": "(Kh) 52 134"
+  }
+ },
+ "Ud 4.4": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:3963-4046",
+   "antes": "52-khp-dhp-ud1.txt:3963-4032",
+   "palabras": 39,
+   "propias": 36
+  }
+ },
+ "Ud 5.2": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:4407-4431",
+   "antes": "",
+   "palabras": 98,
+   "propias": 83,
+   "ref": "(Kh) 52 226"
+  }
+ },
+ "Ud 5.5": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:4576-4892",
+   "antes": "52-khp-dhp-ud1.txt:4576-4750",
+   "palabras": 606,
+   "propias": 518
+  }
+ },
+ "Ud 6.2": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:5411-5518",
+   "antes": "52-khp-dhp-ud1.txt:5480-5518",
+   "palabras": 273,
+   "propias": 147
+  }
+ },
+ "Ud 6.7": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:5942-5961",
+   "antes": "",
+   "palabras": 66,
+   "propias": 62,
+   "ref": "(Kh) 52 300"
+  }
+ },
+ "Ud 8.9": {
+  "ke": {
+   "ahora": "52-khp-dhp-ud1.txt:7013-7049",
+   "antes": "",
+   "palabras": 140,
+   "propias": 115,
+   "ref": "(Kh) 52 350"
+  }
+ },
+ "Vin I.11": {
+  "ke": {
+   "ahora": "01-vin1.txt:4846-4863",
+   "antes": "",
+   "palabras": 66,
+   "propias": 53,
+   "ref": "(Kh) 1 255"
+  }
+ },
+ "Vin I.13": {
+  "ke": {
+   "ahora": "01-vin1.txt:5435-6599",
+   "antes": "01-vin1.txt:5435-6596",
+   "palabras": 8,
+   "propias": 5
+  }
+ },
+ "Vin I.17": {
+  "ke": {
+   "ahora": "02-vin2.txt:685-690",
+   "antes": "",
+   "palabras": 31,
+   "propias": 28,
+   "ref": "(Kh) 2 38"
+  }
+ },
+ "Vin I.20": {
+  "ke": {
+   "ahora": "02-vin2.txt:1553-1556",
+   "antes": "",
+   "palabras": 28,
+   "propias": 25,
+   "ref": "(Kh) 2 80"
+  }
+ },
+ "Vin I.27": {
+  "ke": {
+   "ahora": "02-vin2.txt:2282-2339",
+   "antes": "",
+   "palabras": 221,
+   "propias": 192,
+   "ref": "(Kh) 2 116"
+  }
+ },
+ "Vin I.37": {
+  "ke": {
+   "ahora": "02-vin2.txt:5995-6140",
+   "antes": "02-vin2.txt:5995-6129",
+   "palabras": 29,
+   "propias": 23
+  }
+ },
+ "Vin I.8": {
+  "ke": {
+   "ahora": "01-vin1.txt:3376-3431",
+   "antes": "",
+   "palabras": 111,
+   "propias": 100,
+   "ref": "(Kh) 1 179"
+  }
+ },
+ "Vin II.130": {
+  "ke": {
+   "ahora": "04-vin4.txt:8236-8401",
+   "antes": "04-vin4.txt:8236-8388",
+   "palabras": 37,
+   "propias": 35
+  }
+ },
+ "Vin II.132": {
+  "ke": {
+   "ahora": "04-vin4.txt:8527-8738",
+   "antes": "04-vin4.txt:8527-8721",
+   "palabras": 47,
+   "propias": 37
+  }
+ },
+ "Vin II.40": {
+  "ke": {
+   "ahora": "03-vin3.txt:6417-6490",
+   "antes": "03-vin3.txt:6417-6479",
+   "palabras": 29,
+   "propias": 26
+  }
+ },
+ "Vin II.97": {
+  "ke": {
+   "ahora": "04-vin4.txt:4951-5020",
+   "antes": "04-vin4.txt:4951-5002",
+   "palabras": 62,
+   "propias": 59
+  }
+ },
+ "Vin III.111": {
+  "ke": {
+   "ahora": "05-vin5.txt:7454-7506",
+   "antes": "05-vin5.txt:7481-7506",
+   "palabras": 100,
+   "propias": 88
+  }
+ },
+ "Vin III.115": {
+  "ke": {
+   "ahora": "05-vin5.txt:7608-7641",
+   "antes": "05-vin5.txt:7634-7641",
+   "palabras": 99,
+   "propias": 89
+  }
+ },
+ "Vin III.121": {
+  "ke": {
+   "ahora": "05-vin5.txt:7857-7924",
+   "antes": "05-vin5.txt:7881-7924",
+   "palabras": 122,
+   "propias": 106
+  }
+ },
+ "Vin III.36": {
+  "ke": {
+   "ahora": "05-vin5.txt:3346-3394",
+   "antes": "05-vin5.txt:3373-3394",
+   "palabras": 114,
+   "propias": 104
+  }
+ },
+ "Vin III.48": {
+  "ke": {
+   "ahora": "05-vin5.txt:3984-4038",
+   "antes": "05-vin5.txt:4012-4038",
+   "palabras": 105,
+   "propias": 88
+  }
+ },
+ "Vin III.65": {
+  "ke": {
+   "ahora": "05-vin5.txt:4951-4987",
+   "antes": "05-vin5.txt:4973-4987",
+   "palabras": 101,
+   "propias": 93
+  }
+ },
+ "Vin III.71": {
+  "ke": {
+   "ahora": "05-vin5.txt:5177-5250",
+   "antes": "05-vin5.txt:5215-5250",
+   "palabras": 150,
+   "propias": 131
+  }
+ },
+ "Vin III.73": {
+  "ke": {
+   "ahora": "05-vin5.txt:5297-5341",
+   "antes": "05-vin5.txt:5319-5341",
+   "palabras": 80,
+   "propias": 76
+  }
+ },
+ "Vin III.82": {
+  "ke": {
+   "ahora": "05-vin5.txt:5805-5841",
+   "antes": "05-vin5.txt:5831-5841",
+   "palabras": 96,
+   "propias": 88
+  }
+ },
+ "Vin III.83": {
+  "ke": {
+   "ahora": "05-vin5.txt:5842-5878",
+   "antes": "05-vin5.txt:5869-5878",
+   "palabras": 104,
+   "propias": 77
+  }
+ },
+ "Vin IV.102": {
+  "se": {
+   "ahora": "04-Mahavagga-1.txt:6588-6616",
+   "antes": "04-Mahavagga-1.txt:6588-6614",
+   "palabras": 8,
+   "propias": 8
+  }
+ },
+ "Vin IV.104": {
+  "ke": {
+   "ahora": "06-vin6.txt:8318-8336",
+   "antes": "",
+   "palabras": 84,
+   "propias": 75,
+   "ref": "(Kh) 6 437"
+  }
+ },
+ "Vin IV.112": {
+  "ke": {
+   "ahora": "07-vin7.txt:680-729",
+   "antes": "07-vin7.txt:680-717",
+   "palabras": 47,
+   "propias": 46
+  }
+ },
+ "Vin IV.126": {
+  "ke": {
+   "ahora": "07-vin7.txt:1803-1883",
+   "antes": "",
+   "palabras": 379,
+   "propias": 350,
+   "ref": "(Kh) 7 95"
+  }
+ },
+ "Vin IV.136": {
+  "ke": {
+   "ahora": "07-vin7.txt:2223-2237",
+   "antes": "",
+   "palabras": 63,
+   "propias": 47,
+   "ref": "(Kh) 7 118"
+  }
+ },
+ "Vin IV.33": {
+  "ke": {
+   "ahora": "06-vin6.txt:4761-4772",
+   "antes": "",
+   "palabras": 37,
+   "propias": 31,
+   "ref": "(Kh) 6 250"
+  }
+ },
+ "Vin IV.4": {
+  "ke": {
+   "ahora": "06-vin6.txt:165-211",
+   "antes": "",
+   "palabras": 163,
+   "propias": 150,
+   "ref": "(Kh) 6 10"
+  },
+  "se": {
+   "ahora": "04-Mahavagga-1.txt:140-176",
+   "antes": "04-Mahavagga-1.txt:140-174",
+   "palabras": 6,
+   "propias": 6
+  }
+ },
+ "Vin IV.51": {
+  "ke": {
+   "ahora": "06-vin6.txt:5476-5499",
+   "antes": "",
+   "palabras": 110,
+   "propias": 94,
+   "ref": "(Kh) 6 288"
+  }
+ },
+ "Vin IV.71": {
+  "ke": {
+   "ahora": "06-vin6.txt:6553-6607",
+   "antes": "06-vin6.txt:6553-6594",
+   "palabras": 38,
+   "propias": 36
+  }
+ },
+ "Vin IV.76": {
+  "ke": {
+   "ahora": "06-vin6.txt:6838-6875",
+   "antes": "06-vin6.txt:6857-6875",
+   "palabras": 106,
+   "propias": 58
+  }
+ },
+ "Vin IV.83": {
+  "ke": {
+   "ahora": "06-vin6.txt:7096-7161",
+   "antes": "06-vin6.txt:7096-7109",
+   "palabras": 220,
+   "propias": 196
+  }
+ },
+ "Vin IV.84": {
+  "ke": {
+   "ahora": "06-vin6.txt:7162-7205",
+   "antes": "06-vin6.txt:7162-7187",
+   "palabras": 73,
+   "propias": 59
+  }
+ },
+ "Vin IV.86": {
+  "ke": {
+   "ahora": "06-vin6.txt:7252-7321",
+   "antes": "",
+   "palabras": 277,
+   "propias": 257,
+   "ref": "(Kh) 6 384"
+  }
+ },
+ "Vin IV.92": {
+  "ke": {
+   "ahora": "06-vin6.txt:7641-7676",
+   "antes": "06-vin6.txt:7641-7664",
+   "palabras": 43,
+   "propias": 41
+  }
+ },
+ "Vin IV.96": {
+  "ke": {
+   "ahora": "06-vin6.txt:7950-7995",
+   "antes": "",
+   "palabras": 203,
+   "propias": 133,
+   "ref": "(Kh) 6 418"
+  }
+ },
+ "Vin IV.98": {
+  "ke": {
+   "ahora": "06-vin6.txt:8032-8067",
+   "antes": "",
+   "palabras": 144,
+   "propias": 119,
+   "ref": "(Kh) 6 422"
+  }
+ },
+ "Vin V.104": {
+  "ke": {
+   "ahora": "08-vin8.txt:4969-4981",
+   "antes": "",
+   "palabras": 74,
+   "propias": 62,
+   "ref": "(Kh) 8 264"
+  }
+ },
+ "Vin V.105": {
+  "ke": {
+   "ahora": "08-vin8.txt:5001-5017",
+   "antes": "",
+   "palabras": 70,
+   "propias": 65,
+   "ref": "(Kh) 8 265"
+  }
+ },
+ "Vin V.107": {
+  "ke": {
+   "ahora": "08-vin8.txt:5036-5127",
+   "antes": "08-vin8.txt:5036-5108",
+   "palabras": 81,
+   "propias": 73
+  }
+ },
+ "Vin V.115": {
+  "ke": {
+   "ahora": "08-vin8.txt:5350-5370",
+   "antes": "",
+   "palabras": 106,
+   "propias": 93,
+   "ref": "(Kh) 8 285"
+  }
+ },
+ "Vin V.25": {
+  "ke": {
+   "ahora": "07-vin7.txt:5388-5484",
+   "antes": "",
+   "palabras": 459,
+   "propias": 409,
+   "ref": "(Kh) 7 288"
+  }
+ },
+ "Vin V.32": {
+  "ke": {
+   "ahora": "07-vin7.txt:5999-6316",
+   "antes": "07-vin7.txt:6064-6316",
+   "palabras": 292,
+   "propias": 245
+  }
+ },
+ "Vin V.46": {
+  "ke": {
+   "ahora": "08-vin8.txt:357-367",
+   "antes": "",
+   "palabras": 31,
+   "propias": 29,
+   "ref": "(Kh) 8 20"
+  }
+ },
+ "Vin V.51": {
+  "ke": {
+   "ahora": "08-vin8.txt:742-858",
+   "antes": "08-vin8.txt:742-829",
+   "palabras": 122,
+   "propias": 110
+  }
+ },
+ "Vin V.63": {
+  "ke": {
+   "ahora": "08-vin8.txt:1895-1933",
+   "antes": "08-vin8.txt:1895-1918",
+   "palabras": 71,
+   "propias": 56
+  }
+ },
+ "Vin V.79": {
+  "se": {
+   "ahora": "05-Mahavagga-2.txt:5877-5905",
+   "antes": "05-Mahavagga-2.txt:5877-5902",
+   "palabras": 18,
+   "propias": 18
+  }
+ },
+ "Vin V.97": {
+  "ke": {
+   "ahora": "08-vin8.txt:4826-4838",
+   "antes": "",
+   "palabras": 52,
+   "propias": 49,
+   "ref": "(Kh) 8 256"
+  }
+ },
+ "Vin V.98": {
+  "ke": {
+   "ahora": "08-vin8.txt:4839-4847",
+   "antes": "",
+   "palabras": 50,
+   "propias": 45,
+   "ref": "(Kh) 8 257"
+  }
+ },
+ "Vin V.99": {
+  "ke": {
+   "ahora": "08-vin8.txt:4848-4860",
+   "antes": "",
+   "palabras": 48,
+   "propias": 44,
+   "ref": "(Kh) 8 257"
+  }
+ },
+ "Vin VI.109": {
+  "ke": {
+   "ahora": "10-vin10.txt:2012-2105",
+   "antes": "",
+   "palabras": 412,
+   "propias": 361,
+   "ref": "(Kh) 10 102"
+  }
+ },
+ "Vin VI.112": {
+  "ke": {
+   "ahora": "10-vin10.txt:2273-2389",
+   "antes": "10-vin10.txt:2273-2386",
+   "palabras": 10,
+   "propias": 8
+  }
+ },
+ "Vin VI.12": {
+  "ke": {
+   "ahora": "09-vin9.txt:872-900",
+   "antes": "09-vin9.txt:872-884",
+   "palabras": 62,
+   "propias": 54
+  }
+ },
+ "Vin VI.36": {
+  "ke": {
+   "ahora": "09-vin9.txt:2836-2904",
+   "antes": "09-vin9.txt:2864-2904",
+   "palabras": 111,
+   "propias": 93
+  }
+ },
+ "Vin VI.43": {
+  "ke": {
+   "ahora": "09-vin9.txt:3313-3479",
+   "antes": "09-vin9.txt:3381-3479",
+   "palabras": 281,
+   "propias": 243
+  }
+ },
+ "Vin VI.66": {
+  "se": {
+   "ahora": "06-Cullavagga-1.txt:5004-5019",
+   "antes": "06-Cullavagga-1.txt:5005-5019",
+   "palabras": 5,
+   "propias": 5
+  }
+ },
+ "Vin VI.78": {
+  "se": {
+   "ahora": "06-Cullavagga-1.txt:5657-5779",
+   "antes": "06-Cullavagga-1.txt:5659-5779",
+   "palabras": 14,
+   "propias": 14
+  }
+ },
+ "Vin VI.82": {
+  "ke": {
+   "ahora": "09-vin9.txt:7891-8009",
+   "antes": "09-vin9.txt:7901-8009",
+   "palabras": 17,
+   "propias": 15
+  }
+ },
+ "Vin VII.38": {
+  "ke": {
+   "ahora": "11-vin11.txt:1259-1544",
+   "antes": "11-vin11.txt:1259-1504",
+   "palabras": 78,
+   "propias": 69
+  }
+ },
+ "Vin VII.54": {
+  "ke": {
+   "ahora": "11-vin11.txt:4041-4106",
+   "antes": "11-vin11.txt:4041-4068",
+   "palabras": 162,
+   "propias": 140
+  }
+ },
+ "Vin VII.55": {
+  "ke": {
+   "ahora": "11-vin11.txt:4107-4202",
+   "antes": "11-vin11.txt:4122-4202",
+   "palabras": 44,
+   "propias": 42
+  }
+ },
+ "Vin VII.65": {
+  "ke": {
+   "ahora": "11-vin11.txt:5315-5442",
+   "antes": "11-vin11.txt:5315-5396",
+   "palabras": 185,
+   "propias": 155
+  }
+ },
+ "Vin VIII.10": {
+  "ke": {
+   "ahora": "12-vin12.txt:1605-1710",
+   "antes": "12-vin12.txt:1615-1710",
+   "palabras": 33,
+   "propias": 28
+  }
+ },
+ "Vin VIII.12": {
+  "ke": {
+   "ahora": "12-vin12.txt:1833-1995",
+   "antes": "12-vin12.txt:1833-1991",
+   "palabras": 7,
+   "propias": 6
+  }
+ },
+ "Vin VIII.13": {
+  "se": {
+   "ahora": "08-Parivara.txt:1734-1804",
+   "antes": "08-Parivara.txt:1734-1802",
+   "palabras": 6,
+   "propias": 5
+  }
+ },
+ "Vin VIII.21": {
+  "ke": {
+   "ahora": "12-vin12.txt:2653-2687",
+   "antes": "12-vin12.txt:2653-2683",
+   "palabras": 14,
+   "propias": 14
+  }
+ },
+ "Vin VIII.40": {
+  "ke": {
+   "ahora": "12-vin12.txt:4601-4696",
+   "antes": "12-vin12.txt:4612-4696",
+   "palabras": 37,
+   "propias": 34
+  }
+ },
+ "Vin VIII.52": {
+  "ke": {
+   "ahora": "12-vin12.txt:5877-5922",
+   "antes": "12-vin12.txt:5877-5918",
+   "palabras": 15,
+   "propias": 13
+  }
+ },
+ "Vin VIII.54": {
+  "ke": {
+   "ahora": "12-vin12.txt:5970-6005",
+   "antes": "12-vin12.txt:5970-6002",
+   "palabras": 12,
+   "propias": 12
+  }
+ },
+ "Vv 12": {
+  "ke": {
+   "ahora": "55-vv1.txt:422-458",
+   "antes": "",
+   "palabras": 99,
+   "propias": 90,
+   "ref": "(Kh) 55 20"
+  }
+ },
+ "Vv 17": {
+  "ke": {
+   "ahora": "55-vv1.txt:635-681",
+   "antes": "",
+   "palabras": 128,
+   "propias": 115,
+   "ref": "(Kh) 55 30"
+  }
+ },
+ "Vv 21": {
+  "ke": {
+   "ahora": "55-vv1.txt:805-844",
+   "antes": "",
+   "palabras": 108,
+   "propias": 91,
+   "ref": "(Kh) 55 38"
+  }
+ },
+ "Vv 28": {
+  "ke": {
+   "ahora": "55-vv1.txt:1025-1050",
+   "antes": "",
+   "palabras": 84,
+   "propias": 68,
+   "ref": "(Kh) 55 48"
+  }
+ },
+ "Vv 32": {
+  "ke": {
+   "ahora": "55-vv1.txt:1197-1259",
+   "antes": "",
+   "palabras": 168,
+   "propias": 143,
+   "ref": "(Kh) 55 56"
+  }
+ },
+ "Vv 42": {
+  "ke": {
+   "ahora": "55-vv1.txt:1904-1922",
+   "antes": "",
+   "palabras": 61,
+   "propias": 53,
+   "ref": "(Kh) 55 88"
+  }
+ },
+ "Vv 59": {
+  "ke": {
+   "ahora": "55-vv1.txt:2729-2745",
+   "antes": "",
+   "palabras": 46,
+   "propias": 36,
+   "ref": "(Kh) 55 126"
+  }
+ },
+ "Vv 68": {
+  "ke": {
+   "ahora": "55-vv1.txt:3204-3226",
+   "antes": "",
+   "palabras": 58,
+   "propias": 50,
+   "ref": "(Kh) 55 148"
+  }
+ },
+ "Vv 74": {
+  "ke": {
+   "ahora": "55-vv1.txt:3337-3363",
+   "antes": "",
+   "palabras": 80,
+   "propias": 68,
+   "ref": "(Kh) 55 154"
+  }
+ }
+}

@@ -7251,6 +7251,7 @@ def entries_fingerprint(argv: list) -> dict:
         'peyyāla extendidos de Cᵉ': _fingerprint_of([project_path('data', 'support', 'ce-peyyala.json')]),
         # where each unit begins and ends in Cᵉ
         'ventanas de Cᵉ': _fingerprint_of([os.path.join(workspace_root(), 'data', 'units', 'ce-ventanas.json')]),
+        'tramos alargados de Kᵉ y Sᵉ': _fingerprint_of([project_path('editorial', 'cotejo', 'tramos-bordes.json')]),
         'VRI (vri-xml)': _fingerprint_of(aqui('vri-xml/*.xml')),
         'tailandesa (Canonical)': _fingerprint_of(aqui('Canonical/*')),
         'camboyana (khmer/Canonical)': _fingerprint_of(aqui('khmer/Canonical/*.txt')),
@@ -7379,7 +7380,8 @@ def collation_fingerprint(argv: list) -> str:
     parts['tablas del cotejo'] = _fingerprint_of([project_path(x) for x in (
         'foureditions.json', 'bjt-tree.json', 'ce-apparatus-sigla.json')]
         + [project_path('data', 'support', 'ce-peyyala.json'),
-           os.path.join(workspace_root(), 'data', 'units', 'ce-ventanas.json')])
+           os.path.join(workspace_root(), 'data', 'units', 'ce-ventanas.json'),
+           project_path('editorial', 'cotejo', 'tramos-bordes.json')])
     parts['interruptores'] = repr((NEST, HARMONIZE, THROUGHOUT, DOUBLE_VYA_SPELLING, CROSS_BLOCK, VRI_VL, SUBVARIANTS,
                                     os.environ.get('FOUREDITIONS_MS', '1'),
                                     os.environ.get('FOUREDITIONS_KE', '1'), own_path.ON,
