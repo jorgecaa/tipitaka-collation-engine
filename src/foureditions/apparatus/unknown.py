@@ -833,6 +833,10 @@ def _span(lemma: str, position) -> tuple | None:
     return (end - len(lemma.split()), end) if lemma else (end, end)
 
 
+#: one edition «inserts», several «insert» (28 December 2026: the second was not seen, and 62 omissions were told twice)
+_INSERTS = re.compile(r'\binserts? ')
+
+
 def _no_second_omission(mine: list, sites: list, out: dict, told: collections.Counter) -> None:
     """`OMITS_ADDITION_TWICE`: takes out of `out` the unreliable omissions of the addition notes
     whose edition omits the lemma of the note beside them."""
@@ -846,7 +850,7 @@ def _no_second_omission(mine: list, sites: list, out: dict, told: collections.Co
         omits |= set(_OMITS_RDG.findall(rdgs))
         # an addition: a reading that inserts words, or a note after a mark, which has no lemma
         # of its own to omit («Eᵉ inserts …pe…»)
-        info.append((m.start(), unit, _span(lemma, position), 'inserts' in cited_part or not lemma,
+        info.append((m.start(), unit, _span(lemma, position), bool(_INSERTS.search(cited_part)) or not lemma,
                      omits))
     for k, (start, unit, span, addition, _) in enumerate(info):
         if not addition or span is None or start not in out:

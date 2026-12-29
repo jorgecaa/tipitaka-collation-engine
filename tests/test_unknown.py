@@ -147,6 +147,14 @@ def test_notes_apart_or_two_additions_keep_their_omissions():
     assert 'wit="Ke"' in got[2] and 'wit="Ke"' in got[3]   # additions do not take from each other
 
 
+def test_an_addition_of_two_editions_does_not_omit_it_again_either():
+    """Ud 6.6: «Kᵉ Sᵉ insert neva», in the plural."""
+    raw = UNIT + note(35, 'Kᵉ Sᵉ evaṃdiṭṭhi', 'evaṃdiṭṭhino', 308, '<rdg wit="Ke" reading="evaṃdiṭṭhi"/>') \
+        + note(36, 'Kᵉ Sᵉ insert nāsassato', 'sassato', 309, '<rdg wit="Ke" reading="sassato nāsassato"/>')
+    got, told = run(raw, {35: OMIT.format(w='Ee'), 36: OMIT.format(w='Ee')})
+    assert 'wit="Ee"' in got[35] and 'wit="Ee"' not in got[36]
+
+
 def test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml():
     """Over the published XML, when there is one: no unreliable omission of an addition whose
     edition already omits the lemma of the note beside it."""

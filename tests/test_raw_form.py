@@ -50,6 +50,14 @@ def test_what_a_note_shows_of_it(raw, shown, written):
     assert (got and rf.plain(got)) == written
 
 
+def test_a_note_written_once_stays_when_it_is_written_again():
+    """Vibh I.6: the hyphen of `-pe-` is not that of a word cut."""
+    form = rf.printed('jarāmaraṇaṃ -pe- tena vuccati', 'Ce')
+    once = rf.plain(rf.piece(form, '…pe… tena vuccati'))
+    assert once == '-pe- tena vuccati' == rf.plain(rf.piece(form, once))
+    assert rf.plain(rf.piece(rf.printed('āyasmantaṃ', 'Ce'), '-yasman-')) == '-yasman-'
+
+
 def test_editions_that_print_it_otherwise_go_apart():
     told = collections.Counter()
     forms = {'Ee': [rf.printed("c' eva", 'Ee')], 'Ce': ['ceva'], 'Se': ['ceva']}
@@ -116,3 +124,46 @@ def test_a_word_counts_only_with_its_very_letters():
     assert rf.letters('viriya') != rf.letters('vīriya')
     assert wp._anywhere(_Page('Ee', 'evaṃ vīriya hoti'), 'viriya', rf.letters) == []
     assert wp._anywhere(_Page('Ee', 'evaṃ vīriya hoti'), 'vīriya', rf.letters) == [(1, 1)]
+
+
+def _confirmed(monkeypatch, sig, printed, form, at='X 1#2'):
+    """`confirmed`, with one page whose text is `printed`."""
+    from foureditions.sources import raw_map
+    tokens = printed.split()
+    monkeypatch.setattr(raw_map, 'sheet', lambda s, ref: (tokens, tokens, list(range(len(tokens)))))
+    page = _Page(sig, printed)
+    page.sheets, page.told_runs = {'X 1': tuple(tokens)}, {}
+    return wp.confirmed(page, form, at)
+
+
+@pytest.mark.parametrize('sig, printed, form, where', [
+    ('Ce', 'ca, sabbāni pe’tāni abhibhavitvā', 'sabbāni tāni', ''),                    # Tha-ap 2: no mark in `pe’tāni`
+    ('Ce', 'ca, sabbāni pe’tāni abhibhavitvā', 'sabbāni pe’tāni', 'place'),
+    ('Ee', 'ayaṃ hoti II. KĀLO. Yasmiṃ', 'hoti kālo', ''),                              # SN 46.53: a heading
+    ('Ee', 'buddha- pamukhassa bhikkhusaṃghassa', 'buddhapamukhassa', 'place'),
+    ('Ee', 'mayā paṭihaṅ- khāmi navañ-ca', 'paṭihaṅkhāmi', 'place'),
+    ('Ee', 'dhamme pa jānanto, bhajitabbe', 'pajānanto', 'place'),
+    ('Ee', 'evaṃ pariṇamiṃ ║ la-pe ║ upekhā', 'pariṇamiṃ upekhā', 'place'),
+    ('Se', 'akatupāsano (pts. pat (dkp), 99) bhīru', 'akatupāsano bhīru', 'place'),
+    ('Ke', 'viharati… tatra kho', 'viharati… tatra', 'place'),
+    ('Se', 'evaṃ viriyaṁ hoti', 'vīriyaṃ', ''),
+])
+def test_the_last_word_is_of_the_edition_s_own_text(monkeypatch, sig, printed, form, where):
+    """Jorge, 2026-12-28: what is not confirmed is marked unreliable, and the new style does not show it."""
+    assert _confirmed(monkeypatch, sig, printed, form) == where
+
+
+def test_a_word_of_another_part_of_the_page_does_not_confirm(monkeypatch):
+    text = 'kho evaṃ ' + 'na hoti ' * 6 + 'bhikkhu'
+    assert _confirmed(monkeypatch, 'Se', text, 'bhikkhu') == 'page'
+    assert _confirmed(monkeypatch, 'Se', text, 'bhikkhu', None) == 'unit'
+
+
+def test_what_is_not_confirmed_is_marked_and_leaves_the_text(monkeypatch):
+    monkeypatch.setattr(wp, '_as_printed', lambda rdg, *a: (rdg, None, False))
+    monkeypatch.setattr(wp, 'confirmed', lambda ed, form, at: '' if form == 'hoti kālo' else 'place')
+    note = ('<note type="collation" n="1" agree3="Ce Ee" agree2="">Cᵉ hotu; Eᵉ inserts kālo<app lemma="hoti" base-position="9">'
+            '<rdg wit="Ce" reading="hotu"/><rdg wit="Ee" reading="hoti kālo"/></app></note>')
+    new = wp._note_as_printed(note, {'Ce': _Page('Ce', 'hotu'), 'Ee': _Page('Ee', 'hoti kālo')}, None, {})
+    assert '<rdg wit="Ee" reading="hoti kālo" unreliable="true"/>' in new and '<rdg wit="Ce" reading="hotu"/>' in new
+    assert '>Cᵉ hotu ‖ Eᵉ hoti kālo<app' in new and 'agree3="Ce"' in new

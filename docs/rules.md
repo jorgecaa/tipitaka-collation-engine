@@ -646,6 +646,15 @@ print a reading differently are told apart in the note.
   edition: `atha`, where Kᵉ prints `athakho`. Some of these are true variants. Where the edition has no page to read,
   nothing is set aside.
 
+**The last word is of the edition's own text** (`CONFIRMED`, `confirmed`; the same day). Whatever was decided before, every
+reading still reliable is looked for in the text as the source has it, letter by letter and with nothing in between but
+marks of abbreviation, brackets and references: at its address, give or take four words, or, without an address, on the pages of
+the unit. One that is not there is marked `unreliable`: the full XML shows it so, and the new style does not have it. It takes out
+headings of the PTS given as text (`hoti kālo`, SN 46.53, where `II. KĀLO.` is a heading), words that an `etc.` stands for, the
+beginning of the next sutta, and `sabbāni tāni` (Tha-ap 2), where Cᵉ prints `sabbāni pe’tāni`. `pe` is a mark only where it stands
+alone. A reading with neither an address nor a page to read is not confirmed either, though it may be right: 37 of Eᵉ, in
+the Yamaka and the Cūḷaniddesa.
+
 **Its place on the page.** Only words with the very same letters count.
 
 | Attribute | On | Meaning |

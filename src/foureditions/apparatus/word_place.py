@@ -15,7 +15,8 @@ for the word on the page finds another. Two things are added to the `<rdg>`:
 
 Before that, each reading is written as its edition prints it (`raw_form`; the form the collation
 compared stays in `compared`), and one whose words are not in the edition's pages is no longer
-reliable.
+reliable. The last word is of `confirmed`: whatever was decided before, a reading that the edition's own
+text does not have at its place is marked unreliable, and so the new style, cut after this, has none.
 
 It reads the notes, the base and the editions' pages; the base, the lemmas and what is said of each
 edition do not change (`_bare`). It runs last (`unknown.run`), and may be run over an XML already made."""
@@ -39,6 +40,9 @@ from foureditions.apparatus import raw_form
 
 #: the readings in the form of their edition (`raw_form`). `False`: in the form compared, as before
 AS_PRINTED = True
+#: a reading is reliable only if the edition's own text has it, letter by letter, at its address; without an address,
+#: on a page of the unit (`confirmed`). `False`: without this last check
+CONFIRMED = True
 SHEET_OF = {'Ee': 'pts', 'Ce': 'bjt', 'Se': 'se', 'Ke': 'ke', 'Ms': 'ms'}
 _UNIT = re.compile(r'<note type="collation-unit"[^>]*? unit="([^"]*)"')
 _NOTE = re.compile(r'<note type="collation" .*?</note>', re.S)
@@ -158,7 +162,7 @@ class _Edition:
         for ref, text in sheets:
             if ref not in self.sheets:
                 self.sheets[ref] = _sheet(sig, ref) or tuple(text.split())
-        self.words, self.at, self.index, self.run, self.raw = [], [], {}, None, None
+        self.words, self.at, self.index, self.run, self.raw, self.told_runs = [], [], {}, None, None, {}
         for ref, words in self.sheets.items():
             for k, w in enumerate(words, 1):
                 for x in _compared(w):
@@ -563,6 +567,110 @@ def _in_the_raw_text(ed: _Edition, said: str) -> bool:
     return any(f' {said.strip()} ' in x for x in ed.raw)
 
 
+BESIDE = 4             # words of the edition's text looked at on each side of an address
+
+
+def _runs(ed: _Edition, ref: str) -> tuple:
+    """`(the runs of letters of the page's text, the first of each printed word, the printed word of each word of
+    the sheet)`; the sheet's own words where there is no other text."""
+    if ref not in ed.told_runs:
+        from foureditions.sources import raw_map
+        try:
+            got = raw_map.sheet(ed.sig, ref)
+        except Exception:        # a segment cited by its range: no page of its own to read
+            got = None
+        words = ed.sheets.get(ref) or ()
+        tokens, token_of = (got[1], got[2]) if got else (words, range(len(words)))
+        out, first, inside = [], [], _bracketed(tokens)
+        if ed.sig == 'Ce' and got:           # who speaks, in the Kathāvatthu (`Sa.`, `Pa. Pu:`): not of the text
+            text = {t for t in token_of if t is not None}
+            inside.update((k, False) for k, t in enumerate(tokens)
+                          if k not in text and k not in inside and re.search(r'[.:]$', t) and len(t) < 9)
+        for k, t in enumerate(tokens):
+            first.append(len(out))
+            if inside.get(k) is None and k in inside:                   # the PTS's page: never of the text
+                continue
+            cut = re.search(r'[(\[]', t).start() if k in inside and inside[k] else 0       # `dukkhā(PTS. M I, 186)`
+            out += [(w, mark, False) for w, mark in raw_form.runs(t[:cut], ed.sig)]
+            out += [(w, mark, k in inside) for w, mark in raw_form.runs(t[cut:], ed.sig)]
+        ed.told_runs[ref] = out, first + [len(out)], token_of
+    return ed.told_runs[ref]
+
+
+BRACKETS = 12           # words in brackets at most: a reference, a speaker; more is text
+
+
+def _bracketed(tokens: list) -> dict:
+    """The printed words between brackets, what stands between two words of the text (`[devatā:]`, `(mudu)`): True for
+    the one that opens them, else False; None in a reference to the PTS (`(PTS. Pat (Dkp), 7)`)."""
+    out, start, depth = {}, None, 0
+    for k, t in enumerate(tokens):
+        if start is not None and k - start >= BRACKETS:
+            start, depth = None, 0
+        opened = t.count('(') + t.count('[')
+        if opened and start is None:
+            start = k
+        depth = max(0, depth + opened - t.count(')') - t.count(']')) if start is not None else 0
+        if start is not None and not depth:
+            pts = tokens[start].lower().lstrip('([').startswith('pts')
+            out.update((q, None if pts else q == start) for q in range(start, k + 1))
+            start = None
+    return out
+
+
+def _has(runs: list, form: str) -> bool:
+    """Whether `runs` have the letters of `form` one after another, from the start of a run to the end of one: with
+    the marks in both, or without them in both; with what stands in brackets, or without it."""
+    for marks, brackets in ((True, True), (False, True), (True, False), (False, False)):
+        mine = [w for t in form.split() for w, mark in raw_form.runs(t, '') if marks or not mark]
+        want = ''.join(mine)
+        text, starts, ends, n = [], set(), set(), 0
+        for w, mark, inside in runs:
+            if (marks or not mark) and (brackets or not inside):
+                starts.add(n)
+                text.append(w)
+                n += len(w)
+                ends.add(n)
+        text = ''.join(text)
+        i = text.find(want) if want else -1
+        while i >= 0:
+            if i in starts and i + len(want) in ends:
+                return True
+            i = text.find(want, i + 1)
+    return False
+
+
+def confirmed(ed: _Edition, form: str, at: str) -> str:
+    """Where the edition's own text has the reading, letter by letter: `place`, at its address; `page`, elsewhere on
+    the pages of its address; `unit`, without an address, on a page of the unit; '' nowhere. It reads the text as
+    the source has it, and not the words the collation made of it."""
+    m, here = _AT.match(at or ''), _addressed(ed, at)
+    if here:
+        first_, last_ = ed.at[here[0]], ed.at[here[1]]
+        refs = list(dict.fromkeys(r for r, _ in ed.at[here[0]:here[1] + 1]))
+    elif m:                                  # the pages of the unit are not at hand: those of the address
+        first_, last_ = (m.group(1), int(m.group(2))), (m.group(4) or m.group(1), int(m.group(5) or m.group(3) or m.group(2)))
+        refs = list(dict.fromkeys((first_[0], last_[0])))
+    else:
+        refs = list(dict.fromkeys(r for r, _ in ed.at))
+    pages = [_runs(ed, r) for r in refs]
+    here = bool(m and all(p[0] for p in pages) and first_[1] <= len(pages[0][2]) and last_[1] <= len(pages[-1][2]))
+    if here:
+        near = []
+        for n, (runs, first, token_of) in enumerate(pages):
+            a, b = 0, len(first) - 1
+            if n == 0:
+                t = token_of[first_[1] - 1]
+                a = max(0, t - BESIDE) if t is not None else 0
+            if n == len(pages) - 1:
+                t = token_of[last_[1] - 1]
+                b = min(b, t + 1 + BESIDE) if t is not None else b
+            near += runs[first[a]:first[b]]
+        if _has(near, form):
+            return 'place'
+    return ('page' if here else 'unit') if _has([x for runs, _, _ in pages for x in runs], form) else ''
+
+
 def _without(rdg: str, name: str, value: str) -> str:
     """`rdg` with the attribute `name` changed to `value`."""
     return re.sub(rf' {name}=("[^"]*"|\'[^\']*\')', lambda m: f' {name}="{html.escape(value, quote=True)}"', rdg, count=1)
@@ -601,6 +709,11 @@ def _note_as_printed(note: str, editions: dict, paired_of, told: dict) -> str:
                                       told.setdefault(s, collections.Counter()),
                                       '' if 'unreliable' in a or 'set-aside' in a else shown.get(s, ''))
         cited_ = 'unreliable' not in a and 'set-aside' not in a
+        if CONFIRMED and cited_ and not gone:
+            b = {k: html.unescape(x or y) for k, x, y in _ATTR.findall(new)}
+            where = confirmed(ed, b['reading'], b.get('at')) if ed.words or b.get('at') else ''
+            told[s]['confirmada: ' + (where or 'no')] += 1
+            gone = where not in ('place', 'unit')
         if form and cited_:
             forms.setdefault(s, []).append(form)
         if gone and cited_:

@@ -107,6 +107,31 @@ def printed(raw: str, sig: str) -> str:
     return re.sub(f'^(?:{_MARK.pattern}|\\s)+|(?:{_MARK.pattern}|\\s)+$', '', form)
 
 
+_RUN = re.compile(r'[^\W\d_]+')
+_JOINS = _QUOTES + '-'
+
+
+def runs(token: str, sig: str) -> list:
+    """`[(letters, is it a mark)]` of each run of letters in a word of the edition's text. A mark stands alone:
+    `-pe-`, `viharati…pe…`; not the «pe» of `pe’tāni` nor, in Eᵉ, the «pa» of `ti-pa-duve`."""
+    text = token.lower().replace('ṁ', 'ṃ').translate(_JOINED)
+    if sig == 'Ke':
+        text = text.replace('nṭ', 'nt')
+    out = []
+    if re.fullmatch(r'\W*(?:pe|pa|la)-(?:pe|pa|la)\W*', text):          # `la-pe`
+        return [(w, True) for w in _RUN.findall(text)]
+    for m in _RUN.finditer(text):
+        a, b = m.span()
+        mark = m.group(0) in _MARKS
+        if mark:
+            before = a > 1 and text[a - 1] in _JOINS and text[a - 2].isalpha()
+            after = b + 1 < len(text) and text[b] in _JOINS and text[b + 1].isalpha()
+            both = before and after and sig != 'Ee' and text[a - 1] == text[b] == '-'       # `anantara-pe-diṭṭhi`
+            mark = both or not before and not after
+        out.append((m.group(0).replace('ṅ', 'ṃ'), mark))      # `saṅ-` at the end of a line, `khaṃ` on the next
+    return out
+
+
 def _spots(form: str) -> list:
     """Where each letter of `form` is, the marks aside."""
     out, inside = [], False
@@ -128,7 +153,10 @@ def piece(form: str, shown: str):
         return None
     if part == whole:
         return form
-    head, tail = shown.lstrip().startswith('-'), shown.rstrip().endswith('-')
+    # a hyphen says that the word is cut (`-ṅka-`), but not that of a mark: `-pe- tena`, of a note already written
+    marks = [m.span() for m in _MARK_IN.finditer(shown)]
+    head = shown.lstrip().startswith('-') and not any(not shown[:a].strip() for a, _ in marks)
+    tail = shown.rstrip().endswith('-') and not any(not shown[b:].strip() for _, b in marks)
     if head and tail:
         if whole.count(part) != 1:
             return None
