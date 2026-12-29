@@ -145,8 +145,9 @@ python -m tipitaka_collation_engine regenerate --all --files s0301m
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
 ```
 
-Result of the complete regeneration of 29 December 2026 on the development computer (Python 3.14, compiled):
-`60a5730bfd71934067fa821e8e0d0e5e6d17efa05001be893d8d26e46eca6b9d`. It was not checked from a
+The file of version 0.2.0, of 29 December 2026: the complete regeneration on the development computer (Python 3.14, compiled),
+with the false readings set aside and the lines of Cᵉ added afterwards:
+`8ef92e5b2954ba51bb9467ff524f129fabcb24a417ff533d218235ae8d073385`. It was not checked from a
 new copy of the project with DPD v0.4.20261124.
 
 It does not run in pure Python (since 13 December 2026): if a module is not compiled, or was

@@ -1,6 +1,30 @@
 # Changelog
 
-## 0.2.0 — unreleased
+## 0.2.0 — 2026-12-29
+
+The XML files: 297,474 notes in the full version (298,468 in 0.1.0) and 187,614 in the new style (169,310).
+Of every 100 readings they should have by their own rules, the new style has 96 and the full version 98.
+0.1.0 gave 78.2% and 83.3%, measured in another way: the figures cannot be compared. The README tells each step.
+
+- Each edition is collated alone with the Burmese text, and the notes are joined afterwards.
+- The edges of each unit are found in Eᵉ and Cᵉ, and headings are no longer variants. The pages of Cᵉ that
+  belong to each unit are worked out beforehand, from the two editions aligned book by book.
+- 399 more units are compared: 6,648 in all.
+- The Paṭṭhāna has an algorithm of its own. Eᵉ is read there, in the Yamaka and in the Cūḷaniddesa.
+- The passages that Cᵉ writes out where the Burmese text abbreviates are recognised.
+- Changes of order between editions are told.
+- Every reading is given as its edition prints it, with its page, line and word. The line of Cᵉ is a calculation.
+- Every reading is looked for in its edition's own text. One that is not at its place is marked unreliable, and
+  the new style does not show it.
+- Lists of false readings, checked one by one, are applied to the finished files. In the last ones: 4,887 places
+  where a note said that an edition inserts «…pe…» and the page has only dots or «etc.», and 42 errors of the
+  digital text of Sᵉ. The texts of the editions themselves are not corrected.
+- The new style shows `vīriya` / `viriya` in every word, a spelling of the PTS alone, and a spelling that the VRI's
+  own note reports. It does not show vowels in contact nor declared abbreviations.
+- Cᵉ updated to tipitaka.lk of 27 December 2026, and the VRI text of the same day.
+- All the modules of the collation are compiled and must be: it needs a processor with AVX2, uses three cores and keeps
+  the dictionary and the editions in memory.
+- The complete test suite was not run on this version.
 
 ## 0.1.0 — 2026-12-14
 

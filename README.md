@@ -132,7 +132,7 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# 60a5730bfd71934067fa821e8e0d0e5e6d17efa05001be893d8d26e46eca6b9d
+# 8ef92e5b2954ba51bb9467ff524f129fabcb24a417ff533d218235ae8d073385
 ```
 
 That is the file made on 29 December 2026 on the development computer. It was not checked
