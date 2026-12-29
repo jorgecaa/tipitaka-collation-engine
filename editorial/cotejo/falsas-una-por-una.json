@@ -1,5 +1,5 @@
 {
- "descripcion": "Lecturas y ausencias falsas, comprobadas una por una contra el texto de la edición, que ninguna regla de `apparatus/last_check.py` separa de una buena. Se apartan al final, las haya admitido quien las haya admitido (`collated.false_one_by_one`). «posicion» y «lema» son los de la nota; «lectura» vacía es una ausencia. Una fila que ya no coincide con ninguna nota no hace nada.",
+ "descripcion": "Lecturas y ausencias falsas, comprobadas una por una contra el texto de la edición, que ninguna regla de `apparatus/last_check.py` separa de una buena. Se apartan al final, las haya admitido quien las haya admitido (`collated.false_one_by_one`). «posicion» y «lema» son los de la nota; «lectura» vacía es una ausencia. Una fila que ya no coincide con ninguna nota no hace nada. «clase», donde está, dice de dónde viene la falsa: «título», un encabezado de la edición, que ella sí imprime, comparado como si fuera del texto; «sutta vecino», el texto de otro sutta de la misma página, comparado con este.",
  "lecturas": [
   {
    "unidad": "Kv I.85",
@@ -567,6 +567,3158 @@
    "posicion": 11,
    "lema": "atha kho",
    "lectura": ""
+  },
+  {
+   "unidad": "Dhs I.11",
+   "testigo": "Ce",
+   "posicion": 5128,
+   "lema": "araṇā atthuddhāro niṭṭhito dhammasaṅgaṇīpakaraṇaṃ niṭṭhitaṃ",
+   "lectura": "araṇāti piṭṭhidukaṃ aṭṭhakathākaṇḍaṃ niṭṭhitaṃ dhammasaṅgaṇippakaraṇaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vibh I.6",
+   "testigo": "Ee",
+   "posicion": 7361,
+   "lema": "hoti",
+   "lectura": "hoti kusalavipākasaṅkhāramūlakaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.1",
+   "testigo": "Ce",
+   "posicion": 84,
+   "lema": "paṭhamanayo",
+   "lectura": "mātikā niṭṭhitā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.3",
+   "testigo": "Se",
+   "posicion": 1,
+   "lema": "cakkhāyatanena",
+   "lectura": "saṅgahitenāsaṅgahitapadaniddeso cakkhvāyatanena",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.3",
+   "testigo": "Ke",
+   "posicion": 226,
+   "lema": "saṅgahitenaasaṅgahitapadaniddeso dutiyo tatiyanayo asaṅgahitenasaṅgahitapadaniddeso",
+   "lectura": "saṅgahitenaasaṅgahitapadaniddeso niṭṭhito asaṅgahitenasaṅgahitapadaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.5",
+   "testigo": "Ke",
+   "posicion": 217,
+   "lema": "tiṃsavidhāti saṅgahitenasaṅgahitapadaniddeso catuttho pañcamanayo asaṅgahitenaasaṅgahitapadaniddeso",
+   "lectura": "saṅgahitenasaṅgahitapadaniddeso niṭṭhito asaṅgahitenaasaṅgahitapadaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.6",
+   "testigo": "Ke",
+   "posicion": 1479,
+   "lema": "asaṅgahitenaasaṅgahitapadaniddeso pañcamo chaṭṭhanayo",
+   "lectura": "asaṅgahitenaasaṅgahitapadaniddeso niṭṭhito sampayogavippayogapadaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.6",
+   "testigo": "Se",
+   "posicion": 1479,
+   "lema": "asaṅgahitenaasaṅgahitapadaniddeso pañcamo chaṭṭhanayo",
+   "lectura": "asaṅgahitenāsaṅgahitapadaniddeso niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.7",
+   "testigo": "Ke",
+   "posicion": 1911,
+   "lema": "chaṭṭho sattamanayo",
+   "lectura": "niṭṭhito sampayuttena vippayuttapadaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.7",
+   "testigo": "Se",
+   "posicion": 1911,
+   "lema": "chaṭṭho sattamanayo",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.8",
+   "testigo": "Ke",
+   "posicion": 357,
+   "lema": "sattamo aṭṭhamanayo",
+   "lectura": "niṭṭhito vippayuttena sampayuttapadaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.8",
+   "testigo": "Se",
+   "posicion": 357,
+   "lema": "sattamo aṭṭhamanayo",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.10",
+   "testigo": "Ke",
+   "posicion": 1058,
+   "lema": "navamo dasamanayo",
+   "lectura": "niṭṭhito vippayuttena vippayuttapadaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.10",
+   "testigo": "Se",
+   "posicion": 1058,
+   "lema": "navamo dasamanayo",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.11",
+   "testigo": "Se",
+   "posicion": 1854,
+   "lema": "dasamo ekādasamanayo",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.13",
+   "testigo": "Ce",
+   "posicion": 979,
+   "lema": "sampayuttenasaṅgahitāsaṅgahitapadaniddeso dvādasamo terasamanayo",
+   "lectura": "sampayuttena saṅgahita asaṅgahitapadaniddeso niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.14",
+   "testigo": "Ke",
+   "posicion": 760,
+   "lema": "terasamo cuddasamanayo",
+   "lectura": "niṭṭhito vippayuttena saṅgahitāsaṅgahitapadaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.14",
+   "testigo": "Se",
+   "posicion": 760,
+   "lema": "terasamo cuddasamanayo",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh IV.1",
+   "testigo": "Ce",
+   "posicion": 18969,
+   "lema": "niṭṭhitaṃ",
+   "lectura": "niṭṭhitaṃ dutiyo bhāgo niṭṭhito abhidhammapiṭake paṭṭhānappakaraṇaṃ tatiyo bhāgo namo tassa bhagavato arahato sammāsambuddhassa duka paṭṭhānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.1",
+   "testigo": "Se",
+   "posicion": 24481,
+   "lema": "avigate pañca saṅkhittaṃ",
+   "lectura": "cittadukakusalattikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.1",
+   "testigo": "Se",
+   "posicion": 26750,
+   "lema": "avigate nava saṅkhittaṃ",
+   "lectura": "upādādukakusalattikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.1",
+   "testigo": "Se",
+   "posicion": 27006,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.1",
+   "testigo": "Se",
+   "posicion": 30134,
+   "lema": "avigate nava saṅkhittaṃ",
+   "lectura": "sappītikadukakusalattikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.1",
+   "testigo": "Se",
+   "posicion": 31796,
+   "lema": "avigate ekaṃ saṅkhittaṃ",
+   "lectura": "saraṇadukavitakkattikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.1",
+   "testigo": "Se",
+   "posicion": 31956,
+   "lema": "avigate ekaṃ saṅkhittaṃ",
+   "lectura": "saraṇadukadassanattikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.1",
+   "testigo": "Ce",
+   "posicion": 33052,
+   "lema": "dhammānulome",
+   "lectura": "piṭṭhi kusala dukatikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.2",
+   "testigo": "Se",
+   "posicion": 9899,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.2",
+   "testigo": "Ce",
+   "posicion": 10036,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.2",
+   "testigo": "Se",
+   "posicion": 10036,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.2",
+   "testigo": "Se",
+   "posicion": 15457,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.2",
+   "testigo": "Se",
+   "posicion": 15575,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.2",
+   "testigo": "Se",
+   "posicion": 17864,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.2",
+   "testigo": "Se",
+   "posicion": 19703,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.2",
+   "testigo": "Se",
+   "posicion": 20471,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.5",
+   "testigo": "Se",
+   "posicion": 2063,
+   "lema": "sabbattha vitthāro",
+   "lectura": "sabbattha vitthāro kusalattikamaggārammaṇattikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.5",
+   "testigo": "Se",
+   "posicion": 2078,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.5",
+   "testigo": "Se",
+   "posicion": 2093,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.5",
+   "testigo": "Se",
+   "posicion": 2499,
+   "lema": "saṅkhittaṃ",
+   "lectura": "kusalattikājjhattārammaṇattikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.5",
+   "testigo": "Se",
+   "posicion": 2755,
+   "lema": "saṅkhittaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.3",
+   "testigo": "Se",
+   "posicion": 1715,
+   "lema": "vitthāro",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.3",
+   "testigo": "Se",
+   "posicion": 2181,
+   "lema": "ekaṃ",
+   "lectura": "niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.3",
+   "testigo": "Se",
+   "posicion": 2553,
+   "lema": "paṭicca",
+   "lectura": "paṭicca āsavagocchakadukahetudukaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.3",
+   "testigo": "Se",
+   "posicion": 2650,
+   "lema": "paṭicca",
+   "lectura": "paṭicca mahantaradukahetudukaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.3",
+   "testigo": "Se",
+   "posicion": 2655,
+   "lema": "paṭicca",
+   "lectura": "paṭicca upādānagocchakadukahetudukaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh V.3",
+   "testigo": "Se",
+   "posicion": 2660,
+   "lema": "paṭicca",
+   "lectura": "paṭicca kilesagocchakadukahetudukaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh VI.20",
+   "testigo": "Ce",
+   "posicion": 2279,
+   "lema": "vitthāretabbaṃ",
+   "lectura": "vitthāretabbaṃ dukadukapaṭṭhānaṃ niṭṭhitaṃ dhammapaccayānuloma paṭṭhānaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh VI.20",
+   "testigo": "Ce",
+   "posicion": 2286,
+   "lema": "paṭṭhānaṃ",
+   "lectura": "paṭṭhānaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ce",
+   "posicion": 176,
+   "lema": "ekakaṃ dukauddeso dve puggalā",
+   "lectura": "ekaka mātikā niṭṭhitā duka mātikā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ce",
+   "posicion": 432,
+   "lema": "tikaṃ catukkauddeso cattāro puggalā",
+   "lectura": "tiki mātikā niṭṭhitā catukka mātikā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ce",
+   "posicion": 822,
+   "lema": "catukkaṃ pañcakauddeso pañca puggalā",
+   "lectura": "catukka mātikā niṭṭhitā pañcaka mātikā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ce",
+   "posicion": 959,
+   "lema": "pañcakaṃ chakkauddeso cha puggalā",
+   "lectura": "pañcaka mātikā niṭṭhitā chakka mātikā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ce",
+   "posicion": 1062,
+   "lema": "chakkaṃ sattakauddeso satta puggalā",
+   "lectura": "chakka mātikā niṭṭhitā sattaka mātikā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ce",
+   "posicion": 1100,
+   "lema": "sattakaṃ aṭṭhakauddeso aṭṭha puggalā",
+   "lectura": "sattaka mātikā niṭṭhitā aṭṭhaka mātikā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ce",
+   "posicion": 1109,
+   "lema": "aṭṭhakaṃ navakauddeso nava puggalā",
+   "lectura": "aṭṭhaka mātikā niṭṭhitā navaka mātikā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ce",
+   "posicion": 1122,
+   "lema": "navakaṃ dasakauddeso dasa puggalā",
+   "lectura": "navaka mātikā niṭṭhitā dasaka mātikā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.16",
+   "testigo": "Ke",
+   "posicion": 2302,
+   "lema": "dukapuggalapaññatti",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.17",
+   "testigo": "Ke",
+   "posicion": 1577,
+   "lema": "dukaniddeso tikapuggalapaññatti",
+   "lectura": "dukaniddeso niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.17",
+   "testigo": "Se",
+   "posicion": 1577,
+   "lema": "dukaniddeso tikapuggalapaññatti",
+   "lectura": "dukaniddeso niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.18",
+   "testigo": "Ke",
+   "posicion": 2718,
+   "lema": "catukkapuggalapaññatti",
+   "lectura": "catukkaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.20",
+   "testigo": "Ce",
+   "posicion": 5412,
+   "lema": "pañcakapuggalapaññatti",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.20",
+   "testigo": "Ke",
+   "posicion": 5412,
+   "lema": "pañcakapuggalapaññatti",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.20",
+   "testigo": "Se",
+   "posicion": 5412,
+   "lema": "pañcakapuggalapaññatti",
+   "lectura": "niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.21",
+   "testigo": "Ke",
+   "posicion": 1335,
+   "lema": "chakkapuggalapaññatti",
+   "lectura": "niṭṭhito chakkaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.22",
+   "testigo": "Ke",
+   "posicion": 123,
+   "lema": "sattakapuggalapaññatti",
+   "lectura": "niṭṭhito sattakaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.23",
+   "testigo": "Ke",
+   "posicion": 411,
+   "lema": "aṭṭhakapuggalapaññatti",
+   "lectura": "niṭṭhito aṭṭhakaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.24",
+   "testigo": "Se",
+   "posicion": 1,
+   "lema": "tattha",
+   "lectura": "aṭṭhakaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.24",
+   "testigo": "Ke",
+   "posicion": 28,
+   "lema": "navakapuggalapaññatti",
+   "lectura": "niṭṭhito navakaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.25",
+   "testigo": "Ke",
+   "posicion": 240,
+   "lema": "dasakapuggalapaññatti",
+   "lectura": "niṭṭhito dasakaniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Dhātuk I.26",
+   "testigo": "Se",
+   "posicion": 39,
+   "lema": "puggalapaññattipakaraṇaṃ niṭṭhitaṃ",
+   "lectura": "puggalapaññattippakaraṇaṃ chabhāṇavāraṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Kv I.1",
+   "testigo": "Se",
+   "posicion": 10305,
+   "lema": "aṭṭhakaniggahapeyyālā sandhāvaniyā",
+   "lectura": "puggalakathā aṭṭhaniggahapeyyālā sandhāvaniyā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Kv I.53",
+   "testigo": "Ee",
+   "posicion": 639,
+   "lema": "sanidassananti",
+   "lectura": "sanidassananti paṭhavīdhātu sanidassanātiādikathā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Kv I.87",
+   "testigo": "Se",
+   "posicion": 1,
+   "lema": "sattakkhattuparamo",
+   "lectura": "sattakkhattuṃparamakathā sattakkhattuṃparamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Yam I.6",
+   "testigo": "Se",
+   "posicion": 9046,
+   "lema": "uppādanirodhavāro",
+   "lectura": "uppādanirodhavāraṃ niṭṭhitaṃ pavattivāro",
+   "clase": "título"
+  },
+  {
+   "unidad": "Yam II.1",
+   "testigo": "Ke",
+   "posicion": 5908,
+   "lema": "nirujjhittha",
+   "lectura": "nirujjhittha missakavāraniddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh I.2",
+   "testigo": "Ce",
+   "posicion": 1221,
+   "lema": "paccayaniddeso pucchāvāro paccayānulomaṃ ekamūlakaṃ kusalapadaṃ",
+   "lectura": "paccayaniddeso niṭṭhito pucchāvāro paṭiccavāro",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh II.1",
+   "testigo": "Ce",
+   "posicion": 4707,
+   "lema": "paccanīyaṃ",
+   "lectura": "paccanīyaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh II.1",
+   "testigo": "Se",
+   "posicion": 5904,
+   "lema": "sampayuttavāro sampayuttavāropi vitthāretabbo pañhāvāro paccayānulomaṃ vibhaṅgavāro hetupaccayo",
+   "lectura": "sampayuttavāropi vitthāretabbo saṃsaṭṭhavāro niṭṭhito pañhāvāro",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh II.1",
+   "testigo": "Ce",
+   "posicion": 27244,
+   "lema": "niṭṭhitaṃ",
+   "lectura": "niṭṭhitaṃ paṭhamabhāgo niṭṭhito abhidhammapiṭake paṭṭhānappakaraṇaṃ dutiyo bhāgo namo tassa bhagavato arahato sammāsambuddhassa tikapaṭṭhānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh III.1",
+   "testigo": "Ee",
+   "posicion": 21165,
+   "lema": "nava",
+   "lectura": "nava paccaniyaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh III.1",
+   "testigo": "Ee",
+   "posicion": 21831,
+   "lema": "gaṇetabbā",
+   "lectura": "gaṇetabbā paccaniyaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh III.1",
+   "testigo": "Ee",
+   "posicion": 24617,
+   "lema": "dve",
+   "lectura": "dve paccaniyānulomaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh III.1",
+   "testigo": "Ee",
+   "posicion": 25150,
+   "lema": "cha",
+   "lectura": "cha anulomaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh III.1",
+   "testigo": "Ee",
+   "posicion": 27092,
+   "lema": "nava",
+   "lectura": "nava anulomaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh III.1",
+   "testigo": "Ee",
+   "posicion": 27234,
+   "lema": "nava",
+   "lectura": "nava paccaniyaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Paṭṭh III.1",
+   "testigo": "Ee",
+   "posicion": 27257,
+   "lema": "nava",
+   "lectura": "nava saṅkhittaṃ anulomapaccaniyaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "DN 23",
+   "testigo": "Ke",
+   "posicion": 3645,
+   "lema": "vipākoti",
+   "lectura": "vipākoti paṭhamabhāṇavāraṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "DN 23",
+   "testigo": "Se",
+   "posicion": 3645,
+   "lema": "vipākoti",
+   "lectura": "vipākoti paṭhamabhāṇavāraṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "DN 33",
+   "testigo": "Ke",
+   "posicion": 8203,
+   "lema": "devamanussānanti",
+   "lectura": "devamanussānanti saṅgītiyadasakaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "MN 30",
+   "testigo": "Ce",
+   "posicion": 1641,
+   "lema": "tassuddānaṃ moḷiyaphaggunariṭṭhañca",
+   "lectura": "opammavaggo tatiyo tassa vaggassa uddānaṃ moliyaphaggunariṭṭha ca",
+   "clase": "título"
+  },
+  {
+   "unidad": "MN 61",
+   "testigo": "Ke",
+   "posicion": 2,
+   "lema": "evaṃ me",
+   "lectura": "paṭhamaṃ cūḷarāhulovādasuttaṃ evammeva",
+   "clase": "título"
+  },
+  {
+   "unidad": "MN 80",
+   "testigo": "Ce",
+   "posicion": 919,
+   "lema": "tassuddānaṃ puṇḍarīaggisahakathināmo",
+   "lectura": "paribbājakavaggo tatiyo tassa vaggassa uddānaṃ puṇḍarī aggi sahā kathināmo",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 3.25",
+   "testigo": "Ee",
+   "posicion": 377,
+   "lema": "tatiyo vaggo",
+   "lectura": "kosalasaṃyuttaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 3.25",
+   "testigo": "Se",
+   "posicion": 377,
+   "lema": "tatiyo vaggo",
+   "lectura": "kosalasaṃyuttaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 3.25",
+   "testigo": "Ke",
+   "posicion": 387,
+   "lema": "kosalapañcakanti",
+   "lectura": "kosalapañcakaṃ kosalasaṃyuttaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 4.25",
+   "testigo": "Ce",
+   "posicion": 28,
+   "lema": "vilikhanto",
+   "lectura": "vilikhantoti māradhītusuttaṃ uruvelāyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 8.12",
+   "testigo": "Ee",
+   "posicion": 76,
+   "lema": "cetopariyāyakovidoti",
+   "lectura": "cetopariyāyakovidoti vaṅgīsatherasaṃyuttaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 10.1",
+   "testigo": "Ee",
+   "posicion": 3,
+   "lema": "evaṃ me sutaṃ",
+   "lectura": "yakkhasaṃyuttaṃ indako",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 17.38-43",
+   "testigo": "Ke",
+   "posicion": 76,
+   "lema": "terasamaṃ",
+   "lectura": "terasa bhedavaggo",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 20.12",
+   "testigo": "Ce",
+   "posicion": 63,
+   "lema": "siṅgālakāti",
+   "lectura": "sigālakāti opammasaṃyuttaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 22.63",
+   "testigo": "Ce",
+   "posicion": 11,
+   "lema": "evaṃ me sutaṃ ekaṃ samayaṃ bhagavā sāvatthiyaṃ viharati jetavane anāthapiṇḍikassa",
+   "lectura": "suttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 22.102",
+   "testigo": "Ee",
+   "posicion": 305,
+   "lema": "dasamo tassuddānaṃ",
+   "lectura": "samatto tatra uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 22.102",
+   "testigo": "Ce",
+   "posicion": 332,
+   "lema": "vuccatīti antavaggo",
+   "lectura": "vuccati uparipaṇṇāsako antavaggo",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 22.125",
+   "testigo": "Ee",
+   "posicion": 116,
+   "lema": "dvādasamo tassuddānaṃ avijjā vijjā",
+   "lectura": "samatto avijjā vijjā",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 22.125",
+   "testigo": "Se",
+   "posicion": 116,
+   "lema": "dvādasamo tassuddānaṃ avijjā vijjā",
+   "lectura": "samatto tassuddānaṃ avijjavijjā",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 22.159",
+   "testigo": "Se",
+   "posicion": 111,
+   "lema": "pañcadasamo tassuddānaṃ",
+   "lectura": "samatto tassuddānaṃ bhavati",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 23.1",
+   "testigo": "Ke",
+   "posicion": 1,
+   "lema": "sāvatthinidānaṃ",
+   "lectura": "māravaggo sāvatthī",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 23.23",
+   "testigo": "Ce",
+   "posicion": 2,
+   "lema": "mārādisuttaekādasakaṃ sāvatthinidānaṃ",
+   "lectura": "māra suttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 24.1",
+   "testigo": "Ce",
+   "posicion": 8,
+   "lema": "ekaṃ samayaṃ bhagavā sāvatthiyaṃ viharati jetavane bhagavā etadavoca",
+   "lectura": "vāta suttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 24.96",
+   "testigo": "Ms",
+   "posicion": 243,
+   "lema": "chabbīsatimaṃ",
+   "lectura": "catutthapeyyālo",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 26.10",
+   "testigo": "Ce",
+   "posicion": 67,
+   "lema": "atthaṅgamoti dasamaṃ tassuddānaṃ",
+   "lectura": "atthagamoti uppādavaggo paṭhamo tatruddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 26.10",
+   "testigo": "Ke",
+   "posicion": 67,
+   "lema": "atthaṅgamoti dasamaṃ tassuddānaṃ",
+   "lectura": "atthaṅgamoti uppādasaṃyuttaṃ tassuddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 26.10",
+   "testigo": "Se",
+   "posicion": 67,
+   "lema": "atthaṅgamoti dasamaṃ tassuddānaṃ",
+   "lectura": "atthaṅgamoti uppādasaṃyuttaṃ tassuddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 31.1",
+   "testigo": "Ce",
+   "posicion": 10,
+   "lema": "ekaṃ samayaṃ bhagavā sāvatthiyaṃ viharati jetavane anāthapiṇḍikassa ārāme bhagavā etadavoca",
+   "lectura": "suddhika suttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 31.4-12",
+   "testigo": "Ce",
+   "posicion": 2,
+   "lema": "sāragandhādidātāsuttanavakaṃ sāvatthinidānaṃ",
+   "lectura": "sāragandhādi suttāni sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 31.23-112",
+   "testigo": "Ee",
+   "posicion": 143,
+   "lema": "ca suttantā honti tassuddānaṃ",
+   "lectura": "suttaṃ gandhabbakāyasaṃyuttam niṭṭhitaṃ tatruddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 33.1",
+   "testigo": "Ce",
+   "posicion": 8,
+   "lema": "ekaṃ samayaṃ bhagavā sāvatthiyaṃ viharati jetavane anāthapiṇḍikassa ārāme",
+   "lectura": "rūpa aññāṇa suttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 33.21-25",
+   "testigo": "Ce",
+   "posicion": 10,
+   "lema": "rūpaappaṭivedhādisuttapañcakaṃ sāvatthinidānaṃ ko nu kho bho gotama hetu ko paccayo",
+   "lectura": "rūpa appaṭivedha suttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 33.51",
+   "testigo": "Ce",
+   "posicion": 71,
+   "lema": "vedanānirodhagāminiyā paṭipadāya appaccakkhakammā sāvatthinidānaṃ",
+   "lectura": "saññā apaccakkhakamma suttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 33.56",
+   "testigo": "Ce",
+   "posicion": 109,
+   "lema": "appaccakkhakammanti",
+   "lectura": "apaccakkhakammāti vacchagottasaṃyuttaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 34.50",
+   "testigo": "Ce",
+   "posicion": 30,
+   "lema": "samādhismiṃ sakkaccakārī hoti na samādhismiṃ abhinīhārakusalo neva samādhismiṃ abhinīhārakusalo hoti na ca samādhismiṃ sakkaccakārī samādhismiṃ abhinīhārakusalo ca hoti samādhismiṃ sakkaccakārī ca tatra",
+   "lectura": "abhinīhāra sātaccakārī suttaṃ sāvatthiyaṃ cattārome",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 35.33",
+   "testigo": "Ce",
+   "posicion": 4,
+   "lema": "jātidhammādisuttadasakaṃ sāvatthinidānaṃ tatra kho",
+   "lectura": "jātidhamma suttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 35.33",
+   "testigo": "Ke",
+   "posicion": 4,
+   "lema": "jātidhammādisuttadasakaṃ sāvatthinidānaṃ tatra kho",
+   "lectura": "jātidhammavaggo sāvatthiyaṃ tatra kho",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 35.34",
+   "testigo": "Ce",
+   "posicion": 4,
+   "lema": "aniccādisuttanavakaṃ sāvatthinidānaṃ tatra kho",
+   "lectura": "aniccasuttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 35.34",
+   "testigo": "Ke",
+   "posicion": 4,
+   "lema": "aniccādisuttanavakaṃ sāvatthinidānaṃ tatra kho",
+   "lectura": "aniccavaggo sāvatthiyaṃ tatra kho",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 35.103",
+   "testigo": "Ce",
+   "posicion": 237,
+   "lema": "ayanti paṭhamasatakaṃ",
+   "lectura": "ayaṃ tatiyo paṇṇāsako",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 37.34",
+   "testigo": "Ke",
+   "posicion": 62,
+   "lema": "dasamaṃ balavaggo tatiyo",
+   "lectura": "dasamaṃ mātuggāmabalavaggo dutiyo samatto",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 40.10",
+   "testigo": "Ce",
+   "posicion": 1265,
+   "lema": "phoṭṭhabbehīti",
+   "lectura": "phoṭṭhabbehi sattamasakkasuttaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 43.11",
+   "testigo": "Ke",
+   "posicion": 57,
+   "lema": "ekādasamaṃ paṭhamo vaggo tassuddānaṃ kāyo samatho",
+   "lectura": "asaṅkhatasaṃyuttassa paṭhamavaggo samatto tassuddānaṃ kāyo samatho",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 45.62",
+   "testigo": "Se",
+   "posicion": 56,
+   "lema": "sattamaṃ sūriyapeyyālavaggo chaṭṭho",
+   "lectura": "suriyapeyyālo samatto",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 45.76",
+   "testigo": "Se",
+   "posicion": 53,
+   "lema": "sattamaṃ ekadhammapeyyālavaggo sattamo",
+   "lectura": "ekadhammapeyyālo niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 45.90",
+   "testigo": "Se",
+   "posicion": 57,
+   "lema": "sattamaṃ dutiyaekadhammapeyyālavaggo aṭṭhamo",
+   "lectura": "nāhantaekadhammapeyyālo samatto",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 45.181",
+   "testigo": "Ce",
+   "posicion": 141,
+   "lema": "oruddhambhāgiyāti",
+   "lectura": "oruddhambhāgiyāti maggasaṃyuttaṃ samattaṃ tatra",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 48.1",
+   "testigo": "Ce",
+   "posicion": 1,
+   "lema": "sāvatthinidānaṃ",
+   "lectura": "suddhakasuttaṃ sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 53.1-12",
+   "testigo": "Ce",
+   "posicion": 1,
+   "lema": "sāvatthinidānaṃ",
+   "lectura": "pācīnaninnādisuttāni sāvatthiyaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 53.1-12",
+   "testigo": "Ee",
+   "posicion": 204,
+   "lema": "nadīti",
+   "lectura": "nadī balakaraṇīyavaggo tatiyo",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 55.74",
+   "testigo": "Ke",
+   "posicion": 29,
+   "lema": "mahā puthu vipulagambhīraṃ appamattabhūribāhullaṃ sīghalahuhāsajavana tikkhanibbedhikāya cāti",
+   "lectura": "mahāputhuvipulagambhīraappamattabhūribāhulasīghalahuhāsajavanatikkhanibbedhikāya cāti sotāpattisaṃyuttaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 1.563-599",
+   "testigo": "Ce",
+   "posicion": 375,
+   "lema": "saṃvattatīti",
+   "lectura": "saṃvattati kāyagatā sati vaggo sattamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.90",
+   "testigo": "Ee",
+   "posicion": 309,
+   "lema": "saṃvattantīti dasamaṃ tassuddānaṃ",
+   "lectura": "saṃvattantīti theravaggo navamo uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.90",
+   "testigo": "Ke",
+   "posicion": 309,
+   "lema": "saṃvattantīti dasamaṃ tassuddānaṃ",
+   "lectura": "saṃvattantīti theravaggo catuttho tassuddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.90",
+   "testigo": "Se",
+   "posicion": 309,
+   "lema": "saṃvattantīti dasamaṃ tassuddānaṃ",
+   "lectura": "saṃvattantīti theravaggo catuttho tassuddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.100",
+   "testigo": "Ce",
+   "posicion": 724,
+   "lema": "paccāsīsāmīti dasamaṃ",
+   "lectura": "paccāsiṃsāmīti kakudhavaggo pañcamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.100",
+   "testigo": "Ke",
+   "posicion": 724,
+   "lema": "paccāsīsāmīti dasamaṃ",
+   "lectura": "paccāsiṃsāmīti kakudhavaggo pañcamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.100",
+   "testigo": "Se",
+   "posicion": 724,
+   "lema": "paccāsīsāmīti dasamaṃ",
+   "lectura": "paccāsiṃsāmīti kakudhavaggo pañcamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.150",
+   "testigo": "Ee",
+   "posicion": 56,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "tikaṇḍakivaggo pannarasamo uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.230",
+   "testigo": "Ee",
+   "posicion": 64,
+   "lema": "dasamaṃ tassuddānaṃ dve",
+   "lectura": "dīghacārikavaggo tevīsatimo uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.230",
+   "testigo": "Ke",
+   "posicion": 64,
+   "lema": "dasamaṃ tassuddānaṃ dve",
+   "lectura": "dīghacārikavaggo tatiyo tassuddānaṃ dve",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.230",
+   "testigo": "Se",
+   "posicion": 64,
+   "lema": "dasamaṃ tassuddānaṃ dve",
+   "lectura": "dīghacārikavaggo tatiyo tassuddānaṃ dve",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 5.272",
+   "testigo": "Ce",
+   "posicion": 59,
+   "lema": "sammannitabboti",
+   "lectura": "sammannitabboti dutiyabhattuddesakādisuttāni sāvatthinidānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 7.94",
+   "testigo": "Ce",
+   "posicion": 26,
+   "lema": "saddhammāti dasamaṃ",
+   "lectura": "saddhammā samaṇavaggo catuttho",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 7.95",
+   "testigo": "Ce",
+   "posicion": 134,
+   "lema": "lokassāti",
+   "lectura": "lokassāti cakkhudukkhānupassī suttādinī sāvatthinidānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 7.615",
+   "testigo": "Ce",
+   "posicion": 118,
+   "lema": "idamavoca bhagavā attamanā te bhikkhū bhagavato bhāsitaṃ abhinandunti",
+   "lectura": "rāgādipeyyālaṃ niṭṭhitaṃ sattaka nipāte samatto",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.10",
+   "testigo": "Ee",
+   "posicion": 453,
+   "lema": "dasamaṃ tassuddānaṃ mettaṃ paññā",
+   "lectura": "mettāvaggo paṭhamo tatruddānaṃ mettaṃ paññā",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.10",
+   "testigo": "Ke",
+   "posicion": 453,
+   "lema": "dasamaṃ tassuddānaṃ mettaṃ paññā",
+   "lectura": "mettāvaggo paṭhamo tatruddānaṃ mettapaññā",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.10",
+   "testigo": "Se",
+   "posicion": 453,
+   "lema": "dasamaṃ tassuddānaṃ mettaṃ paññā",
+   "lectura": "mettāvaggo paṭhamo tassuddānaṃ mettapaññā",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.20",
+   "testigo": "Ee",
+   "posicion": 583,
+   "lema": "dasamaṃ tassuddānaṃ verañjo sīho ājaññaṃ khaḷuṅkena",
+   "lectura": "mahāvaggo dutiyo tatruddānaṃ verañjasīho ājaññaṃ khaḷuṅkena",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.30",
+   "testigo": "Ce",
+   "posicion": 1086,
+   "lema": "sāsananti dasamaṃ",
+   "lectura": "sāsanaṃ gahapativaggo tatiyo",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.50",
+   "testigo": "Ce",
+   "posicion": 264,
+   "lema": "manāpanti dasamaṃ tassuddānaṃ",
+   "lectura": "manāpaṃ uposathavaggo pañcamo tatruddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.50",
+   "testigo": "Ee",
+   "posicion": 264,
+   "lema": "manāpanti dasamaṃ tassuddānaṃ",
+   "lectura": "manāpanti uposathavaggo pañcamo tatruddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.50",
+   "testigo": "Ke",
+   "posicion": 264,
+   "lema": "manāpanti dasamaṃ tassuddānaṃ",
+   "lectura": "manāpanti uposathavaggo pañcamo tatruddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.50",
+   "testigo": "Se",
+   "posicion": 264,
+   "lema": "manāpanti dasamaṃ tassuddānaṃ",
+   "lectura": "manāpanti uposathavaggo pañcamo tassuddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.60",
+   "testigo": "Ke",
+   "posicion": 50,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "sandhānavaggo paṭhamo tatruddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 8.80",
+   "testigo": "Ce",
+   "posicion": 688,
+   "lema": "ārambhavatthūnīti dasamaṃ tassuddānaṃ dve saddhā dve maraṇassatī",
+   "lectura": "ārambhavatthūnīti yamakavaggo aṭṭhamo tassuddānaṃ dve saddhā dve maraṇasatī",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 9.10",
+   "testigo": "Ce",
+   "posicion": 1,
+   "lema": "navayime",
+   "lectura": "āhuneyyapuggala suttaṃ sāvatthinidānaṃ nava ime",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 9.32",
+   "testigo": "Ce",
+   "posicion": 1,
+   "lema": "navayime",
+   "lectura": "anupubbavihāra suttaṃ sāvatthinidānaṃ nava ime",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 9.62",
+   "testigo": "Se",
+   "posicion": 58,
+   "lema": "ekādasamaṃ tassuddānaṃ khemo",
+   "lectura": "khemavaggo paṭhamo tassuddānaṃ khemo",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.21",
+   "testigo": "Ce",
+   "posicion": 542,
+   "lema": "pavattetīti",
+   "lectura": "pavatteti sīhanāda suttaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.40",
+   "testigo": "Ce",
+   "posicion": 124,
+   "lema": "dasamaṃ tassuddānaṃ upāli ṭhapanā",
+   "lectura": "upālivaggo catuttho tatruddānaṃ upāliṭṭhapana",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.40",
+   "testigo": "Ee",
+   "posicion": 124,
+   "lema": "dasamaṃ tassuddānaṃ upāli ṭhapanā",
+   "lectura": "upālivaggo catuttho tatruddānaṃ upāli ṭṭhapana",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.70",
+   "testigo": "Ee",
+   "posicion": 198,
+   "lema": "pāsaṃsāni ṭhānānīti dasamaṃ tassuddānaṃ",
+   "lectura": "pāsaṃsāni ṭhānānīti yamakavaggo sattamo tatruddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.70",
+   "testigo": "Ke",
+   "posicion": 198,
+   "lema": "pāsaṃsāni ṭhānānīti dasamaṃ tassuddānaṃ",
+   "lectura": "pāsaṃsāniṭṭhānānīti yamakavaggo dutiyo tassuddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.70",
+   "testigo": "Se",
+   "posicion": 198,
+   "lema": "pāsaṃsāni ṭhānānīti dasamaṃ tassuddānaṃ",
+   "lectura": "pāsaṃsāniṭṭhānānīti yamakavaggo dutiyo tassuddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.100",
+   "testigo": "Ce",
+   "posicion": 1,
+   "lema": "dasayime",
+   "lectura": "bhabbābhabba suttaṃ dasa ime",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.100",
+   "testigo": "Ee",
+   "posicion": 58,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "upāsakavaggo dasamo tatruddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.100",
+   "testigo": "Ke",
+   "posicion": 67,
+   "lema": "abhabboti",
+   "lectura": "ābhabbo dutiyapaṇṇāsako dutiyo",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.123",
+   "testigo": "Ce",
+   "posicion": 1,
+   "lema": "dasayime",
+   "lectura": "paṭhama suttaṃ dasa ime",
+   "clase": "título"
+  },
+  {
+   "unidad": "AN 10.224",
+   "testigo": "Ce",
+   "posicion": 383,
+   "lema": "saggeti",
+   "lectura": "saggeti pañcamādi suttāni",
+   "clase": "título"
+  },
+  {
+   "unidad": "Khp 5",
+   "testigo": "Ee",
+   "posicion": 155,
+   "lema": "maṅgalamuttamanti",
+   "lectura": "maṅgalamuttamaṃ maṅgalasuttaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Khp 6",
+   "testigo": "Ce",
+   "posicion": 339,
+   "lema": "hotūti",
+   "lectura": "hotu ratanasuttaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Khp 6",
+   "testigo": "Ke",
+   "posicion": 339,
+   "lema": "hotūti",
+   "lectura": "hotu ratanasuttaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Khp 6",
+   "testigo": "Se",
+   "posicion": 339,
+   "lema": "hotūti",
+   "lectura": "hotu ratanasuttaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Khp 7",
+   "testigo": "Ce",
+   "posicion": 154,
+   "lema": "anappakanti",
+   "lectura": "anappakaṃ tirokuḍḍasuttaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Khp 8",
+   "testigo": "Ce",
+   "posicion": 170,
+   "lema": "katapuññatanti",
+   "lectura": "katapuññataṃ nidhikaṇḍasuttaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Khp 9",
+   "testigo": "Ee",
+   "posicion": 128,
+   "lema": "jātuggabbhaseyya puna retīti",
+   "lectura": "jātu gabbhaseyyaṃ punar eti mettasuttaṃ niṭṭhitaṃ khuddakapāṭhappakaraṇaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ud 7.10",
+   "testigo": "Ce",
+   "posicion": 115,
+   "lema": "dasamaṃ tassuddānaṃ dve",
+   "lectura": "cullavaggo sattamo tassuddānaṃ duve",
+   "clase": "título"
+  },
+  {
+   "unidad": "Iti 28",
+   "testigo": "Ee",
+   "posicion": 3,
+   "lema": "anukkaṭi",
+   "lectura": "anukkaṭi dukanipāto",
+   "clase": "título"
+  },
+  {
+   "unidad": "Snp 5.1",
+   "testigo": "Ke",
+   "posicion": 619,
+   "lema": "tathāgataṃ vatthugāthā",
+   "lectura": "tathāgatanti vatthukathā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thag 2.49",
+   "testigo": "Ke",
+   "posicion": 44,
+   "lema": "tatruddānaṃ",
+   "lectura": "vaggo pañcamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thag 2.49",
+   "testigo": "Ke",
+   "posicion": 53,
+   "lema": "nayakovidāti",
+   "lectura": "nayakovidā dukanipāto niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thag 2.49",
+   "testigo": "Se",
+   "posicion": 53,
+   "lema": "nayakovidāti",
+   "lectura": "nayakovidā dukanipāto niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thag 19.1",
+   "testigo": "Ce",
+   "posicion": 896,
+   "lema": "uttarīti",
+   "lectura": "uttarinti paññāsanipāto niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thag 21.1",
+   "testigo": "Ce",
+   "posicion": 840,
+   "lema": "ekasattatīti niṭṭhitā theragāthāyo tatruddānaṃ",
+   "lectura": "ekasattatīti mahānipāto niṭṭhito tassuddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thig 10.1",
+   "testigo": "Ke",
+   "posicion": 123,
+   "lema": "kisā gotamī therī",
+   "lectura": "kīsāgotamī ekādasakanipāto samatto",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thig 12.1",
+   "testigo": "Ke",
+   "posicion": 192,
+   "lema": "nhātakoti puṇṇā therī",
+   "lectura": "nhātako puṇṇikā soḷasakanipāto samatto",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thig 15.1",
+   "testigo": "Ke",
+   "posicion": 1,
+   "lema": "nagaramhi",
+   "lectura": "therīgāthāya cattāḷīsanipāto nakaramhi",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thig 15.1",
+   "testigo": "Ke",
+   "posicion": 52,
+   "lema": "pabbajitā",
+   "lectura": "pabbajitā ito paraṃ visajjanakathā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thig 15.1",
+   "testigo": "Se",
+   "posicion": 52,
+   "lema": "pabbajitā",
+   "lectura": "pabbajitā ito paraṃ visajjanakathā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thig 16.1",
+   "testigo": "Ce",
+   "posicion": 834,
+   "lema": "samattā therīgāthāyo",
+   "lectura": "sumedhātherīgāthā mahānipāto niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 6",
+   "testigo": "Ee",
+   "posicion": 126,
+   "lema": "abhāsitthāti anuruddhattherassāpadānaṃ catutthaṃ",
+   "lectura": "bhāsitthāti anuruddhattherassa apadānaṃsamattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 12",
+   "testigo": "Ee",
+   "posicion": 190,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 12",
+   "testigo": "Ke",
+   "posicion": 190,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 12",
+   "testigo": "Se",
+   "posicion": 190,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 22",
+   "testigo": "Ee",
+   "posicion": 171,
+   "lema": "sumaṅgalattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "sumaṅgalatherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 52",
+   "testigo": "Ke",
+   "posicion": 187,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 52",
+   "testigo": "Se",
+   "posicion": 187,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 62",
+   "testigo": "Ee",
+   "posicion": 140,
+   "lema": "asanabodhiyattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "asanabodhiyatherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 65",
+   "testigo": "Ee",
+   "posicion": 74,
+   "lema": "abhāsitthāti paccāgamaniyattherassāpadānaṃ tatiyaṃ",
+   "lectura": "abhasitthā ti paccāgamanīyattherassa apadānaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 82",
+   "testigo": "Ke",
+   "posicion": 256,
+   "lema": "tipadumiyattherassāpadānaṃ dasamaṃ tassuddānaṃ nāgasamālo",
+   "lectura": "tīṇipadumiyattherassa apadānaṃ samattaṃ uddānaṃ nāgasamālo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 82",
+   "testigo": "Se",
+   "posicion": 256,
+   "lema": "tipadumiyattherassāpadānaṃ dasamaṃ tassuddānaṃ nāgasamālo",
+   "lectura": "tīṇipadumiyattherassa apadānaṃ samattaṃ uddānaṃ nāgasamālo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 112",
+   "testigo": "Ee",
+   "posicion": 50,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 112",
+   "testigo": "Se",
+   "posicion": 50,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 132",
+   "testigo": "Ke",
+   "posicion": 91,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 132",
+   "testigo": "Se",
+   "posicion": 91,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 152",
+   "testigo": "Ee",
+   "posicion": 53,
+   "lema": "dasamaṃ tassuddānaṃ chattaṃ thambho",
+   "lectura": "samattaṃ uddānaṃ chattathambho",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 152",
+   "testigo": "Ke",
+   "posicion": 53,
+   "lema": "dasamaṃ tassuddānaṃ chattaṃ thambho",
+   "lectura": "samattaṃ uddānaṃ chattathambho",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 152",
+   "testigo": "Se",
+   "posicion": 53,
+   "lema": "dasamaṃ tassuddānaṃ chattaṃ thambho",
+   "lectura": "samattaṃ uddānaṃ chattathambho",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 152",
+   "testigo": "Ce",
+   "posicion": 69,
+   "lema": "pakittitāti",
+   "lectura": "pakittitā chattavaggo paṇṇarasamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 152",
+   "testigo": "Ke",
+   "posicion": 69,
+   "lema": "pakittitāti",
+   "lectura": "pakittitā chattavaggo pannarasamo paṭhamaṃ bandhujīvakattherāpadānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 162",
+   "testigo": "Ke",
+   "posicion": 79,
+   "lema": "chappaññāsa pakittitāti",
+   "lectura": "chappaññāsā pakittitā bandhujīvakavaggo soḷasamo paṭhamaṃ supāricariyattherāpadānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 182",
+   "testigo": "Ke",
+   "posicion": 44,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 182",
+   "testigo": "Se",
+   "posicion": 44,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 192",
+   "testigo": "Ce",
+   "posicion": 85,
+   "lema": "dvāsaṭṭhi kittitāti",
+   "lectura": "dvāsaṭṭhi kittitā kuṭajapupphiyavaggo ekūnavīsatimo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 212",
+   "testigo": "Ke",
+   "posicion": 64,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 212",
+   "testigo": "Se",
+   "posicion": 64,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 222",
+   "testigo": "Ee",
+   "posicion": 44,
+   "lema": "dasamaṃ tassuddānaṃ hatthi pānadhi saccañca",
+   "lectura": "samattaṃ uddānaṃ hatthipānadhisaccañ ca",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 222",
+   "testigo": "Ke",
+   "posicion": 44,
+   "lema": "dasamaṃ tassuddānaṃ hatthi pānadhi saccañca",
+   "lectura": "samattaṃ uddānaṃ hatthi pānadhi saccañca",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 222",
+   "testigo": "Se",
+   "posicion": 44,
+   "lema": "dasamaṃ tassuddānaṃ hatthi pānadhi saccañca",
+   "lectura": "samattaṃ uddānaṃ hatthi pānadhi saccañca",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 262",
+   "testigo": "Ke",
+   "posicion": 62,
+   "lema": "ekatālīsameva cāti",
+   "lectura": "ekattāḷīsameva ca thomakavaggo chabbīsatimo paṭhamaṃ ākāsukkhipiyattherāpadānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 292",
+   "testigo": "Ke",
+   "posicion": 59,
+   "lema": "pubbaṅgamiyattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "pubbaṅgamaniyattherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 292",
+   "testigo": "Se",
+   "posicion": 59,
+   "lema": "pubbaṅgamiyattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "pubbaṅgamaniyattherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 292",
+   "testigo": "Ce",
+   "posicion": 73,
+   "lema": "aṭṭhatālīsa kittitā",
+   "lectura": "aṭṭhatāḷīsa kittitāti paṇṇādāyakavaggo ekūnatiṃsatimo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 322",
+   "testigo": "Ke",
+   "posicion": 43,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 322",
+   "testigo": "Se",
+   "posicion": 43,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 322",
+   "testigo": "Ce",
+   "posicion": 56,
+   "lema": "gāthakāti",
+   "lectura": "gāthakā ārakkhadāyakavaggo battiṃsatimo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 322",
+   "testigo": "Ke",
+   "posicion": 56,
+   "lema": "gāthakāti",
+   "lectura": "gāthakā ārakkhadāyakavaggo battiṃso paṭhamaṃ ummāpupphiyattherāpadānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 332",
+   "testigo": "Ke",
+   "posicion": 228,
+   "lema": "saparivārachattadāyakattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "saparivāracchattadāyakattherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 332",
+   "testigo": "Ce",
+   "posicion": 242,
+   "lema": "sattasatuttarāti",
+   "lectura": "sattasatuttarā ummāpupphiyavaggo tettiṃsatimo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 332",
+   "testigo": "Ke",
+   "posicion": 242,
+   "lema": "sattasatuttarāti",
+   "lectura": "sattasatuttarā ummāpupphiyavaggo tettiṃso paṭhamaṃ gandhadhūpiyattherāpadānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 352",
+   "testigo": "Ke",
+   "posicion": 42,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 352",
+   "testigo": "Se",
+   "posicion": 42,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 362",
+   "testigo": "Ke",
+   "posicion": 47,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 362",
+   "testigo": "Se",
+   "posicion": 47,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 372",
+   "testigo": "Ke",
+   "posicion": 58,
+   "lema": "saḷalapupphiyattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "salaḷapupphiyattherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 372",
+   "testigo": "Se",
+   "posicion": 58,
+   "lema": "saḷalapupphiyattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "salaḷapupphiyattherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 402",
+   "testigo": "Ce",
+   "posicion": 368,
+   "lema": "taduttarīti",
+   "lectura": "taduttari piḷindivacchavaggo cattāḷīsatimo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 402",
+   "testigo": "Ee",
+   "posicion": 368,
+   "lema": "taduttarīti",
+   "lectura": "taduttarīti pilindavaggo cattāriṃso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 402",
+   "testigo": "Ke",
+   "posicion": 368,
+   "lema": "taduttarīti",
+   "lectura": "taduttari pilindavaggo cattāḷīso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 402",
+   "testigo": "Se",
+   "posicion": 368,
+   "lema": "taduttarīti",
+   "lectura": "taduttari pilindavaggo cattāḷīso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 409",
+   "testigo": "Ke",
+   "posicion": 367,
+   "lema": "sattamaṃ sattarasamaṃ",
+   "lectura": "samattaṃ aṭṭhārasamaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 412",
+   "testigo": "Ke",
+   "posicion": 483,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 422",
+   "testigo": "Ke",
+   "posicion": 120,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 422",
+   "testigo": "Se",
+   "posicion": 120,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 432",
+   "testigo": "Ke",
+   "posicion": 121,
+   "lema": "soṇṇakontarikattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "sovaṇṇakontarikattherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 442",
+   "testigo": "Ke",
+   "posicion": 65,
+   "lema": "ambaphaliyattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "jambūphaliyattherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 472",
+   "testigo": "Ke",
+   "posicion": 138,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 472",
+   "testigo": "Se",
+   "posicion": 138,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 482",
+   "testigo": "Se",
+   "posicion": 61,
+   "lema": "pulinacaṅkamiyattherassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "puḷinacaṅkamiyattherassa apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 492",
+   "testigo": "Ee",
+   "posicion": 291,
+   "lema": "dasamaṃ tassuddānaṃ paṃsukūlaṃ buddhasaññī",
+   "lectura": "samattaṃ uddānaṃ paṃsukūlabuddhasaññī",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 492",
+   "testigo": "Ke",
+   "posicion": 291,
+   "lema": "dasamaṃ tassuddānaṃ paṃsukūlaṃ buddhasaññī",
+   "lectura": "samattaṃ uddānaṃ paṃsukūlaṃ buddhasaññī",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 492",
+   "testigo": "Se",
+   "posicion": 291,
+   "lema": "dasamaṃ tassuddānaṃ paṃsukūlaṃ buddhasaññī",
+   "lectura": "samattaṃ uddānaṃ paṃsukūlaṃ buddhasaññī",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 502",
+   "testigo": "Ee",
+   "posicion": 76,
+   "lema": "taduttari",
+   "lectura": "taduttariṃ kiṅkhanipupphiyavaggo paññāso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 502",
+   "testigo": "Se",
+   "posicion": 76,
+   "lema": "taduttari",
+   "lectura": "taduttari kiṅkaṇipupphavaggo paññāsamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 502",
+   "testigo": "Ke",
+   "posicion": 78,
+   "lema": "atha vagguddānaṃ",
+   "lectura": "kiṅkaṇipupphavaggo paññāsamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 542",
+   "testigo": "Ke",
+   "posicion": 332,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 542",
+   "testigo": "Se",
+   "posicion": 332,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 552",
+   "testigo": "Ke",
+   "posicion": 336,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 552",
+   "testigo": "Se",
+   "posicion": 336,
+   "lema": "dasamaṃ tassuddānaṃ",
+   "lectura": "samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 552",
+   "testigo": "Ee",
+   "posicion": 359,
+   "lema": "taduttari",
+   "lectura": "taduttari bhaddiyavaggo pañcapaññāso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 552",
+   "testigo": "Ke",
+   "posicion": 359,
+   "lema": "taduttari",
+   "lectura": "taduttari bhaddiyavaggo pañcapaññāso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Tha-ap 552",
+   "testigo": "Se",
+   "posicion": 359,
+   "lema": "taduttari",
+   "lectura": "taduttari bhaddiyavaggo pañcapaññāso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thī-ap 10",
+   "testigo": "Ce",
+   "posicion": 164,
+   "lema": "tiṃsati ca taduttari",
+   "lectura": "tiṃsatī ca taduttariṃ sumedhāvaggo paṭhamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thī-ap 30",
+   "testigo": "Ke",
+   "posicion": 601,
+   "lema": "yasodharāpamukhaaṭṭhārasabhikkhunīsahassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "aṭṭhārasatherīsahassānamapadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thī-ap 30",
+   "testigo": "Se",
+   "posicion": 601,
+   "lema": "yasodharāpamukhaaṭṭhārasabhikkhunīsahassāpadānaṃ dasamaṃ tassuddānaṃ",
+   "lectura": "aṭṭhārasatherīsahassānaṃ apadānaṃ samattaṃ uddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thī-ap 40",
+   "testigo": "Ke",
+   "posicion": 157,
+   "lema": "pesalātheriyāpadānaṃ dasamaṃ tassuddānaṃ khattiyā brāhmaṇī",
+   "lectura": "selātheriyāpadānaṃ samattaṃ khattiyabrāhmaṇī",
+   "clase": "título"
+  },
+  {
+   "unidad": "Thī-ap 40",
+   "testigo": "Se",
+   "posicion": 157,
+   "lema": "pesalātheriyāpadānaṃ dasamaṃ tassuddānaṃ khattiyā brāhmaṇī",
+   "lectura": "selātheriyā apadānaṃ samattaṃ uddānaṃ khattiyabrāhmaṇī",
+   "clase": "título"
+  },
+  {
+   "unidad": "Bv 2",
+   "testigo": "Se",
+   "posicion": 1949,
+   "lema": "tadāti",
+   "lectura": "tadā sumedhakathā niṭṭhitā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Cp 10",
+   "testigo": "Ee",
+   "posicion": 210,
+   "lema": "akittivaggo paṭhamo tassuddānaṃ",
+   "lectura": "dānapāraminiddeso niṭṭhito nigamanagāthā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Cp 20",
+   "testigo": "Ee",
+   "posicion": 71,
+   "lema": "hatthināgavaggo dutiyo tassuddānaṃ",
+   "lectura": "sīlapāraminiddeso niṭṭhito nigamanagāthā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 50",
+   "testigo": "Ke",
+   "posicion": 16,
+   "lema": "pañcamo",
+   "lectura": "pañcamo paṭhamapaṇṇāsako",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 50",
+   "testigo": "Se",
+   "posicion": 16,
+   "lema": "pañcamo",
+   "lectura": "pañcamo paṭhamapaṇṇāsako",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 100",
+   "testigo": "Ke",
+   "posicion": 13,
+   "lema": "dasamo",
+   "lectura": "dasamo majjhimapaṇṇāsako",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 100",
+   "testigo": "Se",
+   "posicion": 13,
+   "lema": "dasamo",
+   "lectura": "dasamo majjhimapaṇṇāsako",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 150",
+   "testigo": "Ce",
+   "posicion": 34,
+   "lema": "dasāti uparimo paṇṇāsako atha",
+   "lectura": "dasa uparimapaṇṇāsako ekakanipāto niṭṭhito tatra",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 250",
+   "testigo": "Ce",
+   "posicion": 51,
+   "lema": "dasāti atha",
+   "lectura": "dasa dukanipāto niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 300",
+   "testigo": "Ke",
+   "posicion": 54,
+   "lema": "tikanipātamhilaṅkatanti",
+   "lectura": "tikanipātamhilaṅkataṃ tikanipātaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 300",
+   "testigo": "Se",
+   "posicion": 54,
+   "lema": "tikanipātamhilaṅkatanti",
+   "lectura": "tikanipātamhilaṅkataṃ tikanipātaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 351",
+   "testigo": "Ce",
+   "posicion": 3,
+   "lema": "jīno rathassaṃ maṇikuṇḍale",
+   "lectura": "pañcakanipāto maṇikuṇḍalavaggo jino rathassamaṇikuṇḍale",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 375",
+   "testigo": "Ce",
+   "posicion": 96,
+   "lema": "yava bāla kapotaka pannarasāti atha",
+   "lectura": "yavabālakapotakaṃ paṇṇa rasāti pañcakanipāto niṭṭhito tatra",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 426",
+   "testigo": "Ke",
+   "posicion": 111,
+   "lema": "daseḷakināti",
+   "lectura": "daseḷakinā aṭṭhakanipātaṃ niṭṭhitaṃ gijjhajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 438",
+   "testigo": "Ke",
+   "posicion": 138,
+   "lema": "daddaribhīti",
+   "lectura": "daddaribhi navakanipātaṃ niṭṭhitaṃ catudvārajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 454",
+   "testigo": "Ke",
+   "posicion": 200,
+   "lema": "subhūrisa sotthi ghaṭoti",
+   "lectura": "subhūri sasotthi ghato dasakanipātaṃ niṭṭhitaṃ mātuposakajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 454",
+   "testigo": "Se",
+   "posicion": 200,
+   "lema": "subhūrisa sotthi ghaṭoti",
+   "lectura": "subhūri sasotthi ghato dasakanipātaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 463",
+   "testigo": "Ke",
+   "posicion": 148,
+   "lema": "navāti",
+   "lectura": "nava ekādasakanipātaṃ niṭṭhitaṃ cullakuṇālajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 473",
+   "testigo": "Ke",
+   "posicion": 177,
+   "lema": "mittavarena dasāti",
+   "lectura": "mittavarena dasa dvādasanipātaṃ niṭṭhitaṃ ambajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 473",
+   "testigo": "Se",
+   "posicion": 177,
+   "lema": "mittavarena dasāti",
+   "lectura": "mittavarena dasa dvādasanipātaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 483",
+   "testigo": "Se",
+   "posicion": 267,
+   "lema": "atha rurumigenaparo sarabhoti",
+   "lectura": "atha rurumigenaparo sarabho terasanipātaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 496",
+   "testigo": "Ke",
+   "posicion": 233,
+   "lema": "bhikkhaparanti",
+   "lectura": "bhikkhaparaṃ pakiṇṇakanipātaṃ niṭṭhitaṃ mātaṅgajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 510",
+   "testigo": "Ke",
+   "posicion": 410,
+   "lema": "ayogharāti",
+   "lectura": "ayoghara vīsatinipātaṃ niṭṭhitaṃ kiṃchandajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 528",
+   "testigo": "Ke",
+   "posicion": 798,
+   "lema": "subhāti",
+   "lectura": "subhā paññāsanipātaṃ niṭṭhitaṃ saṭṭhinipātajātakaṃ soṇakajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 528",
+   "testigo": "Se",
+   "posicion": 798,
+   "lema": "subhāti",
+   "lectura": "subhā paññāsanipātaṃ niṭṭhitaṃ saṭṭhinipātaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 532",
+   "testigo": "Ke",
+   "posicion": 1086,
+   "lema": "suteti",
+   "lectura": "sute sattatinipātaṃ niṭṭhitaṃ cullahaṃsajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 532",
+   "testigo": "Se",
+   "posicion": 1086,
+   "lema": "suteti",
+   "lectura": "sute sattatinipātaṃ niṭṭhitaṃ asītinipātaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 537",
+   "testigo": "Se",
+   "posicion": 1862,
+   "lema": "sutasomavaruttamasavhayanoti",
+   "lectura": "sutasomavaruttamasavhayano asītinipātaṃ niṭṭhitaṃ mahānipātaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 543",
+   "testigo": "Ce",
+   "posicion": 405,
+   "lema": "pāpesu brāhmaṇaṃ",
+   "lectura": "pāpesuṃ brāhmaṇaṃ vanappavesakaṇḍo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 547",
+   "testigo": "Ke",
+   "posicion": 9187,
+   "lema": "vessantarajātakaṃ",
+   "lectura": "nagarakaṇḍaṃ nāma mahāvessantarajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ja 547",
+   "testigo": "Se",
+   "posicion": 9187,
+   "lema": "vessantarajātakaṃ",
+   "lectura": "nagarakaṇḍaṃ nāma mahāvessantarajātakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Nidd I 4",
+   "testigo": "Ce",
+   "posicion": 2675,
+   "lema": "paramuggahītanti",
+   "lectura": "paramuggahītaṃ nti suddhaṭṭhakasuttaniddeso catuttho",
+   "clase": "título"
+  },
+  {
+   "unidad": "Nidd I 15",
+   "testigo": "Ce",
+   "posicion": 7144,
+   "lema": "nirassati iti bhagavā",
+   "lectura": "nirassatīti bhagavāti attadaṇḍasuttaniddeso samatto paṇṇarasamo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Nidd I 16",
+   "testigo": "Ee",
+   "posicion": 10236,
+   "lema": "aṭṭhakavaggamhi soḷasa suttaniddesā samattā",
+   "lectura": "soḷasamo sāriputtasuttaniddeso aṭṭhakavaggikamhi soḷaso suttaniddesā samattā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Nidd I 16",
+   "testigo": "Ke",
+   "posicion": 10236,
+   "lema": "aṭṭhakavaggamhi soḷasa suttaniddesā samattā",
+   "lectura": "soḷasamo sārīputtasuttaniddeso aṭṭhakavaggikamhi soḷasa suttaniddesā samattā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Nidd I 16",
+   "testigo": "Se",
+   "posicion": 10236,
+   "lema": "aṭṭhakavaggamhi soḷasa suttaniddesā samattā",
+   "lectura": "soḷasamo sārīputtasuttaniddeso aṭṭhakavaggikamhi soḷasa suttaniddesā samattā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ps 1.1",
+   "testigo": "Ce",
+   "posicion": 2733,
+   "lema": "ñāṇanti dutiyabhāṇavāro",
+   "lectura": "ñāṇaṃnti abhiññeyyaniddeso dutiyaka bhāṇavāraṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ps 1.1",
+   "testigo": "Ce",
+   "posicion": 3693,
+   "lema": "ñāṇanti tatiyabhāṇavāro",
+   "lectura": "ñāṇanti pahātabbaniddeso tatiyo bhāṇavāro",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ps 1.1",
+   "testigo": "Ce",
+   "posicion": 4824,
+   "lema": "ñāṇanti catutthabhāṇavāro",
+   "lectura": "ñāṇanti bhāvetabbaniddeso catuttho bhāṇavāro",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ps 1.1",
+   "testigo": "Ce",
+   "posicion": 5204,
+   "lema": "ñāṇaṃ",
+   "lectura": "ñāṇanti hānabhāgiyacatukka niddeso",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ps 1.4",
+   "testigo": "Ee",
+   "posicion": 5387,
+   "lema": "paṭivijjhatīti indriyasamodhāno pañcamo tatiyabhāṇavāro",
+   "lectura": "paṭivijjhati tatiyabhāṇavāraṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ps 1.4",
+   "testigo": "Ke",
+   "posicion": 5387,
+   "lema": "paṭivijjhatīti indriyasamodhāno pañcamo tatiyabhāṇavāro",
+   "lectura": "paṭivijjhati tatiyabhāṇavāraṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Ps 1.4",
+   "testigo": "Se",
+   "posicion": 5387,
+   "lema": "paṭivijjhatīti indriyasamodhāno pañcamo tatiyabhāṇavāro",
+   "lectura": "paṭivijjhati tatiyabhāṇavāraṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Mil 8",
+   "testigo": "Ee",
+   "posicion": 216,
+   "lema": "nāgasenavisajjanaṃ milindo hi mahāpañño nāgaseno supaṇḍito iminā puññakammena ito gacchāmi tussitaṃ metteyyaṃnāgate passe suṇeyyaṃ dhammamuttamanti",
+   "lectura": "pañhāveyyākaraṇapakaraṇaṃ samattaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin I.1",
+   "testigo": "Ce",
+   "posicion": 2410,
+   "lema": "kūṭāgārasālāyanti",
+   "lectura": "kūṭāgārasālāyaṃ verañjabhāṇavāro niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin I.1",
+   "testigo": "Ke",
+   "posicion": 2410,
+   "lema": "kūṭāgārasālāyanti",
+   "lectura": "kūṭāgārasālāyaṃ verañjabhāṇavāraṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin I.40",
+   "testigo": "Ke",
+   "posicion": 800,
+   "lema": "dhārayāmīti",
+   "lectura": "dhārayāmīti aniyatakaṇḍaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin II.134",
+   "testigo": "Ke",
+   "posicion": 46,
+   "lema": "dhārayāmīti",
+   "lectura": "dhārayāmīti adhikaraṇasamathā dhammā niṭṭhitā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VI.49",
+   "testigo": "Ee",
+   "posicion": 353,
+   "lema": "sattamaṃ kammakkhandhako paṭhamo",
+   "lectura": "sattamaṃ kammakkhandhakaṃ niṭṭhitaṃ paṭhamaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VII.39",
+   "testigo": "Ke",
+   "posicion": 1049,
+   "lema": "tatiyabhāṇavāro niṭṭhito saṅghabhedakakkhandhako sattamo",
+   "lectura": "tatiyabhāṇavāraṃ niṭṭhitaṃ saṅghabhedakkhandhakaṃ niṭṭhitaṃ sattamaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VII.39",
+   "testigo": "Se",
+   "posicion": 1049,
+   "lema": "tatiyabhāṇavāro niṭṭhito saṅghabhedakakkhandhako sattamo",
+   "lectura": "tatiyabhāṇavāraṃ niṭṭhitaṃ saṅghabhedakkhandhakaṃ niṭṭhitaṃ sattamaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.19",
+   "testigo": "Ke",
+   "posicion": 386,
+   "lema": "tassuddānaṃ",
+   "lectura": "mahāvibhaṅge katthapaññattivāraṃ niṭṭhitaṃ tassaddānaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Se",
+   "posicion": 2622,
+   "lema": "samuccayavāro niṭṭhito aṭṭhamo aṭṭha paccayavārā",
+   "lectura": "samuccayavāraṃ niṭṭhitaṃ aṭṭhamaṃ aṭṭha paccayavārā niṭṭhitā bhikkhunīvibhaṅge soḷasa mahāvārā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ee",
+   "posicion": 3335,
+   "lema": "muyhatīti",
+   "lectura": "muyhatīti samuṭṭhānasīsasaṅkhepaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ce",
+   "posicion": 10340,
+   "lema": "āpattīti",
+   "lectura": "āpattīti khandhakapucchā niṭṭhitā paṭhamā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ke",
+   "posicion": 10340,
+   "lema": "āpattīti",
+   "lectura": "āpattīti khandhakapucchā niṭṭhitā paṭhamā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Se",
+   "posicion": 10340,
+   "lema": "āpattīti",
+   "lectura": "āpattīti khandhakapucchā niṭṭhitā paṭhamā",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ce",
+   "posicion": 21248,
+   "lema": "kiccañca kiccādhikaraṇaṃ adhikaraṇañceva kiccaṃ cāti",
+   "lectura": "kiccañca kiccādhikaraṇaṃ adhikaraṇañceva kiccaṃ cāti adhikaraṇabhedo niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ke",
+   "posicion": 21248,
+   "lema": "kiccañca kiccādhikaraṇaṃ adhikaraṇañceva kiccaṃ cāti",
+   "lectura": "kiccañca kiccādhikaraṇaṃ adhikaraṇañceva kiccaṃ cāti adhikaraṇabhedaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Se",
+   "posicion": 21248,
+   "lema": "kiccañca kiccādhikaraṇaṃ adhikaraṇañceva kiccaṃ cāti",
+   "lectura": "kiccañca kiccādhikaraṇaṃ adhikaraṇañceva kiccaṃ cāti adhikaraṇabhedaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ee",
+   "posicion": 22767,
+   "lema": "vuccatīti",
+   "lectura": "vuccatīti cūḷasaṅgāmaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ke",
+   "posicion": 22767,
+   "lema": "vuccatīti",
+   "lectura": "vuccatīti cūḷasaṅgāmaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ee",
+   "posicion": 24923,
+   "lema": "padeseti",
+   "lectura": "padeseti mahāsaṅgāmaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ke",
+   "posicion": 24923,
+   "lema": "padeseti",
+   "lectura": "padeseti mahāsaṅgāmaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ee",
+   "posicion": 26711,
+   "lema": "nānānirodhāti",
+   "lectura": "nānānirodhāti kaṭhinabhedo niṭṭhito",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ke",
+   "posicion": 26711,
+   "lema": "nānānirodhāti",
+   "lectura": "nānānirodhāti kaṭhinabhedaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ce",
+   "posicion": 26732,
+   "lema": "cāti",
+   "lectura": "cāti upāli pañcakaṃ anissitavaggo",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Se",
+   "posicion": 26732,
+   "lema": "cāti",
+   "lectura": "cāti parivāraṃ niṭṭhitaṃ upālipañcakaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ee",
+   "posicion": 35148,
+   "lema": "vanditabbakanti",
+   "lectura": "vanditabbakanti upālipañcakaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ke",
+   "posicion": 35148,
+   "lema": "vanditabbakanti",
+   "lectura": "vanditabbakanti upālipañcakaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ee",
+   "posicion": 36055,
+   "lema": "samuṭṭhanti",
+   "lectura": "samuṭṭhantīti samuṭṭhānaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "Vin VIII.56",
+   "testigo": "Ke",
+   "posicion": 37129,
+   "lema": "asuttakanti",
+   "lectura": "asuttakanti dutiyagāthāsaṅgaṇikaṃ niṭṭhitaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 23.23",
+   "testigo": "Ee",
+   "posicion": 90,
+   "lema": "chandarāgo pahātabboti",
+   "lectura": "māradhammo",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 23.23",
+   "testigo": "Ee",
+   "posicion": 102,
+   "lema": "pahātabbo",
+   "lectura": "pahātabbo anicca",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 23.35",
+   "testigo": "Ee",
+   "posicion": 71,
+   "lema": "aniccadhammo",
+   "lectura": "aniccadhammo dukkhaṃ",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 23.35",
+   "testigo": "Ee",
+   "posicion": 87,
+   "lema": "anattadhammo",
+   "lectura": "anattadhammo khayavayasamudaya",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 34.46",
+   "testigo": "Ee",
+   "posicion": 64,
+   "lema": "chacattālīsamaṃ",
+   "lectura": "gocara",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 37.15",
+   "testigo": "Ee",
+   "posicion": 47,
+   "lema": "upapajjatīti",
+   "lectura": "upapajjatīti akodhano",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 48.71-82",
+   "testigo": "Ee",
+   "posicion": 82,
+   "lema": "vitthāretabbo tassuddānaṃ",
+   "lectura": "viveka",
+   "clase": "título"
+  },
+  {
+   "unidad": "SN 22.17",
+   "testigo": "Se",
+   "posicion": 19,
+   "lema": "anattā",
+   "lectura": "dukkhā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 22.17",
+   "testigo": "Se",
+   "posicion": 21,
+   "lema": "anattā",
+   "lectura": "dukkhā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 22.141",
+   "testigo": "Ee",
+   "posicion": 8,
+   "lema": "rāgo",
+   "lectura": "chando",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 22.143",
+   "testigo": "Ee",
+   "posicion": 3,
+   "lema": "sāvatthinidānaṃ yo",
+   "lectura": "rūpam",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 22.143",
+   "testigo": "Ee",
+   "posicion": 5,
+   "lema": "anattā",
+   "lectura": "aniccaṃ",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 22.143",
+   "testigo": "Ee",
+   "posicion": 16,
+   "lema": "ko ca bhikkhave anattā rūpaṃ bhikkhave anattā",
+   "lectura": "vedanā aniccā saññā saṅkhārā viññāṇam aniccaṃ",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 22.143",
+   "testigo": "Ee",
+   "posicion": 22,
+   "lema": "anattā",
+   "lectura": "",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 33.5",
+   "testigo": "Ee",
+   "posicion": 18,
+   "lema": "yānimāni",
+   "lectura": "yānimāni anekavihitāni diṭṭhigatāni loke uppajjanti sassato lokoti vā neva hoti na na hoti tathāgato param maraṇāti vāti saṅkharesu kho vaccha aññāṇā saṅkhārasamudaye aññāṇā saṅkhāranirodhe aññāṇā saṅkhāranirodhagaminiyā paṭipadāya aññāṇā evamimāni",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 35.174-176",
+   "testigo": "Ke",
+   "posicion": 18,
+   "lema": "ko ca bhikkhave anattā cakkhu bhikkhave",
+   "lectura": "ghānaṃ",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 35.177-179",
+   "testigo": "Ee",
+   "posicion": 38,
+   "lema": "gandhā aniccā",
+   "lectura": "yam bhikkhave aniccam",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 35.177-179",
+   "testigo": "Ee",
+   "posicion": 66,
+   "lema": "pahātabbo",
+   "lectura": "pahātabbo saddā gandhā rasā phoṭṭhabbā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 35.177-179",
+   "testigo": "Ee",
+   "posicion": 68,
+   "lema": "aniccā",
+   "lectura": "dukkhā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 35.177-179",
+   "testigo": "Ee",
+   "posicion": 79,
+   "lema": "aniccaṃ",
+   "lectura": "dukkhaṃ",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 55.46",
+   "testigo": "Ke",
+   "posicion": 11,
+   "lema": "sotāpanno hoti avinipātadhammo niyato sambodhiparāyaṇo",
+   "lectura": "aḍḍho mahaddhano mahābhogo mahāyasoti vuccati",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 55.46",
+   "testigo": "Ke",
+   "posicion": 48,
+   "lema": "sotāpanno hoti avinipātadhammo niyato sambodhiparāyaṇoti chaṭṭhaṃ",
+   "lectura": "aḍḍho mahaddhano mahābhogo mahāyasoti vuccatīti",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 55.47",
+   "testigo": "Ke",
+   "posicion": 12,
+   "lema": "kho nandiya",
+   "lectura": "bhikkhave",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 55.47",
+   "testigo": "Ke",
+   "posicion": 24,
+   "lema": "nandiya",
+   "lectura": "bhikkhave",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 55.47",
+   "testigo": "Ke",
+   "posicion": 47,
+   "lema": "nandiya",
+   "lectura": "bhikkhave",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 55.47",
+   "testigo": "Se",
+   "posicion": 47,
+   "lema": "nandiya",
+   "lectura": "bhikkhave",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 56.103",
+   "testigo": "Ee",
+   "posicion": 12,
+   "lema": "manussesu",
+   "lectura": "manussesu paccājāyanti atha kho eteva bahutarā sattā ye manussā cutā pittivisaye paccājāyanti pañcagati evameva kho bhikkhave appakā te sattā ye manussā cutā devesu",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 56.104",
+   "testigo": "Ee",
+   "posicion": 22,
+   "lema": "pettivisaye",
+   "lectura": "tiracchānayoniyā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 56.105-107",
+   "testigo": "Ee",
+   "posicion": 10,
+   "lema": "manussā",
+   "lectura": "nirayā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 56.105-107",
+   "testigo": "Ee",
+   "posicion": 20,
+   "lema": "manussā",
+   "lectura": "nirayā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 56.105-107",
+   "testigo": "Ee",
+   "posicion": 24,
+   "lema": "tiracchānayoniyā",
+   "lectura": "tiracchānayoniya",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "SN 56.120-122",
+   "testigo": "Ee",
+   "posicion": 12,
+   "lema": "manussesu",
+   "lectura": "manussesu paccājāyanti atha kho eteva bahutarā sattā ye tiracchānayoniya cutā niraye paccājāyanti tiracchānayoniyā paccājāyanti pittivisaye paccājāyanti pañcagati evameva kho bhikkhave appakā te sattā ye tiracchānayoniyā cutā devesu",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 1.81",
+   "testigo": "Ee",
+   "posicion": 348,
+   "lema": "kusalānaṃ dhammānaṃ ananuyogo akusalānaṃ dhammānaṃ mahato atthāya saṃvattatīti sattarasamaṃ",
+   "lectura": "appamādo",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 2.99-118",
+   "testigo": "Se",
+   "posicion": 3,
+   "lema": "bālā",
+   "lectura": "paṇḍitā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 2.163-179",
+   "testigo": "Ee",
+   "posicion": 227,
+   "lema": "sati",
+   "lectura": "kodho",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 2.163-179",
+   "testigo": "Ee",
+   "posicion": 229,
+   "lema": "sampajaññañca",
+   "lectura": "upanāho ca",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.147",
+   "testigo": "Ee",
+   "posicion": 41,
+   "lema": "kusalena",
+   "lectura": "kusalena manokammena imehi kho bhikkhave tīhi dhammehi samannāgato yathābhataṃ nikkhitto evaṃ sagge tīhi bhikkhave dhammehi samannāgato yathābhataṃ nikkhitto evaṃ niraye katamehi tīhi sāvajjena kāyakammena sāvajjena vacīkammena sāvajjena manokammena imehi kho bhikkhave tīhi dhammehi samannāgato yathābhataṃ nikkhitto evaṃ niraye tīhi bhikkhave dhammehi samannāgato yathābhataṃ nikkhitto evaṃ sagge katamehi tīhi anavajjena kāyakammena anavajjena vacīkammena anavajjena manokammena imehi kho bhikkhave evaṃ sagge tīhi bhikkhave dhammehi samannāgato visamena kāyakammena visamena vacīkammena visamena manokammena imehi kho bhikkhave evaṃ niraye tīhi bhikkhave dhammehi samannāgato samena kāyakammena samena vacīkammena samena manokammena asucinā kāyakammena asucinā vacīkammena asucinā manokammena sucinā kāyakammena sucinā vacīkammena sucinā",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.148",
+   "testigo": "Ke",
+   "posicion": 12,
+   "lema": "sāvajjena",
+   "lectura": "akusalena",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.148",
+   "testigo": "Ke",
+   "posicion": 14,
+   "lema": "sāvajjena",
+   "lectura": "akusalena",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.148",
+   "testigo": "Ke",
+   "posicion": 16,
+   "lema": "sāvajjena",
+   "lectura": "akusalena",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.148",
+   "testigo": "Ke",
+   "posicion": 37,
+   "lema": "tīhi",
+   "lectura": "tīhi kusalena kāyakammena kusalena vacīkammena kusalena manokammena imehi kho bhikkhave tīhi dhammehi samannāgato yathābhataṃ nikkhitto evaṃ saggeti tīhi bhikkhave dhammehi samannāgato sāvajjena kāyakammena sāvajjena vacīkammena sāvajjena manokammena",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.148",
+   "testigo": "Se",
+   "posicion": 12,
+   "lema": "sāvajjena",
+   "lectura": "akusalena",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.148",
+   "testigo": "Se",
+   "posicion": 14,
+   "lema": "sāvajjena",
+   "lectura": "akusalena",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.148",
+   "testigo": "Se",
+   "posicion": 16,
+   "lema": "sāvajjena",
+   "lectura": "akusalena",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 3.148",
+   "testigo": "Se",
+   "posicion": 37,
+   "lema": "tīhi",
+   "lectura": "tīhi kusalena kāyakammena kusalena vacīkammena kusalena manokammena imehi kho bhikkhave tīhi dhammehi samannāgato yathābhataṃ nikkhitto evaṃ saggeti tīhi bhikkhave dhammehi samannāgato sāvajjena kāyakammena sāvajjena vacīkammena sāvajjena manokammena",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 4.97",
+   "testigo": "Ee",
+   "posicion": 272,
+   "lema": "ca",
+   "lectura": "ca nevattahitāya paṭipanno hoti no parahitāya",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 4.99",
+   "testigo": "Ee",
+   "posicion": 9,
+   "lema": "cattāro",
+   "lectura": "cattāro attahitāya paṭipanno hoti no parahitāya parahitāya paṭipanno hoti no attahitāya",
+   "clase": "sutta vecino"
+  },
+  {
+   "unidad": "AN 4.99",
+   "testigo": "Ee",
+   "posicion": 10,
+   "lema": "attahitāya",
+   "lectura": "attahitāya ca paṭipanno hoti parahitāya ca nevattahitāya",
+   "clase": "sutta vecino"
   }
  ]
 }

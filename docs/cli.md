@@ -167,6 +167,10 @@ is given as reliable again, at its place, near it or in a note cut otherwise, a 
 the files stay as they are, and the reading has to be looked at. To do only that, in a few seconds:
 `python -m foureditions.apparatus.xml_notes_blacklist [folder]` (exit status 1 if there is something to look at).
 
+A row added to the list after a regeneration does not need another one. With `--set-aside` before the folder, the listed
+readings are marked `unreliable` in the full XML already made, and nothing else changes in it; then
+`python -m foureditions.apparatus.xml_notes_new_style --write` cuts the new style again. Both take less than a minute.
+
 | Option | Meaning |
 |---|---|
 | volume names | VRI file names without extension, such as `s0103m` |

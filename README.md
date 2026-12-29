@@ -5,7 +5,7 @@ by word, and records where they differ. This comparison is called a *collation*.
 
 The result is 61 XML files. They hold the Burmese (VRI) text and 297,474 notes
 with the readings of the other editions (29 December 2026). A shorter version, the
-*new style*, keeps 192,489 notes: the kinds of data a printed critical apparatus shows.
+*new style*, keeps 192,289 notes: the kinds of data a printed critical apparatus shows.
 
 **How complete is it?** Of every 100 readings it should have by its own rules, the new style has **96** and lacks **4**.
 The full notes have **98**, 1 of them marked unreliable, and lack **2**. The count charges too much:
@@ -326,6 +326,12 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   suite was run on that code before the files were made: 1,704 passed, 6 were skipped, 1 failed as expected and 1 failed. The one that failed
   finds a place of the Paṭṭhāna (`abh03m11`, notes 581 and 582) where the omission of two words side by side by Cᵉ is told twice, as unreliable. The omission is real; the
   repetition is in these files too, and is not corrected yet.
+- On the afternoon of 29 December 394 false readings were set aside in those files, without making them again, and the new style was cut from
+  them again: 297,474 notes, 192,289 of them in the new style, which has 318,455 readings. In 353 the edition's own heading had been compared as if it were text
+  (Kᵉ 105, Sᵉ 100, Cᵉ 88, Eᵉ 59, Mᵉ 1); in 41, all in the 399 units above, the edition had been compared with the text of the next or the previous
+  sutta (Eᵉ 23, Kᵉ 10, Sᵉ 8). They were judged one by one by an AI model. In the full notes they are there, marked unreliable. Four spellings that the new
+  style showed only beside one of them are gone too. In the 399 units the readings most like the word of Bᵉ, the omissions and the added words were not all read; in the
+  rest, only headings were looked for. The Bᵉ text did not change. No test was run on this step, and the coverage was not measured again.
 
 ## How much it finds
 

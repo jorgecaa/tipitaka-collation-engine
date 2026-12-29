@@ -48,3 +48,18 @@ def test_only_reliable_ones_of_that_unit_and_edition(tmp_path):
     assert back['looked for'] == 1 and 'WARNING: 2' in bl.told(back)
     for rdg in ('<rdg wit="Ee" reading="tassatthi vā" unreliable="true"/>', '<rdg wit="Se" reading="tassatthi vā"/>'):
         assert not told(rdg)['found'] and 'WARNING' not in bl.told(told(rdg))
+
+
+def test_set_aside_in_the_finished_xml():
+    """The listed reading goes after the mark; the edition beside it, and its other reading, stay."""
+    from foureditions.apparatus.unknown import VISIBLE_MARK
+    done = []
+    note = ('<note type="collation" n="1" agree3="Ee Se" agree2="">Eᵉ Sᵉ tassatthi vā; Cᵉ absent<app lemma="nikkujjitaṃ vā" '
+            'base-position="20"><rdg wit="Ce" silence="absent"/><rdg wit="Ee" reading="tassatthi vā"/>'
+            '<rdg wit="Se" reading="tassatthi vā"/></app></note>')
+    new = bl._note_without(note, {'Ee': [ROW]}, done)
+    assert done == [ROW] and 'agree3="Se"' in new and new.count('unreliable="true"') == 1
+    assert f'>Sᵉ tassatthi vā; Cᵉ absent {VISIBLE_MARK} Eᵉ tassatthi vā<app' in new
+    gone = bl._note_without(note, {'Ce': [{**ROW, 'testigo': 'Ce', 'lectura': ''}]}, done)
+    assert f'>Eᵉ Sᵉ tassatthi vā {VISIBLE_MARK} Cᵉ absent<app' in gone
+    assert bl._note_without(note, {'Ee': [{**ROW, 'posicion': 21}]}, done) == note

@@ -486,6 +486,8 @@ notes, beside 9,970 of Eᵉ.
   (`HEADING_BESIDE_OUT`: `cakkavaggo cattārīmāni`), and so are the few that no rule tells from a good one, checked one by
   one against the edition's text (`editorial/cotejo/falsas-una-por-una.json`). Since 29 December every complete regeneration ends
   by looking for them in the XML, and warns if one is reliable again (`apparatus/xml_notes_blacklist.py`).
+  The list also has the headings an edition prints that were compared as if they were text, and the places where an edition was
+  compared with the text of the next or the previous sutta. `--set-aside` applies it to an XML already made.
 
 **Since 26 December 2026**:
 

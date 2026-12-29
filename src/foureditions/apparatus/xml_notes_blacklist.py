@@ -11,7 +11,11 @@ files as they are published, in both styles, among the readings that are not mar
 * `another place`: its lemma and its reading, at most `NEAR` words away.
 
 The last two may be good readings: they are to be read. Nothing is written or corrected. `regenerate --all` does it last;
-alone: `python3 -m foureditions.apparatus.xml_notes_blacklist [folder]`, which ends with 1 if there is something to read."""
+alone: `python3 -m foureditions.apparatus.xml_notes_blacklist [folder]`, which ends with 1 if there is something to read.
+
+A row added after a regeneration takes effect without another one: with `--set-aside`, `set_aside` marks `unreliable` in
+the full XML of the folder what is `the same`, and writes nothing else; the new style is then cut again from it
+(`xml_notes_new_style`), with the notes it had left out because that reading came first."""
 import collections
 import html
 import json
@@ -110,6 +114,88 @@ def run(folder: str, rows: list = None) -> dict:
     return {'rows': len(rows), 'looked for': sum(r['unidad'] in there for r in rows), 'found': found}
 
 
+def _cited_without(cited: str, siglum: str, kept: list) -> str:
+    """A note's visible `cited` text without what it says of an edition, but for the readings `kept`, still reliable."""
+    from foureditions.apparatus import raw_form
+    head, mark, body = cited.rpartition('] ')
+    clauses = []
+    for clause in body.split('; ') if body else ():
+        m = raw_form._CLAUSE.match(clause)
+        if m and siglum in (raw_form.SHOWN[s] for s in m[1].split()):
+            said = _words(raw_form._TAIL.sub('', raw_form._VERB.sub(r'\2', m[2])))
+            if not any(_holds(_words(form), said) for form in kept):
+                left = [s for s in m[1].split() if raw_form.SHOWN[s] != siglum]
+                clause = ' '.join(left) + ' ' + m[2] if left else ''
+        if clause:
+            clauses.append(clause)
+    return head + mark + '; '.join(clauses) if clauses else ''
+
+
+def _note_without(note: str, of: dict, done: list) -> str:
+    """A note with the readings of the rows `of` (siglum → rows) marked unreliable: in the `<rdg>`, in the opening and
+    in the visible text, where they go after the mark of what is not reliable. The rows found go to `done`."""
+    from foureditions.apparatus import unknown
+    app = _APP.search(note)
+    a = _attributes(app[1]) if app else {}
+    if not a.get('base-position', '').isdigit():
+        return note
+    lemma, out, kept = a.get('lemma') or a.get('after') or a.get('before') or '', set(), collections.defaultdict(list)
+
+    def rdg(m):
+        r = _attributes(m[1])
+        siglum = r.get('wit')
+        if 'unreliable' in r or 'set-aside' in r:
+            return m[0]
+        forms = [r[k] for k in ('reading', 'compared') if r.get(k)]
+        if forms or r.get('silence') == 'absent':
+            row = next((x for x in of.get(siglum, ()) if compare(x, (int(a['base-position']), lemma, forms)) == SAME), None)
+            if row:
+                out.add(siglum)
+                done.append(row)
+                return m[0][:-2] + ' unreliable="true"/>'
+        kept[siglum].append(' '.join(forms) or r.get('silence', ''))
+        return m[0]
+    changed = _RDG.sub(rdg, note)
+    if not out:
+        return note
+    i, j = changed.index('>') + 1, changed.index('<app')
+    opening, cited, rest = changed[:i], html.unescape(changed[i:j]).split(unknown.VISIBLE_MARK)[0].rstrip(), changed[j:]
+    for siglum in out:
+        cited = _cited_without(cited, siglum, kept[siglum])
+    gone = {s for s in out if not kept[s]}
+    opening = re.sub(r'( agree[23]=")([^"]*)"', lambda m: m[1] + ' '.join(w for w in m[2].split() if w not in gone) + '"',
+                     opening)
+    unreliable = ''.join(m[0] for m in _RDG.finditer(rest) if unknown.UNRELIABLE_RDG.fullmatch(m[0]))
+    return opening + unknown.with_visible(html.escape(cited, quote=False) + rest, unreliable)
+
+
+def set_aside(folder: str, rows: list = None) -> list:
+    """The rows marked unreliable now in the full XML of `folder`; the files that have none are not touched."""
+    if rows is None:
+        with open(LIST, encoding='utf-8') as fh:
+            rows = json.load(fh)['lecturas']
+    of = collections.defaultdict(lambda: collections.defaultdict(list))
+    for row in rows:
+        of[row['unidad']][row['testigo']].append(row)
+    done = []
+    for name in sorted(os.listdir(os.path.join(folder, STYLES[0]))):
+        path = os.path.join(folder, STYLES[0], name)
+        if not name.endswith('.xml'):
+            continue
+        with open(path, encoding='utf-16', newline='') as fh:
+            raw = fh.read()
+        marks = [(m.start(), m[1]) for m in _UNIT.finditer(raw)] + [(len(raw), None)]
+        parts, before = [raw[:marks[0][0]]], len(done)
+        for (start, unit), (end, _) in zip(marks, marks[1:]):
+            text = raw[start:end]
+            parts.append(_NOTE.sub(lambda m: _note_without(m[0], of[unit], done), text) if unit in of else text)
+        if len(done) > before:
+            with open(path + '.new', 'w', encoding='utf-16', newline='') as fh:
+                fh.write(''.join(parts))
+            os.replace(path + '.new', path)
+    return done
+
+
 def told(result: dict) -> str:
     """The result in words, one line for each finding."""
     found = result['found']
@@ -122,8 +208,14 @@ def told(result: dict) -> str:
 
 
 def main(argv=None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    result = run(argv[0] if argv else os.path.join(workspace_root(), 'build', 'collated'))
+    argv = list(sys.argv[1:] if argv is None else argv)
+    write = '--set-aside' in argv
+    if write:
+        argv.remove('--set-aside')
+    folder = argv[0] if argv else os.path.join(workspace_root(), 'build', 'collated')
+    if write:
+        print(f'set aside in the full XML: {len(set_aside(folder))}; the new style is to be cut again')
+    result = run(folder)
     print(told(result))
     return 1 if result['found'] else 0
 
