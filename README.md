@@ -177,14 +177,14 @@ readings (2,652 of Cᵉ, 2,447 of Sᵉ, 2,047 of Kᵉ, 1,046 of Mᵉ, 524 of E�
 ## What a note looks like
 
 ```xml
-<note type="collation" n="2" concord="Be Ce Ke Ms Se" …>Eᵉ avuso
-  <app lemma="āvuso" base-position="44" …>
-    <rdg wit="Ee" reading="avuso" freq="30" at="SN I 1#63" …/>
+<note type="collation" n="10" concord="Be Ce Ke Ms Se" …>Eᵉ bhīyo
+  <app lemma="bhiyyo" base-position="135" …>
+    <rdg wit="Ee" reading="bhīyo" freq="46" at="SN I 9#74" …/>
   </app>
 </note>
 ```
 
-Bᵉ has `āvuso`. Eᵉ has `avuso`, at SN I page 1, and that word occurs 30 times in
+Bᵉ has `bhiyyo`. Eᵉ has `bhīyo`, at SN I page 9, and that word occurs 46 times in
 Eᵉ. The other four editions agree with Bᵉ. The example is shortened.
 
 A reading is written **as its edition prints it**, with its own word division and marks of abbreviation: `katam’ assa`, `-pe-`,
