@@ -3866,6 +3866,14 @@
   },
   {
    "unidad": "SN 1.1",
+   "testigo": "Ee",
+   "posicion": 44,
+   "lema": "āvuso",
+   "lectura": "avuso",
+   "clase": "errata del texto digital"
+  },
+  {
+   "unidad": "SN 1.1",
    "testigo": "Se",
    "posicion": 64,
    "lema": "nibbuyhāmi",
