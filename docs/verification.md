@@ -76,7 +76,14 @@ python -m pytest -q
 make test
 ```
 
-Last result (10 December 2026; Python 3.14, working copy, with the
+Last result (31 December 2026; the whole suite in three groups at once, 8 minutes): **1,712 passed, 6 skipped,
+1 expected failure, 3 failures**. Two were corrected and run again: a test that still expected an error of the digital
+text of Sᵉ, and the check of the corrections of Eᵉ, which stopped «avuso» of SN 1.1. One is left,
+`test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml`: 306 unreliable omissions of `…pe…` beside a
+lemma the edition omits too. All but one appeared on 29 December, when the places with only dots were set aside in the
+finished files; no reliable reading is concerned.
+
+The result before that (10 December 2026; Python 3.14, working copy, with the
 builds present, the Cython accelerators compiled after the last change to
 `collate.py` and the dictionary available):
 **489 passed, 5 skipped, 1 expected failure**, in 7 minutes 6 seconds, on the XML

@@ -147,7 +147,7 @@ sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
 
 The file of 31 December 2026: SN I made alone on the development computer (Python 3.14, compiled),
 with the false readings set aside and the lines of Cᵉ added afterwards:
-`079a22afa597f2f4816336cd57ffbfd98986c205473b3363d69b9a50999a39bb`. It was not checked from a
+`e52c0ad0b5724ffc27089a9b9616419e0799def380113c3e1106209d276f8e88`. It was not checked from a
 new copy of the project with DPD v0.4.20261124.
 
 It does not run in pure Python (since 13 December 2026): if a module is not compiled, or was

@@ -7,8 +7,11 @@
   SN I was made again with them: 297,459 notes in the full version and 187,613 in the new style.
 - The frequency table of Sᵉ is made again. It was older than the rule of 28 December on footnotes that go on in the
   next line, and still counted 95 pages with that text of notes.
-- The frequency table of Eᵉ is made again: it was of 24 November and still counted letters and text of footnotes.
-  `freq` and `concord-freq` are written again in the 61 files. The tables of the other editions are not made again.
+- The frequency tables of Eᵉ, Bᵉ, Cᵉ, Kᵉ and Mᵉ are made again: they were of November and early December. That of Eᵉ
+  still counted letters and text of footnotes, and that of Mᵉ 17,738 letters «b». `freq` and `concord-freq` are
+  written again in the 61 files.
+- The check of the corrections of Eᵉ admits one on a word GRETIL gives in braces when it was read on the scan. «avuso»
+  of SN 1.1 is one, and it stopped a complete regeneration.
 - DN 22: Eᵉ prints «pe» (DN II 303) where the list of places with only dots had it by error. The row is gone, 4,886
   are left, and the file of DN 14–23 is made again.
 - «avuso» of Eᵉ in SN 1.1, where the scan has «āvuso», is corrected with the others of the PTS.

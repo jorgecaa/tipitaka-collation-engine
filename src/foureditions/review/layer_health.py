@@ -239,7 +239,8 @@ def check(entries=None, sheets=None) -> list:
             for m in re.finditer(re.escape(de), raw):
                 spans.append((m.start(), m.end(), e))
                 if (_touches_braces(raw, m.start(), m.end()) and not _notation_only(de, e.get('a', ''))
-                        and not e.get('origen', '').startswith('Fe de erratas')):
+                        # the official errata, and what Jorge read on the scan of the page
+                        and not e.get('origen', '').startswith(('Fe de erratas', 'escaneo de la página, leído por Jorge'))):
                     add('error', 'llaves', e, f'{de!r} → {e.get("a", "")!r} toca texto entre llaves')
                     break
         spans.sort(key=lambda x: (x[0], x[1]))

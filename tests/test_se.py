@@ -288,7 +288,8 @@ def test_los_localizadores_del_proyecto_devuelven_texto():
 def test_la_nota_se_situa_en_la_palabra_que_anota():
     """Read positions from edition calls —`āyūhāmi 1-`— with matching note
     numbers, without inference. Checked against print: Saṁyutta I p. 2's
-    four notes concern `āyūhāmi`, `nivuyhāmi`, `samanuñño`, `pamokkhaṁ`."""
+    four notes concern `āyūhāmi`, `nivayhāmi`, `samanuñño`, `pamokkhaṁ`. The digital text has
+    `nivuyhāmi`, corrected when it is read (`editorial/se/correcciones.json`)."""
     p = se.page('15-Samyutta-1.txt', 2)
     ap = {n.numero: n for n in p.apparatus}
     assert set(ap) == {'1', '2', '3', '4'}
@@ -296,7 +297,7 @@ def test_la_nota_se_situa_en_la_palabra_que_anota():
     # Common notation uses `ṃ`: printed `pamokkhaṁ` becomes `pamokkhaṃ`.
     # This test checks POSITION, which must
     # remain unchanged.
-    expected = {'1': 'āyūhāmi', '2': 'nivuyhāmi',
+    expected = {'1': 'āyūhāmi', '2': 'nivayhāmi',
                 '3': 'samanuñño', '4': 'pamokkhaṃ'}
     for num, word in expected.items():
         assert words[ap[num].palabra - 1] == word, (

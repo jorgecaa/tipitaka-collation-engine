@@ -132,7 +132,7 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# 079a22afa597f2f4816336cd57ffbfd98986c205473b3363d69b9a50999a39bb
+# e52c0ad0b5724ffc27089a9b9616419e0799def380113c3e1106209d276f8e88
 ```
 
 That is the file made on 31 December 2026 on the development computer. It was not checked
@@ -358,7 +358,7 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   `rati` (SN 5.7) and `asitakhāyita` (SN 2.26), which the book prints, are given again. There are 297,459 notes, 187,613 of them in the new style.
   How complete the files are was not measured again.
 - The frequency table of Eᵉ was made again too: it was of 24 November and still counted letters and text of footnotes that are no longer read.
-  `freq` and `concord-freq` were written again in the 61 files with the new tables of Eᵉ and Sᵉ; the tables of the other editions were not made again.
+  `freq` and `concord-freq` were written again in the 61 files with the new tables. Those of Bᵉ, Cᵉ, Kᵉ and Mᵉ were made again the same day: that of Mᵉ still counted 17,738 letters `b`.
 - DN 22: the page of Eᵉ (DN II 303) does print `pe` after `pīti-sambojjhaṅgaṃ`. It was in the list of places with only dots by error and leaves
   it, so 4,886 are left; the file of DN 14–23 was made again and the note says `Eᵉ Kᵉ Sᵉ insert …pe…`. The numbers of notes do not change.
 
