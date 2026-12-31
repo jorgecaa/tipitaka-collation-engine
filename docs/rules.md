@@ -488,6 +488,9 @@ notes, beside 9,970 of Eᵉ.
   by looking for them in the XML, and warns if one is reliable again (`apparatus/xml_notes_blacklist.py`).
   The list also has the headings an edition prints that were compared as if they were text, and the places where an edition was
   compared with the text of the next or the previous sutta. `--set-aside` applies it to an XML already made.
+- **An edition counts for what its book prints** (Jorge, 31 December 2026). An error of the digital text of Sᵉ found on the
+  scan is corrected when the text is read (`editorial/se/correcciones.json`), as those of Eᵉ already were, and the collation
+  compares what the book prints. Before, such a reading was only set aside. The source file is not touched.
 - **Dots and «etc.» are no `…pe…`** (Jorge, 29 December 2026). A *peyyāla* is Pāli and part of the text; the dots (`. . .`) and the «etc.» of
   an edition are its editor's notation, and the model of the new style does not note them. The 4,887 places where the note said
   that an edition inserts `…pe…` and its page has only those signs, right after the word (Eᵉ 4,756, Sᵉ 113, Mᵉ 17, Kᵉ 1), are in `editorial/cotejo/abreviadas-con-puntos.json`, and

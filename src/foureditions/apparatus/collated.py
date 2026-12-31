@@ -5709,7 +5709,7 @@ def _book(u: dict) -> str:
 def sources_note(file: str, units: list, with_ms: bool = False) -> str:
     """`<note type="collation-sources">`: the copy each siglum of this file was
     collated from.  Only the witnesses some unit of the file has."""
-    from foureditions.sources import bjt as _bjt, gretil as _gretil, transcriptions as _tr
+    from foureditions.sources import bjt as _bjt, gretil as _gretil, se as _se, transcriptions as _tr
     v = _versions()
     books = list(dict.fromkeys(_book(u) for u in units))
     attribute = {'Be': ('VRI (Chaṭṭha Saṅgāyana), github.com/VipassanaTech/tipitaka-xml, '
@@ -5721,7 +5721,9 @@ def sources_note(file: str, units: list, with_ms: bool = False) -> str:
                            'github.com/jorgecaa/tipitaka.rte, Canonical/ (BUDSIR extraction '
                            'with that repository\'s correction pipeline), copy versioned in '
                            'this project (' + _rel(project_path('Canonical')) + '): '
-                           + ', '.join(se_files))
+                           + ', '.join(se_files)
+                           + (f"; read with this project's corrections against the scans ({_rel(_se.CORRECTIONS)})"
+                              if any(int(f.split('-')[0]) in _se.corrections() for f in se_files) else ''))
     pts_files, transcribed = [], []
     for b in books:
         want = _PTS_VOLUMES.get(b)
@@ -7254,6 +7256,7 @@ def entries_fingerprint(argv: list) -> dict:
         'tramos alargados de Kᵉ y Sᵉ': _fingerprint_of([project_path('editorial', 'cotejo', 'tramos-bordes.json')]),
         'VRI (vri-xml)': _fingerprint_of(aqui('vri-xml/*.xml')),
         'tailandesa (Canonical)': _fingerprint_of(aqui('Canonical/*')),
+        'tailandesa, correcciones': _fingerprint_of(aqui('editorial/se/correcciones.json')),
         'camboyana (khmer/Canonical)': _fingerprint_of(aqui('khmer/Canonical/*.txt')),
         'camboyana, índice, rótulos y páginas': _fingerprint_of(aqui(
             'khmer/ke-loci.tsv', 'khmer/ke-headers.json', 'khmer/ke-page-basis.json')),
@@ -7314,7 +7317,7 @@ _AFTER_COLLATION = ('collated', 'verify', 'xml_notes', 'revision', 'relocate_',
 _READERS_BY_UNIT = ('se.py', 'bjt.py', 'gretil.py', 'pts.py', 'pts_clean.py', 'ms.py', 'ke.py',
                     'transcriptions.py', 'pts_strip.py', 'pts_corruption.py', 'pts_xml.py')
 _EDITION_DATA_BY_UNIT = (
-    'tailandesa (Canonical)', 'camboyana (khmer/Canonical)', 'camboyana, índice, rótulos y páginas',
+    'tailandesa (Canonical)', 'tailandesa, correcciones', 'camboyana (khmer/Canonical)', 'camboyana, índice, rótulos y páginas',
     'BJT (bjt-roman)', 'Mahāsaṅgīti (ms-pli)', 'PTS (GRETIL)',
     'correcciones de GRETIL y páginas leídas', 'PTS transcrito y revisado (Nett)', 'caracteres de GRETIL')
 

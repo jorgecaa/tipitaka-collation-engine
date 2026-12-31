@@ -38,7 +38,7 @@ RESERVE = 2 << 30
 #: what each edition is read from
 EDITIONS = {
     'Bᵉ': ('vri-xml/*.xml',),
-    'Sᵉ': ('Canonical/*',),
+    'Sᵉ': ('Canonical/*', 'editorial/se/*.json'),
     'Kᵉ': ('khmer/Canonical/*.txt', 'khmer/*.json', 'khmer/*.tsv'),
     'Cᵉ': ('bjt-roman/**/*.json', 'revision-bjt/*capa.json'),
     'Mᵉ': ('ms-pli/**/*.json',),

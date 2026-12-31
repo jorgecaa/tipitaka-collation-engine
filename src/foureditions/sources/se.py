@@ -26,8 +26,10 @@ _COMPILED_MODULE = _pure.load(__name__, __file__, 'foureditions.sources.se')
 import cython                     # its records are C types when compiled (`cython.cclass`)
 from foureditions.config.runtime import workspace_root, project_path, module_file, resource_path
 
+import json
 import os
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Iterator, Optional, Union
@@ -37,6 +39,8 @@ from foureditions.alignment import pali_norm as pn
 from foureditions.apparatus import sigla as siglas
 
 CORPUS = project_path('Canonical')
+#: errors of the digital text that the printed book does not have, each read on its scan
+CORRECTIONS = project_path('editorial', 'se', 'correcciones.json')
 
 
 class SEError(Exception):
@@ -267,16 +271,63 @@ _CALL_RE = re.compile(r'(?:(?<=\s)|^)(\d+(?:-\d+)*)-(?!\d)')
 _PTS_REF_RE = re.compile(r'\(pts\.\s*[a-z]+(?:\s*\([a-z]+\))?(?:\s+[ivxl]+)?,\s*\d+\)')
 
 
+@lru_cache(maxsize=1)
+def corrections() -> dict:
+    """`{volume: {page: [correction]}}` of the approved ones (`editorial/se/correcciones.json`): what the
+    digital text carries (`de`), what the book prints (`a`) and how many times in the page (`veces`)."""
+    try:
+        with open(CORRECTIONS, encoding='utf-8') as fh:
+            rows = json.load(fh)['correcciones']
+    except FileNotFoundError:
+        return {}
+    out: dict = {}
+    for c in rows:
+        if c.get('aprobada'):
+            if not unicodedata.is_normalized('NFC', c['de'] + c['a']):
+                raise SEError(f"corrección de {c['volumen']} {c['pagina']}: no está en NFC")
+            out.setdefault(c['volumen'], {}).setdefault(c['pagina'], []).append(c)
+    return out
+
+
+def _corrected(filename: str, lines: tuple) -> tuple:
+    """The lines with their corrections, in the text of the page and not in its notes. One that is not
+    there exactly as many times as it says is not applied halfway: it complains, as in `gretil`."""
+    by_page = corrections().get(int(filename.split('-')[0]))
+    if not by_page:
+        return lines
+    out = list(lines)
+    of_page: dict = {}
+    page_no, in_notes = None, False
+    for i, line in enumerate(lines):
+        m = _PAGE_RE.match(line.strip())
+        if m:
+            page_no, in_notes = int(m.group(1)), False
+        elif line.startswith('footnote:'):
+            in_notes = True
+        elif page_no in by_page and not in_notes:
+            of_page.setdefault(page_no, []).append(i)
+    for page_no, rows in by_page.items():
+        for c in rows:
+            where = of_page.get(page_no, ())
+            times = sum(out[i].count(c['de']) for i in where)
+            if times != c.get('veces', 1):
+                raise SEError(f"la corrección de {filename} {page_no} no encaja: {c['de']!r} está {times} veces")
+            for i in where:
+                out[i] = out[i].replace(c['de'], c['a'])
+    return tuple(out)
+
+
 #: All 45 volumes at once (2026-11-01: 216 MB, 10 s to read all): collation schedules
 #: the longest units first and jumps between volumes.
 @lru_cache(maxsize=64)
 def _raw(filename: str) -> tuple[str, ...]:
-    """File lines with the BOM removed. Index 0 = line 1."""
+    """File lines with the BOM removed and the approved corrections put. Index 0 = line 1: a
+    correction stays in its line, so that no locator moves."""
     path = os.path.join(CORPUS, filename)
     if not os.path.exists(path):
         raise SEError(f'no encuentro {path}')
     with open(path, encoding='utf-8-sig') as fh:
-        return tuple(fh.read().split('\n'))
+        return _corrected(filename, tuple(fh.read().split('\n')))
 
 
 def _last_page(filename: str) -> int:
@@ -597,7 +648,7 @@ def at(location: str, keep_markup: bool = True) -> str:
 
 
 def lines_of(location: str) -> tuple[str, ...]:
-    """A locator's raw lines, unchanged and unfiltered."""
+    """A locator's raw lines, unfiltered; of the source only the approved corrections change."""
     fichero, _, spec = location.partition(':')
     lo, _, hi = spec.partition('-')
     return _raw(fichero)[int(lo) - 1:int(hi or lo)]

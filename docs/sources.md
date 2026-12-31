@@ -215,6 +215,7 @@ charge. It has no public GitHub download, so it is versioned here and copied by
 |---|---|
 | `editorial/pts/correcciones-gretil.json` | 3,482 PTS corrections in 42 volumes; the 3,395 approved ones can be applied |
 | `editorial/pts/capa-caracteres.json` | 55 approved character-level corrections |
+| `editorial/se/correcciones.json` | 21 corrections of the digital text of Sᵉ (vol. 15), in 22 places |
 | `editorial/cotejo/excepciones-a.json` | 92 collation exceptions keyed by witness and base/witness stretch |
 
 Keys such as `volumen`, `pagina`, `de`, `a` are read by the engine and keep their
@@ -260,6 +261,15 @@ one entry schema. `gretil.corrections()` reads both, keeps entries with
 `capa-caracteres.json` uses the same fields for character-level substitutions
 (for example GRETIL angle brackets that the book prints as parentheses); it is
 read after `correcciones-gretil.json`.
+
+### Corrections of Sᵉ
+
+`editorial/se/correcciones.json` has the errors of the digital text of Sᵉ that the printed book does not have, each
+read on the scan of its page. It has the container and the fields of the PTS corrections, without `parte`: `volumen`
+is the number of the volume (15), `pagina` the printed page, `de` what the digital text carries, in its own notation
+(`ṁ`), and `unidad` the sutta, for the reader. `se._raw` puts the approved ones when it reads the file, in the text
+of the page and not in its notes. Each stays in its line, so that no locator moves. One that is not there exactly
+`veces` times stops the reading. The files of `data/raw/Canonical/` are not touched.
 
 ### Collation exceptions
 

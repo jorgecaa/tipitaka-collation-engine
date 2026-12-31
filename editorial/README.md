@@ -5,6 +5,8 @@
 - `pts/capa-caracteres.json`: 55 approved character-level corrections.
 - `pts/transcripciones/`: transcriptions of Nett and Peṭ, and an extract of SN II.
 - Other files in `pts/`: review data.
+- `se/correcciones.json`: 21 approved corrections of the digital text of Sᵉ, read on
+  the scans.
 - `cotejo/excepciones-a.json`: 92 collation exceptions.
 - `shared/`: error lists, valid forms and exclusion list.
 

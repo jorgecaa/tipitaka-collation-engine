@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- 21 errors of the digital text of Sᵉ in SN 1–8, read on the scans of the book, are corrected when the text is read
+  (`editorial/se/correcciones.json`). The source files are not touched.
+  SN I was made again with them: 297,460 notes in the full version and 187,613 in the new style.
+- The frequency table of Sᵉ is made again. It was older than the rule of 28 December on footnotes that go on in the
+  next line, and still counted 95 pages with that text of notes.
+- «rati» (SN 5.7) and «asitakhāyita» (SN 2.26) of Sᵉ leave the list of false readings: the book prints them.
+
 ## 0.2.0 — 2026-12-29
 
 The XML files: 297,474 notes in the full version (298,468 in 0.1.0) and 187,614 in the new style (169,310).

@@ -1,0 +1,236 @@
+{
+ "que_es": "Errors of the digital text of Sᵉ that the printed book does not have. Each reading was read by Jorge on the scan of the page. The raw files are not touched: sources/se.py puts the corrections when it reads them.",
+ "correcciones": [
+  {
+   "volumen": 15,
+   "pagina": 2,
+   "unidad": "SN 1.1",
+   "de": "nivuyhāmi",
+   "a": "nivayhāmi",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 15,
+   "unidad": "SN 1.20",
+   "de": "ḷahudukkhā",
+   "a": "bahudukkhā",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 21,
+   "unidad": "SN 1.25",
+   "de": "mama vadantītipi",
+   "a": "mamaṁ vadantītipi",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 40,
+   "unidad": "SN 1.38",
+   "de": "purisāajānīyaṁ",
+   "a": "purisaājānīyaṁ",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 40,
+   "unidad": "SN 1.38",
+   "de": "cittañca yesaṁ",
+   "a": "cittañca nesaṁ",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 45,
+   "unidad": "SN 1.45",
+   "de": "kammānaṁ",
+   "a": "kamamānaṁ",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 64,
+   "unidad": "SN 2.2",
+   "de": "udayabyañca",
+   "a": "udayabbayañca",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 157,
+   "unidad": "SN 4.7",
+   "de": "sabbapadhīnaṁ parikkhayā",
+   "a": "sabbūpadhīnaṁ parikkhayā",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 163,
+   "unidad": "SN 4.14",
+   "de": "tenusaṅkameyyaṁ",
+   "a": "tenupasaṅkameyyaṁ",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 167,
+   "unidad": "SN 4.19",
+   "de": "sāvatthīnidānaṁ",
+   "a": "sāvatthinidānaṁ",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 170,
+   "unidad": "SN 4.20",
+   "de": "aghātanaṁ",
+   "a": "aghātayaṁ",
+   "veces": 2,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 172,
+   "unidad": "SN 4.21",
+   "de": "ḍaṇḍamolubbha",
+   "a": "daṇḍamolubbha",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 174,
+   "unidad": "SN 4.22",
+   "de": "paṭisallalīnassa",
+   "a": "paṭisallīnassa",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 186,
+   "unidad": "SN 4.25",
+   "de": "taṇasaṅghavārī",
+   "a": "gaṇasaṅghavārī",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 188,
+   "unidad": "SN 5.1",
+   "de": "sātthiyaṁ",
+   "a": "sāvatthiyaṁ",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 196,
+   "unidad": "SN 5.8",
+   "de": "sīsupacāraṁ",
+   "a": "sīsupacālaṁ",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 203,
+   "unidad": "SN 6.1",
+   "de": "pamañcantu",
+   "a": "pamuñcantu",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 223,
+   "unidad": "SN 6.10",
+   "de": "hi khātassa",
+   "a": "hi jātassa",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 259,
+   "unidad": "SN 7.14",
+   "de": "tena jahanti",
+   "a": "te jahanti",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 266,
+   "unidad": "SN 7.18",
+   "de": "visārahoti",
+   "a": "visāradoti",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 288,
+   "unidad": "SN 8.12",
+   "de": "acirārahattappatto",
+   "a": "aciraarahattappatto",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  }
+ ]
+}
