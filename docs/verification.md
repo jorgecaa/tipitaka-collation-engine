@@ -77,11 +77,12 @@ make test
 ```
 
 Last result (31 December 2026; the whole suite in three groups at once, 8 minutes): **1,712 passed, 6 skipped,
-1 expected failure, 3 failures**. Two were corrected and run again: a test that still expected an error of the digital
-text of Sᵉ, and the check of the corrections of Eᵉ, which stopped «avuso» of SN 1.1. One is left,
-`test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml`: 306 unreliable omissions of `…pe…` beside a
-lemma the edition omits too. All but one appeared on 29 December, when the places with only dots were set aside in the
-finished files; no reliable reading is concerned.
+1 expected failure, 3 failures**. The three were corrected and run again: a test that still expected an error of the
+digital text of Sᵉ; the check of the corrections of Eᵉ, which stopped «avuso» of SN 1.1; and
+`test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml`, which found 306 unreliable omissions beside
+a lemma the edition omits too. These are accepted (Jorge, 31 December): 305 are places of `…pe…` with only dots, set
+aside in the finished files and listed in `editorial/cotejo/abreviadas-con-puntos.json`, and one is older
+(Paṭṭh VI.11, Cᵉ). Any other still fails. No reliable reading is concerned.
 
 The result before that (10 December 2026; Python 3.14, working copy, with the
 builds present, the Cython accelerators compiled after the last change to

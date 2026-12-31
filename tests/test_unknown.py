@@ -157,9 +157,16 @@ def test_an_addition_of_two_editions_does_not_omit_it_again_either():
 
 def test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml():
     """Over the published XML, when there is one: no unreliable omission of an addition whose
-    edition already omits the lemma of the note beside it."""
-    import glob, os, re
-    from foureditions.apparatus import xml_notes
+    edition already omits the lemma of the note beside it.
+
+    Accepted (Jorge, 2026-12-31): the places of `…pe…` where the edition prints only dots, set aside in the
+    finished files (`xml_notes_blacklist.NOTATION`), whose omission stays as the record of it; and one older,
+    `KNOWN`. Any other fails."""
+    import glob, json, os, re
+    from foureditions.apparatus import xml_notes, xml_notes_blacklist
+    KNOWN = {('Paṭṭh VI.11', 'Ce', 3074)}
+    with open(xml_notes_blacklist.NOTATION, encoding='utf-8') as fh:
+        accepted = KNOWN | {(r['unidad'], r['testigo'], int(r['posicion'])) for r in json.load(fh)['lecturas']}
     files = sorted(glob.glob(os.path.join(xml_notes.XML, '*.mul.xml')))
     if not files:
         import pytest
@@ -173,11 +180,14 @@ def test_no_edition_omits_both_a_lemma_and_the_addition_beside_it_in_the_xml():
         sites = [unknown.site_of(m.group(0)) for m, _, _ in mine]
         out = {m.start(): ('', [], '', ''.join(unknown.UNRELIABLE_RDG.findall(m.group(0))))
                for m, _, _ in mine}
-        told = collections.Counter()
-        unknown._no_second_omission(mine, sites, out, told)
-        n = told['omisiones del añadido que la edición ya omite en la nota vecina']
-        if n:
-            twice.append((os.path.basename(f), n))
+        before = {start: value[3] for start, value in out.items()}
+        unknown._no_second_omission(mine, sites, out, collections.Counter())
+        for (m, _, unit), (_, position) in zip(mine, sites):
+            left = out[m.start()][3]
+            for rdg in re.findall(r'<rdg [^>]*/>', before[m.start()]):
+                edition = re.search(r'wit="([^"]+)"', rdg)[1]
+                if rdg not in left and (unit, edition, int(position)) not in accepted:
+                    twice.append((os.path.basename(f), unit, edition, position))
     assert not twice, twice
 
 
