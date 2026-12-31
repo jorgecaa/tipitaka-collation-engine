@@ -492,8 +492,8 @@ notes, beside 9,970 of Eᵉ.
   scan is corrected when the text is read (`editorial/se/correcciones.json`), as those of Eᵉ already were, and the collation
   compares what the book prints. Before, such a reading was only set aside. The source file is not touched.
 - **Dots and «etc.» are no `…pe…`** (Jorge, 29 December 2026). A *peyyāla* is Pāli and part of the text; the dots (`. . .`) and the «etc.» of
-  an edition are its editor's notation, and the model of the new style does not note them. The 4,887 places where the note said
-  that an edition inserts `…pe…` and its page has only those signs, right after the word (Eᵉ 4,756, Sᵉ 113, Mᵉ 17, Kᵉ 1), are in `editorial/cotejo/abreviadas-con-puntos.json`, and
+  an edition are its editor's notation, and the model of the new style does not note them. The 4,886 places where the note said
+  that an edition inserts `…pe…` and its page has only those signs, right after the word (Eᵉ 4,755, Sᵉ 113, Mᵉ 17, Kᵉ 1), are in `editorial/cotejo/abreviadas-con-puntos.json`, and
   `--set-aside` marks them unreliable. A place that the notes do not give exactly is not in the list.
 
 **Since 26 December 2026**:

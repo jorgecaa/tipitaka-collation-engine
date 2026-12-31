@@ -7,6 +7,10 @@
   SN I was made again with them: 297,459 notes in the full version and 187,613 in the new style.
 - The frequency table of Sᵉ is made again. It was older than the rule of 28 December on footnotes that go on in the
   next line, and still counted 95 pages with that text of notes.
+- The frequency table of Eᵉ is made again: it was of 24 November and still counted letters and text of footnotes.
+  `freq` and `concord-freq` are written again in the 61 files. The tables of the other editions are not made again.
+- DN 22: Eᵉ prints «pe» (DN II 303) where the list of places with only dots had it by error. The row is gone, 4,886
+  are left, and the file of DN 14–23 is made again.
 - «avuso» of Eᵉ in SN 1.1, where the scan has «āvuso», is corrected with the others of the PTS.
 - «rati» (SN 5.7) and «asitakhāyita» (SN 2.26) of Sᵉ leave the list of false readings: the book prints them.
 

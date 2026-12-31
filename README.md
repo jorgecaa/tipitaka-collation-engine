@@ -132,7 +132,7 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# 921665a8bc0544c37e43d5cfb7a42f4aef42c4f077c3410d340e4e6541110d7b
+# 079a22afa597f2f4816336cd57ffbfd98986c205473b3363d69b9a50999a39bb
 ```
 
 That is the file made on 31 December 2026 on the development computer. It was not checked
@@ -356,7 +356,11 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
   gone; SN 1.1 `nivayhāmi`, SN 4.7 `sabbūpadhīnaṃ parikkhayā`, SN 4.25 `gaṇasaṅghavārī`, SN 6.10 `kudhārī`, SN 8.8 `aḍḍhateḷasehi`
   and SN 11.10 `virocanaasurindo` are readings of the book. `avuso` of Eᵉ (SN 1.1), where the scan has `āvuso`, is corrected with the others of the PTS.
   `rati` (SN 5.7) and `asitakhāyita` (SN 2.26), which the book prints, are given again. There are 297,459 notes, 187,613 of them in the new style.
-  The other 60 files are the same. Their `freq` of Sᵉ comes from the table before this one. How complete the files are was not measured again.
+  How complete the files are was not measured again.
+- The frequency table of Eᵉ was made again too: it was of 24 November and still counted letters and text of footnotes that are no longer read.
+  `freq` and `concord-freq` were written again in the 61 files with the new tables of Eᵉ and Sᵉ; the tables of the other editions were not made again.
+- DN 22: the page of Eᵉ (DN II 303) does print `pe` after `pīti-sambojjhaṅgaṃ`. It was in the list of places with only dots by error and leaves
+  it, so 4,886 are left; the file of DN 14–23 was made again and the note says `Eᵉ Kᵉ Sᵉ insert …pe…`. The numbers of notes do not change.
 
 ## How much it finds
 
