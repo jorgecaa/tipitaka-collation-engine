@@ -3863,30 +3863,6 @@
    "lema": "diṭṭhippatto",
    "lectura": "diṭṭhippatto hoti",
    "clase": "palabra duplicada en el texto digital"
-  },
-  {
-   "unidad": "SN 1.1",
-   "testigo": "Ee",
-   "posicion": 44,
-   "lema": "āvuso",
-   "lectura": "avuso",
-   "clase": "errata del texto digital"
-  },
-  {
-   "unidad": "SN 8.8",
-   "testigo": "Se",
-   "posicion": 13,
-   "lema": "aḍḍhatelasehi",
-   "lectura": "aḍḍhaterasehi",
-   "clase": "errata del texto digital"
-  },
-  {
-   "unidad": "SN 11.10",
-   "testigo": "Se",
-   "posicion": 188,
-   "lema": "verocana asurindo",
-   "lectura": "virocanāsurindo",
-   "clase": "errata del texto digital"
   }
  ]
 }

@@ -3,7 +3,7 @@
 This program compares six printed or digital editions of the Pāli Tipiṭaka, word
 by word, and records where they differ. This comparison is called a *collation*.
 
-The result is 61 XML files. They hold the Burmese (VRI) text and 297,460 notes
+The result is 61 XML files. They hold the Burmese (VRI) text and 297,459 notes
 with the readings of the other editions (31 December 2026). A shorter version, the
 *new style*, keeps 187,613 notes: the kinds of data a printed critical apparatus shows.
 
@@ -132,7 +132,7 @@ The files go to `build/collated/tipitaka-collated/`. To check SN I:
 
 ```bash
 sha256sum build/collated/tipitaka-collated/s0301m.mul.xml
-# 2eddf2562e622a2419236679c3ef9532ec769da6636b5536ddbcb19d73bb91fa
+# 921665a8bc0544c37e43d5cfb7a42f4aef42c4f077c3410d340e4e6541110d7b
 ```
 
 That is the file made on 31 December 2026 on the development computer. It was not checked
@@ -351,10 +351,11 @@ More detail: [`docs/pipeline.md`](docs/pipeline.md) and
 - Last, 24 readings of Sᵉ in the *Sagāthāvagga* (SN 1–11) were set aside: errors of its digital text that the printed page does not have (`ḷahudukkhā`,
   SN 1.20), found by hand on the scans. In SN 2.26 and SN 4.7 the page has a reading of its own, `asitakhāyitasāyitā` and `sambūpadhīnaṃ parikkhayā`,
   which the notes do not give. The new style has 187,614 notes and 318,409 readings.
-- On 31 December SN I alone was made again. 21 errors of the digital text of Sᵉ, in 22 places, each read on the scan, are now corrected when
+- On 31 December SN I alone was made again. 23 errors of the digital text of Sᵉ, in 24 places, each read on the scan, are now corrected when
   the text is read (`editorial/se/correcciones.json`), so Sᵉ is compared as its book prints it. In most of them it reads as Bᵉ and the reading is
-  gone; SN 1.1 `nivayhāmi`, SN 4.7 `sabbūpadhīnaṃ parikkhayā`, SN 4.25 `gaṇasaṅghavārī` and SN 6.10 `kudhārī` are readings of the book.
-  `rati` (SN 5.7) and `asitakhāyita` (SN 2.26), which the book prints, are given again. There are 297,460 notes, 187,613 of them in the new style.
+  gone; SN 1.1 `nivayhāmi`, SN 4.7 `sabbūpadhīnaṃ parikkhayā`, SN 4.25 `gaṇasaṅghavārī`, SN 6.10 `kudhārī`, SN 8.8 `aḍḍhateḷasehi`
+  and SN 11.10 `virocanaasurindo` are readings of the book. `avuso` of Eᵉ (SN 1.1), where the scan has `āvuso`, is corrected with the others of the PTS.
+  `rati` (SN 5.7) and `asitakhāyita` (SN 2.26), which the book prints, are given again. There are 297,459 notes, 187,613 of them in the new style.
   The other 60 files are the same. Their `freq` of Sᵉ comes from the table before this one. How complete the files are was not measured again.
 
 ## How much it finds

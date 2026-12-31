@@ -213,9 +213,9 @@ charge. It has no public GitHub download, so it is versioned here and copied by
 
 | Path | Content |
 |---|---|
-| `editorial/pts/correcciones-gretil.json` | 3,482 PTS corrections in 42 volumes; the 3,395 approved ones can be applied |
+| `editorial/pts/correcciones-gretil.json` | 3,483 PTS corrections in 42 volumes; the 3,396 approved ones can be applied |
 | `editorial/pts/capa-caracteres.json` | 55 approved character-level corrections |
-| `editorial/se/correcciones.json` | 21 corrections of the digital text of Sᵉ (vol. 15), in 22 places |
+| `editorial/se/correcciones.json` | 23 corrections of the digital text of Sᵉ (vol. 15), in 24 places |
 | `editorial/cotejo/excepciones-a.json` | 92 collation exceptions keyed by witness and base/witness stretch |
 
 Keys such as `volumen`, `pagina`, `de`, `a` are read by the engine and keep their

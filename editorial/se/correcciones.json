@@ -223,10 +223,32 @@
   },
   {
    "volumen": 15,
+   "pagina": 282,
+   "unidad": "SN 8.8",
+   "de": "aḍḍhaterasehi",
+   "a": "aḍḍhateḷasehi",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
    "pagina": 288,
    "unidad": "SN 8.12",
    "de": "acirārahattappatto",
    "a": "aciraarahattappatto",
+   "veces": 1,
+   "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
+   "aprobada": true,
+   "aprobada_por": "Jorge, 2026-12-31"
+  },
+  {
+   "volumen": 15,
+   "pagina": 334,
+   "unidad": "SN 11.10",
+   "de": "virocanāsurindo",
+   "a": "virocanaasurindo",
    "veces": 1,
    "origen": "scan of the printed page (Syāmaraṭṭha, vol. 15)",
    "aprobada": true,
